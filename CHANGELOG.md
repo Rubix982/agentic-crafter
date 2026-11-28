@@ -67,3 +67,7 @@
 - [E-026] Skill moved to system-design-brain/ at the repo top level; README added; audit and search test reproduce exactly — decisions [E-026]
 - [E-027] Experiments moved to experiments/ with an index and README links; data-only scripts reproduce exactly — decisions [E-027]
 - [E-028] Skill works without books: verified.tsv and source-urls.tsv shipped, page falls back to recorded checks; show no longer drops 18% of branch lines — decisions/findings [E-028]
+
+## 2026-11-28 · Session close
+
+- Session closed at the user's request. Resume points in plan.md; threads T-011 to T-013 opened; E-022 blocked on the user's design points.

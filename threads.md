@@ -121,3 +121,27 @@ skill add a stage-dependent technology step, mapping each decision to current
 options with a date and a non-book source (vendor docs), and how would it be
 kept from going stale?
 **Answer:** No technology step (user, 2026-11-27). The model names current tools readily when asked, so that knowledge is not buried; the brain's job is what does not come up unprompted. Skill unchanged.
+
+### T-011 · A fetch command for the web sources
+
+**Status:** open
+**Parent:** T-010
+**Opened:** 2026-11-28
+**Question:** Should `lookup.py fetch DOC` download a web source from source-urls.tsv into the user's own sources/ folder? Deferred in E-028 because some provider pages have changed since they were cited, so a fresh copy may not contain the quote; verified.tsv says which version was checked.
+**Answer:** —
+
+### T-012 · What did the `show` bug cost the earlier design sessions?
+
+**Status:** open
+**Parent:** T-010
+**Opened:** 2026-11-28
+**Question:** Before E-028, `show` dropped 18% of branch lines (88 cards, mostly web-source cards). Rerunning one E-020 design with the fixed `show` would measure how much the hidden branches changed the result.
+**Answer:** —
+
+### T-013 · Reword the cards search finds worst
+
+**Status:** open
+**Parent:** T-010
+**Opened:** 2026-11-28
+**Question:** In E-024, applied.hitl-and-risk never ranked and applied.eval-from-day-one ranked 94th for design points that bear on them. Would rewording their questions in a designer's words bring them into the top 20, without a test written after seeing the answer?
+**Answer:** —
