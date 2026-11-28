@@ -67,17 +67,20 @@ Without them, `index`, `search` and `show` work, and `page` does not. To use `pa
 ## How it was checked
 
 - **Quotes.** An audit script opens the cited page or section for every card and looks for the quote. Latest run: 324 on the cited page, 2 starting there and running onto the next page, 1 confirmed by eye (a pull-quote that both PDF extractions scramble).
-- **On designs.** On two brainstorms, 35 of 41 design points found a card, 22 were sharpened, 1 decision changed, and the index added 11 points. On three AI-service designs, 41 of 57 points were sharpened, 2 changed, and 9 were added. Reruns after the AI and GPU cards were added: an enterprise-search design gained 13 points, and of the 3 gaps it had admitted, 2 are now covered and 1 partly; a ChatGPT-at-scale answer had 1 claim corrected, 4 sharpened, 4 added.
-- **Search.** At 327 cards, searching with a whole design point puts 39% of the right cards from the original test set in the top 20, and 69% of the right cards from the 45 newest. That is under half for the older cards, so the skill reads the full index first and uses search as a check.
+- **On designs.** On two brainstorms ([`experiments/brainstorm/`](experiments/brainstorm/)), 35 of 41 design points found a card, 22 were sharpened, 1 decision changed, and the index added 11 points. On three AI-service designs (given in conversation, tallied in [`agents/shared/findings.md`](agents/shared/findings.md) under E-020), 41 of 57 points were sharpened, 2 changed, and 9 were added. Reruns after the AI and GPU cards were added ([`experiments/ai-rerun/`](experiments/ai-rerun/)): an enterprise-search design gained 13 points, and of the 3 gaps it had admitted, 2 are now covered and 1 partly; a ChatGPT-at-scale answer had 1 claim corrected, 4 sharpened, 4 added.
+- **Search** ([`experiments/retrieval-test/`](experiments/retrieval-test/)). At 327 cards, searching with a whole design point puts 39% of the right cards from the original test set in the top 20, and 69% of the right cards from the 45 newest. That is under half for the older cards, so the skill reads the full index first and uses search as a check.
+
+- **Earlier tests** of whether the cards help at all, including one where they did not beat noise, are listed in [`experiments/README.md`](experiments/README.md).
 
 **Limits.** In the design tests, Claude wrote the design points, wrote the cards and judged the matches, so they are not blind. A blind test, with design points written by a person, is set up and waiting for input. Cards cover chosen chapters, not whole books, so silence is not evidence. The vendor sources (AWS, Azure, model providers) describe their own services and lean toward them.
 
 ## Repository layout
 
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).
-- `agents/`: the work behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, the citation audit (`agents/researcher/findings/cite-audit/`) and the test scripts and results (`agents/engineer/workspace/`).
+- [`experiments/`](experiments/): every test of the brain, with its question, result and ticket ([index](experiments/README.md)).
+- `agents/`: the records behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, and the citation audit (`agents/researcher/findings/cite-audit/`).
 - `CARD.md`, `threads.md`, `plan.md`, `CHANGELOG.md`: the working protocol. One question open at a time, with both outcomes written down before the work.
 
-Older records refer to the skill at `agents/engineer/workspace/system-design-brain/`; it moved to the top level on 2026-11-28 (ticket E-026).
+Older records refer to `agents/engineer/workspace/` for the skill and the experiments; they moved to the top level on 2026-11-28 (tickets E-026, E-027).
 
 Built with Claude Code.

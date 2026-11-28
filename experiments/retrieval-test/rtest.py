@@ -6,7 +6,7 @@ Ranking copies lookup.py search: count of query words found as substrings
 anywhere in the card text, ties broken by id descending, top 15."""
 import pathlib, re, sys
 W = pathlib.Path(__file__).resolve().parent.parent
-BRAIN = W.parents[2] / "system-design-brain" / "cards"  # top level since E-026
+BRAIN = W.parent / "system-design-brain" / "cards"  # repo top level (E-026); W is experiments/ since E-027
 BS = W / "brainstorm"
 OLD_COUNT = {"sre": 15, "ddia": 15, "sdi": 13, "ddd": 15, "bsrs": 15}  # first N per prefix existed at E-016
 STOP = set("""the and for with that this from into then than are was were not but

@@ -741,3 +741,37 @@ commit and push.
 - agents/shared/decisions.md → [E-026]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-027 · Move the experiments to experiments/, index them, link them from the README
+
+**Status:** closed
+**Type:** implement
+**Priority:** medium
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+The user asked for the eight experiment folders under agents/engineer/workspace/
+to move to a top-level experiments/ folder, with an index and links from the
+README. Move them (sibling references between them are relative and survive);
+change rtest.py and rtest2.py from W.parents[2] to W.parent for the skill path;
+leave a pointer README in agents/engineer/workspace/; write experiments/README.md
+(question, result, ticket, folder per experiment); link README.md's "How it was
+checked" to the folders; rerun scripts that only read saved data
+(rtest3.py, crowdout.py, xu.py, framed-chat-test/analyze.py,
+greenfield-cue-test/analyze.py; nothing that calls a model) and check outputs
+match; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/ (eight folders moved); experiments/README.md (index); agents/engineer/workspace/README.md (pointer)
+- experiments/retrieval-test/rtest.py, rtest2.py: skill path W.parent
+- README.md links to experiments/
+- outputs of crowdout.py, xu.py, greenfield-cue-test/analyze.py, rtest3.py identical before and after; framed-chat-test/analyze.py fails before and after (missing analysis/key.json, pre-existing)
+- agents/shared/decisions.md → [E-027]
+
+**Closed:** 2026-11-28

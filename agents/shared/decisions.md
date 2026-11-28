@@ -241,3 +241,12 @@ _Date: 2026-11-28_
 **Rationale:** The user asked for it: the skill is the product and was hidden four folders deep in a public repo. agents/ keeps the records behind it.
 **Checked:** the citation audit after the move is identical to run 17 (324 / 2 / 1 of 327); rtest3.py reproduces run_e024 exactly.
 **Note:** older tickets, findings and CHANGELOG lines keep the old path as written; README says where it moved.
+
+## [E-027] Decision: experiments live at the repository's top level
+
+_Date: 2026-11-28_
+
+**Decision:** Move the eight experiment folders from agents/engineer/workspace/ to experiments/, with an index (experiments/README.md) and links from README.md.
+**Rationale:** The user asked for the evidence behind the README's claims to be visible at the top, not inside the role template's workspace.
+**Checked:** crowdout.py, xu.py, greenfield-cue-test/analyze.py and rtest3.py give byte-identical output before and after the move. framed-chat-test/analyze.py failed before the move too: it reads analysis/key.json, which the run (stopped early, E-012) never produced; recorded in the index, not fixed.
+**Where new engineer work goes:** new experiments in experiments/; agents/engineer/workspace/ keeps a pointer README.
