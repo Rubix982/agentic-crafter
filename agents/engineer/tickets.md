@@ -810,3 +810,32 @@ or sources. Commit and push.
 - agents/shared/decisions.md and findings.md → [E-028]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-029 · Coding-styles recall check: SICP, Clean Code, Refactoring on 12 decisions
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. In experiments/coding-recall/: decisions.md (12
+decisions) and memory.md (36 claims written from memory, with locations),
+sha256 recorded before any text is opened. Then fetch SICP (free, CC BY-SA)
+into agents/researcher/findings/web-sources/sicp/ (untrusted; not published),
+and check each claim against SICP and the local Clean Code and Refactoring
+PDFs: correct / correct, other place / partly correct / wrong / correctly
+silent / invented. Result to check.md and findings [E-029].
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/coding-recall/decisions.md, memory.md, frozen.sha256 (verified before checking), check.md
+- SICP 2nd ed. (free CC BY-SA PDF) in agents/researcher/findings/web-sources/sicp/ (local, gitignored)
+- agents/shared/findings.md → [E-029]
+
+**Closed:** 2026-11-28

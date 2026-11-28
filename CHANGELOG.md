@@ -71,3 +71,4 @@
 ## 2026-11-28 · Session close
 
 - Session closed at the user's request. Resume points in plan.md; threads T-011 to T-013 opened; E-022 blocked on the user's design points.
+- [E-029] Coding-styles recall check: 34 of 36 claims about SICP, Clean Code, Refactoring accurate (94%), 0 invented; build a small disagreement-centred brain — experiments/coding-recall/, findings [E-029]

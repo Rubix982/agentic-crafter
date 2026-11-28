@@ -63,14 +63,14 @@ three briefs (clinic, fleet, food bank), and no multi-turn runs needed.
 
 ### T-006 · Other "brains": coding practices, functional programming
 
-**Status:** open
+**Status:** active
 **Parent:** —
 **Opened:** 2026-11-27
 **Question:** The user wants several reference brains attached, not only
 system design. Once the system-design lookup test (E-016) shows whether
 consulting the books live changes decisions, does the same method work for
 code-level books (Refactoring, Clean Code, FP texts)?
-**Answer:** —
+**Answer:** Partly, [E-029]: recall of SICP, Clean Code and Refactoring is 94% accurate, so the method works best as a small brain centred on where the schools disagree.
 
 ### T-007 · How do you canary a path that acts on the outside world (payments, emails)?
 

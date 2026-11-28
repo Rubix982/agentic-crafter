@@ -1032,3 +1032,17 @@ _Date: 2026-11-28_
 - A copy of the skill with no books and no saved web pages runs index, search and show in full, and `page` prints the recorded check and the source URL (tested in a scratch copy with an empty books folder).
 
 Confidence: high.
+
+## [E-029] Finding: Claude's recall of SICP, Clean Code and Refactoring is accurate; the value is in the disagreements
+
+_Date: 2026-11-28_
+
+12 everyday coding decisions; 36 claims written from memory about what SICP (2nd ed.), Clean Code (2008) and Refactoring (1st ed.) say, frozen by hash before any text was opened, then checked against the texts.
+
+- 34 of 36 content-accurate (94%): 28 correct at the stated chapter or section, 6 correctly silent, 2 partly, 0 wrong, 0 invented.
+- The two misses were claims of silence: SICP does set a naming convention (predicates end in "?", §1.1.7 note 22), and Refactoring ch. 2 does weigh the cost of indirection.
+- Consequence: a brain that restates these books would add little. Build a small brain around decisions where the schools give different advice, with exact citations.
+- The clearest shared question: adding new types versus new operations. SICP §2.4.3 (exercise 2.76) compares explicit dispatch, data-directed tables and message passing; Clean Code ch. 6 states the data/object anti-symmetry; Refactoring defaults to Replace Conditional with Polymorphism.
+- Limits: canonical books only; chapter-level claims; recall of less canonical functional sources, and blurring when asked a question rather than about a named book, were not tested.
+
+Confidence: high for these three books.

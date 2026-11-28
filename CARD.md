@@ -17,6 +17,46 @@
 
 ## Closed cards
 
+### Card 34 · Coding-styles brain: does Claude already know what the books say? (E-029) · 2026-11-28
+
+1. **WHERE WE ARE.** T-006 open since 2026-11-27; nothing built. The user
+   wants a map of how different programming schools answer the same coding
+   questions, functional programming among them, to absorb into practice.
+   Local: Clean Code, Refactoring, Legacy Code, Pragmatic Programmer, GOOS;
+   not local: SICP and the functional canon (free online).
+2. **WHAT WE ARE DOING.** Fix 12 everyday coding decisions; write from
+   memory what SICP, Clean Code and Refactoring each say about them, with
+   chapter or section (36 claims), and freeze that by hash before opening any
+   of the three texts; then check every claim against the texts.
+3. **WHY.** It is not known whether Claude's recall of these books is
+   accurate enough that a brain would only restate it, or wrong or blurred
+   enough that cards would correct it.
+4. **WHAT IS AFFECTED.** Whether to build a full coding-styles brain or a
+   small one centred on where the schools disagree; T-006.
+5. **CONCLUSION IF WE DO IT.** Content-accurate = right at the stated place,
+   right but elsewhere, or correctly silent.
+   - 80% or more content-accurate with at most one claim wrong or invented:
+     recall is good; build a small brain centred on disagreements and exact
+     citations.
+   - Under 60%: recall is not good enough; a full brain is justified,
+     starting with SICP.
+   - Between: report the number and decide with the user.
+6. **CONSEQUENCE OF NOT DOING IT.** A coding brain built on the assumption
+   that the model needs it, which E-004 suggests it may not.
+
+**Result.** First branch fired: 34 of 36 claims content-accurate (94%), 0
+wrong, 0 invented; 28 correct at the stated chapter or section, 6
+correctly silent, 2 partly (SICP does give a naming convention, §1.1.7
+note 22; Refactoring ch. 2 does weigh indirection). Recall of these three
+canonical books is good, so a brain that restates them adds little. Build a
+small brain centred on where the schools disagree, with exact citations.
+The check also showed the three books meeting on one trade-off: adding new
+types versus new operations (SICP §2.4.3 and exercise 2.76, Clean Code ch. 6,
+Refactoring's Replace Conditional with Polymorphism), with different
+defaults. Details in experiments/coding-recall/check.md.
+
+
+
 ### Card 33 · Search cut: top 15 or top 20, from E-024's ranks (E-025) · 2026-11-28
 
 1. **WHERE WE ARE.** E-024: at 327 cards whole-point search found 31% of
