@@ -77,9 +77,20 @@ To re-read pages yourself, put the book PDFs under `~/code/books` (or set `SD_BO
 
 **Limits.** In the design tests, Claude wrote the design points, wrote the cards and judged the matches, so they are not blind. A blind test, with design points written by a person, is set up and waiting for input. Cards cover chosen chapters, not whole books, so silence is not evidence. The vendor sources (AWS, Azure, model providers) describe their own services and lean toward them.
 
+## A second brain: coding styles (in progress)
+
+[`coding-styles-brain/`](coding-styles-brain/) is a smaller skill for code rather than systems. Its cards take one everyday coding decision (types versus operations, where state lives, data versus objects, layers, function size, recursion and early exits) and set out what different schools say about it: SICP, *Clean Code* and *Refactoring* so far. Each card says how to tune code toward simpler, more abstract, more functional or more object-oriented, and when each choice fits. It also carries the less-known points the books make.
+
+It is built this way because of a check made first ([`experiments/coding-recall/`](experiments/coding-recall/)): Claude's recall of what these three books say was 94% accurate (34 of 36 claims, none invented), so cards that restate the books would add little. Six cards so far, with all 18 quotes checked at their page or section ([`verified.tsv`](coding-styles-brain/verified.tsv)). Install it the same way:
+
+```sh
+cp -R agentic-crafter/coding-styles-brain ~/.claude/skills/coding-styles-brain
+```
+
 ## Repository layout
 
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).
+- `coding-styles-brain/`: the second skill, on coding styles (`SKILL.md`, `lookup.py`, `cards/`).
 - [`experiments/`](experiments/): every test of the brain, with its question, result and ticket ([index](experiments/README.md)).
 - `agents/`: the records behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, and the citation audit (`agents/researcher/findings/cite-audit/`).
 - `CARD.md`, `threads.md`, `plan.md`, `CHANGELOG.md`: the working protocol. One question open at a time, with both outcomes written down before the work.

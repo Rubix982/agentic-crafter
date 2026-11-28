@@ -1046,3 +1046,15 @@ _Date: 2026-11-28_
 - Limits: canonical books only; chapter-level claims; recall of less canonical functional sources, and blurring when asked a question rather than about a named book, were not tested.
 
 Confidence: high for these three books.
+
+## [R-036] Finding: the coding-styles brain's first six cards
+
+_Date: 2026-11-28_
+
+Six decision cards from SICP (2nd ed.), Clean Code (2008) and Refactoring (1st ed.), in a new format: schools, tune (one line per direction), choose when, niche, and one checked quote per book.
+
+- All 6 cards carry niche points not among the 36 claims recalled in E-029, and in all 6 the schools point different ways. 18 of 18 quotes found at the cited section or page; the checker rejected a right quote on a wrong page, a right quote in a wrong section, and an invented quote.
+- Niche points that did not surface from memory: message passing "permits only generic procedures of one argument" (SICP §2.4.3 note 48); Fowler's exception to his own default, "polymorphism is overkill" for a few stable cases (p. 68); the order-of-assignments trap (SICP §3.1.3); output arguments versus changing the owning object (Clean Code p. 45); "Demeter does not apply" to plain data structures and Active Records as data (Clean Code pp. 98, 101); wishful thinking (SICP §2.1.1); direct versus indirect field access (Refactoring p. 139); stratification for robustness (SICP §2.2.4) and Clean Code's DSLs (p. 169); Kent Beck on indirection and "parasitic indirection" (Refactoring pp. 52–53); semantic distance, not length (Refactoring p. 64); indent depth and flag arguments (Clean Code pp. 35, 41); loops as syntactic sugar under tail recursion and tabulation (SICP §1.2.1–1.2.2); multiple returns allowed in small functions (Clean Code p. 49) and Fowler rejecting one exit point (Refactoring p. 192).
+- Limits: whether the cards change code Claude writes has not been tested; "niche" was judged against one recall run.
+
+Confidence: high for quotes and locations.

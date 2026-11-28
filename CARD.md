@@ -17,6 +17,47 @@
 
 ## Closed cards
 
+### Card 35 · Coding-styles brain, first batch: six decisions as tuning dials (R-036) · 2026-11-28
+
+1. **WHERE WE ARE.** E-029: Claude's recall of SICP, Clean Code and
+   Refactoring is 94% accurate at the headline level, so restating the books
+   adds little. The user wants cards that let someone tune code in a direction
+   (simpler, more abstract, more functional, more object-oriented, more
+   architecture), carrying knowledge that rarely surfaces in coding models.
+2. **WHAT WE ARE DOING.** Write six cards (types vs operations, where state
+   lives, data vs objects, layers of abstraction, function size, recursion
+   vs loops) in a new format: what each school recommends, how to tune in
+   each direction, when each choice is right, and the niche points; every
+   quote checked against its page or section.
+3. **WHY.** It is not known whether the books hold specific, less-surfaced
+   guidance on each decision that differs by school, or only the headlines
+   recall already has.
+4. **WHAT IS AFFECTED.** Whether the coding-styles brain continues with these
+   books or moves to niche functional and simplicity writing; T-006.
+5. **CONCLUSION IF WE DO IT.** A niche point is a specific claim, condition
+   or technique from the text that is not among the 36 claims in
+   experiments/coding-recall/memory.md.
+   - If at least 5 of 6 cards carry a verified niche point, and at least 4 of
+     6 have schools pointing in different directions: the format works; go on
+     to functional sources.
+   - If fewer than 4 cards carry one: these books' value is mostly headline
+     level; move to niche sources first.
+6. **CONSEQUENCE OF NOT DOING IT.** The coding brain stays an idea, and the
+   "tune the style" use the user wants has no material.
+
+**Result.** First branch fired: 6 of 6 cards carry verified niche points, and
+6 of 6 have schools pointing in different directions. 18 quotes, all at
+their cited place (6 in the cited SICP section, 12 on the cited page); the
+checker rejects a right quote on a wrong page or section and an invented
+quote. Examples of niche points: message passing allows only one-argument
+generic operations (SICP note 48); Fowler's own exception, "polymorphism is
+overkill" for a few stable cases; the Law of Demeter does not apply to plain
+data structures (Clean Code p. 98); Fowler's test is semantic distance, not
+length; loops are syntactic sugar under tail recursion (SICP §1.2.1); Fowler
+rejects the one-exit-point rule. Skill at coding-styles-brain/, installed.
+
+
+
 ### Card 34 · Coding-styles brain: does Claude already know what the books say? (E-029) · 2026-11-28
 
 1. **WHERE WE ARE.** T-006 open since 2026-11-27; nothing built. The user

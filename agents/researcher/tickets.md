@@ -941,3 +941,34 @@ cited, [doc gpu-orca] / [doc gpu-vllm]; save copies; verify; audit.
 - agents/shared/findings.md → [R-034]
 
 **Closed:** 2026-11-28
+
+---
+
+### R-036 · Coding-styles brain, first batch: six decision cards from SICP, Clean Code, Refactoring
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. New skill folder coding-styles-brain/ (cards/, lookup
+adapted from system-design-brain, SKILL.md). Card format: dial, ask, schools
+(one line per book with location), tune (one line per direction), choose
+when (if -> then), niche (points not in experiments/coding-recall/memory.md),
+evidence (one verbatim quote of at most 20 words per school, with location).
+Sources: SICP 2nd ed. (local free copy, by section), Clean Code (printed page
+= pdf page - 31), Refactoring 1st ed. (printed page = pdf page). A verifier
+checks every quote at its section or page and writes verified.tsv.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/ (SKILL.md, lookup.py, cards/core.md with 6 cards, verified.tsv); local SICP copy in coding-styles-brain/sources/ (gitignored); skill installed at ~/.claude/skills/coding-styles-brain
+- agents/researcher/findings/cite-audit/style_audit.py (18/18 quotes at their place; negative controls rejected)
+- README section "A second brain: coding styles"
+- agents/shared/findings.md → [R-036]
+
+**Closed:** 2026-11-28

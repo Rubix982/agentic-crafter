@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Coding-styles brain: how different programming schools answer the same coding decisions.
+
+  lookup.py index                   one line per card: id | dial | ask
+  lookup.py search TEXT...          top 10 cards for a coding decision (BM25)
+  lookup.py show ID [ID...]         the whole card, plus where each quote was checked
+  lookup.py page sicp SECTION       SICP section text (e.g. 2.4.3), if the local copy exists
+  lookup.py page cleancode|refactoring PAGE   the cited printed page, if the book PDF exists
+
+Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv.
+Books are read from ~/code/books (or SD_BOOKS_DIR); SICP from sources/sicp.txt next to this file."""
+import math, os, pathlib, re, subprocess, sys
+HERE = pathlib.Path(__file__).resolve().parent
+BOOKS_DIR = pathlib.Path(os.environ.get("SD_BOOKS_DIR", pathlib.Path.home() / "code" / "books"))
+PDF = {"cleancode": ("Software Engineering/Clean Code - Robert C Martin.pdf", 31),
+       "refactoring": ("Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0)}
+URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)"}
+STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
+
+def cards():
+    out = {}
+    for f in sorted((HERE / "cards").glob("*.md")):
+        for block in re.split(r"\n### ", f.read_text())[1:]:
+            out[block.split("\n", 1)[0].strip()] = block
+    return out
+
+def field(b, name):
+    m = re.search(rf"^- {name}: (.+)$", b, re.M)
+    return m.group(1).strip() if m else ""
+
+def record():
+    f = HERE / "verified.tsv"
+    return [l.split("\t") for l in f.read_text().splitlines()[3:] if l] if f.exists() else []
+
+def main(a):
+    if len(a) < 2 or a[1] in ("-h", "--help"): print(__doc__); return
+    cmd, args, cs = a[1], a[2:], cards()
+    if cmd == "index":
+        for cid, b in cs.items(): print(f"{cid} | {field(b, 'dial')} | {field(b, 'ask')[:110]}")
+    elif cmd == "search":
+        words = [w for w in re.findall(r"[a-z][a-z'-]{2,}", " ".join(args).lower()) if w not in STOP]
+        low = {c: b.lower() for c, b in cs.items()}; n = len(low); avg = sum(map(len, low.values())) / n
+        df = {w: sum(w in t for t in low.values()) for w in set(words)}
+        sc = sorted((-sum(math.log(1 + (n - df[w] + .5) / (df[w] + .5)) * t.count(w) * 2.2 / (t.count(w) + 1.2 * (.25 + .75 * len(t) / avg))
+                         for w in words if w in t), c) for c, t in low.items())
+        for s, c in [x for x in sc if x[0] < 0][:10]: print(f"{c} | {field(cs[c], 'ask')[:110]}")
+    elif cmd == "show":
+        rec = record()
+        for cid in args:
+            b = cs.get(cid)
+            if not b: print(f"## {cid}: not found (run: lookup.py index)"); continue
+            print(f"## {b.rstrip()}")
+            for c, src, cited, res, date in rec:
+                if c == cid: print(f"checked: {src} {cited}: quote {res} ({date})")
+            print()
+    elif cmd == "page" and args:
+        src = args[0]
+        if src == "sicp":
+            f = HERE / "sources" / "sicp.txt"
+            want = args[1] if len(args) > 1 else ""
+            if f.exists():
+                secs = re.split(r"\n(?=## )", f.read_text())
+                hits = [s for s in secs if re.match(r"##\s*" + re.escape(want) + r"\s", s)]
+                print("\n".join(hits[:1]) or f"no section {want}"); return
+            cited = f"§{want}"
+        else:
+            rel, off = PDF[src]; page = int(args[1]); cited = f"p. {page}"
+            if (BOOKS_DIR / rel).exists():
+                p = page + off
+                print(subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), str(BOOKS_DIR / rel), "-"], capture_output=True, text=True).stdout); return
+        print(f"--- {src} {cited} is not on this machine (sources are not shipped with the skill).")
+        if src in URL: print("source:", URL[src])
+        rows = [r for r in record() if r[1] == src and r[2] == cited]
+        for c, s, p, res, date in rows: print(f"{c}: quote {res}, {p} (checked {date})")
+        if not rows: print("no recorded check for this location")
+    else:
+        print(__doc__)
+
+if __name__ == "__main__":
+    main(sys.argv)
