@@ -3,8 +3,9 @@
 
   lookup.py index                  one line per card: id | ask
   lookup.py search TEXT...         top 20 cards, BM25-ranked; pass the whole design point
-  lookup.py show ID [ID...]        ask, branches, skip-when, story, source of each card
-  lookup.py page BOOK PAGE         text of the cited page from the PDF (needs pdftotext)
+  lookup.py show ID [ID...]        ask, branches, skip-when, story, source and recorded check of each card
+  lookup.py page BOOK PAGE         text of the cited page from the PDF (needs pdftotext); without the
+                                   book, the recorded checks for that page
   lookup.py page DOC [PAGE|WORDS]  a web source's saved copy (the [doc ...] key in a card's source line)
 
 BOOK is the id prefix: ddia ddd cleanarch releaseit sre bsrs sdi goos pragprog
@@ -111,6 +112,48 @@ def cards():
     return out
 
 
+def record():
+    """verified.tsv: where each card's quote was found when checked against its source (E-028)."""
+    f = HERE / "verified.tsv"
+    if not f.exists(): return []
+    return [l.split("\t") for l in f.read_text().splitlines()[3:] if l and not l.startswith("#")]
+
+
+def checked_line(cid, rows):
+    for c, src, cited, result, date in rows:
+        if c == cid:
+            return f"checked: quote {result}, {src} {cited} ({date})"
+    return "checked: no recorded check"
+
+
+def source_url(key):
+    """The source's original URL: source-urls.tsv first, else the first URL in a citing card file's header."""
+    f = HERE / "source-urls.tsv"
+    if f.exists():
+        for l in f.read_text().splitlines():
+            k, _, u = l.partition("\t")
+            if k == key and u.startswith("http"): return u
+    fam = key.rsplit("-", 1)[0]
+    for f in sorted((HERE / "cards").glob("*.md")):
+        text = f.read_text()
+        if f"[doc {key}]" not in text: continue
+        lines = [l for l in text.split("\n### ", 1)[0].splitlines() if "http" in l]
+        for l in sorted(lines, key=lambda l: (key not in l, fam not in l)):
+            m = re.search(r"https?://[^\s)]+", l)
+            if m: return m.group(0).rstrip(".,;")
+    return ""
+
+
+def unavailable(key, what, keep):
+    rows = [r for r in record() if r[1] == key and keep(r)]
+    print(f"--- {key}: {what} is not on this machine (books and saved web pages are not shipped with the skill).")
+    url = source_url(key)
+    if url: print(f"source: {url}")
+    for c, src, cited, result, date in rows:
+        print(f"{c}: quote {result}, {cited} (checked {date})")
+    if not rows: print("no recorded check matches; rely on the card's quote and say it was not re-read")
+
+
 def field(block, name):
     m = re.search(rf"^- {name}: (.+)$", block, re.M)
     return m.group(1).strip() if m else ""
@@ -145,21 +188,32 @@ def main(argv):
             m = sum(w in low[cid] for w in words)
             print(f"{m}/{len(words)} {cid} | {field(cs[cid], 'ask')[:110]}")
     elif cmd == "show":
+        rows = record()
         for cid in args:
             b = cs.get(cid)
             if not b:
                 print(f"## {cid}: not found (run: lookup.py search <word>)"); continue
-            lines = [f"## {cid}", "ask: " + field(b, "ask"), "drives: " + field(b, "drives")]
-            for l in b.splitlines():
+            lines = [f"## {cid}", "ask: " + field(b, "ask"), "drives: " + field(b, "drives"), "branches:"]
+            in_branches = False
+            for l in b.splitlines():  # every branch line (E-028: lines not starting "if" were dropped before)
+                if l.startswith("- branches:"): in_branches = True; continue
+                if in_branches and l.startswith("  "): lines.append(l.strip()); continue
+                in_branches = False
                 s = l.strip()
-                if s.startswith("- if ") or s.startswith("- after ") or s.startswith("- skip when") \
-                        or s.startswith("- story") or s.startswith("- books differ"):
+                if s.startswith("- skip when") or s.startswith("- story") or s.startswith("- books differ"):
                     lines.append(s)
-            lines += ["source: " + field(b, "source"), "evidence: " + field(b, "evidence")]
+            lines += ["source: " + field(b, "source"), "evidence: " + field(b, "evidence"), checked_line(cid, rows)]
             print("\n".join(lines) + "\n")
     elif cmd == "page" and args and args[0] in WEB:
         rel, off = WEB[args[0]]
         src = HERE / "sources" / rel
+        if not src.exists():
+            if off is not None and len(args) > 1:
+                unavailable(args[0], f"the saved copy ({rel})", lambda r: r[2] == f"p. {args[1]}")
+            else:
+                ws = [w.lower() for w in args[1:]]
+                unavailable(args[0], f"the saved copy ({rel})", lambda r: all(w in r[2].lower() for w in ws))
+            return
         if off is not None and rel.endswith(".txt"):  # text kept with form feeds between pages
             page = int(args[1]); pages = src.read_text().split("\f")
             print(f"--- {args[0]} cited p.{page}\n" + re.sub(r"\n\s*\n+", "\n", pages[page + off - 1])); return
@@ -177,7 +231,8 @@ def main(argv):
         rel, off = BOOKS[book]
         pdf = BOOKS_DIR / rel
         if not pdf.exists():
-            print(f"PDF not found: {pdf} (set SD_BOOKS_DIR)"); return
+            unavailable(book, f"the book ({rel}; looked in {BOOKS_DIR}, set SD_BOOKS_DIR to change)",
+                        lambda r: r[2] == f"p. {page}"); return
         if isinstance(off, list):  # stepped offsets: [(first cited page, offset), ...]
             off = [o for first, o in off if page >= first][-1]
         p = page + off

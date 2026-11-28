@@ -17,7 +17,7 @@ git clone https://github.com/Rubix982/agentic-crafter
 cp -R agentic-crafter/system-design-brain ~/.claude/skills/system-design-brain
 ```
 
-Needs `python3`. The `page` command also needs `pdftotext` (poppler) and the source documents, which are not in this repository (see below).
+Needs `python3` and nothing else: the books and web pages the cards come from are not needed (see below).
 
 ## Use
 
@@ -56,17 +56,20 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 
 Each file in `system-design-brain/cards/` lists its sources, with URLs and fetch dates for the web ones.
 
-## What is not in this repository
+## Works without the books
 
-The books and the downloaded web documents. They are copyrighted by their owners and kept locally for reference only. The cards quote at most 20 words from each.
+Everything the skill uses to design is in the cards: the question, what it drives, the branches in our own words with page numbers, when to skip it, the failure story, and a quote of at most 20 words.
 
-Without them, `index`, `search` and `show` work, and `page` does not. To use `page`:
-- put the book PDFs under `~/code/books` (or set `SD_BOOKS_DIR`), with the file names listed in `BOOKS` in `lookup.py`;
-- save the web documents into `system-design-brain/sources/` under the file names listed in `WEB` in `lookup.py`.
+The books and the saved web pages are not in this repository, because they belong to their owners. What ships instead is the result of checking against them:
+- `system-design-brain/verified.tsv` records, for every card, where its quote was found when it was audited against the source, and when. `show` prints that line at the end of each card.
+- `system-design-brain/source-urls.tsv` gives the original URL of every web source.
+- `page` re-reads a cited page if the source is on your machine. If it is not, `page` prints the recorded check for that page and the URL instead of failing.
+
+To re-read pages yourself, put the book PDFs under `~/code/books` (or set `SD_BOOKS_DIR`) with the file names in `BOOKS` in `lookup.py`, and save web pages into `system-design-brain/sources/` with the names in `WEB`. Re-reading needs `pdftotext` (poppler).
 
 ## How it was checked
 
-- **Quotes.** An audit script opens the cited page or section for every card and looks for the quote. Latest run: 324 on the cited page, 2 starting there and running onto the next page, 1 confirmed by eye (a pull-quote that both PDF extractions scramble).
+- **Quotes** ([`verified.tsv`](system-design-brain/verified.tsv)). An audit script opens the cited page or section for every card and looks for the quote. Of 279 quotes cited by page: 276 on the cited page, 2 starting there and running onto the next, 1 confirmed by eye (a pull-quote that both PDF extractions scramble). Of 48 cited by section of a web page: 37 in the cited section, and 11 found in the saved page where the checker could not tie them to the section named.
 - **On designs.** On two brainstorms ([`experiments/brainstorm/`](experiments/brainstorm/)), 35 of 41 design points found a card, 22 were sharpened, 1 decision changed, and the index added 11 points. On three AI-service designs (given in conversation, tallied in [`agents/shared/findings.md`](agents/shared/findings.md) under E-020), 41 of 57 points were sharpened, 2 changed, and 9 were added. Reruns after the AI and GPU cards were added ([`experiments/ai-rerun/`](experiments/ai-rerun/)): an enterprise-search design gained 13 points, and of the 3 gaps it had admitted, 2 are now covered and 1 partly; a ChatGPT-at-scale answer had 1 claim corrected, 4 sharpened, 4 added.
 - **Search** ([`experiments/retrieval-test/`](experiments/retrieval-test/)). At 327 cards, searching with a whole design point puts 39% of the right cards from the original test set in the top 20, and 69% of the right cards from the 45 newest. That is under half for the older cards, so the skill reads the full index first and uses search as a check.
 

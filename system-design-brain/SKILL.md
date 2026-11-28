@@ -11,14 +11,18 @@ source with page numbers checked against the PDFs. Use them as a reference
 to check and sharpen your own design thinking. They do not replace it.
 
 Tool: `python3 <this skill's folder>/lookup.py`
-- `index`: one line per card (about 9K tokens at 246 cards). Read it once per design.
+- `index`: one line per card (about 12K tokens at 327 cards). Read it once per design.
 - `search TEXT...`: the top 20 cards, ranked so rarer words count more (BM25). Pass the whole design point as you wrote it, not two or three keywords: in a test at 282 cards, whole points put 43% of the right cards in the top 15, three keywords 24%. At 327 cards (E-024) the same test found 31% of the original links in the top 15, because the longer AI cards push some older cards just past 15th place (to 19th); in the top 20 it found 39%, which is why search now returns 20 (E-025, about 175 more tokens per search). Links to the 45 newest cards: 69% in the top 20. Under half for the older cards, so it does not replace reading the index.
-- `show ID...`: the full card. Open only the ones you need.
-- `page BOOK PAGE`: the cited page from the PDF, for checking a claim
-  (books in ~/code/books, or set SD_BOOKS_DIR). For saas.* cards use the
+- `show ID...`: the full card, ending with a `checked:` line that says where its quote was found when it was checked against the source (from `verified.tsv`). Open only the ones you need.
+- `page BOOK PAGE`: the cited page from the PDF, for re-reading a claim
+  (books in ~/code/books, or set SD_BOOKS_DIR). For web sources use the
   `[doc ...]` key in the source line: `page aws-isolation 12`,
   `page local-first 172`, or
   `page azure-tenant-lifecycle coordinate` (words from a section heading).
+  The books and saved web pages are not shipped with the skill. When a source
+  is missing, `page` prints the recorded check for that page instead (which
+  card, where the quote was found, when) and, for web sources, the original
+  URL from `source-urls.tsv`. Everything else works without them.
 
 ## Workflow
 
@@ -46,7 +50,11 @@ Tool: `python3 <this skill's folder>/lookup.py`
    Kleppmann on rules that span units, buy vs build the core), state both
    sides and leave the choice to the user.
 7. **Check before you rely on it.** For any card that changes a decision,
-   run `page` on its source and confirm the passage says what the card says.
+   run `page` on its source. If the source is on this machine, read the
+   passage and confirm it says what the card says. If it is not, `page`
+   prints the recorded check: the card's quote was found on the cited page
+   when it was audited, but nobody has re-read the passage around it now.
+   Say which of the two your claim rests on.
 
 ## Output
 

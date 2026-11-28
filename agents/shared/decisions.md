@@ -250,3 +250,12 @@ _Date: 2026-11-28_
 **Rationale:** The user asked for the evidence behind the README's claims to be visible at the top, not inside the role template's workspace.
 **Checked:** crowdout.py, xu.py, greenfield-cue-test/analyze.py and rtest3.py give byte-identical output before and after the move. framed-chat-test/analyze.py failed before the move too: it reads analysis/key.json, which the run (stopped early, E-012) never produced; recorded in the index, not fixed.
 **Where new engineer work goes:** new experiments in experiments/; agents/engineer/workspace/ keeps a pointer README.
+
+## [E-028] Decision: ship the check results, not the sources
+
+_Date: 2026-11-28_
+
+**Decision:** The skill ships verified.tsv (one row per card: source, cited page or section, where the quote was found, date) and source-urls.tsv (original URL of each of the 48 web sources). `show` ends each card with its recorded check; `page` prints the recorded checks and the URL when the source is not on the machine. SKILL.md step 7 asks the agent to say whether a claim rests on a fresh reading or on the recorded check.
+**Rationale:** The user pointed out that other people will not have the books. The cards already carry what the agent designs with; only the re-reading step needed the sources, and the audit had already done that check for every card.
+**Alternatives rejected:** shipping the sources (the user ruled out third-party material); longer excerpts (copyright); a fetch command for web sources (deferred: some provider pages have changed since they were cited).
+**Revisit if:** cards are added without rerunning audit.py with a record path, so verified.tsv falls behind the card count.

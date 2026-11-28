@@ -1022,3 +1022,13 @@ Confidence: medium (one gold-writer, one ranking function).
 _Date: 2026-11-28_
 
 At the user's request, before the repository was made public, mentions of one dropped source were removed from [R-031] above, one CHANGELOG line and one closed card. This is the only edit to earlier append-only entries; nothing else in them changed.
+
+## [E-028] Finding: `show` hid 18% of branch lines, and the skill now works without the books
+
+_Date: 2026-11-28_
+
+- Bug: `lookup.py show` printed only branch lines starting "if" or "after". 255 of 1,447 branch lines (18%) were dropped, across 88 of 327 cards, including every gpu.*, awsai.* and azai.* card and most llm.*, bl.*, applied.* cards, whose branches are written "label -> ...". Fixed: `show` now prints every branch line. Design sessions that read web-source cards through `show` before this fix (E-020 in particular) saw those cards without some branches; their results may understate what those cards add.
+- Check results shipped with the skill (verified.tsv, from audit run 19): of 279 page-cited quotes, 276 on the cited page, 2 running onto the next, 1 confirmed by eye; of 48 section-cited quotes, 37 in the cited section, 11 in the saved page but not tied to the named section by the checker.
+- A copy of the skill with no books and no saved web pages runs index, search and show in full, and `page` prints the recorded check and the source URL (tested in a scratch copy with an empty books folder).
+
+Confidence: high.

@@ -775,3 +775,38 @@ match; commit and push.
 - agents/shared/decisions.md → [E-027]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-028 · Make the skill work without the books: ship the check results
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+The user pointed out that the skill's checking step assumes the books and web
+copies are on the machine. (1) audit.py writes system-design-brain/verified.tsv:
+one row per card with source key, cited page or section, result and date; section-
+cited web sources are checked against the cited section where the heading can be
+found, else the whole saved copy; the one quote confirmed by eye is marked so.
+(2) lookup.py: `show` prints each card's recorded check; `page` prints the
+recorded checks and the source URL when the source file is absent, instead of
+failing. (3) SKILL.md step 7 and the tool lines: open the page if present, else
+rely on the recorded check and say so. (4) README: works without books; books
+and web copies only for re-reading a page. Test in a fresh clone with no books
+or sources. Commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/verified.tsv (327 rows, audit run 19, written by cite-audit/audit.py with a record path); system-design-brain/source-urls.tsv (48 URLs)
+- system-design-brain/lookup.py: `show` prints every branch line (bug: lines not starting "if"/"after" were dropped) and a `checked:` line; `page` falls back to recorded checks and URL
+- SKILL.md tool lines and step 7; README "Works without the books" and the quotes line
+- tested in a scratch copy with no books and no sources; skill reinstalled
+- agents/shared/decisions.md and findings.md → [E-028]
+
+**Closed:** 2026-11-28

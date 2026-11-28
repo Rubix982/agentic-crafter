@@ -66,3 +66,4 @@
 - [E-025] Search now returns top 20 (recall on the original links back to 39%, new-card set 69%, ~175 tokens per search) — decisions [E-025]
 - [E-026] Skill moved to system-design-brain/ at the repo top level; README added; audit and search test reproduce exactly — decisions [E-026]
 - [E-027] Experiments moved to experiments/ with an index and README links; data-only scripts reproduce exactly — decisions [E-027]
+- [E-028] Skill works without books: verified.tsv and source-urls.tsv shipped, page falls back to recorded checks; show no longer drops 18% of branch lines — decisions/findings [E-028]

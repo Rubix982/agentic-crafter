@@ -1,0 +1,330 @@
+# Written by agents/researcher/findings/cite-audit/audit.py on 2026-11-28: for each card, where its evidence quote
+# was found when checked against the cited source. Books and web copies are not shipped; this record is.
+card	source	cited	result	checked
+aip.long-running-operations	aip-151	whole document	in the saved copy	2026-11-28
+aip.etag-freshness	aip-154	whole document	in the saved copy	2026-11-28
+aip.paginate-from-start	aip-158	whole document	in the saved copy	2026-11-28
+aip.soft-delete	aip-164	whole document	in the saved copy	2026-11-28
+aip.what-breaks-clients	aip-180	whole document	in the saved copy	2026-11-28
+applied.eval-from-day-one	applied-llms	section "3.3.2 Build evals and kickstart a data flywheel"	in the cited section	2026-11-28
+applied.hallucination-guardrails	applied-llms	section "1.4.8 Hallucinations are a stubborn problem"	in the cited section	2026-11-28
+applied.pin-models	applied-llms	section "2.2.3 Version and pin your models"	in the cited section	2026-11-28
+applied.retrieval-baseline	applied-llms	section "1.2.2 Don't forget keyword search"	in the cited section	2026-11-28
+applied.look-at-the-data	applied-llms	section "2.1.2 Look at samples of LLM inputs and outputs every day"	in the cited section	2026-11-28
+applied.hitl-and-risk	applied-llms	section "2.3.4 Calibrate your risk tolerance based on the use case"	in the cited section	2026-11-28
+applied.buy-generic-llm-features	applied-llms	section "3.2.4 Don't Build LLM Features You Can Buy"	in the cited section	2026-11-28
+applied.api-or-self-host	applied-llms	section "3.1.3 Start with inference APIs, but don't be afraid of self-hosting"	in the cited section	2026-11-28
+awsai.handoff-with-context	aws-genai-lens	p. 43	on page	2026-11-28
+awsai.agent-runtime-limits	aws-genai-lens	p. 227	on page	2026-11-28
+awsai.derived-data	aws-genai-lens	p. 36	on page	2026-11-28
+awsai.platform-split	aws-genai-lens	p. 37	on page	2026-11-28
+awsai.guardrail-scope	aws-genai-lens	p. 222	on page	2026-11-28
+awsai.combined-access	aws-genai-lens	p. 56	on page	2026-11-28
+awsai.memory-contamination	aws-genai-lens	p. 57	on page	2026-11-28
+awsai.chunk-and-embed	aws-genai-lens	p. 56	on page	2026-11-28
+azai.gateway-costs-and-risks	azure-ai-gateway	section "Considerations"	in the saved copy	2026-11-28
+azai.chargeback-and-quota	azure-ai-gateway	section "Cost optimization challenges"	in the cited section	2026-11-28
+azai.conversation-ownership	azure-ai-baseline-chat	section "Conversation isolation"	in the cited section	2026-11-28
+azai.chat-state-and-recovery	azure-ai-baseline-chat	section "Disaster recovery"	in the cited section	2026-11-28
+azai.agents-as-code	azure-ai-baseline-chat	section "Agent versioning and life cycle"	in the cited section	2026-11-28
+azai.agent-permission-boundaries	azure-ai-baseline-chat	section "Single-agent or multiagent orchestration"	in the cited section	2026-11-28
+azai.private-model-traffic	azure-ai-baseline-chat	section "Identity and access management"	in the cited section	2026-11-28
+bl.avoid-fallback	bl-fallback	section "Introduction"	in the cited section	2026-11-28
+bl.static-stability	bl-static-stability	section "Introduction"	in the cited section	2026-11-28
+bl.shuffle-sharding	bl-shuffle-sharding	section "Amazon Route 53 and shuffle sharding"	in the cited section	2026-11-28
+bl.cache-modes	bl-caching	section "Amazon best practices and considerations"	in the cited section	2026-11-28
+bl.queue-backlog	bl-queue-backlogs	section "Introduction"	in the saved copy	2026-11-28
+bl.rollback-safety	bl-rollback-safety	section "Conclusion"	in the cited section	2026-11-28
+bl.quota-experience	bl-fairness	section "Conclusion"	in the cited section	2026-11-28
+bl.constant-work	bl-constant-work	whole document	in the saved copy	2026-11-28
+bsrs.who-would-attack	bsrs	p. 21	on page	2026-11-28
+bsrs.hold-sensitive-data	bsrs	p. 51	on page	2026-11-28
+bsrs.smallest-trusted-core	bsrs	p. 107	on page	2026-11-28
+bsrs.damage-by-access	bsrs	p. 25	on page	2026-11-28
+bsrs.blast-radius	bsrs	p. 160	on page	2026-11-28
+bsrs.degrade-order	bsrs	p. 152	on page	2026-11-28
+bsrs.dependency-down	bsrs	p. 171	on page	2026-11-28
+bsrs.fail-open-or-closed	bsrs	p. 159	on page	2026-11-28
+bsrs.shared-enforcement-framework	bsrs	p. 112	on page	2026-11-28
+bsrs.defer-or-build-in	bsrs	p. 58	on page	2026-11-28
+bsrs.restore-from-loss	bsrs	p. 208	on page	2026-11-28
+bsrs.narrow-admin-paths	bsrs	p. 65	on page	2026-11-28
+bsrs.cheapest-overload	bsrs	p. 220	on page	2026-11-28
+bsrs.emergency-change-speed	bsrs	p. 187	on page	2026-11-28
+bsrs.responder-access	bsrs	p. 211	on page	2026-11-28
+bsrs.patch-readiness	bsrs	p. 124	on page	2026-11-28
+bsrs.front-layer	bsrs	p. 127	on page	2026-11-28
+bsrs.deploy-what-was-reviewed	bsrs	p. 309	on page	2026-11-28
+bsrs.provenance-policies	bsrs	p. 329	on page	2026-11-28
+bsrs.investigation-logging	bsrs	p. 357	on page	2026-11-28
+bsrs.disaster-readiness	bsrs	p. 366	on page	2026-11-28
+bsrs.recover-from-compromise	bsrs	p. 424	on page	2026-11-28
+cleanarch.team-count	cleanarch	p. 143	on page	2026-11-28
+cleanarch.separate-running-pieces	cleanarch	p. 159	on page	2026-11-28
+cleanarch.boundary-investment	cleanarch	p. 217	on page	2026-11-28
+cleanarch.rules-without-software	cleanarch	p. 186	on page	2026-11-28
+cleanarch.storage-behind-interface	cleanarch	p. 260	on page	2026-11-28
+cleanarch.delivery-channel	cleanarch	p. 264	on page	2026-11-28
+cleanarch.cross-cutting-features	cleanarch	p. 228	on page	2026-11-28
+cleanarch.framework-marriage	cleanarch	p. 266	on page	2026-11-28
+cleanarch.external-calls	cleanarch	p. 179	on page	2026-11-28
+cleanarch.first-slice-in-memory	cleanarch	p. 165	on page	2026-11-28
+cleanarch.test-entry-point	cleanarch	p. 235	on page	2026-11-28
+cleanarch.data-shapes-across-boundaries	cleanarch	p. 256	on page	2026-11-28
+cleanarch.slice-by-use-case	cleanarch	p. 157	on page	2026-11-28
+cleanarch.structure-enforcement	cleanarch	p. 284	on page	2026-11-28
+ddd.smart-ui-or-domain-layer	ddd	p. 79	on page	2026-11-28
+ddd.core-domain	ddd	p. 351	on page	2026-11-28
+ddd.one-meaning-per-term	ddd	p. 299	on page	2026-11-28
+ddd.how-many-models	ddd	p. 339	on page	2026-11-28
+ddd.consistency-boundaries	ddd	p. 120	on page	2026-11-28
+ddd.integrate-at-all	ddd	p. 327	on page	2026-11-28
+ddd.adopt-or-translate	ddd	p. 338	on page	2026-11-28
+ddd.legacy-replacement	ddd	p. 322	on page	2026-11-28
+ddd.first-slice-hits-core	ddd	p. 360	on page	2026-11-28
+ddd.upstream-will-serve-us	ddd	p. 319	on page	2026-11-28
+ddd.generic-parts-sourcing	ddd	p. 356	on page	2026-11-28
+ddd.many-consumers-interface	ddd	p. 329	on page	2026-11-28
+ddd.shared-language	ddd	p. 48	on page	2026-11-28
+ddd.framework-fit	ddd	p. 77	on page	2026-11-28
+ddd.upfront-structure	ddd	p. 386	on page	2026-11-28
+ddd.modelers-write-code	ddd	p. 69	on page	2026-11-28
+ddd.same-thing-over-time	ddd	p. 93	on page	2026-11-28
+ddd.business-activity-or-plumbing	ddd	p. 104	on page	2026-11-28
+ddd.modules-by-concept	ddd	p. 108	on page	2026-11-28
+ddd.stored-data-breaks-rules	ddd	p. 133	on page	2026-11-28
+ddd.direct-lookup-roots	ddd	p. 138	on page	2026-11-28
+ddd.database-role	ddd	p. 144	on page	2026-11-28
+ddd.domain-literature	ddd	p. 199	on page	2026-11-28
+ddd.rule-as-object	ddd	p. 206	on page	2026-11-28
+ddd.layers-by-rate-of-change	ddd	p. 391	on page	2026-11-28
+ddd.user-configurable-rules	ddd	p. 406	on page	2026-11-28
+ddd.plugin-framework-timing	ddd	p. 410	on page	2026-11-28
+ddia.one-machine-or-many	ddia	p. 311	on page	2026-11-28
+ddia.load-shape	ddia	p. 12	on page	2026-11-28
+ddia.data-relationships	ddia	p. 39	on page	2026-11-28
+ddia.prevent-or-apologize	ddia	p. 527	on page	2026-11-28
+ddia.source-of-truth	ddia	p. 453	on page	2026-11-28
+ddia.retry-twice	ddia	p. 517	on page	2026-11-28
+ddia.lose-recent-writes	ddia	p. 155	on page	2026-11-28
+ddia.multi-record-changes	ddia	p. 231	on page	2026-11-28
+ddia.check-then-write-race	ddia	p. 247	on page	2026-11-28
+ddia.response-time-target	ddia	p. 15	on page	2026-11-28
+ddia.stale-reads	ddia	p. 167	on page	2026-11-28
+ddia.offline-or-multi-region-writes	ddia	p. 170	on page	2026-11-28
+ddia.history-or-current-state	ddia	p. 461	on page	2026-11-28
+ddia.personal-data	ddia	p. 541	on page	2026-11-28
+ddia.stale-owner	ddia	p. 303	on page	2026-11-28
+ddia.storage-engine-choice	ddia	p. 83	on page	2026-11-28
+ddia.index-design	ddia	p. 87	on page	2026-11-28
+ddia.in-memory-data	ddia	p. 89	on page	2026-11-28
+ddia.oltp-vs-analytics	ddia	p. 92	on page	2026-11-28
+ddia.compatibility-both-ways	ddia	p. 130	on page	2026-11-28
+ddia.encoding-format	ddia	p. 114	on page	2026-11-28
+ddia.remote-calls	ddia	p. 135	on page	2026-11-28
+ddia.batch-job-design	ddia	p. 414	on page	2026-11-28
+ddia.raw-data-first	ddia	p. 416	on page	2026-11-28
+ddia.partition-scheme	ddia	p. 206	on page	2026-11-28
+ddia.rebalancing	ddia	p. 214	on page	2026-11-28
+ddia.lost-updates	ddia	p. 244	on page	2026-11-28
+ddia.isolation-level	ddia	p. 242	on page	2026-11-28
+ddia.failure-detection-timeouts	ddia	p. 282	on page	2026-11-28
+ddia.clocks	ddia	p. 291	on page	2026-11-28
+ddia.linearizability-needs	ddia	p. 338	on page	2026-11-28
+ddia.distributed-transactions	ddia	p. 363	on page	2026-11-28
+ddia.queue-or-log	ddia	p. 446	on page	2026-11-28
+ddia.event-time	ddia	p. 469	on page	2026-11-28
+dora.ai-adoption-delivery	dora-2024	p. 40	on page	2026-11-28
+dora.internal-platform	dora-2024	p. 49	on page	2026-11-28
+dora.cloud-flexibility	dora-2024	p. 75	on page	2026-11-28
+genai.model-gateway	genai-platform	section "Step 3. Add Model Router and Gateway"	in the saved copy	2026-11-28
+genai.router	genai-platform	section "Router"	in the cited section	2026-11-28
+genai.pii-before-external-api	genai-platform	section "Leaking private information to external APIs"	in the cited section	2026-11-28
+genai.guardrails-vs-streaming	genai-platform	section "Guardrail tradeoffs"	in the cited section	2026-11-28
+genai.cache-layers	genai-platform	section "Semantic cache"	in the cited section	2026-11-28
+goos.thinnest-end-to-end-slice	goos	p. 32	on page	2026-11-28
+goos.check-from-outside	goos	p. 8	on page	2026-11-28
+goos.real-outside-service	goos	p. 88	on page	2026-11-28
+goos.self-scheduled-work	goos	p. 33	on page	2026-11-28
+goos.slice-order	goos	p. 79	on page	2026-11-28
+pragprog.one-change-one-module	pragprog	p. 38	on page	2026-11-28
+pragprog.reversible-choices	pragprog	p. 45	on page	2026-11-28
+pragprog.keep-or-throw-away	pragprog	p. 52	on page	2026-11-28
+pragprog.need-versus-policy	pragprog	p. 203	on page	2026-11-28
+pragprog.abstract-the-convention	pragprog	p. 209	on page	2026-11-28
+pragprog.how-much-spec	pragprog	p. 219	on page	2026-11-28
+pragprog.test-the-risky-parts-cheaply	pragprog	p. 54	on page	2026-11-28
+pragprog.watch-the-real-work	pragprog	p. 204	on page	2026-11-28
+pragprog.rough-numbers-first	pragprog	p. 64	on page	2026-11-28
+pragprog.one-word-one-meaning	pragprog	p. 210	on page	2026-11-28
+gpu.two-latency-targets	gpu-mooncake	p. 1	on page	2026-11-28
+gpu.overload-admission	gpu-mooncake	p. 12	on page	2026-11-28
+gpu.count-tokens-not-requests	gpu-deepseek	section "Achieving Optimal Load Balancing"	in the cited section	2026-11-28
+gpu.conversation-state-reuse	gpu-mooncake	p. 2	on page	2026-11-28
+gpu.memory-per-conversation	gpu-mooncake	p. 9	on page	2026-11-28
+gpu.capacity-over-the-day	gpu-deepseek	section "Statistics of DeepSeek's Online Service"	in the cited section	2026-11-28
+gpu.provider-limits	prov-openai-rate-limits	section "How do these rate limits work?"	in the cited section	2026-11-28
+gpu.prompt-caching	prov-openai-prompt-caching	section "How to optimize prompt caching"	in the cited section	2026-11-28
+gpu.defer-to-batch	prov-openai-batch	section "Overview"	in the cited section	2026-11-28
+gpu.cap-reply-length	aws-genai-lens	p. 218	on page	2026-11-28
+gpu.continuous-batching	gpu-orca	p. 2	on page	2026-11-28
+gpu.memory-reservation	gpu-vllm	p. 2	on page	2026-11-28
+ir.test-collection	ir	p. 152	on page	2026-11-28
+ir.which-metric	ir	p. 169	on page	2026-11-28
+ir.ab-test-ranking	ir	p. 170	on page	2026-11-28
+ir.clicks-are-relative	ir-joachims-2005	p. 1	on page	2026-11-28
+ir.model-relevance-labels	ir-thomas-2024	p. 9	on page	2026-11-28
+llm.simplest-that-works	llm-anthropic-agents	section "When (and when not) to use agents"	in the cited section	2026-11-28
+llm.tool-permissions	llm-owasp-06	section "Prevention and Mitigation Strategies"	in the saved copy	2026-11-28
+llm.output-untrusted	llm-owasp-05	section "Description"	in the cited section	2026-11-28
+llm.system-prompt-not-control	llm-owasp-07	section "Description"	in the cited section	2026-11-28
+llm.retrieval-permissions	llm-owasp-08	section "Prevention and Mitigation Strategies"	in the saved copy	2026-11-28
+llm.unbounded-consumption	llm-owasp-10	section "Description"	in the cited section	2026-11-28
+llm.agent-tool-design	llm-anthropic-agents	section "Appendix 2: Prompt engineering your tools"	in the cited section	2026-11-28
+localfirst.primary-copy	local-first	p. 166	on page	2026-11-28
+localfirst.who-writes-the-merge	local-first	p. 166	on page	2026-11-28
+localfirst.conflict-investment	local-first	p. 172	on page	2026-11-28
+localfirst.history-growth	local-first	p. 172	on page	2026-11-28
+localfirst.offline-by-default	local-first	p. 174	on page	2026-11-28
+localfirst.revoking-device-copies	local-first	p. 174	on page	2026-11-28
+accelerate.team-changes-alone	accelerate	p. 89	on page	2026-11-28
+accelerate.release-independently	accelerate	p. 89	on page	2026-11-28
+accelerate.test-in-isolation	accelerate	p. 89	on page	2026-11-28
+accelerate.core-built-in-house	accelerate	p. 88	on page	2026-11-28
+accelerate.config-from-version-control	accelerate	p. 81	on page	2026-11-28
+accelerate.team-tool-choice	accelerate	p. 94	on page	2026-11-28
+mmm.few-minds-own-the-concepts	mmm	p. 44	on page	2026-11-28
+mmm.leave-out-misfit-features	mmm	p. 46	on page	2026-11-28
+mmm.plan-to-throw-one-away	mmm	p. 116	on page	2026-11-28
+mmm.second-system	mmm	p. 55	on page	2026-11-28
+mmm.cost-of-later-fixes	mmm	p. 122	on page	2026-11-28
+microservices.one-program-or-many	microservices	p. 1	on page	2026-11-28
+microservices.split-by-nouns-and-verbs	microservices	p. 4	on page	2026-11-28
+microservices.queries-within-one-area	microservices	p. 6	on page	2026-11-28
+microservices.granularity-by-teams	microservices	p. 5	on page	2026-11-28
+accelerate.change-approval	accelerate	p. 105	on page	2026-11-28
+accelerate.branch-lifetime	accelerate	p. 83	on page	2026-11-28
+accelerate.delivery-metrics	accelerate	p. 48	on page	2026-11-28
+accelerate.always-deployable	accelerate	p. 122	on page	2026-11-28
+accelerate.who-writes-tests	accelerate	p. 81	runs onto next	2026-11-28
+microservices.error-contract	microservices	p. 40	on page	2026-11-28
+microservices.service-discovery	microservices	p. 74	on page	2026-11-28
+microservices.trace-every-request	microservices	p. 135	on page	2026-11-28
+microservices.api-change-policy	microservices	p. 120	on page	2026-11-28
+microservices.consumer-access	microservices	p. 130	on page	2026-11-28
+microservices.language-count	microservices	p. 166	on page	2026-11-28
+microservices.patches-welcome	microservices	p. 169	on page	2026-11-28
+releaseit.slow-or-silent-dependency	releaseit	p. 46	on page	2026-11-28
+releaseit.answer-now-or-later	releaseit	p. 143	on page	2026-11-28
+releaseit.business-rules-when-dependency-down	releaseit	p. 117	on page	2026-11-28
+releaseit.downtime-cost-vs-nines	releaseit	p. 230	on page	2026-11-28
+releaseit.dependency-uptime-ceiling	releaseit	p. 103	on page	2026-11-28
+releaseit.many-callers-one-target	releaseit	p. 92	on page	2026-11-28
+releaseit.protect-critical-callers	releaseit	p. 119	on page	2026-11-28
+releaseit.what-piles-up	releaseit	p. 124	on page	2026-11-28
+releaseit.define-working-per-feature	releaseit	p. 231	on page	2026-11-28
+releaseit.behaviour-when-overloaded	releaseit	p. 100	on page	2026-11-28
+releaseit.business-made-traffic-spikes	releaseit	p. 88	on page	2026-11-28
+releaseit.per-visitor-server-state	releaseit	p. 155	confirmed by eye (a pull-quote both PDF extractions scramble)	2026-11-28
+releaseit.cap-every-list	releaseit	p. 108	on page	2026-11-28
+releaseit.test-against-misbehaving-systems	releaseit	p. 136	on page	2026-11-28
+releaseit.run-without-hands	releaseit	p. 240	on page	2026-11-28
+saas.silo-pool-bridge	aws-isolation	p. 12	on page	2026-11-28
+saas.isolation-not-auth	aws-isolation	p. 2	on page	2026-11-28
+saas.noisy-neighbour	azure-noisy-neighbor	section "Considerations"	in the cited section	2026-11-28
+saas.control-plane	aws-fundamentals	p. 12	on page	2026-11-28
+saas.one-version-for-all	aws-fundamentals	p. 17	on page	2026-11-28
+saas.tenant-lifecycle	azure-tenant-lifecycle	section "Coordinate subscription and tenant states"	in the cited section	2026-11-28
+saas.what-is-a-tenant	azure-tenancy-models	section "Define a tenant"	in the cited section	2026-11-28
+sdi.scale-and-growth	sdi	p. 43	on page	2026-11-28
+sdi.must-work-actions	sdi	p. 43	on page	2026-11-28
+sdi.relational-or-not	sdi	p. 8	on page	2026-11-28
+sdi.read-write-ratio	sdi	p. 12	on page	2026-11-28
+sdi.downtime-budget	sdi	p. 9	on page	2026-11-28
+sdi.where-session-lives	sdi	p. 20	on page	2026-11-28
+sdi.slow-work	sdi	p. 25	on page	2026-11-28
+sdi.peak-load-and-storage	sdi	p. 44	on page	2026-11-28
+sdi.outgrow-one-database	sdi	p. 28	on page	2026-11-28
+sdi.how-stale	sdi	p. 15	on page	2026-11-28
+sdi.static-files-far-users	sdi	p. 18	on page	2026-11-28
+sdi.lose-a-data-center	sdi	p. 24	on page	2026-11-28
+sdi.health-numbers	sdi	p. 26	on page	2026-11-28
+sdi.rate-limit-algorithm	sdi	p. 59	on page	2026-11-28
+sdi.rate-limit-distributed	sdi	p. 66	on page	2026-11-28
+sdi.consistent-hashing	sdi	p. 74	on page	2026-11-28
+sdi.cap-choice	sdi	p. 91	on page	2026-11-28
+sdi.quorum-tuning	sdi	p. 95	on page	2026-11-28
+sdi.replica-conflicts-and-failures	sdi	p. 99	on page	2026-11-28
+sdi.unique-ids	sdi	p. 110	on page	2026-11-28
+sdi.short-codes	sdi	p. 122	on page	2026-11-28
+sdi.fetch-from-many-hosts	sdi	p. 141	on page	2026-11-28
+sdi.crawler-robustness	sdi	p. 137	on page	2026-11-28
+sdi.notification-pipeline	sdi	p. 160	on page	2026-11-28
+sdi.fanout	sdi	p. 172	on page	2026-11-28
+sdi.server-push	sdi	p. 182	on page	2026-11-28
+sdi.message-storage-and-sync	sdi	p. 187	on page	2026-11-28
+sdi.precompute-top-k	sdi	p. 209	on page	2026-11-28
+sdi.upload-pipeline	sdi	p. 223	on page	2026-11-28
+sdi.cdn-cost	sdi	p. 239	runs onto next	2026-11-28
+sdi.file-sync	sdi	p. 255	on page	2026-11-28
+sre.reliability-target-number	sre	p. 19	on page	2026-11-28
+sre.data-age-limit	sre	p. 251	on page	2026-11-28
+sre.concrete-sizing	sre	p. 246	on page	2026-11-28
+sre.peak-load	sre	p. 231	on page	2026-11-28
+sre.dependency-reliability	sre	p. 40	on page	2026-11-28
+sre.site-loss	sre	p. 258	on page	2026-11-28
+sre.late-vs-wrong-data	sre	p. 284	on page	2026-11-28
+sre.critical-user-tasks	sre	p. 39	on page	2026-11-28
+sre.component-kind-measures	sre	p. 24	on page	2026-11-28
+sre.request-classes	sre	p. 39	on page	2026-11-28
+sre.retry-behavior	sre	p. 233	on page	2026-11-28
+sre.load-controls-interact	sre	p. 242	on page	2026-11-28
+sre.where-success-measured	sre	p. 21	on page	2026-11-28
+sre.low-traffic	sre	p. 86	on page	2026-11-28
+sre.cold-start-cycles	sre	p. 136	on page	2026-11-28
+sre.canary-before-full-rollout	sre	p. 338	on page	2026-11-28
+sre.canary-size-and-duration	sre	p. 344	on page	2026-11-28
+sre.canary-metrics	sre	p. 345	on page	2026-11-28
+sre.canary-compare-populations	sre	p. 347	on page	2026-11-28
+sre.canary-isolation	sre	p. 348	on page	2026-11-28
+sre.separate-change-rates	sre	p. 337	on page	2026-11-28
+sre.test-with-copies	sre	p. 351	on page	2026-11-28
+sre.config-fewer-questions	sre	p. 306	on page	2026-11-28
+sre.config-defaults	sre	p. 307	on page	2026-11-28
+sre.config-code-and-data	sre	p. 309	on page	2026-11-28
+sre.config-validate-before-commit	sre	p. 311	on page	2026-11-28
+sre.config-ownership-history	sre	p. 312	on page	2026-11-28
+sre.config-safe-change	sre	p. 313	on page	2026-11-28
+sre.declare-incidents-early	sre	p. 180	on page	2026-11-28
+sre.incident-roles	sre	p. 177	on page	2026-11-28
+sre.mitigate-first	sre	p. 185	on page	2026-11-28
+sre.incident-communication	sre	p. 192	on page	2026-11-28
+sre.incident-drills	sre	p. 193	on page	2026-11-28
+sre.rollouts-when-people-are-there	sre	p. 180	on page	2026-11-28
+sre.postmortem-content	sre	p. 200	on page	2026-11-28
+sre.postmortem-action-items	sre	p. 201	on page	2026-11-28
+sre.blameless-postmortems	sre	p. 201	on page	2026-11-28
+sre.share-postmortems	sre	p. 202	on page	2026-11-28
+sre.repeating-incidents	sre	p. 219	on page	2026-11-28
+sre.empty-means-everything	sre	p. 196	on page	2026-11-28
+sre.pager-budget	sre	p. 163	on page	2026-11-28
+sre.new-alerts	sre	p. 163	on page	2026-11-28
+sre.pager-load-sources	sre	p. 162	on page	2026-11-28
+sre.fix-the-class	sre	p. 164	on page	2026-11-28
+sre.page-data	sre	p. 166	on page	2026-11-28
+sre.playbooks	sre	p. 152	on page	2026-11-28
+sre.on-call-ownership	sre	p. 172	on page	2026-11-28
+sre.monitoring-system-needs	sre	p. 62	on page	2026-11-28
+sre.metrics-or-logs	sre	p. 65	on page	2026-11-28
+sre.monitoring-as-a-system	sre	p. 67	on page	2026-11-28
+sre.metrics-with-purpose	sre	p. 72	on page	2026-11-28
+sre.operational-overload-signs	sre	p. 365	on page	2026-11-28
+sre.backlog-triage	sre	p. 359	on page	2026-11-28
+sre.overload-recovery	sre	p. 365	on page	2026-11-28
+sre.identify-measure-toil	sre	p. 96	on page	2026-11-28
+sre.reduce-toil-strategies	sre	p. 101	on page	2026-11-28
+sre.uniformity	sre	p. 103	on page	2026-11-28
+sre.safe-automation	sre	p. 104	on page	2026-11-28
+sre.automation-pragmatics	sre	p. 119	on page	2026-11-28
+sre.burn-rate-alerting	sre	p. 85	on page	2026-11-28
+sre.reliability-incentives	sre	p. 9	on page	2026-11-28

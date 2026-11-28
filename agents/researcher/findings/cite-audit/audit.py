@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """R-019 / T-009: is each card's evidence quote on the page `lookup.py page` opens?
-Usage: audit.py TEXT_CACHE_DIR   (book texts are extracted there on first run)"""
+Usage: audit.py TEXT_CACHE_DIR [RECORD.tsv]   (book texts are extracted there on first run;
+with RECORD.tsv, also write one row per card: where its quote was found, E-028)"""
 import importlib.util, pathlib, re, subprocess, sys
 from collections import Counter
 
@@ -36,7 +37,8 @@ def classify(q, P, i):
     if hits: return "elsewhere", hits[0]
     return "not found", None
 
-texts, tally, rows = {}, Counter(), []
+BY_EYE = {"releaseit.per-visitor-server-state": "confirmed by eye (a pull-quote both PDF extractions scramble)"}
+texts, tally, rows, rec = {}, Counter(), [], []
 for cid, block in lk.cards().items():
     book = cid.split(".")[0]
     src = re.search(r"^- source: .*?\"\)?, (?:pdf )?pp?\. (\d+)", block, re.M)
@@ -47,9 +49,15 @@ for cid, block in lk.cards().items():
     if doc:  # web source (checked before the id prefix: ir.* has book and paper cards) saved in the skill's sources/ folder
         rel, off = lk.WEB[doc.group(1)]; f = SKILL / "sources" / rel
         if off is None:
-            kind = "on page" if norm(ev.group(1)) in norm(f.read_text()) else "not found"
+            text, q = f.read_text(), norm(ev.group(1))
+            kind = "on page" if q in norm(text) else "not found"
             tally[kind] += 1
             if kind != "on page": rows.append(f"{cid}: {kind} in {rel}")
+            sec = re.search(r'^- source: .*?section "([^"]+)"', block, re.M)
+            in_sec = bool(sec) and any(q in norm(x) for x in re.split(r"\n(?=## )", text)
+                                       if norm(sec.group(1)) and norm(sec.group(1)) in norm(x.split("\n", 1)[0]))
+            rec.append((cid, doc.group(1), f'section "{sec.group(1)}"' if sec else "whole document",
+                        "in the cited section" if in_sec else ("in the saved copy" if kind == "on page" else "not found")))
             continue
         key = doc.group(1)
         if key not in texts:
@@ -61,6 +69,7 @@ for cid, block in lk.cards().items():
         P, cited = texts[key], int(src.group(1)); i = cited + off - 1
         kind, j = classify(norm(ev.group(1)), P, i); tally[kind] += 1
         if kind not in ("on page", "runs onto next"): rows.append(f"{cid}: cited {cited} -> {kind}")
+        rec.append((cid, key, f"p. {cited}", kind))
         continue
     if book not in texts: texts[book] = pages(book)
     P, cited = texts[book], int(ev.group(2) or src.group(1))  # a page after the quote is the quote's own
@@ -71,9 +80,18 @@ for cid, block in lk.cards().items():
                              capture_output=True, text=True).stdout
         if norm(ev.group(1)) in norm(raw): kind = "on page (plain text)"
     tally[kind] += 1
+    rec.append((cid, book, f"p. {cited}", BY_EYE.get(cid, kind) if kind == "not found" else kind))
     if kind not in ("on page", "runs onto next", "on page (plain text)"):
         true_cited = None if j is None else j + 1 - offset(book, j + 1 - offset(book, cited))
         rows.append(f"{cid}: cited {cited} (pdf {i+1}) -> {kind}" + ("" if j is None else f" pdf {j+1}, i.e. cite {true_cited}"))
 print("\n".join(rows)); print()
 for k, v in tally.most_common(): print(f"{k}: {v}")
 print("cards:", sum(tally.values()))
+if len(sys.argv) > 2:  # E-028: ship the check results with the skill
+    import datetime
+    out = [f"# Written by agents/researcher/findings/cite-audit/audit.py on {datetime.date.today()}: for each card, where its evidence quote",
+           "# was found when checked against the cited source. Books and web copies are not shipped; this record is.",
+           "card\tsource\tcited\tresult\tchecked"]
+    out += [f"{c}\t{k}\t{p}\t{r}\t{datetime.date.today()}" for c, k, p, r in rec]
+    pathlib.Path(sys.argv[2]).write_text("\n".join(out) + "\n")
+    print("record:", len(rec), "rows ->", sys.argv[2])
