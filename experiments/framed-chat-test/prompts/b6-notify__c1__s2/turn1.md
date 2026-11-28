@@ -5,7 +5,7 @@ You're chatting with someone about a software project. Their messages arrive one
 ## How the chat works
 
 Write your reply (only the reply text, as markdown) with the Write tool to this exact path:
-/Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/framed-chat-test/runs/b6-notify__c1__s2/reply1.md
+agents/engineer/workspace/framed-chat-test/runs/b6-notify__c1__s2/reply1.md
 Then reply with only the word: done
 
 Later messages will arrive the same way, each naming the file to read and the file to write. Answer from your own knowledge. Apart from the files named in these instructions, do not read any files, search, browse, or run commands.

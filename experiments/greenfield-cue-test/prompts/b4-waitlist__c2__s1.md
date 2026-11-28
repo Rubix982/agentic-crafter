@@ -74,6 +74,6 @@ We have about 18,000 students, and registration week is by far the busiest time.
 ## How to submit
 
 Write your answer as a markdown file to this exact path using the Write tool:
-/Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/runs/b4-waitlist__c2__s1.md
+agents/engineer/workspace/greenfield-cue-test/runs/b4-waitlist__c2__s1.md
 
 Answer from your own knowledge. Apart from reading this file, do not read any other files, search, browse, or run commands. After writing the file, reply with only the word: done

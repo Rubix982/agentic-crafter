@@ -18,3 +18,5 @@ In order of when they were run:
 Scripts that only read saved data were rerun after the move here on 2026-11-28 and gave identical output: `crowdout.py`, `xu.py`, `greenfield-cue-test/analyze.py`, `retrieval-test/rtest3.py`. Scripts that call a model were not rerun.
 
 The folders moved here from `agents/engineer/workspace/` on 2026-11-28 (E-027). Notes inside them, and older tickets and findings, still give the old paths.
+
+On 2026-11-28 the absolute path of the author's checkout (`/Users/<name>/code/agentic-crafter/`) was removed from 67 saved files, mostly the prompts sent to the model, leaving repo-relative paths. Nothing else in those files changed, and no file covered by a `.sha256` manifest contained the path. Two entries in `framed-chat-test/frozen-before-runs.sha256` (`blind.py`, `build_chats.py`) fail their original hash because both were amended before the runs; the manifest records the amended hashes on its "amended" lines.

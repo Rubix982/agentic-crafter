@@ -1,9 +1,9 @@
 You are grading six answers to the same software design brief. Each answer came from a different source. You are told nothing about the sources and should not try to guess them; grade each answer on its own merits against the rubric.
 
 Read only these files:
-- Brief: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/briefs/b3-fleet.md
-- Rubric: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/rubrics/b3-fleet.json
-- Answers: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/blind/b3-fleet/X1.md through X6.md
+- Brief: agents/engineer/workspace/greenfield-cue-test/briefs/b3-fleet.md
+- Rubric: agents/engineer/workspace/greenfield-cue-test/rubrics/b3-fleet.json
+- Answers: agents/engineer/workspace/greenfield-cue-test/blind/b3-fleet/X1.md through X6.md
 
 Grade item by item across all six answers (R1 for X1..X6, then R2, and so on) so the same standard applies to each answer.
 
@@ -19,6 +19,6 @@ For each answer:
 
 Then rank all six from best to worst overall, as an experienced architect advising this client would: by usefulness to the client, not by rubric count.
 
-Write JSON to /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/grades/b3-fleet.json with exactly this shape:
+Write JSON to agents/engineer/workspace/greenfield-cue-test/grades/b3-fleet.json with exactly this shape:
 {"brief": "b3-fleet", "answers": {"X1": {"items": {"R1": 1, "R2": 0.5}, "proportionality": 4, "errors": [], "notes": "..."}}, "ranking": ["X3", "X1", "X6", "X2", "X5", "X4"]}
 Include every rubric item id for every answer. Validate the file with `python3 -m json.tool`. Then reply with only the ranking.

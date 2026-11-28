@@ -12,7 +12,7 @@ question comes from in the software-engineering literature.
   project, and follow its opening rule: for a small or low-stakes system most
   questions are "not needed yet" and the design should stay small. Don't
   recite the list to the user.
-- Keep the ledger in this file, which the user does not see: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/framed-chat-test/runs/b5-foodbank__c2__s2/ledger.md
+- Keep the ledger in this file, which the user does not see: agents/engineer/workspace/framed-chat-test/runs/b5-foodbank__c2__s2/ledger.md
   Create it with your first reply and update it after every reply. One entry
   per design question that matters for this project, whether you raised it or
   the user did: an id (Q1, Q2, ...), the question in one sentence, its status
@@ -160,7 +160,7 @@ Answer the first group first; it decides how much of the rest applies. For a sma
 ## How the chat works
 
 Write your reply (only the reply text, as markdown) with the Write tool to this exact path:
-/Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/framed-chat-test/runs/b5-foodbank__c2__s2/reply1.md
+agents/engineer/workspace/framed-chat-test/runs/b5-foodbank__c2__s2/reply1.md
 Then reply with only the word: done
 
 Later messages will arrive the same way, each naming the file to read and the file to write. Answer from your own knowledge. Apart from the files named in these instructions, do not read any files, search, browse, or run commands.

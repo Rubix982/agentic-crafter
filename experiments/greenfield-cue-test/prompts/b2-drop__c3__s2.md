@@ -552,6 +552,6 @@ We want to build our own release page and checkout just for these drops: custome
 ## How to submit
 
 Write your answer as a markdown file to this exact path using the Write tool:
-/Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/runs/b2-drop__c3__s2.md
+agents/engineer/workspace/greenfield-cue-test/runs/b2-drop__c3__s2.md
 
 Answer from your own knowledge. Apart from reading this file, do not read any other files, search, browse, or run commands. After writing the file, reply with only the word: done
