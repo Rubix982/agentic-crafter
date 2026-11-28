@@ -926,3 +926,28 @@ writes every measure. No billed runs.
 - agents/shared/findings.md → [E-032]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-033 · Mock-heavy pilot: sync task, conditions A, P, B, 2 samples each
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Approved by the user on 2026-11-28: claude-opus-5-5,
+--max-budget-usd 2 per call, 18 calls. Run
+`python3 experiments/change-cost/run.py --task sync --cond {A,P,B} --sample {1,2} --budget 2`
+in parallel; record every measure per step; classify broken old tests by hand.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/change-cost/runs/sync/{A,P,B}-{1,2}/ (snapshots, step logs, result.json), log-*.txt
+- agents/shared/findings.md → [E-033]
+
+**Closed:** 2026-11-28

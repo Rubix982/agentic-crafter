@@ -1117,3 +1117,26 @@ A three-step order-sync task whose tests must fake a paginated API, a store and 
 - Before any spend, a scoring flaw was found and fixed: tests that cannot import against the reference would have counted every bug as caught.
 
 Confidence: high for the harness behaviour; no model has run this task yet.
+
+## [E-033] Finding: on a mock-heavy task Opus writes tests that catch every seeded bug; what differs is behaviour beyond the spec and brittleness
+
+_Date: 2026-11-28_
+
+Sync task (three steps), Opus 5.5, plain (A), placebo (P), brain (B), 2 samples each. Total $11.19 ($1.35–2.46 per run).
+
+| Run | Held-out tests | Seeded bugs caught (7/6/7) | Own tests (steps 1–3) | Fail on reference (steps 1–3) | Old tests broken (step 2 / 3) | Change step 2 / 3 | Cost |
+|---|---|---|---|---|---|---|---|
+| A-1 | all pass | 7/6/7 | 18/32/44 | 1/1/1 | 13 / 28 | +41/-11, +56/-14 | $1.84 |
+| A-2 | all pass | 7/6/7 | 17/30/49 | 1/1/1 | 12 / 23 | +31/-7, +38/-14 | $1.35 |
+| P-1 | all pass | 7/6/7 | 23/36/45 | 2/2/2 | 18 / 36 | +39/-13, +70/-30 | $2.14 |
+| P-2 | all pass | 7/6/7 | 19/33/47 | 2/2/2 | 15 / 29 | +45/-16, +56/-18 | $1.73 |
+| B-1 | all pass | 7/6/7 | 15/25/39 | 3/4/7 | 10 / 20 | +44/-21, +74/-34 | $2.46 |
+| B-2 | all pass | 7/6/7 | 20/31/40 | 1/1/1 | 15 / 25 | +24/-10, +28/-10 | $1.68 |
+
+- Ceiling: every run is correct at every step, and every run's own tests catch all 20 seeded bugs. On this task, where the client, store and sleep are passed in, Opus's mock-based tests are thorough; every run wrote hand-made fakes rather than bare mocks.
+- Tests that fail on the reference are tests of behaviour beyond the spec, not errors. All six runs chain SyncFailed to the last TransientError (`raise ... from`) and test it. Handling of malformed orders differs: both placebo runs save an order with no status and test that; B-1 rejects an order with no id before writing its page (the parse-at-the-boundary card's advice) and tests that; plain runs do not test malformed input.
+- Old tests broken by each change, classified: at step 2, almost all are hand-made fakes without the store's new `get` method (68 failures across runs; a legitimate interface change); at step 3, mostly assertions about `upsert` after `upsert_many` became required (legitimate). The avoidable kind, comparing the whole summary dict so that a new key breaks the test, is 5 to 10 per run (A 9 and 10, P 8 and 7, B 7 and 5): no claim at two runs each.
+- Change size varies more within the brain condition (B-2 smallest of all runs, B-1 largest) than between conditions.
+- Implication: neither correctness nor bug-catching separates conditions on tasks where collaborators are injected. The user's concern (complex unit tests) needs harder test situations: patching a library the code calls directly, time and clocks, multi-step flows with partial failure.
+
+Confidence: high for the measurements; no inference about conditions.

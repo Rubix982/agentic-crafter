@@ -78,3 +78,4 @@
 - [E-030] Change-cost benchmark designed and built: pilot task, held-out tests validated against references and mutants, dry run produces every measure; billed pilot awaits approval — experiments/change-cost/, decisions [E-030]
 - [E-031] Change-cost pilot: 4 runs, $3.50, all pass every held-out test; harness works and the brain condition uses the cards; the pricing task has a ceiling, so the full run needs harder, multi-change tasks — findings [E-031]
 - [E-032] Mock-heavy sync task (3 steps, 20 seeded bugs) and tests-as-specification measure built and validated by dry run — experiments/change-cost/, findings [E-032]
+- [E-033] Mock-heavy pilot (6 runs, $11.19): every run correct and every run's tests catch all 20 seeded bugs; variation is in beyond-spec behaviour and brittle whole-dict assertions — findings [E-033]

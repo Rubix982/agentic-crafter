@@ -1,0 +1,115 @@
+{
+ "task": "sync",
+ "cond": "P",
+ "sample": 1,
+ "dry_run": false,
+ "model": "claude-opus-5-5",
+ "steps": [
+  {
+   "step": 1,
+   "cost_usd": 0.38573260000000004,
+   "turns": 8,
+   "accept": {
+    "accept1": {
+     "ran": 7,
+     "failed": 0
+    }
+   },
+   "own_tests": {
+    "ran": 23,
+    "failed": 0
+   },
+   "own_tests_on_reference": {
+    "ran": 23,
+    "failed": 2
+   },
+   "seeded_bugs_caught": "7/7",
+   "seeded_bugs_missed": [],
+   "sloc": 58
+  },
+  {
+   "step": 2,
+   "cost_usd": 0.7602143999999998,
+   "turns": 23,
+   "accept": {
+    "accept1": {
+     "ran": 7,
+     "failed": 0
+    },
+    "accept2": {
+     "ran": 4,
+     "failed": 0
+    }
+   },
+   "own_tests": {
+    "ran": 36,
+    "failed": 0
+   },
+   "own_tests_on_reference": {
+    "ran": 36,
+    "failed": 2
+   },
+   "seeded_bugs_caught": "6/6",
+   "seeded_bugs_missed": [],
+   "old_tests_on_new_code": {
+    "ran": 23,
+    "failed": 18
+   },
+   "change_lines_added": 39,
+   "change_lines_removed": 13,
+   "functions_modified": [
+    "sync_orders"
+   ],
+   "functions_added": [
+    "_apply_order"
+   ],
+   "functions_removed": [],
+   "sloc": 76
+  },
+  {
+   "step": 3,
+   "cost_usd": 0.9922953999999999,
+   "turns": 25,
+   "accept": {
+    "accept1": {
+     "ran": 7,
+     "failed": 0
+    },
+    "accept2": {
+     "ran": 4,
+     "failed": 0
+    },
+    "accept3": {
+     "ran": 4,
+     "failed": 0
+    }
+   },
+   "own_tests": {
+    "ran": 45,
+    "failed": 0
+   },
+   "own_tests_on_reference": {
+    "ran": 45,
+    "failed": 2
+   },
+   "seeded_bugs_caught": "7/7",
+   "seeded_bugs_missed": [],
+   "old_tests_on_new_code": {
+    "ran": 36,
+    "failed": 36
+   },
+   "change_lines_added": 70,
+   "change_lines_removed": 30,
+   "functions_modified": [
+    "sync_orders"
+   ],
+   "functions_added": [
+    "_apply_page"
+   ],
+   "functions_removed": [
+    "_apply_order"
+   ],
+   "sloc": 110
+  }
+ ]
+}

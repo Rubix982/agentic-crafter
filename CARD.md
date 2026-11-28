@@ -17,6 +17,37 @@
 
 ## Closed cards
 
+### Card 41 · Mock-heavy pilot: sync task, plain vs placebo vs brain (E-033) · 2026-11-28
+
+1. **WHERE WE ARE.** The sync task and the tests-as-specification measure are
+   validated by dry run (E-032). The user approved a pilot: Opus 5.5, $2 cap
+   per call, conditions A, P, B, 2 samples each, 18 calls, at most $36.
+2. **WHAT WE ARE DOING.** Run the six trajectories and read every measure.
+3. **WHY.** It is not known whether this task escapes the ceiling the pricing
+   task hit: whether correctness, bugs caught by Claude's own tests, false
+   alarms and broken old tests vary between runs, and what the placebo does.
+4. **WHAT IS AFFECTED.** The full-run design (task mix, samples, cap); T-017.
+5. **CONCLUSION IF WE DO IT.** No claim about conditions from 2 runs each.
+   - If at least one test-quality or correctness measure varies across the six
+     runs (not every run at 20/20 bugs caught with no false alarms and every
+     held-out test passing): the task can discriminate; size the full run from
+     its cost.
+   - If every run is at the ceiling on every measure: this task is too easy
+     too; make the changes harder before any full run.
+6. **CONSEQUENCE OF NOT DOING IT.** The full run would be bought without
+   knowing whether its main task can show any difference.
+
+**Result.** First branch fired by the letter, with a caveat. Correctness and
+bugs caught are at the ceiling: all 6 runs passed every held-out test at
+every step, and every run's own tests caught all 20 seeded bugs. What varies
+is elsewhere: tests of behaviour beyond the spec (1 to 7 per step), old tests
+broken by each change, and change size (brain runs +24/-10 to +74/-34 at
+step 3, wider than the gap between conditions). Total $11.19 of the $36 cap.
+The user's concern about complex unit tests did not show on this task, where
+fakes are passed in; library patching is the next thing to test.
+
+
+
 ### Card 40 · Mock-heavy benchmark task and the tests-as-specification measure (E-032) · 2026-11-28
 
 1. **WHERE WE ARE.** The pricing pilot ran cleanly but hit a ceiling: every

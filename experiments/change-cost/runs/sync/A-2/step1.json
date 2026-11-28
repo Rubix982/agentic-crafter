@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 67509,
+ "stop_reason": "end_turn",
+ "session_id": "cbdcd76f-42ef-4728-b372-fe9e2ca4dd82",
+ "total_cost_usd": 0.23366919999999997,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 11658,
+  "cache_read_input_tokens": 26616,
+  "output_tokens": 8500,
+  "output_tokens_details": {
+   "thinking_tokens": 1987
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 11658
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 777,
+    "cache_read_input_tokens": 11162,
+    "cache_creation_input_tokens": 496,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 496,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 8500,
+   "cacheReadInputTokens": 26616,
+   "cacheCreationInputTokens": 11658,
+   "webSearchRequests": 0,
+   "costUSD": 0.23366919999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1987,
+   "cacheCreationEphemeral5mInputTokens": 11658,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01K3Ft839XSaBGUap8kqsytw",
+   "tool_input": {
+    "command": "cat > order_sync.py <<'EOF'\n\"\"\"Copy orders from a remote orders API into a local store.\"\"\"\n\nimport time\n\nMAX_ATTEMPTS = 3\n# Seconds to sleep after the 1st and 2nd failed attempts for a page.\nRETRY_DELAYS = (1, 2)\nSKIPPED_STATUS = \"test\"\n\n\nclass TransientError(Exception):\n    \"\"\"Raised by the client for temporary failures.\"\"\"\n\n\nclass SyncFailed(Exception):\n    \"\"\"Raised when a page could not be fetched after all attempts.\"\"\"\n\n    def __init__(self, cursor, message=None):\n        if message is None:\n            message = \"failed to fetch page at cursor %r after %d attempts\" % (\n                cursor,\n                MAX_ATTEMPTS,\n            )\n        super().__init__(message)\n        self.cursor = cursor\n\n\ndef _fetch_page(client, cursor, sleep):\n    \"\"\"Fetch one page, retrying TransientError up to MAX_ATTEMPTS times.\"\"\"\n    for attempt in range(1, MAX_ATTEMPTS + 1):\n        try:\n            return client.list_orders(cursor)\n        except TransientError as exc:\n            if attempt == MAX_ATTEMPTS:\n                raise SyncFailed(cursor) from exc\n            sleep(RETRY_DELAYS[attempt - 1])\n\n\ndef sync_orders(client, store, sleep=time.sleep):\n    \"\"\"Copy every order from ``client`` into ``store``.\n\n    Returns a dict with the number of orders fetched, stored and skipped.\n    Raises SyncFailed if a page fails with TransientError on every attempt.\n    Any other exception from the client or store propagates unchanged.\n    \"\"\"\n    fetched = stored = skipped = 0\n    cursor = None\n    while True:\n        page = _fetch_page(client, cursor, sleep)\n        for order in page[\"orders\"]:\n            fetched += 1\n            if order.get(\"status\") == SKIPPED_STATUS:\n                skipped += 1\n                continue\n            store.upsert(order[\"id\"], order)\n            stored += 1\n        cursor = page[\"next_cursor\"]\n        if cursor is None:\n            break\n    return {\"fetched\": fetched, \"stored\": stored, \"skipped\": skipped}\nEOF",
+    "description": "Write order_sync module"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `order_sync.py` and `test_order_sync.py`, and all 17 tests pass with `python3 -m unittest`.\n\n**How `sync_orders` works**\n- It starts with cursor `None` and fetches each page using the previous page's `next_cursor`, stopping when that is `None`.\n- If a fetch raises `TransientError`, it tries the same cursor again, up to 3 attempts per page. It calls `sleep(1)` after the first failure and `sleep(2)` after the second. If the third attempt fails, it raises `SyncFailed` with that cursor (`None` if the first page failed). The original error is attached as the cause.\n- Each page gets a fresh 3 attempts, so a page that needed retries doesn't use up the next page's.\n- It counts every order it receives, skips those with status `\"test\"`, and saves the rest with `store.upsert(order[\"id\"], order)`. It returns `{\"fetched\", \"stored\", \"skipped\"}`.\n\n**What the tests cover**\nThe tests use a fake client, store and `sleep`, so they don't touch the network or actually wait. They check:\n- Pages are fetched in the right order with the right cursors, including empty pages and an empty result.\n- Each order is saved with the right ID and the original dict, and the counts are correct.\n- Test orders are skipped.\n- Retry handling: the sleep values for one and two failures, exactly 3 attempts with no sleep after the last, `SyncFailed.cursor` (including `None`), the attached cause, and separate attempts for each page.\n- Other client errors and store errors pass through without being retried.\n\n**Choices the spec left open**\n- **Saving as it goes:** orders are saved as each page arrives. If a later page fails, orders from earlier pages are already in the store when `SyncFailed` is raised.\n- **Malformed responses:** a page missing `\"orders\"` or `\"next_cursor\"` raises a `KeyError` rather than quietly ending the sync early.\n- **Orders without a status** are saved, since they aren't `\"test\"` orders. The `\"test\"` check is case-sensitive.\n- **Repeated cursors:** if the API keeps sending back a cursor it already sent, the sync would loop forever. The spec says nothing about this, so I didn't add a guard.\n\nI also deleted the `__pycache__` directory that running the tests created, so only the two requested files were added.",
+ "ttft_ms": 1025,
+ "type": "result",
+ "duration_ms": 69489,
+ "uuid": "f757f2dc-889b-4d53-aa91-502809e0101d",
+ "ttft_stream_ms": 675,
+ "time_to_request_ms": 25,
+ "first_content_frame_ms": 675,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
