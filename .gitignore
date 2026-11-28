@@ -1,7 +1,7 @@
 # Third-party documents: kept locally for reference and page lookups, not published.
 # URLs and fetch dates are in each card file's header and in lookup.py.
 agents/researcher/findings/web-sources/
-agents/engineer/workspace/system-design-brain/sources/
+system-design-brain/sources/
 
 # Local junk
 .DS_Store

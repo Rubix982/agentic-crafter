@@ -708,3 +708,36 @@ and SKILL.md's wording, reinstall.
 - agents/shared/decisions.md → [E-025]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-026 · Move the skill to the repository's top level and add a README
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+The user asked for the skill to be at the top of the public repo rather than
+under agents/engineer/workspace/. Move agents/engineer/workspace/system-design-brain
+to system-design-brain/ (sources/ moves too and stays gitignored); update the
+three scripts that hard-code the path (cite-audit/audit.py, retrieval-test/rtest.py,
+rtest2.py); fix lookup.py's stale help text; write README.md (what it is,
+install, CLI, what is left out and why, how it was tested, where the records
+are); reinstall the skill from the new path; rerun the audit and rtest3.py and
+check the numbers match audit-run17 and run_e024; record a decision note;
+commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/ (moved; sources/ moved too and stays gitignored); .gitignore updated
+- cite-audit/audit.py, retrieval-test/rtest.py and rtest2.py point at the new path; audit-run18.txt identical to run 17; rtest3 output identical to run_e024
+- lookup.py help text fixed (13 books, [doc] key wording, fetch dates)
+- README.md; skill reinstalled from system-design-brain/
+- agents/shared/decisions.md → [E-026]
+
+**Closed:** 2026-11-28

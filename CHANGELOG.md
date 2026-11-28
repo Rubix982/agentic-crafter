@@ -64,3 +64,4 @@
 - [R-034] Batching: 2 cards from Orca and vLLM (per-step batching, memory reservation), verified; skill now 327 cards — findings [R-034]
 - [E-024] Search check at 327 cards: new cards 65% reachable; older cards crowded 39% -> 31%; SKILL.md updated — retrieval-test/run_e024.txt, findings [E-024]
 - [E-025] Search now returns top 20 (recall on the original links back to 39%, new-card set 69%, ~175 tokens per search) — decisions [E-025]
+- [E-026] Skill moved to system-design-brain/ at the repo top level; README added; audit and search test reproduce exactly — decisions [E-026]

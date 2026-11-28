@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""System-design brain: look up design cards drawn from ~12 architecture books.
+"""System-design brain: look up design cards drawn from 13 architecture books and public web sources.
 
   lookup.py index                  one line per card: id | ask
   lookup.py search TEXT...         top 20 cards, BM25-ranked; pass the whole design point
   lookup.py show ID [ID...]        ask, branches, skip-when, story, source of each card
   lookup.py page BOOK PAGE         text of the cited page from the PDF (needs pdftotext)
-  lookup.py page DOC [PAGE|WORDS]  a web source's saved copy (the [doc ...] key on saas.* cards)
+  lookup.py page DOC [PAGE|WORDS]  a web source's saved copy (the [doc ...] key in a card's source line)
 
 BOOK is the id prefix: ddia ddd cleanarch releaseit sre bsrs sdi goos pragprog
 accelerate mmm microservices ir. PAGE is the page number exactly as the card cites it.
 DOC is aws-isolation, aws-fundamentals, local-first, dora-2024, aws-genai-lens, ir-joachims-2005, ir-thomas-2024, gpu-mooncake, gpu-orca or gpu-vllm (give PAGE), or azure-tenancy-models,
 azure-tenant-lifecycle, azure-updates, azure-noisy-neighbor, bl-<article>, llm-owasp-NN, llm-anthropic-agents, aip-NNN, applied-llms, genai-platform, azure-ai-*, gpu-deepseek, prov-openai-*, prov-anthropic-* (give words from the
-section heading, or nothing for the whole page). Web copies fetched 2026-11-27.
+section heading, or nothing for the whole page). Web copies fetched 2026-11-27/28.
 """
 import os, pathlib, re, subprocess, sys
 

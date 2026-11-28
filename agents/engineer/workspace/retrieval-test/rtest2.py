@@ -9,7 +9,7 @@ within each card set. Two query styles per frozen point:
           points (ties: longer word, then alphabetical). Chosen without cards."""
 import importlib.util, math, pathlib, re
 W = pathlib.Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location("lk", W / "system-design-brain" / "lookup.py")
+spec = importlib.util.spec_from_file_location("lk", W.parents[2] / "system-design-brain" / "lookup.py")  # top level since E-026
 lk = importlib.util.module_from_spec(spec); spec.loader.exec_module(lk)
 rt_spec = importlib.util.spec_from_file_location("rt", W / "retrieval-test" / "rtest.py")
 rt = importlib.util.module_from_spec(rt_spec); rt_spec.loader.exec_module(rt)  # reuse STOP, points(), gold parsers

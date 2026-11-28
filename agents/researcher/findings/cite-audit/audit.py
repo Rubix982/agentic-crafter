@@ -5,7 +5,7 @@ import importlib.util, pathlib, re, subprocess, sys
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parents[4]
-SKILL = ROOT / "agents/engineer/workspace/system-design-brain"
+SKILL = ROOT / "system-design-brain"  # moved to the top level in E-026
 spec = importlib.util.spec_from_file_location("lookup", SKILL / "lookup.py")
 lk = importlib.util.module_from_spec(spec); spec.loader.exec_module(lk)
 CACHE = pathlib.Path(sys.argv[1]); CACHE.mkdir(exist_ok=True)

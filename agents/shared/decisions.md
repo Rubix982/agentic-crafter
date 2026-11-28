@@ -232,3 +232,12 @@ _Date: 2026-11-28_
 **Rationale:** From E-024's ranks, at 327 cards: E-016's links 31% at 15 vs 39% at 20 (back to the level before the 45 new cards); E-024's new-card set 65% vs 69%; gold_newer 65% vs 71%; gold_new unchanged at 42%. Cost about 175 tokens per search. The E-016 gain was known in advance (five links at rank 19), so this is a cost decision, not a test result.
 **Alternatives rejected:** keep 15 (leaves the crowded cards one screen down); phase filters (change the tool's contract).
 **Revisit if:** the card count grows past ~400, or a design session shows search crowding again. Supersedes the "keep top 15" part of [E-024].
+
+## [E-026] Decision: the skill lives at the repository's top level
+
+_Date: 2026-11-28_
+
+**Decision:** Move agents/engineer/workspace/system-design-brain/ to system-design-brain/ and add README.md at the root.
+**Rationale:** The user asked for it: the skill is the product and was hidden four folders deep in a public repo. agents/ keeps the records behind it.
+**Checked:** the citation audit after the move is identical to run 17 (324 / 2 / 1 of 327); rtest3.py reproduces run_e024 exactly.
+**Note:** older tickets, findings and CHANGELOG lines keep the old path as written; README says where it moved.
