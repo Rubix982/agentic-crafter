@@ -19,3 +19,14 @@ style.function-size	refactoring	p. 64	on page	2026-11-28
 style.repetition-and-exits	sicp	§1.2.1	in the cited section	2026-11-28
 style.repetition-and-exits	cleancode	p. 49	on page	2026-11-28
 style.repetition-and-exits	refactoring	p. 192	on page	2026-11-28
+style.errors	wlaschin	whole article	in the article	2026-11-28
+style.errors	cleancode	p. 110	on page	2026-11-28
+style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-11-28
+style.parse-at-the-boundary	minsky	section "Make illegal states unrepresentable"	in the cited section	2026-11-28
+style.parse-at-the-boundary	refactoring	p. 216	on page	2026-11-28
+style.effects-at-the-edges	seemann	whole article	in the article	2026-11-28
+style.effects-at-the-edges	tarpit	p. 12	on page	2026-11-28
+style.effects-at-the-edges	cleancode	p. 155	on page	2026-11-28
+style.modularity-glue	hughes	p. 9	on page	2026-11-28
+style.modularity-glue	sicp	§2.2.3	in the cited section	2026-11-28
+style.modularity-glue	cleancode	p. 149	on page	2026-11-28

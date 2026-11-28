@@ -1058,3 +1058,16 @@ Six decision cards from SICP (2nd ed.), Clean Code (2008) and Refactoring (1st e
 - Limits: whether the cards change code Claude writes has not been tested; "niche" was judged against one recall run.
 
 Confidence: high for quotes and locations.
+
+## [R-037] Finding: functional voices, 4 cards; the practitioners qualify their own ideas
+
+_Date: 2026-11-28_
+
+Six free sources (Hughes 1990; Moseley & Marks 2006; King 2019; Minsky 2011; Wlaschin, "Against Railway-Oriented Programming"; Seemann 2020), with 16 claims about them written from memory and frozen first.
+
+- Recall before reading: 14 of 16 correct, 2 partly, 0 invented. The partial misses attributed ideas to the wrong piece by the right author (applicative validation is not in Wlaschin's "Against"; "functional architecture is ports and adapters" is a different Seemann article).
+- New cards: style.errors, style.parse-at-the-boundary, style.effects-at-the-edges, style.modularity-glue; all carry niche points; 29 of 29 quotes on all ten cards at their place.
+- The richest niche material is self-criticism: Wlaschin gives eight reasons not to use his own technique ("think of Result as a glorified boolean with extra information"; local exceptions for private control flow are fine; return an option when no one cares why); King concedes some illegal states are impractical to make unrepresentable and offers abstract types instead; King's "push the burden of proof upward as far as possible, but no further".
+- Other points that did not surface from memory: observing a pure result is itself a side effect, so the entry point must be impure (Seemann); "be very wary of any language that even permits state" (Tar Pit p. 12); decomposition depends on the available glue, and scope rules and separate compilation "only help with clerical details" (Hughes p. 3).
+
+Confidence: high for quotes; these are single authors arguing positions.

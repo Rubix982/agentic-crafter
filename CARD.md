@@ -17,6 +17,45 @@
 
 ## Closed cards
 
+### Card 36 · Coding-styles brain, batch 2: functional voices (R-037) · 2026-11-28
+
+1. **WHERE WE ARE.** Six cards from SICP, Clean Code and Refactoring; all
+   carry niche points. Functional programming is represented only by SICP,
+   which is silent on errors, validation and where effects belong.
+2. **WHAT WE ARE DOING.** Freeze from-memory claims about six free functional
+   sources (Hughes 1990; Moseley & Marks 2006; King 2019; Minsky on Effective
+   ML; Wlaschin on railway-oriented programming and its limits; Seemann on
+   the impure-pure-impure sandwich), then read them and write cards for the
+   decisions they answer (errors, validation at boundaries, where effects
+   go, what makes code modular), each with tune lines and checked quotes.
+3. **WHY.** It is not known whether the functional writing adds niche,
+   checkable guidance on decisions the first batch left to one school, or
+   only restates what recall already has.
+4. **WHAT IS AFFECTED.** The card count; the checker (new sources);
+   style.where-state-lives and style.types-vs-operations if the new sources
+   disagree with them.
+5. **CONCLUSION IF WE DO IT.** Niche = not among the claims in
+   experiments/coding-recall/memory-fp.md.
+   - If at least 3 of the new cards carry a verified niche point and at least
+     one source qualifies its own idea (says when not to use it): card them
+     and treat functional writing as a rich vein.
+   - If fewer than 3: these sources are well absorbed; move to rarer ones.
+6. **CONSEQUENCE OF NOT DOING IT.** "More functional" in the brain means only
+   SICP's 1985 view; errors, validation and effects have no functional voice.
+
+**Result.** First branch fired: 4 of 4 new cards carry verified niche points,
+and two sources qualify their own idea (Wlaschin lists eight cases against
+his railway-oriented programming; King says making an illegal state
+unrepresentable is sometimes impractical). Recall of the six sources before
+reading: 14 of 16 claims correct, 2 partly (applicative validation is not in
+Wlaschin's "Against" article; "ports and adapters" is from a Seemann article
+not fetched), 0 invented. All 29 quotes on the ten cards at their place (18
+on page, 9 in section, 2 in the article). Cards: style.errors,
+style.parse-at-the-boundary, style.effects-at-the-edges,
+style.modularity-glue.
+
+
+
 ### Card 35 · Coding-styles brain, first batch: six decisions as tuning dials (R-036) · 2026-11-28
 
 1. **WHERE WE ARE.** E-029: Claude's recall of SICP, Clean Code and

@@ -7,8 +7,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[4]
 CARDS = ROOT / "coding-styles-brain" / "cards"
 SICP = ROOT / "agents/researcher/findings/web-sources/sicp/sicp.txt"
 BOOKS = pathlib.Path(os.environ.get("SD_BOOKS_DIR", pathlib.Path.home() / "code/books"))
-PDF = {"cleancode": ("Software Engineering/Clean Code - Robert C Martin.pdf", 31),
-       "refactoring": ("Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0)}
+FP = ROOT / "agents/researcher/findings/web-sources/fp"
+PDF = {"cleancode": (BOOKS / "Software Engineering/Clean Code - Robert C Martin.pdf", 31),
+       "refactoring": (BOOKS / "Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0),
+       "hughes": (FP / "hughes-whyfp.pdf", 0), "tarpit": (FP / "tarpit.pdf", 0)}
+TEXT = {k: FP / f for k, f in {"king": "king-parse-dont-validate.txt", "minsky": "minsky-effective-ml.txt",
+                               "wlaschin": "wlaschin-against-rop.txt", "seemann": "seemann-impureim.txt"}.items()}
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word
@@ -25,10 +29,10 @@ def sicp_sections():
     return secs, raw
 
 def pdf_pages(book, printed):
-    rel, off = PDF[book]; p = printed + off
+    path, off = PDF[book]; p = printed + off
     out = []
     for q in (p, p + 1):
-        out.append(subprocess.run(["pdftotext", "-layout", "-f", str(q), "-l", str(q), str(BOOKS / rel), "-"],
+        out.append(subprocess.run(["pdftotext", "-layout", "-f", str(q), "-l", str(q), str(path), "-"],
                                   capture_output=True, text=True).stdout)
     return out
 
@@ -38,9 +42,14 @@ def main():
     for f in sorted(CARDS.glob("*.md")):
         for block in re.split(r"\n### ", f.read_text())[1:]:
             cid = block.split("\n", 1)[0].strip()
-            for m in re.finditer(r'^  - "(.+)" \[(sicp §([\d.]+)|(cleancode|refactoring) p\. (\d+))\]\s*$', block, re.M):
+            for m in re.finditer(r'^  - "(.+)" \[(sicp §([\d.]+)|([a-z]+) p\. (\d+)|([a-z]+)(?: section "([^"]+)")?)\]\s*$', block, re.M):
                 q = norm(m.group(1))
-                if m.group(3):
+                if m.group(6):  # saved web article: the named section if given, else the whole text
+                    src, sec = m.group(6), m.group(7); text = TEXT[src].read_text(errors="replace")
+                    cited = f'section "{sec}"' if sec else "whole article"
+                    parts = [x for x in re.split(r"\n(?=## )", text) if sec and norm(sec) in norm(x.split("\n", 1)[0])]
+                    res = "in the cited section" if any(q in norm(x) for x in parts) else ("in the article" if q in norm(text) else "not found")
+                elif m.group(3):
                     cited, src = f"§{m.group(3)}", "sicp"
                     sec = secs.get(m.group(3), "")
                     res = "in the cited section" if q in norm(sec) else ("elsewhere in the book" if q in norm(raw) else "not found")
@@ -50,7 +59,7 @@ def main():
                     res = "on page" if q in norm(a) else ("runs onto next" if q in norm(a + b) else "not found")
                 tally[res] = tally.get(res, 0) + 1
                 rec.append((cid, src, cited, res))
-                if res not in ("on page", "runs onto next", "in the cited section"): print(f"{cid}: {src} {cited} -> {res}")
+                if res not in ("on page", "runs onto next", "in the cited section", "in the article"): print(f"{cid}: {src} {cited} -> {res}")
     for k, v in sorted(tally.items()): print(f"{k}: {v}")
     print("quotes:", len(rec))
     if len(sys.argv) > 1:

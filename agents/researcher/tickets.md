@@ -972,3 +972,33 @@ checks every quote at its section or page and writes verified.tsv.
 - agents/shared/findings.md → [R-036]
 
 **Closed:** 2026-11-28
+
+---
+
+### R-037 · Coding-styles brain, batch 2: functional voices
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. experiments/coding-recall/memory-fp.md (claims from
+memory, frozen by hash). Fetch into agents/researcher/findings/web-sources/fp/
+(untrusted; local only): Hughes, "Why Functional Programming Matters";
+Moseley & Marks, "Out of the Tar Pit"; King, "Parse, don't validate"; Minsky,
+"Effective ML Revisited"; Wlaschin, "Against Railway-Oriented Programming";
+Seemann, "Impureim sandwich". Card decisions, extend style_audit.py and
+lookup.py to these sources, verify, install, commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/coding-recall/memory-fp.md and frozen-fp.sha256 (16 claims, frozen before fetching)
+- six sources in agents/researcher/findings/web-sources/fp/ and coding-styles-brain/sources/ (local, gitignored)
+- coding-styles-brain/cards/functional.md (4 cards); style_audit.py and lookup.py extended; verified.tsv (29 quotes); SKILL.md, README and experiments index updated; skill reinstalled
+- agents/shared/findings.md → [R-037]
+
+**Closed:** 2026-11-28

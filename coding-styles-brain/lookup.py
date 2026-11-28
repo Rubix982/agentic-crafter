@@ -5,16 +5,24 @@
   lookup.py search TEXT...          top 10 cards for a coding decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
   lookup.py page sicp SECTION       SICP section text (e.g. 2.4.3), if the local copy exists
-  lookup.py page cleancode|refactoring PAGE   the cited printed page, if the book PDF exists
+  lookup.py page cleancode|refactoring|hughes|tarpit PAGE   the cited page, if the PDF exists
+  lookup.py page king|minsky|wlaschin|seemann [WORDS]       a saved article (section by heading words)
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv.
 Books are read from ~/code/books (or SD_BOOKS_DIR); SICP from sources/sicp.txt next to this file."""
 import math, os, pathlib, re, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent
 BOOKS_DIR = pathlib.Path(os.environ.get("SD_BOOKS_DIR", pathlib.Path.home() / "code" / "books"))
-PDF = {"cleancode": ("Software Engineering/Clean Code - Robert C Martin.pdf", 31),
-       "refactoring": ("Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0)}
-URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)"}
+SRC = HERE / "sources"
+PDF = {"cleancode": (BOOKS_DIR / "Software Engineering/Clean Code - Robert C Martin.pdf", 31),
+       "refactoring": (BOOKS_DIR / "Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0),
+       "hughes": (SRC / "hughes-whyfp.pdf", 0), "tarpit": (SRC / "tarpit.pdf", 0)}
+TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-effective-ml.txt",
+        "wlaschin": SRC / "wlaschin-against-rop.txt", "seemann": SRC / "seemann-impureim.txt"}
+URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
+       "hughes": "https://www.cse.chalmers.se/~rjmh/Papers/whyfp.pdf", "tarpit": "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
+       "king": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/", "minsky": "https://blog.janestreet.com/effective-ml-revisited/",
+       "wlaschin": "https://fsharpforfunandprofit.com/posts/against-railway-oriented-programming/", "seemann": "https://blog.ploeh.dk/2020/03/02/impureim-sandwich/"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():
@@ -63,14 +71,21 @@ def main(a):
                 hits = [s for s in secs if re.match(r"##\s*" + re.escape(want) + r"\s", s)]
                 print("\n".join(hits[:1]) or f"no section {want}"); return
             cited = f"§{want}"
+        elif src in TEXT:
+            words = [w.lower() for w in args[1:]]
+            if TEXT[src].exists():
+                secs = re.split(r"\n(?=## )", TEXT[src].read_text())
+                hits = [x for x in secs if all(w in x[:200].lower() for w in words)] if words else secs
+                print("\n".join(hits or ["no section matches"])); return
+            cited = 'section "' + " ".join(args[1:]) + '"' if words else "whole article"
         else:
-            rel, off = PDF[src]; page = int(args[1]); cited = f"p. {page}"
-            if (BOOKS_DIR / rel).exists():
+            path, off = PDF[src]; page = int(args[1]); cited = f"p. {page}"
+            if path.exists():
                 p = page + off
-                print(subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), str(BOOKS_DIR / rel), "-"], capture_output=True, text=True).stdout); return
+                print(subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), str(path), "-"], capture_output=True, text=True).stdout); return
         print(f"--- {src} {cited} is not on this machine (sources are not shipped with the skill).")
         if src in URL: print("source:", URL[src])
-        rows = [r for r in record() if r[1] == src and r[2] == cited]
+        rows = [r for r in record() if r[1] == src and (r[2] == cited or src in TEXT)]
         for c, s, p, res, date in rows: print(f"{c}: quote {res}, {p} (checked {date})")
         if not rows: print("no recorded check for this location")
     else:
