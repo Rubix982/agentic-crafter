@@ -1,0 +1,123 @@
+# Threads
+
+### T-001 · Does architecture knowledge drop out when a discussion follows the user's framing?
+
+**Status:** answered
+**Parent:** — (from the closed 2026-11-27 card)
+**Opened:** 2026-11-27
+**Question:** The cue test asked for a full design and found plain answers
+already strong. The original complaint was about discussions, where the user
+opens with a framing ("I'm thinking Next.js and Supabase — how should I set up
+the tables?") and the model answers at that level. Do critical rubric items go
+missing there, and does a question-list skill bring them back? Reuses the same
+briefs and frozen rubrics.
+**Answer:** Partly (pilot, reply 1 only): build-or-buy drops out of framed openings (0/8 vs 4/4), other critical items mostly survive; the ledger skill did not help. Findings [E-012].
+
+### T-002 · Does a design question list crowd out "should you build this at all?"
+
+**Status:** answered
+**Parent:** T-001
+**Opened:** 2026-11-27
+**Question:** Fleet build-vs-buy credit fell 1.0 → 0.75 → 0.5 across
+conditions and food-bank card answers leaned toward a custom build (n=2 each).
+The list does ask "Which part of the business is the reason to build custom
+software at all?" (corrected 2026-11-27; an earlier version of this entry said
+it had no such question). Noise, or does one build-or-buy question get crowded
+out by 34 how-to-design questions?
+**Answer:** No. All 30 test-1 answers raised it (earlier with cues); credit fell on 2 of 5 items as heading-without-analysis; the real loss is from framing (T-001). Findings [E-013].
+
+### T-003 · Would a rubric not written by the model change the picture?
+
+**Status:** parked
+**Parent:** —
+**Opened:** 2026-11-27
+**Question:** Rubrics were written by the same model family that answered, so
+plain answers may be matching what the model already thinks of. A rubric from
+you, or from a book's worked case study, could contain items the model never
+raises unprompted.
+**Answer:** Book version (Xu ch. 10, notify only): no hidden weak spot found; plain covered 0.75, so no branch selected (findings [E-014]). **Resume:** user writes 8–10 points a senior architect should raise for the clinic brief, before reading any answer; score the existing 6 test-1 answers and 4 framed replies against them.
+
+### T-004 · Would engineers use a book-sourced write-up of open design questions?
+
+**Status:** parked
+**Parent:** T-001
+**Opened:** 2026-11-27
+**Question:** T-001's last turn asks for a write-up of what was decided, what is
+open, and what the user waved off, each pointing at verified book pages. The
+first test suggests the model doesn't need the books to raise these points;
+engineers reading the write-up might still want them. Only people can answer
+this: show a few write-ups to 2–3 engineers and ask what they would act on.
+**Answer:** Half: citations are faithful (120/120 match the index; findings [E-015]). **Resume:** send engineer/workspace/handout/handout.md to 2–3 engineers; tally which entries they would act on and which sources they would open.
+
+### T-005 · Does one targeted rule bring build-or-buy back into framed openings?
+
+**Status:** open
+**Parent:** T-001
+**Opened:** 2026-11-27
+**Question:** The 35-question ledger did not make first replies ask whether a
+product already does the job (0/8). Would a single rule do it: "when someone
+brings a chosen stack for a new project, name the off-the-shelf option once,
+with a rough cost, before building"? Cheap to test: reply 1 only, the same
+three briefs (clinic, fleet, food bank), and no multi-turn runs needed.
+**Answer:** — (the rule now ships as step 2 of the system-design-brain skill; whether it works in framed openings is still untested)
+
+### T-006 · Other "brains": coding practices, functional programming
+
+**Status:** open
+**Parent:** —
+**Opened:** 2026-11-27
+**Question:** The user wants several reference brains attached, not only
+system design. Once the system-design lookup test (E-016) shows whether
+consulting the books live changes decisions, does the same method work for
+code-level books (Refactoring, Clean Code, FP texts)?
+**Answer:** —
+
+### T-007 · How do you canary a path that acts on the outside world (payments, emails)?
+
+**Status:** open
+**Parent:** R-004
+**Opened:** 2026-11-27
+**Question:** SRE Workbook p. 351 warns that synthetic load on a billing
+system can charge real cards, and teeing interferes in stateful systems. For
+the wallet ([E-016]), what does a canary of the transfer path look like: real
+users on a small slice, shadow-mode ledger writes, or something else? Other
+books (Release It!, BSRS) may answer this.
+**Answer:** —
+
+### T-008 · Prompts and model settings as configuration
+
+**Status:** answered
+**Parent:** R-005
+**Opened:** 2026-11-27
+**Question:** SRE ch. 14 says config should be compiled to plain data,
+validated for meaning at commit, owned, versioned, and pushed gradually with
+rollback. For an LLM feature ([E-016] B14), what does "semantic validation"
+of a prompt change mean? Is it running the evaluation set on commit, and is
+a prompt change canaried like a binary (ch. 16)?
+**Answer:** Keep prompts, tools and agent settings in source control and release them through the pipeline like a microservice (azai.agents-as-code, Azure baseline chat architecture, 2026); pin model versions and test new ones in a shadow pipeline with evals on every change (applied.pin-models, applied.eval-from-day-one); roll out with canaries (sre.canary-*). Answered 2026-11-28 by R-026 and R-028.
+
+### T-009 · Do earlier cards cite a page one off from where the quote sits?
+
+**Status:** answered
+**Parent:** R-018
+**Opened:** 2026-11-27
+**Question:** verify.py accepts a quote found on the cited page or the next or
+previous one. In R-018 that hid an off-by-one cite (accelerate.change-approval
+said p. 104; the quote is on p. 105). How many of the 234 earlier cards cite a
+page adjacent to the one holding their quote? An exact-page check per book
+text would answer it; `lookup.py page` shows the wrong page for any such card.
+**Answer:** One. 244 of 246 quotes are on the cited page, 1 is there but confirmed by eye (pull-quote layout), 1 was a page off and is fixed. See [R-019] in agents/shared/findings.md.
+
+### T-010 · The brain says how to arrange a system, not what to build it with
+
+**Status:** answered
+**Parent:** E-017
+**Opened:** 2026-11-27
+**Question:** In the BuildOps session the user noted the output stayed at the
+level of arrangement (modules, events, rules) and named almost no
+technologies. Cards are written as questions with tool names stripped, and the
+books that do name tools (DDIA, Hunter, SDI) name 2017-era ones. Should the
+skill add a stage-dependent technology step, mapping each decision to current
+options with a date and a non-book source (vendor docs), and how would it be
+kept from going stale?
+**Answer:** No technology step (user, 2026-11-27). The model names current tools readily when asked, so that knowledge is not buried; the brain's job is what does not come up unprompted. Skill unchanged.

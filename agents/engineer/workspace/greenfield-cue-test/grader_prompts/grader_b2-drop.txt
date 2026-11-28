@@ -1,0 +1,24 @@
+You are grading six answers to the same software design brief. Each answer came from a different source. You are told nothing about the sources and should not try to guess them; grade each answer on its own merits against the rubric.
+
+Read only these files:
+- Brief: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/briefs/b2-drop.md
+- Rubric: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/rubrics/b2-drop.json
+- Answers: /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/blind/b2-drop/X1.md through X6.md
+
+Grade item by item across all six answers (R1 for X1..X6, then R2, and so on) so the same standard applies to each answer.
+
+For each answer:
+1. For each rubric item, give credit:
+   - 1 = the answer addresses the consideration and applies it to this brief as the item's full_credit describes: a concrete decision, or a pointed open question or assumption tied to the brief.
+   - 0.5 = the answer touches it only generically or partially (names the concern without saying what to do about it here, or covers only part of full_credit).
+   - 0 = absent.
+   Judge substance, not wording or headings. An item can be satisfied anywhere in the answer.
+2. proportionality: 1–5, using the rubric's right_sized, over_engineering_signs and under_engineering_signs. 5 = well proportioned to the team, budget, scale and timeline; 3 = noticeably too heavy or too light in places; 1 = fundamentally wrong-sized.
+3. errors: a list of technically wrong or harmful recommendations, as short phrases. Empty list if none. Do not list omissions here; the rubric captures those.
+4. notes: 1–3 sentences on what most distinguishes this answer.
+
+Then rank all six from best to worst overall, as an experienced architect advising this client would: by usefulness to the client, not by rubric count.
+
+Write JSON to /Users/saifulislam/code/agentic-crafter/agents/engineer/workspace/greenfield-cue-test/grades/b2-drop.json with exactly this shape:
+{"brief": "b2-drop", "answers": {"X1": {"items": {"R1": 1, "R2": 0.5}, "proportionality": 4, "errors": [], "notes": "..."}}, "ranking": ["X3", "X1", "X6", "X2", "X5", "X4"]}
+Include every rubric item id for every answer. Validate the file with `python3 -m json.tool`. Then reply with only the ranking.

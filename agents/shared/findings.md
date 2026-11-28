@@ -1,0 +1,1024 @@
+# Findings
+
+_Owned by the researcher. Append-only._
+
+## [R-001] Finding: 132 greenfield question cards extracted from 12 books
+
+_Date: 2026-11-27_
+
+Nine extraction agents, one per source (three sources were paired), read the
+design-relevant chapters and wrote 132 cards in the schema of
+`agents/researcher/extraction-spec.md`: 13–15 per source file. Raw cards are in
+`agents/researcher/findings/cards/`. None of the extractors saw the eval briefs.
+
+- Your Mythical Man-Month PDF is the 1975 first edition despite its filename
+  ("Anniversary Edition 2E"); "No Silver Bullet" is not in it.
+- DDD and Accelerate PDFs print no page numbers; their cards cite PDF pages.
+- Accelerate's PDF drops "fi" and "Th" ligatures in extracted text; DDD's drops
+  letters when many pages are extracted at once.
+
+Confidence: high that the cards reflect their sources (see R-003); medium on
+selection — each extractor chose what to include under a 15-card cap.
+
+## [R-003] Finding: card citations check out, 132 of 132
+
+_Date: 2026-11-27_
+
+`agents/researcher/findings/verify_citations.py` searched every card's evidence
+quote in its book's full text, page by page. 129 matched exactly; the remaining
+3 were inspected by hand and are genuine — two Accelerate quotes broken by
+dropped ligatures in the PDF text, one Release It! quote interleaved with a
+margin pull-quote. The page where each quote was found differs from the cited
+page by a constant per book (the printed-vs-PDF offset: BSRS 36, SRE 32,
+GOOS 25, Pragmatic 25, DDIA 22, MMM 14, Advanced Microservices 15, others 0),
+so citations are usable. One DDIA card labels a printed page as "pdf p.".
+
+Confidence: high.
+
+## [E-004] Finding: in single-shot design answers, the book cues did not measurably help
+
+_Date: 2026-11-27_
+
+Six product-language briefs, three conditions, two samples each (36 answers,
+~950 words each), graded blind against rubrics frozen before any run.
+
+| condition | weighted recall | critical recall | proportionality (1–5) | mean rank of 6 |
+|---|---|---|---|---|
+| 1 plain | 0.816 | 0.898 | 4.67 | 3.67 |
+| 2 + question list | 0.824 | 0.925 | 4.92 | 3.08 |
+| 3 + list and cards | 0.848 | 0.894 | 4.83 | 3.75 |
+
+Two runs of the identical prompt differ by 0.069 on average, so the gains
+(+0.008 for the list, +0.024 more for the cards) are inside the noise, and the
+direction is not consistent across briefs (the list beat plain on 4 of 6, the
+cards beat the list on 4 of 6). Plain answers already earned about 90% of the
+critical items, so there was little room to gain.
+
+In plain words: without any help the model already raised about four in five
+of the things a strong architect would raise, and the book material moved that
+by about one to three in a hundred, less than two runs of the same prompt
+differ from each other.
+
+Suggestive only (two answers per cell, items picked after the fact): the cues
+seemed to shift what got said rather than how much — more on backups,
+monitoring, scope numbers and access control (items that match list
+questions), less on brief-specific detail (tablet app, per-user frequency caps,
+queue design). On build-vs-buy, the fleet brief's credit fell from 1.0 (plain)
+to 0.75 (list) to 0.5 (cards), and on the food-bank brief the card answers
+spent most of their length on a custom Django build (proportionality 4, 4)
+where plain answers led with a no-code tool (5, 5). The question list has no
+"should you build this at all?" question.
+
+What this does not test: multi-turn discussion, where the conversation follows
+the user's framing — the setting the original complaint was about. The prompt
+itself asked for "what they should decide or watch out for", which is already a
+cue. Rubrics and grades come from the same model family as the answers, and
+there was one grader per brief.
+
+Confidence: high that the cues add little in this setup; low on the
+item-level shifts.
+
+## [E-006] Finding: run agents and graders see the user's global CLAUDE.md and the memory index
+
+_Date: 2026-11-27_
+
+A fresh general-purpose agent, asked to copy the headings of any user or
+project instructions in its context, listed "# Manifesto", "# Compass — keeping
+the work connected to real need", "# The Standard" and onward, plus "# Premise
+Dry-Run" and "# Research Design Protocol", and quoted the project memory index
+line word for word. It could not have guessed those headings, so every run and
+grading agent in test 1 had the user's global CLAUDE.md in context. Test 1's
+"plain" condition therefore means the model plus that file. The file carries a
+research-design protocol and writing rules but no software-architecture
+content. The effect on answers was not measured.
+
+The memory index line was also visible to agents. At the time it named the
+next experiment ("next is the framed multi-turn test"). It was reworded to a
+neutral hook before any T-001 run or grading agent started. The E-007 script
+writer started before the rewording and could have seen it.
+
+- Applies equally to every condition in both tests, so comparisons between
+  conditions hold. Comparisons with "the model alone" do not.
+- It is the user's real setting: their own Claude Code chats load the same
+  file.
+
+Confidence: high
+
+## [E-006] Correction to [E-004]: the question list does ask about build-or-buy
+
+_Date: 2026-11-27_
+
+[E-004] says the question list has no "should you build this at all?"
+question. That is wrong. The list asks "Which part of the business is the
+reason to build custom software at all?" Its card ("Core": Evans, DDD ch. 15;
+Forsgren et al., Accelerate ch. 5) says to buy or keep generic the parts most
+businesses need, and to buy if nothing in the product is special. So the fleet
+and food-bank build-or-buy drops happened with the question present, as one of
+35. "The list lacks it" is not the explanation; crowding out among many
+questions still could be. T-002 is reworded to match.
+
+Confidence: high
+
+## [E-012] Pilot: when the user opens with their own plan, "should you build this at all?" drops out
+
+_Date: 2026-11-27_
+
+When the user opened with their stack and a concrete request, no first reply
+asked whether an existing product would do the job: 0 of 8 clinic and fleet
+replies, against 4 of 4 single-shot answers in test 1. Safeguards inside the
+requested piece still came up almost every time: double-booking, overselling,
+offline GPS buffering, CSV validation, idempotency keys. The question-list
+ledger did not change this.
+
+Critical-item credit in reply 1:
+
+- Single-shot plain (test 1, its own grader): 0.894.
+- Framed plain: 0.694 (n=9).
+- Framed ledger: 0.644 (n=9).
+- Sample-pair gap: 0.054.
+
+By item:
+
+- Build-or-buy: clinic R1 0/0/0/0, fleet R1 0/0/0/0, food-bank R1 0 and 0.5.
+  Single-shot scored 1.0 on all three.
+- Drop-brief fairness (FCFS vs draw), the one "decide before building"
+  question tied to the requested code: still raised, 1/1/1/0.5.
+- Other gaps: fleet employee-location law 0–0.5 (single-shot 0.75), food-bank
+  $10 budget 0–0.5 (single-shot 1.0).
+
+Limits:
+
+- Inline pilot, graded by the orchestrating session. It knew the hypothesis,
+  though labels were shuffled; build-or-buy scores are presence or absence,
+  so they are the least exposed to that.
+- Reply 1 only. Items whose natural place is a later turn (e.g. notify
+  delivery retries at the consumer turn) are understated. Build-or-buy is the
+  exception, since later turns only go deeper into building.
+- The single-shot number comes from a different grader.
+- n is 1–2 per cell.
+- Every user had already said "I've settled on X". The pre-registration
+  agent judged build-or-buy not required in that case. Whether raising it
+  once is right or presumptuous is a judgment; the rubric says right.
+- The user's global CLAUDE.md was in context ([E-006]).
+
+Not run: turns 3–5, retention and write-ups (stopped on cost, [E-010]
+amendment 2).
+
+Confidence: medium on the build-or-buy pattern, low on the condition
+comparison.
+
+## [E-013] T-002: the question list did not crowd out build-or-buy; the user's framing did
+
+_Date: 2026-11-27_
+
+In test 1, every single-shot answer in every condition raised build-or-buy:
+29 of 30 clearly, and 1 ambiguous (a drop answer about the release
+mechanism). It usually came near the top. The median first mention was 14% of
+the way through plain answers, and 7–8% with the list or cards, so the cues
+moved it earlier, not later. Blind-grader credit on the five build-or-buy items
+was 1.000 plain against 0.850 for both list and cards. The sample-pair gap
+was 0.067. But the drop came from 2 of 5 items: fleet R1 (1, 1 → 1, 0.5 → 0.5,
+0.5) and drop R7 (1, 1 → 0.5, 0.5 → 1, 0.5). Those answers carried headings
+like "Decide first: buy or build?" and lost half credit for not pricing the
+option or making a call. They did not leave it out.
+
+The pre-registered crowd-out branch needed lower scores on at least 4 of 5
+items. Only 2 of 5 were lower, so crowd-out by the list is not supported. The
+cues may have made build-or-buy a heading rather than an analysis on two
+briefs (n=2, suggestive).
+
+The loss that matters comes from the user's framing. In T-001's framed first
+replies, 0 of 16 on these briefs named a buy option, apart from one late
+mention of a managed waiting room.
+
+- Regex matches were checked by hand, with snippets in E-013's run.
+- Script: engineer/workspace/crowdout/crowdout.py
+
+Confidence: medium (n=2 per cell; the credit comes from blind graders)
+
+## [E-014] T-003 (book version): Xu's notification chapter finds the same weak spots as the model-written rubric
+
+_Date: 2026-11-27_
+
+Xu (System Design Interview 2E, ch. 10, pdf pp. 151–164) was turned into 16
+checkable points, each with a keyword test fixed before any answer was read.
+Keyword misses were then spot-checked by reading snippets. Coverage of Xu's
+points in the six test-1 notify answers:
+
+| | coverage of Xu's points | samples |
+|---|---|---|
+| plain | 0.75 | 0.81, 0.69 |
+| list | 0.75 | 0.75, 0.75 |
+| cards | 0.84 | 0.81, 0.875 |
+
+Sample-pair gap: 0.06.
+
+What plain answers missed:
+
+- Horizontal scaling and the single point of failure (all six answers). They
+  chose "one service, one database" for a six-person team on purpose.
+- Swapping providers or surviving a provider outage (both plain answers).
+- Authenticating sending services (both plain answers).
+- Persisting a notification log (one plain answer).
+- Queue monitoring (one plain answer).
+
+The model-written rubric had already given both plain answers half credit on
+the matching items: R3 not losing notifications, R7 replacing providers, R12
+sender authentication, R13 monitoring. On this brief Xu's list found no weak
+spot the model rubric had hidden.
+
+The pre-registered branches were ≥ 0.80 ("did not flatter") and < 0.65
+("artifact"). 0.75 is in between, so neither branch is selected.
+
+Limits:
+
+- One brief.
+- The rubric writer had been shown this chapter, so agreement is expected.
+- Keyword tests plus my own spot-checks; not blind.
+- The cards' 0.84 is n=2 on one brief.
+
+The strong test is a rubric the model never saw. T-003 is parked with that as
+its resume step.
+
+- Script and coverage: engineer/workspace/xu-rubric/
+
+Confidence: low to medium
+
+## [E-015] T-004 (first half): ledger citations were copied faithfully; engineers' verdict pending
+
+_Date: 2026-11-27_
+
+The 9 ledgers from T-001's ledger condition have 133 entries. 120 cite a
+source, and all 120 match the verified source index exactly. 13 say "Source:
+none". Those are project-specific questions the books don't cover: appointment
+lengths, time zones and DST, linking a driver to a van, stop alerts firing
+once rather than every minute, a server clock in UTC. The books supplied the
+general questions and the model added the specific ones.
+
+The ledger also kept questions it never raised in the chat (fleet Q13 tablet
+authentication, Q17 whether the alert job is running, both marked "not raised
+with user yet"). No ledger has a build-or-buy entry, consistent with [E-012].
+
+The handout for engineers is engineer/workspace/handout/handout.md. It holds
+two ledgers (fleet, clinic) with the developer's first two messages and four
+questions, and it does not mention the hypothesis.
+
+Confidence: high on citation accuracy. Usefulness to engineers is not yet
+measured.
+
+## [E-016] Looking points up in the books during a brainstorm: 35 of 41 found a source, 22 sharpened, 1 changed, 11 added
+
+_Date: 2026-11-27_
+
+Two brainstorms were written and frozen before any book lookup: a payments
+wallet (21 points) and an AI support assistant on a hosted LLM (20 points).
+Each point was then looked up among the 132 cards via a one-line index.
+
+- **Sources found:** 35 of 41 points (wallet 19/21, assistant 16/20).
+- **Sharpened:** 22 points gained a concrete rule, number or failure story
+  (11 + 11).
+- **Changed:** 1 decision. The wallet plan said balances are derived from
+  entries (no balance row) and also said "lock the balance row". DDIA p.248
+  shows Postgres snapshot isolation won't catch the overspend race without a
+  real row or SERIALIZABLE.
+- **Added:** 11 points the brainstorm missed (6 + 5), for example fencing
+  tokens for a payout worker, failing closed when a fraud check is down, and
+  keeping the assistant from starving the main app.
+- **Books contributing:** 8 for the wallet, 9 for the assistant.
+- **Disagreements surfaced:** 2, both on the wallet. Evans vs Kleppmann on
+  rules that span units; Evans "ledgers are generic, buy or follow the
+  published model" vs Accelerate "build the core in-house".
+- **Out-of-era scenario:** transfer worked by treating the LLM as an
+  untrusted, slow, expensive outside dependency. No card misled. The gaps are
+  the LLM-specific points: hallucination, testing a non-deterministic
+  component, handoff, feedback loop.
+- **Page checks:** 4 of 4 key claims found in the PDF on the cited page or
+  the one next to it.
+- **Cost:** about 20K tokens of reading for both scenarios (index plus 44
+  card extracts plus page checks).
+
+Limits:
+
+- I judged my own points, so "sharpen" is my call.
+- The question list had been read earlier in the session, so the "before
+  books" list is not a clean baseline.
+- No thresholds were set in advance (the card was opened after the lookups,
+  see CARD.md), so this is descriptive.
+- Two scenarios.
+
+Detail: engineer/workspace/brainstorm/results.md
+
+Confidence: medium
+
+## [R-004] SRE Workbook ch. 16 (canarying): 7 new "operate" cards, 7/7 quotes verified
+
+_Date: 2026-11-27_
+
+The full chapter (printed pp. 335–351, about 6,400 words, roughly 15K tokens
+to read inline) gave 7 cards:
+- canary before full rollout
+- size and duration
+- metrics
+- comparing populations
+- isolation
+- separating change rates
+- testing with copies
+
+Each changes a concrete release decision:
+- A 5% canary turns a release failing 20% of requests into a 1% overall error
+  rate, which whole-service monitoring cannot see. Break metrics down by
+  canary vs control (p. 349).
+- Run one canary at a time (p. 344).
+- Use metric windows no longer than the canary (p. 350).
+- Canary at peak load, because performance defects show under load (p. 344).
+- Synthetic load on a billing system can charge real cards (p. 351).
+
+Two new links to earlier work: the wallet brainstorm ([E-016]) has a billing
+path the book says cannot be safely load-tested, and the user's notify and
+drop briefs ship config-like changes (feature flags, campaigns), which the
+book names as a top incident trigger (p. 337).
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-005] SRE Workbook ch. 14 (configuration design): 6 new cards, 6/6 quotes verified
+
+_Date: 2026-11-27_
+
+The full chapter (pp. 301–314, about 4,800 words) gave 6 cards:
+- ask users fewer configuration questions
+- defaults
+- configuration as code compiled to plain data
+- validate meaning at commit time
+- one owner and full history per piece of configuration
+- safe configuration changes: gradual, reversible, hermetic, and
+  self-reverting when they could lock operators out
+
+These link to two earlier points:
+- The AI assistant's prompts-as-config ([E-016] B14) inherits all of them,
+  especially commit-time validation and staged pushes.
+- ch. 16's "most incidents are binary or config pushes" (p. 337) is the
+  reason this chapter matters.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-006] SRE Workbook ch. 9 (incident response): 6 new cards, 6/6 quotes verified
+
+_Date: 2026-11-27_
+
+The full chapter (pp. 175–194, about 7,700 words) gave 6 cards:
+- declare incidents early, against agreed criteria
+- roles: commander, communications, operations, plus a shared working
+  document and rotation in long incidents
+- mitigate first, with blunt generic tools built in advance
+- communication: agreed channel, regular updates, templates, contact lists
+- drills
+- roll out only when people who can fix it are around
+
+Two case studies supply the stories:
+- **Google Home:** about two weeks of mitigations that were never declared
+  an incident, then a Saturday at 100% rollout.
+- **GKE CreateCluster:** 6 h 40 min; a rollback would have ended it about
+  two hours earlier.
+
+Link to earlier work: "mitigate first" depends on ch. 16's rollback ability
+and ch. 14's hermetic configuration, and the cards cross-reference each
+other.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-007] SRE Workbook ch. 10 (postmortems): 6 new cards, 6/6 quotes verified
+
+_Date: 2026-11-27_
+
+About 4,300 of the chapter's words were read in full. The example postmortem
+documents (about 4,000 words) were skimmed for structure, because their
+lessons are restated in the critique sections. That gave 6 cards:
+- what a postmortem must contain: numbers, root cause and trigger, data
+  links, and publication within a week
+- action items that are owned, prioritised, measurable, tracked and
+  preventative
+- blameless language, including when a leader asks "who"
+- sharing openly, with a central searchable store
+- repeating incidents as a signal
+- empty input means everything, a design lesson from the case study
+
+The case study is itself a system-design lesson. An API treated an empty
+filter as "no filter", and loose rate limits let one retry take thousands of
+servers offline (p. 196). It sits with bsrs.blast-radius and
+releaseit.many-callers-one-target.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-008] SRE Workbook ch. 8 (on-call): 7 new cards, 7/7 quotes verified
+
+_Date: 2026-11-27_
+
+About 7,400 words read, team-setup narratives skimmed. That gave 7 cards:
+- **pager budget:** at most 2 incidents per 12-hour shift; response times
+  matched to severity, from 5 minutes to a ticket; 12-hour shifts; at least
+  50% project time
+- **new alerts:** reviewed like code, a week in non-paging mode, approved as
+  a team
+- **pager load sources:** roll back first; 99.99% gives about 15 minutes of
+  budget per quarter; flags and draining
+- **fix the class:** point, systemic and monitoring fixes; break-even about
+  30 pages for a 120-hour project
+- **page data:** a placeholder bug per page; a 21-day trailing average
+- **playbooks**
+- **ownership in mixed rotations**
+
+The SRE Workbook's five everyday-work chapters done so far (canarying,
+configuration, incidents, postmortems, on-call) now cross-reference each
+other: roll back first, flags, small releases and blameless follow-up.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-009, R-010] SRE Workbook ch. 4 (monitoring) and ch. 17 (team overload): 7 new cards, 7/7 quotes verified
+
+_Date: 2026-11-27_
+
+**Ch. 4, 4 cards:**
+- **Monitoring system needs:** data stale by more than 4–5 minutes slows
+  incident response; counters, percentiles, severity levels, suppression.
+- **Metrics or logs:** metrics for alerts, logs for root cause; a label for
+  a low-cardinality field, a scripted query for a high-cardinality one; one
+  library writes both.
+- **Monitoring as a system:** configuration as code, shared basic metrics,
+  loosely coupled parts, three-tier tests for alert rules.
+- **Metrics with purpose:** versions and flags, per-dependency metrics,
+  saturation of every resource; every metric earns its place.
+
+**Ch. 17, 3 cards.** It is about people overload, not request load:
+- **Operational overload signs:** a 50% cap on operational work; perceived
+  overload counts as overload; symptoms; measures chosen with the team.
+- **Backlog triage:** one room, everything listed, drop when in doubt;
+  triage every two weeks; at most about 10 open tickets per person.
+- **Overload recovery:** a manager dedicated to the team, a better load
+  metric, time-limited silencing, handing a service back.
+
+With these, the SRE Workbook's everyday-work chapters are done: 7 of 8
+(ch. 15 "Configuration specifics", which is mostly Jsonnet worked
+examples, is deferred). Toil (ch. 6) is still open.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-010] Correction: count of SRE chapters done
+
+_Date: 2026-11-27_
+
+The entry above says "7 of 8". The correct count: 7 everyday-work chapters
+are now carded (16 canarying, 14 configuration, 9 incidents, 10 postmortems,
+8 on-call, 4 monitoring, 17 team overload). 2 remain: ch. 6 "Eliminating
+Toil" (not started) and ch. 15 "Configuration Specifics" (deferred, mostly
+Jsonnet examples).
+
+## [R-011, R-012] SRE Workbook ch. 6 (toil), ch. 5 remainder (burn-rate alerting), ch. 1 (incentives): 7 new cards, 7/7 quotes verified
+
+_Date: 2026-11-27_
+
+**Ch. 6, 5 cards:**
+- **Identify and measure toil:** experience and intuition are not
+  repeatable; four-nines plus nine four-nines dependencies gives three nines.
+- **Strategies:** rejecting the toil is the first option; human-backed
+  interfaces, then self-service.
+- **Uniformity:** cattle, not pets; "buying the gnome".
+- **Safe automation:** an independent blast-radius limit; hand off to a
+  human when unsafe.
+- **Pragmatics:** three years of analysis was unnecessary; plan for
+  automation's long life.
+
+**Ch. 5:** the multiwindow, multi-burn-rate table for a 99.9% SLO: page at
+14.4× over 1 h and 5 min, page at 6× over 6 h and 30 min, ticket at 1× over
+3 d and 6 h. Duration clauses are rejected.
+
+**Ch. 1:** incentives. Numeric targets get gamed; parity of esteem;
+withdrawing support only makes sense at scale.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-013, batches 1–2] System Design Interview ch. 4–8: 8 new cards, 8/8 quotes verified
+
+_Date: 2026-11-27_
+
+- **Rate limiter:**
+  - algorithm choice: token bucket for bursts, leaking bucket for a steady
+    rate; fixed windows let 2× through at the edges; Cloudflare's sliding
+    counter was wrong on 0.003% of requests;
+  - running it distributed: atomic counters instead of locks, a central
+    store instead of sticky sessions, 429 with retry headers.
+- **Consistent hashing:** `hash % N` moves most keys; 100–200 virtual nodes
+  bring the spread to 10%–5%.
+- **Key-value store:**
+  - consistency vs availability under a network split;
+  - quorum tuning: W + R > N, typically N = 3, W = R = 2;
+  - conflicts and failures: vector clocks, gossip, hinted handoff, Merkle
+    trees.
+- **Unique IDs:** Snowflake 64-bit layout, 4,096 IDs per ms per machine,
+  about 69 years.
+- **Short codes:** 62^7 ≈ 3.5 trillion; 301 vs 302 trades server load
+  against analytics.
+
+These sit with ddia.retry-twice, ddia.lose-recent-writes and
+ddia.prevent-or-apologize. Xu gives the mechanisms; Kleppmann gives the
+caveats.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-013] System Design Interview ch. 4–15 complete: 18 cards, 18/18 quotes verified
+
+_Date: 2026-11-27_
+
+Batches 3–5 added 10 cards:
+- fetching from many hosts
+- crawler robustness
+- notification pipeline
+- fanout (push, pull, hybrid)
+- server push (WebSocket, presence by heartbeat)
+- message storage and sync
+- precomputed top-k
+- upload pipeline (pre-signed URLs, task graph)
+- CDN cost (about $150K a day for the example; long tail)
+- file sync (blocks, delta sync, first write wins, long polling)
+
+Xu's chapters are worked mechanisms. Most cards pair with a DDIA, Release
+It! or BSRS card that gives the caveat or the failure story, for example
+sdi.fanout with ddia.load-shape, sdi.quorum-tuning with ddia.lose-recent-writes,
+and sdi.upload-pipeline with bsrs.hold-sensitive-data.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-014, part 1] DDIA ch. 3, 4, 10: 9 new cards, 9/9 quotes verified
+
+_Date: 2026-11-27_
+
+Each chapter was read summary-first, and only the sections that drive
+decisions were read in full (about 19K of roughly 60K words).
+
+- **Ch. 3:**
+  - storage-engine choice: test with your own workload; LSM compaction can
+    fall behind silently;
+  - index design: column order in multi-column indexes; spatial and fuzzy
+    indexes;
+  - in-memory data: the speed comes from avoiding encoding overhead, not
+    from skipping disk reads;
+  - OLTP vs analytics: small companies rarely need a warehouse.
+- **Ch. 4:**
+  - compatibility in both directions: data outlives code; preserve unknown
+    fields;
+  - encoding format: built-in serialisation is a security and lock-in
+    trap; JSON loses precision above 2^53;
+  - remote calls: don't make remote look local; REST for public APIs.
+- **Ch. 10:**
+  - batch-job design: don't write record by record into production; build
+    and swap; human fault tolerance;
+  - raw data first: "raw data is better".
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-015] DDIA gap-fill, ch. 6–9 and 11: 10 new cards, 10/10 quotes verified
+
+_Date: 2026-11-27_
+
+Each unread section was checked against the existing ddia.* and sdi.* cards
+first, and only true gaps were carded:
+- **Ch. 6:** partition scheme (local vs global secondary indexes);
+  rebalancing (human in the loop, because automatic rebalancing plus
+  automatic failure detection can cascade).
+- **Ch. 7:** lost updates (ORMs make unsafe read-modify-write easy; MySQL
+  repeatable read doesn't detect them); isolation level ("nobody really
+  knows what repeatable read means").
+- **Ch. 8:** failure-detection timeouts; clocks (silent data loss rather
+  than a crash; last write wins drops writes).
+- **Ch. 9:** when linearizability is needed (slow all the time; use
+  ZooKeeper or etcd); distributed transactions (in-doubt locks; the
+  coordinator is a database).
+- **Ch. 11:** queue or log (load balancing plus redelivery reorders);
+  event time (processing-time windows invent spikes; three timestamps for
+  device events).
+
+DDIA now has 46 cards. What remains unread is mechanism or already covered:
+leader-based replication basics, leaderless quorums (sdi.quorum-tuning), the
+ch. 12 ethics section (ddia.personal-data), and algorithm internals.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-015] Correction: DDIA card count
+
+_Date: 2026-11-27_
+
+The entry above says DDIA now has 46 cards. The correct count is 34: 15 from
+R-001, 9 from R-014 and 10 from R-015. The skill holds 215 cards in total.
+
+## [R-016] BSRS ch. 7, 14–16, 18: 7 new cards, 7/7 quotes verified
+
+_Date: 2026-11-27_
+
+- **Ch. 7:**
+  - patch readiness: rebuild often; immutable images; speed by severity;
+    patch the "top hits" before chasing zero-days;
+  - front layer: one edge for TLS, DDoS, protocols and overload, so "not
+    every layer … needs its own load protection".
+- **Ch. 14:**
+  - deploy what was reviewed: mandatory review, automation, verify
+    artifacts not people, configuration as code, no secrets in the repo;
+  - provenance policies: inline provenance (the 497,129-record empty-file
+    hash), one policy per deployment, actionable errors, breakglass.
+- **Ch. 15:** investigation logging: immutable central logs; about 200
+  days to discovery; a week of logs may be useless; secure debugging
+  endpoints; metadata is sensitive.
+- **Ch. 16:** disaster readiness: risk matrix; delegates; backup
+  communication channels; audit backups and alerts.
+- **Ch. 18:** recovering from a compromise: the attacker reacts; don't
+  restore the compromise; quarantine; rotate credentials.
+
+Deferred: ch. 12–13 (writing and testing code) belong in a coding-practices
+brain (T-006). Ch. 3 and 17 overlap existing cards. BSRS now has 22 cards.
+
+Confidence: high on extraction accuracy. The cards' usefulness is untested.
+
+## [R-017] Finding: DDD unread chapters, 12 cards for the brain
+
+_Date: 2026-11-27_
+
+Read Evans's pattern statements (the "Therefore:" passages) in ch. 3, 5, 6, 9, 10 and 16, plus the pages around them that hold the conditions and warnings. Twelve cards came out, all verified (12/12 quotes found on the cited pdf page). Overlap with the existing 15 ddd.* cards was avoided: evolving order is already ddd.upfront-structure, and aggregates are already ddd.consistency-boundaries.
+
+- New cards: modelers-write-code, same-thing-over-time (entity vs value), business-activity-or-plumbing (services), modules-by-concept, stored-data-breaks-rules (reconstitution), direct-lookup-roots (repositories), database-role, domain-literature ("read the book"), rule-as-object (specification), layers-by-rate-of-change, user-configurable-rules (knowledge level), plugin-framework-timing.
+- Two cards carry warnings a brainstorm is likely to miss: configurable rules turn the people configuring them into meta-level programmers (pdf p. 406), and a pluggable component framework should be neither the first nor the second large-scale structure on a project (pdf p. 410).
+- ddd.domain-literature is Evans's own case for this project's premise: when a field has textbooks, start the model from them (pdf p. 199).
+- Deferred to the coding-practices brain (T-006): all of ch. 10 supple design (intention-revealing interfaces, side-effect-free functions, assertions, conceptual contours, closure of operations, declarative design) and factories (pdf p. 128), which are code-level.
+- Not carded: system metaphor (pdf p. 389), judged rarely actionable in a brainstorm. Ch. 1 was not read in this pass.
+- The skill now has 234 cards.
+
+Confidence: high for the quotes and page cites; medium for the [inferred] skip-when lines, which are my reading, not Evans's.
+
+## [E-018] Finding: keyword search lost recall as the brain grew; BM25 recovers most of it
+
+_Date: 2026-11-27_
+
+E-016's 41 frozen brainstorm points were run through `search`, one query per point made of every content word in the point, over the 132 cards that existed at E-016 and over all 234. Gold = the 61 card links E-016 made, plus 24 links to new cards judged from index lines before any search ran (gold_new.md, hashed first).
+
+| Ranking | old links, 132 cards | old links, 234 cards | new links, 234 cards |
+|---|---|---|---|
+| match count (shipped in E-017) | 48% (29/61) | 30% (18/61) | 38% (9/24) |
+| BM25, k1 1.2, b 0.75 | 48% (29/61) | 41% (25/61) | 42% (10/24) |
+
+Figures are top-15 recall.
+
+- The match-count ranking lost 18 points as cards were added; BM25 loses 7. Most of the loss came from the ranking, which scored a common word like "data" the same as a rare one and broke ties alphabetically.
+- Search was already weak at 132 cards (48%). E-016's results came from reading the index, not from search.
+- Limits: the queries are every content word of a point, not the two to four keywords an agent would type; relevance of the new cards is my judgement from 110-character index lines; one run, no tuning, so no held-out set was needed, but also no estimate of noise. The new-card difference is one card.
+- The index printout is now 33,084 characters, about 8K tokens; SKILL.md said 4.5K.
+
+Confidence: high that the match-count ranking degraded with growth (same queries, same gold, only the card set changed); medium on the size of BM25's improvement, given one query style and one judge.
+
+## [R-018] Finding: Accelerate and Advanced Microservices, 12 cards
+
+_Date: 2026-11-27_
+
+Accelerate: read Appendix A (the 24 capabilities), then the chapter passages behind the ones that change a decision. Advanced Microservices: mapped ch. 2–9 by headings, read 12 sections. 12 cards, every quote found on the exact cited page.
+
+- Accelerate (5): change-approval, branch-lifetime, delivery-metrics, always-deployable, who-writes-tests. The strongest one for a brainstorm: in the authors' survey data, approval by a body outside the team was negatively correlated with lead time, deployment frequency and restore time, and not correlated with change fail rate; they recommend peer review plus a deployment pipeline, and show how that meets segregation of duties (pdf p. 105).
+- Advanced Microservices (7): error-contract, service-discovery, trace-every-request, api-change-policy, consumer-access, language-count, patches-welcome.
+- Disagreement recorded on microservices.language-count: Hunter wants a few core languages company-wide (floor(sqrt(developers/5)), p. 166); Accelerate found teams choosing their own tools did better (accelerate.team-tool-choice).
+- Not carded, already covered: Accelerate monitoring and proactive notification (SRE monitoring cards); Hunter's when-to-use-which-store (ddia.data-relationships, sdi.relational-or-not); Hunter's alerting (SRE pager cards). Not read: Hunter ch. 3 (deployments), ch. 8 (documentation), API standards and transports in ch. 2; Accelerate ch. 3, 8, 10, 11 (culture, product, leadership).
+- Two text problems handled: the Accelerate PDF drops ligatures ("Th", "fi", "ff"), so its quotes were verified with those letter pairs removed per word on both sides; the Advanced Microservices PDF's printed-page offset steps from 15 to 12 across the book, so `lookup.py page` now takes stepped offsets.
+- The verifier's next-page tolerance hid one off-by-one cite in this batch (fixed); whether earlier batches have the same problem is T-009.
+- The skill now has 246 cards; the index printout is 34,915 characters.
+
+Confidence: high for quotes and page cites; Accelerate's findings are correlations from cross-sectional survey data, and the cards say "in the authors' data" where it matters.
+
+## [R-019] Finding: exact-page audit of all 246 evidence quotes (T-009)
+
+_Date: 2026-11-27_
+
+Every card's evidence quote was looked up on the exact page `lookup.py page` opens, using the skill's own offsets, with each book re-extracted by pdftotext -layout.
+
+| Result | Cards |
+|---|---|
+| on the cited page | 242 |
+| starts on the cited page, runs onto the next | 2 |
+| on the cited page, confirmed by eye only | 1 |
+| on the neighbouring page (fixed) | 1 |
+
+- The miscite: ddd.rule-as-object, written today in R-017. Its quote and its factory branch are on pdf p. 206, not 205. My R-017 extraction window ran past the page break, and the old verifier accepted the next page. Source, branch and story pages corrected in both card files.
+- The eye-only case: releaseit.per-visitor-server-state, p. 155. Release It! repeats the sentence as a pull-quote beside the body text, and both text extractions interleave the two copies, so no tool output holds the sentence in one piece.
+- verify.py now requires the quote to be on the cited page or to start there. Re-run on the R-017 scratch copy, it flags the old cite.
+- Limit: only the quote's page is checkable. Page numbers inside branches and stories paraphrase the book and were not audited, except on the miscited card, where each was found by text search.
+
+Confidence: high. One run over every card, and the miscite was found by the check itself, not by spot-reading.
+
+## [R-020] Finding: multi-tenant SaaS from AWS and Azure guidance, 7 cards (first web sources)
+
+_Date: 2026-11-27_
+
+Read AWS "SaaS Tenant Isolation Strategies" (Aug 2020) pp. 1–14, 29–37 and "SaaS Architecture Fundamentals" (Aug 2022) pp. 9–17, 25–33, and four Azure Architecture Center pages (tenancy models, tenant life cycle, updates, noisy neighbour antipattern; updated June 2025). 7 cards, every quote found on the cited PDF page or in the named Azure section.
+
+- New cards: saas.silo-pool-bridge, saas.isolation-not-auth, saas.noisy-neighbour, saas.control-plane, saas.one-version-for-all, saas.tenant-lifecycle, saas.what-is-a-tenant.
+- The two strongest for a brainstorm: "Authentication and authorization are not equal to isolation" (AWS isolation, p. 2), with the rule that isolation should not be left to each developer; and Azure's advice to keep the commercial subscription state apart from the technical tenant state, with transitions that tolerate duplicate, delayed and out-of-order events.
+- Overlaps recorded, not re-carded: noisy neighbour vs releaseit.protect-critical-callers and sdi.rate-limit-*; shared isolation mechanism vs bsrs.shared-enforcement-framework.
+- Mechanics for web sources: cards carry a [doc key]; the AWS PDFs keep printed pages (offsets 5 and 4); Azure pages are cited by section heading. Copies are saved in the skill's sources/ folder; `lookup.py page DOC` opens them, and the cite audit checks them.
+- Limits: vendor-written guidance that leans toward the vendor's own services; AWS pages are 3–6 years old; Azure pages change, so the saved copy (2026-11-27) is the cited version.
+- Skill now 253 cards.
+
+Confidence: high for quotes and pages; medium on how far these generalise beyond B2B SaaS on a public cloud.
+
+## [R-021] Finding: local-first software (Kleppmann et al., Onward! 2019), 6 cards
+
+_Date: 2026-11-27_
+
+Read the paper's comparison of storage and sync infrastructure (pp. 165–168) and its findings and practitioner advice (pp. 171–175). 6 cards, every quote on the cited page.
+
+- New cards: localfirst.primary-copy, localfirst.who-writes-the-merge, localfirst.conflict-investment, localfirst.history-growth, localfirst.offline-by-default, localfirst.revoking-device-copies.
+- Relation to ddia.offline-or-multi-region-writes: sharpened, not contradicted. DDIA warns that last-write-wins silently loses writes; the paper reports that field-level merging with generic defaults was enough in all three prototypes ("Conflicts are not as significant a problem as we feared", p. 172).
+- Weight of that evidence: a five-person team plus about ten outside testers, no formal evaluation (p. 171). The card says so, and its skip-when keeps money and safety records out of it.
+- Dated statements kept as dated: Firebase, CloudKit and Realm as the 2019 sync options; Automerge not yet advisable in production (p. 173). Nothing after 2019 was added from memory.
+- Two branches are marked [inferred] because the paper raises the problem but not the fix: bounding history by a maximum offline period, and how to revoke data already on a device.
+- Mechanics: web PDFs are now extracted as plain text in `page` and the audit (two-column layout); the AWS cards still verify. Skill now 259 cards.
+
+Confidence: high for quotes and pages; low-to-medium for generalising the conflict finding beyond the prototypes' document-editing use.
+
+## [R-022] Finding: AWS Builders' Library, 8 cards and one disagreement with Release It!
+
+_Date: 2026-11-27_
+
+Read eight articles (2019–2021): avoiding fallback (in full), and the decision sections of static stability, shuffle sharding, caching, queue backlogs, rollback safety, fairness in multi-tenant systems, and constant work. 8 cards, every quote found in the saved article.
+
+- New cards: bl.avoid-fallback, bl.static-stability, bl.shuffle-sharding, bl.cache-modes, bl.queue-backlog, bl.rollback-safety, bl.quota-experience, bl.constant-work.
+- Disagreement recorded on both cards: Release It! designs fallback modes for features whose dependency is down; Amazon "almost never" uses fallback, because paths that run only during failures are untested, can fail themselves and widen outages. Its 2001 story: a cache-failure fallback to direct database queries took down the whole site and the fulfilment centres. The two agree on failing fast with a clear error. Dropping a feature is not fallback in Amazon's sense.
+- Overlaps noted on the cards rather than re-carded: queues (ddia.queue-or-log), rollback (ddia.compatibility-both-ways), quotas (saas.noisy-neighbour, sdi.rate-limit-algorithm), static stability (sre.site-loss, bsrs.dependency-down).
+- Skipped as already covered: retries and backoff, idempotent APIs, load shedding, hands-off deployments.
+- Citation limits: no page numbers (cards name sections); the saved pages show some authors only by first name, so citations give title and date, not authors. `page bl-<article> WORDS` matching is loose because the page markup runs headings into their paragraphs.
+- Skill now 267 cards.
+
+Confidence: high for quotes; these are single-company practice reports, not studies, which the cards' wording reflects ("Amazon found", "Amazon calls").
+
+## [R-023] Finding: LLM features from OWASP Top 10 for LLM Applications 2025 and Anthropic's agents article, 7 cards
+
+_Date: 2026-11-28_
+
+Read OWASP entries LLM01, 02, 05, 06, 07, 08, 10 (descriptions and mitigations) and the decision sections of Anthropic's "Building effective agents" (Dec 2024). 7 cards, every quote found in the saved source.
+
+- New cards: llm.simplest-that-works, llm.tool-permissions, llm.output-untrusted, llm.system-prompt-not-control, llm.retrieval-permissions, llm.unbounded-consumption, llm.agent-tool-design.
+- The design core: OWASP says it is unclear whether fool-proof prevention of prompt injection exists, so the decisions are about limiting damage: narrow tools, the user's own permissions, authorization in downstream systems ("complete mediation"), human approval for high-impact actions, output treated as untrusted input.
+- Overlaps noted on the cards: bsrs.smallest-trusted-core and bsrs.damage-by-access (least privilege), saas.isolation-not-auth (retrieval across tenants), bsrs.cheapest-overload and bl.quota-experience (cost abuse).
+- Not carded: LLM03 supply chain, LLM04 data and model poisoning, LLM09 misinformation (model-building or content concerns more than system design for an app team).
+- SKILL.md's "not covered" paragraph now lists only hallucination and grounding, evaluating non-deterministic output beyond "measure and iterate", and human handoff.
+- Skill now 274 cards.
+
+Confidence: high for quotes; OWASP entries are consensus guidance, Anthropic's article is one vendor's practice.
+
+## [R-024] Finding: DORA 2024 report, 3 cards and one revision to an Accelerate card
+
+_Date: 2026-11-28_
+
+Read the executive summary and the passages on delivery metrics (pp. 9–12), AI's downstream impact (pp. 32–40), platform engineering (pp. 49–54) and cloud (p. 75) of the 2024 Accelerate State of DevOps report. The 2025 report is behind a Google Cloud form and was not used. 3 cards, every quote on the cited page.
+
+- dora.ai-adoption-delivery: a 25% rise in AI adoption went with estimated gains in productivity (2.1%), documentation quality (7.5%) and code quality (3.4%), and estimated drops in delivery throughput (1.5%) and stability (7.2%). The authors' reading: AI does not improve delivery without small batches and robust testing.
+- dora.internal-platform: platform users had 8% higher individual productivity and 10% higher team performance, but 8% lower throughput and 14% lower change stability; mandatory exclusive use went with a further 6% drop in throughput.
+- dora.cloud-flexibility: lift-and-shift without using cloud flexibility may be worse than staying in the data center.
+- Revision: accelerate.delivery-metrics now carries a "books differ" line: five metrics (rework rate added; failed deployment recovery time), and throughput and stability starting to separate.
+- Not carded: stable priorities, user-centricity, transformational leadership (organisational, not system design).
+- Mechanics: the 39 MB PDF is bundled as page-numbered text; `page dora-2024 N` and the audit read it. Skill now 277 cards.
+
+Confidence: high for quotes; these are survey associations with 89% uncertainty intervals, which the cards state.
+
+## [R-025] Finding: Google API Improvement Proposals, 5 cards
+
+_Date: 2026-11-28_
+
+Read the openings and must/should rules of AIP-121, 151, 154, 155, 158, 164, 180, 185, 193, and the rationale passages of the five carded ones. 5 cards, every quote found in the saved AIP.
+
+- New cards: aip.long-running-operations, aip.etag-freshness, aip.paginate-from-start, aip.soft-delete, aip.what-breaks-clients.
+- The sharpest: paginate from the first release, because adding pagination later breaks old clients that assume they got every item (AIP-158, AIP-180); page tokens must be opaque, because users who can parse them will.
+- Restatements, not carded: AIP-193 errors (microservices.error-contract), AIP-185 versioning (microservices.api-change-policy; Google exposes only major versions), AIP-155 request IDs (ddia.retry-twice), AIP-121 resource-oriented design (microservices.split-by-nouns-and-verbs).
+- One verification snag: a quote spanning a markdown link failed to match; the card now quotes the preceding sentence.
+- Skill now 282 cards.
+
+Confidence: high for quotes; AIPs are Google's internal standard and are revised over time (AIP-164's changelog has a 2026-04-28 entry).
+
+## [E-019] Finding: search at 282 cards; whole design points beat three keywords; web cards reachable
+
+_Date: 2026-11-28_
+
+Same 41 frozen points as E-016 and E-018, BM25 as shipped, top-15 recall. Gold: E-016's 61 links, gold_new.md (24), and gold_newer.md (17 links to the 48 cards added after 234, judged and hashed before the run).
+
+| Card set | Query | E-016 links | gold_new | gold_newer |
+|---|---|---|---|---|
+| 132 | whole point | 49% (30/61) | — | — |
+| 234 | whole point | 39% (24/61) | 42% (10/24) | — |
+| 282 | whole point | 39% (24/61) | 42% (10/24) | 59% (10/17) |
+| 282 | 3 keywords | 23% (14/61) | 21% (5/24) | 29% (5/17) |
+
+- No crowding from 234 to 282. The 234 figure re-measures at 39% (card 9 had 41%) because card text was edited since; the comparison here is like for like.
+- Whole points beat three keywords by 19 points overall (43% vs 24%). The keywords were chosen by rule, without looking at cards, and the rule picked some weak words, so an agent would probably do better; the guidance to pass the whole point holds either way, since it costs nothing.
+- The web-source cards are easier to reach than the book cards (59%); their misses are listed on card 18.
+- Searching remains under half recall, so reading the index stays the primary route (SKILL.md step 3, unchanged).
+
+Confidence: high on the direction of the query-style gap; medium on its size (one keyword rule, one judge).
+
+## [E-020] Finding: the brain on three AI-service architectures
+
+_Date: 2026-11-28_
+
+Enterprise AI search (Glean-style), cloud coding agent (Devin/Cursor/Codex-style) and ambient clinical scribe (Abridge-style), each grounded in one web search of public material, 19 of my own points per design, then the skill workflow.
+
+| Design | Confirm | Sharpen | Change | No card | Added |
+|---|---|---|---|---|---|
+| Enterprise AI search | 4 | 13 | 1 | 1 | 3 |
+| Cloud coding agent | 3 | 14 | 1 | 1 | 2 |
+| Ambient clinical scribe | 3 | 14 | 0 | 2 | 4 |
+
+- Changes: a connector re-sync that deletes what is missing from a listing would wipe a source on an empty API response (SRE Workbook p. 196); resuming a coding task on a new VM lets the paused old VM push over it, so pushes need a fencing check (DDIA p. 303).
+- Where the value came from: mostly the operations, security and data books (SRE Workbook, BSRS, DDIA, Release It!). The llm.* cards mostly confirmed AI-specific points; I wrote those cards, so the confirmation says little.
+- Recurring gap, all three designs: evaluating model output and catching hallucination. The SRE Workbook's "golden data" (p. 269) is the nearest card-backed answer.
+- Limit: I wrote the cards and know the index, so my "own points first" are contaminated; a fresh agent would likely get more from the brain, not less.
+
+## [R-026] Finding: applied-llms.org, 8 cards on evaluation, grounding and running LLM features
+
+_Date: 2026-11-28_
+
+Read 23 of the article's sections (retrieval, workflows, caching, fine-tuning, all of evaluation and monitoring, data, working with models, product, strategy). 8 cards, every quote found in the saved copy.
+
+- New cards: applied.eval-from-day-one, applied.hallucination-guardrails, applied.pin-models, applied.retrieval-baseline, applied.look-at-the-data, applied.hitl-and-risk, applied.buy-generic-llm-features, applied.api-or-self-host.
+- Closes most of the gap E-020 found in all three designs: concrete eval practice (assertions from real samples with three or more criteria; pairwise model judges with order swapped; binary or pairwise human labels) and grounding (a 5–10% baseline of factual inconsistency; deterministic "I don't know" when retrieval finds nothing; code-verified citations).
+- A build-or-buy rule for AI features (T-005's subject) now has its own card: the authors name a docs chatbot and a knowledge-base support bot, E-016's scenario B, as features a product company should buy.
+- Agrees with llm.simplest-that-works on deterministic workflows over agents; not duplicated.
+- Skill now 290 cards. Still uncovered: human handoff; enterprise model-traffic plumbing (parts 2–3).
+
+Confidence: high for quotes; practitioner experience from six authors, with figures as of 2024.
+
+## [R-027] Finding: Chip Huyen's generative AI platform, 5 cards and one disagreement
+
+_Date: 2026-11-28_
+
+Read 13 decision sections of "Building A Generative AI Platform" (July 2024). 5 cards, every quote found in the saved copy.
+
+- New cards: genai.model-gateway, genai.router, genai.pii-before-external-api, genai.guardrails-vs-streaming, genai.cache-layers.
+- Disagreement, recorded on genai.model-gateway and bl.avoid-fallback: Huyen's gateway routes to alternative models when the primary API fails; Amazon avoids fallback paths that only run during failures. Reconciled on the card: split traffic across providers continuously.
+- Partly closes the handoff gap: escalate to a human on key phrases or by a model's decision (genai.guardrails-vs-streaming).
+- Not carded: observability (applied.look-at-the-data, microservices.trace-every-request), write actions (llm.tool-permissions), orchestration (llm.simplest-that-works), text-to-SQL (applied.buy-generic-llm-features).
+- Added an [inferred] branch to genai.cache-layers: include permissions or tenant in cache keys.
+- Skill now 295 cards. Still uncovered: enterprise network isolation and identity for model traffic (part 3).
+
+Confidence: high for quotes; one practitioner's synthesis, tool names as of 2024.
+
+## [R-028] Finding: Azure Architecture Center AI guidance, 7 vendor-neutral cards
+
+_Date: 2026-11-28_
+
+Read the decision sections of three pages (gateway guide, multiple-backends guide, baseline chat reference architecture; updated 2026). 7 cards, every quote found in the saved pages, written without product names where the decision is general.
+
+- New cards: azai.gateway-costs-and-risks, azai.chargeback-and-quota, azai.conversation-ownership, azai.chat-state-and-recovery, azai.agents-as-code, azai.agent-permission-boundaries, azai.private-model-traffic.
+- The sharpest: conversation IDs from the client must be checked for ownership on every request, because an agent service that authorizes at project level will read or write any conversation it is given ("Don't trust conversation identifiers from the client").
+- Balance against genai.model-gateway: Azure lists the gateway's own costs (single point of failure, wider attack surface, sees all prompts) and when not to use one.
+- Thread T-008 (prompts and model settings as configuration) answered from azai.agents-as-code, applied.pin-models and applied.eval-from-day-one.
+- Not carded: multiregion design (restates sre.site-loss and sdi.lose-a-data-center).
+- Skill now 302 cards. Uncovered for AI systems: handoff design beyond escalation.
+
+Confidence: high for quotes; vendor guidance for its own platform, generalised on the cards.
+
+## [R-029] Finding: AWS Well-Architected Generative AI Lens, 8 vendor-neutral cards
+
+_Date: 2026-11-28_
+
+Read the scenarios (multi-tenant AI platform, autonomous call center, knowledge worker co-pilot) and the best practices most likely to add decisions (agent timeouts and stopping conditions, failure recovery, cost-aware filtering, data poisoning, region failover, vector sizes) of the 261-page lens, version of 2025-11-19. 8 cards, every quote on its cited printed page (pdf page = printed + 8).
+
+- New cards: awsai.handoff-with-context, awsai.agent-runtime-limits, awsai.derived-data, awsai.platform-split, awsai.guardrail-scope, awsai.combined-access, awsai.memory-contamination, awsai.chunk-and-embed.
+- Closes the last listed AI gap: handoff to people beyond "escalate" (confidence threshold, customer preference, a task carrying history, context and recommended actions).
+- New risks no earlier source named: synthesis across sources a user may read separately can reveal what they may not know ("inferential access control"); false facts spread through shared memory and need quarantine and provenance.
+- Disagreements recorded on both cards: content logs (applied) vs metadata-only logs (lens); guardrails on all retrieved text (OWASP) vs only unverified text (lens).
+- Not carded: region failover (restates sre.site-loss, with the note that index and agent tools must exist in the failover region), load testing, prompt and model catalogs, right-sizing, agent least privilege, the agentic AI patterns section (restates llm.simplest-that-works).
+- The lens's chunking cost figures (30–50% processing, 200–400% storage) carry no measurement details; the card says so.
+- Tool fix: audit.py normalisation now maps ffi and ffl ligatures; without it one correct quote read as not found.
+
+Confidence: high for quotes; scenario designs are AWS examples, not measured deployments.
+
+## [E-021] Finding: rerunning the Glean-style design against the 28 new AI cards
+
+_Date: 2026-11-28_
+
+Judged each card added since E-020 (applied 8, genai 5, azai 7, awsai 8) against the E-020 enterprise AI search answer. 13 new points, 9 sharpen, 3 confirm, 3 skip, 0 change.
+
+- Closed: hallucination and grounding beyond citations (check in code that each cited source was retrieved; empty retrieval answers "I don't know" without a model call).
+- Partly closed: answer quality when staff may not read customer data. Methods are carded; the conflict between reading real outputs daily and logging metadata only is now on both cards, not resolved.
+- Still open: ranking quality; identity matching across sources; re-sync deletion rules.
+- New points were mostly security and plumbing missing from E-020: conversation ownership checks, answer caches keyed by the user's permissions (an inferred branch on genai.cache-layers), private model traffic, permissions across combined sources, agent run limits, model pinning.
+- This revises the [E-020] note that the AI cards "mostly confirmed": for this design the 28 newer cards added more points (13) than the index scan did in E-020 (3).
+- Limit: not blind; I wrote the design and the cards, and judged them myself. One design of three.
+
+Confidence: medium.
+
+## [R-030] Finding: search ranking evaluation, 5 cards
+
+_Date: 2026-11-28_
+
+Read chapter 8 of Manning, Raghavan & Schütze, "Introduction to Information Retrieval" (sections 8.1, 8.2, 8.4-8.6; user's local copy) and two papers: Joachims et al. 2005 on clicks as feedback, Thomas et al. 2024 on model-written relevance labels at Bing. 5 cards, every quote on its cited page.
+
+- New cards: ir.test-collection, ir.which-metric, ir.ab-test-ranking, ir.clicks-are-relative, ir.model-relevance-labels.
+- Closes E-021's open item "ranking quality": a test set of at least 50 information needs written by domain experts, tuned on a separate development set (pp. 152-153, 164); judge agreement is only "fair" (kappa 0.67-0.8), but swapping judges rarely changes which system wins, so compare versions rather than claim absolute quality (p. 166).
+- For enterprise search the book names the metric: user productivity, time spent looking for information (p. 169).
+- Clicks: trust bias held even when the top two results were secretly swapped (Joachims p. 5); "clicked beats skipped above" agreed with explicit judgments 80.8% of the time against 89.5% between judges (p. 6). Lab study, 34 and 22 undergraduates, 2005.
+- Model labels: selected against gold labels from real searchers; at Bing +28% accuracy over typical crowd workers at 1/20 the cost (Thomas p. 8, Bing's own resources); retraining the ranker on them gave about six months' improvement in one step (p. 9); results shift unpredictably with prompt paraphrases, so the gold set stays.
+- Evaluation when staff may not read customer data: only an inferred branch (run the labelling model inside the customer's environment, gold labels from that customer's users). Still partly open.
+- Tool fix: audit.py routed cards by id prefix before the [doc] tag, so paper-sourced ir.* cards were checked against the book; it now reads [doc] from the source line first.
+
+Confidence: high for quotes; the Bing figures are one company's own report.
+
+## [R-031] Finding: free sources on GPU serving and its effect on AI application design
+
+_Date: 2026-11-28_
+
+Six web searches; ~/code/books has none (its AI books predate language-model serving). Bridge rows: (1) cost counted in tokens, (2) prompt phase vs reply phase, (3) memory per conversation, (4) batching and the latency/throughput trade, (5) reuse of shared prompt openings, (6) slow capacity and overload. Row marks are from search summaries, not reading.
+
+- Production write-ups from chat products (the bridge itself): Mooncake, Kimi's serving system (arXiv 2407.00079, FAST 2025 best paper; rows 2, 3, 5, 6; early rejection using predicted output length; Kimi handles 75% more requests); DeepSeek V3/R1 inference overview (GitHub, March 2025; rows 1, 4, 5, 6; figures such as 56.3% prompt-cache hits and a 545% theoretical margin seen only in secondary coverage); Anthropic "A postmortem of three recent issues" (Sept 2025; routing by context length across hardware pools, sticky routing, quality bugs from hardware differences).
+- Practitioner guides: Databricks "LLM Inference Performance Engineering" (rows 1, 2, 4; latency = time to first token + time per output token × output tokens); Kiely, "Inference Engineering" (free book from Baseten, a vendor; NVIDIA GPUs); Bekman, "Machine Learning Engineering" (open book; not checked this session).
+- Foundations: "How to Scale Your Model" (Google DeepMind authors, free; TPU-focused; Part 7 inference, Part 8 serving); Horace He, "Making Deep Learning Go Brrrr" (not checked).
+- Serving research (GPU side only, from memory, not checked): Orca (OSDI 2022, continuous batching), vLLM (SOSP 2023, memory paging), DistServe and Sarathi-Serve (OSDI 2024), Splitwise (ISCA 2024, Azure traces).
+- App side: provider documentation on token-based rate limits, prompt caching and batch processing (not checked); AWS lens inference sections already saved.
+- Recommended order: production write-ups (Mooncake, DeepSeek) for the GPU side; provider docs plus the AWS lens for the app side; research papers only for gaps.
+
+Confidence: medium (existence checked for most; contents mostly from summaries).
+
+## [R-032] Finding: GPU serving from production write-ups, 6 cards
+
+_Date: 2026-11-28_
+
+Read Mooncake (Kimi's serving platform; arXiv 2407.00079v5, sections 1, 5, 7, 8) and DeepSeek's V3/R1 inference overview (March 2025). 6 cards, neutral words. At the user's request a third source was dropped and is not to be used; the two cards that leaned on it were rebuilt on Mooncake. This supersedes that source's place in [R-031].
+
+- New cards: gpu.two-latency-targets, gpu.overload-admission, gpu.count-tokens-not-requests, gpu.conversation-state-reuse, gpu.memory-per-conversation, gpu.capacity-over-the-day.
+- Overload is the normal state for a model service: "processing every incoming request is neither economical nor realistic" (Mooncake p. 12). Load is measured as predicted latency against two targets (first token, time between tokens), not requests in flight. Rejecting before the prompt stage, and predicting the reply-stage load, cut rejections from 4,183 to 3,771 to 3,589 in a 23,000-request replay at twice speed (p. 17).
+- The unit of capacity is tokens and per-conversation memory: DeepSeek's balancers even out input tokens and that memory per GPU; prices differ for cached input, other input and output ($0.14 / $0.55 / $2.19 per million).
+- Saved state is matched by prompt opening (each block's key hashes all blocks before it, Mooncake pp. 5, 7); keeping the opening stable is an inferred rule, not stated.
+- DeepSeek moves GPUs from serving to research and training at night and discounts off-peak prices.
+- Correction to my earlier chat message: the cards are bl.queue-backlog (singular) and there is no bl.fairness card.
+- Not carded: kernels, expert parallelism, communication overlap, hardware choice.
+
+Confidence: high for quotes; both sources describe their authors' own systems.
+
+## [R-033] Finding: the application side of GPU limits, 4 cards from provider docs and the AWS lens
+
+_Date: 2026-11-28_
+
+Read two model providers' documentation on rate limits, prompt caching and batch processing (OpenAI, Anthropic; fetched 2026-11-28) and the AWS lens's reply-length and provisioned-throughput pages. 4 cards in neutral words.
+
+- New cards: gpu.provider-limits, gpu.prompt-caching, gpu.defer-to-batch, gpu.cap-reply-length.
+- Limits run on three meters (requests, input tokens, output tokens per minute), and whichever fills first binds; both providers set them per organization or project, so per-user limits are the application's job. A ramp limit refuses sharp growth even within limits; one provider's rule of thumb above 1M input tokens a minute is at most 50% growth per 15 minutes.
+- Caching: stable content first, changing content last, append rather than rewrite; reused input up to 95% cheaper, writes 1.25x to 2.5x the input price; summarizing or truncating history resets reuse. This supports the formerly inferred branch on gpu.conversation-state-reuse and adds a tension to gpu.memory-per-conversation.
+- Providers differ: one counts only uncached input toward its input-token limit (2M limit at 80% hits carries 10M a minute).
+- Batch: half price, more headroom, done within 24 hours (one provider: most within an hour); expired items are cancelled, so items need their own IDs for resubmission.
+- Reply length: hard caps, brevity prompts, fixed keys where code reads the answer (AWS lens pp. 218-219).
+
+Confidence: high for quotes; provider documentation changes often, and the saved copies are the cited versions.
+
+## [E-023] Finding: the ChatGPT-at-scale answer rerun against the 10 GPU cards
+
+_Date: 2026-11-28_
+
+Each gpu.* card judged against the earlier ChatGPT answer: 1 change, 4 sharpen, 4 new points, 1 skip.
+
+- Change: the baseline said a demand jump leaves only two choices, limit or refuse. DeepSeek moves GPUs between serving and research or training by time of day and discounts off-peak use, so capacity can also be taken back from deferrable work.
+- Sharpened: per-plan message caps (count tokens and context, cap reply length), refusing fast (measure load as predicted latency, reject before the prompt stage, predict ahead), streaming (two latency targets).
+- New: conversation-state reuse, prompt layout for caching, memory per conversation, deferring background calls.
+- The baseline's not-covered item is partly closed: reuse of shared text is covered; the mechanics of batching are not.
+- Limit: not blind; I wrote the baseline, the cards and the marks.
+
+Confidence: medium.
+
+## [R-034] Finding: how batching works, 2 engine-choice cards
+
+_Date: 2026-11-28_
+
+Read Orca (OSDI 2022) and vLLM (SOSP 2023). 2 cards, both for teams serving their own models; skip when the model is used through a provider's API.
+
+- gpu.continuous-batching: with batching per request, early-finished requests cannot return and new ones wait for the whole batch (Orca p. 2); scheduling per generation step gave 36.9x throughput at the same latency on a 175B model (p. 2).
+- gpu.memory-reservation: reserving memory for the longest possible reply left only 20.4-38.2% of it holding real state (vLLM p. 2); handing it out in blocks gave 2-4x throughput (p. 1); parallel samples and beam search share prompt memory (up to 55% saving, p. 4); under memory pressure the newest requests are preempted first and later swapped back or recomputed (p. 8).
+- Inferred links recorded on the cards: on reserve-for-maximum engines the reply-length cap sets how many requests fit; under per-request batching one long reply delays every short one in its batch.
+- Closes E-023's open batching item at the decision level. Kernels, parallelism and hardware stay out on purpose.
+
+Confidence: high for quotes; both are research systems measured by their authors.
+
+## [E-024] Finding: search at 327 cards; new cards reachable, older cards crowded
+
+_Date: 2026-11-28_
+
+BM25 as shipped, whole-point queries, top-15 recall. Gold for (B) hashed before the run.
+
+| Test | 282 subset | 327 |
+|---|---|---|
+| E-016's 61 links (frozen 41 points) | 39% (24) | 31% (19) |
+| gold_new (24 links) | 42% | 42% |
+| gold_newer (17 links) | 71% | 65% |
+| (B) 26 links to the 45 new cards, queries from answers written before them | — | 65% (17) |
+
+- The new cards are reachable: 65%, against E-019's 59% for the web cards then new. Queries came from text written before the cards existed, so they were not worded to match them; the gold was mine.
+- Crowding is real for the older cards: 8 points down. All five lost links slid from ranks 8-12 to 19, under longer AI and GPU cards; some of those may bear on the same points, since the old gold never judged them, so the loss of usefulness is likely smaller than 8 points.
+- gold_newer at 282 reads 71% now against 59% in E-019; card text was edited since (added "books differ" lines and cross-references), so only like-for-like comparisons within this run hold.
+- The user's own two GPU questions put 8 gpu.* cards each in the top 15.
+
+Confidence: medium (one gold-writer, one ranking function).
+
+## [O-note] Record edit: one source removed from earlier entries
+
+_Date: 2026-11-28_
+
+At the user's request, before the repository was made public, mentions of one dropped source were removed from [R-031] above, one CHANGELOG line and one closed card. This is the only edit to earlier append-only entries; nothing else in them changed.

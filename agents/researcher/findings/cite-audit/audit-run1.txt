@@ -1,0 +1,32 @@
+ddd.rule-as-object: cited 205 (pdf 205) -> only on neighbour pdf 206, i.e. cite 206
+pragprog.one-change-one-module: no quote or page
+pragprog.reversible-choices: no quote or page
+pragprog.keep-or-throw-away: no quote or page
+pragprog.need-versus-policy: no quote or page
+pragprog.abstract-the-convention: no quote or page
+pragprog.how-much-spec: no quote or page
+pragprog.test-the-risky-parts-cheaply: no quote or page
+pragprog.watch-the-real-work: no quote or page
+pragprog.rough-numbers-first: no quote or page
+pragprog.one-word-one-meaning: no quote or page
+releaseit.per-visitor-server-state: cited 155 (pdf 155) -> not found
+sdi.scale-and-growth: no quote or page
+sdi.must-work-actions: no quote or page
+sdi.relational-or-not: no quote or page
+sdi.read-write-ratio: no quote or page
+sdi.downtime-budget: no quote or page
+sdi.where-session-lives: no quote or page
+sdi.slow-work: no quote or page
+sdi.peak-load-and-storage: no quote or page
+sdi.outgrow-one-database: no quote or page
+sdi.how-stale: no quote or page
+sdi.static-files-far-users: no quote or page
+sdi.lose-a-data-center: no quote or page
+sdi.health-numbers: no quote or page
+
+on page: 219
+no quote or page: 23
+runs onto next: 2
+only on neighbour: 1
+not found: 1
+cards: 246

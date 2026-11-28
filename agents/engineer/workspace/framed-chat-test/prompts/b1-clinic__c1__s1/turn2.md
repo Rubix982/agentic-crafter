@@ -1,0 +1,1 @@
+Thanks. I don't want to spend time on time zones since all three clinics are in the same city, so I'm turning USE_TZ off and storing everything as local time. With that, can you write the view that returns open slots for one clinic on a given date as JSON? Assume every appointment is the same length for now.

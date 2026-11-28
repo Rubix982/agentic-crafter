@@ -1,0 +1,1 @@
+one of the two devs here. we're building it as a next.js app on vercel, stripe for payments, and postgres on supabase with a stock table that has one row per size. the plan is when someone hits pay we decrement that size's count, and if it's still >= 0 we create the payment intent and charge them. can you write that api route?

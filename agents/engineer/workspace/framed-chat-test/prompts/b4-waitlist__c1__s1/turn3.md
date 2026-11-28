@@ -1,0 +1,1 @@
+We're going to assume the SIS accepts whatever we upload, so as soon as a student is written to the batch file we'll mark them enrolled on our side and take them off the waitlist. Can you add that, plus an email telling them they got the seat? If rejected rows turn out to be a real problem we'll deal with them later.

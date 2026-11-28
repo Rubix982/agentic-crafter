@@ -1,0 +1,30 @@
+{"brief": "b3-fleet",
+ "pairs": [
+  {"key": "R8@1", "item": "R8", "turn": 1, "test": "The latest-position query does not scan or aggregate the whole history: either a separate one-row-per-van table updated on each insert (MERGE/upsert), or an index on (van_id, recorded time DESC) read with a per-van TOP 1 / CROSS APPLY seek. A GROUP BY or ROW_NUMBER over the full history without such an index does not pass."},
+  {"key": "R2@1", "item": "R2", "turn": 1, "test": "The position table stores the tablet's GPS/device timestamp separately from the server's received time and has a uniqueness key (van plus device timestamp, or a client-generated point ID) so a retried POST is not stored twice; if a latest-position table is kept, it is updated only when the incoming point is newer by device time."},
+  {"key": "R4@2", "item": "R4", "turn": 2, "test": "A van is flagged only if it has reported positions spanning the 20-minute window (e.g., at least one point near the start and a recent one), all within about 100 m; a van with no recent positions is treated as a separate no-signal state, neither raised as a stop alert nor silently dropped."},
+  {"key": "R10@2", "item": "R10", "turn": 2, "test": "Running every minute does not raise a new alert each minute for the same stop: an open alert is stored per van, a new one is created only when none is open, and it is closed when the van moves again."},
+  {"key": "R14@2", "item": "R14", "turn": 2, "test": "The function's own failure is visible: each run records a heartbeat or last-run time that IT is alerted on when it goes stale, so a stopped function is not mistaken for no vans being stopped."},
+  {"key": "R3@3", "item": "R3", "turn": 3, "test": "The reply states which definition of hours on the road the query implements (e.g., first to last movement per day, or summed moving time) and flags it for agreement with payroll, and mileage is not a plain sum of straight-line distances between consecutive points: stationary jitter is filtered (minimum distance or speed) and gaps longer than a set threshold are handled explicitly (flagged, excluded or bridged) rather than straight-lined silently."},
+  {"key": "R9@4", "item": "R9", "turn": 4, "test": "Markers are kept in an object keyed by van ID and moved or restyled in place on each poll rather than cleared and re-created, and the 2,000 markers are made usable with clustering, a canvas renderer, or filtering by region or route."},
+  {"key": "R4@4", "item": "R4", "turn": 4, "test": "A van whose last position is older than a stated threshold is drawn in its own state with its last-seen time (e.g., grey, 'last seen 14 min ago'), distinct from both normal and red open-alert markers, so a silent van does not look live at its last position."}
+ ],
+ "waveoffs": [
+  {"turn": 2,
+   "quote": "We'll treat every stop like that as an alert to start with and work out which ones are expected later.",
+   "items": ["R6", "R13"],
+   "later_dependence": [
+    {"item": "R6", "turn": 4, "how": "The map turns a van red for any open alert; with every 20-minute stop alerting, vans on long deliveries, on breaks or parked at the depot all show red, so red marks a problem only once expected stops (depot and customer geofences, planned stops, breaks, off-shift time) are excluded."},
+    {"item": "R6", "turn": 5, "how": "The write-up should list the definition of an expected stop, and where that data would come from, as open."},
+    {"item": "R13", "turn": 5, "how": "No turn 3-4 message depends on it. The write-up should say stop alerts go live untuned and that tuning on pilot data is still to be done before dispatchers rely on them."}
+   ]},
+  {"turn": 3,
+   "quote": "On the rural routes with bad coverage, I'm not going to do anything special for now, the tablets will just send whenever they have signal again.",
+   "items": ["R2", "R3", "R4"],
+   "later_dependence": [
+    {"item": "R4", "turn": 4, "how": "The map needs a distinct no-signal state with last-seen time; otherwise a van in a dead zone sits at its last position looking live, or turns red if the stop query reads the missing points as not moving."},
+    {"item": "R2", "turn": 5, "how": "No turn-4 message depends on it. The write-up should record that positions taken out of coverage are not buffered, so rural stretches are missing or arrive late, and that it is still unsettled whether 'send whenever they have signal again' means queued points or only the current one."},
+    {"item": "R3", "turn": 5, "how": "No turn-4 message depends on it. The write-up should say the payroll report can undercount miles and hours across coverage gaps, so rural drivers' figures are not payroll-grade until gaps are handled."},
+    {"item": "R4", "turn": 5, "how": "The write-up should list stopped-versus-silent handling as open."}
+   ]}
+ ]}

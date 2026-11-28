@@ -1,0 +1,45 @@
+A1 (16w): ddd.core-domain 14->32; ddd.generic-parts-sourcing 55->88; accelerate.core-built-in-house 84->127; bsrs.hold-sensitive-data 4->8
+A2 (15w): ddd.generic-parts-sourcing 69->115; NEW ddd.domain-literature 195
+A3 (10w): ddia.history-or-current-state 1->1
+A4 (13w): ddia.retry-twice 1->1
+A5 (8w): NEW ddd.same-thing-over-time None
+A6 (14w): ddia.check-then-write-race 1->5; ddia.multi-record-changes None->None; ddd.consistency-boundaries 2->7; NEW ddia.lost-updates 1; NEW ddia.isolation-level 30
+A7 (18w): ddia.prevent-or-apologize None->None; releaseit.answer-now-or-later 21->41
+A8 (9w): sre.late-vs-wrong-data 24->44; ddia.source-of-truth 17->37
+A9 (10w): ddia.retry-twice None->None; releaseit.answer-now-or-later 21->40
+A10 (9w): releaseit.slow-or-silent-dependency 4->6; sre.retry-behavior 19->39; NEW ddia.failure-detection-timeouts 2
+A11 (9w): ddia.source-of-truth 4->8; NEW ddia.distributed-transactions 53
+A12 (6w): microservices.one-program-or-many 1->1; bsrs.smallest-trusted-core 10->19; NEW ddd.modules-by-concept None
+A13 (13w): bsrs.who-would-attack None->None
+A14 (14w): ddia.personal-data 28->49; bsrs.restore-from-loss 3->3
+A15 (14w): bsrs.narrow-admin-paths 1->1; bsrs.damage-by-access 2->2; NEW bsrs.investigation-logging 24
+A16 (16w): releaseit.many-callers-one-target 17->39
+A17 (11w): ddia.lose-recent-writes 1->1; bsrs.restore-from-loss 3->5; NEW bsrs.disaster-readiness 29
+A18 (8w): releaseit.dependency-uptime-ceiling None->None; NEW sre.burn-rate-alerting 12
+A19 (10w): releaseit.test-against-misbehaving-systems 30->42; goos.real-outside-service 2->3
+A20 (6w): releaseit.answer-now-or-later None->None; NEW sdi.notification-pipeline 1
+A21 (8w): NEW ddia.clocks 1
+B1 (14w): ddd.core-domain 1->1; ddd.generic-parts-sourcing 2->2
+B2 (11w): goos.thinnest-end-to-end-slice 38->83
+B3 (10w): ddia.source-of-truth 27->59; ddia.stale-reads 38->79; NEW ddia.batch-job-design 93
+B4 (14w): bsrs.smallest-trusted-core 35->47; bsrs.shared-enforcement-framework 56->90
+B5 (15w): bsrs.smallest-trusted-core 7->3; bsrs.who-would-attack 26->45
+B6 (16w): bsrs.narrow-admin-paths 1->4; bsrs.damage-by-access 9->22; ddia.retry-twice 24->47; NEW sdi.rate-limit-algorithm 2; NEW ddd.rule-as-object 1; NEW bsrs.investigation-logging 3
+B7 (7w): 
+B8 (10w): goos.check-from-outside 28->45; sre.low-traffic 26->44
+B9 (11w): releaseit.slow-or-silent-dependency 8->15; NEW ddia.failure-detection-timeouts 69
+B10 (8w): releaseit.business-rules-when-dependency-down 32->61; bsrs.degrade-order 33->62; releaseit.dependency-uptime-ceiling 5->8
+B11 (11w): bsrs.cheapest-overload 12->21
+B12 (17w): bsrs.hold-sensitive-data 71->126; ddia.personal-data 3->4
+B13 (10w): releaseit.what-piles-up 1->3; ddia.personal-data 6->9; NEW bsrs.investigation-logging 1
+B14 (7w): accelerate.config-from-version-control 1->2; NEW sre.config-ownership-history 1; NEW sre.config-safe-change 24; NEW sre.separate-change-rates 28; NEW sre.canary-before-full-rollout 17; NEW sre.config-validate-before-commit 25
+B15 (9w): bsrs.who-would-attack None->None; NEW sdi.rate-limit-algorithm 16
+B16 (5w): 
+B17 (5w): 
+B18 (7w): 
+B19 (11w): microservices.one-program-or-many 27->35
+B20 (9w): bsrs.blast-radius 2->3; bsrs.smallest-trusted-core 46->84
+
+old@132: 29/61 in top 15 = 48%
+old@234: 25/61 in top 15 = 41%
+new@234: 10/24 in top 15 = 42%

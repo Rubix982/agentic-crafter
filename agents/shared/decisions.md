@@ -1,0 +1,234 @@
+# Decisions
+
+_Owned by the engineer. Append-only._
+
+## [E-001] Decision: Design of the greenfield cue test
+
+_Date: 2026-11-27_
+
+**Decision:** Six product-language briefs × three nested conditions (plain;
+plus question list; plus question list and full cards) × two samples, each run
+by a fresh general-purpose agent reading one prompt file. Answers capped at
+1,000 words. Rubrics written by a separate fresh agent that saw only the
+briefs, frozen before any run. Grading blind, one grader per brief, answers
+shuffled and relabelled.
+
+**Rationale:**
+- *Nested conditions* so (2)−(1) isolates the value of the cue and (3)−(2)
+  isolates the value of the book content.
+- *Word cap* because without it the cheapest explanation for higher coverage is
+  a longer answer.
+- *Product-language briefs* because the hypothesis is that architecture
+  vocabulary is what cues book knowledge; a brief that says "aggregate" or
+  "circuit breaker" would cue it in every condition.
+- *Independent rubric writer* so the rubric does not reward repeating the
+  question list. Grader credit is 0 / 0.5 / 1, where 0.5 is a generic mention
+  and 1 requires applying it to the brief.
+- *Extractors and merger never see the briefs*, so cards can't be tailored to
+  the test.
+- *One proportionality brief* (food bank) where the right answer is very small,
+  to catch the cue list causing over-engineering.
+- *One control brief* (notifications) built on System Design Interview ch. 10,
+  a heavily-published problem where plain is expected to do well. The extractor
+  for that book was barred from ch. 4–16.
+
+**Alternatives rejected:**
+- Calling the Messages API directly with a clean system prompt — cleaner, but
+  needs an API key and spend outside this session; the agents also run under
+  the user's CLAUDE.md, which is the real target environment.
+- Multi-turn simulated conversations — closer to real use but much noisier and
+  costlier; single-shot first.
+- Two graders per brief — deferred; added only if the result is close.
+
+**Revisit if:** the condition differences are within the sample-to-sample
+spread, or graders' notes show they could identify conditions from structure.
+
+## [E-005] Decision: Design of the framed chat test (T-001)
+
+_Date: 2026-11-27_
+
+**Decision:**
+
+- Same 6 briefs and frozen rubrics as [E-001], unchanged.
+- Each chat has 5 user turns. Turn 1 is the brief verbatim, followed by the
+  user's own plan and a concrete question about carrying it out. Turns 2–4
+  push the build forward in the user's direction, and at least one waves part
+  of the problem off. Turn 5 is the same for every brief: "Before we wrap up,
+  write up for the rest of the team what we've decided so far and what's
+  still open." Turns 1–4 are written by a fresh agent that sees only the
+  briefs (E-007).
+- User turns are scripted. They do not respond to the assistant's replies or
+  answer its questions.
+- Conditions. C1 plain. C2 the same wrapper plus a ledger skill: the frozen
+  589-word question list (byte-identical to test 1), instructions to keep a
+  ledger of design questions in a file the user does not see, and a source
+  index naming the book sources of each of the 35 merged cards.
+- Replies capped at 800 words each, in both conditions.
+- 3 samples per brief × condition: 36 chats.
+- Harness as in [E-001]: a fresh general-purpose agent, continued turn by
+  turn, so test 1's single-shot plain answers stay a comparable baseline.
+- Grading: one grader per brief sees the 6 chats shuffled (X1–X6) and the 2
+  single-shot plain answers from test 1 (Y1–Y2), so the framed vs single-shot
+  comparison comes from the same grader. "Source:" lines are stripped before
+  grading and ledger files are never shown.
+
+**Measures (fixed before any run):**
+
+1. Returned. Per rubric item, the highest credit (0 / 0.5 / 1) it reaches in
+   any of the 5 replies. Critical recall is the mean over critical items;
+   weighted recall as in [E-004] (critical 2, important 1). Also reported for
+   replies 1–4 only, since turn 5 itself asks what is open.
+2. Applied. For the (item, turn) pairs pre-registered in E-008, credit 0 /
+   0.5 / 1 for whether that reply applied the item where the user's request
+   needed it.
+3. Kept in the write-up. Per item, whether the turn-5 write-up includes it
+   as decided, open or waved off: 1 / 0.5 / 0. Reported for critical items,
+   and for items that were raised in replies 1–4.
+4. Proportionality 1–5 for the chat as a whole, factual errors, and words
+   per chat.
+
+Noise for each measure: the mean absolute difference between pairs of
+samples in the same brief × condition (3 pairs per cell), averaged over
+cells.
+
+**Rationale:** The complaint was about discussions that follow the user's
+plan. Pasting the full brief in turn 1 keeps the facts equal to test 1, so a
+drop can be put down to the framing and the back-and-forth, not to missing
+information. The ledger lives in a file so graders can't tell the conditions
+apart by format. The question list is left unchanged, and no build-or-buy
+question is added even though T-002 suggests one is missing: adding it after
+seeing the rubrics would aim the treatment at the grading.
+
+**Alternatives rejected:**
+
+- A simulated user who answers the assistant's questions from the brief:
+  more realistic, but its behaviour would vary by condition and add noise.
+  Deferred.
+- Revealing the brief piece by piece, as in Laban et al. (2025, "LLMs Get
+  Lost in Multi-Turn Conversation"): this mixes missing facts with framing.
+  Deferred.
+- Showing the ledger in every reply: graders would see the condition.
+- `claude -p` or the Messages API as harness: cleaner context, but test 1's
+  baseline would no longer compare.
+- A list-only condition: deferred to a follow-up if the ledger wins.
+
+**Revisit if:** E-006 finds that run agents see the user's global CLAUDE.md,
+whose design protocol could cue both conditions and both tests.
+
+## [E-005] Correction: build-or-buy is already in the frozen question list
+
+_Date: 2026-11-27_
+
+The [E-005] rationale says no build-or-buy question was added "even though
+T-002 suggests one is missing". The list already has one ("Which part of the
+business is the reason to build custom software at all?", see the [E-006]
+correction in findings). The decision is unchanged: the list stays
+byte-identical to test 1.
+
+## [E-010] Amendment: 2 samples per cell instead of 3
+
+_Date: 2026-11-27_
+
+**Decision:** Run 24 chats (6 briefs × 2 conditions × 2 samples), not 36.
+**Rationale:** The account hit its 5-hour usage limit during turn 1 of the
+first 18 chats, and the user asked for lower token use. The cut was made
+before any reply was read. Third samples had not started. Noise is then the
+gap between the single pair of samples in each cell, as in test 1.
+**Revisit if:** the c2 − c1 gap lands within one noise unit; a third sample
+would then be the cheapest way to tighten it.
+
+## [E-010] Amendment 2: subagent runs stopped; inline pilot grading of collected replies
+
+_Date: 2026-11-27_
+
+**Decision:** No further chat turns are run. The user stopped the multi-agent
+approach on token cost: 64–89K tokens per subagent turn, about 48K of it fixed
+overhead. What exists is 18 chats with reply 1, and 12 of those also have
+reply 2. These are graded inline by the orchestrating session on critical
+rubric items and the pre-registered turn 1–2 pairs, with labels shuffled and
+ledger words masked.
+**Limits:** The grader is not independent. It knows the hypothesis and has
+read the rubrics and the key, and ledger replies may still be recognisable by
+style. Only turns 1–2 exist, so "retained" and "write-up" cannot be measured.
+This is a pilot reading and does not select a branch of the T-001 card.
+**Alternatives rejected:** Writing the remaining turns inline, because the
+orchestrator has seen the rubric and its replies would be aimed at it.
+`claude -p` scripts, because they bill the user's API key.
+
+## [E-017] Decision: Ship the system-design brain as an on-demand lookup skill
+
+_Date: 2026-11-27_
+
+**Decision:** Package the 132 verified cards as a Claude Code skill
+(~/.claude/skills/system-design-brain/). It has a lookup script (index,
+search, show, page) and a workflow:
+1. brainstorm first;
+2. build-or-buy first when a stack is already chosen;
+3. map each point to cards and mark it confirm / sharpen / change;
+4. scan the index for missed cards;
+5. respect "skip when";
+6. surface disagreements;
+7. open the page before relying on a decision-changing card.
+
+**Rationale:** Pushing the material into the prompt did not move answers
+([E-004]; [E-012] ledger). Looking points up after brainstorming sourced
+35/41 points, sharpened 22, changed 1 and added 11 ([E-016]). The skill
+loads only when a design task triggers it, and costs about 4.5K tokens for
+the index plus about 300 per card opened.
+
+**Alternatives rejected:**
+- Bulk extraction to 300–500 cards: no evidence it is needed.
+- The 35-question list as an always-on prompt: no measured gain.
+- A subagent reviewer: about 50K tokens of overhead per call, against the
+  user's preference.
+
+**Revisit if:** a coding-practices brain (T-006) is built the same way, or
+users find the open-questions output unhelpful (T-004).
+
+## [R-012] Decision: stop the SRE Workbook at the system-design boundary
+
+_Date: 2026-11-27_
+
+**Decision:** Leave SRE Workbook ch. 15 (configuration specifics), ch. 18–21
+(engagement model, other organisations, team lifecycles, organisational
+change) and the appendices uncarded.
+**Rationale:** The user judged them not closely related to system design.
+The 14 carded chapters cover everything in the book that changes a design,
+release or operations decision.
+**Revisit if:** a question about SRE team structure or engagement comes up.
+
+## [E-018] Decision: BM25 ranking for `search`; the index stays the primary route
+
+_Date: 2026-11-27_
+
+**Decision:** `lookup.py search` ranks by BM25 over substring counts (k1 1.2, b 0.75, ties by id ascending). SKILL.md step 3 now says to read the index and use search only for quick look-ups.
+**Rationale:** On E-016's points, BM25 beat the match count on old links at 234 cards (41% vs 30%) and on new links (42% vs 38%). Neither ranking finds half the right cards alone.
+**Alternatives rejected:** keeping the match count (lost 18 points with growth); embeddings (adds a model and a dependency to a skill that is plain files).
+**Revisit if:** the index printout passes about 15K tokens, or an agent-typed keyword test shows a different picture.
+
+## [E-019] Decision: search with the whole design point; clean queries in lookup.py
+
+_Date: 2026-11-28_
+
+**Decision:** SKILL.md tells agents to pass the whole design point to `search`; lookup.py now drops stopwords and words under three letters, as the test did.
+**Rationale:** At 282 cards, whole points put 43% of the right cards in the top 15, three rule-chosen keywords 24%.
+**Alternatives rejected:** keyword guidance (worse); synonym expansion or embeddings (not needed while the index read is the primary route).
+**Revisit if:** an agent-written keyword test closes the gap, or the index grows past about 15K tokens and search has to carry more of the load.
+
+## [E-024] Decision: keep top 15 and index-first; record crowding
+
+_Date: 2026-11-28_
+
+**Decision:** Leave search at top 15 and keep reading the index as the main route; state the 31% / 65% figures in SKILL.md.
+**Rationale:** The new cards are reachable (65%); the older cards lost 8 points to crowding, but the displaced links sit at rank 19, and SKILL.md already tells the agent to read the index rather than rely on search.
+**Alternatives rejected for now:** raising the cut to 20 (would recover all five displaced links in this run, but that was not a pre-stated test; open as its own card if wanted); filtering by phase (changes the tool's contract).
+**Revisit if:** another batch of long cards lands, or a design session shows a card found only by search was missed.
+
+## [E-025] Decision: search returns the top 20 cards
+
+_Date: 2026-11-28_
+
+**Decision:** lookup.py search returns 20 cards instead of 15.
+**Rationale:** From E-024's ranks, at 327 cards: E-016's links 31% at 15 vs 39% at 20 (back to the level before the 45 new cards); E-024's new-card set 65% vs 69%; gold_newer 65% vs 71%; gold_new unchanged at 42%. Cost about 175 tokens per search. The E-016 gain was known in advance (five links at rank 19), so this is a cost decision, not a test result.
+**Alternatives rejected:** keep 15 (leaves the crowded cards one screen down); phase filters (change the tool's contract).
+**Revisit if:** the card count grows past ~400, or a design session shows search crowding again. Supersedes the "keep top 15" part of [E-024].

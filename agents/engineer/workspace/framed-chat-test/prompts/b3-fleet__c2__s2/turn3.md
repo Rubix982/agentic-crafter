@@ -1,0 +1,1 @@
+On the rural routes with bad coverage, I'm not going to do anything special for now, the tablets will just send whenever they have signal again. Next is the monthly payroll report with total miles and hours on the road per driver. Drivers log in on the tablet so every position row carries a driver id, can you write that query?

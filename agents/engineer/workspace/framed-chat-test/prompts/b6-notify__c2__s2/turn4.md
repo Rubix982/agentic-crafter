@@ -1,0 +1,1 @@
+I want v1 out quickly, so no dedup logic for now. I think most of the duplicates go away anyway once there's only one service doing the sending. Can you write the job marketing will use to send a promotion to every opted-in user, paging through them and publishing one request per user onto the same topic?

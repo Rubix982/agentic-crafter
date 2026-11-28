@@ -1,0 +1,1 @@
+Hi! I'm the volunteer who does the coding. I'm planning a small Flask app with SQLite, hosted on PythonAnywhere because their cheap plan fits our budget. Could you help me get started with tables for shifts and signups, and a page that lists upcoming shifts with how many people have signed up for each? I only know some Python, so please keep it simple.

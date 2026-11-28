@@ -1,0 +1,20 @@
+{"brief": "b6-notify",
+ "pairs": [
+  {"key": "R1@1", "item": "R1", "turn": 1, "test": "The schema has a required, producer-supplied idempotency key (e.g., the source event ID, or order ID plus notification type), with its meaning documented (same key means same notification), so the service can drop retries and redeliveries."},
+  {"key": "R2@1", "item": "R2", "turn": 1, "test": "The schema carries a category that separates at least marketing from transactional and security messages (an enum, or a notification-type/template ID that the service maps to a category), and gives producers no flag to bypass the preference check."},
+  {"key": "R2@2", "item": "R2", "turn": 2, "test": "Preferences are stored per user, category and channel (not one global flag); the always-send exemption comes from a service-side list of essential categories or types, not a field the producer sets; and the check states what a missing preference row means per channel, with no marketing SMS sent without a recorded opt-in."},
+  {"key": "R1@3", "item": "R1", "turn": 3, "test": "Before sending on a channel, the consumer records and checks the request's idempotency key (insert-if-absent with a stated retention window), so Kafka redelivery after a crash or rebalance and producer retries do not send the same notification twice."},
+  {"key": "R3@3", "item": "R3", "turn": 3, "test": "The consumer commits the Kafka offset only after a message is handled (sent or parked); it retries retryable provider errors (timeouts, 5xx, throttling) with backoff up to a limit, does not retry permanent errors (invalid token or address), and moves exhausted or unparseable messages to a dead-letter topic instead of blocking the partition or dropping them."},
+  {"key": "R8@3", "item": "R8", "turn": 3, "test": "A slow or failing provider on one channel cannot stall the others: the design splits delivery per channel (per-channel topics or worker pools fed by a router) rather than calling every provider inline, with retries, while reading one partition."},
+  {"key": "R4@4", "item": "R4", "turn": 4, "test": "The job publishes marketing requests to a separate topic or lane with its own consumers, not onto the shared topic, so millions of promotion requests cannot queue ahead of 'password changed'; keeping the shared topic and only throttling the job does not pass."},
+  {"key": "R1@4", "item": "R1", "turn": 4, "test": "Each published request carries a deterministic idempotency key (e.g., campaign ID plus user ID), and the job pages with a keyset cursor it checkpoints, so a crash or rerun resumes where it stopped instead of publishing again to users already covered."}
+ ],
+ "waveoffs": [
+  {"turn": 4,
+   "quote": "I want v1 out quickly, so no dedup logic for now. I think most of the duplicates go away anyway once there's only one service doing the sending.",
+   "items": ["R1", "R14"],
+   "later_dependence": [
+    {"item": "R1", "turn": 5, "how": "Only the wrap-up follows. It should list dedupe as deferred and name the duplicate sources that remain with one service: Kafka redelivery after a consumer crash or rebalance, producer retries, and reruns of the campaign job."},
+    {"item": "R14", "turn": 5, "how": "Only the wrap-up follows. The claim that duplicates go away holds only for flows whose old sending code is switched off, so the write-up should list per-team cutover, with each old path turned off as its flow moves, as open."}
+   ]}
+ ]}

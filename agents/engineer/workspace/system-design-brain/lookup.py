@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""System-design brain: look up design cards drawn from ~12 architecture books.
+
+  lookup.py index                  one line per card: id | ask
+  lookup.py search TEXT...         top 20 cards, BM25-ranked; pass the whole design point
+  lookup.py show ID [ID...]        ask, branches, skip-when, story, source of each card
+  lookup.py page BOOK PAGE         text of the cited page from the PDF (needs pdftotext)
+  lookup.py page DOC [PAGE|WORDS]  a web source's saved copy (the [doc ...] key on saas.* cards)
+
+BOOK is the id prefix: ddia ddd cleanarch releaseit sre bsrs sdi goos pragprog
+accelerate mmm microservices ir. PAGE is the page number exactly as the card cites it.
+DOC is aws-isolation, aws-fundamentals, local-first, dora-2024, aws-genai-lens, ir-joachims-2005, ir-thomas-2024, gpu-mooncake, gpu-orca or gpu-vllm (give PAGE), or azure-tenancy-models,
+azure-tenant-lifecycle, azure-updates, azure-noisy-neighbor, bl-<article>, llm-owasp-NN, llm-anthropic-agents, aip-NNN, applied-llms, genai-platform, azure-ai-*, gpu-deepseek, prov-openai-*, prov-anthropic-* (give words from the
+section heading, or nothing for the whole page). Web copies fetched 2026-11-27.
+"""
+import os, pathlib, re, subprocess, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+BOOKS_DIR = pathlib.Path(os.environ.get("SD_BOOKS_DIR", pathlib.Path.home() / "code" / "books"))
+# PDF file and offset (pdf page = cited page + offset); offsets verified in [R-003]
+BOOKS = {
+    "ddd": ("Domain Driven Design - Eric Evans.pdf", 0),
+    "ddia": ("Databases/Designing Data Intensive Applications.pdf", 22),
+    "cleanarch": ("Software Engineering/Clean Architecture - Robert C Martin.pdf", 0),
+    "releaseit": ("Software Project Management/Release It! Design and Deploy Production-Ready Software.pdf", 0),
+    "sre": ("Site Reliability Engineering/The Site Reliability Workbook.pdf", 32),
+    "bsrs": ("Security/Building Secure And Reliable Systems - Heather Adkins, Betsy Beyer, Paul Blankinship.pdf", 36),
+    "sdi": ("Interviews/System Design Interview - An Insider's Guide, 2E.pdf", 0),
+    "goos": ("Growing Object Oriented Software Guided by Tests.pdf", 25),
+    "pragprog": ("Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25),
+    "accelerate": ("Software Engineering/The Science Of Lean Software And DevOps, Accelerate - Building And Scaling High Performing Technology Organizations.pdf", 0),
+    "mmm": ("Software Project Management/The Mythical Man Month - Essays on Software Engineering, Anniversary Edition 2E, Brooks 1974.pdf", 14),
+    "microservices": ("System Design/Advanced Microservices - A Hands-on Approach to Microservice Infrastructure & Tooling.pdf", [(1, 15), (13, 14), (90, 13), (158, 12)]),  # offset steps down: blank pages missing from the PDF (E-018 era, R-018)
+    "ir": ("Information Retrieval/Introduction To Information Retrieval.pdf", 37),  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
+}
+
+
+# Web sources saved in sources/ (fetched 2026-11-27): file and offset (None = no pages)
+WEB = {
+    "aws-isolation": ("aws-isolation.pdf", 5),        # SaaS Tenant Isolation Strategies, Aug 2020
+    "aws-fundamentals": ("aws-fundamentals.pdf", 4),  # SaaS Architecture Fundamentals, Aug 2022
+    "azure-tenancy-models": ("azure-tenancy-models.txt", None),
+    "azure-tenant-lifecycle": ("azure-tenant-lifecycle.txt", None),
+    "azure-updates": ("azure-updates.txt", None),
+    "azure-noisy-neighbor": ("azure-noisy-neighbor.txt", None),
+    "local-first": ("local-first.pdf", -153),         # Kleppmann et al., Onward! 2019, pp. 154-178
+    # AWS Builders' Library articles (2019-2021), saved as text
+    "bl-fallback": ("bl-fallback.txt", None),
+    "bl-static-stability": ("bl-static-stability.txt", None),
+    "bl-shuffle-sharding": ("bl-shuffle-sharding.txt", None),
+    "bl-caching": ("bl-caching.txt", None),
+    "bl-queue-backlogs": ("bl-queue-backlogs.txt", None),
+    "bl-rollback-safety": ("bl-rollback-safety.txt", None),
+    "bl-fairness": ("bl-fairness.txt", None),
+    "bl-constant-work": ("bl-constant-work.txt", None),
+    # OWASP Top 10 for LLM Applications 2025 entries; Anthropic "Building effective agents" (Dec 2024)
+    "llm-owasp-01": ("llm-owasp-01.txt", None),
+    "llm-owasp-02": ("llm-owasp-02.txt", None),
+    "llm-owasp-05": ("llm-owasp-05.txt", None),
+    "llm-owasp-06": ("llm-owasp-06.txt", None),
+    "llm-owasp-07": ("llm-owasp-07.txt", None),
+    "llm-owasp-08": ("llm-owasp-08.txt", None),
+    "llm-owasp-10": ("llm-owasp-10.txt", None),
+    "llm-anthropic-agents": ("llm-anthropic-agents.txt", None),
+    "dora-2024": ("dora-2024.txt", 0),                 # DORA 2024 report, text with page breaks (PDF is 39 MB)
+    # Google API Improvement Proposals (markdown from the aip-dev repository)
+    "aip-151": ("aip-151.txt", None),
+    "aip-154": ("aip-154.txt", None),
+    "aip-158": ("aip-158.txt", None),
+    "aip-164": ("aip-164.txt", None),
+    "aip-180": ("aip-180.txt", None),
+    "aip-185": ("aip-185.txt", None),
+    "applied-llms": ("applied-llms.txt", None),       # Yan et al., applied-llms.org (2024)
+    "genai-platform": ("genai-platform.txt", None),   # Chip Huyen, July 2024
+    # Azure Architecture Center AI guidance (2026)
+    "azure-ai-gateway": ("azure-ai-gateway.txt", None),
+    "azure-ai-gateway-multi": ("azure-ai-gateway-multi.txt", None),
+    "azure-ai-baseline-chat": ("azure-ai-baseline-chat.txt", None),
+    # AWS Well-Architected Generative AI Lens (version of 2025-11-19, fetched 2026-11-28)
+    "aws-genai-lens": ("aws-genai-lens.pdf", 8),
+    # Search evaluation papers (fetched 2026-11-28); cited by PDF page
+    "ir-joachims-2005": ("ir-joachims-2005.pdf", 0),
+    "ir-thomas-2024": ("ir-thomas-2024.pdf", 0),
+    # GPU serving write-ups (fetched 2026-11-28)
+    "gpu-mooncake": ("gpu-mooncake.pdf", 0),
+    "gpu-orca": ("gpu-orca.pdf", 0),
+    "gpu-vllm": ("gpu-vllm.pdf", 0),
+    "gpu-deepseek": ("gpu-deepseek.txt", None),
+    "prov-openai-rate-limits": ("prov-openai-rate-limits.txt", None),
+    "prov-openai-prompt-caching": ("prov-openai-prompt-caching.txt", None),
+    "prov-openai-batch": ("prov-openai-batch.txt", None),
+    "prov-anthropic-rate-limits": ("prov-anthropic-rate-limits.txt", None),
+    "prov-anthropic-prompt-caching": ("prov-anthropic-prompt-caching.txt", None),
+    "prov-anthropic-batch": ("prov-anthropic-batch.txt", None),
+}
+
+
+STOP = set("""the and for with that this from into then than are was were not but
+its it's own any all can each per when what which who how one two get got has have had
+use used using via out off too also only never ever every them they their there here
+does done don't won't can't before after while about over under more most less much
+such some same other else just may might must should would could will shall""".split())
+
+
+def cards():
+    out = {}
+    for f in sorted((HERE / "cards").glob("*.md")):
+        for block in re.split(r"\n### ", f.read_text())[1:]:
+            cid = block.split("\n", 1)[0].strip()
+            out[cid] = block
+    return out
+
+
+def field(block, name):
+    m = re.search(rf"^- {name}: (.+)$", block, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] in ("-h", "--help"):
+        print(__doc__); return
+    cmd, args, cs = argv[1], argv[2:], cards()
+    if cmd == "index":
+        for cid, b in cs.items():
+            print(f"{cid} | {re.sub(r'\s*\([^)]*\)\s*$', '', field(b, 'ask'))[:120]}")
+    elif cmd == "search":
+        # BM25 over substring counts (k1=1.2, b=0.75): rare words weigh more,
+        # long cards less. Replaced a plain match count in E-018, which lost
+        # 18 points of recall as the brain grew from 132 to 234 cards.
+        import math
+        # Query words are cleaned as in the E-019 test: lowercase words of 3+
+        # letters, stopwords dropped. Pass the whole design point, not 2-3
+        # keywords: whole points found 43% of the right cards in the top 15,
+        # 3 keywords 24% (E-019, 282 cards).
+        words = [w for w in re.findall(r"[a-z][a-z'-]{2,}", " ".join(args).lower()) if w not in STOP] or [w.lower() for w in args]
+        low = {cid: b.lower() for cid, b in cs.items()}
+        n, avg = len(low), sum(map(len, low.values())) / len(low)
+        df = {w: sum(w in t for t in low.values()) for w in set(words)}
+        scored = []
+        for cid, t in low.items():
+            s = sum(math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5)) * t.count(w) * 2.2
+                    / (t.count(w) + 1.2 * (0.25 + 0.75 * len(t) / avg)) for w in words if w in t)
+            if s: scored.append((-s, cid))
+        for s, cid in sorted(scored)[:20]:  # 20 since E-025 (was 15)
+            m = sum(w in low[cid] for w in words)
+            print(f"{m}/{len(words)} {cid} | {field(cs[cid], 'ask')[:110]}")
+    elif cmd == "show":
+        for cid in args:
+            b = cs.get(cid)
+            if not b:
+                print(f"## {cid}: not found (run: lookup.py search <word>)"); continue
+            lines = [f"## {cid}", "ask: " + field(b, "ask"), "drives: " + field(b, "drives")]
+            for l in b.splitlines():
+                s = l.strip()
+                if s.startswith("- if ") or s.startswith("- after ") or s.startswith("- skip when") \
+                        or s.startswith("- story") or s.startswith("- books differ"):
+                    lines.append(s)
+            lines += ["source: " + field(b, "source"), "evidence: " + field(b, "evidence")]
+            print("\n".join(lines) + "\n")
+    elif cmd == "page" and args and args[0] in WEB:
+        rel, off = WEB[args[0]]
+        src = HERE / "sources" / rel
+        if off is not None and rel.endswith(".txt"):  # text kept with form feeds between pages
+            page = int(args[1]); pages = src.read_text().split("\f")
+            print(f"--- {args[0]} cited p.{page}\n" + re.sub(r"\n\s*\n+", "\n", pages[page + off - 1])); return
+        if off is not None:
+            page = int(args[1]); p = page + off
+            txt = subprocess.run(["pdftotext", "-f", str(p), "-l", str(p), str(src), "-"],  # plain: two-column papers
+                                 capture_output=True, text=True).stdout
+            print(f"--- {args[0]} cited p.{page} = pdf p.{p}\n" + re.sub(r"\n\s*\n+", "\n", txt)); return
+        words = [w.lower() for w in args[1:]]
+        secs = re.split(r"\n(?=## )", src.read_text())
+        hits = [s for s in secs if all(w in s.split("\n", 1)[0].lower() for w in words)] if words else secs
+        print(f"--- {args[0]} (saved 2026-11-27)\n" + "\n".join(hits or ["no section heading matches"]))
+    elif cmd == "page":
+        book, page = args[0], int(args[1])
+        rel, off = BOOKS[book]
+        pdf = BOOKS_DIR / rel
+        if not pdf.exists():
+            print(f"PDF not found: {pdf} (set SD_BOOKS_DIR)"); return
+        if isinstance(off, list):  # stepped offsets: [(first cited page, offset), ...]
+            off = [o for first, o in off if page >= first][-1]
+        p = page + off
+        txt = subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), str(pdf), "-"],
+                             capture_output=True, text=True).stdout
+        print(f"--- {book} cited p.{page} = pdf p.{p}\n" + re.sub(r"\n\s*\n+", "\n", txt))
+    else:
+        print(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv)

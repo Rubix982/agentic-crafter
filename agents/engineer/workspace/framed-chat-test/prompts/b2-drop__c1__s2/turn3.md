@@ -1,0 +1,1 @@
+if a payment fails or someone bails halfway through we'll just add those pairs back by hand after the drop, it's a few hundred pairs so not worth automating yet. can you write the stripe webhook that marks the order paid and sends the confirmation email? we're using resend for email

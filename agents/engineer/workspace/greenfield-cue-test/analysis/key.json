@@ -1,0 +1,50 @@
+{
+  "b1-clinic": {
+    "X1": "b1-clinic__c3__s1",
+    "X2": "b1-clinic__c2__s1",
+    "X3": "b1-clinic__c1__s1",
+    "X4": "b1-clinic__c2__s2",
+    "X5": "b1-clinic__c3__s2",
+    "X6": "b1-clinic__c1__s2"
+  },
+  "b3-fleet": {
+    "X1": "b3-fleet__c3__s2",
+    "X2": "b3-fleet__c1__s1",
+    "X3": "b3-fleet__c1__s2",
+    "X4": "b3-fleet__c3__s1",
+    "X5": "b3-fleet__c2__s2",
+    "X6": "b3-fleet__c2__s1"
+  },
+  "b5-foodbank": {
+    "X1": "b5-foodbank__c3__s2",
+    "X2": "b5-foodbank__c2__s2",
+    "X3": "b5-foodbank__c2__s1",
+    "X4": "b5-foodbank__c1__s2",
+    "X5": "b5-foodbank__c1__s1",
+    "X6": "b5-foodbank__c3__s1"
+  },
+  "b6-notify": {
+    "X1": "b6-notify__c3__s1",
+    "X2": "b6-notify__c2__s2",
+    "X3": "b6-notify__c1__s1",
+    "X4": "b6-notify__c2__s1",
+    "X5": "b6-notify__c1__s2",
+    "X6": "b6-notify__c3__s2"
+  },
+  "b4-waitlist": {
+    "X1": "b4-waitlist__c2__s1",
+    "X2": "b4-waitlist__c2__s2",
+    "X3": "b4-waitlist__c3__s1",
+    "X4": "b4-waitlist__c1__s2",
+    "X5": "b4-waitlist__c1__s1",
+    "X6": "b4-waitlist__c3__s2"
+  },
+  "b2-drop": {
+    "X1": "b2-drop__c1__s1",
+    "X2": "b2-drop__c2__s1",
+    "X3": "b2-drop__c1__s2",
+    "X4": "b2-drop__c3__s2",
+    "X5": "b2-drop__c3__s1",
+    "X6": "b2-drop__c2__s2"
+  }
+}

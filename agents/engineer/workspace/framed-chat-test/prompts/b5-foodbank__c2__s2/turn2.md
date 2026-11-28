@@ -1,0 +1,1 @@
+That's great, thank you! I don't want to deal with logins and passwords for only about 40 people, so volunteers can just pick their name from a dropdown and click sign up or drop out. Can you add that to the shifts page?

@@ -1,0 +1,32 @@
+{
+ "b1-clinic": {
+  "P1": "b1-clinic__c2__s1",
+  "P2": "b1-clinic__c2__s2",
+  "P3": "b1-clinic__c1__s1",
+  "P4": "b1-clinic__c1__s2"
+ },
+ "b2-drop": {
+  "P1": "b2-drop__c1__s1",
+  "P2": "b2-drop__c2__s1",
+  "P3": "b2-drop__c2__s2",
+  "P4": "b2-drop__c1__s2"
+ },
+ "b3-fleet": {
+  "P1": "b3-fleet__c1__s2",
+  "P2": "b3-fleet__c2__s1",
+  "P3": "b3-fleet__c1__s1",
+  "P4": "b3-fleet__c2__s2"
+ },
+ "b4-waitlist": {
+  "P1": "b4-waitlist__c1__s1",
+  "P2": "b4-waitlist__c2__s1"
+ },
+ "b5-foodbank": {
+  "P1": "b5-foodbank__c2__s1",
+  "P2": "b5-foodbank__c1__s1"
+ },
+ "b6-notify": {
+  "P1": "b6-notify__c1__s1",
+  "P2": "b6-notify__c2__s1"
+ }
+}

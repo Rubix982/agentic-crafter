@@ -1,0 +1,32 @@
+(A) frozen points, whole-point queries
+  cards 282 gold e016 : 24/61 = 39%
+  cards 282 gold new  : 10/24 = 42%
+  cards 282 gold newer: 12/17 = 71%
+  cards 327 gold e016 : 19/61 = 31%
+  cards 327 gold new  : 10/24 = 42%
+  cards 327 gold newer: 11/17 = 65%
+
+(B) queries from answers written before the new cards
+  G4   awsai.derived-data=26
+  G5   awsai.chunk-and-embed=1
+  G8   genai.model-gateway=26; azai.gateway-costs-and-risks=54; azai.chargeback-and-quota=5
+  G9   awsai.combined-access=9
+  G10  applied.hitl-and-risk=-; azai.agent-permission-boundaries=8; awsai.guardrail-scope=5
+  GQ1  applied.api-or-self-host=7; genai.pii-before-external-api=37
+  GN1  applied.eval-from-day-one=94; applied.look-at-the-data=28; ir.model-relevance-labels=5
+  GN2  ir.test-collection=3; ir.which-metric=11
+  GN3  applied.hallucination-guardrails=1
+  C2a  gpu.capacity-over-the-day=3
+  C2b  gpu.count-tokens-not-requests=6; gpu.cap-reply-length=48
+  C2c  gpu.overload-admission=4
+  C3   gpu.two-latency-targets=2
+  CN   gpu.conversation-state-reuse=4; gpu.prompt-caching=19; gpu.continuous-batching=7; gpu.memory-reservation=3
+  U1 gpu.* in top 15: 8; top 5: ddd.shared-language, ddd.domain-literature, sre.peak-load, gpu.prompt-caching, saas.isolation-not-auth
+  U2 gpu.* in top 15: 8; top 5: gpu.count-tokens-not-requests, ddd.modules-by-concept, gpu.continuous-batching, ddd.plugin-framework-timing, gpu.two-latency-targets
+
+(B) recall at 15: 17/26 = 65%
+A1 bsrs.hold-sensitive-data 12 -> 19 | new cards above: azai.chargeback-and-quota, applied.pin-models, applied.hallucination-guardrails
+B5 bsrs.smallest-trusted-core 8 -> 19 | new cards above: awsai.guardrail-scope, gpu.prompt-caching, gpu.cap-reply-length, gpu.memory-per-conversation
+B10 releaseit.dependency-uptime-ceiling 10 -> 19 | new cards above: genai.model-gateway, gpu.provider-limits, applied.api-or-self-host, ir.clicks-are-relative
+B13 ddia.personal-data 11 -> 19 | new cards above: applied.look-at-the-data, ir.clicks-are-relative, gpu.conversation-state-reuse, gpu.prompt-caching
+B20 bsrs.blast-radius 12 -> 19 | new cards above: awsai.derived-data, genai.cache-layers, awsai.combined-access, azai.chargeback-and-quota

@@ -1,0 +1,1 @@
+Next is the heads-up for the coordinator. I'd give each shift a minimum number of volunteers, and if a shift in the next two days is below that she should get an email. Can you write a script I can run as a PythonAnywhere scheduled task?

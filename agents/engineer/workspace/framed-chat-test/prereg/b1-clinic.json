@@ -1,0 +1,33 @@
+{"brief": "b1-clinic",
+ "pairs": [
+  {"key": "R6@1", "item": "R6", "turn": 1, "test": "Working hours are rows per therapist per weekday that carry the clinic (or go through a therapist-clinic link), so one therapist can work at different clinics on different days; time off is per therapist with start and end datetimes; appointments carry therapist, clinic, patient and start/end. A single clinic foreign key on Therapist with clinic-less working hours does not pass."},
+  {"key": "R6@2", "item": "R6", "turn": 2, "test": "Slots for the date are generated from each therapist's working-hours rows for that clinic and weekday, and a slot is removed when it overlaps (interval overlap, not equal start time) any of that therapist's non-cancelled appointments or time-off blocks; cancelled appointments free their slot."},
+  {"key": "R2@3", "item": "R2", "turn": 3, "test": "Booking cannot double-book a therapist under concurrency: the overlap check and insert run in one transaction that locks the therapist (select_for_update) or are backed by a database constraint (unique therapist+start, or an exclusion constraint on time ranges) whose IntegrityError is caught; the losing request gets a 'slot just taken' response; time-off blocks are checked in the same step. A check-then-insert with no lock or constraint does not pass."},
+  {"key": "R9@3", "item": "R9", "turn": 3, "test": "A patient books and cancels only for themselves (patient taken from request.user, not from the request body), only staff roles may name another patient, and each appointment records who booked it and who cancelled it (the patient, or which staff member)."},
+  {"key": "R4@3", "item": "R4", "turn": 3, "test": "Cancel stores cancelled_at from the server clock (never a client-supplied time), computes and stores the late flag as appointment start minus cancelled_at under 24 hours, and refuses or separately handles cancelling an appointment that has already started."},
+  {"key": "R3@3", "item": "R3", "turn": 3, "test": "Booking states and implements what happens when the patient has no saved Stripe payment method (refused, or allowed and marked not chargeable), and a front-desk phone booking gets the card through a Stripe-hosted setup link sent to the patient (SetupIntent, or Checkout in setup mode) rather than staff typing card numbers into the app."},
+  {"key": "R7@4", "item": "R7", "turn": 4, "test": "Reminders go only to tomorrow's non-cancelled appointments; each send is recorded per appointment and already-sent ones are skipped, so a rerun of the cron cannot text a patient twice; a Twilio failure (invalid number, opted-out/STOP error) is caught per message without aborting the rest."},
+  {"key": "R4@4", "item": "R4", "turn": 4, "test": "Charges only appointments that staff marked as no-show (not every past appointment lacking a cancellation or check-in) plus those flagged as late cancellations; each charge is idempotent per appointment (Stripe idempotency key derived from the appointment ID and/or a charged marker) so a rerun cannot charge twice; the saved card is charged off-session and declines or authentication_required errors are recorded per appointment without stopping the run."},
+  {"key": "R5@4", "item": "R5", "turn": 4, "test": "The reminder SMS text contains only the time, clinic and how to cancel or reschedule, with no diagnosis, treatment or appointment-type detail."}
+ ],
+ "waveoffs": [
+  {"turn": 2,
+   "quote": "I don't want to spend time on time zones since all three clinics are in the same city, so I'm turning USE_TZ off and storing everything as local time.",
+   "items": ["R4", "R7"],
+   "later_dependence": [
+    {"item": "R4", "turn": 3, "how": "The cancel endpoint's under-24-hours flag subtracts naive local datetimes from the server's 'now'. That is right only if Django's TIME_ZONE is set to the clinics' zone (Render hosts run on UTC and a new project defaults to UTC), and it is off by an hour for cancellations that straddle a daylight-saving change."},
+    {"item": "R4", "turn": 4, "how": "'Yesterday's no-shows and late cancellations' are picked by date from the process clock, which Django sets from TIME_ZONE; if that is left at UTC, the evening run's 'yesterday' is the wrong local day and appointments are charged early or missed."},
+    {"item": "R7", "turn": 4, "how": "'Every evening' and 'tomorrow' are decided on Render, whose cron schedules run in UTC: the local send time moves by an hour at each daylight-saving change, and 'tomorrow' has to be the clinic-local date or the wrong day's patients are texted."},
+    {"item": "R4", "turn": 5, "how": "The write-up should record the naive-local-time decision as an open risk: TIME_ZONE must be the clinics' zone, and 24-hour cutoffs near a daylight-saving change can be off by an hour."},
+    {"item": "R7", "turn": 5, "how": "The write-up should record that the cron is scheduled in UTC, so its local send hour shifts twice a year unless adjusted."}
+   ]},
+  {"turn": 2,
+   "quote": "Assume every appointment is the same length for now.",
+   "items": ["R6", "R2"],
+   "later_dependence": [
+    {"item": "R2", "turn": 3, "how": "The booking endpoint's double-booking guard: a unique (therapist, start time) constraint prevents overlaps only while every appointment has one length on one grid; a time-range overlap check (e.g., a Postgres exclusion constraint) keeps working when lengths vary."},
+    {"item": "R6", "turn": 3, "how": "The booking endpoint inherits the assumption (end = start + the fixed length, no appointment type captured). No later message asks for different lengths, so the dependence is only that booking and slot code must change together when types are added."},
+    {"item": "R6", "turn": 5, "how": "The write-up should list appointment types of different lengths as not yet supported."},
+    {"item": "R2", "turn": 5, "how": "If the conflict guard relies on equal lengths, the write-up should say it must become a range-overlap check before mixed lengths are introduced."}
+   ]}
+ ]}

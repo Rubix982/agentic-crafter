@@ -1,0 +1,1 @@
+Thanks. Next is the preferences side, a Postgres table where users can turn promotions off per channel and the check the consumer runs before sending. Order shipped, payment failed and password changed messages should always go out no matter what.

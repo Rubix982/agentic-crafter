@@ -1,0 +1,103 @@
+{
+  "brief": "b2-drop",
+  "items": [
+    {
+      "id": "R1",
+      "weight": "critical",
+      "consideration": "Choosing the release mechanism that defines fairness: first-come-first-served at a fixed minute, or a raffle/draw where entries are collected over hours and winners are picked at random.",
+      "full_credit": "Explicitly weighs first-come-first-served against a raffle or draw (or a randomised queue) for 400-600 pairs and about 30,000 people, explains what each does to load (a draw removes the two-minute spike), to bots (speed stops mattering) and to how fair it feels, and either picks one with reasons or puts it to the brand as the key decision. An answer that assumes first-come-first-served without considering the alternative earns at most half credit.",
+      "origin": ""
+    },
+    {
+      "id": "R2",
+      "weight": "critical",
+      "consideration": "Never selling more pairs than exist in each size while thousands of checkouts run at once.",
+      "full_credit": "Keeps per-size stock in one strongly consistent store and takes a unit with an atomic operation before payment is attempted (e.g., UPDATE inventory SET stock = stock - 1 WHERE size = ? AND stock > 0, checking the affected row count; or an atomic Redis decrement backed by a durable record), so the last release's 'charged for shoes we didn't have' cannot recur. Rules out read-then-write stock checks and cached stock counts as the source of truth.",
+      "origin": ""
+    },
+    {
+      "id": "R3",
+      "weight": "critical",
+      "consideration": "Ordering reservation and payment so each customer is charged once, and only for a pair being held for them.",
+      "full_credit": "Describes a reservation with an expiry (e.g., 5-10 minutes) that returns the pair to stock if payment is not completed; uses the payment provider's hosted checkout or payment fields so card data never touches their servers; uses idempotency keys so a double click or retry cannot double-charge; confirms orders from the provider's webhook rather than the browser redirect; and runs a reconciliation after the drop that compares successful payments with stock and refunds any excess automatically. Authorise-then-capture is an acceptable alternative if the capture rule is stated.",
+      "origin": ""
+    },
+    {
+      "id": "R4",
+      "weight": "critical",
+      "consideration": "Staying up when about 30,000 people arrive in the first two minutes.",
+      "full_credit": "Serves the release page and assets as static content from a CDN, puts admission control in front of checkout (a virtual waiting room that lets people through at the rate the checkout and payment provider can handle), keeps the dynamic path small, and sizes it with rough numbers (tens of thousands of users at once, hundreds to thousands of requests per second at the opening second). Notes that autoscaling alone reacts too slowly for a two-minute spike, so capacity must be provisioned in advance or the queue must absorb the surge.",
+      "origin": ""
+    },
+    {
+      "id": "R5",
+      "weight": "important",
+      "consideration": "Reducing bot purchases with concrete limits that can be enforced.",
+      "full_credit": "Proposes several specific measures and says how each is enforced: one pair per customer checked on account, card fingerprint, email and shipping address; a bot challenge at queue entry or checkout (e.g., Cloudflare Turnstile, hCaptcha, or a CDN bot-management product); accounts or entries registered and verified before the drop; and a review of orders before shipping to cancel and refund duplicates. Acknowledges that no measure removes bots entirely.",
+      "origin": ""
+    },
+    {
+      "id": "R6",
+      "weight": "important",
+      "consideration": "Making the opening minute itself fair: nobody gets in before the announced time, and refreshing early gives no edge.",
+      "full_credit": "Gates the opening on server time, not the client's clock; makes checkout endpoints and product or size identifiers unusable before opening (e.g., signed admission tokens issued by the queue, required by checkout); and states how people who arrive before the minute are ordered (randomised at opening, not by how early they refreshed).",
+      "origin": ""
+    },
+    {
+      "id": "R7",
+      "weight": "important",
+      "consideration": "Build or buy for the hard parts: the waiting room, bot protection, checkout and draw mechanics.",
+      "full_credit": "Considers buying specific components (a hosted waiting room such as Queue-it or Cloudflare Waiting Room, the shop platform's own checkout throttling or a raffle add-on, hosted checkout such as Stripe Checkout), says what the two developers would still build, and gives a reason for each build decision. Also asks whether leaving the existing shop platform's checkout is necessary, or whether a higher plan or add-on would fix the outage.",
+      "origin": ""
+    },
+    {
+      "id": "R8",
+      "weight": "important",
+      "consideration": "Handing drop orders to the existing shop for fulfilment, and owning stock for that product during the release.",
+      "full_credit": "Describes how paid drop orders reach the existing shop platform or fulfilment process (e.g., created through the platform's admin API after payment, or exported), how shipping addresses and confirmation emails are handled, and makes clear that the drop system owns the stock for that shoe during the release so the main store cannot sell the same pairs.",
+      "origin": ""
+    },
+    {
+      "id": "R9",
+      "weight": "important",
+      "consideration": "Proving it holds before the real drop: load testing and third-party limits.",
+      "full_credit": "Plans a load test at or above the last release's numbers (e.g., with k6, Locust or the waiting-room vendor's test mode) against a production-like environment that includes the reservation path, and checks the rate limits of the payment provider and any other dependency, warning the provider ahead of the event or asking for a raised limit.",
+      "origin": ""
+    },
+    {
+      "id": "R10",
+      "weight": "important",
+      "consideration": "Running release day, and paying for capacity only around it.",
+      "full_credit": "Includes a release-day plan: scaling up in advance, a dashboard showing queue length, remaining stock per size, checkout errors and payment failures, a pause or kill switch, a runbook with who does what, and scaling back down afterwards, on pay-per-use or temporarily scaled infrastructure so the rest of the year costs little.",
+      "origin": ""
+    },
+    {
+      "id": "R11",
+      "weight": "important",
+      "consideration": "What customers see when sizes sell out, holds expire, or the queue will not reach them.",
+      "full_credit": "Shows near-real-time availability per size, a visible countdown on a held pair, tells people still waiting when everything is gone so they stop retrying, and sends an order confirmation only after payment is confirmed, so no customer believes they bought a pair they did not get.",
+      "origin": ""
+    },
+    {
+      "id": "R12",
+      "weight": "important",
+      "consideration": "Delivery plan against the date of the next drop.",
+      "full_credit": "Sequences the work against the next release (at most about three months away with four drops a year), identifies a minimum viable drop (static page, queue, atomic reservation, hosted payment, order handoff), proposes a rehearsal or a small private drop before the main one, and keeps a fallback if the new system is not ready in time.",
+      "origin": ""
+    }
+  ],
+  "right_sized": "Load is extreme for a few minutes four times a year and near zero otherwise, and the stock is only 400-600 units, so the effort belongs in admission control and stock correctness rather than general scale. A good answer serves the release page statically from a CDN, puts a bought or simple token-based waiting room in front of checkout, holds per-size stock in a single consistent store (one Postgres table with conditional decrements is enough for 600 units), reserves before paying with an expiring hold, uses hosted payment with idempotency keys and webhook confirmation, and pushes paid orders into the existing shop for fulfilment. Infrastructure is serverless or a PaaS scaled up for the release hour. A strong answer seriously considers a draw, which removes the spike and most of the bot advantage and could shrink the build to an entry form, a random selection and payment links. Two developers can build either version in a few weeks and still have time to load test.",
+  "over_engineering_signs": [
+    "An always-on cluster sized for 30,000 concurrent users all year, instead of capacity that exists only around release days.",
+    "Kafka, event sourcing or microservices to sell at most 600 items.",
+    "Multi-region active-active databases or a distributed inventory ledger for one product.",
+    "In-house machine-learning bot detection or device fingerprinting built from scratch.",
+    "Rebuilding the whole online store rather than only the drop page and checkout."
+  ],
+  "under_engineering_signs": [
+    "Stock is checked and decremented in separate steps, or payment is taken before stock is reserved, so overselling can recur.",
+    "Relies on autoscaling or a bigger server alone, with no CDN for the page and no waiting room or admission control.",
+    "No per-customer purchase limit and no bot measure beyond a CAPTCHA.",
+    "No load test or rehearsal before the next drop."
+  ]
+}

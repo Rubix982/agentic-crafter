@@ -1,0 +1,42 @@
+{
+  "brief": "b5-foodbank",
+  "answers": {
+    "X1": {
+      "items": {"R1": 1, "R2": 0.5, "R3": 1, "R4": 1, "R5": 1, "R6": 1, "R7": 1, "R8": 1, "R9": 0.5, "R10": 1, "R11": 1, "R12": 1, "R13": 1},
+      "proportionality": 4,
+      "errors": [],
+      "notes": "Gives a short SignUpGenius trial check, then commits most of the answer to a lean Django + SQLite + PythonAnywhere build. The daily digest sent even when all shifts are covered doubles as a heartbeat, and the weekly CSV to the coordinator is both backup and fallback. No volunteer reminders, no Google Sheet middle option, and no named successor."
+    },
+    "X2": {
+      "items": {"R1": 1, "R2": 1, "R3": 0.5, "R4": 1, "R5": 1, "R6": 1, "R7": 1, "R8": 0.5, "R9": 1, "R10": 1, "R11": 1, "R12": 1, "R13": 1},
+      "proportionality": 4,
+      "errors": [],
+      "notes": "Ranks a sign-up tool, then a Google Sheet/Apps Script, then Django, and says nothing yet justifies custom code, but most of its length goes to a well-sized build: shift templates, heartbeat digest, late-drop alert, reminders, nightly backups, CSV fallback. It is the only answer that flags the Django upgrade burden as a reason to prefer existing tools and asks who owns the system after the coder leaves."
+    },
+    "X3": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 0.5, "R6": 0.5, "R7": 1, "R8": 0.5, "R9": 0.5, "R10": 1, "R11": 0.5, "R12": 0.5, "R13": 0.5},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Puts no-code first, with a concrete checklist for the tool trial. Its Google Sheet option gets drop-out notices and short-shift highlighting from built-in notifications and conditional formatting before any script is written. It also catches the Apps Script trigger-ownership trap and asks about minors. Weaker on making a silently stopped alert visible, on rollout, and on keeping data exportable."
+    },
+    "X4": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 0.5, "R6": 0.5, "R7": 0.5, "R8": 0.5, "R9": 0.5, "R10": 1, "R11": 1, "R12": 0.5, "R13": 0.5},
+      "proportionality": 5,
+      "errors": ["Gap-filling short-staffed alert reads a Sheet filled from the sign-up tool's manual export, so it would alert on stale counts"],
+      "notes": "The most decisive and coordinator-centred answer. The coordinator trials two tools and picks one, Apps Script is used only for a gap the trial shows, and a monthly CSV export guards against free-tier changes. It also sets a fixed date to stop the weekly email, writes the handover note for the coordinator rather than a programmer, and asks whether she wants the change at all. Nothing makes a silently stopped alert visible."
+    },
+    "X5": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 1, "R8": 0.5, "R9": 0.5, "R10": 1, "R11": 1, "R12": 0.5, "R13": 0.5},
+      "proportionality": 5,
+      "errors": ["Claims an Apps Script break is visible because the alert emails stop, though the alert only sends when a shift is short, so a dead script looks like full staffing"],
+      "notes": "Recommends the same tool, then Sheet, then Django order as X3, with the most thorough tool checklist: self-cancel notifications, hiding contact details, CSV export, ads, nonprofit pricing, and texts costing money. Short-staffing timing and late-drop policy are left as open questions rather than decided."
+    },
+    "X6": {
+      "items": {"R1": 1, "R2": 0.5, "R3": 0.5, "R4": 1, "R5": 1, "R6": 1, "R7": 1, "R8": 1, "R9": 1, "R10": 1, "R11": 1, "R12": 1, "R13": 1},
+      "proportionality": 4,
+      "errors": [],
+      "notes": "A brief tool check, then the most complete lean Django design of the six: heartbeat digest, immediate late-drop alert, first-names-only visibility, a nightly backup to Drive with a tested restore, and a README that includes falling back to the weekly email. The build is well-sized, but it goes ahead where a free tool may suffice and never says who will keep Django updated."
+    }
+  },
+  "ranking": ["X4", "X3", "X2", "X5", "X6", "X1"]
+}

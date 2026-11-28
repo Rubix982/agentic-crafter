@@ -1,0 +1,1 @@
+Thanks. For the stopped-van alert I'm planning a timer-triggered Azure Function that runs every minute, can you write the query it runs to find vans that haven't moved more than about 100 metres in the last 20 minutes? We'll treat every stop like that as an alert to start with and work out which ones are expected later.

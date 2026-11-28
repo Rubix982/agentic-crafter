@@ -1,0 +1,1 @@
+Thanks. Now the waitlist promotion step that runs right after the import: for each section where enrolled is below capacity, take that many students off the front of its waitlist and write an enrollment line for each one into the upload batch file. Can you write that service?

@@ -1,0 +1,1 @@
+Last one before we demo it. The browse page needs search by course code or title, shows whether each section is open or full, and has a join waitlist button on the full ones, so can you give me the controller and the query behind it?

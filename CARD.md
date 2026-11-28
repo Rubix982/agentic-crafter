@@ -1,0 +1,1121 @@
+# CARD
+
+## Template
+
+1. **WHERE WE ARE** — the last thing established, as a number or a fact.
+2. **WHAT WE ARE DOING** — one action a second person could carry out.
+3. **WHY** — what is not known now that will be known after.
+4. **WHAT IS AFFECTED** — claims, files or numbers that change either way.
+5. **CONCLUSION IF WE DO IT** — both branches, in advance.
+6. **CONSEQUENCE OF NOT DOING IT** — what stays unknown or stalls.
+
+---
+
+## Live card · none open
+
+---
+
+## Closed cards
+
+### Card 33 · Search cut: top 15 or top 20, from E-024's ranks (E-025) · 2026-11-28
+
+1. **WHERE WE ARE.** E-024: at 327 cards whole-point search found 31% of
+   E-016's links (39% before the 45 new cards) and 65% of links to the new
+   cards; the five displaced links all sit at rank 19.
+2. **WHAT WE ARE DOING.** Recompute recall at 20 from the same queries,
+   cards and gold as E-024 (no new queries), and the extra tokens per search;
+   change lookup.py's cut if the rule below says so.
+3. **WHY.** Exact recall at 20 for the other links is not known. Known in
+   advance: the five displaced links will count at 20, so the E-016 figure
+   will reach at least 39%; this card is a cost decision, not a discovery.
+4. **WHAT IS AFFECTED.** lookup.py search output; SKILL.md's search line;
+   tokens per search.
+5. **CONCLUSION IF WE DO IT.**
+   - If recall at 20 is at least 39% on E-016's links and at least 65% on
+     E-024's set, at no more than about 300 extra tokens per search, switch
+     to 20.
+   - Otherwise keep 15.
+6. **CONSEQUENCE OF NOT DOING IT.** Five or more relevant older cards per
+   41 design points stay one screen below the cut.
+
+**Result.** First branch: switched to 20. At 20, E-016's links 24/61 = 39%
+(the pre-crowding level; known in advance from the five rank-19 links),
+gold_new 42% (unchanged), gold_newer 71% (from 65%), E-024's set 18/26 =
+69% (from 65%). Cost: about 140 characters a line, so five lines are about
+175 tokens per search. lookup.py and SKILL.md changed; skill reinstalled.
+
+
+
+### Card 32 · Search check on the 45 cards added since E-019 (E-024) · 2026-11-28
+
+1. **WHERE WE ARE.** E-019 at 282 cards: whole-point search found 39% of
+   E-016's links and 59% of links to the then-new web cards (top 15). 45
+   cards added since (applied 8, genai 5, azai 7, awsai 8, ir 5, gpu 12).
+2. **WHAT WE ARE DOING.** (A) Rerun E-019's frozen 41 points at 327 versus
+   the same cards minus the 45 (crowding). (B) Query with design points from
+   two answers written before these cards existed (the E-020 Glean answer,
+   the first ChatGPT answer), parentheses and code spans removed, gold = the
+   cards the E-021/E-023 deltas tied to those points (ir.* and the two
+   batching cards judged now, before the run); top-15 recall, BM25 as
+   shipped. Gold hashed before running.
+3. **WHY.** It is not known whether search finds the new AI and GPU cards,
+   or whether adding them pushed older cards out of the top 15.
+4. **WHAT IS AFFECTED.** SKILL.md's search guidance and its 43%/24%
+   figures; whether card questions need rewording.
+5. **CONCLUSION IF WE DO IT.**
+   - (B) at least 50%: the new cards are as reachable as E-019's web cards.
+     Under 40%: harder to reach; list the misses and reword those cards'
+     questions. Between: report.
+   - (A) a drop of 5 points or more on E-016's links: crowding is real; say
+     so in SKILL.md. Less: no crowding.
+6. **CONSEQUENCE OF NOT DOING IT.** 45 cards may be unreachable by search
+   with nobody knowing.
+
+**Result.** Both conditions fired. (B) 17/26 = 65% of links to the new
+cards in the top 15 (at least 50%: as reachable as E-019's web cards).
+(A) E-016's links fell from 24/61 = 39% at the 282 subset to 19/61 = 31%
+at 327: crowding, 8 points. All five lost links fell from ranks 8-12 to
+19, under new AI and GPU cards, some of which may themselves bear on those
+points (the old gold never judged them). gold_new held at 42%; gold_newer
+went from 71% to 65%. SKILL.md search line updated. Misses in (B):
+applied.hitl-and-risk (not ranked), applied.eval-from-day-one (94),
+azai.gateway-costs-and-risks (54), gpu.cap-reply-length (48),
+genai.pii-before-external-api (37), applied.look-at-the-data (28),
+awsai.derived-data (26), genai.model-gateway (26), gpu.prompt-caching (19).
+
+
+
+### Card 31 · How batching works: Orca and vLLM (R-034) · 2026-11-28
+
+1. **WHERE WE ARE.** 325 cards; E-023 left one GPU gap: the cards cover the
+   effects of batching (slower time between tokens, memory caps batch
+   size) but not how a serving layer batches requests.
+2. **WHAT WE ARE DOING.** Read Orca (OSDI 2022, request scheduling per
+   step) and vLLM (SOSP 2023, GPU memory per request), and card the
+   decisions a team serving its own models, or choosing a serving engine,
+   makes from them, page-cited.
+3. **WHY.** It is not known whether the batching papers yield decisions
+   above the kernel level, or only engine internals.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's GPU "not covered" line;
+   gpu.cap-reply-length and gpu.memory-per-conversation if they disagree.
+5. **CONCLUSION IF WE DO IT.**
+   - If they yield decisions (engine choice, reply caps, sampling several
+     answers, what happens when memory runs out), card them and mark the
+     gap closed.
+   - If only engine internals, record that and leave batching mechanics
+     out of the brain on purpose.
+6. **CONSEQUENCE OF NOT DOING IT.** Teams self-hosting models get no card
+   for the choice that most sets their throughput.
+
+**Result.** First branch fired, narrowly: 2 cards, both engine choices for
+teams serving their own models (skip when using a provider API). Per-step
+batching (Orca: 36.9x throughput at the same latency, p. 2); memory handed
+out as replies grow instead of reserved for the maximum (vLLM: only
+20.4-38.2% of reserved memory was used, p. 2; 2-4x throughput, p. 1); what
+happens when memory runs out (newest requests preempted first, p. 8).
+Skill at 327; audit clean (324 on page, 2 run onto next, 1 by eye). The
+E-023 batching gap is closed at the decision level; kernels stay out.
+
+
+
+### Card 30 · Rerun the ChatGPT-at-scale answer against the 10 GPU cards (E-023) · 2026-11-28
+
+1. **WHERE WE ARE.** The first ChatGPT answer (saved as agents/engineer/
+   workspace/ai-rerun/chatgpt-baseline.md) used no GPU cards and listed
+   "how one GPU serves many users at once" as not covered. 10 gpu.* cards
+   exist now.
+2. **WHAT WE ARE DOING.** Mark each of the 10 cards against the baseline
+   text: skip / confirm / sharpen / new point / change, and mark the
+   not-covered item closed, partly closed or open.
+3. **WHY.** It is not known whether the GPU cards change what the brain says
+   about a GPU-bound product, or only add detail.
+4. **WHAT IS AFFECTED.** The R-032/R-033 claim that the cards bridge GPU
+   facts to app decisions; SKILL.md's GPU paragraph.
+5. **CONCLUSION IF WE DO IT.**
+   - If at least one baseline point changes or the not-covered item closes
+     (fully or partly), the GPU cards change the design.
+   - If neither, they add detail only.
+6. **CONSEQUENCE OF NOT DOING IT.** Ten cards' value stays asserted.
+
+**Result.** First branch fired. 1 change, 4 sharpen, 4 new points, 1 skip.
+The change: the baseline said a demand jump leaves only "limit it or
+refuse it"; gpu.capacity-over-the-day shows capacity moving between serving
+and deferrable work. The not-covered item is partly closed: reuse of shared
+text is covered, how batching works is not. Not blind. Delta in
+agents/engineer/workspace/ai-rerun/chatgpt-delta.md.
+
+
+
+### Card 29 · App side of the bridge: provider limits, prompt caching, deferred processing, reply length (R-033) · 2026-11-28
+
+1. **WHERE WE ARE.** 321 cards; 6 gpu.* cards give the serving side
+   (latency targets, overload, tokens as the unit, state reuse, memory,
+   capacity over the day). Nothing says what an application calling a model
+   provider should do about token-based limits, caching, deferred
+   processing or reply length.
+2. **WHAT WE ARE DOING.** Read two providers' public documentation on rate
+   limits, prompt caching and batch processing, and the AWS lens's
+   inference cost and performance sections (already saved); card the
+   decisions an application team makes, neutral words, cited by section or
+   page.
+3. **WHY.** It is not known whether provider documentation states design
+   decisions (ordering, limits, deferral) or only API parameters.
+4. **WHAT IS AFFECTED.** The card count; gpu.count-tokens-not-requests and
+   gpu.conversation-state-reuse (an inferred branch there may gain or lose
+   support); SKILL.md's GPU paragraph.
+5. **CONCLUSION IF WE DO IT.**
+   - If the docs state decisions with numbers (limit units, cache lifetime,
+     price differences, deferral windows), card them; mark where the two
+     providers differ.
+   - If they give only API parameters, card nothing from them and rely on
+     the AWS lens.
+6. **CONSEQUENCE OF NOT DOING IT.** The GPU cards stop at the serving side;
+   an app team still has no card for the limits it hits first.
+
+**Result.** First branch fired. 4 cards, every quote in its cited section
+or page; skill at 325; audit clean (322 on page, 2 run onto next, 1 by
+eye). The docs state decisions with numbers: limits on three meters
+(requests, input tokens, output tokens) with whichever fills first
+binding; a ramp limit (grow at most 50% per 15 minutes above 1M input
+tokens a minute); per-user limits are the application's job; prompt layout
+for caching, and trimming history resets cache reuse; batch at half price
+within 24 hours. The inferred "keep the opening stable" branch on
+gpu.conversation-state-reuse is now stated by a provider; a new tension
+recorded on gpu.memory-per-conversation (trimming saves context but resets
+reuse). Providers differ on whether cached input counts toward limits.
+
+
+
+### Card 28 · GPU side of the bridge: production serving write-ups (R-032) · 2026-11-28
+
+1. **WHERE WE ARE.** 315 cards, 0 mention GPUs. [R-031] found two
+   production write-ups that reach four bridge rows each by their search
+   summaries (Mooncake for Kimi; DeepSeek's inference overview).
+2. **WHAT WE ARE DOING.** Read the primary copies of those two and card
+   the decisions they show for an application built on GPU serving
+   (overload and admission, conversation state, the two phases of a reply,
+   load over the day, shared-prompt reuse), page- or section-cited.
+3. **WHY.** It is not known whether production write-ups state design
+   decisions an application team can act on, or only kernel and hardware
+   tuning.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's not-covered line ("how
+   one GPU serves many users"); llm.unbounded-consumption, sdi.rate-limit-*,
+   releaseit.behaviour-when-overloaded and genai.cache-layers if they
+   disagree; [R-031]'s row marks.
+5. **CONCLUSION IF WE DO IT.**
+   - If they state decisions an app team makes (admission, limits, routing,
+     state placement, pricing), card them in neutral words.
+   - If they are mostly kernel and hardware tuning, record which rows they
+     do not reach and move to the app-side card.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs for AI products keep treating
+   the model as a uniform request/response service.
+
+**Result.** First branch fired. 6 cards in neutral words, every quote on
+its cited page or in its cited section; skill at 321; audit clean (318 on
+page, 2 run onto next, 1 by eye). Scope narrowed mid-card at the user's
+request: a third write-up was dropped, and the two cards that leaned on it
+(conversation-state reuse, memory per conversation) were rebuilt on
+Mooncake. Cards: two latency targets, overload admission (early rejection
+cut rejections 4,183 -> 3,771 -> 3,589 with prediction), counting tokens
+not requests (DeepSeek balances input tokens and per-conversation memory,
+not request counts), conversation-state reuse, memory per conversation,
+capacity over the day. Kernel, parallelism and hardware sections not carded.
+
+
+
+### Card 27 · Enumerate free sources on designing AI applications around GPU limits (R-031) · 2026-11-28
+
+1. **WHERE WE ARE.** 0 of 315 cards mention GPUs; none counts capacity in
+   tokens. ~/code/books has no book on serving language models (AIMA 3E,
+   Géron 2019, Goodfellow 2017, TensorFlow 2.0 all predate them).
+2. **WHAT WE ARE DOING.** List free sources on GPU serving and on how its
+   limits shape application design, check each exists and is free, and mark
+   which rows of the six-row bridge table (cost in tokens; prompt vs reply
+   phases; memory per conversation; batching; shared-prefix reuse; slow
+   capacity) each covers.
+3. **WHY.** It is not known which free sources bridge GPU facts to app
+   decisions, as opposed to covering only one side.
+4. **WHAT IS AFFECTED.** Which sources the next two cards read; the bridge
+   table's rows.
+5. **CONCLUSION IF WE DO IT.**
+   - If at least two free, citable sources cover four or more rows from
+     production systems, card those first.
+   - If sources cover only GPU internals or only provider docs, the bridge
+     cards must be built from both halves, and say so.
+6. **CONSEQUENCE OF NOT DOING IT.** Sources picked from memory; the
+   wrong ones get carded.
+
+**Result.** First branch fired, tentatively: two production write-ups from
+chat products reach four rows each by their search summaries (Mooncake for
+Kimi: rows 2, 3, 5, 6; DeepSeek's inference overview: rows 1, 4, 5, 6).
+Row marks come from search results, not from reading; several figures
+(DeepSeek) were seen only through secondary coverage. List in
+[R-031]. Next card: read and card the production write-ups first.
+
+
+
+### Card 26 · Blind test: map the user's own AI design points to cards (E-022) · opened 2026-11-28 · PARKED 2026-11-28
+
+1. **WHERE WE ARE.** 315 cards. Every design test so far (E-016, E-020,
+   E-021) used design points I wrote, against cards I wrote, judged by me.
+   E-020's Glean run: 19 points, 13 sharpened, 1 changed, 3 added.
+2. **WHAT WE ARE DOING.** The user picks an AI system and writes 10-15 design
+   points without opening the cards. I map each point with the skill
+   workflow (search with the whole point, then the index), mark it confirm /
+   sharpen / change / no card with the card and page, and add points from an
+   index scan. The user then strikes any "sharpen" or "change" mark they think
+   added nothing to their point; the user's marks are the score.
+3. **WHY.** It is not known how much of the brain's measured value came from
+   my writing both the points and the cards.
+4. **WHAT IS AFFECTED.** The claim in SKILL.md and [E-016]/[E-020]/[E-021]
+   that the cards sharpen most points; whether the next work is more sources
+   or better retrieval and wording.
+5. **CONCLUSION IF WE DO IT.** Thresholds set before seeing the points:
+   - If at least half the user's points end sharpened or changed after the
+     user's strikes, or one decision changes, the brain helps a design it did
+     not write; the earlier results stand.
+   - If under a third end sharpened or changed and none changes, the earlier
+     numbers were inflated by my writing both sides; say so in SKILL.md and
+     shift effort to how cards are found and worded.
+   - Between the two: report the number without a claim.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain's value rests on tests where
+   the same author wrote the questions, the answers and the grades.
+
+**Parked.** Waiting on the user's design points; thresholds above stay as
+written. Parked so Card 27 (GPU sources) can open. Resume by pasting points.
+
+
+
+### Card 25 · Ranking and search-quality evaluation sources (R-030) · 2026-11-28
+
+1. **WHERE WE ARE.** 310 cards. E-021 left ranking quality open: no card
+   says how to tell whether search results come back in a better or worse
+   order, and judging answers when staff may not read customer data is only
+   partly covered.
+2. **WHAT WE ARE DOING.** Read the evaluation chapter of Manning, Raghavan
+   and Schütze, "Introduction to Information Retrieval" (free chapter PDF),
+   and two free papers on measuring ranking without people reading the data
+   by hand (clicks as feedback, Joachims et al.; model-written relevance
+   labels, Thomas et al.); card the decisions, page-cited.
+3. **WHY.** It is not known whether search-evaluation sources give design
+   decisions that fit a product whose staff cannot read customer data, or
+   only metric definitions.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's "still uncovered" line;
+   applied.eval-from-day-one if they disagree on model judges; E-021's
+   "ranking quality: still open".
+5. **CONCLUSION IF WE DO IT.**
+   - If they yield decisions (what to measure, where relevance labels come
+     from, how clicks mislead), card them and mark ranking quality closed or
+     partly closed.
+   - If they give metric definitions without design choices, record that and
+     keep the gap open.
+6. **CONSEQUENCE OF NOT DOING IT.** AI search designs ship ranking changes
+   with no card-backed way to tell better from worse.
+
+**Result.** First branch fired. 5 cards, 5/5 quotes on the cited page; skill
+at 315; audit clean (312 on page, 2 run onto next, 1 by eye). The IR book
+came from the user's local copy (nlp.stanford.edu was unreachable). Ranking
+quality is now covered: a test set of at least 50 needs, with tuning kept
+off it (p. 152-153); judges agree only moderately, but which system wins
+barely changes (p. 166); intranet search should be judged by time spent
+finding information (p. 169); clicks are biased toward the top result and
+are read as relative preferences, 80.8% agreement against 89.5% between
+judges (Joachims, p. 6); model labels selected against searchers' own
+labels beat crowd labels at Bing (+28% accuracy, 1/20 the cost; Thomas,
+p. 8). Evaluation under privacy stays partly open: one inferred branch.
+
+
+
+### Card 24 · Rerun the Glean-style design against the 28 new AI cards (E-021) · 2026-11-28
+
+1. **WHERE WE ARE.** E-020 ran the Glean-style enterprise search design at
+   282 cards: 4 confirmed, 13 sharpened, 1 changed, 3 added, and three items
+   "not covered" (answer quality when staff may not read customer data,
+   ranking quality, hallucination and grounding). 28 AI cards have been
+   added since (applied 8, genai 5, azai 7, awsai 8).
+2. **WHAT WE ARE DOING.** Check each of the 28 new cards against the E-020
+   design text (saved as agents/engineer/workspace/ai-rerun/
+   e020-glean-baseline.md), marking each skip / confirm / sharpen / new point
+   / change, and marking each "not covered" item closed, partly closed or
+   still open.
+3. **WHY.** It is not known whether the AI expansion changes what the brain
+   says about an AI design, or adds cards that this design does not use.
+4. **WHAT IS AFFECTED.** E-020's "not covered" list; SKILL.md's not-covered
+   paragraph; the [E-020] claim that the value came mostly from the
+   operations and security books.
+5. **CONCLUSION IF WE DO IT.**
+   - If at least one "not covered" item closes or one decision changes, the
+     expansion fills gaps the books left on AI designs.
+   - If neither, it adds breadth this design does not use, and further
+     source work should aim at what is still uncovered.
+6. **CONSEQUENCE OF NOT DOING IT.** The expansion's value stays asserted
+   rather than checked.
+
+**Result.** First branch fired. Of 28 new cards: 13 new points, 9 sharpen,
+3 confirm, 3 skip, 0 change. "Not covered" in E-020: hallucination and
+grounding closed (applied.hallucination-guardrails); answer quality under
+privacy partly closed (methods carded, the privacy conflict named on both
+sides, not resolved); ranking quality still open. No decision changed. The
+new points are mostly security and plumbing the E-020 answer lacked:
+conversation ownership, permission-aware answer caching (an inferred
+branch), private model traffic, combined access, agent run limits. Not a
+blind test: I wrote the design and the cards. Delta in
+agents/engineer/workspace/ai-rerun/glean-delta.md.
+
+
+
+### Card 23 · Enterprise AI systems, part 4: AWS Well-Architected Generative AI Lens (R-029) · 2026-11-28
+
+1. **WHERE WE ARE.** 302 cards. llm.*, applied.*, genai.* and azai.* cover
+   agents, prompt injection, evals, the gateway, chargeback, conversation
+   ownership and private model traffic. Still uncovered: handoff design
+   beyond "escalate to a human".
+2. **WHAT WE ARE DOING.** Read the AWS Well-Architected Generative AI Lens
+   (PDF, saved with URL and fetch date) and card decisions not already on a
+   card, cited by PDF page.
+3. **WHY.** It is not known whether a pillar-by-pillar lens adds design
+   decisions beyond the 33 AI cards, or mostly restates them in checklist
+   form.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's uncovered line; any
+   llm.*, applied.*, genai.*, azai.* card it disagrees with.
+5. **CONCLUSION IF WE DO IT.**
+   - If it yields decisions not on a card, card them in vendor-neutral words.
+   - If it restates existing cards, record the overlap and add nothing; the
+     enterprise-AI expansion then ends at 302.
+6. **CONSEQUENCE OF NOT DOING IT.** The expansion stops at three sources
+   with no whole-lifecycle check; gaps between them stay unknown.
+
+**Result.** 8 cards in vendor-neutral words, 8/8 quotes on the cited page;
+skill at 310; audit clean (307 on page, 2 run onto next, 1 by eye). First
+branch fired. The handoff gap closed with awsai.handoff-with-context
+(escalate on low confidence, pass history, context and a suggested next
+step). Two cards came from risks no earlier source named: permissions on
+combinations of sources (awsai.combined-access) and false facts spreading
+through shared memory (awsai.memory-contamination). Two disagreements
+recorded on both sides: logging content vs metadata only
+(applied.look-at-the-data), and guardrails skipping "verified" retrieved
+text (llm.tool-permissions). Multi-region guidance restated sre.site-loss;
+load testing, prompt and model catalogs, right-sizing and agent least
+privilege restated existing cards; not carded.
+
+
+
+### Card 22 · Enterprise AI systems, part 3: Azure Architecture Center AI guidance (R-028) · 2026-11-28
+
+1. **WHERE WE ARE.** 295 cards. genai.* covers the gateway's purpose;
+   nothing covers enterprise plumbing for model traffic: private networking,
+   identities instead of keys, chargeback per team, several model deployments
+   behind one gateway, regional failover.
+2. **WHAT WE ARE DOING.** Read Azure Architecture Center's gateway guidance
+   (gateway guide, multiple-backends guide) and the baseline enterprise chat
+   reference architecture, saved with URL and fetch date; card decisions not
+   already on a card.
+3. **WHY.** It is not known whether vendor reference architectures add
+   design decisions beyond genai.model-gateway, or mostly product
+   configuration.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's uncovered line;
+   genai.model-gateway and bl.avoid-fallback if they disagree.
+5. **CONCLUSION IF WE DO IT.**
+   - If they yield vendor-neutral decisions (networking, identity, metering,
+     multi-backend routing), card them in neutral words.
+   - If they are mostly Azure product settings, record that and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** Enterprise AI designs stop at "use a
+   gateway" without the questions security and finance teams will ask.
+
+**Result.** 7 cards in vendor-neutral words, 7/7 quotes in the saved pages;
+skill at 302; audit clean. First branch fired: gateway costs and risks (it
+can be a single point of failure and sees all prompts), chargeback and
+quota, conversation ownership checks (a broken object-level authorization
+flaw when client IDs are trusted), chat state and recovery, agents as code
+(answers T-008), agent permission boundaries, private model traffic with
+per-component identities. Multiregion guidance restated sre.site-loss; not
+carded.
+
+
+### Card 21 · Enterprise AI systems, part 2: Chip Huyen, "Building A Generative AI Platform" (R-027) · 2026-11-28
+
+1. **WHERE WE ARE.** 290 cards. llm.* and applied.* cover agents, prompt
+   injection, evals and grounding; nothing covers the platform layer between
+   applications and models (gateway, router, guardrail placement, caching
+   layers, observability of model calls).
+2. **WHAT WE ARE DOING.** Read Chip Huyen's "Building A Generative AI
+   Platform" (huyenchip.com, 2024), saved with URL and fetch date, and card
+   platform decisions not already on a card.
+3. **WHY.** It is not known whether the article adds platform decisions or
+   restates llm.* and applied.* cards.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's uncovered line (model
+   traffic plumbing); bl.cache-modes and applied.api-or-self-host if it
+   disagrees.
+5. **CONCLUSION IF WE DO IT.**
+   - If it yields platform decisions, card them.
+   - If it restates existing cards, record the overlap and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs with several AI features each
+   reinvent routing, caching and guardrails per feature.
+
+**Result.** 5 cards, 5/5 quotes in the saved source; skill at 295; audit
+clean. First branch fired: gateway, router, masking before outside APIs,
+guardrails vs streaming (with handoff to people), cache layers. One
+disagreement recorded on both sides: Huyen's gateway falls back to
+alternative models on provider failure; Amazon's bl.avoid-fallback argues
+against fallback paths that only run during failures. Observability, write
+actions and orchestration restate applied.*, llm.* and
+microservices.trace-every-request; not carded.
+
+
+### Card 20 · Enterprise AI systems, part 1: applied-llms.org (R-026) · 2026-11-28
+
+1. **WHERE WE ARE.** 282 cards; three AI-service designs (E-020) each hit the
+   same gap (evaluating model output, hallucination), and the user notes the
+   brain lacks enterprise-AI system design material generally. Planned
+   sources, in order: applied-llms.org (this card), Chip Huyen's "Building A
+   Generative AI Platform", Azure's RAG guide and baseline chat and gateway
+   architectures, AWS's Well-Architected Generative AI Lens.
+2. **WHAT WE ARE DOING.** Read applied-llms.org (Yan, Bischof, Frye, Husain,
+   Liu, Shankar, 2024), saved with URL and fetch date, and card the decisions
+   on evaluation, hallucination, retrieval, guardrails, model versions and
+   cost that no card covers.
+3. **WHY.** It is not known whether practitioner write-ups give decisions a
+   design brainstorm can use on evaluation and grounding, or only prompting
+   advice.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's "still uncovered" line;
+   llm.* cards if this source disagrees.
+5. **CONCLUSION IF WE DO IT.**
+   - If it yields evaluation and grounding decisions, card them and shrink
+     the uncovered line.
+   - If it is mostly prompt-level advice, record that and move to part 2.
+6. **CONSEQUENCE OF NOT DOING IT.** Every AI design keeps the same blind
+   spot, and the enterprise-AI questions rest on 7 cards.
+
+**Result.** 8 cards, 8/8 quotes in the saved source; skill at 290; audit
+clean (289 + 1 by eye). First branch fired: evaluation and grounding now
+have cards (evals from day one, hallucination guardrails), plus model
+pinning, retrieval baseline, daily data review, human-in-the-loop and risk,
+buying generic LLM features, API vs self-hosting. SKILL.md's uncovered line
+now names only human handoff and enterprise model-traffic plumbing, which
+parts 2 and 3 address.
+
+
+### Card 19 · The brain on three AI-service architectures (E-020) · 2026-11-28
+
+1. **WHERE WE ARE.** 282 cards. Real use so far: one BuildOps design (22
+   points: 9 confirmed, 11 sharpened, 1 changed, 1 no card; 5 added). The 36
+   web-source cards (llm, saas, bl, localfirst, aip, dora) have never been
+   used on a real design.
+2. **WHAT WE ARE DOING.** For three AI services rising in popularity
+   (enterprise AI search, cloud coding agent, ambient clinical scribe),
+   ground the offering in public sources, write my own design points first,
+   then run the skill workflow and record per point: confirm / sharpen /
+   change / no card, plus points added from the index.
+3. **WHY.** It is not known whether the brain changes AI-heavy designs, or
+   only decorates them with citations.
+4. **WHAT IS AFFECTED.** The coverage note in SKILL.md (what is still
+   uncovered for AI systems); the case for new sources.
+5. **CONCLUSION IF WE DO IT.**
+   - If at least one point per design changes, or several are added, the
+     brain earns its place on AI systems.
+   - If points are only confirmed, the brain mostly adds citations there.
+6. **CONSEQUENCE OF NOT DOING IT.** The newest cards stay untested on the
+   kind of system they were added for.
+
+Limit stated up front: I wrote the cards and have read the index many times,
+so "my own points first" is contaminated; the tally overstates how much a
+fresh agent would bring unaided and understates nothing.
+
+**Result.**
+
+| Design | Points | Confirm | Sharpen | Change | No card | Added |
+|---|---|---|---|---|---|---|
+| Enterprise AI search (Glean-style) | 19 | 4 | 13 | 1 | 1 | 3 |
+| Cloud coding agent | 19 | 3 | 14 | 1 | 1 | 2 |
+| Ambient clinical scribe | 19 | 3 | 14 | 0 | 2 | 4 |
+| Total | 57 | 10 | 41 | 2 | 4 | 9 |
+
+First branch fired for each design (a change, or several added). The two
+changes came from 2017–2018 books (SRE Workbook empty-list deletion; DDIA
+fencing tokens), and most additions from the SRE Workbook, BSRS and DDIA. The
+new llm.* cards mostly confirmed my AI-specific points, which is weak
+evidence because I wrote both. Every design hit the same gap: evaluating
+model output, and hallucination or grounding. That is the next source to
+look for.
+
+
+### Card 18 · Search at 282 cards, and short keyword queries (E-019) · 2026-11-28
+
+1. **WHERE WE ARE.** Card 9: with BM25 and whole-point queries, top-15
+   recall of E-016's 61 links was 41% at 234 cards (48% at 132); new-card
+   recall 42%. Since then 48 cards were added, 36 of them from web sources.
+2. **WHAT WE ARE DOING.** Re-run card 8/9's test at 282 cards, and add a
+   second query style: for each of E-016's 41 frozen points, the 3 words most
+   specific to that point (highest inverse frequency across the 41 points, so
+   chosen without looking at any card). Gold = E-016's 61 links, gold_new.md
+   (24 links to cards added by 234), and gold_newer.md (links to the 48 cards
+   added since), judged from index lines and hashed before any run.
+3. **WHY.** It is not known whether growth to 282 crowds search again,
+   whether agents' short queries find what whole sentences find, or whether
+   the web-source cards are reachable by search at all.
+4. **WHAT IS AFFECTED.** SKILL.md step 3 (how to query); lookup.py ranking.
+5. **CONCLUSION IF WE DO IT.**
+   - Crowding: if whole-point recall of E-016's links at 282 is 10 points or
+     more below 41%, growth is crowding again; if not, it is not.
+   - Query style: if 3-word recall is 10 points or more below whole-point
+     recall on all gold, SKILL.md tells agents to search with the whole
+     design point, not keywords; if within 10 points, either works.
+   - Web cards: if fewer than half the gold_newer links reach the top 15
+     with whole-point queries, their wording is hard to reach by search and
+     the index scan stays the only reliable route to them.
+6. **CONSEQUENCE OF NOT DOING IT.** Search guidance rests on a test run on
+   a smaller brain with one query style agents do not use.
+
+**Result.** Top-15 recall with BM25:
+- Crowding: whole-point queries on E-016's 61 links: 39% at 234 (re-measured;
+  card 9 had 41% before later edits to card text) and 39% at 282. No drop:
+  the 48 new cards did not crowd the old ones.
+- Query style, all 102 gold links at 282: whole points 43% (44/102), three
+  mechanically chosen keywords 24% (24/102). A 19-point gap, past the
+  10-point line: SKILL.md now tells agents to search with the whole design
+  point, and lookup.py cleans queries the way the test did.
+- Web-source cards: 10 of 17 gold links (59%) reach the top 15 with
+  whole-point queries, above the 50% line; the misses are
+  aip.long-running-operations (rank 153 for A7), llm.simplest-that-works
+  (36, 174), bl.avoid-fallback (16, 76) and llm.tool-permissions (32, 79).
+Limits: the three keywords were picked by a rule (rarest across the 41
+points), which chose some poor words ("decision", "become", "stay"); an agent
+picking keywords would likely do better than 24%. Gold for the new cards is
+my judgement from index lines, hashed before the run.
+
+
+### Card 17 · Google API Improvement Proposals (R-025) · 2026-11-28
+
+1. **WHERE WE ARE.** 277 cards; API design rests on Hunter's 2017 chapters
+   (error-contract, api-change-policy, consumer-access) and scattered DDIA
+   cards.
+2. **WHAT WE ARE DOING.** Read the AIPs on resource-oriented design,
+   long-running operations, request identification, pagination, backwards
+   compatibility, versioning, errors, freshness (etags) and soft delete, from
+   the AIP repository; card decisions not already on a card.
+3. **WHY.** It is not known whether Google's current API guidance adds
+   decisions beyond Hunter's, or disagrees with them.
+4. **WHAT IS AFFECTED.** The card count; microservices.* API cards if the
+   AIPs disagree.
+5. **CONCLUSION IF WE DO IT.**
+   - If AIPs add or contradict decisions, card them and note differences.
+   - If they restate Hunter, record the overlap and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** API questions rest on one 2017 book.
+
+**Result.** 5 cards, 5/5 quotes found in the saved AIPs; skill at 282; full
+audit 281 on page or in source, 1 by eye. Both kinds of outcome: new
+decisions (long-running operations, etags, pagination from the first
+release, soft delete, three kinds of compatibility), and restatements not
+carded (errors vs microservices.error-contract, versioning vs
+microservices.api-change-policy, request IDs vs ddia.retry-twice,
+resource-oriented design vs microservices.split-by-nouns-and-verbs). No
+outright disagreement with Hunter; Google exposes only major versions.
+
+
+### Card 16 · DORA research after Accelerate (R-024) · 2026-11-28
+
+1. **WHERE WE ARE.** 274 cards; the 11 accelerate.* cards rest on survey
+   data up to 2017.
+2. **WHAT WE ARE DOING.** Read the most recent DORA report available free
+   from dora.dev (and, if needed, its capability pages), saved with URL and
+   fetch date; card findings that change a delivery or platform decision;
+   add "books differ" notes where newer data disagrees with an accelerate.*
+   card.
+3. **WHY.** It is not known whether DORA's later data (AI adoption, platform
+   engineering, newer metrics) changes any decision the Accelerate cards
+   support.
+4. **WHAT IS AFFECTED.** The card count; accelerate.delivery-metrics and
+   other accelerate.* cards if the later data disagrees.
+5. **CONCLUSION IF WE DO IT.**
+   - If the report adds or revises a decision, card it and note the change
+     on the older card.
+   - If it repeats Accelerate, record that and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** The delivery cards stay on 2017 data
+   while teams adopt AI tools and internal platforms the data never saw.
+
+**Result.** Used the 2024 report (the 2025 report sits behind a Google
+Cloud form). 3 cards, 3/3 quotes on the cited page; skill at 277; full
+audit 276 on page, 1 by eye. Both kinds of outcome: new decisions (AI
+adoption needs small batches and strong tests, internal platforms run as
+products and not mandatory, cloud migration only with redesign), and a
+revision recorded on accelerate.delivery-metrics (five metrics; throughput
+and stability starting to separate).
+
+
+### Card 15 · LLM features: OWASP 2025 + Anthropic agents (R-023) · 2026-11-28
+
+1. **WHERE WE ARE.** 267 cards. SKILL.md admits the books predate LLM
+   systems (prompt injection, model output as untrusted, agents, cost abuse)
+   and tells agents to improvise from timeout and trust-boundary cards.
+2. **WHAT WE ARE DOING.** Read the design-relevant OWASP 2025 entries
+   (prompt injection, sensitive information disclosure, improper output
+   handling, excessive agency, system prompt leakage, vector and embedding
+   weaknesses, unbounded consumption) and Anthropic's "Building effective
+   agents" (Dec 2024). Save copies; write cards with verified quotes.
+3. **WHY.** It is not known whether these give decisions a design brainstorm
+   would use, or only security checklists and prompt-level advice.
+4. **WHAT IS AFFECTED.** The card count; SKILL.md's "not covered by the
+   books" paragraph (it should point at the new cards); bsrs.* trust-boundary
+   cards if these restate them.
+5. **CONCLUSION IF WE DO IT.**
+   - If they yield design decisions for LLM features, card them and shrink
+     the "not covered" paragraph to what is still uncovered.
+   - If they are checklists without decisions, record that and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain stays silent on the kind of
+   feature most new products now include.
+
+**Result.** 7 cards, 7/7 quotes found in the saved sources; skill at 274;
+full audit 273 on page or in source, 1 by eye. First branch fired: the
+OWASP entries carry design decisions (tool scope and permissions,
+authorization outside the model, output encoding, permission-aware
+retrieval, per-user cost limits), not only checklists. SKILL.md's "not
+covered" paragraph now names the llm.* cards and leaves hallucination,
+evaluation of non-deterministic output and human handoff as uncovered.
+
+
+### Card 14 · AWS Builders' Library, selected articles (R-022) · 2026-11-27
+
+1. **WHERE WE ARE.** 259 cards. Fallback, overload and deployment safety come
+   from Release It! (2007/2018) and the SRE Workbook (2018); nothing covers
+   static stability, shuffle sharding or cache failure modes.
+2. **WHAT WE ARE DOING.** Read eight Builders' Library articles (avoiding
+   fallback; static stability; shuffle sharding; caching challenges; queue
+   backlogs; rollback safety; fairness in multi-tenant systems; constant
+   work), saved with URL and fetch date, and write cards with verified quotes.
+   Skip articles already covered (retries and backoff, idempotent APIs, load
+   shedding, hands-off deployments).
+3. **WHY.** It is not known whether Amazon's practice adds decisions, or
+   disagrees with the books (fallback is the likely disagreement).
+4. **WHAT IS AFFECTED.** The card count; releaseit.business-rules-when-
+   dependency-down (a "books differ" note if Amazon disagrees);
+   saas.noisy-neighbour (shuffle sharding, fairness).
+5. **CONCLUSION IF WE DO IT.**
+   - If articles yield decisions not on existing cards, or disagree with
+     them, card them and record the disagreement on both sides.
+   - If they restate the books, record the overlap and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain's reliability material stays
+   pre-2019 and one-sided where practitioners disagree.
+
+**Result.** 8 cards, 8/8 quotes found in the saved articles; skill at 267;
+full audit 266 on page or in source, 1 by eye (unchanged). Both kinds of
+outcome occurred: six new decisions (static stability, shuffle sharding,
+cache modes, queue backlogs, rollback safety, quota experience, constant
+work) and one disagreement (fallback), now recorded on both
+bl.avoid-fallback and releaseit.business-rules-when-dependency-down.
+Author names are left out of the citations because the saved pages do not
+show all of them in full.
+
+
+### Card 13 · Local-first software (R-021) · 2026-11-27
+
+1. **WHERE WE ARE.** 253 cards. Offline work is covered by one card,
+   ddia.offline-or-multi-region-writes, plus the clock and event-time cards;
+   the BuildOps technician app needed more than that.
+2. **WHAT WE ARE DOING.** Read "Local-first software: You own your data, in
+   spite of the cloud" (Kleppmann, Wiggins, van Hardenberg, McGranaghan,
+   Onward! 2019), the PDF from the first author's site, saved with its URL and
+   fetch date. Write cards in the existing format, page-cited, quotes verified
+   against the saved copy.
+3. **WHY.** It is not known whether the paper adds decisions about offline
+   and sync design beyond the DDIA card, or only restates it.
+4. **WHAT IS AFFECTED.** The card count; the saas/web source mechanics
+   (one more [doc] key); ddia.offline-or-multi-region-writes if the paper
+   sharpens or contradicts it.
+5. **CONCLUSION IF WE DO IT.**
+   - If it yields offline/sync decisions not on the DDIA card, card them and
+     re-check the BuildOps sync answer.
+   - If it restates DDIA, record the overlap and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** Offline-first apps, a common modern
+   requirement, rest on one card from a 2017 book.
+
+**Result.** 6 cards, 6/6 quotes on the cited page; skill at 259; full audit
+258 on page, 1 by eye (unchanged). First branch fired: new decisions are
+where the primary copy lives, who writes the merge, how much to invest in
+conflicts (with the paper's exploratory evidence stated), history growth,
+offline-by-default testing, and revoking copies already on devices. The DDIA
+card is sharpened, not contradicted: it warns that last-write-wins loses data;
+the paper finds field-level generic merging was enough in its prototypes.
+Web PDFs are now read as plain text (two-column layout); the AWS cards still
+verify.
+
+
+### Card 12 · Multi-tenant SaaS: AWS and Azure tenancy guidance (R-020) · 2026-11-27
+
+1. **WHERE WE ARE.** 246 cards, all from books. None covers tenancy models;
+   the BuildOps design's first open question (one shared database or separate
+   ones per contractor) could only point at bsrs.blast-radius.
+2. **WHAT WE ARE DOING.** Read AWS's "SaaS Tenant Isolation Strategies" and
+   "SaaS Architecture Fundamentals" whitepapers and Azure's multitenant
+   architecture guide (tenancy models, noisy neighbours). Write cards in the
+   existing format; cite URL, section and fetch date; keep a saved copy of
+   every source and verify each quote against it.
+3. **WHY.** It is not known whether these sources add tenancy decisions the
+   brain lacks, or only restate blast radius and bulkheads in SaaS words.
+4. **WHAT IS AFFECTED.** The card count; a new card file for web sources;
+   lookup.py `page` (web sources have no printed pages); the skill
+   description (it should trigger on multi-tenant SaaS questions).
+5. **CONCLUSION IF WE DO IT.**
+   - If they yield tenancy decisions not on existing cards, card them and
+     re-answer the BuildOps open question with them.
+   - If they restate bsrs.blast-radius and releaseit.protect-critical-callers,
+     record the overlap and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** The most common design question in SaaS
+   today has no card, and the brain's sources stop at 2020.
+
+**Result.** 7 cards, 7/7 quotes found on the cited page (AWS PDFs) or in the
+named section (Azure pages); skill at 253; full audit 252 on page, 1 by eye
+(unchanged). First branch fired: new decisions are silo/pool/bridge per
+resource, isolation as separate from login and roles, the control plane, one
+version for all tenants, tenant lifecycle with subscription state kept apart,
+and what counts as a tenant. Noisy neighbour overlaps the bulkhead and
+rate-limit cards but adds per-tenant telemetry and governance. Sources are
+saved in the skill's sources/ folder and `page` opens them.
+
+
+### Card 11 · Do the cards cite the page their quote is on? (R-019, T-009) · 2026-11-27
+
+1. **WHERE WE ARE.** 246 cards. verify.py accepted a quote found on the cited
+   page or either neighbour, and in R-018 that hid one off-by-one cite.
+2. **WHAT WE ARE DOING.** For every card, look for its evidence quote on the
+   exact page `lookup.py page` would open (the same BOOKS offsets), and
+   classify it: on the page; starts on the page and runs onto the next; only
+   on a neighbouring page; elsewhere; not found.
+3. **WHY.** It is not known how many cards send a reader to the wrong page.
+4. **WHAT IS AFFECTED.** The source line of any miscited card (both card
+   files); verify.py's tolerance; the skill's claim that every card is
+   page-cited.
+5. **CONCLUSION IF WE DO IT.**
+   - If no card is off, the tolerance was harmless; still make the check
+     exact so it cannot hide one later.
+   - If some are off, correct each source page and make the check exact. The
+     page numbers inside those cards' branches carry no quote and cannot be
+     checked mechanically, so they are flagged as unverified rather than
+     silently trusted.
+6. **CONSEQUENCE OF NOT DOING IT.** `page` may open the wrong page for an
+   unknown number of cards, and the skill tells agents to run `page` before
+   relying on a card.
+
+**Result.** 246 cards checked against the page `lookup.py page` opens. 244
+quotes are on the cited page (2 of them start there and run onto the next);
+1 is on the cited page but only confirmed by eye, because a pull-quote copy
+interleaves with the sentence in both text extractions
+(releaseit.per-visitor-server-state, p. 155); 1 was on the neighbouring page
+and is fixed (ddd.rule-as-object, written in R-017: quote and one branch on
+pdf p. 206, not 205). So the second branch fired, with one card. verify.py is
+now exact. Limit: only the evidence quote's page is checked; the page numbers
+inside branches and stories paraphrase the book and were not checked, except
+on the one miscited card, where each was located by text search.
+
+
+### Card 10 · The two small books: Accelerate and Advanced Microservices (R-018) · 2026-11-27
+
+1. **WHERE WE ARE.** 234 cards; search re-ranked with BM25 (card 9).
+   Accelerate gives 6 cards, all from ch. 4–5 (architecture, version control);
+   Advanced Microservices gives 4, all from ch. 1.
+2. **WHAT WE ARE DOING.** Read Accelerate's remaining delivery capabilities
+   (Appendix A first, then the chapters behind the ones that change a
+   decision) and Advanced Microservices ch. 2–9 section by section; write
+   cards in the existing format and verify every quote.
+3. **WHY.** It is not known whether these two books add decisions the brain
+   lacks (change approval, delivery metrics, API design details, service
+   discovery) or only repeat what SRE, Release It! and SDI already say.
+4. **WHAT IS AFFECTED.** The card count; the accelerate.* and
+   microservices.* card files; the "books differ" notes if they disagree with
+   cards already in the brain.
+5. **CONCLUSION IF WE DO IT.**
+   - If a chapter yields decisions not already on a card, card them.
+   - If it only repeats existing cards, record which ones and add nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** Two books stay mostly unread, and the
+   brain's delivery and API-design questions rest on fewer sources.
+
+**Result.** 12 cards, 12/12 quotes found on the cited page (Accelerate 5,
+Advanced Microservices 7); skill at 246. Both branches fired. New decisions:
+change approval, branch lifetime, delivery metrics, always-deployable, test
+ownership; error contract, service discovery, request tracing, API change
+policy, consumer access, language count, patches welcome. Repeats not carded:
+Accelerate's monitoring and proactive-notification capabilities (SRE
+monitoring cards), Hunter's when-to-use-which-store (ddia.data-relationships,
+sdi.relational-or-not) and alerting (SRE pager cards). One disagreement
+recorded: Hunter's short language list against accelerate.team-tool-choice.
+
+
+### Card 9 · Does BM25 ranking undo the crowding? (E-018) · 2026-11-27
+
+1. **WHERE WE ARE.** Card 8: search recall on E-016's links is 30% at 234
+   cards (48% at 132); new-card recall is 38%.
+2. **WHAT WE ARE DOING.** Re-rank with BM25 over the same substring matching
+   (term count = occurrences of the query word in the card text; k1 = 1.2,
+   b = 0.75, the textbook defaults; ties by id ascending) and re-run card 8's
+   test unchanged: same 41 queries, same gold, both card sets. One run, no
+   parameter changes after seeing the numbers.
+3. **WHY.** It is not known whether the drop comes from the ranking (common
+   words like "data" or "account" scoring as much as rare ones, plus the
+   alphabetical tie-break) or from the cards themselves becoming harder to
+   tell apart.
+4. **WHAT IS AFFECTED.** lookup.py search; SKILL.md step 3; card 8's
+   conclusion that growth crowds search.
+5. **CONCLUSION IF WE DO IT.**
+   - If BM25 beats the current ranking on both old@234 (30%) and new@234
+     (38%), it replaces the ranking in lookup.py.
+   - If BM25 also keeps old@234 within 10 points of its own old@132, the
+     crowding was a ranking problem, not a size problem, and card growth can
+     continue with search fixed.
+   - If BM25 does not beat the current ranking, the ranking stays and the
+     next step is cutting the index scan's cost instead (a phase filter).
+6. **CONSEQUENCE OF NOT DOING IT.** Search keeps getting worse with every
+   card added, and the skill leans entirely on reading all 234+ index lines.
+
+**Result.** One run each, nothing tuned. BM25: old@132 48% (29/61), old@234
+41% (25/61), new@234 42% (10/24). The current ranking: 48%, 30%, 38%. BM25
+wins on both lines, so it replaced the ranking in lookup.py. Its own drop from
+132 to 234 cards is 7 points, inside the 10-point line, so most of card 8's
+crowding came from the ranking, not from the cards. Two limits on that: the
+new-card gain is one card of 24, and search alone still finds fewer than half
+the right cards, so reading the full index stays step 3 of the skill.
+
+
+### Card 8 · Does lookup still find the right cards at 234? (E-018) · 2026-11-27
+
+1. **WHERE WE ARE.** The brain grew from 132 cards (when E-016 tested it) to
+   234. `search` ranks cards by how many query words appear anywhere in the
+   card and breaks ties by id in reverse alphabetical order, which favours sre.*
+   and sdi.*, the two groups that grew most. The `index` printout is now
+   33,084 characters.
+2. **WHAT WE ARE DOING.** Take E-016's 41 frozen brainstorm points. For each,
+   run `search` with the point's own content words (stopwords removed, no
+   hand-picked keywords), once over the 132 original cards and once over all
+   234, and record the rank of every card E-016 linked to that point. Also
+   record the rank of each of the 102 new cards judged relevant to the point,
+   with relevance judged from the index lines before any search runs.
+3. **WHY.** It is not known whether keyword search still puts the right card
+   in the top 15 now that the brain is 1.8x larger, or whether the new cards
+   can be reached by search at all rather than only by reading the whole index.
+4. **WHAT IS AFFECTED.** SKILL.md steps 3–4 (search, index scan); the
+   ranking in lookup.py; [E-017] (ship the brain as a lookup skill).
+5. **CONCLUSION IF WE DO IT.**
+   - If top-15 recall of E-016's cards falls by 10 points or more from 132 to
+     234 cards, growth is crowding search: fix the ranking (weight rare words,
+     drop the alphabetical tie-break) before adding more cards.
+   - If it falls by less than 10 points, growth is not hurting search, and
+     adding cards can continue.
+   - Separately: if fewer than half the relevant new cards reach the top 15,
+     they are reachable only through the full index scan, so that scan stays a
+     required step and its cost (characters / 4 tokens) is the thing to cut.
+6. **CONSEQUENCE OF NOT DOING IT.** Cards keep being added with no evidence
+   that an agent using the skill will ever surface them.
+
+**Result.** Top-15 recall of E-016's 61 card links, same 41 queries:
+48% (29/61) over the 132 original cards, 30% (18/61) over all 234. An
+18-point drop, past the 10-point line: growth is crowding search. New cards:
+9 of 24 relevant ones (38%) reach the top 15, under the 50% line, so the full
+index scan stays a required step. Also visible: search was weak before the
+growth (48%), so E-016's results came from reading the index, not from search.
+Limit: the queries are every content word of the point, not the 2–4 keywords
+an agent would pick, and relevance of new cards is my judgement from index
+lines (gold_new.md, hashed before the run).
+
+
+
+### Card 7 · Grow the brain chapter by chapter (R-004 to R-017) · 2026-11-27
+
+Closed with a number: 132 → 234 cards, 102 added, every evidence quote
+verified on its cited page (102/102). Sources: SRE Workbook everyday-work
+chapters (46), DDIA (19), SDI ch. 4–15 (18), DDD (12), BSRS (7). No
+chapter was dropped for yielding only generic advice; the SRE organisation
+chapters were left out by the user as outside system design ([R-012]).
+
+### Card 6 · Brainstorm with the books attached (E-016) · 2026-11-27
+
+Opened late: this card was written after the lookups ran, so no thresholds
+were fixed in advance and the result is descriptive. The brainstorm itself
+was frozen before any lookup (brainstorm/frozen.sha256).
+
+**Closed:** 2026-11-27. Of 41 design points, 35 found a book source, 22 were
+sharpened, 1 decision changed (a contradiction in my own wallet plan, caught
+by DDIA p.248), and 11 points were added. It worked about as well for the
+LLM assistant as for the payments wallet. See findings [E-016].
+
+### Card 5 · T-004 would engineers use a book-sourced write-up? · opened and closed 2026-11-27
+
+1. **WHERE WE ARE.** The ledger condition produced real ledgers with book
+   sources for 9 chats (turns 1–2). The source index came from cards checked
+   against the PDFs (132/132, [R-003]).
+2. **WHAT WE ARE DOING.** Check every "Source:" line in those ledgers against
+   the index, then put two ledgers into a one-page handout with three
+   questions for 2–3 engineers.
+3. **WHY.** We don't know whether the model copies sources faithfully, or
+   whether engineers would act on book-sourced open questions.
+4. **WHAT IS AFFECTED.** Whether the 132 cards are worth keeping as
+   citations for people, now that they did not help the model ([E-004],
+   [E-012]).
+5. **CONCLUSION IF WE DO IT.**
+   - Source accuracy is a number now: if under 90% of lines match the index,
+     a ledger can't be trusted to cite, and the cards need a stricter format.
+   - The engineers' verdict arrives later. If most entries they would act on
+     are ones they would also open the source for, the books earn a place as
+     citations. If not, the asset is the question, not the book.
+6. **CONSEQUENCE OF NOT DOING IT.** The cards' only remaining use stays
+   untested.
+
+**Closed:** 2026-11-27 on its first branch. 120 of 120 cited sources match
+the verified index exactly, so a ledger can be trusted to cite. 13 further
+entries are project-specific questions with no book source. The engineers'
+verdict waits on people. The handout is in engineer/workspace/handout/, and
+T-004 is parked until answers come back. See findings [E-015].
+
+### Card 4 · T-003 a rubric the model did not write · opened and closed 2026-11-27
+
+1. **WHERE WE ARE.** Every rubric so far was model-written. Plain notify
+   answers scored 0.81 critical recall on theirs. Xu's System Design Interview
+   ch. 10 designs the same kind of system and gives its own list of points.
+2. **WHAT WE ARE DOING.** Turn Xu's ch. 10 into 16 checkable points and
+   fix a keyword test for each before reading answers. Then count coverage in
+   the 6 test-1 notify answers by condition.
+3. **WHY.** We don't know whether model-written rubrics hide points the model
+   never raises.
+4. **WHAT IS AFFECTED.** [E-004]'s "plain answers are already strong" claim on
+   this brief, and T-003.
+5. **CONCLUSION IF WE DO IT.**
+   - If plain covers at least 80% of Xu's points: on this brief the
+     model-written rubric did not flatter plain answers.
+   - If plain covers under 65%, and the missed points are ones Xu treats as
+     central: rubric source matters, and [E-004] is partly an artifact.
+   - Either way it is one brief, and the rubric writer had seen this chapter,
+     so it is weak evidence. The strong test is a rubric from the user.
+6. **CONSEQUENCE OF NOT DOING IT.** [E-004]'s headline rests on rubrics from
+   the same model, with no outside check at all.
+
+**Closed:** 2026-11-27, no branch selected. Plain answers covered 0.75 of
+Xu's 16 points, between the 0.65 and 0.80 thresholds. Every point plain
+missed except horizontal scaling had already been marked down by the
+model-written rubric, so Xu's list found no hidden weak spot. One brief only,
+and the rubric writer had seen this chapter. See findings [E-014]. T-003 is
+parked until the user writes a rubric.
+
+### Card 3 · T-002 build-or-buy crowd-out · opened and closed 2026-11-27
+
+1. **WHERE WE ARE.** In test 1, fleet build-or-buy credit fell 1.0 → 0.75 →
+   0.5 across plain, list and cards (n=2 each). In T-001's pilot, framed first
+   replies dropped build-or-buy in both conditions (0 of 8).
+2. **WHAT WE ARE DOING.** Pool every build-or-buy rubric item in test 1
+   (clinic R1, fleet R1, food-bank R1, drop R7, notify R6; 36 answers graded
+   blind) and compare credit by condition. Then measure mechanically whether
+   and where each answer first names a buy option.
+3. **WHY.** We don't know whether the fleet drop is noise or a pattern across
+   briefs.
+4. **WHAT IS AFFECTED.** The T-002 answer. Whether any list-based asset needs
+   build-or-buy as a separate, first rule (feeds T-005). The suggestive note
+   in [E-004].
+5. **CONCLUSION IF WE DO IT.**
+   - If cue conditions score lower on at least 4 of the 5 items and the mean
+     drop exceeds the sample gap: crowd-out is supported at this n, and any
+     list asset must put build-or-buy first.
+   - If not: the fleet drop was noise, and the build-or-buy loss is about the
+     user's framing (T-001), not the list.
+6. **CONSEQUENCE OF NOT DOING IT.** T-005 gets designed without knowing
+   whether the list itself makes this worse.
+
+**Closed:** 2026-11-27, second branch. Credit was lower with cues on only
+2 of 5 build-or-buy items (needed at least 4). All 30 test-1 answers named a
+buy option, earlier with cues (median 7–8% into the answer vs 14% plain). The
+list does not crowd it out. The user's framing does (T-001: 0 of 16). See
+findings [E-013].
+
+### Card 2 · T-001 framed chat test · opened and closed 2026-11-27
+
+1. **WHERE WE ARE.** Asked for a whole design in one reply, plain answers
+   already raised 0.898 of the critical rubric items (weighted recall 0.816).
+   A book-derived question list and cards added nothing beyond run-to-run
+   noise (0.069). See findings [E-004].
+
+2. **WHAT WE ARE DOING.** Run the same 6 briefs as scripted five-turn chats in
+   which the user opens with their own plan and asks concrete how-to
+   questions (user side written by an agent that has not seen the rubrics),
+   under 2 conditions — plain, and a ledger skill that tracks design questions
+   and cites the books — 3 samples each, and grade blind against the frozen
+   rubrics.
+
+3. **WHY.** We don't know whether design knowledge drops out when a chat
+   follows the user's plan, which is the setting of the original complaint,
+   or whether keeping a ledger of questions holds it in.
+
+4. **WHAT IS AFFECTED.** The claim "the knowledge is there but gets buried in
+   discussion", still an intuition. Whether any asset is built. What the 132
+   verified cards are for: prompt material, or citations for people (T-004).
+   T-002 (build-or-buy crowd-out) gets a second look on the fleet and
+   food-bank chats.
+
+5. **CONCLUSION IF WE DO IT.** Measures and noise are defined in
+   `agents/shared/decisions.md` [E-005]. "Noise" is the mean gap between two
+   samples of the same brief and condition, on the same measure.
+   - If framed plain keeps the critical items (critical recall across the
+     chat within noise of the same grader's single-shot score): the complaint
+     does not reproduce with these briefs and openings. No asset; the next
+     step is a real chat of the user's where it happened.
+   - If framed plain drops by more than noise and the ledger recovers it
+     (ledger minus plain above noise) without worse proportionality: build
+     the ledger skill, with the cards as its citations.
+   - If framed plain drops and the ledger does not recover it: material in
+     context is not the fix; next to try is a reviewer that interrupts at
+     fixed points.
+   - A ledger gain that comes with worse proportionality counts against the
+     ledger.
+
+6. **CONSEQUENCE OF NOT DOING IT.** The complaint that started the project
+   stays untested. We would either drop the project on a test of the wrong
+   setting, or build an asset on an intuition.
+
+**Closed:** 2026-11-27, stopped early on token cost (subagent runs cost
+64–89K tokens per turn). No branch is selected: only reply 1 was graded,
+inline and not independently. Pilot reading: when the user opened with their
+own plan, 0 of 8 clinic and fleet first replies asked whether an existing
+product would do, against 4 of 4 single-shot answers. Critical-item credit
+was 0.694 framed plain and 0.644 framed with the ledger, against 0.894
+single-shot (sample gap 0.054). The ledger did not bring build-or-buy back.
+See findings [E-012]; next candidate is T-005.
+
+### Card 1 · greenfield cue test · opened and closed 2026-11-27
+
+1. **WHERE WE ARE.** Nothing measured yet. The working hypothesis from the
+   2026-11-27 discussion: architecture knowledge from the books in
+   `~/code/books` is already in the model, but a greenfield design brainstorm
+   doesn't surface it because nothing in a product-language brief cues it.
+
+2. **WHAT WE ARE DOING.** Run 6 product-language project briefs through a fresh
+   agent under 3 nested conditions — (1) plain, (2) plus a one-page design
+   question list drawn from the books, (3) plus the full question cards with
+   branches and sources — 2 samples each, 1,000-word cap, and score every
+   answer blind against a rubric written before any run.
+
+3. **WHY.** We don't know whether a short list of questions recovers most of
+   the gain, or whether the book-specific content in the cards adds something
+   beyond the cue. That decides whether the greenfield asset is a few pages or
+   a full extraction of ~20 books.
+
+4. **WHAT IS AFFECTED.** The plan to extract 300–500 cards from ~20 books; the
+   choice of first slice (greenfield vs legacy-code); the claim "the knowledge
+   is there but not cued", which so far is only an intuition.
+
+5. **CONCLUSION IF WE DO IT.**
+   - If (2) ≈ (3) and both clearly beat (1) on rubric recall without losing
+     proportionality: the greenfield asset is a question list plus a
+     proportionality rule; cards are reference depth only.
+   - If (3) clearly beats (2) and (2) beats (1): the book content carries
+     weight, and the extraction is worth doing.
+   - If neither beats (1), or the gain comes with worse proportionality
+     (over-engineering): cueing is not the bottleneck, or it is harmful, and the
+     KB plan needs rethinking before any extraction.
+
+6. **CONSEQUENCE OF NOT DOING IT.** We would build hundreds of cards without
+   knowing whether they change a single design conversation, and could not
+   tell a working asset from a decorative one.
+
+**Closed:** 2026-11-27 — third branch. Weighted rubric recall 0.816 plain,
+0.824 with the question list, 0.848 with list and cards; two runs of the same
+prompt differ by 0.069 on average, so neither beats plain beyond noise.
+Proportionality did not get worse overall (4.67 → 4.92 → 4.83), though on the
+food-bank brief the card answers leaned toward building (4.0 vs 5.0, n=2).
+Cueing is not the bottleneck for single-shot design answers; the setting the
+complaint was about — a discussion that follows the user's framing — was not
+tested. See `agents/shared/findings.md` [E-004]. No extraction until that is
+tested (threads.md T-001).

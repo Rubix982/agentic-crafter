@@ -1,0 +1,1 @@
+We're building this as a Spring Boot app with Postgres. Every night we'll load the SIS CSV exports into staging tables and upsert into our own courses, sections and enrollments tables, and the portal reads from those. Can you write the import job for the sections file? Assume it has section id, course code, title, capacity and current enrolled count.

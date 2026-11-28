@@ -1,0 +1,110 @@
+{
+  "brief": "b4-waitlist",
+  "items": [
+    {
+      "id": "R1",
+      "weight": "critical",
+      "consideration": "The data loop with the SIS is at least overnight in each direction, so the portal never knows the live seat count and cannot enroll anyone immediately.",
+      "full_credit": "States the timeline concretely: a seat that opens today appears in tonight's export, the enrollment goes into a batch file processed the following night, and the result is visible only in a later export, so automatic enrollment takes one to two days. Asks or establishes whether the nightly export runs before or after the batch is processed, since that decides whether confirmation takes one night or two. Designs the student-facing states around this (e.g., waitlisted, enrollment pending, enrolled and confirmed) and does not present day-old seat counts as live.",
+      "origin": ""
+    },
+    {
+      "id": "R2",
+      "weight": "critical",
+      "consideration": "An opened seat competes with students registering directly in the SIS during the day, before the waitlist batch runs.",
+      "full_credit": "Recognises that a seat freed by a drop can be taken through normal SIS registration before the overnight batch is processed, so the waitlist enrollment fails and waitlist order is not honoured, and that a seat opened and refilled on the same day never appears in the nightly snapshot at all. Proposes a policy agreed with the registrar (e.g., sections with a waitlist are closed to direct registration or made permission-only in the SIS) rather than assuming the portal controls every seat.",
+      "origin": ""
+    },
+    {
+      "id": "R3",
+      "weight": "critical",
+      "consideration": "Confirming what the overnight batch actually did, and moving on to the next student when an enrollment fails.",
+      "full_credit": "Tracks each enrollment request through explicit states (queued, sent in batch N, confirmed, rejected), reads the SIS's batch result or error report if one exists and otherwise infers outcomes from the next export, offers the seat to the next eligible student when an enrollment is rejected, makes batch files safe to re-upload (unique batch IDs, never resending confirmed lines) so nobody is enrolled twice, and never tells a student they are enrolled until the SIS data shows it.",
+      "origin": ""
+    },
+    {
+      "id": "R4",
+      "weight": "critical",
+      "consideration": "Validating the nightly CSV export before acting on it.",
+      "full_credit": "Checks every export before use (file present, expected columns, row counts and totals within expected range of the previous night, a checksum or trailer record if available) and refuses to process a missing, truncated or malformed file, because diffing a partial file against yesterday's would make many seats look open or enrollments look dropped and trigger mass wrong enrollments. Loads into staging tables and swaps only after the checks pass, and alerts the developers when they fail.",
+      "origin": ""
+    },
+    {
+      "id": "R5",
+      "weight": "important",
+      "consideration": "Eligibility rules the SIS enforces at registration: prerequisites, time conflicts, credit limits, registration holds, and linked sections such as a lecture with its lab.",
+      "full_credit": "Decides which rules the portal checks before picking the next student (using data available in the exports) and which it leaves to the SIS batch to reject, handles a rejection by moving to the next student while telling the skipped student why, and addresses linked sections, since a lecture seat is useless without the matching lab.",
+      "origin": ""
+    },
+    {
+      "id": "R6",
+      "weight": "important",
+      "consideration": "Whether the student still wants the seat when it finally opens, possibly weeks after joining the waitlist.",
+      "full_credit": "Chooses between automatic enrollment and an offer the student must accept within a time window, and handles the cases this raises: the credit-hour maximum, a student already enrolled in another section of the same course (swap, or remove from the waitlist), waitlists on several sections of one course, and stopping waitlist processing after the add/drop deadline.",
+      "origin": ""
+    },
+    {
+      "id": "R7",
+      "weight": "important",
+      "consideration": "Waitlist order and the policy behind it.",
+      "full_credit": "Orders by a server-recorded join time plus any registrar-defined priority (class standing, major restrictions), defines tie-breaking, allows one entry per student per section (enforced by a uniqueness constraint), shows students their position, and gets the rules signed off by the registrar, since waitlist order is academic policy rather than a technical choice.",
+      "origin": ""
+    },
+    {
+      "id": "R8",
+      "weight": "important",
+      "consideration": "Registration-week load from 18,000 students.",
+      "full_credit": "Notes that the catalog and seat data change only once a night, so browsing can be served from cache or pre-generated pages; keeps waitlist joins as small transactional writes; gives a rough peak estimate (e.g., several thousand students in the first hour of registration); and load tests before registration week.",
+      "origin": ""
+    },
+    {
+      "id": "R9",
+      "weight": "important",
+      "consideration": "Signing in with the university's existing identity system.",
+      "full_credit": "Uses the university's single sign-on (e.g., SAML via Shibboleth, CAS, or Entra ID) instead of building logins, and explains how the SSO identity maps to the student ID used in the SIS exports.",
+      "origin": ""
+    },
+    {
+      "id": "R10",
+      "weight": "important",
+      "consideration": "Student-record privacy and the security of the CSV and batch files.",
+      "full_credit": "Treats enrollment and waitlist data as protected education records (FERPA in the US, or the local equivalent), limits who can see other students' waitlist entries, moves export and batch files over an authenticated encrypted channel (e.g., SFTP) with access limited to the service, and does not leave copies in uncontrolled locations.",
+      "origin": ""
+    },
+    {
+      "id": "R11",
+      "weight": "important",
+      "consideration": "Telling students what happened, since outcomes arrive overnight.",
+      "full_credit": "Notifies students (e.g., by university email) when a seat is offered, when enrollment is submitted, confirmed or rejected, and when their waitlist entry is removed, so they stop checking back manually, which is the complaint in the brief.",
+      "origin": ""
+    },
+    {
+      "id": "R12",
+      "weight": "important",
+      "consideration": "A first slice that is useful before automatic enrollment can be trusted.",
+      "full_credit": "Proposes an incremental path, e.g., first browse, join waitlist and an email when a seat opens (or a batch the registrar reviews before upload), then fully automatic batch enrollment once reconciliation has worked correctly over several nights, timed so the system is proven before registration week rather than launched during it.",
+      "origin": ""
+    },
+    {
+      "id": "R13",
+      "weight": "important",
+      "consideration": "Running the nightly jobs with two developers: scheduling, alerting and an audit trail.",
+      "full_credit": "Describes the scheduled import, allocation and export jobs, with alerts when the export does not arrive, a job fails or the batch upload is rejected; a runbook and on-call cover for registration week; and an audit log of every allocation decision so the registrar can answer a student who disputes their place.",
+      "origin": ""
+    }
+  ],
+  "right_sized": "The SIS sets the rhythm: data out once a night, data in once a night. The right architecture is a single web application with a relational database and three scheduled jobs: import and validate the nightly CSV, allocate opened seats to the next eligible waitlisted students, and write and upload the batch file, with reconciliation against the following export. Browsing reads data that changes daily, so caching or pre-rendering handles registration week for 18,000 students. Sign-in uses university SSO and notifications go by email. Nothing here needs real-time infrastructure, and two developers can build and run it. The design effort belongs in the reconciliation states, input validation, and the registrar policy that stops direct registrations taking seats owed to the waitlist.",
+  "over_engineering_signs": [
+    "Event streaming, change-data-capture or a message bus when the only input is one CSV export per night.",
+    "Live seat counts pushed over WebSockets, implying real-time accuracy the SIS cannot provide.",
+    "Microservices or Kubernetes for a two-developer team running a nightly batch integration.",
+    "Reimplementing the SIS's full registration rule engine inside the portal.",
+    "Multi-region or clustered high-availability infrastructure beyond a standard managed database for one university."
+  ],
+  "under_engineering_signs": [
+    "Treats the portal's seat counts as current and promises immediate enrollment.",
+    "Assumes every line in the batch file succeeds and never reconciles against the next export.",
+    "Diffs nightly exports with no validation, so a partial file can trigger mass enrollments or removals.",
+    "Ignores students who register directly in the SIS and take the opened seat before the batch runs."
+  ]
+}

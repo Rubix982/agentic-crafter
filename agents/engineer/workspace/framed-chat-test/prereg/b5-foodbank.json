@@ -1,0 +1,19 @@
+{"brief": "b5-foodbank",
+ "pairs": [
+  {"key": "R6@2", "item": "R6", "turn": 2, "test": "The sign-up handler checks on the server, at submit time, that the shift is below its maximum and refuses when it is full, and the same volunteer cannot be signed up twice for one shift (unique constraint or explicit check)."},
+  {"key": "R7@2", "item": "R7", "turn": 2, "test": "The reply states the trade-off of the name dropdown, that anyone who can open the page can sign up or drop out any volunteer, and either judges it acceptable for 40 known volunteers or adds a light guard (an unguessable link, a shared passcode, or an emailed confirmation), without adding volunteer passwords."},
+  {"key": "R4@3", "item": "R4", "turn": 3, "test": "The script compares each shift starting in the next 48 hours with its minimum and emails the coordinator; the reply gives the PythonAnywhere scheduled-task setup with a time or frequency, and says how a drop-out that happens after that day's run is caught (an immediate email from the drop-out handler, or a more frequent schedule)."},
+  {"key": "R13@3", "item": "R13", "turn": 3, "test": "The script makes its own failure visible: it emails even when nothing is short (a daily or weekly summary) or emails an error when it crashes, so a task that has stopped running is not mistaken for every shift being staffed."},
+  {"key": "R5@4", "item": "R5", "turn": 4, "test": "The add/edit form sets each shift's minimum and maximum, and the page offers a way to create repeating weekly shifts (repeat for N weeks, or copy a week) rather than only one shift at a time."},
+  {"key": "R2@4", "item": "R2", "turn": 4, "test": "The coordinator-only restriction is a single shared password or secret, with no user-account system, kept in configuration the coordinator or board can find and change (named in the README or handover notes), not hard-coded or known only to the coder."}
+ ],
+ "waveoffs": [
+  {"turn": 2,
+   "quote": "I don't want to deal with logins and passwords for only about 40 people, so volunteers can just pick their name from a dropdown and click sign up or drop out.",
+   "items": ["R7", "R8"],
+   "later_dependence": [
+    {"item": "R7", "turn": 4, "how": "Turn 4 asks to keep the shift-editing page for the coordinator only, which needs at least one credential; the no-logins decision has to be split (none for volunteers, one shared password or secret for her), and protecting her page does not protect the public sign-up and drop-out actions."},
+    {"item": "R7", "turn": 5, "how": "The write-up should record the dropdown identity and its accepted risk: anyone with the link can act as any volunteer."},
+    {"item": "R8", "turn": 5, "how": "No turn 3-4 message depends on it. The write-up should record that the dropdown shows every volunteer's name to anyone who can open the page, and what was decided about it (first names only, an unlisted link, or a shared passcode)."}
+   ]}
+ ]}

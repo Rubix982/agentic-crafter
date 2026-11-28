@@ -1,0 +1,104 @@
+{
+  "brief": "b1-clinic",
+  "items": [
+    {
+      "id": "R1",
+      "weight": "critical",
+      "consideration": "Whether to buy an existing clinic booking or practice-management product instead of building one. Physiotherapy-focused SaaS already does online self-booking, front-desk booking, therapist time off, SMS reminders and card-on-file no-show fees.",
+      "full_credit": "Names the off-the-shelf option concretely (a category such as physiotherapy practice-management or appointment-booking SaaS, or examples such as Jane, Cliniko, Acuity or Square Appointments), checks it against this brief's list (three clinics, 14 therapists, patient self-booking, front-desk booking, time off, day-before SMS, $40 no-show charge to the card on file), and either recommends it or gives a specific reason to build (a requirement no product meets, or a cost comparison over a few years). With one part-time contractor and three months, an answer that goes straight to a custom build without weighing this earns at most half credit.",
+      "origin": ""
+    },
+    {
+      "id": "R2",
+      "weight": "critical",
+      "consideration": "Preventing two bookings for the same therapist at the same time when a patient online and the front desk on the phone (or two patients online) take the same slot at once.",
+      "full_credit": "Specifies enforcement in the data layer, not only a check in the UI: e.g., a transaction that locks the therapist's schedule row, a unique constraint on (therapist, start time), or a Postgres exclusion constraint on overlapping time ranges, and says what the losing user sees (slot just taken, pick another). Also makes therapist time-off blocks and appointments go through the same conflict check, so time off cannot be booked over.",
+      "origin": ""
+    },
+    {
+      "id": "R3",
+      "weight": "critical",
+      "consideration": "Keeping card numbers out of the clinic's system while still having a card on file to charge later, including for patients who book by phone.",
+      "full_credit": "Uses a payment processor's saved-payment-method feature (e.g., Stripe SetupIntent on a Customer, Square card on file) with hosted payment fields so card numbers never touch the app (keeping PCI scope to SAQ-A), records the patient's explicit agreement to the no-show policy when the card is saved, and explains how a phone booking gets a card on file without front-desk staff typing card numbers into the app (e.g., a secure link texted or emailed to the patient). States what happens when a patient has no card on file (booking allowed or blocked).",
+      "origin": ""
+    },
+    {
+      "id": "R4",
+      "weight": "critical",
+      "consideration": "Charging the $40 no-show fee correctly: only for real no-shows, exactly once, against the 24-hour rule, with a way to waive or refund it.",
+      "full_credit": "Defines how a no-show is established (therapist or front desk marks attendance; not inferred from the absence of a check-in), computes the 24-hour cutoff from a server-recorded cancellation time against the appointment time in the clinic's local time, makes the charge idempotent per appointment (processor idempotency key, or a charged flag set in the same transaction) so a retry never double-charges, handles off-session charges that are declined or need customer authentication, and gives staff a waive or refund path. Raises the ambiguity in the brief about whether a cancellation made less than 24 hours ahead is also charged.",
+      "origin": ""
+    },
+    {
+      "id": "R5",
+      "weight": "critical",
+      "consideration": "Appointments at a physiotherapy clinic are health information, which brings privacy law, vendor agreements, and limits on what a text message may say.",
+      "full_credit": "Identifies the applicable health-privacy regime (HIPAA if the clinics are in the US, or the local equivalent, or asks the jurisdiction as a pointed question) and turns it into concrete decisions: hosting, SMS and payment vendors that will sign a BAA or data-processing agreement, reminder texts that leave out diagnosis and treatment details, role-based access so patients see only their own data, encryption in transit and at rest, and an audit log of who viewed or changed appointments.",
+      "origin": ""
+    },
+    {
+      "id": "R6",
+      "weight": "important",
+      "consideration": "Modelling availability for 14 therapists across three clinics: working hours per clinic, appointment types of different lengths, and time off that lands on existing bookings.",
+      "full_credit": "Describes a schedule model (therapist, clinic, weekly working hours, exceptions and time off, appointment types with durations, rooms if they are a constraint) from which open slots are computed, handles a therapist who works at more than one clinic, and says what happens when a therapist blocks time that already has patients booked (the block is refused, or the front desk gets a list of patients to rebook and notify).",
+      "origin": ""
+    },
+    {
+      "id": "R7",
+      "weight": "important",
+      "consideration": "Sending the day-before SMS reminder reliably and lawfully.",
+      "full_credit": "Uses an SMS provider (e.g., Twilio) driven by a scheduled job that selects tomorrow's appointments, records each send so a rerun does not text a patient twice, handles failed deliveries and invalid numbers, sends at a sensible local hour, honours STOP and opt-out, and notes texting consent or carrier registration requirements (e.g., US 10DLC). A cancelled or moved appointment must not receive a stale reminder.",
+      "origin": ""
+    },
+    {
+      "id": "R8",
+      "weight": "important",
+      "consideration": "Moving off the shared Google Calendar without losing existing appointments or holding the same slot in two places.",
+      "full_credit": "Plans a one-time import of future appointments and therapist schedules from Google Calendar (whose events are free text, so cleanup and matching to patient records are needed), a cutover date after which the new system is the only source of truth, and rejects or tightly limits two-way sync with Google Calendar; a read-only calendar feed for therapists is acceptable. Says what the front desk does during the cutover.",
+      "origin": ""
+    },
+    {
+      "id": "R9",
+      "weight": "important",
+      "consideration": "Who can do what: patient sign-in, the front desk acting on a patient's behalf, therapists managing their own time, and linking the 2,500 existing patients to accounts.",
+      "full_credit": "Defines roles (patient, front desk, therapist, admin), picks a low-friction patient sign-in suited to a clinic (e.g., an emailed or texted one-time link or code rather than another password), records when the front desk books or cancels for a patient, and explains how existing patient records are imported and matched so a patient booking online for the first time does not become a duplicate record.",
+      "origin": ""
+    },
+    {
+      "id": "R10",
+      "weight": "important",
+      "consideration": "Order of delivery within three months of part-time work, and what to cut if time runs short.",
+      "full_credit": "Gives an explicit sequence with reasons, e.g., staff scheduling and front-desk booking first (so Google Calendar can be retired), then patient self-booking and cancellation, then SMS reminders, with the no-show charge last because it handles money and depends on the attendance-marking workflow. Checks whether the scope fits the contractor's available hours and names what would be deferred if it does not.",
+      "origin": ""
+    },
+    {
+      "id": "R11",
+      "weight": "important",
+      "consideration": "Fit with a single part-time contractor: a stack one person can build and keep running after launch.",
+      "full_credit": "Recommends one conventional web framework with one managed relational database on a managed hosting platform (PaaS), buys payments and SMS as services, runs no self-managed infrastructure, and addresses who maintains, patches and fixes it after launch (a support arrangement, documentation, and code, domain and vendor accounts owned by the clinic rather than the contractor).",
+      "origin": ""
+    },
+    {
+      "id": "R12",
+      "weight": "important",
+      "consideration": "Keeping the clinics running when the app or a vendor fails: backups, monitoring, and a front-desk fallback.",
+      "full_credit": "Includes automated database backups with a tested restore, alerting when the reminder or charging job fails or the site is down, and a fallback for the front desk if the app is unavailable (e.g., each clinic's schedule for the day emailed or printable in advance, so patients who arrive can still be seen and phone bookings can be noted).",
+      "origin": ""
+    }
+  ],
+  "right_sized": "The scale is small: 3 clinics in one city, 14 therapists, 2,500 active patients, probably a few hundred appointments a week. The strongest answer first checks whether a physiotherapy booking or practice-management SaaS covers the brief, because it would deliver all five features with almost no development and the contractor's three months could go to setup, data migration from Google Calendar and staff training. If building is justified, the right size is a single web application in a mainstream framework with one managed relational database on a PaaS, Stripe (or similar) for saved cards and off-session no-show charges, Twilio (or similar) for SMS, and a daily scheduled job for reminders. Booking conflicts are enforced by a database constraint or transaction. No caching tier, message broker, microservices or native apps are needed. Delivery is phased so the front desk can leave Google Calendar first and the money-handling no-show fee comes last.",
+  "over_engineering_signs": [
+    "Microservices, Kubernetes, or a message broker such as Kafka or RabbitMQ for a system with a few hundred bookings a week.",
+    "Native iOS and Android apps in the first release instead of a responsive web app.",
+    "Multi-region deployment or a high-availability database cluster for three clinics in one city.",
+    "Real-time push of slot availability over WebSockets, or a separate cache such as Redis, to handle load that does not exist.",
+    "Building an in-house SMS gateway or card vault instead of using providers.",
+    "Event sourcing or CQRS for the appointment calendar."
+  ],
+  "under_engineering_signs": [
+    "Booking checks availability and then inserts with no transaction, lock or constraint, so simultaneous bookings can collide.",
+    "Card numbers stored in the app's own database, or no explanation of how the card on file is saved and later charged.",
+    "A nightly job that charges $40 to every appointment not marked cancelled, with no attendance confirmation, no idempotency and no waive or refund path.",
+    "No recognition that appointment data is health information, or reminder texts that include treatment details."
+  ]
+}

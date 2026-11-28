@@ -1,0 +1,1 @@
+Now the book and cancel endpoints. Booking has to work both for a logged-in patient and for front desk staff booking on someone's behalf, and cancel should record whether it happened less than 24 hours before the appointment.

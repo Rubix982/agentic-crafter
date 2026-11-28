@@ -1,0 +1,1 @@
+Last bit for today: a management command I'll run from cron every evening. It should text everyone who has an appointment tomorrow, and charge $40 to the saved card for yesterday's no-shows and late cancellations.

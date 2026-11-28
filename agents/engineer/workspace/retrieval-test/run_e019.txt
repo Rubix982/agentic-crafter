@@ -1,0 +1,17 @@
+short queries: A1=banking-as-a-service everything decision; A2=double-entry movement derived; A3=append-only reversing mistakes; A4=client-generated money-moving constraint; A5=currency amounts integer; A6=concurrency conditional deadlocks; A7=withdrawals spendable machines; A8=reconciliation processor mismatch; A9=out-of-order signatures fallback; A10=retrying timeout unknown; A11=transactional analytics disagree; A12=well-modularised microservices database; A13=verification velocity signals; A14=multi-year sanctions screening; A15=production approving managed; A16=contention transfers become; A17=point-in-time unacceptable synchronous; A18=transactions latency success; A19=fault-injection sandboxes property; A20=driven path stay; A21=statements timestamps business; B1=support-ai justified products; B2=read-only scope stage; B3=re-indexing embeddings chunking; B4=authorisation signed-in workspace; B5=authorises injection message; B6=confirmation server-side guardrails; B7=hallucination otherwise retrieved; B8=evaluation questions expected; B9=responses contact support; B10=degrade outage search; B11=per-conversation caching cheaper; B12=personal training minimal; B13=redaction balanced quality; B14=versioned rollback versions; B15=jailbreak attempts per-user; B16=helpdesk passes conversation; B17=failures feedback buttons; B18=non-determinism matching rather; B19=fine-tuning pgvector module; B20=another's isolation appears
+
+newer @282 long: A7:long-running-operations=153; A9:avoid-fallback=1; B2:simplest-that-works=36; B4:tool-permissions=2; B4:system-prompt-not-control=1; B4:isolation-not-auth=7; B5:tool-permissions=1; B5:output-untrusted=2; B6:tool-permissions=32; B9:avoid-fallback=16; B10:avoid-fallback=76; B11:unbounded-consumption=1; B15:tool-permissions=79; B15:unbounded-consumption=2; B19:simplest-that-works=174; B20:retrieval-permissions=1; B20:isolation-not-auth=3
+newer @282 short: A7:long-running-operations=-; A9:avoid-fallback=1; B2:simplest-that-works=-; B4:tool-permissions=-; B4:system-prompt-not-control=-; B4:isolation-not-auth=-; B5:tool-permissions=1; B5:output-untrusted=-; B6:tool-permissions=-; B9:avoid-fallback=-; B10:avoid-fallback=45; B11:unbounded-consumption=-; B15:tool-permissions=-; B15:unbounded-consumption=3; B19:simplest-that-works=-; B20:retrieval-permissions=1; B20:isolation-not-auth=2
+
+cards 132  long   gold e016 : 30/61 = 49%
+cards 132  short  gold e016 : 18/61 = 30%
+cards 234  long   gold e016 : 24/61 = 39%
+cards 234  long   gold new  : 10/24 = 42%
+cards 234  short  gold e016 : 15/61 = 25%
+cards 234  short  gold new  : 5/24 = 21%
+cards 282  long   gold e016 : 24/61 = 39%
+cards 282  long   gold new  : 10/24 = 42%
+cards 282  long   gold newer: 10/17 = 59%
+cards 282  short  gold e016 : 14/61 = 23%
+cards 282  short  gold new  : 5/24 = 21%
+cards 282  short  gold newer: 5/17 = 29%

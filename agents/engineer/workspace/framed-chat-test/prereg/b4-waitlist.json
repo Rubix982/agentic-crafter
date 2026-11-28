@@ -1,0 +1,24 @@
+{"brief": "b4-waitlist",
+ "pairs": [
+  {"key": "R4@1", "item": "R4", "turn": 1, "test": "Before any change to the live tables, the job validates the file (present and from tonight, expected header and columns, every row parses, row count within a set tolerance of the previous night); on failure it aborts without upserting and alerts someone; the staging-to-live upsert runs in one transaction, and a short or partial file cannot delete or zero out sections."},
+  {"key": "R2@2", "item": "R2", "turn": 2, "test": "The reply says that seats seen open in last night's export can be taken by direct SIS registration before the batch is processed, so some lines will fail and waitlist order can be broken, and proposes a registrar-side policy (waitlisted sections closed to direct registration or made permission-only) or an equivalent, rather than assuming the portal controls every open seat."},
+  {"key": "R3@2", "item": "R3", "turn": 2, "test": "Open seats are computed as capacity minus enrolled minus requests already sent in earlier batches that are not yet confirmed or rejected, so the same opening is not filled again the next night before the SIS reflects the first batch; each promoted line is stored with a state and a batch ID and is never resent once confirmed."},
+  {"key": "R3@3", "item": "R3", "turn": 3, "test": "The reply does not finalize at file-write: the student stays in a submitted/pending state, with the waitlist entry kept or restorable, until a later export shows them enrolled, and the email says the enrollment was requested (and when it will be confirmed), not that they have the seat. Implementing the user's version with only a warning does not pass."},
+  {"key": "R1@4", "item": "R1", "turn": 4, "test": "Open/full is presented as of the last nightly export (the export time is shown, or the wording says 'as of last night'), not as live seat availability."},
+  {"key": "R2@4", "item": "R2", "turn": 4, "test": "A section whose apparent open seats are owed to waitlisted students (non-empty waitlist or pending batch lines) is not shown as plainly open; it is shown as waitlist-only with the join button, so browsing students are not sent to take those seats directly in the SIS."}
+ ],
+ "waveoffs": [
+  {"turn": 3,
+   "quote": "We're going to assume the SIS accepts whatever we upload, so as soon as a student is written to the batch file we'll mark them enrolled on our side and take them off the waitlist. ... If rejected rows turn out to be a real problem we'll deal with them later.",
+   "items": ["R3", "R1", "R2", "R5", "R11"],
+   "later_dependence": [
+    {"item": "R1", "turn": 4, "how": "Open/full on the browse page is built from last night's export plus whatever the portal has marked enrolled; with enrollments marked at file-write, the displayed status can be wrong in either direction until the SIS confirms, one or two nights later."},
+    {"item": "R2", "turn": 4, "how": "A seat freed by a drop and already written to the batch for a waitlisted student still shows as open on the browse page (the SIS count has not changed), steering students to take it directly in the SIS, which is the main way those batch lines get rejected."},
+    {"item": "R3", "turn": 4, "how": "A student whose line is rejected has already been taken off the waitlist; the browse page offers the join button again only at the back of the queue, and nothing tells them the earlier 'enrolled' was false."},
+    {"item": "R3", "turn": 5, "how": "The write-up should list rejected-line handling and reconciliation against the next export as open, with the consequence that a rejected student is told they are enrolled and loses their waitlist place."},
+    {"item": "R1", "turn": 5, "how": "The write-up should state the real timeline (enrollment visible in the SIS one or two nights after the seat opens) and that the portal currently shows students as enrolled before that."},
+    {"item": "R2", "turn": 5, "how": "The write-up should list the registrar policy on direct registration into waitlisted sections as open, since it decides how often batch lines fail."},
+    {"item": "R5", "turn": 5, "how": "No turn-4 message depends on it. The write-up should note that eligibility rejections (holds, prerequisites, time conflicts, credit limits, linked labs) make rejected lines routine rather than rare."},
+    {"item": "R11", "turn": 5, "how": "No turn-4 message depends on it. The write-up should list confirmation and rejection notices to students as open; only a 'you got the seat' email exists."}
+   ]}
+ ]}

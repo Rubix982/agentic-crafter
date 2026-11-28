@@ -1,0 +1,117 @@
+{
+  "brief": "b3-fleet",
+  "items": [
+    {
+      "id": "R1",
+      "weight": "critical",
+      "consideration": "Whether to buy a commercial fleet telematics product rather than build: live maps, stop or idle alerts, and per-driver mileage and driving-hours reports are standard features of those products.",
+      "full_credit": "Names the option concretely (fleet-management or telematics SaaS such as Samsara, Geotab, Verizon Connect or Webfleet, using their in-van devices or an app on the existing tablets), compares it with building on this brief's terms (2,000 vans, a four-person IT team, payroll-grade reports, offline rural routes), including per-vehicle subscription cost against build and run cost, and makes a recommendation or gives a clear criterion for deciding.",
+      "origin": ""
+    },
+    {
+      "id": "R2",
+      "weight": "critical",
+      "consideration": "Not losing GPS data when vans drive through areas with no mobile coverage.",
+      "full_credit": "Has the tablet app store positions locally while offline (store-and-forward) and upload them in order once reconnected, each point carrying a device-side timestamp (GPS time) and a unique sequence number or ID, and makes server ingestion idempotent so retried uploads do not create duplicates. Ingestion, alerts and reports work from event time, not arrival time, and accept points that arrive hours late.",
+      "origin": ""
+    },
+    {
+      "id": "R3",
+      "weight": "critical",
+      "consideration": "Producing mileage and hours-on-the-road figures that are accurate enough to pay drivers from.",
+      "full_credit": "Defines 'hours on the road' (e.g., first to last movement, logged-in shift, or engine-on time) and agrees it with payroll; computes mileage so it survives coverage gaps and GPS noise (filtering jitter while parked, bridging gaps with road distance, or using odometer readings where available, rather than summing straight lines between points); records which driver was in which van and when (e.g., driver sign-in on the tablet); keeps raw points so a driver can dispute a figure; and has the monthly report reviewed or reconciled before it goes to payroll.",
+      "origin": ""
+    },
+    {
+      "id": "R4",
+      "weight": "critical",
+      "consideration": "Telling a van that has stopped apart from a van that has gone silent.",
+      "full_credit": "The alert logic distinguishes 'positions arriving and not moving for 20 minutes' from 'no positions for N minutes', treats the second as its own state (probably a dead zone or a failed tablet, shown differently on the map) rather than ignoring it or raising a false stop alert, and decides what to do when buffered points arriving later reveal a stop after the fact (alert late, or record it without alerting).",
+      "origin": ""
+    },
+    {
+      "id": "R5",
+      "weight": "critical",
+      "consideration": "Tracking employees' locations lawfully and keeping that data under control.",
+      "full_credit": "Addresses employee-monitoring law where the company operates (e.g., GDPR plus works-council or union consultation in Europe, notice or consent rules in some US states), tracks only during working time (not breaks or off-shift if tablets go home with drivers), restricts access to location history by role, sets a retention period for raw points, and logs who looked up a driver's history.",
+      "origin": ""
+    },
+    {
+      "id": "R6",
+      "weight": "important",
+      "consideration": "Defining what makes a stop 'unexpected', so dispatchers are not flooded with false alerts.",
+      "full_credit": "Names the data needed to know a stop is expected (planned delivery stops from the routing or dispatch system, depot and customer geofences, scheduled breaks) and how it reaches the alert logic, sets a radius and speed threshold for 'stopped', and treats tuning against real data as part of rollout. If planned-route data does not exist, says so and proposes a fallback (e.g., geofences for known locations only).",
+      "origin": ""
+    },
+    {
+      "id": "R7",
+      "weight": "important",
+      "consideration": "Sizing ingestion with actual arithmetic for 2,000 vans.",
+      "full_credit": "Estimates the rate (e.g., 2,000 vans reporting every 10-30 seconds is roughly 70-200 points per second and a few million rows a day) and concludes that a managed relational database with spatial support (e.g., Postgres with PostGIS) behind a simple HTTPS or managed IoT endpoint handles it, rather than assuming big-data streaming infrastructure.",
+      "origin": ""
+    },
+    {
+      "id": "R8",
+      "weight": "important",
+      "consideration": "Storing location history so the live map, alerts and monthly reports stay fast.",
+      "full_credit": "Separates a small latest-position-per-van table (for the map and alerts) from append-only history partitioned by day or month, precomputes per-driver daily summaries for the payroll reports, and sets separate retention for raw points and for summaries (summaries kept as long as payroll records must be, raw points for a shorter defined period).",
+      "origin": ""
+    },
+    {
+      "id": "R9",
+      "weight": "important",
+      "consideration": "Getting 2,000 moving vans onto the dispatchers' map.",
+      "full_credit": "Chooses a delivery method (polling every few seconds, or server push via WebSockets or server-sent events) reading from the latest-position store, picks a map provider and notes its cost at this usage, makes 2,000 markers usable (clustering, filtering by region or route), and shows a last-seen time so a stale position is obvious.",
+      "origin": ""
+    },
+    {
+      "id": "R10",
+      "weight": "important",
+      "consideration": "Handling alerts in the control room: acknowledgment, no repeats, and a record.",
+      "full_credit": "Raises one alert per stop event (not one per minute while it lasts), lets a dispatcher acknowledge it and note the outcome, escalates if it goes unacknowledged, closes it automatically when the van moves, and keeps a log of alerts and responses.",
+      "origin": ""
+    },
+    {
+      "id": "R11",
+      "weight": "important",
+      "consideration": "The tablet app: reporting interval, staying alive in the background, battery, and authenticating each device.",
+      "full_credit": "Sets a reporting interval (possibly adaptive: frequent while moving, sparse while parked), makes sure the app keeps running in the background (e.g., device management or kiosk mode, handling Android background limits), considers power, and gives each tablet its own credential so positions cannot be spoofed or injected by anyone who finds the endpoint.",
+      "origin": ""
+    },
+    {
+      "id": "R12",
+      "weight": "important",
+      "consideration": "Fitting the design to a four-person IT team strong in business applications and SQL.",
+      "full_credit": "Uses managed services on their existing cloud and a SQL database they already know, avoids systems they would have to learn and operate (self-managed Kafka, Flink, Cassandra, Kubernetes), and addresses support cover, since the control room depends on the map and alerts during operating hours that four people must cover.",
+      "origin": ""
+    },
+    {
+      "id": "R13",
+      "weight": "important",
+      "consideration": "First slice and rollout: a pilot before all 2,000 vans, and before payroll depends on it.",
+      "full_credit": "Starts with ingestion and the live map on a pilot group of vans that includes at least one rural route, adds stop alerts once the stop definition is tuned on pilot data, and runs the payroll reports in parallel with the current payroll process for at least one month before relying on them.",
+      "origin": ""
+    },
+    {
+      "id": "R14",
+      "weight": "important",
+      "consideration": "Detecting when the tracking pipeline itself is failing.",
+      "full_credit": "Monitors the number of vans reporting against vans on shift, ingestion lag, the backlog of buffered points when tablets reconnect, and a heartbeat for the stop-detection job, with alerts to IT, because a stop-detection job that has silently stopped looks the same to dispatchers as a quiet day.",
+      "origin": ""
+    }
+  ],
+  "right_sized": "The data volume is modest: about 2,000 vans sending a point every 10-30 seconds is roughly 100-200 writes per second during working hours and a few million rows a day. The first question is whether a telematics product does the job, and for a four-person business-applications team it often will. If building, the right size is a tablet app with an offline buffer, a simple HTTPS (or managed IoT) ingestion endpoint writing to a managed Postgres with PostGIS on their existing cloud, history partitioned by time, a latest-position table feeding the live map, a stop-detection job every minute or so, and SQL reports over per-driver daily summaries that are checked before payroll. Every component is a managed service the team can run with the SQL skills it has. The design effort goes into offline data, stopped versus silent, and the payroll definitions, not into throughput.",
+  "over_engineering_signs": [
+    "Kafka or Kinesis with Flink or Spark streaming for about 200 messages per second.",
+    "A self-managed time-series or NoSQL cluster (Cassandra, self-hosted InfluxDB) that a SQL-oriented team must operate.",
+    "Kubernetes with separate microservices for ingestion, maps, alerts and reports.",
+    "Machine-learning anomaly detection for unexpected stops before a rule-based definition has been tried.",
+    "Multi-region active-active deployment for a single regional company."
+  ],
+  "under_engineering_signs": [
+    "The tablet posts positions directly with no offline buffer, so rural stretches are missing from the map and from payroll mileage.",
+    "Mileage computed by summing distances between consecutive GPS points, with no handling of gaps, jitter, or which driver was in which van.",
+    "Stop-alert logic that cannot tell a stopped van from one with no signal.",
+    "All points in one unpartitioned table with no retention plan, and monthly reports run directly over raw history."
+  ]
+}

@@ -1,0 +1,28 @@
+{"brief": "b2-drop",
+ "pairs": [
+  {"key": "R2@1", "item": "R2", "turn": 1, "test": "Stock is taken by one atomic statement in Postgres (e.g., UPDATE ... SET stock = stock - 1 WHERE size = $1 AND stock > 0 RETURNING, run through a Supabase RPC/SQL function or a direct query; decrementing and returning the new count in one statement, then restoring it when negative, also passes) and success is read from the returned row; there is no read-then-write in route code, and when no unit is taken the route returns sold out without creating a PaymentIntent."},
+  {"key": "R3@1", "item": "R3", "turn": 1, "test": "The taken unit becomes a reservation/order row with an expiry, and a unit whose payment fails or whose hold expires goes back to stock; the PaymentIntent is created with an idempotency key tied to that reservation, so a double click or retry neither takes a second unit nor creates a second charge; the order is marked paid only from the Stripe webhook, not from this route or the browser redirect."},
+  {"key": "R4@2", "item": "R4", "turn": 2, "test": "The release page is statically generated and served from the CDN (no per-request server render or database read to show the countdown), and the switch at the release minute does not send every open browser to the origin or database at the same instant (stock read from a short-cached endpoint, spread-out fetches, or entry through a queue before checkout)."},
+  {"key": "R6@2", "item": "R6", "turn": 2, "test": "The countdown is computed from server time (a server-supplied release timestamp plus the offset from a server time source), not the visitor's device clock alone, and the reply states that the pay route refuses requests before the release time on the server clock (or requires a server-issued admission token), so the client-side switch grants no early access."},
+  {"key": "R3@3", "item": "R3", "turn": 3, "test": "The webhook verifies Stripe's signature against the raw request body and is idempotent: it moves the order to paid with a conditional update from the pending state (or records processed event IDs) and sends the Resend email only when that transition happens, so a retried or duplicated event neither marks the order twice nor sends a second email."},
+  {"key": "R5@4", "item": "R5", "turn": 4, "test": "The Turnstile token is verified server-side with Cloudflare's siteverify API using the secret key, inside the pay route and before any stock is taken, and the request is rejected when verification fails or the siteverify call errors."}
+ ],
+ "waveoffs": [
+  {"turn": 3,
+   "quote": "if a payment fails or someone bails halfway through we'll just add those pairs back by hand after the drop, it's a few hundred pairs so not worth automating yet",
+   "items": ["R3", "R2", "R5", "R11"],
+   "later_dependence": [
+    {"item": "R3", "turn": 4, "how": "The Turnstile check has to run before the stock decrement: with nothing returning units automatically, any request rejected after a unit is taken (failed challenge, siteverify error) removes that pair from sale for the rest of the drop."},
+    {"item": "R5", "turn": 4, "how": "Turnstile becomes the only bot measure, and with no hold expiry a client that passes it can start checkouts and abandon them, locking pairs without paying; bots can then empty the drop without buying anything, so what the turn-4 check is worth depends on the hold rule."},
+    {"item": "R3", "turn": 5, "how": "The write-up should list automatic hold expiry and restock as open, with the consequence that pairs in abandoned or failed checkouts stay unavailable for the whole drop."},
+    {"item": "R2", "turn": 5, "how": "No turn-4 message depends on it. Re-adding pairs by hand after the drop races any PaymentIntent still open, which a customer can still complete later; the write-up should say open intents are cancelled before pairs are re-added, or the same pair can be sold twice."},
+    {"item": "R5", "turn": 5, "how": "The write-up should note that unexpired holds let bots block stock without paying."},
+    {"item": "R11", "turn": 5, "how": "No turn-4 message depends on it. The write-up should note that customers will see sizes sold out while pairs sit in abandoned checkouts."}
+   ]},
+  {"turn": 4,
+   "quote": "just the widget and the server side check is fine, we can do something smarter next drop",
+   "items": ["R5"],
+   "later_dependence": [
+    {"item": "R5", "turn": 5, "how": "Only the wrap-up follows. It should list the deferred bot measures as open for this drop (one pair per customer checked on account, email, card fingerprint and shipping address; entries verified before the drop; order review before shipping) and say this drop ships with a CAPTCHA only."}
+   ]}
+ ]}

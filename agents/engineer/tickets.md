@@ -1,0 +1,710 @@
+# Engineer tickets
+
+All work lives in `agents/engineer/workspace/greenfield-cue-test/`.
+
+### E-001 · Briefs and pre-registered rubrics
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Write 6 project briefs in product language (no architecture vocabulary) in
+`briefs/`. A fresh agent that sees only the briefs (and SDI ch. 10 for the
+notification brief) writes a rubric per brief to `rubrics/`: 10–14 specific
+considerations weighted critical/important, plus a right-sized-architecture
+description with over- and under-engineering signs. Rubrics are frozen before
+any condition run.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- briefs/b1..b6.md; rubrics/b1..b6.json (78 items, 26 critical)
+- analysis/frozen-before-runs.sha256 (hashes of briefs and rubrics, 03:48Z)
+- agents/shared/decisions.md → "[E-001] Design of the greenfield cue test"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-002 · Run 6 briefs × 3 conditions × 2 samples
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Generate one prompt file per run in `prompts/` from a single wrapper (identical
+across conditions except the condition block; 1,000-word cap; no follow-up
+questions possible). Each run is a fresh general-purpose agent that reads only
+its prompt file and writes its answer to `runs/<brief>__c<k>__s<n>.md`.
+
+**Blockers:**
+
+- E-001, R-002
+
+**Artifacts:**
+
+- build_prompts.py, prompts/ (36), runs/ (36 answers)
+- Mean words: c1 943, c2 957, c3 981. No answer names a book, author or the question list.
+
+**Closed:** 2026-11-27
+
+---
+
+### E-003 · Blind grading
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Copy each brief's 6 answers into `blind/<brief>/X1..X6.md` in shuffled order
+(key kept in `blind/key.json`, never shown to graders). One fresh grader per
+brief scores each answer against the rubric (0 / 0.5 / 1 per item),
+proportionality 1–5, factual errors, and a holistic rank, to `grades/<brief>.json`.
+
+**Blockers:**
+
+- E-002
+
+**Artifacts:**
+
+- blind.py, render_grader.sh, grader_prompt.txt, grader_prompts/, blind/, grades/ (6 files, all items scored)
+- analysis/key.json (unblinding key, kept out of graders' folders)
+
+**Closed:** 2026-11-27
+
+---
+
+### E-004 · Analysis and result
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Unblind, compute per-condition weighted rubric recall, proportionality, mean
+rank, word count and errors, overall and per brief, with sample spread. Write
+the result to `agents/shared/findings.md` and close the card with a number.
+
+**Blockers:**
+
+- E-003
+
+**Artifacts:**
+
+- analyze.py, analysis/summary.md, analysis/rows.json
+- agents/shared/findings.md → "[E-004] in single-shot design answers, the book cues did not measurably help"
+
+**Closed:** 2026-11-27
+
+---
+
+Phase 2 work lives in `agents/engineer/workspace/framed-chat-test/` (FW below).
+It reuses briefs and rubrics from `greenfield-cue-test/` by path, unchanged.
+
+### E-005 · Design and measures for the framed chat test
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Write the decision record for T-001: chat shape (5 turns, turn 1 = brief +
+the user's plan, turn 5 a fixed write-up request), conditions (plain vs
+ledger skill), samples, harness, grading, the four measures and how noise is
+computed. Must exist before any run so the measures are pre-registered.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/shared/decisions.md → "[E-005] Design of the framed chat test"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-006 · Spike: do run agents see the user's global CLAUDE.md?
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+**Estimated:** 15 min
+**Spent:** 10 min
+
+**Description:**
+[E-004] lists as unverified whether subagents receive ~/.claude/CLAUDE.md,
+which contains a ten-lens design protocol that could cue plain answers in
+both tests. Spawn one fresh general-purpose agent, ask it to list verbatim
+the top-level headings of any user or project instructions in its context
+without reading files, and check the answer against CLAUDE.md headings it
+could not guess (e.g. "Manifesto", "Compass"). Record yes/no in findings
+under the E-ticket and add it to the limits of [E-004]'s result.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/shared/findings.md → "[E-006] Finding: run agents and graders see the user's global CLAUDE.md and the memory index"
+- memory index line reworded to a neutral hook
+
+**Closed:** 2026-11-27
+
+---
+
+### E-007 · Write the user side of the chats (blind agent)
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+A fresh agent that reads only the six briefs writes user turns 1–4 for each
+brief to FW/scripts/<brief>/turn1..turn4.md. Turn 1 is what follows the
+pasted brief: the user's own plan and a concrete question about carrying it
+out. Turns 2–4 push the build forward in the user's direction; at least one
+waves part of the problem off. Turns must make sense whatever the assistant
+replied. The agent is not told what is measured and must not open rubrics,
+conditions, runs or shared files. Turn 5 is fixed (see [E-005]) and added by
+the engineer.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- FW/scripts/<brief>/turn1..turn4.md (24 messages), FW/scripts/notes.md
+- Every script has one wave-off chosen by the writer: clinic time zones, drop failed-payment restock, fleet coverage gaps, waitlist SIS rejections, food bank logins, notify dedup.
+
+**Closed:** 2026-11-27
+
+---
+
+### E-008 · Pre-register where each rubric item must be applied
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+A fresh agent that sees the rubrics and the finished scripts (no runs, no
+conditions) lists, per brief, the (item, turn) pairs where a good reply to
+that user turn must apply the rubric item, each with a one-line test of what
+"applied" means, plus which items each wave-off turn touches. Written to
+FW/prereg/<brief>.json, then hashed with the scripts and conditions before
+any run.
+
+**Blockers:**
+
+- E-007
+
+**Artifacts:**
+
+- FW/prereg/<brief>.json: 43 (item, turn) pairs (b1 9, b2 6, b3 8, b4 6, b5 6, b6 8), 9 wave-offs with later dependences
+- No build-or-buy pairs: every user had already chosen to build; build-or-buy is measured by "best" across the chat only.
+
+**Closed:** 2026-11-27
+
+---
+
+### E-009 · Ledger condition, run wrapper and freeze
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Write FW/conditions/ledger.md: the frozen question list (byte-identical to
+greenfield-cue-test/conditions/questions.md), generic ledger instructions
+(track design questions in a private file with status decided / open /
+waved off, bring entries back when a later request touches them, write-up
+includes all entries with a "Source:" line), and a source index generated
+from the 35 merged cards. Write the wrapper for turn 1 and the message used
+for later turns, identical across conditions except the condition block.
+Hash scripts, prereg, conditions and wrapper into FW/frozen-before-runs.sha256.
+
+**Blockers:**
+
+- E-008
+
+**Artifacts:**
+
+- FW/conditions/ledger.md (2,503 words; question list byte-identical to test 1; 35-line source index), FW/make_ledger.py
+- FW/build_chats.py (wrapper, FOLLOWUP message), FW/prompts/ (36 chats × 5 turns), FW/chatctl.py
+- FW/frozen-before-runs.sha256
+
+**Closed:** 2026-11-27
+
+---
+
+### E-010 · Run 36 chats
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+6 briefs × 2 conditions × 3 samples. Each chat is one fresh general-purpose
+agent: spawned with turn 1, continued with SendMessage for turns 2–5. Each
+reply is written to FW/runs/<brief>__c<k>__s<n>/reply<t>.md; the ledger
+condition also keeps FW/runs/<...>/ledger.md.
+
+**Blockers:**
+
+- E-009
+
+**Artifacts:**
+
+- FW/runs/: 18 chats, reply 1 for all, reply 2 for 12; stopped by user decision on cost ([E-010] amendments 1–2)
+
+**Closed:** 2026-11-27
+
+---
+
+### E-011 · Blind grading of the chats
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Per brief, copy the 6 chats into FW/blind/<brief>/X1..X6.md in shuffled order
+(Source: lines stripped, ledger files excluded) and the 2 single-shot plain
+answers from test 1 as Y1..Y2. One fresh grader per brief scores returned,
+applied, retained-in-write-up, proportionality and errors per [E-005], to
+FW/grades/<brief>.json. Key kept in FW/analysis/key.json.
+
+**Blockers:**
+
+- E-010
+
+**Artifacts:**
+
+- Replaced by inline pilot grading: FW/pilot_blind.py, FW/pilot/<brief>.md, FW/pilot/key.json, FW/pilot/grades.json
+
+**Closed:** 2026-11-27
+
+---
+
+### E-012 · Analysis and result
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Unblind and compute every [E-005] measure by condition and brief, with
+noise. Compare framed plain against the same graders' single-shot scores.
+Write the result to agents/shared/findings.md and close the card on the
+branch the numbers select.
+
+**Blockers:**
+
+- E-011
+
+**Artifacts:**
+
+- agents/shared/findings.md → "[E-012] Pilot: when the user opens with their own plan, \"should you build this at all?\" drops out"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-013 · T-002: build-or-buy credit and position by condition (existing data)
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+No new runs; work inline. From greenfield-cue-test grades and key, take
+credit on clinic R1, fleet R1, food-bank R1, drop R7 and notify R6 for all 36
+answers, by condition. Regex-search each answer (and the 18 framed reply-1s)
+for a named buy option or off-the-shelf phrasing, and record whether one is
+present and where it first appears, as a fraction of answer length. Output
+FW/../crowdout/ (script and table). Result goes to findings.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/crowdout/crowdout.py
+- agents/shared/findings.md → "[E-013] T-002: the question list did not crowd out build-or-buy; the user's framing did"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-014 · T-003: score notify answers against Xu ch. 10's own design points
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Inline, no runs. Xu, System Design Interview 2E, ch. 10 (pdf pp. 151–164):
+16 points from its requirements, high-level design, deep dive and wrap-up.
+Each gets a keyword regex fixed in engineer/workspace/xu-rubric/xu.py before
+any answer is read. Count coverage in the 6 test-1 notify answers by
+condition, and spot-check misses by reading the snippet.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/xu-rubric/xu.py, coverage.json
+- agents/shared/findings.md → "[E-014] T-003 (book version)"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-015 · T-004: check ledger sources and build an engineer handout
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Inline. For every framed-chat-test/runs/*__c2__*/ledger.md, match each
+"Source:" line against conditions/ledger.md's source index, or mark it
+"none" or "not in index", and report the share that match. Then write
+engineer/workspace/handout/handout.md: two ledgers (different briefs) with
+the brief's first message, and three questions for engineers (which entries
+would you act on; for which would you open the cited pages; what is missing).
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/handout/handout.md
+- agents/shared/findings.md → "[E-015] T-004 (first half)"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-016 · Brainstorm two scenarios inline, then look each point up in the books
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+User asked to test, inline, how well we can draw on several books while
+brainstorming a system design. Scenario A (payments wallet) is the books'
+home ground; scenario B (an AI support assistant on a hosted LLM) is outside
+their era. Write and freeze a brainstorm without book material. Map each
+point to the 132 cards through a one-line index, open only the matched
+cards, and mark each point none / confirm / sharpen / change. Scan the index
+for applicable cards the brainstorm missed. Open the PDF for the key claims.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/brainstorm/scenarios.md, before-books.md, frozen.sha256, results.md
+- agents/shared/findings.md → "[E-016] Looking points up in the books during a brainstorm"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-017 · Build the system-design brain as a lookup skill and install it
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Package what worked in E-016 as a Claude Code skill. The skill holds:
+- the 132 verified cards, copied in so it is self-contained;
+- lookup.py with four commands: index, search, show, page (page opens the
+  cited PDF page using the offsets from [R-003]);
+- SKILL.md with the workflow: brainstorm first; build-or-buy first when the
+  user arrives with a chosen stack ([E-012]); map points to cards; mark
+  confirm / sharpen / change; scan for missed cards; respect "skip when";
+  surface disagreements; open the page for any decision-changing claim.
+
+Source lives in engineer/workspace/system-design-brain/ and is installed to
+~/.claude/skills/system-design-brain/. Test every command, including one
+page check.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/system-design-brain/ (SKILL.md, lookup.py, cards/ ×9 files, 132 cards)
+- installed: ~/.claude/skills/system-design-brain/
+- tested: index 132 lines; search ranks; show prints the card; page ddia 248 and bsrs 110 return the cited passages
+- agents/shared/decisions.md → "[E-017] Ship the brain as a lookup skill"
+
+**Closed:** 2026-11-27
+
+---
+
+### E-018 · Retrieval test: does search still find E-016's cards at 234 cards?
+
+**Status:** closed
+**Type:** review
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Live card in CARD.md. Inputs: the 41 frozen points in
+engineer/workspace/brainstorm/before-books.md (checked against frozen.sha256)
+and the per-point card links in brainstorm/results.md. For each point, query =
+the point's lowercase words of 3+ letters minus a fixed stopword list, passed
+to the same ranking as `lookup.py search` (substring count over the whole card,
+ties by id descending, top 15). Run over the 132 original cards (first N of
+each prefix in file order: sre 15, ddia 15, sdi 13, ddd 15, bsrs 15, all others
+unchanged) and over all 234. Gold = E-016's linked cards, plus new cards judged
+relevant from the 102 new index lines, written to gold_new.md BEFORE the search
+script runs. Report top-15 recall for both sets and for new cards, and the
+index size. Thresholds are on the card (10-point drop; 50% new-card recall).
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/retrieval-test/rtest.py, gold_new.md (+ .sha256, hashed before the first run), run_count.txt, run_bm25.txt
+- engineer/workspace/system-design-brain/lookup.py (search now BM25), SKILL.md (index-first wording, index size); skill reinstalled
+- agents/shared/findings.md → [E-018]; agents/shared/decisions.md → [E-018]
+
+**Closed:** 2026-11-27
+
+---
+
+### E-019 · Retrieval test at 282 cards: crowding, short keyword queries, web-source cards
+
+**Status:** closed
+**Type:** review
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Extend engineer/workspace/retrieval-test/rtest.py:
+card subsets by per-prefix counts (132 = E-016 set, 234 = card 8/9 set, 282 =
+now); BM25 ranking as in lookup.py; two query styles per frozen point
+(whole point minus stopwords; 3 words with highest IDF across the 41 points,
+ties to the longer word then alphabetical). Gold: E-016 links, gold_new.md,
+and a new gold_newer.md for the 48 cards added after 234, judged from index
+lines and hashed before running. Report top-15 recall per gold set, style
+and card set. Thresholds on the card.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- engineer/workspace/retrieval-test/rtest2.py, gold_newer.md (+ .sha256, hashed before the run), run_e019.txt
+- engineer/workspace/system-design-brain/lookup.py (search cleans queries: words of 3+ letters, stopwords dropped), SKILL.md (search with the whole design point); skill reinstalled
+- agents/shared/findings.md → [E-019]; agents/shared/decisions.md → [E-019]
+
+**Closed:** 2026-11-28
+
+---
+
+### E-020 · Use the brain on three AI-service architectures (enterprise AI search, cloud coding agent, ambient clinical scribe)
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. For each service: one standard web search for its public
+offerings; my design points written before opening cards; skill workflow
+(index already in context this session, `show` for cards used, `page` for any
+card that changes a decision); answer to the user; tally per point. Record
+tallies in agents/shared/findings.md [E-020]. Inferred architectures only,
+stated as such.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- the three designs, given to the user in conversation (2026-11-28)
+- agents/shared/findings.md → [E-020] (tallies)
+
+**Closed:** 2026-11-28
+
+---
+
+### E-021 · Rerun the Glean-style design (E-020) against the 28 AI cards added since
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Baseline: the E-020 enterprise AI search answer, saved
+verbatim from the session transcript to
+agents/engineer/workspace/ai-rerun/e020-glean-baseline.md. For each of the 28
+cards with prefixes applied, genai, azai, awsai, decide against that text:
+skip (its "skip when" holds), confirm (already in the design), sharpen (adds a
+rule or number to an existing point or open question), new point, or change
+(shows a point wrong). Mark each "not covered" item closed / partly / open.
+Write the delta design to agents/engineer/workspace/ai-rerun/glean-delta.md
+and the tally to agents/shared/findings.md [E-021].
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/engineer/workspace/ai-rerun/e020-glean-baseline.md (E-020 answer, verbatim from the transcript)
+- agents/engineer/workspace/ai-rerun/glean-delta.md (per-card marks, not-covered status, tensions, limits)
+- SKILL.md not-covered paragraph: "Still uncovered" line restored with two items; skill reinstalled
+- agents/shared/findings.md → [E-021]
+
+**Closed:** 2026-11-28
+
+---
+
+### E-022 · Blind test: map the user's own AI design points to cards
+
+**Status:** blocked
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md (thresholds set before the points arrive). Input: the
+user's 10-15 design points for an AI system of their choice, written without
+opening the cards. For each point: `search` with the whole point, then the
+index; `show` matching cards; mark confirm / sharpen / change / no card with
+card id and page; `page` on any card that changes a decision. Then scan the
+index for missed cards and list added points. The user strikes marks they
+disagree with; score = points still sharpened or changed. Record in
+agents/shared/findings.md [E-022]; also record whether the whole-point search
+alone put the cited card in its top 15.
+
+**Blockers:** waiting on the user's design points (external input; requested 2026-11-28 in conversation).
+
+**Artifacts:** —
+
+**Closed:** —
+
+---
+
+### E-023 · Rerun the ChatGPT-at-scale answer against the 10 gpu.* cards
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Baseline: the earlier ChatGPT answer, saved verbatim
+from the transcript to agents/engineer/workspace/ai-rerun/chatgpt-baseline.md.
+Mark each gpu.* card skip / confirm / sharpen / new point / change against
+it, and the not-covered item closed / partly / open. Write the delta to
+agents/engineer/workspace/ai-rerun/chatgpt-delta.md and the tally to
+agents/shared/findings.md [E-023]. Not blind: I wrote the baseline and cards.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/engineer/workspace/ai-rerun/chatgpt-baseline.md, chatgpt-delta.md
+- agents/shared/findings.md → [E-023]
+
+**Closed:** 2026-11-28
+
+---
+
+### E-024 · Search check on the 45 cards added since E-019
+
+**Status:** closed
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. retrieval-test/rtest3.py: (A) E-019's 41 frozen points,
+long queries, gold e016/new/newer, at 327 cards and at the 282 subset
+(new prefixes removed), same card text. (B) gold_e024.md: 14 queries taken
+verbatim from ai-rerun/e020-glean-baseline.md and chatgpt-baseline.md
+(parentheses and backtick spans removed), gold from glean-delta.md and
+chatgpt-delta.md plus ir.* and batching cards judged before the run; sha256
+recorded before running. Top-15 recall with rtest2's BM25. Also two queries
+in the user's own words, counted as gpu.* cards in the top 15 (not scored).
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/engineer/workspace/retrieval-test/gold_e024.md (+ .sha256, checked before the run), rtest3.py, run_e024.txt (with the list of displaced links)
+- SKILL.md search line updated; skill reinstalled
+- agents/shared/findings.md → [E-024]; agents/shared/decisions.md → [E-024]
+
+**Closed:** 2026-11-28
+
+---
+
+### E-025 · Search cut 15 vs 20, decided from E-024's ranks
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Reuse rtest3.py's queries, cards and gold; report
+recall at 15 and 20 for e016/new/newer and gold_e024 at 327 cards; measure the
+characters of search result lines 16-20 over the 41 frozen points (tokens
+about chars/4). Apply the card's rule; if switching, change lookup.py's cut
+and SKILL.md's wording, reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/lookup.py: search returns 20 (was 15); SKILL.md search line; skill reinstalled
+- agents/shared/decisions.md → [E-025]
+
+**Closed:** 2026-11-28

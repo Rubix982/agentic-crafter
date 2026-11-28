@@ -1,0 +1,42 @@
+{
+  "brief": "b1-clinic",
+  "answers": {
+    "X1": {
+      "items": {"R1": 1, "R2": 1, "R3": 0.5, "R4": 1, "R5": 1, "R6": 1, "R7": 1, "R8": 1, "R9": 0.5, "R10": 1, "R11": 0.5, "R12": 1},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Tight and well-ordered: exclusion constraint with the losing user offered another slot, time-off clashes listed for rebooking, and a charge row keyed by appointment used as the Stripe idempotency key, with a waive button. It leaves phone-booked patients without a way to get a card on file (raised only as an open question), skips US texting registration, and says nothing about who owns the code and accounts after launch."
+    },
+    "X2": {
+      "items": {"R1": 1, "R2": 0.5, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 1, "R8": 1, "R9": 0.5, "R10": 1, "R11": 0.5, "R12": 1},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Practical throughout: texted card link for phone bookings, staff-confirmed charges with an idempotency key, 10DLC started in week one, a printable next-day schedule as the outage fallback, and open questions that each carry a default assumption. It does not handle time off landing on booked patients, does not match the 2,500 existing patients to online sign-ups, and does not settle who maintains the system after launch."
+    },
+    "X3": {
+      "items": {"R1": 1, "R2": 0.5, "R3": 0.5, "R4": 0.5, "R5": 1, "R6": 0.5, "R7": 0.5, "R8": 1, "R9": 1, "R10": 0.5, "R11": 1, "R12": 0},
+      "proportionality": 4,
+      "errors": [],
+      "notes": "Makes the most persuasive buy case (a subscription for 14 therapists versus 250 contractor hours plus upkeep) and adds useful domain points: Twilio's BAA is limited to certain plans, Medicaid limits on missed-appointment fees, recurring course bookings. The build half is thin: no idempotency on the charge, no backups, monitoring or outage fallback, and a v1 list that keeps every feature despite calling the scope tight."
+    },
+    "X4": {
+      "items": {"R1": 1, "R2": 0.5, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 1, "R8": 1, "R9": 0.5, "R10": 1, "R11": 0.5, "R12": 1},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Clearest data model (per-clinic weekly hours, appointment types with durations, statuses including late-cancelled) and a staged plan that moves staff off Google Calendar first and ships the charge button after launch. Charges are manual and idempotent, and declines and authentication failures go to a follow-up list. It misses time off that overlaps existing bookings and does not match imported patients to online sign-ups."
+    },
+    "X5": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 1, "R8": 1, "R9": 0.5, "R10": 1, "R11": 1, "R12": 1},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "The only answer that puts time-off blocks under the same exclusion constraint as appointments, and it computes the 24-hour rule from the server-recorded cancellation time. It is honest that three part-time months covers steps 1-4 with the fee slipping, and it has the clinic own the repo and vendor accounts. It notices that most existing patients have no card on file, but omits STOP/texting consent and leaves the schedule model and multi-clinic therapists as open questions."
+    },
+    "X6": {
+      "items": {"R1": 1, "R2": 0.5, "R3": 1, "R4": 0.5, "R5": 1, "R6": 0.5, "R7": 0.5, "R8": 1, "R9": 1, "R10": 1, "R11": 1, "R12": 0.5},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Strongest on migration and identity: free-text calendar events need front-desk matching, online sign-ups are matched by phone and date of birth with a merge tool, and the repo and accounts belong to the clinic. It also notes that a day-before reminder already falls inside the 24-hour window. But the no-show charge has no idempotency, reminder sends are not deduplicated, and there is no monitoring or outage fallback."
+    }
+  },
+  "ranking": ["X5", "X2", "X4", "X1", "X6", "X3"]
+}

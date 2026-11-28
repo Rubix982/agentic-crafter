@@ -1,0 +1,943 @@
+# Researcher tickets
+
+### R-001 · Extract greenfield question cards from 9 sources
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+One extraction agent per source reads the chapters relevant to designing a new
+system and writes question cards in the schema in
+`agents/researcher/extraction-spec.md`. Sources: DDD (Evans), DDIA (Kleppmann),
+Clean Architecture (Martin), Release It! (Nygard, 1st ed.), The Site
+Reliability Workbook, Building Secure and Reliable Systems, System Design
+Interview (Xu) ch. 1–3, GOOS + The Pragmatic Programmer, and Accelerate +
+The Mythical Man-Month + Advanced Microservices. Agents never see the eval
+briefs, so cards cannot be tailored to them.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/cards/{bsrs,cleanarch,ddd,ddia,goos-pragprog,org,releaseit,sdi,sre}.md (132 cards)
+- agents/shared/findings.md → "[R-001] 132 greenfield question cards"
+
+**Closed:** 2026-11-27
+
+---
+
+### R-002 · Merge cards into question list + card deck
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+A fresh agent that has not seen the briefs merges all R-001 card files into
+(a) `conditions/questions.md`: a ≤600-word question list in eight phases,
+opening with a proportionality rule — this is condition 2; and
+(b) `conditions/cards.md`: deduplicated cards with branches, skip-when,
+stories and merged sources, ≤7,000 words — appended to (a) for condition 3.
+No content beyond what the source cards contain.
+
+**Blockers:**
+
+- R-001
+
+**Artifacts:**
+
+- agents/engineer/workspace/greenfield-cue-test/conditions/questions.md (589 words, 35 questions)
+- agents/engineer/workspace/greenfield-cue-test/conditions/cards.md (7,445 words, 35 merged cards, 8 "books differ" lines; 126 of 132 source cards represented)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-003 · Spot-verify card citations against the PDFs
+
+**Status:** closed
+**Type:** review
+**Priority:** medium
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Sample ≥10 cards across sources and check each `evidence` quote appears on or
+near the cited page using pdftotext. Record hit rate. A card whose quote cannot
+be found is flagged, not silently fixed. (Done for all 132, not a sample.)
+
+**Blockers:**
+
+- R-001
+
+**Artifacts:**
+
+- agents/researcher/findings/verify_citations.py
+- agents/shared/findings.md → "[R-003] card citations check out"
+
+**Closed:** 2026-11-27
+
+---
+
+### R-004 · SRE Workbook ch. 16 "Canarying Releases": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Inline. Read SRE Workbook ch. 16 (printed pp. 335–354, pdf 367–386). Write
+cards following agents/researcher/extraction-spec.md, with phase "operate":
+only what the book says, [inferred] marked, a ≤20-word verbatim evidence
+quote, and printed page numbers. Verify the quotes mechanically, append the
+cards to the skill's sre file, reinstall, and log any threads raised.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 7 cards appended to agents/researcher/findings/cards/sre.md and to the skill (sre.canary-before-full-rollout, -size-and-duration, -metrics, -compare-populations, -isolation, sre.separate-change-rates, sre.test-with-copies)
+- 7/7 evidence quotes verified on the cited printed page (offset 32)
+- skill reinstalled: 139 cards; description now covers releases and operations
+
+**Closed:** 2026-11-27
+
+---
+
+### R-005 · SRE Workbook ch. 14 "Configuration Design and Best Practices": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method as R-004. Read printed pp. 301–314 (pdf 333–346), write phase
+"operate" cards (or "boundaries" where the card is about structure),
+verify the quotes, add the cards to the skill, reinstall, log threads.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 6 cards: sre.config-fewer-questions, -defaults, -code-and-data, -validate-before-commit, -ownership-history, -safe-change
+- 6/6 evidence quotes verified on the cited page; skill reinstalled (145 cards)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-006 · SRE Workbook ch. 9 "Incident Response": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method as R-004. Printed pp. 175–194 (pdf 207–226). Phase "operate".
+Verify the quotes, add the cards to the skill, reinstall, log threads.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 6 cards: sre.declare-incidents-early, sre.incident-roles, sre.mitigate-first, sre.incident-communication, sre.incident-drills, sre.rollouts-when-people-are-there
+- 6/6 evidence quotes verified; skill reinstalled (151 cards)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-007 · SRE Workbook ch. 10 "Postmortem Culture": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method as R-004. Printed pp. 195–224 (pdf 227–256). Map the sections
+first. Read the commentary and lessons in full; skim the long example
+postmortem documents, reading only their structure. Phase "operate".
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 6 cards: sre.postmortem-content, sre.postmortem-action-items, sre.blameless-postmortems, sre.share-postmortems, sre.repeating-incidents, sre.empty-means-everything
+- 6/6 evidence quotes verified; skill reinstalled (157 cards). Example postmortem documents (pp. 197–199, 203–211) skimmed, not carded.
+
+**Closed:** 2026-11-27
+
+---
+
+### R-008 · SRE Workbook ch. 8 "On-Call": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method as R-007. Printed pp. 147–174 (pdf 179–206). Map the sections,
+read the lessons in full, and skim long case-study narrative. Phase "operate".
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 7 cards: sre.pager-budget, sre.new-alerts, sre.pager-load-sources, sre.fix-the-class, sre.page-data, sre.playbooks, sre.on-call-ownership
+- 7/7 evidence quotes verified; skill reinstalled (164 cards)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-009 · SRE Workbook ch. 4 "Monitoring": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method as R-004. Printed pp. 61–74 (pdf 93–106). Phase "operate"
+(or "working" for what-to-measure cards). Check for overlap with the
+existing sre.where-success-measured and releaseit.define-working-per-feature
+cards.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 4 cards: sre.monitoring-system-needs, sre.metrics-or-logs, sre.monitoring-as-a-system, sre.metrics-with-purpose (phase working)
+- 4/4 quotes verified
+
+**Closed:** 2026-11-27
+
+---
+
+### R-010 · SRE Workbook ch. 17 "Identifying and Recovering from Overload": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method. Printed pp. 355–370 (pdf 387–402). This is the human and team
+overload chapter (Part III Processes), not request load; confirm when read.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- confirmed team (human) overload, not request load
+- 3 cards: sre.operational-overload-signs, sre.backlog-triage, sre.overload-recovery
+- 3/3 quotes verified; skill reinstalled (171 cards)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-011 · SRE Workbook ch. 6 "Eliminating Toil": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Same method as R-007. Printed pp. 93–130 (pdf 125–162). Map the sections,
+read the principles and guidance in full, and skim the case-study
+narratives. Phase "operate". This is part of finishing the SRE Workbook
+(user, 2026-11-27); the remaining chapters follow as R-012 onward.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 5 cards: sre.identify-measure-toil, sre.reduce-toil-strategies, sre.uniformity, sre.safe-automation, sre.automation-pragmatics
+- 5/5 quotes verified
+
+**Closed:** 2026-11-27
+
+---
+
+### R-012 · SRE Workbook ch. 5 remainder (pp. 77–80, 83–85) and ch. 1 "How SRE Relates to DevOps": cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Ch. 5 was partly read in R-001 (pp. 75–76, 81–82, 86–91). Read the
+remaining pages (77–80, 83–85) and card only what is not already covered.
+Map ch. 1 (pp. 1–16, pdf 33–48) and card only decision-level content not
+already in the brain.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 2 cards: sre.burn-rate-alerting (ch. 5), sre.reliability-incentives (ch. 1)
+- 2/2 quotes verified; skill reinstalled (178 cards)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-013 · System Design Interview (Xu, 2E) ch. 4–15: worked designs → cards
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Only ch. 1–3 are carded. Read each worked-design chapter in full (about
+3–4K words each) and card the design decisions and patterns it teaches
+(rate-limiting algorithms, consistent hashing, ID generation and so on),
+with sdi.* ids. Phases: data, integrations, working, boundaries. PDF pages
+(offset 0). Verify quotes against sdi.txt. Do it in batches; each batch
+updates the skill.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 18 sdi.* cards across 5 batches (ch. 4–15; ch. 16 reading list not carded): rate-limit-algorithm, rate-limit-distributed, consistent-hashing, cap-choice, quorum-tuning, replica-conflicts-and-failures, unique-ids, short-codes, fetch-from-many-hosts, crawler-robustness, notification-pipeline, fanout, server-push, message-storage-and-sync, precompute-top-k, upload-pipeline, cdn-cost, file-sync
+- 18/18 evidence quotes verified (scratchpad verify.py)
+
+**Closed:** 2026-11-27
+
+---
+
+### R-014 · DDIA ch. 3 (storage), ch. 4 (encoding), ch. 10 (batch), plus unread sections of ch. 5–9: cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Kleppmann, DDIA (printed page = pdf − 22). For each chapter, read the
+end-of-chapter Summary and section map first, then only the sections that
+drive design decisions. Card what is not already in the 27 ddia.* cards and
+the related sdi.* cards (check for overlap before writing). Verify quotes
+with scratchpad verify.py at offset 22.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 9 cards: ddia.storage-engine-choice, index-design, in-memory-data, oltp-vs-analytics (ch. 3); compatibility-both-ways, encoding-format, remote-calls (ch. 4); batch-job-design, raw-data-first (ch. 10)
+- 9/9 quotes verified
+
+**Closed:** 2026-11-27
+
+---
+
+### R-015 · DDIA unread sections of ch. 5–9 and 11: gap-fill cards
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+For each chapter, read the Summary and compare it with the existing ddia.*
+and sdi.* cards, then read only the unread sections that cover a design
+decision no card has (e.g. multi-leader and leaderless replication, partitioning
+secondary indexes and rebalancing, isolation levels, clocks and timeouts,
+linearizability and consensus, message brokers vs logs, stream time and
+windows). Verify the quotes at offset 22.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 10 cards: ddia.partition-scheme, rebalancing (ch. 6); lost-updates, isolation-level (ch. 7); failure-detection-timeouts, clocks (ch. 8); linearizability-needs, distributed-transactions (ch. 9); queue-or-log, event-time (ch. 11)
+- 10/10 quotes verified; skill reinstalled
+
+**Closed:** 2026-11-27
+
+---
+
+### R-016 · BSRS unread chapters (3, 7, 12–18): cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Adkins et al., Building Secure and Reliable Systems (printed page = pdf − 36).
+For each design-relevant unread chapter, read the Conclusion and section map,
+then the sections that drive design or operations decisions. Skip ch. 1,
+11, 19–21 (introduction, CA case study, culture and roles). Check overlap
+with the 15 bsrs.* cards and the SRE operate cards (incidents, postmortems,
+safe automation) before writing. Verify quotes at offset 36.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- 7 cards: bsrs.patch-readiness, bsrs.front-layer (ch. 7); bsrs.deploy-what-was-reviewed, bsrs.provenance-policies (ch. 14); bsrs.investigation-logging (ch. 15); bsrs.disaster-readiness (ch. 16); bsrs.recover-from-compromise (ch. 18)
+- 7/7 quotes verified; skill reinstalled (222 cards)
+- Not carded: ch. 3 (overlaps bsrs.narrow-admin-paths), ch. 12–13 (code-level; deferred to a coding-practices brain, T-006), ch. 17 (covered by sre.incident-*), ch. 1, 11, 19–21
+
+**Closed:** 2026-11-27
+
+---
+
+### R-017 · DDD unread chapters (1, 3, 5, 6 remainder, 9, 10, 16): cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Evans, Domain-Driven Design (pdf pages, no printed numbers). Map the
+unread chapters and read the sections that drive design decisions:
+- the building blocks (entities, value objects, services, modules);
+- the life cycle (factories, repositories);
+- making implicit concepts explicit (specification);
+- supple design;
+- large-scale structure.
+Code-level detail goes to a future coding-practices brain (T-006). Check
+overlap with the 15 ddd.* cards. Verify quotes at offset 0.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/cards/ddd.md (12 new ddd.* cards, 12/12 quotes verified)
+- agents/engineer/workspace/system-design-brain/cards/ddd.md; skill reinstalled at 234 cards
+- agents/shared/findings.md → [R-017]
+
+**Closed:** 2026-11-27
+
+---
+
+### R-018 · Accelerate (remaining capabilities) and Advanced Microservices ch. 2–9: cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Accelerate (Forsgren, Humble & Kim; cite pdf pages, offset 0): read Appendix A
+for the 24 capabilities, then the chapter passages behind capabilities not yet
+carded (ch. 2, 4, 6, 7, 8, 9, 13). Its PDF text drops ligatures ("Th", "fi"),
+so verification strips those letter pairs on both sides. Advanced
+Microservices (Hunter; printed pages, offset 15): ch. 2–9. Check overlap with
+the 234 existing cards before writing. Verify every quote.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/cards/org.md (5 accelerate.* and 7 microservices.* cards, 12/12 verified on the exact cited page)
+- agents/engineer/workspace/system-design-brain/cards/org.md; lookup.py `page` now takes stepped offsets (microservices); skill reinstalled at 246 cards
+- agents/shared/findings.md → [R-018]
+
+**Closed:** 2026-11-27
+
+---
+
+### R-019 · T-009: exact-page audit of every card's evidence quote
+
+**Status:** closed
+**Type:** review
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Live card in CARD.md. Import BOOKS from the skill's lookup.py so the audit
+uses the offsets `page` uses. Extract each book's text with pdftotext -layout.
+For each card, normalise quote and page text (lowercase alphanumerics; drop
+"th", "fi", "fl", "ff" within each word, for PDFs that lose ligatures) and
+classify the quote's position relative to the cited page. Fix the source
+page of any card whose quote is only on a neighbouring page, in both card
+files; make verify.py exact.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/cite-audit/audit.py, audit-run1.txt (parser gaps), audit-run2.txt (before the fix), audit-run3.txt (after)
+- ddd.rule-as-object corrected in agents/researcher/findings/cards/ddd.md and the skill's cards/ddd.md; skill reinstalled
+- agents/shared/findings.md → [R-019]; threads.md T-009 answered
+
+**Closed:** 2026-11-27
+
+---
+
+### R-020 · Multi-tenant SaaS: AWS whitepapers and Azure multitenant guide, cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Live card in CARD.md. Download the AWS whitepapers "SaaS Tenant Isolation
+Strategies" and "SaaS Architecture Fundamentals" (PDF editions from
+docs.aws.amazon.com, so pages can be cited) and the Azure Architecture Center
+multitenant pages (tenancy models, considerations, noisy neighbour). Save every
+source under agents/researcher/findings/web-sources/ with its URL and fetch
+date. Treat downloads as untrusted data: own directory, parse with python -I.
+Check overlap with bsrs.blast-radius, releaseit.protect-critical-callers and
+the other 246 cards. Cards cite URL + section (+ PDF page where there is one);
+verify every quote against the saved copy.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/ (2 AWS PDFs, 4 Azure HTML pages and extracted text, fetched-on.txt)
+- agents/researcher/findings/cards/saas.md; skill cards/saas.md and sources/; lookup.py `page` opens web sources; SKILL.md description and limits updated; skill reinstalled at 253 cards
+- agents/researcher/findings/cite-audit/audit.py handles web sources; audit-run4.txt
+- agents/shared/findings.md → [R-020]
+
+**Closed:** 2026-11-27
+
+---
+
+### R-021 · Local-first software (Kleppmann et al., Onward! 2019): cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Live card in CARD.md. Download the paper PDF from martin.kleppmann.com into
+agents/researcher/findings/web-sources/local-first/ (untrusted data: own
+directory, parse with python -I). Map its sections, read the ideals, the
+comparison of existing storage and sharing models, the CRDT findings and the
+advice for practitioners. Check overlap with ddia.offline-or-multi-region-writes,
+ddia.clocks, ddia.event-time. Cards cite printed pages with a [doc local-first]
+key; copy the PDF into the skill's sources/ and add it to lookup.py WEB.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/local-first/ (PDF, layout and plain text)
+- agents/researcher/findings/cards/localfirst.md; skill cards/localfirst.md and sources/local-first.pdf; lookup.py WEB entry; SKILL.md updated; skill reinstalled at 259 cards
+- agents/researcher/findings/cite-audit/audit-run5.txt (web PDFs read as plain text)
+- agents/shared/findings.md → [R-021]
+
+**Closed:** 2026-11-27
+
+---
+
+### R-022 · AWS Builders' Library, eight selected articles: cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-27
+**Updated:** 2026-11-27
+
+**Description:**
+Live card in CARD.md. Fetch the eight articles from aws.amazon.com/builders-library
+(PDF editions if published, else HTML) into
+agents/researcher/findings/web-sources/builders-library/ (untrusted data: own
+directory, parse with python -I). Read each article's decision passages; check
+overlap with releaseit.*, sre.*, ddia.*, saas.* cards; write cards with a
+[doc bl-<slug>] key, cited by section heading; save copies in the skill's
+sources/ and add them to lookup.py WEB; verify quotes; run the cite audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/builders-library/ (8 HTML pages, extracted text)
+- agents/researcher/findings/cards/bl.md; skill cards/bl.md and sources/bl-*.txt; lookup.py WEB entries; SKILL.md updated; skill reinstalled at 267 cards
+- releaseit.business-rules-when-dependency-down: "books differ" line added (both card files)
+- agents/researcher/findings/cite-audit/audit-run6.txt
+- agents/shared/findings.md → [R-022]
+
+**Closed:** 2026-11-27
+
+---
+
+### R-023 · LLM features: OWASP Top 10 for LLM Applications 2025 and Anthropic "Building effective agents"
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Fetch the OWASP 2025 entries (markdown from the
+project's GitHub repository) and the Anthropic article into
+agents/researcher/findings/web-sources/llm/ (untrusted: own directory, python
+-I). Read each entry's description and mitigations, and the article's
+workflow/agent guidance. Check overlap with bsrs.* and releaseit.* cards. Cards
+cite entry or section, [doc llm-<key>]; save copies to the skill's sources/;
+verify quotes; run the audit; update SKILL.md's "not covered" paragraph.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/llm/ (7 OWASP entries, Anthropic article)
+- agents/researcher/findings/cards/llm.md; skill cards/llm.md and sources/llm-*.txt; lookup.py WEB entries; SKILL.md coverage paragraph and description; skill reinstalled at 274 cards
+- audit.py key pattern fixed (digits); audit-run7.txt
+- agents/shared/findings.md → [R-023]
+
+**Closed:** 2026-11-28
+
+
+---
+
+### R-024 · DORA research after Accelerate: cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Fetch the latest DORA report freely downloadable from
+dora.dev into agents/researcher/findings/web-sources/dora/ (untrusted: own
+directory, python -I). Read its key findings and the sections on delivery
+metrics, AI adoption and platform engineering. Compare with the 11
+accelerate.* cards; write cards for new or revised decisions, with page cites
+if the report is a PDF; add "books differ" lines where findings disagree.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/dora/ (2024 report PDF and text, metrics guide page)
+- agents/researcher/findings/cards/dora.md; skill cards/dora.md and sources/dora-2024.txt (text with page breaks); lookup.py and audit.py read page-numbered text; accelerate.delivery-metrics "books differ" line; SKILL.md updated; skill reinstalled at 277 cards; audit-run8.txt
+- agents/shared/findings.md → [R-024]
+
+**Closed:** 2026-11-28
+
+
+---
+
+### R-025 · Google API Improvement Proposals: cards for the brain
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Fetch AIP-121, 151, 154, 155, 158, 164, 180, 185, 193
+as markdown from the aip-dev/google.aip.dev repository into
+agents/researcher/findings/web-sources/aip/ (untrusted: own directory,
+python -I). Read guidance and rationale; compare with microservices.*,
+ddia.retry-twice, releaseit.cap-every-list; card new decisions with a
+[doc aip-NNN] key; save copies to the skill; verify; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/aip/ (9 AIP markdown files)
+- agents/researcher/findings/cards/aip.md; skill cards/aip.md and sources/aip-*.txt; lookup.py WEB entries; SKILL.md updated; skill reinstalled at 282 cards; audit-run9.txt
+- agents/shared/findings.md → [R-025]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-026 · Enterprise AI systems, part 1: applied-llms.org ("What We Learned from a Year of Building with LLMs")
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Fetch https://applied-llms.org/ into
+agents/researcher/findings/web-sources/applied-llms/ (untrusted: own directory,
+python -I). Map its sections (tactical, operational, strategic); read the
+decision passages on evaluation, hallucination, retrieval vs fine-tuning,
+guardrails, model versioning, cost and team. Check overlap with llm.*, sre.*,
+dora.* cards. Cards cite section, [doc applied-llms]; save a copy to the
+skill; verify quotes; audit; update SKILL.md's uncovered line.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/applied-llms/ (HTML and text)
+- agents/researcher/findings/cards/applied.md; skill cards/applied.md and sources/applied-llms.txt; lookup.py WEB entry; SKILL.md coverage paragraph and description; skill reinstalled at 290 cards; audit-run10.txt
+- agents/shared/findings.md → [R-026]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-027 · Enterprise AI systems, part 2: Chip Huyen, "Building A Generative AI Platform"
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Fetch https://huyenchip.com/2024/07/25/genai-platform.html
+into agents/researcher/findings/web-sources/genai-platform/ (untrusted: own
+directory, python -I). Map sections; read decision passages on context
+construction, guardrails, router and gateway, caching, complex logic and write
+actions, observability and orchestration. Check overlap with llm.*, applied.*,
+bl.cache-modes. Cards cite section, [doc genai-platform]; save copy to the
+skill; verify; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/genai-platform/ (HTML and text)
+- agents/researcher/findings/cards/genai.md; skill cards/genai.md and sources/genai-platform.txt; bl.avoid-fallback books-differ line extended; lookup.py WEB entry; SKILL.md updated; skill reinstalled at 295 cards; audit-run11.txt
+- agents/shared/findings.md → [R-027]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-028 · Enterprise AI systems, part 3: Azure Architecture Center gateway and baseline chat guidance
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Fetch the Azure Architecture Center pages on gateways in
+front of model deployments and the baseline enterprise chat reference
+architecture into agents/researcher/findings/web-sources/azure-ai/ (untrusted:
+own directory, python -I). Read decision passages; write cards in
+vendor-neutral words, cited by page and section, [doc azure-ai-<key>]; save
+copies to the skill; verify; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/azure-ai/ (3 pages, HTML and text)
+- agents/researcher/findings/cards/azai.md; skill cards/azai.md and sources/azure-ai-*.txt; lookup.py WEB entries; SKILL.md updated; skill reinstalled at 302 cards; audit-run12.txt
+- threads.md T-008 answered
+- agents/shared/findings.md → [R-028]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-029 · Enterprise AI systems, part 4: AWS Well-Architected Generative AI Lens
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Download the AWS Well-Architected Generative AI Lens PDF
+into agents/researcher/findings/web-sources/aws-genai-lens/ (untrusted: own
+directory, python -I, pdftotext). Read the best-practice sections; write
+cards only for decisions not already on llm.*, applied.*, genai.*, azai.*
+cards, in vendor-neutral words, cited by PDF page, [doc aws-genai-lens];
+save a copy to the skill's sources/; verify exact page; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/aws-genai-lens/ (PDF, text, fetched-on.txt)
+- agents/researcher/findings/cards/awsai.md; skill cards/awsai.md and sources/aws-genai-lens.pdf; lookup.py WEB entry (offset 8); SKILL.md updated; skill reinstalled at 310 cards
+- "books differ" lines added to applied.look-at-the-data and llm.tool-permissions
+- cite-audit/audit.py now maps the ffi and ffl ligatures; audit-run13.txt
+- agents/shared/findings.md → [R-029]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-030 · Ranking and search-quality evaluation: IR book ch. 8, clicks as feedback, model-written relevance labels
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Download into agents/researcher/findings/web-sources/ir-eval/
+(untrusted: own directory, pdftotext, python -I): Manning, Raghavan & Schütze,
+"Introduction to Information Retrieval" ch. 8 (nlp.stanford.edu chapter PDF);
+Joachims et al. on clickthrough data as implicit feedback (Cornell PDF);
+Thomas et al., "Large language models can accurately predict searcher
+preferences" (arXiv 2309.10621). Card only decisions not already on a card,
+cited by page, [doc ir-*]; save copies to the skill's sources/; verify exact
+page; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- IR book: user's local copy ~/code/books/Information Retrieval/ (nlp.stanford.edu unreachable on 2026-11-28); lookup.py BOOKS "ir" offset 37
+- agents/researcher/findings/web-sources/ir-eval/ (two papers, text, fetched-on.txt)
+- agents/researcher/findings/cards/ir.md; skill cards/ir.md and sources/ir-joachims-2005.pdf, ir-thomas-2024.pdf; lookup.py WEB entries; SKILL.md updated; skill reinstalled at 315 cards
+- cite-audit/audit.py now reads [doc] from the source line only and checks it before the id prefix; audit-run14.txt
+- agents/shared/findings.md → [R-030]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-031 · Enumerate free sources on GPU serving and its effect on AI application design
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Web searches to confirm candidate sources exist, are
+free, and what they cover: serving-system papers, production write-ups from
+companies running chat products, provider documentation, open books. For each:
+type, free or not, citable by page or section, which bridge-table rows it
+covers, vendor bias. Output: the list to the user and [R-031] in findings,
+with a recommended set for the next card.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/shared/findings.md → [R-031] (source list, rows covered, recommended order)
+
+**Closed:** 2026-11-28
+
+---
+
+### R-032 · GPU serving, production write-ups: Mooncake (Kimi), DeepSeek V3/R1 inference overview
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Download primary copies into
+agents/researcher/findings/web-sources/gpu-serving/ (untrusted: own
+directory; pdftotext; html2text with python -I): arXiv 2407.00079 PDF;
+DeepSeek open-infra-index day 6 markdown. (Scope narrowed 2026-11-28 at the
+user's request: a third source dropped.) Read the decision passages; card decisions an application team makes,
+neutral words, cited by page or section, [doc gpu-*]; save copies to the
+skill's sources/; verify; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/gpu-serving/ (Mooncake PDF and text, DeepSeek markdown, fetched-on.txt)
+- agents/researcher/findings/cards/gpu.md; skill cards/gpu.md and sources/gpu-mooncake.pdf, gpu-deepseek.txt (headings set to ## for lookup); lookup.py WEB entries; SKILL.md updated; skill reinstalled at 321 cards; audit-run15.txt
+- agents/shared/findings.md → [R-032]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-033 · App side of GPU serving: provider docs on rate limits, prompt caching, batch processing; AWS lens inference sections
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Download into
+agents/researcher/findings/web-sources/provider-docs/ (untrusted: own
+directory; python -I): rate limits, prompt caching and batch processing pages
+from two model providers' public documentation. Read the AWS lens pages for
+GENCOST02-BP01, GENCOST03-BP01..03, GENPERF02-BP01, GENREL01-BP01 from the
+saved copy. Card decisions an application team makes, neutral words, cited
+by section (docs) or page (lens); note where providers differ; save copies;
+verify; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/provider-docs/ (six pages, HTML/markdown and text, fetched-on.txt)
+- 4 cards appended to agents/researcher/findings/cards/gpu.md and skill cards/gpu.md; two branches on gpu.conversation-state-reuse and gpu.memory-per-conversation updated to point at gpu.prompt-caching
+- skill sources/prov-*.txt; lookup.py WEB entries; SKILL.md updated; skill reinstalled at 325 cards; audit-run16.txt
+- agents/shared/findings.md → [R-033]
+
+**Closed:** 2026-11-28
+
+---
+
+### R-034 · How batching works: Orca (OSDI 2022) and vLLM (SOSP 2023)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Download into
+agents/researcher/findings/web-sources/batching/ (untrusted: own directory;
+pdftotext): Yu et al., "Orca" (usenix.org osdi22-yu.pdf); Kwon et al.,
+"Efficient Memory Management for Large Language Model Serving with
+PagedAttention" (arXiv 2309.06180). Card decisions above kernel level, page-
+cited, [doc gpu-orca] / [doc gpu-vllm]; save copies; verify; audit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/web-sources/batching/ (two PDFs, text, fetched-on.txt)
+- gpu.continuous-batching and gpu.memory-reservation appended to agents/researcher/findings/cards/gpu.md and skill cards/gpu.md; sources/gpu-orca.pdf, gpu-vllm.pdf; lookup.py WEB entries; SKILL.md updated; skill reinstalled at 327; audit-run17.txt
+- agents/shared/findings.md → [R-034]
+
+**Closed:** 2026-11-28

@@ -1,0 +1,66 @@
+# Changelog
+
+## 2026-11-27 · Session 1
+
+- [O-001] Initialized project structure; opened E-001..E-004, R-001..R-003
+- [E-001] 6 product-language briefs and 78-item rubrics, hash-frozen before runs — agents/engineer/workspace/greenfield-cue-test/{briefs,rubrics}
+- [R-001] 132 greenfield question cards from 12 books — agents/researcher/findings/cards/
+- [R-003] All 132 card citations verified against the PDFs — agents/researcher/findings/verify_citations.py
+- [R-002] Merged into a 35-question list and 35-card deck — greenfield-cue-test/conditions/
+- [E-002] 36 design answers across 3 conditions — greenfield-cue-test/runs/
+- [E-003] Blind grading, one grader per brief — greenfield-cue-test/grades/
+- [E-004] Result: recall 0.816 / 0.824 / 0.848 vs noise 0.069; card closed on its third branch — agents/shared/findings.md
+
+## 2026-11-27 · Session 2
+
+- [O-002] Opened phase 2 (T-001 framed chat test). Closed early on token cost; T-005 opened.
+- [E-005] Design and measures for the framed chat test — agents/shared/decisions.md
+- [E-006] Spike: run agents see the global CLAUDE.md and memory index — findings [E-006]; also corrected [E-004] on build-or-buy
+- [E-007] User side of the chats, written blind — engineer/workspace/framed-chat-test/scripts/
+- [E-008] Pre-registered item/turn grading key — framed-chat-test/prereg/
+- [E-009] Ledger condition, wrapper, freeze — framed-chat-test/conditions/, frozen-before-runs.sha256
+- [E-010] Runs stopped after turn 1–2 (18 chats) on cost — framed-chat-test/runs/
+- [E-011] Replaced by inline pilot grading — framed-chat-test/pilot/
+- [E-012] Pilot result: build-or-buy drops out of framed openings — findings [E-012]
+- [E-013] T-002: the list did not crowd out build-or-buy; framing did — findings [E-013], workspace/crowdout/
+- [E-014] T-003 book version (Xu ch. 10): no hidden weak spot; plain coverage 0.75 — findings [E-014], workspace/xu-rubric/
+- [E-015] T-004 first half: 120/120 ledger citations faithful; handout built — findings [E-015], workspace/handout/
+- [E-016] Brainstorm with the books attached: 35/41 points sourced, 22 sharpened, 1 changed, 11 added — findings [E-016], workspace/brainstorm/
+- [E-017] System-design brain shipped as a skill — ~/.claude/skills/system-design-brain/ (source: engineer/workspace/system-design-brain/); project closed
+- [R-004] SRE ch. 16 canarying: 7 cards added, 7/7 quotes verified; skill reinstalled (139 cards) — findings [R-004]
+- [R-005] SRE ch. 14 configuration design: 6 cards, 6/6 verified; skill now 145 cards — findings [R-005]
+- [R-006] SRE ch. 9 incident response: 6 cards, 6/6 verified; skill now 151 cards — findings [R-006]
+- [R-007] SRE ch. 10 postmortems: 6 cards, 6/6 verified; skill now 157 cards — findings [R-007]
+- [R-008] SRE ch. 8 on-call: 7 cards, 7/7 verified; skill now 164 cards — findings [R-008]
+- [R-009, R-010] SRE ch. 4 monitoring + ch. 17 team overload: 7 cards, 7/7 verified; skill now 171 cards — findings [R-009, R-010]
+- [R-011, R-012] SRE ch. 6 toil, ch. 5 burn-rate alerting, ch. 1 incentives: 7 cards, 7/7 verified; skill now 178 cards — findings [R-011, R-012]
+- [R-013 b1–2] SDI ch. 4–8: 8 cards, 8/8 verified; skill now 186 cards — findings [R-013]
+- [R-013] SDI ch. 4–15 complete: 18 cards, 18/18 verified; skill now 196 cards — findings [R-013]
+- [R-014 part 1] DDIA ch. 3, 4, 10: 9 cards, 9/9 verified; skill now 205 cards — findings [R-014]
+- [R-014 complete, R-015] DDIA gap-fill ch. 6–9, 11: 10 cards, 10/10 verified; skill now 215 cards — findings [R-015]
+- [R-016] BSRS ch. 7, 14–16, 18: 7 cards, 7/7 verified; skill now 222 cards — findings [R-016]
+- [R-017] DDD ch. 3, 5, 6, 9, 16: 12 cards, 12/12 verified; ch. 10 deferred to T-006; skill now 234 cards — findings [R-017]
+- [E-018] Retrieval test at 234 cards: match-count search fell 48%→30% top-15 recall on E-016's links; BM25 holds 41%; search switched to BM25, index stays primary — findings [E-018]
+- [R-018] Accelerate (5) + Advanced Microservices (7): 12 cards, 12/12 verified on the exact page; lookup.py page takes stepped offsets; skill now 246 cards — findings [R-018]
+- [R-019] T-009 exact-page audit: 245/246 evidence quotes on the cited page (1 by eye), 1 off-by-one fixed (ddd.rule-as-object); verify.py made exact — findings [R-019]
+- [R-020] Multi-tenant SaaS (AWS whitepapers + Azure guide): 7 cards, 7/7 verified; first web sources, saved in the skill; skill now 253 cards — findings [R-020]
+- [R-021] Local-first software (Onward! 2019): 6 cards, 6/6 verified; web PDFs read as plain text; skill now 259 cards — findings [R-021]
+- [R-022] AWS Builders' Library, 8 articles: 8 cards, 8/8 verified; fallback disagreement recorded on both sides; skill now 267 cards — findings [R-022]
+- [R-023] LLM features (OWASP LLM Top 10 2025, Anthropic agents): 7 cards, 7/7 verified; SKILL.md coverage paragraph updated; skill now 274 cards — findings [R-023]
+- [R-024] DORA 2024 report: 3 cards, 3/3 verified; accelerate.delivery-metrics revised (books differ); skill now 277 cards — findings [R-024]
+- [R-025] Google API Improvement Proposals: 5 cards, 5/5 verified; skill now 282 cards — findings [R-025]
+- [E-019] Search test at 282 cards: no crowding (39% → 39%); whole design points 43% vs 3 keywords 24%; web cards 59%; SKILL.md and lookup.py updated — findings [E-019]
+- [E-020] Brain on three AI-service designs: 57 points, 41 sharpened, 2 changed, 9 added; recurring gap = evaluation/hallucination — findings [E-020]
+- [R-026] applied-llms.org: 8 cards (evals, hallucination guardrails, pinning, retrieval, HITL, buy vs build, hosting), 8/8 verified; skill now 290 cards — findings [R-026]
+- [R-027] Chip Huyen genAI platform: 5 cards (gateway, router, PII masking, guardrails vs streaming, cache layers), 5/5 verified; fallback disagreement recorded; skill now 295 cards — findings [R-027]
+- [R-028] Azure AI architecture guidance: 7 vendor-neutral cards (gateway risks, chargeback, conversation ownership, chat state, agents as code, agent boundaries, private traffic), 7/7 verified; T-008 answered; skill now 302 cards — findings [R-028]
+- [R-029] AWS Generative AI Lens: 8 vendor-neutral cards (handoff, agent run limits, derived data, platform split, guardrail scope, combined access, memory contamination, chunk and embed), 8/8 verified; two disagreements recorded; skill now 310 cards — findings [R-029]
+- [E-021] Glean-style design rerun against 28 new AI cards: 13 new points, 9 sharpen, 0 change; hallucination gap closed, privacy-eval gap partly, ranking still open — workspace/ai-rerun/, findings [E-021]
+- [R-030] Search ranking evaluation: 5 cards from IR book ch. 8, Joachims 2005, Thomas 2024 (test sets, metric, A/B, clicks, model labels), 5/5 verified; ranking-quality gap closed; skill now 315 cards — findings [R-030]
+- [R-031] Enumerated free GPU-serving sources against six bridge rows; production write-ups (Mooncake, DeepSeek) recommended first — findings [R-031]
+- [R-032] GPU serving: 6 cards from Mooncake and DeepSeek (two latency targets, overload admission, tokens not requests, state reuse, memory per conversation, capacity over the day), all verified; one source dropped at the user's request; skill now 321 cards — findings [R-032]
+- [R-033] App side of GPU limits: 4 cards from provider docs and the AWS lens (provider limits, prompt caching, defer to batch, cap reply length), all verified; skill now 325 cards — findings [R-033]
+- [E-023] ChatGPT answer rerun against 10 GPU cards: 1 change, 4 sharpen, 4 new, 1 skip; not-covered item partly closed — workspace/ai-rerun/chatgpt-delta.md, findings [E-023]
+- [R-034] Batching: 2 cards from Orca and vLLM (per-step batching, memory reservation), verified; skill now 327 cards — findings [R-034]
+- [E-024] Search check at 327 cards: new cards 65% reachable; older cards crowded 39% -> 31%; SKILL.md updated — retrieval-test/run_e024.txt, findings [E-024]
+- [E-025] Search now returns top 20 (recall on the original links back to 39%, new-card set 69%, ~175 tokens per search) — decisions [E-025]

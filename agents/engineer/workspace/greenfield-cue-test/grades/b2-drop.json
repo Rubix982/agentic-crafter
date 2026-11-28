@@ -1,0 +1,42 @@
+{
+  "brief": "b2-drop",
+  "answers": {
+    "X1": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 1, "R8": 1, "R9": 0.5, "R10": 0.5, "R11": 1, "R12": 0.5},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Recommends a 24-hour draw and handles its real details: a backup size for unevenly subscribed sizes, a 12-hour window to fix failed charges, and a draw anyone can check (hash of the final entry list plus a future public beacon value). It is the only answer that explicitly takes the shoe out of the hosted shop so two systems cannot sell it, and it says to check the platform's raffle apps first. Release-day operations, load-test detail and the timeline to the next drop are thin."
+    },
+    "X2": {
+      "items": {"R1": 1, "R2": 1, "R3": 0.5, "R4": 1, "R5": 1, "R6": 0.5, "R7": 0.5, "R8": 0.5, "R9": 1, "R10": 0.5, "R11": 1, "R12": 0.5},
+      "proportionality": 5,
+      "errors": ["publishing a seed hash before entries open is presented as proof of fairness, but the operator still controls de-duplication of the entry list after fixing the seed"],
+      "notes": "Gives concrete load numbers, one row per physical pair so the database cannot oversell, and the Stripe rate limit with a request to raise it. It also raises practical points the others miss: what the shop platform was doing for them (tax, receipts, refunds, chargebacks) and email-domain authentication so 30,000 result emails do not land in spam. It does not ask whether the platform has a draw add-on, and it leaves stock ownership against the main store unstated."
+    },
+    "X3": {
+      "items": {"R1": 1, "R2": 1, "R3": 0.5, "R4": 0.5, "R5": 1, "R6": 0.5, "R7": 1, "R8": 0.5, "R9": 0.5, "R10": 0, "R11": 1, "R12": 0.5},
+      "proportionality": 4,
+      "errors": [],
+      "notes": "Its first move is to check whether the shop platform already has a draw app, which could save the whole build, and its first-come-first-served fallback is the most detailed (row per pair with SKIP LOCKED, authorise-then-capture with a stated capture rule). The recommended draw path has no CDN, no release-day plan and no load test; the only load test and dry run sit in the fallback option."
+    },
+    "X4": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 1, "R8": 0.5, "R9": 1, "R10": 0.5, "R11": 1, "R12": 0.5},
+      "proportionality": 5,
+      "errors": ["seed-hash commitment published before entries close claimed to let anyone re-check the draw, though the entry list is neither fixed nor published", "keeps hashed phone numbers after deletion as if anonymised; phone-number hashes are trivially reversible and remain personal data"],
+      "notes": "States clear invariants enforced in the database: winner count checked against stock inside the draw transaction, unique constraints per phone and card, and webhook-driven order status. It names the SMS provider's send rate as a hidden single point of failure at the opening minute, and it says to check for a platform draw add-on first. The Pokemon GO aside adds nothing, and stock ownership against the main store is not stated."
+    },
+    "X5": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 0.5, "R8": 0.5, "R9": 0.5, "R10": 1, "R11": 0.5, "R12": 1},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Handles a charge that times out with an unknown result, refusing to move to the next entrant until the idempotency-key lookup or the webhook settles it. It also points out that an outage can be absorbed by extending the window, and that a system used four days a year needs automated deploys and rehearsals against a payment service that fails or hangs. It is the only answer that ties scope to the date of the next drop. A declined card passes straight to the next entrant, with no pay link and no mention of 3-D Secure on off-session charges, and it does not check for a platform add-on."
+    },
+    "X6": {
+      "items": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 0.5, "R7": 0.5, "R8": 0.5, "R9": 0.5, "R10": 1, "R11": 1, "R12": 0.5},
+      "proportionality": 5,
+      "errors": [],
+      "notes": "Moves account creation, SMS, card saving and 3-D Secure to before drop day, so the opening minute is one insert per person. It is the only answer with an explicit post-drop reconciliation of charges, orders and stock, and it adds a release-day dashboard, a switch to extend the window, and a low-stakes T-shirt drop as rehearsal. A failed charge passes straight to the next person with no fix window, payment-provider rate limits are not checked, and it does not ask about a platform add-on."
+    }
+  },
+  "ranking": ["X1", "X2", "X4", "X6", "X5", "X3"]
+}

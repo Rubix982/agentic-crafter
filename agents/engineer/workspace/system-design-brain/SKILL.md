@@ -1,0 +1,118 @@
+---
+name: system-design-brain
+description: Look up design questions, decision branches, failure stories and page-cited sources from about twelve software-architecture books (Designing Data-Intensive Applications, Release It!, SRE Workbook, Building Secure and Reliable Systems, Domain-Driven Design, Clean Architecture, System Design Interview, Accelerate, Mythical Man-Month, Growing Object-Oriented Software, Pragmatic Programmer, Advanced Microservices, and the evaluation chapter of Introduction to Information Retrieval), plus AWS and Azure guidance on multi-tenant SaaS, the local-first software paper on offline sync, AWS Builders' Library articles on fallback, static stability, shuffle sharding, caching, queues, rollback safety, quotas and constant work, OWASP and Anthropic guidance on features built on language models, DORA's 2024 report on AI adoption, internal platforms and cloud migration, Google's API Improvement Proposals on long-running operations, etags, pagination, soft delete and compatibility, practitioner lessons on evaluating and running LLM features, the generative AI platform layer (gateway, router, guardrails, caching), and enterprise AI plumbing (chargeback, conversation ownership, private model traffic, agents as code), and the AWS Generative AI Lens on human handoff, agent run limits, derived data, shared AI platforms, permissions across combined sources, memory contamination and chunking, and how serving models on scarce GPUs shapes an application (two latency targets, overload admission, counting tokens not requests, reusing conversation state, memory per conversation, capacity over the day) and what an application calling a model provider should do about it (token-based limits, prompt caching, deferred batch work, reply length), and two engine choices for teams serving their own models (per-step batching, memory reservation). Use when brainstorming, planning or reviewing the design of a new system or a major feature, when asked how to architect or design something, when someone arrives with a stack already chosen for a greenfield project, or when deciding how changes reach production and how the system is run (canary releases, rollouts, feature flags, monitoring, incidents, on-call), or when designing a multi-tenant SaaS product (shared vs per-tenant resources, tenant isolation, noisy neighbours, tenant onboarding and lifecycle), or when an app must work offline and sync later, or when a feature uses a language model or an agent (prompt injection, tool permissions, retrieval, cost).
+---
+
+# System-design brain
+
+Cards drawn from the books above and from web sources: AWS and Azure multi-tenant SaaS guidance, the local-first software paper, AWS Builders' Library articles, OWASP and Anthropic LLM guidance, DORA 2024, Google API Improvement Proposals, applied-llms.org, Chip Huyen's generative AI platform, Azure AI architecture guidance, and the AWS Well-Architected Generative AI Lens, plus two papers on judging search ranking from clicks and from model-written labels, two production write-ups on serving models on GPUs, and model providers' documentation on limits, caching and batch processing, and the Orca and vLLM serving papers (327 as of 2026-11-28; `index | wc -l` for the current count). Phases run from scale-and-stakes through the first slice, plus "operate" for how the system is changed and run. Each card has a question, what it
+drives, if → then branches, when to skip it, a real failure story, and a
+source with page numbers checked against the PDFs. Use them as a reference
+to check and sharpen your own design thinking. They do not replace it.
+
+Tool: `python3 <this skill's folder>/lookup.py`
+- `index`: one line per card (about 9K tokens at 246 cards). Read it once per design.
+- `search TEXT...`: the top 20 cards, ranked so rarer words count more (BM25). Pass the whole design point as you wrote it, not two or three keywords: in a test at 282 cards, whole points put 43% of the right cards in the top 15, three keywords 24%. At 327 cards (E-024) the same test found 31% of the original links in the top 15, because the longer AI cards push some older cards just past 15th place (to 19th); in the top 20 it found 39%, which is why search now returns 20 (E-025, about 175 more tokens per search). Links to the 45 newest cards: 69% in the top 20. Under half for the older cards, so it does not replace reading the index.
+- `show ID...`: the full card. Open only the ones you need.
+- `page BOOK PAGE`: the cited page from the PDF, for checking a claim
+  (books in ~/code/books, or set SD_BOOKS_DIR). For saas.* cards use the
+  `[doc ...]` key in the source line: `page aws-isolation 12`,
+  `page local-first 172`, or
+  `page azure-tenant-lifecycle coordinate` (words from a section heading).
+
+## Workflow
+
+1. **Brainstorm first, without the cards.** Write your own numbered list of
+   design points for this system. The cards are for checking that list, not
+   for writing it.
+2. **If the user arrived with a stack or plan already chosen, the first point
+   is build-or-buy.** Name the off-the-shelf option (a product, a SaaS or a
+   managed service) once, with a rough cost, before designing the build. In
+   tests this was the one question that disappeared when the user opened
+   with their own plan.
+3. **Map your points to cards.** Run `index` (use `search` only for a quick look-up mid-discussion), then `show` the
+   matching cards. Mark each point:
+   - *confirm*: the card agrees and adds nothing; say nothing extra;
+   - *sharpen*: the card adds a concrete rule, number or failure story; fold
+     it in, with its source;
+   - *change*: the card shows the point is wrong, or that two of your points
+     contradict each other; fix the design and say why.
+4. **Scan the index for cards that apply but that you missed.** Add them.
+   In a test, this step added about one point for every four brainstormed.
+5. **Respect "skip when".** For small, low-stakes or short-lived systems most
+   cards should come back "not needed yet". Keep the design small and say
+   which questions you skipped on purpose.
+6. **Surface disagreements.** Where cards or books disagree (e.g. Evans vs
+   Kleppmann on rules that span units, buy vs build the core), state both
+   sides and leave the choice to the user.
+7. **Check before you rely on it.** For any card that changes a decision,
+   run `page` on its source and confirm the passage says what the card says.
+
+## Output
+
+- The design, with sourced points cited briefly: (Kleppmann, DDIA, p. 248).
+- An **open questions** list. For each: decided / open / set aside by the
+  user, what depends on it, and its source.
+- A **not covered** line for points with no card. For features built on a
+  language model, the llm.* cards (OWASP Top 10 for LLM Applications 2025;
+  Anthropic, "Building effective agents", 2024) cover when an agent is
+  warranted, tool permissions under prompt injection, model output as
+  untrusted input, system prompts, permission-aware retrieval, cost abuse
+  and tool design; the applied.* cards (Yan et al., "What We've Learned
+  From A Year of Building with LLMs", 2024) cover evals from day one,
+  hallucination guardrails, pinning models, the retrieval baseline, looking
+  at real data, human-in-the-loop design, buying generic LLM features, and
+  API vs self-hosting; the genai.* cards (Chip Huyen, "Building A Generative
+  AI Platform", 2024) cover the model gateway, routing, masking data before
+  outside APIs, guardrails with streaming and handoff to people, and caching;
+  the azai.* cards (Azure Architecture Center, 2026) cover the gateway's own
+  costs and risks, chargeback and quota, conversation ownership checks, chat
+  state and recovery, agents as code, agent permission boundaries, and
+  private model traffic with per-component identities; the awsai.* cards
+  (AWS Well-Architected Generative AI Lens, November 2025) cover handoff to
+  people with context, agent run limits, derived data (embeddings, tuned
+  weights, logs), the split between a shared AI platform and product teams,
+  which prompt parts guardrails check, permissions across combined sources,
+  memory contamination, and chunking and embedding choices.
+  The ir.* cards (Manning et al., ch. 8; Joachims et al. 2005; Thomas et al.
+  2024) cover ranking evaluation: test sets, which metric, A/B tests, clicks
+  as relative preferences, and model-written relevance labels checked
+  against searchers' own labels. The gpu.* cards (Mooncake for Kimi, and
+  DeepSeek; each about its own system) cover what scarce GPUs
+  mean for the application: two latency targets, overload admission,
+  counting tokens rather than requests, reusing conversation state, memory
+  per conversation, and capacity over the day; four more, from provider
+  documentation and the AWS lens, cover the application side: limits counted
+  in requests and input and output tokens, prompt layout for caching,
+  deferred batch work, and reply length; two more (Orca, vLLM) cover
+  engine choices for self-hosting: per-step batching and memory
+  reservation. Not covered: GPU kernels,
+  model parallelism and hardware choice. Still partly open (E-021): evaluating
+  answers when staff may not read customer data. ir.model-relevance-labels
+  has an inferred branch for it; applied.look-at-the-data and
+  awsai.derived-data disagree on logging content.
+  Treat a model as an untrusted, slow, expensive outside dependency; the
+  cards on timeouts, degrading and trust boundaries transfer.
+
+## Limits
+
+- Cards cover chosen chapters, not whole books. Silence is not evidence.
+- The Mythical Man-Month PDF is the 1975 first edition ("No Silver Bullet"
+  is not in it).
+- saas.*, localfirst.*, bl.*, llm.*, dora.*, aip.*, applied.*, genai.*, azai.*, awsai.*, ir-* papers, gpu.* and prov-* documents come from web sources, not books: AWS
+  whitepapers (2020, 2022), Azure Architecture Center pages (updated June
+  2025), Kleppmann et al., "Local-First Software" (2019) and AWS Builders'
+  Library articles (2019–2021, Amazon engineers on Amazon's own systems),
+  OWASP's LLM Top 10 (2025), Anthropic's agents article (2024) and DORA's
+  2024 report (survey associations, not experiments) and Google AIPs
+  (revised over time; saved copy is the cited version), and the AWS
+  Generative AI Lens (November 2025; its scenarios are example designs, not
+  measured deployments), saved
+  on 2026-11-27/28 in sources/. The local-first findings come from in-house
+  prototypes, not a formal study. They describe practice as of those dates and are
+  written by cloud vendors, so they lean toward their own services.
+- Cited pages are printed pages, except DDD, Accelerate, Clean Architecture,
+  System Design Interview and the two ir-* papers, which cite PDF pages. `page` handles this.
+- Tested on two brainstorms (findings [E-016] in ~/code/agentic-crafter):
+  35 of 41 points found a source, 22 were sharpened, 1 decision changed,
+  and 11 points were added.

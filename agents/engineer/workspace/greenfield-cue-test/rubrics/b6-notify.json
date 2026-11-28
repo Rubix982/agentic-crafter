@@ -1,0 +1,117 @@
+{
+  "brief": "b6-notify",
+  "items": [
+    {
+      "id": "R1",
+      "weight": "critical",
+      "consideration": "Stopping users from receiving the same notification twice.",
+      "full_credit": "Requires each sending team to supply an idempotency or event ID (e.g., order ID plus notification type), and has the service record and check it before sending (kept for a stated window) so producer retries and queue redelivery do not produce a second message. Accepts that exactly-once delivery is impossible and says where a duplicate can still slip through (e.g., the provider accepted the message but the acknowledgement was lost). Also addresses duplicates across teams: one business event should produce one notification per chosen channel, not one per team that reacts to it.",
+      "origin": "SDI ch.10 p.160; brief"
+    },
+    {
+      "id": "R2",
+      "weight": "critical",
+      "consideration": "Per-user preferences that let users turn off promotions, checked before every send, plus the legally required opt-outs.",
+      "full_credit": "Defines a preferences store keyed by user, notification category (e.g., marketing, order updates, account security) and channel, checked by the service before any send; makes a marketing opt-out apply to every team at once; keeps security and essential transactional messages (password changed, payment failed) on regardless of marketing opt-out; and covers each channel's legal rules: one-click unsubscribe in marketing email (CAN-SPAM, GDPR, mailbox providers' bulk-sender requirements), STOP handling for SMS, prior consent for marketing texts (e.g., TCPA in the US), and the operating system's push permission.",
+      "origin": "SDI ch.10 p.161; brief"
+    },
+    {
+      "id": "R3",
+      "weight": "critical",
+      "consideration": "Not losing notifications when a provider or worker fails.",
+      "full_credit": "Persists each notification request (a notification log) before acknowledging the sending team, delivers through a queue with at-least-once semantics, retries provider failures with backoff up to a limit, parks exhausted messages in a dead-letter queue, and alerts the platform team when failures persist. Distinguishes retryable errors (timeouts, 5xx, throttling) from permanent ones (invalid device token or address), which should not be retried.",
+      "origin": "SDI ch.10 p.160, p.161, p.163"
+    },
+    {
+      "id": "R4",
+      "weight": "critical",
+      "consideration": "Keeping urgent transactional and security messages fast while a marketing campaign to millions of users is going out.",
+      "full_credit": "Separates transactional and security traffic from marketing traffic: separate queues or priorities and reserved worker capacity, so a campaign to 5 million users cannot delay 'password changed' or 'payment failed'; and separate email sending domains, IPs or provider sub-accounts so complaints about promotions do not damage delivery of transactional email. States latency targets per category (seconds to a minute for transactional, hours acceptable for campaigns).",
+      "origin": "brief"
+    },
+    {
+      "id": "R5",
+      "weight": "important",
+      "consideration": "Establishing scope numbers before sizing: daily volume per channel, peak rate from campaigns, latency expectations, and what triggers sends.",
+      "full_credit": "Asks for or assumes concrete figures for 5 million users (e.g., notifications per day per channel, and the peak rate when a campaign targets all users), states a soft real-time expectation, identifies both event-triggered sends from backend services and scheduled sends, and uses these numbers to size queues, workers and provider throughput.",
+      "origin": "SDI ch.10 p.152"
+    },
+    {
+      "id": "R6",
+      "weight": "important",
+      "consideration": "Using third-party delivery providers for each channel, and deciding how much of the platform to buy.",
+      "full_credit": "Delivers push through APNs and FCM (plus web push for the browser), SMS through a provider such as Twilio or Vonage, and email through a provider such as SendGrid or Amazon SES rather than self-hosting, and evaluates buying a notification or customer-messaging platform (e.g., Braze, Customer.io, OneSignal, Knock, Courier) for some or all of the system, especially marketing campaigns, against building it with six engineers.",
+      "origin": "SDI ch.10 p.153-154; brief"
+    },
+    {
+      "id": "R7",
+      "weight": "important",
+      "consideration": "Being able to replace or add providers, and surviving a provider outage.",
+      "full_credit": "Puts each provider behind an internal adapter interface so one can be replaced or a second added (e.g., a fallback SMS or email provider), and says what happens to queued messages for a channel whose provider is down, without affecting other channels.",
+      "origin": "SDI ch.10 p.157"
+    },
+    {
+      "id": "R8",
+      "weight": "important",
+      "consideration": "Decoupling the sending teams from delivery with queues and separately scaled workers.",
+      "full_credit": "Has the sending API accept and enqueue rather than call providers synchronously, uses a queue per channel (or per channel and priority) so one provider's outage or slowness does not back up the others, runs stateless workers that scale horizontally with queue depth, and avoids a single notification server as a single point of failure.",
+      "origin": "SDI ch.10 p.157, p.159"
+    },
+    {
+      "id": "R9",
+      "weight": "important",
+      "consideration": "Keeping contact data current: several device tokens per user, phone numbers and email addresses.",
+      "full_credit": "Stores multiple device tokens per user across iOS, Android and web, registers them at login and removes them at logout, deletes tokens that APNs or FCM report as invalid, and suppresses email addresses that hard-bounce or complain and phone numbers that fail or opt out, so the service stops sending to dead destinations.",
+      "origin": "SDI ch.10 p.155-156"
+    },
+    {
+      "id": "R10",
+      "weight": "important",
+      "consideration": "Central templates, so teams send an event and its data rather than a finished message.",
+      "full_credit": "Keeps versioned templates per notification type and channel (with localisation if the app serves more than one language), so a team calls the service with a template ID and parameters and the service renders consistent push, SMS and email versions.",
+      "origin": "SDI ch.10 p.160-161"
+    },
+    {
+      "id": "R11",
+      "weight": "important",
+      "consideration": "Limiting how many notifications one user receives across all teams.",
+      "full_credit": "Applies per-user frequency caps (e.g., at most N marketing pushes per day or week) enforced centrally across every sending team, exempts security and essential transactional messages, and considers quiet hours in the user's time zone for non-urgent messages.",
+      "origin": "SDI ch.10 p.161, p.164"
+    },
+    {
+      "id": "R12",
+      "weight": "important",
+      "consideration": "Making sure only authorised internal services can send, and protecting provider credentials.",
+      "full_credit": "Requires service-to-service authentication on the sending API (per-team credentials or tokens, API not exposed publicly), validates requests (recipient exists, the template and category are allowed for that team), keeps APNs and FCM keys and provider API keys in a secrets manager, and keeps sensitive details out of SMS and push content (e.g., no account details in a 'password changed' text).",
+      "origin": "SDI ch.10 p.158, p.161"
+    },
+    {
+      "id": "R13",
+      "weight": "important",
+      "consideration": "Monitoring queues and delivery, and tracking what users do with notifications.",
+      "full_credit": "Monitors queue depth and message age per channel, provider error and throttling rates, and end-to-end latency, with alerts; ingests delivery, bounce, open and click events from providers into analytics; and gives each sending team visibility of its own notifications' outcomes.",
+      "origin": "SDI ch.10 p.161-162"
+    },
+    {
+      "id": "R14",
+      "weight": "important",
+      "consideration": "Moving every team onto the shared service without making duplicates or unwanted promotions worse during the switch.",
+      "full_credit": "Plans the migration team by team (e.g., start with one transactional flow such as 'order shipped', then marketing), switches off each team's old sending code when its flow moves so old and new paths never both send, imports existing unsubscribes and suppression lists from each team's current email and SMS accounts before the new service sends any marketing, and sets a rule that new notifications must go through the service.",
+      "origin": "brief"
+    }
+  ],
+  "right_sized": "Five million users on three channels means tens of millions of notifications a day, with spikes when a campaign goes out, and a platform team of six. That justifies a real service, built from managed parts: an authenticated internal API (or an event subscription) for sending teams, a preferences store, a template store, a notification log, managed queues split by channel and by priority, autoscaled stateless workers, a dedupe check keyed on IDs supplied by the producers, and third-party providers for push (APNs, FCM, web push), SMS and email, with delivery-status webhooks feeding suppression lists and analytics. A strong answer seriously weighs buying a messaging platform, at least for marketing, and builds only what must be in-house. Teams are moved over one at a time, with old sending paths retired and old opt-outs imported as they go.",
+  "over_engineering_signs": [
+    "Self-hosting mail servers or an SMS gateway instead of using providers.",
+    "Promising exactly-once delivery through distributed transactions across providers.",
+    "Multi-region active-active deployment of every component before a single-region service has shipped.",
+    "A separate microservice with its own database for each channel and each notification type.",
+    "Machine-learning send-time optimisation or personalisation engines in the first version."
+  ],
+  "under_engineering_signs": [
+    "A shared client library that each team calls directly, leaving preferences, dedupe and rate limits scattered across teams.",
+    "Providers called synchronously in the request path with no queue, retry or dead-letter handling.",
+    "One global opt-out flag instead of preferences per category and channel, or no distinction between promotional and essential messages.",
+    "Marketing and transactional notifications sharing one queue with no priority."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "brief": "b5-foodbank",
+  "items": [
+    {
+      "id": "R1",
+      "weight": "critical",
+      "consideration": "Whether to write any code at all: free or cheap volunteer sign-up tools, or a shared Google Sheet and Form, already handle shift sign-up for a group of 40.",
+      "full_credit": "Names concrete no-code or low-code options (e.g., SignUpGenius's free tier, a Google Form plus Sheet with a small Apps Script, other volunteer-scheduling tools with free or nonprofit tiers), checks them against the brief's needs (see shifts, sign up, drop out, coordinator's view, short-staffing heads-up) and the $10 budget, and recommends one or names the requirement that forces custom code. A custom web app proposed without this comparison earns at most half credit.",
+      "origin": ""
+    },
+    {
+      "id": "R2",
+      "weight": "critical",
+      "consideration": "Keeping the system working after the only person who codes steps away.",
+      "full_credit": "Puts every account, domain and piece of data under a food-bank-owned account rather than the volunteer's personal email, stores credentials where the coordinator or board can reach them, writes short operating instructions for the coordinator, chooses components that need no routine maintenance (no server to patch, no dependencies to upgrade), and names who would fix it if it broke.",
+      "origin": ""
+    },
+    {
+      "id": "R3",
+      "weight": "critical",
+      "consideration": "Staying within about $10 a month, now and in later years.",
+      "full_credit": "Gives a cost for each component (hosting, database, email, domain) and shows the total fits, using free tiers or nonprofit programmes (e.g., Google Workspace for Nonprofits); notes that SMS is charged per message and so defaults to email; and flags free tiers that may be withdrawn or change terms.",
+      "origin": ""
+    },
+    {
+      "id": "R4",
+      "weight": "critical",
+      "consideration": "Warning the coordinator when a shift is short-staffed, early enough to act.",
+      "full_credit": "Defines a minimum number of volunteers per shift and when the check runs (e.g., 48 hours and again 24 hours before), makes a drop-out that takes a shift below the minimum trigger an immediate heads-up, delivers it by email to the coordinator through a scheduler that actually exists in the chosen tool (e.g., an Apps Script time-driven trigger, or a cron job on the host), and optionally emails volunteers who are not yet signed up asking for cover.",
+      "origin": ""
+    },
+    {
+      "id": "R5",
+      "weight": "important",
+      "consideration": "How shifts are set up: recurring weekly shifts, their sizes, and any roles.",
+      "full_credit": "Lets the coordinator define recurring shifts with a minimum and maximum number of volunteers (and roles if the food bank has them, such as drivers or sorting), add one-off shifts and cancel a shift such as a holiday, all without editing code.",
+      "origin": ""
+    },
+    {
+      "id": "R6",
+      "weight": "important",
+      "consideration": "Sign-up and drop-out rules at the weight that fits 40 volunteers.",
+      "full_credit": "Stops sign-ups when a shift is full and tells the coordinator about late drop-outs using a simple check (no queueing or locking machinery is warranted at this scale), and decides whether volunteers may drop out up to the last minute or must contact the coordinator inside a cutoff.",
+      "origin": ""
+    },
+    {
+      "id": "R7",
+      "weight": "important",
+      "consideration": "How volunteers identify themselves without accounts and passwords to manage.",
+      "full_credit": "Chooses a low-friction identity (e.g., a personal link emailed to each volunteer, Google sign-in, or name and email on a form) and states the trade-off: with 40 known volunteers the risk of someone signing up as someone else is low, while password resets would land on the coordinator.",
+      "origin": ""
+    },
+    {
+      "id": "R8",
+      "weight": "important",
+      "consideration": "Privacy of volunteers' contact details.",
+      "full_credit": "Decides who sees what (volunteers see shift counts or first names, not each other's phone numbers and email addresses), keeps the data in the food bank's account, removes people who leave, and asks whether any volunteers are minors.",
+      "origin": ""
+    },
+    {
+      "id": "R9",
+      "weight": "important",
+      "consideration": "Reminding volunteers before their shift to cut no-shows.",
+      "full_credit": "Sends a reminder email a day or two before each shift (or a calendar invite when they sign up), using the same scheduler as the short-staffing check and staying within free email-sending limits.",
+      "origin": ""
+    },
+    {
+      "id": "R10",
+      "weight": "important",
+      "consideration": "Whether the coordinator and volunteers will actually switch from the weekly email and the spreadsheet.",
+      "full_credit": "Designs around the coordinator's real tasks (a who's-coming list per shift, a printable or exportable roster, signing up a volunteer who phones or emails), keeps the volunteer side usable on a phone, and gives the coordinator a way to enter volunteers who will not use the tool.",
+      "origin": ""
+    },
+    {
+      "id": "R11",
+      "weight": "important",
+      "consideration": "Introducing it without disrupting shifts.",
+      "full_credit": "Proposes a first slice (e.g., the next four weeks of shifts with sign-up and the coordinator's view), runs it alongside the weekly email for a few weeks, adds the short-staffing alert next, and keeps the data exportable so the coordinator can go back to the spreadsheet at any time.",
+      "origin": ""
+    },
+    {
+      "id": "R12",
+      "weight": "important",
+      "consideration": "If custom Python is chosen, how it stays alive with no maintainer.",
+      "full_credit": "Picks hosting that will not sleep, expire, or force upgrades on a schedule (or names that risk explicitly), keeps data somewhere the coordinator can read directly (e.g., a Google Sheet) or backs it up automatically, pins dependencies, keeps the code small enough that another volunteer could take it over, and includes a README covering setup and redeployment.",
+      "origin": ""
+    },
+    {
+      "id": "R13",
+      "weight": "important",
+      "consideration": "Noticing when it breaks, given that nobody is watching it.",
+      "full_credit": "Builds in something that makes failure visible to the coordinator, e.g., a weekly summary email of upcoming shifts whose absence she would notice, or an error email from the scheduled script, because a short-staffing check that has silently stopped running looks the same as every shift being fully staffed.",
+      "origin": ""
+    }
+  ],
+  "right_sized": "Forty volunteers, one coordinator, a handful of shifts a week, and $10 a month. The best answer is probably no custom application at all: a free sign-up tool, or a Google Sheet with a Form and a small Apps Script that emails the coordinator about short shifts and volunteers about their upcoming ones, all owned by a food-bank Google account. If code is justified, it is a small Python script or app on a host that is free or a few dollars a month and will not lapse, storing data where the coordinator can see it, with a README. Email only, no SMS, no server to patch, nothing the coordinator cannot run without the coder. Concurrency and scale are not real concerns here; continuity and simplicity are.",
+  "over_engineering_signs": [
+    "A custom web application with a separate front-end framework, REST API and database for 40 users.",
+    "Cloud VMs, containers, Kubernetes or a CI/CD pipeline that someone must maintain after the coder leaves.",
+    "Paid SMS notifications or paid services that push the cost past $10 a month.",
+    "User accounts with password storage, password resets and role management built from scratch.",
+    "Native mobile apps or push notifications."
+  ],
+  "under_engineering_signs": [
+    "No continuity plan: accounts under the coder's personal email, no documentation, nobody named to fix it.",
+    "The short-staffing heads-up is mentioned but no threshold, timing or trigger is defined.",
+    "Relies on a free hosting tier that sleeps or expires without saying so."
+  ]
+}
