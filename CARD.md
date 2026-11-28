@@ -17,6 +17,43 @@
 
 ## Closed cards
 
+### Card 40 · Mock-heavy benchmark task and the tests-as-specification measure (E-032) · 2026-11-28
+
+1. **WHERE WE ARE.** The pricing pilot ran cleanly but hit a ceiling: every
+   run passed every held-out test, and no old test broke (E-031). The user
+   asked for test scenarios that need mocked services and flows.
+2. **WHAT WE ARE DOING.** Write a three-step task whose tests need fakes or
+   mocks of an external API, a store and a sleep function (pagination,
+   retries with backoff, idempotent updates, then batching and
+   de-duplication), with held-out acceptance tests, reference solutions, and
+   seeded-bug versions of each reference; generalise run.py to N steps and add
+   a measure that runs Claude's own tests against the reference (false
+   alarms) and against each seeded bug (bugs caught). Validate by dry run.
+3. **WHY.** It is not known whether a mechanical measure of test quality
+   (coupling to internals, bugs caught) can be built that does not depend on
+   reading the tests by hand.
+4. **WHAT IS AFFECTED.** run.py; the full-run design; T-017.
+5. **CONCLUSION IF WE DO IT.**
+   - If every seeded bug fails the acceptance tests (so each is a real bug),
+     the references pass, and the dry run reports false alarms and bugs
+     caught for the reference tests: propose a mock-heavy pilot.
+   - If seeded bugs slip past the acceptance tests, or the measure needs
+     hand reading: fix the task before any spend.
+6. **CONSEQUENCE OF NOT DOING IT.** The benchmark cannot see the weakness the
+   user reports (complex unit tests), and its first task already has a
+   ceiling.
+
+**Result.** First branch fired. References pass their own and earlier
+acceptance tests; all 20 seeded bugs fail at least one held-out test; the dry
+run reports, per step, false alarms on the reference and bugs caught. The
+stand-in mock tests caught 7/7, 5/6 and 5/7 and broke once per change (a
+whole-dict comparison, an `upsert` assertion), which shows the measure
+separating thorough tests from thin ones without hand reading. A flaw was
+fixed before any spend: tests that fail to import against the reference
+no longer count every bug as caught. Next: a billed pilot on this task.
+
+
+
 ### Card 39 · Change-cost pilot: 4 billed trajectories, plain vs brain (E-031) · 2026-11-28
 
 1. **WHERE WE ARE.** Harness and pricing task validated by dry run (E-030);

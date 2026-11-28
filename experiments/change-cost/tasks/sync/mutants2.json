@@ -1,0 +1,32 @@
+[
+ {
+  "name": "wrong-backoff",
+  "old": "BACKOFF = (1, 2)",
+  "new": "BACKOFF = (1, 1)"
+ },
+ {
+  "name": "first-page-only",
+  "old": "        if cursor is None:\n            return summary",
+  "new": "        return summary"
+ },
+ {
+  "name": "upsert-unchanged",
+  "old": "            elif store.get(order[\"id\"]) == order:",
+  "new": "            elif False:"
+ },
+ {
+  "name": "existing-means-unchanged",
+  "old": "            elif store.get(order[\"id\"]) == order:",
+  "new": "            elif store.get(order[\"id\"]) is not None:"
+ },
+ {
+  "name": "cancelled-saved",
+  "old": "            elif order[\"status\"] == \"cancelled\":",
+  "new": "            elif order[\"status\"] == \"canceled\":"
+ },
+ {
+  "name": "deleted-not-counted",
+  "old": "                summary[\"deleted\"] += 1",
+  "new": "                pass"
+ }
+]

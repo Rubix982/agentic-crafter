@@ -895,3 +895,34 @@ claude-opus-5-5, --max-budget-usd 2 per call, 8 calls. Run
 - agents/shared/findings.md → [E-031]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-032 · Mock-heavy task (order sync, three steps) and the tests-as-specification measure
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. experiments/change-cost/tasks/sync/: task.json, spec1-3.md,
+accept1-3.py (self-contained fakes), ref1-3/ (order_sync.py and a reference
+test file using unittest.mock), mutants1-3.json (single-bug string edits of each
+reference). run.py generalised to N steps from task.json; model runs get a
+throwaway virtual environment first on PATH and pip disallowed; new measures per
+step: Claude's tests on the reference (false alarms) and on each seeded bug
+(caught). Validate: references pass, every seeded bug fails acceptance, dry run
+writes every measure. No billed runs.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/change-cost/tasks/sync/ (task.json, spec1-3.md, accept1-3.py, ref1-3/, mutants1-3.json); tasks/pricing/task.json
+- experiments/change-cost/run.py (N steps, venv without pip, placebo, tests-on-reference and seeded-bug measures, per-test scoring)
+- experiments/change-cost/design.md (update section); runs/sync/A-1-dry/
+- agents/shared/findings.md → [E-032]
+
+**Closed:** 2026-11-28

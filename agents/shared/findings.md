@@ -1105,3 +1105,15 @@ Pricing task, Opus 5.5, `claude -p --bare`, plain (A) and brain (B), 2 samples e
 - Implication: the full run needs harder tasks, with a sequence of two or three changes and changes that reach into internal structure, so that design differences can show and old tests can break.
 
 Confidence: high for the measurements; no inference about the brain's effect.
+
+## [E-032] Finding: a mechanical measure of test quality, and what it finds in typical mock tests
+
+_Date: 2026-11-28_
+
+A three-step order-sync task whose tests must fake a paginated API, a store and `sleep`; 20 single-line seeded bugs, each confirmed to fail a held-out test.
+
+- Claude's own tests are now scored as a specification: false alarms on an independent correct implementation, and seeded bugs caught (a bug counts only if a test that passes on the reference fails on it).
+- On stand-in mock tests written in a typical style, the measure found what a reviewer would: 17 of 20 bugs caught; never checking that a changed order is saved, or which duplicate wins; one whole-dict comparison that breaks when the summary gains a key.
+- Before any spend, a scoring flaw was found and fixed: tests that cannot import against the reference would have counted every bug as caught.
+
+Confidence: high for the harness behaviour; no model has run this task yet.

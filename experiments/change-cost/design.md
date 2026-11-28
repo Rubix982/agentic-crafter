@@ -54,3 +54,32 @@ Otherwise the result is "no effect detected at this size". Differences within on
 **Limits:**
 - Small samples; one model; Python only; tasks written by the same author as the cards.
 - Lines changed rewards designs that localise this particular change. That's why each task's change mixes a new type with a new operation, so neither object-oriented nor functional organisation is favoured by construction.
+
+## Update 2026-11-28 (E-032): a mock-heavy task and a test-quality measure
+
+The pricing pilot had a ceiling (E-031), and the user asked for scenarios where tests must mock services and flows.
+
+**Task `sync` (three steps).** Copy orders from a paginated remote API into a store. The client, the store and `sleep` are passed in, so tests must fake or mock all three.
+- Step 1: pagination, plus retries with 1 s / 2 s backoff, giving up after three attempts with the failing cursor.
+- Step 2: skip saving unchanged orders (via `get`), and delete cancelled ones.
+- Step 3: save each page with one `upsert_many` call, and process duplicate ids once per sync, first occurrence wins.
+
+Validation:
+- The acceptance tests use recording fakes and judge outcomes (the final store, sleeps, exceptions), not the code's structure.
+- Each reference passes its own step's tests and every earlier step's. Each earlier reference fails the later tests.
+
+**Test quality, measured as tests-as-a-specification.** At each step, Claude's own tests are run against:
+- **The correct reference implementation.** Failures are false alarms: tests coupled to Claude's internals (for example importing a private helper), or simply wrong.
+- **Each seeded-bug version of the reference.** There are 20 single-line bugs across the three steps (no retry, wrong backoff, first page only, swallowed failure, unchanged orders re-saved, cancelled orders saved, per-order saves, no de-duplication, last occurrence wins, …). Every one fails at least one held-out test, so each is a real bug.
+
+A bug counts as caught only if a test that passes on the reference fails on the buggy version. "Old tests on new code" still flags tests broken by a change; a hand pass separates brittle tests (for example comparing the whole summary dict) from legitimately outdated ones (for example asserting `upsert` once `upsert_many` is required).
+
+**Dry run, with stand-in mock tests written in a typical style:**
+- They catch 7/7, 5/6 and 5/7 of the seeded bugs at steps 1–3. They never check that a changed order gets saved, or which occurrence of a duplicate wins.
+- One old test broke at each change: once from comparing the whole summary dict, once from asserting `upsert`.
+- A test file importing a private helper registers as a false alarm on the reference, and does not inflate bugs caught.
+
+**Harness changes.**
+- Any number of steps, from `task.json`.
+- Model runs use a throwaway virtual environment without pip as their `python3`, with pip commands also disallowed.
+- Placebo condition P.

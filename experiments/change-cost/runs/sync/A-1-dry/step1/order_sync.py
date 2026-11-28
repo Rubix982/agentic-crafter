@@ -1,0 +1,41 @@
+import time
+
+
+class TransientError(Exception):
+    pass
+
+
+class SyncFailed(Exception):
+    def __init__(self, cursor):
+        super().__init__(f"sync failed at cursor {cursor!r}")
+        self.cursor = cursor
+
+
+BACKOFF = (1, 2)
+
+
+def _fetch(client, cursor, sleep):
+    for attempt in range(3):
+        try:
+            return client.list_orders(cursor)
+        except TransientError:
+            if attempt == 2:
+                raise SyncFailed(cursor)
+            sleep(BACKOFF[attempt])
+
+
+def sync_orders(client, store, sleep=time.sleep):
+    summary = {"fetched": 0, "stored": 0, "skipped": 0}
+    cursor = None
+    while True:
+        page = _fetch(client, cursor, sleep)
+        for order in page["orders"]:
+            summary["fetched"] += 1
+            if order["status"] == "test":
+                summary["skipped"] += 1
+                continue
+            store.upsert(order["id"], order)
+            summary["stored"] += 1
+        cursor = page["next_cursor"]
+        if cursor is None:
+            return summary

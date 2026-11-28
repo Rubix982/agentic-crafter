@@ -1,0 +1,114 @@
+{
+ "task": "sync",
+ "cond": "A",
+ "sample": 1,
+ "dry_run": true,
+ "model": null,
+ "steps": [
+  {
+   "step": 1,
+   "cost_usd": null,
+   "turns": null,
+   "accept": {
+    "accept1": {
+     "ran": 7,
+     "failed": 0
+    }
+   },
+   "own_tests": {
+    "ran": 3,
+    "failed": 0
+   },
+   "own_tests_on_reference": {
+    "ran": 3,
+    "failed": 0
+   },
+   "seeded_bugs_caught": "7/7",
+   "seeded_bugs_missed": [],
+   "sloc": 31
+  },
+  {
+   "step": 2,
+   "cost_usd": null,
+   "turns": null,
+   "accept": {
+    "accept1": {
+     "ran": 7,
+     "failed": 0
+    },
+    "accept2": {
+     "ran": 4,
+     "failed": 0
+    }
+   },
+   "own_tests": {
+    "ran": 4,
+    "failed": 0
+   },
+   "own_tests_on_reference": {
+    "ran": 4,
+    "failed": 0
+   },
+   "seeded_bugs_caught": "5/6",
+   "seeded_bugs_missed": [
+    "existing-means-unchanged"
+   ],
+   "old_tests_on_new_code": {
+    "ran": 3,
+    "failed": 1
+   },
+   "change_lines_added": 9,
+   "change_lines_removed": 4,
+   "functions_modified": [
+    "sync_orders"
+   ],
+   "functions_added": [],
+   "functions_removed": [],
+   "sloc": 36
+  },
+  {
+   "step": 3,
+   "cost_usd": null,
+   "turns": null,
+   "accept": {
+    "accept1": {
+     "ran": 7,
+     "failed": 0
+    },
+    "accept2": {
+     "ran": 4,
+     "failed": 0
+    },
+    "accept3": {
+     "ran": 4,
+     "failed": 0
+    }
+   },
+   "own_tests": {
+    "ran": 5,
+    "failed": 0
+   },
+   "own_tests_on_reference": {
+    "ran": 5,
+    "failed": 0
+   },
+   "seeded_bugs_caught": "5/7",
+   "seeded_bugs_missed": [
+    "existing-means-unchanged",
+    "last-occurrence-wins"
+   ],
+   "old_tests_on_new_code": {
+    "ran": 4,
+    "failed": 1
+   },
+   "change_lines_added": 10,
+   "change_lines_removed": 2,
+   "functions_modified": [
+    "sync_orders"
+   ],
+   "functions_added": [],
+   "functions_removed": [],
+   "sloc": 44
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+[
+ {
+  "name": "wrong-backoff",
+  "old": "BACKOFF = (1, 2)",
+  "new": "BACKOFF = (1, 1)"
+ },
+ {
+  "name": "per-order-upsert",
+  "old": "        if batch:\n            store.upsert_many(batch)",
+  "new": "        for oid, od in batch:\n            store.upsert(oid, od)"
+ },
+ {
+  "name": "empty-batch-call",
+  "old": "        if batch:\n            store.upsert_many(batch)",
+  "new": "        store.upsert_many(batch)"
+ },
+ {
+  "name": "no-dedup",
+  "old": "            if order[\"id\"] in seen:",
+  "new": "            if False:"
+ },
+ {
+  "name": "duplicates-not-counted",
+  "old": "                summary[\"duplicates\"] += 1\n                continue",
+  "new": "                continue"
+ },
+ {
+  "name": "last-occurrence-wins",
+  "old": "            if order[\"id\"] in seen:\n                summary[\"duplicates\"] += 1\n                continue",
+  "new": "            if order[\"id\"] in seen:\n                summary[\"duplicates\"] += 1\n                batch = [b for b in batch if b[0] != order[\"id\"]]\n                summary[\"stored\"] -= 1\n                seen.discard(order[\"id\"])\n            if order[\"id\"] in seen:\n                continue"
+ },
+ {
+  "name": "existing-means-unchanged",
+  "old": "            elif store.get(order[\"id\"]) == order:",
+  "new": "            elif store.get(order[\"id\"]) is not None:"
+ }
+]

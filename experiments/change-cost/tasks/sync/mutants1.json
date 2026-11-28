@@ -1,0 +1,37 @@
+[
+ {
+  "name": "no-retry",
+  "old": "    for attempt in range(3):",
+  "new": "    for attempt in range(1):"
+ },
+ {
+  "name": "wrong-backoff",
+  "old": "BACKOFF = (1, 2)",
+  "new": "BACKOFF = (1, 1)"
+ },
+ {
+  "name": "first-page-only",
+  "old": "        if cursor is None:\n            return summary",
+  "new": "        return summary"
+ },
+ {
+  "name": "swallow-failure",
+  "old": "                raise SyncFailed(cursor)",
+  "new": "                return {\"orders\": [], \"next_cursor\": None}"
+ },
+ {
+  "name": "four-attempts",
+  "old": "            if attempt == 2:",
+  "new": "            if attempt == 3:"
+ },
+ {
+  "name": "store-test-orders",
+  "old": "            if order[\"status\"] == \"test\":\n                summary[\"skipped\"] += 1\n                continue",
+  "new": "            if order[\"status\"] == \"test\":\n                summary[\"skipped\"] += 1"
+ },
+ {
+  "name": "fetched-excludes-skipped",
+  "old": "            if order[\"status\"] == \"test\":\n                summary[\"skipped\"] += 1\n                continue",
+  "new": "            if order[\"status\"] == \"test\":\n                summary[\"skipped\"] += 1\n                summary[\"fetched\"] -= 1\n                continue"
+ }
+]
