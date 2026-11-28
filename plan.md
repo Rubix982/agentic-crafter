@@ -40,9 +40,21 @@ pages stay local and are never published.
 
 ## Next Orchestrator Action
 
-None this session. Resume points: E-022 (blind test, needs the user's
-points); T-012 (cost of the `show` bug); T-013 (reword the two cards search
-finds worst); T-011 (fetch command); T-003 to T-007. After adding cards,
-rerun `agents/researcher/findings/cite-audit/audit.py <cache>
-system-design-brain/verified.tsv`. The first three commits keep the old absolute
-home paths in git history; the user decided on 2026-11-28 to leave them.
+Session closed 2026-11-28 (second close). State: two brains, system-design
+(327 cards) and coding-styles (13 cards, 39 quotes); change-cost benchmark
+built with two tasks (pricing, sync) and two pilots run ($3.50 and $11.19,
+both approved by the user). Both pilots hit a ceiling: every run correct, and
+on sync every run's own tests caught all 20 seeded bugs.
+
+Resume points:
+- Next proposed: a third benchmark task that combines a library the code
+  calls directly (tests must patch it), time and clocks (TTL cache), and a
+  multi-step flow with partial failure; dry-run first, then a pilot with the
+  user's approval (T-014, T-017).
+- Then: project style profile plus review pass (T-015); before/after
+  examples on cards (T-016).
+- Still open: E-022 blind test (needs the user's design points); T-011 to
+  T-013; T-003 to T-007.
+- After adding system-design cards, rerun the audit with the record path; after
+  adding coding-styles cards, run agents/researcher/findings/cite-audit/style_audit.py
+  coding-styles-brain/verified.tsv.
