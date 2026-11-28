@@ -1071,3 +1071,15 @@ Six free sources (Hughes 1990; Moseley & Marks 2006; King 2019; Minsky 2011; Wla
 - Other points that did not surface from memory: observing a pure result is itself a side effect, so the entry point must be impure (Seemann); "be very wary of any language that even permits state" (Tar Pit p. 12); decomposition depends on the available glue, and scope rules and separate compilation "only help with clerical details" (Hughes p. 3).
 
 Confidence: high for quotes; these are single authors arguing positions.
+
+## [R-038] Finding: the simplicity dial; the essays are well known, their conditions are not
+
+_Date: 2026-11-28_
+
+Five essays (Hickey, "Simple Made Easy"; Metz, "The Wrong Abstraction"; Fowler, "Yagni"; Carmack on inlined code; tef, "easy to delete"), with 15 claims written from memory and frozen first: 15 of 15 held up. Claude knows these essays' headlines completely.
+
+- What did not surface from memory was the operating detail: Metz's diagnostic ("If you find yourself passing parameters and adding conditional paths through shared code, the abstraction is incorrect") and her report that inlined callers usually turn out to run different code; Fowler's limit that YAGNI has nothing to say when the future-minded work adds no complexity now, and that YAGNI is unsafe without tests and refactoring; Carmack accepting flags and long functions with comment blocks and braced scopes to keep stateful work in one visible sequence; tef's "easier to delete all of the code than to delete it piecewise"; Hickey's who/what/when/where/why/how method for taking a design apart.
+- These sources disagree with existing cards on timing and measure, not on goals: Clean Code and Carmack call duplication the greater evil, Metz and tef call the wrong abstraction the greater evil; Beck's simple-design rules count classes and methods, Hickey measures entanglement.
+- 3 new cards, Carmack added as a fourth voice on function size; 39 of 39 quotes on 13 cards at their place.
+
+Confidence: high for quotes; essays by single practitioners.

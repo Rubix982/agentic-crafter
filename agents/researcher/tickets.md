@@ -1002,3 +1002,32 @@ lookup.py to these sources, verify, install, commit and push.
 - agents/shared/findings.md → [R-037]
 
 **Closed:** 2026-11-28
+
+---
+
+### R-038 · Coding-styles brain, batch 3: the simplicity dial
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. experiments/coding-recall/memory-simple.md (frozen
+claims). Fetch into agents/researcher/findings/web-sources/simple/ (local only):
+Hickey "Simple Made Easy" transcript; Metz "The Wrong Abstraction"; Fowler
+"Yagni"; Carmack on inlined code; tef "Write code that is easy to delete, not
+easy to extend". Card, extend style_audit.py and lookup.py, verify, install,
+commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/coding-recall/memory-simple.md and frozen-simple.sha256 (15 claims, frozen before fetching)
+- five sources in agents/researcher/findings/web-sources/simple/ and coding-styles-brain/sources/ (local, gitignored)
+- coding-styles-brain/cards/simplicity.md (3 cards); style.function-size gains Carmack; style_audit.py and lookup.py extended; verified.tsv (39 quotes); SKILL.md, README, experiments index updated; skill reinstalled
+- agents/shared/findings.md → [R-038]
+
+**Closed:** 2026-11-28

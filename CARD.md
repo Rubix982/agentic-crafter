@@ -17,6 +17,44 @@
 
 ## Closed cards
 
+### Card 37 · Coding-styles brain, batch 3: the simplicity dial (R-038) · 2026-11-28
+
+1. **WHERE WE ARE.** Ten cards; the layers, modularity and function-size
+   cards push toward more structure (DRY, Open-Closed, small functions,
+   stratification), and only Kent Beck's "parasitic indirection" pushes back.
+2. **WHAT WE ARE DOING.** Freeze from-memory claims about five free sources
+   that argue for simplicity (Hickey, "Simple Made Easy"; Metz, "The Wrong
+   Abstraction"; Fowler, "Yagni"; Carmack on inlined code; tef, "Write code
+   that is easy to delete, not easy to extend"), read them, and add cards or
+   counter-voices where they disagree with existing cards, with checked
+   quotes.
+3. **WHY.** It is not known whether the simplicity writing gives specific,
+   checkable conditions for when to stop abstracting, or only slogans.
+4. **WHAT IS AFFECTED.** style.function-size, style.layers,
+   style.modularity-glue (new counter-voices); the card count.
+5. **CONCLUSION IF WE DO IT.**
+   - If at least 3 sources give a concrete condition or procedure (when to
+     inline, how to back out of an abstraction, which costs to count) that is
+     not among the frozen claims: card them as the simplicity dial.
+   - If they give only slogans: record that, and keep simplicity as
+     [inferred] tune lines.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain leans toward more structure,
+   and "simpler" has the fewest sources behind it of any direction.
+
+**Result.** First branch fired: all five sources give a concrete condition or
+procedure not among the frozen claims: Metz's diagnostic (parameters and
+conditional paths through shared code mean the abstraction is wrong) and
+her inline-back procedure's finding; Fowler's limit (no added complexity
+now, no YAGNI objection) and its dependency on malleable code; Carmack's
+comment blocks and braced scopes inside one function, and flags to keep work
+in one place; tef's "easier to delete all of the code than to delete it
+piecewise"; Hickey's who/what/when/where/why/how. Recall of the five essays
+before reading: 15 of 15. Three new cards (duplication-or-abstraction,
+simple-not-easy, build-for-now) and Carmack added to function-size; 39 of 39
+quotes on 13 cards at their place.
+
+
+
 ### Card 36 · Coding-styles brain, batch 2: functional voices (R-037) · 2026-11-28
 
 1. **WHERE WE ARE.** Six cards from SICP, Clean Code and Refactoring; all

@@ -6,7 +6,7 @@
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
   lookup.py page sicp SECTION       SICP section text (e.g. 2.4.3), if the local copy exists
   lookup.py page cleancode|refactoring|hughes|tarpit PAGE   the cited page, if the PDF exists
-  lookup.py page king|minsky|wlaschin|seemann [WORDS]       a saved article (section by heading words)
+  lookup.py page king|minsky|wlaschin|seemann|hickey|metz|fowler|carmack|tef [WORDS]   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv.
 Books are read from ~/code/books (or SD_BOOKS_DIR); SICP from sources/sicp.txt next to this file."""
@@ -18,11 +18,16 @@ PDF = {"cleancode": (BOOKS_DIR / "Software Engineering/Clean Code - Robert C Mar
        "refactoring": (BOOKS_DIR / "Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0),
        "hughes": (SRC / "hughes-whyfp.pdf", 0), "tarpit": (SRC / "tarpit.pdf", 0)}
 TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-effective-ml.txt",
-        "wlaschin": SRC / "wlaschin-against-rop.txt", "seemann": SRC / "seemann-impureim.txt"}
+        "wlaschin": SRC / "wlaschin-against-rop.txt", "seemann": SRC / "seemann-impureim.txt",
+        "hickey": SRC / "hickey-simple-made-easy.txt", "metz": SRC / "metz-wrong-abstraction.txt", "fowler": SRC / "fowler-yagni.txt",
+        "carmack": SRC / "carmack-inlined.txt", "tef": SRC / "tef-easy-to-delete.txt"}
 URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "hughes": "https://www.cse.chalmers.se/~rjmh/Papers/whyfp.pdf", "tarpit": "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
        "king": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/", "minsky": "https://blog.janestreet.com/effective-ml-revisited/",
-       "wlaschin": "https://fsharpforfunandprofit.com/posts/against-railway-oriented-programming/", "seemann": "https://blog.ploeh.dk/2020/03/02/impureim-sandwich/"}
+       "wlaschin": "https://fsharpforfunandprofit.com/posts/against-railway-oriented-programming/", "seemann": "https://blog.ploeh.dk/2020/03/02/impureim-sandwich/",
+       "hickey": "https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/SimpleMadeEasy.md", "metz": "https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction",
+       "fowler": "https://martinfowler.com/bliki/Yagni.html", "carmack": "http://number-none.com/blow/john_carmack_on_inlined_code.html",
+       "tef": "https://programmingisterrible.com/post/139222674273/write-code-that-is-easy-to-delete-not-easy-to"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

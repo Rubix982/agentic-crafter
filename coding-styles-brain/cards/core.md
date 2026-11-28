@@ -109,22 +109,26 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - SICP (§1.1.8): the test is not size: each procedure should do an identifiable task that other procedures can use as a module; helpers can be kept local with internal definitions.
   - Clean Code (ch. 3, pp. 34–41): the test is size: small, then smaller; an indent level of at most one or two; one thing per function; few arguments, and no flag arguments.
   - Refactoring (ch. 3, p. 64): the test is "semantic distance between what the method does and how it does it"; extract even one line if its name says something the code does not.
+  - Carmack (2007; see simplicity.md): the opposite direction for code full of state changes: a function called from only one place should usually be inlined, so every change happens in order in front of the reader; mark the sub-steps with comment blocks and bare braced scopes instead.
 - tune:
   - simpler, fewer functions -> keep a function whole while it reads as one identifiable task (sicp §1.1.8; refactoring p. 64).
+  - inline, for stateful code -> inline single-caller functions so the sequence of state changes is visible; separate the steps with comment blocks and braced scopes (carmack).
   - more decomposition -> apply Clean Code's limits: at most one or two indent levels, and two functions instead of one with a boolean flag (cleancode pp. 35, 41).
 - choose when:
   - if a function takes a boolean that switches its behaviour -> split it into two (cleancode p. 41; refactoring p. 68, Replace Parameter with Explicit Methods).
   - if a block needs a comment to say what it does -> extract it and let the name say it (refactoring p. 64).
-- books differ: Clean Code sets size limits (functions hardly ever longer than 20 lines, p. 34; one or two indent levels, p. 35); SICP and Fowler judge by the task and by naming, not by length. Code can satisfy one test and fail the other.
+- books differ: Clean Code sets size limits (functions hardly ever longer than 20 lines, p. 34; one or two indent levels, p. 35); SICP and Fowler judge by the task and by naming, not by length. Code can satisfy one test and fail the other. Carmack goes further the other way: where the code mutates a lot of state, he inlines single-caller functions and accepts flags to keep work in one place, against Clean Code's ban on flag arguments; his stated enemy is unexpected dependency on and mutation of state, which he says functional programming solves more directly.
 - niche:
   - Fowler's criterion is semantic distance, not line count (refactoring p. 64).
   - Indent depth as the size limit: at most one or two levels (cleancode p. 35).
   - A boolean parameter is a sign the function does two things (cleancode p. 41).
   - SICP's criterion is reuse as a module, not size (sicp §1.1.8).
+  - Carmack's reason to inline is visibility of state changes: "you should be made constantly aware of the full horror of what you are doing" (carmack, 2014 preface).
 - evidence:
   - "each procedure accomplishes an identifiable task that can be used as a module in defining other procedures" [sicp §1.1.8]
   - "the indent level of a function should not be greater than one or two." [cleancode p. 35]
   - "not method length but the semantic distance between what the method does and how it does it" [refactoring p. 64]
+  - "If a function is only called from a single place, consider inlining it." [carmack]
 
 ### style.repetition-and-exits
 - dial: functional ↔ imperative

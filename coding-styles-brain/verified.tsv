@@ -16,6 +16,7 @@ style.layers	refactoring	p. 52	on page	2026-11-28
 style.function-size	sicp	§1.1.8	in the cited section	2026-11-28
 style.function-size	cleancode	p. 35	on page	2026-11-28
 style.function-size	refactoring	p. 64	on page	2026-11-28
+style.function-size	carmack	whole article	in the article	2026-11-28
 style.repetition-and-exits	sicp	§1.2.1	in the cited section	2026-11-28
 style.repetition-and-exits	cleancode	p. 49	on page	2026-11-28
 style.repetition-and-exits	refactoring	p. 192	on page	2026-11-28
@@ -30,3 +31,12 @@ style.effects-at-the-edges	cleancode	p. 155	on page	2026-11-28
 style.modularity-glue	hughes	p. 9	on page	2026-11-28
 style.modularity-glue	sicp	§2.2.3	in the cited section	2026-11-28
 style.modularity-glue	cleancode	p. 149	on page	2026-11-28
+style.duplication-or-abstraction	metz	whole article	in the article	2026-11-28
+style.duplication-or-abstraction	tef	whole article	in the article	2026-11-28
+style.duplication-or-abstraction	cleancode	p. 48	on page	2026-11-28
+style.duplication-or-abstraction	carmack	whole article	in the article	2026-11-28
+style.simple-not-easy	hickey	whole article	in the article	2026-11-28
+style.simple-not-easy	cleancode	p. 172	on page	2026-11-28
+style.build-for-now	fowler	whole article	in the article	2026-11-28
+style.build-for-now	tef	whole article	in the article	2026-11-28
+style.build-for-now	cleancode	p. 149	on page	2026-11-28

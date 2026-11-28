@@ -145,3 +145,27 @@ kept from going stale?
 **Opened:** 2026-11-28
 **Question:** In E-024, applied.hitl-and-risk never ranked and applied.eval-from-day-one ranked 94th for design points that bear on them. Would rewording their questions in a designer's words bring them into the top 20, without a test written after seeing the answer?
 **Answer:** —
+
+### T-014 · Measure code quality as the cost of the next change
+
+**Status:** open
+**Parent:** T-006
+**Opened:** 2026-11-28
+**Question:** Would a benchmark that gives Claude a small task, then a scripted second requirement, and measures how much of the first solution the change touches (files, lines, tests broken), show whether the coding-styles brain produces code that is cheaper to change than Claude's default? Most code evaluations stop at first-pass correctness.
+**Answer:** —
+
+### T-015 · A project style profile and a review pass that applies the cards to a diff
+
+**Status:** open
+**Parent:** T-006
+**Opened:** 2026-11-28
+**Question:** Would a small per-project file recording the chosen setting on each dial (for example: functional core, parse at the boundary, Result for domain errors, tolerate duplication until a third use), plus a review step that asks each relevant card's question of a diff, make generated code consistent and catch the niche failures (flag arguments, hybrids, scattered checks, wrong abstractions)?
+**Answer:** —
+
+### T-016 · Worked before-and-after examples on each card
+
+**Status:** open
+**Parent:** T-006
+**Opened:** 2026-11-28
+**Question:** Would a short before-and-after code pair on each card, written for this project rather than copied from the books, make the tune lines concrete enough to change what Claude writes?
+**Answer:** —

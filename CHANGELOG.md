@@ -74,3 +74,4 @@
 - [E-029] Coding-styles recall check: 34 of 36 claims about SICP, Clean Code, Refactoring accurate (94%), 0 invented; build a small disagreement-centred brain — experiments/coding-recall/, findings [E-029]
 - [R-036] Coding-styles brain started: 6 decision cards (SICP, Clean Code, Refactoring), 18/18 quotes checked, niche points on every card; skill at coding-styles-brain/ — findings [R-036]
 - [R-037] Coding-styles brain batch 2: 4 functional-voice cards (errors, parse at the boundary, effects at the edges, modularity glue), 29/29 quotes checked; recall of six FP sources 14/16 — findings [R-037]
+- [R-038] Coding-styles brain batch 3: simplicity dial, 3 cards (duplication or abstraction, simple not easy, build for now) plus Carmack on function size, 39/39 quotes; recall of the five essays 15/15; threads T-014 to T-016 opened — findings [R-038]
