@@ -76,3 +76,4 @@
 - [R-037] Coding-styles brain batch 2: 4 functional-voice cards (errors, parse at the boundary, effects at the edges, modularity glue), 29/29 quotes checked; recall of six FP sources 14/16 — findings [R-037]
 - [R-038] Coding-styles brain batch 3: simplicity dial, 3 cards (duplication or abstraction, simple not easy, build for now) plus Carmack on function size, 39/39 quotes; recall of the five essays 15/15; threads T-014 to T-016 opened — findings [R-038]
 - [E-030] Change-cost benchmark designed and built: pilot task, held-out tests validated against references and mutants, dry run produces every measure; billed pilot awaits approval — experiments/change-cost/, decisions [E-030]
+- [E-031] Change-cost pilot: 4 runs, $3.50, all pass every held-out test; harness works and the brain condition uses the cards; the pricing task has a ceiling, so the full run needs harder, multi-change tasks — findings [E-031]

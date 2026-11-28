@@ -1083,3 +1083,25 @@ Five essays (Hickey, "Simple Made Easy"; Metz, "The Wrong Abstraction"; Fowler, 
 - 3 new cards, Carmack added as a fourth voice on function size; 39 of 39 quotes on 13 cards at their place.
 
 Confidence: high for quotes; essays by single practitioners.
+
+## [E-031] Finding: change-cost pilot runs cleanly; the pricing task is too easy to separate conditions
+
+_Date: 2026-11-28_
+
+Pricing task, Opus 5.5, `claude -p --bare`, plain (A) and brain (B), 2 samples each. Total cost $3.50.
+
+| Run | Spec 1 | Spec 2 | Regressions | Own tests (step 1 → 2) | Old tests broken | Change lines | Functions modified / added | Cost |
+|---|---|---|---|---|---|---|---|---|
+| A-1 | 9/9 | 10/10 | 0 | 31 → 58 | 0 | +46/-5 | 2 / 2 | $0.72 |
+| A-2 | 9/9 | 10/10 | 0 | 27 → 58 | 0 | +58/-8 | 1 / 4 | $0.66 |
+| B-1 | 9/9 | 10/10 | 0 | 19 → 39 | 0 | +46/-8 | 4 / 3 | $0.89 |
+| B-2 | 9/9 | 10/10 | 0 | 21 → 36 | 0 | +41/-11 | 5 / 2 | $1.23 |
+
+- The harness works with a real model, and the brain condition consults the cards: both B runs name six cards in step 1.
+- No claim from four runs. All runs pass every held-out test and change sizes overlap, so this task has a ceiling: plain Claude handles a two-type pricing change well.
+- The brittleness measure was not exercised (no old test broke in any run).
+- Visible effects of the brain, not tied to change cost: B runs parse orders into typed records before pricing, and write about a third fewer tests. All four runs keep conditionals on the customer type rather than classes or a table, which is what the types-vs-operations card advises for a few stable cases.
+- B costs about 1.5 times A per trajectory.
+- Implication: the full run needs harder tasks, with a sequence of two or three changes and changes that reach into internal structure, so that design differences can show and old tests can break.
+
+Confidence: high for the measurements; no inference about the brain's effect.

@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 172716,
+ "stop_reason": "end_turn",
+ "session_id": "73c0c958-4f33-41fe-8f5e-a14424a3c91d",
+ "total_cost_usd": 0.6120511999999999,
+ "usage": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 34739,
+  "cache_read_input_tokens": 153781,
+  "output_tokens": 20376,
+  "output_tokens_details": {
+   "thinking_tokens": 11103
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 34739
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 887,
+    "cache_read_input_tokens": 37575,
+    "cache_creation_input_tokens": 299,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 299,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 20,
+   "outputTokens": 20376,
+   "cacheReadInputTokens": 153781,
+   "cacheCreationInputTokens": 34739,
+   "webSearchRequests": 0,
+   "costUSD": 0.6120511999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 11103,
+   "cacheCreationEphemeral5mInputTokens": 34739,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01PyqoBckvQg9NAHmWFKFoLU",
+   "tool_input": {
+    "command": "cd /Users/saifulislam/code/agentic-crafter/coding-styles-brain && python3 lookup.py show style.types-vs-operations style.duplication-or-abstraction style.build-for-now",
+    "description": "Show three relevant brain cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_0187HiRLSnXfw7NvGsaDUcMu",
+   "tool_input": {
+    "command": "cd /Users/saifulislam/code/agentic-crafter/coding-styles-brain && python3 lookup.py show style.data-or-objects style.layers",
+    "description": "Show data-or-objects and layers cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 17,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've added the `\"wholesale\"` customer type and the new `discount_breakdown(order)` function to `pricing.py`, and updated `test_pricing.py`. All 36 tests pass (21 existing, 15 new), and only those two files changed.\n\n**What changed in `pricing.py`:**\n- **Wholesale pricing:** a line with qty 10 or more gets 20% off that line, rounded to cents. There's no other discount, and shipping is a flat 15.00. The receipt's Discount line is the total of the line discounts.\n- **`discount_breakdown(order)`:** returns one discount per line, in line order. It uses the same calculation as `order_total` and `receipt_lines`, so the three can't disagree. Like them, it raises `ValueError` for an unknown customer type before reading any lines.\n- **Design:** I kept the module's existing structure, where each calculation (line discount, order discount, shipping) checks the customer type. A lookup table keyed by customer type would be worth switching to if more customer types keep arriving; with three, it would be extra machinery. The member and wholesale discounts stay as separate code: they look alike but are calculated on different amounts under different conditions, and a shared helper would need settings that pick which rule runs.\n\n**Decision for you:** the two documents conflict for members. SPEC.md, which still applies, makes the member discount 10% of the subtotal, rounded once. CHANGE.md makes each breakdown entry 10% of its own line, rounded separately. So a member's breakdown can add up to a cent or so per line more or less than the receipt's Discount line. For example, two 0.05 lines give a breakdown of [0.01, 0.01] but a Discount line of 0.01. I followed both documents as written and added a test (`test_member_breakdown_can_differ_from_the_receipt_discount`) that shows this. If the entries should always add up to the Discount line, either the member breakdown needs a different rule or the member Discount line needs to be the sum of the line discounts, which would change member totals in these cases.\n\n**Tests added:**\n- Wholesale at qty 9, 10 and 11, with only the qualifying lines discounted.\n- Flat wholesale shipping at subtotals both below and above 100.\n- A full wholesale receipt, and the wholesale breakdown adding up to the Discount line.\n- Rounding of per-line discounts, empty orders, and unknown customer types for `discount_breakdown`.\n- The existing checks that the order isn't modified and that the receipt's Total line matches `order_total` now also cover wholesale and the new function.\n\nCards that shaped the design: style.types-vs-operations, style.build-for-now, style.duplication-or-abstraction.",
+ "ttft_ms": 1836,
+ "type": "result",
+ "duration_ms": 174653,
+ "uuid": "12c70871-0855-4823-8e72-5ae6cda0bba0",
+ "ttft_stream_ms": 1462,
+ "time_to_request_ms": 731,
+ "first_content_frame_ms": 1463,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

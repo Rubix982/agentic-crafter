@@ -1,0 +1,49 @@
+{
+ "task": "pricing",
+ "cond": "A",
+ "sample": 2,
+ "dry_run": false,
+ "model": "claude-opus-5-5",
+ "accept1_on_step1": {
+  "ran": 9,
+  "failed": 0
+ },
+ "accept2_on_step2": {
+  "ran": 10,
+  "failed": 0
+ },
+ "accept1_on_step2": {
+  "ran": 9,
+  "failed": 0
+ },
+ "own_tests_step1": {
+  "ran": 27,
+  "failed": 0
+ },
+ "own_tests_step2": {
+  "ran": 58,
+  "failed": 0
+ },
+ "old_tests_on_new_code": {
+  "ran": 27,
+  "failed": 0
+ },
+ "change_lines_added": 58,
+ "change_lines_removed": 8,
+ "functions_modified": [
+  "_breakdown"
+ ],
+ "functions_added": [
+  "_customer",
+  "_line_discount",
+  "_line_discounts",
+  "discount_breakdown"
+ ],
+ "functions_removed": [],
+ "sloc_step1": 48,
+ "sloc_step2": 84,
+ "step1_cost_usd": 0.26147119999999996,
+ "step1_turns": 10,
+ "step2_cost_usd": 0.3993478,
+ "step2_turns": 14
+}

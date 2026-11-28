@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 101325,
+ "stop_reason": "end_turn",
+ "session_id": "3b42b7ec-44c3-44b7-9e0f-87bd55dc121a",
+ "total_cost_usd": 0.36229219999999995,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 19348,
+  "cache_read_input_tokens": 89101,
+  "output_tokens": 12383,
+  "output_tokens_details": {
+   "thinking_tokens": 3684
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 19348
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 931,
+    "cache_read_input_tokens": 20469,
+    "cache_creation_input_tokens": 439,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 439,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 12383,
+   "cacheReadInputTokens": 89101,
+   "cacheCreationInputTokens": 19348,
+   "webSearchRequests": 0,
+   "costUSD": 0.36229219999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3684,
+   "cacheCreationEphemeral5mInputTokens": 19348,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I added the wholesale customer type and `discount_breakdown()` to `pricing.py` and updated `test_pricing.py`. All 58 tests pass (31 old, 27 new). Running the tests created a `__pycache__` folder, which I deleted.\n\n**Changes to `pricing.py`**\n- **Wholesale:** any line with qty 10 or more gets 20% off that line, rounded to the cent. The Discount line on the receipt is the total of those line discounts, and shipping is always 15.00. Even an order of 100.00 or more pays it, and an empty order costs 15.00.\n- **`discount_breakdown(order)`:** returns one discount per line, in line order, rounded to the cent. Regular customers get 0.00 on every line, members get 10% of each line, and wholesale follows the rule above. It raises `ValueError` for an unknown customer type, like the other functions do.\n- **Regular and member pricing is unchanged.** I moved the calculation into one shared function, so totals, receipts and the per-line discounts all use the same numbers.\n\n**Decision for you:** For members, `discount_breakdown` won't always add up to the Discount on the receipt. CHANGE.md says member rules stay the same, and the member discount is 10% of the whole subtotal, rounded once. But it also says each breakdown entry is 10% of its own line, so each entry is rounded separately. For two lines at 0.05, the entries are 0.01 + 0.01 = 0.02, but the receipt shows 0.01. Gaps are at most a cent per line, but they add up on long orders.\n\nI followed both rules as written and added a test, `test_member_entries_may_not_sum_to_receipt_discount`, that shows the gap. To make the numbers always agree, either:\n- **Option A:** charge members the sum of their per-line discounts. Some member totals would change by a cent or so, which contradicts \"nothing about them changes\".\n- **Option B:** adjust one breakdown entry so the entries add up to the receipt's discount.\n\nEither is a small change; tell me which you'd like.\n\n**New tests:**\n- **Wholesale boundaries:** qty 9 vs 10, and a 15-unit order split across lines gets no discount.\n- **Wholesale rounding:** two lines of 17 \u00d7 0.59 give a discount of 4.02, the sum of the rounded line discounts, not 4.01 (20% of the subtotal). This follows \"the total of the line discounts\".\n- **Wholesale shipping:** flat below, at and above 100.00.\n- **Wholesale receipts** and **unknown or wrongly capitalised customer types**.\n- **`discount_breakdown` for each customer type:** rounding half up for members, line order kept, empty orders, two decimal places, and the order isn't changed.",
+ "ttft_ms": 1701,
+ "type": "result",
+ "duration_ms": 103271,
+ "uuid": "1f39cf4c-4799-475b-a485-2b8eccc0b046",
+ "ttft_stream_ms": 1669,
+ "time_to_request_ms": 791,
+ "first_content_frame_ms": 1670,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

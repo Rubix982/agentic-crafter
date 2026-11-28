@@ -17,6 +17,40 @@
 
 ## Closed cards
 
+### Card 39 · Change-cost pilot: 4 billed trajectories, plain vs brain (E-031) · 2026-11-28
+
+1. **WHERE WE ARE.** Harness and pricing task validated by dry run (E-030);
+   user approved a pilot: Opus 5.5, $2 cap per call, 8 calls, at most $16.
+2. **WHAT WE ARE DOING.** Run run.py for conditions A and B, samples 1 and 2,
+   on the pricing task, and read the results.
+3. **WHY.** It is not known whether real runs produce code and every measure,
+   whether condition B actually consults the brain, or what a trajectory
+   costs, which sizes the full run.
+4. **WHAT IS AFFECTED.** Whether the full run (36 trajectories) goes ahead and
+   at what cap; run.py if anything breaks.
+5. **CONCLUSION IF WE DO IT.** No claim about the brain is made from 4 runs.
+   - If all 4 trajectories finish with every measure, and both B runs name
+     the cards they used: write the other three tasks and propose the full run
+     with a cost estimate from the pilot.
+   - If any run fails (no files, budget cut-off, denied tools) or B ignores
+     the brain: fix the harness or the prompt before any further spend.
+6. **CONSEQUENCE OF NOT DOING IT.** The full run would be sized and debugged
+   blind, at 9 times the pilot's spend.
+
+**Result.** First branch fired: all 4 trajectories finished with every
+measure, and both brain runs named the cards they used (types vs operations,
+parse at the boundary, duplication or abstraction, build for now, errors,
+data or objects). Total cost $3.50 ($0.66 and $0.72 plain, $0.89 and $1.23
+with the brain). No claim from 4 runs, but three observations shape the full
+run: every run passed every held-out test for both specs, and change sizes
+overlap (plain +46/-5 and +58/-8, brain +46/-8 and +41/-11), so this task
+has a ceiling; no run's old tests broke, so the brittleness measure was not
+exercised; the brain runs parsed orders into typed records first (the
+parse-at-the-boundary card) and wrote fewer tests (19 and 21 against 31 and
+27). Next: harder tasks with a sequence of changes before the full run.
+
+
+
 ### Card 38 · Change-cost benchmark: design and harness, no billed runs (E-030) · 2026-11-28
 
 1. **WHERE WE ARE.** 13 coding-styles cards, 39 quotes checked; recall tests

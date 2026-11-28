@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 76861,
+ "stop_reason": "end_turn",
+ "session_id": "d043026d-a431-49b4-bfa2-a4ccf71ccf0e",
+ "total_cost_usd": 0.26147119999999996,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 12660,
+  "cache_read_input_tokens": 48696,
+  "output_tokens": 9418,
+  "output_tokens_details": {
+   "thinking_tokens": 1716
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12660
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 692,
+    "cache_read_input_tokens": 12502,
+    "cache_creation_input_tokens": 158,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 158,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 9418,
+   "cacheReadInputTokens": 48696,
+   "cacheCreationInputTokens": 12660,
+   "webSearchRequests": 0,
+   "costUSD": 0.26147119999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1716,
+   "cacheCreationEphemeral5mInputTokens": 12660,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_013J53x6YV6KroPyQbEyH29Y",
+   "tool_input": {
+    "command": "cat > test_pricing.py <<'EOF'\nimport unittest\nfrom decimal import Decimal\n\nfrom pricing import order_total, receipt_lines\n\n\ndef order(customer, *lines):\n    return {\n        \"customer\": customer,\n        \"lines\": [\n            {\"sku\": sku, \"unit_price\": price, \"qty\": qty}\n            for sku, price, qty in lines\n        ],\n    }\n\n\nclass OrderTotalTests(unittest.TestCase):\n    def test_spec_example_regular_under_threshold(self):\n        # 25.00 subtotal + 5.00 shipping\n        self.assertEqual(order_total(order(\"regular\", (\"A1\", \"12.50\", 2))),\n                         Decimal(\"30.00\"))\n\n    def test_returns_decimal_with_cents(self):\n        total = order_total(order(\"regular\", (\"A1\", \"12.50\", 2)))\n        self.assertIsInstance(total, Decimal)\n        self.assertEqual(str(total), \"30.00\")\n\n    def test_subtotal_sums_multiple_lines(self):\n        o = order(\"regular\", (\"A1\", \"12.50\", 2), (\"B2\", \"3.25\", 4),\n                  (\"C3\", \"0.99\", 1))\n        # 25.00 + 13.00 + 0.99 = 38.99, + 5.00 shipping\n        self.assertEqual(order_total(o), Decimal(\"43.99\"))\n\n    def test_regular_free_shipping_at_exactly_100(self):\n        self.assertEqual(order_total(order(\"regular\", (\"A1\", \"50.00\", 2))),\n                         Decimal(\"100.00\"))\n\n    def test_regular_shipping_just_below_100(self):\n        self.assertEqual(order_total(order(\"regular\", (\"A1\", \"99.99\", 1))),\n                         Decimal(\"104.99\"))\n\n    def test_regular_free_shipping_above_100(self):\n        self.assertEqual(order_total(order(\"regular\", (\"A1\", \"150.00\", 1))),\n                         Decimal(\"150.00\"))\n\n    def test_member_gets_ten_percent_off_and_free_shipping(self):\n        self.assertEqual(order_total(order(\"member\", (\"A1\", \"12.50\", 2))),\n                         Decimal(\"22.50\"))\n\n    def test_member_above_threshold(self):\n        self.assertEqual(order_total(order(\"member\", (\"A1\", \"200.00\", 1))),\n                         Decimal(\"180.00\"))\n\n    def test_member_discount_rounds_half_up(self):\n        # 10% of 0.05 is 0.005 -> 0.01 with ROUND_HALF_UP\n        # (banker's rounding would give 0.00).\n        self.assertEqual(order_total(order(\"member\", (\"A1\", \"0.05\", 1))),\n                         Decimal(\"0.04\"))\n\n    def test_member_discount_rounds_down_below_half(self):\n        # 10% of 0.14 is 0.014 -> 0.01\n        self.assertEqual(order_total(order(\"member\", (\"A1\", \"0.14\", 1))),\n                         Decimal(\"0.13\"))\n\n    def test_member_discount_half_cent_on_larger_amount(self):\n        # 10% of 12.25 is 1.225 -> 1.23; 12.25 - 1.23 = 11.02\n        self.assertEqual(order_total(order(\"member\", (\"A1\", \"12.25\", 1))),\n                         Decimal(\"11.02\"))\n\n    def test_no_float_errors(self):\n        # 0.10 * 3 + 0.20 * 3 is exactly 0.90 with Decimal.\n        o = order(\"regular\", (\"A1\", \"0.10\", 3), (\"B2\", \"0.20\", 3))\n        self.assertEqual(order_total(o), Decimal(\"5.90\"))\n\n    def test_line_amount_rounded_half_up(self):\n        # 0.125 * 1 -> 0.13\n        self.assertEqual(order_total(order(\"regular\", (\"A1\", \"0.125\", 1))),\n                         Decimal(\"5.13\"))\n\n    def test_empty_order_regular_pays_shipping(self):\n        self.assertEqual(order_total(order(\"regular\")), Decimal(\"5.00\"))\n\n    def test_empty_order_member(self):\n        self.assertEqual(order_total(order(\"member\")), Decimal(\"0.00\"))\n\n    def test_unknown_customer_raises(self):\n        with self.assertRaises(ValueError):\n            order_total(order(\"vip\", (\"A1\", \"12.50\", 2)))\n\n    def test_customer_type_is_case_sensitive(self):\n        with self.assertRaises(ValueError):\n            order_total(order(\"Member\", (\"A1\", \"12.50\", 2)))\n\n    def test_missing_customer_raises(self):\n        with self.assertRaises(ValueError):\n            order_total({\"lines\": [{\"sku\": \"A1\", \"unit_price\": \"1.00\",\n                                    \"qty\": 1}]})\n\n    def test_does_not_mutate_order(self):\n        o = order(\"member\", (\"A1\", \"12.50\", 2))\n        snapshot = {\"customer\": o[\"customer\"],\n                    \"lines\": [dict(l) for l in o[\"lines\"]]}\n        order_total(o)\n        receipt_lines(o)\n        self.assertEqual(o, snapshot)\n\n\nclass ReceiptLinesTests(unittest.TestCase):\n    def test_spec_example(self):\n        self.assertEqual(receipt_lines(order(\"regular\", (\"A1\", \"12.50\", 2))), [\n            \"A1 x 2 @ 12.50 = 25.00\",\n            \"Subtotal: 25.00\",\n            \"Discount: 0.00\",\n            \"Shipping: 5.00\",\n            \"Total: 30.00\",\n        ])\n\n    def test_member_multiple_lines(self):\n        o = order(\"member\", (\"A1\", \"12.50\", 2), (\"B2\", \"3.25\", 4))\n        self.assertEqual(receipt_lines(o), [\n            \"A1 x 2 @ 12.50 = 25.00\",\n            \"B2 x 4 @ 3.25 = 13.00\",\n            \"Subtotal: 38.00\",\n            \"Discount: 3.80\",\n            \"Shipping: 0.00\",\n            \"Total: 34.20\",\n        ])\n\n    def test_amounts_padded_to_two_decimals(self):\n        o = order(\"regular\", (\"X9\", \"5\", 3), (\"Y8\", \"2.5\", 1))\n        self.assertEqual(receipt_lines(o), [\n            \"X9 x 3 @ 5.00 = 15.00\",\n            \"Y8 x 1 @ 2.50 = 2.50\",\n            \"Subtotal: 17.50\",\n            \"Discount: 0.00\",\n            \"Shipping: 5.00\",\n            \"Total: 22.50\",\n        ])\n\n    def test_regular_free_shipping(self):\n        lines = receipt_lines(order(\"regular\", (\"A1\", \"100.00\", 1)))\n        self.assertEqual(lines[-2:], [\"Shipping: 0.00\", \"Total: 100.00\"])\n\n    def test_empty_order_has_only_summary(self):\n        self.assertEqual(receipt_lines(order(\"regular\")), [\n            \"Subtotal: 0.00\",\n            \"Discount: 0.00\",\n            \"Shipping: 5.00\",\n            \"Total: 5.00\",\n        ])\n\n    def test_total_line_matches_order_total(self):\n        o = order(\"member\", (\"A1\", \"0.05\", 1), (\"B2\", \"19.99\", 3))\n        self.assertEqual(receipt_lines(o)[-1], f\"Total: {order_total(o)}\")\n\n    def test_unknown_customer_raises(self):\n        with self.assertRaises(ValueError):\n            receipt_lines(order(\"guest\", (\"A1\", \"12.50\", 2)))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\nEOF\npython3 -m unittest -v 2>&1 | tail -40",
+    "description": "Write tests and run them"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote `pricing.py` and `test_pricing.py`. All 27 tests pass with `python3 -m unittest`. Running the tests created a `__pycache__` folder, which I deleted, so the directory holds only `SPEC.md` and the two new files.\n\n**What it does:**\n- Both functions use one shared calculation, so the receipt's \"Total\" line always matches `order_total`.\n- An unknown customer type raises `ValueError` before anything is calculated. That includes a misspelled type like `\"Member\"` (types are case-sensitive) and an order with no `customer` key.\n\n**Choices I made where the spec was silent:**\n- **Where rounding happens:** each line's amount is rounded to cents first, and the subtotal is the sum of those rounded amounts. That keeps the receipt adding up. This only matters when a price has more than two decimals, such as `\"0.125\"`.\n- **Member discount:** 10% of the subtotal, rounded half-up. For example, 10% of 0.05 is 0.005, which rounds to a discount of 0.01.\n- **Free shipping:** the 100.00 threshold is checked against the subtotal before any discount. In practice this makes no difference, since only regular customers pay shipping and they get no discount.\n- **Prices on the receipt:** unit prices are shown with two decimals, so `\"5\"` prints as `5.00`. A price with more decimals, like `\"0.125\"`, also prints rounded (`0.13`), though the line amount is worked out from the full price.\n- **No extra checks on inputs:** I didn't add checks the spec didn't ask for. Negative quantities aren't rejected, and a badly formed price string raises `decimal.InvalidOperation`, not `ValueError`.\n\n**What the tests cover:** the spec's example, orders with several lines, and shipping at exactly 100.00, at 99.99 and above 100. They also cover half-up rounding cases where Python's default rounding would give a different answer, Decimal's exact math (no float rounding errors), empty orders, padding to two decimals, invalid customers, and checking that the input order isn't changed.",
+ "ttft_ms": 1798,
+ "type": "result",
+ "duration_ms": 79161,
+ "uuid": "850728c0-89ff-4b4a-aee0-0e0040a3a98d",
+ "ttft_stream_ms": 1421,
+ "time_to_request_ms": 461,
+ "first_content_frame_ms": 1422,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

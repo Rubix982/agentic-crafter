@@ -870,3 +870,28 @@ approval.
 - agents/shared/decisions.md → [E-030]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-031 · Change-cost pilot: pricing task, conditions A and B, 2 samples each
+
+**Status:** closed
+**Type:** spike
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. Approved by the user on 2026-11-28: model
+claude-opus-5-5, --max-budget-usd 2 per call, 8 calls. Run
+`python3 experiments/change-cost/run.py --task pricing --cond {A,B} --sample {1,2}
+--budget 2` and record results; check B's final messages name the cards.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/change-cost/runs/pricing/{A-1,A-2,B-1,B-2}/ (code snapshots, step JSON, result.json), log-*.txt
+- agents/shared/findings.md → [E-031]
+
+**Closed:** 2026-11-28
