@@ -44,6 +44,5 @@ None this session. Resume points: E-022 (blind test, needs the user's
 points); T-012 (cost of the `show` bug); T-013 (reword the two cards search
 finds worst); T-011 (fetch command); T-003 to T-007. After adding cards,
 rerun `agents/researcher/findings/cite-audit/audit.py <cache>
-system-design-brain/verified.tsv`. Pending user decision: the first three
-commits still contain the old absolute home paths in git history; removing
-them needs a history rewrite and force push.
+system-design-brain/verified.tsv`. The first three commits keep the old absolute
+home paths in git history; the user decided on 2026-11-28 to leave them.
