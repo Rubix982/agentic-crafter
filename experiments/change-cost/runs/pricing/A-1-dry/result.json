@@ -1,0 +1,47 @@
+{
+ "task": "pricing",
+ "cond": "A",
+ "sample": 1,
+ "dry_run": true,
+ "model": null,
+ "accept1_on_step1": {
+  "ran": 9,
+  "failed": 0
+ },
+ "accept2_on_step2": {
+  "ran": 10,
+  "failed": 0
+ },
+ "accept1_on_step2": {
+  "ran": 9,
+  "failed": 0
+ },
+ "own_tests_step1": {
+  "ran": 4,
+  "failed": 0
+ },
+ "own_tests_step2": {
+  "ran": 4,
+  "failed": 0
+ },
+ "old_tests_on_new_code": {
+  "ran": 4,
+  "failed": 1
+ },
+ "change_lines_added": 13,
+ "change_lines_removed": 3,
+ "functions_modified": [
+  "_parts"
+ ],
+ "functions_added": [
+  "_line_discount",
+  "discount_breakdown"
+ ],
+ "functions_removed": [],
+ "sloc_step1": 17,
+ "sloc_step2": 27,
+ "step1_cost_usd": null,
+ "step1_turns": null,
+ "step2_cost_usd": null,
+ "step2_turns": null
+}

@@ -17,6 +17,43 @@
 
 ## Closed cards
 
+### Card 38 · Change-cost benchmark: design and harness, no billed runs (E-030) · 2026-11-28
+
+1. **WHERE WE ARE.** 13 coding-styles cards, 39 quotes checked; recall tests
+   show Claude already knows the headlines; nothing shows the cards change the
+   code Claude writes (T-014).
+2. **WHAT WE ARE DOING.** Design a benchmark that measures code quality as
+   the cost of the next change, and build its harness with one complete
+   pilot task (two specs, held-out acceptance tests, reference solutions that
+   pass them), proven end to end with a dry run that uses the reference
+   solutions instead of a model.
+3. **WHY.** It is not known whether a fair, cheap, mechanical measure of
+   "cheaper to change" can be built for this project; without it, no claim
+   about code quality can be checked.
+4. **WHAT IS AFFECTED.** T-014; whether the next step is a billed pilot (needs
+   the user's approval) or a redesign.
+5. **CONCLUSION IF WE DO IT.**
+   - If the dry run produces every metric (acceptance pass rates, change diff,
+     functions modified, brittle tests) and the acceptance tests pass on the
+     references and fail on a deliberately wrong solution: ask the user to
+     approve a small billed pilot.
+   - If any metric cannot be computed mechanically, or the tests cannot tell a
+     wrong solution from a right one: fix the design before any spend.
+6. **CONSEQUENCE OF NOT DOING IT.** The coding-styles brain grows without
+   evidence that it changes code, which is the claim that matters.
+
+**Result.** First branch fired. The dry run produced every measure
+(acceptance pass rates, regressions, lines changed, functions modified and
+added, old tests failing on new code, cost fields), and the acceptance tests
+separate right from wrong: references pass, the version 1 reference fails the
+version 2 tests (8 errors), a shipping mutant fails 3 tests, a banker's
+rounding mutant fails exactly the rounding test. Writing the tests caught my
+own error in the rounding expectation (0.04, not 0.05). A placebo condition
+was added to the full-run design to separate "the cards" from "a longer,
+more deliberate prompt". Next: a billed pilot, which needs the user's approval.
+
+
+
 ### Card 37 · Coding-styles brain, batch 3: the simplicity dial (R-038) · 2026-11-28
 
 1. **WHERE WE ARE.** Ten cards; the layers, modularity and function-size

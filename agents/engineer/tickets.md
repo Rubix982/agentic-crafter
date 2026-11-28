@@ -839,3 +839,34 @@ silent / invented. Result to check.md and findings [E-029].
 - agents/shared/findings.md → [E-029]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-030 · Change-cost benchmark: design and harness (no billed runs)
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-11-28
+**Updated:** 2026-11-28
+
+**Description:**
+Live card in CARD.md. experiments/change-cost/: design.md (conditions,
+metrics, prediction, sample size, isolation, cost control); tasks/pricing/
+(spec1.md, spec2.md, accept1.py, accept2.py, ref1/, ref2/); run.py that
+creates a workspace, runs `claude -p --bare` per step (or copies the
+reference in --dry-run), runs the acceptance tests and the model's own
+tests, and writes metrics. Validate: references pass, a wrong solution fails,
+dry run writes every metric. No model calls; a billed pilot needs the user's
+approval.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/change-cost/design.md (conditions A, B, placebo P; measures; prediction; pilot and full-run sizes)
+- experiments/change-cost/run.py; tasks/pricing/ (spec1.md, spec2.md, accept1.py, accept2.py, ref1/, ref2/)
+- experiments/change-cost/runs/pricing/A-1-dry/ (dry-run output)
+- agents/shared/decisions.md → [E-030]
+
+**Closed:** 2026-11-28

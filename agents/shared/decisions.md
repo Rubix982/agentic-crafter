@@ -259,3 +259,12 @@ _Date: 2026-11-28_
 **Rationale:** The user pointed out that other people will not have the books. The cards already carry what the agent designs with; only the re-reading step needed the sources, and the audit had already done that check for every card.
 **Alternatives rejected:** shipping the sources (the user ruled out third-party material); longer excerpts (copyright); a fetch command for web sources (deferred: some provider pages have changed since they were cited).
 **Revisit if:** cards are added without rerunning audit.py with a record path, so verified.tsv falls behind the card count.
+
+## [E-030] Decision: measure the coding-styles brain by the cost of the next change, against a placebo
+
+_Date: 2026-11-28_
+
+**Decision:** A two-step benchmark (write from spec 1, then change for spec 2 in a fresh session) run with `claude -p --bare --disable-slash-commands` in temporary folders outside the repository; held-out acceptance tests; mechanical measures of change size, functions modified, regressions, and old tests broken. Conditions: plain, brain, and a placebo that asks for design trade-offs without cards.
+**Rationale:** Recall tests showed Claude already knows the books' headlines, so the open question is whether the cards change the code. Change cost is where design quality shows; the placebo separates the cards from a more deliberate prompt.
+**Alternatives rejected:** sub-agents as generators (they see the user's CLAUDE.md and memory, per [E-006]); grading code by reading it (subjective, and the grader would be the card author).
+**Revisit if:** the pilot shows the model ignores the brain instruction, or one trajectory costs more than the user will fund for the full run.

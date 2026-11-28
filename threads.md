@@ -169,3 +169,11 @@ kept from going stale?
 **Opened:** 2026-11-28
 **Question:** Would a short before-and-after code pair on each card, written for this project rather than copied from the books, make the tune lines concrete enough to change what Claude writes?
 **Answer:** —
+
+### T-017 · Claude's unit tests: brittle, shallow, or hard to write for complex code
+
+**Status:** open
+**Parent:** T-014
+**Opened:** 2026-11-28
+**Question:** The user reports Claude often struggles to write complex unit tests. Can the change-cost benchmark measure test quality (tests that break on a change that keeps behaviour, tests that miss a seeded bug), and would cards from local sources (Growing Object-Oriented Software, Working Effectively with Legacy Code, Clean Code ch. 9, Refactoring ch. 4) or Hughes's QuickCheck work improve it?
+**Answer:** —
