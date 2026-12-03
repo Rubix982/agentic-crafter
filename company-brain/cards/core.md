@@ -1,0 +1,93 @@
+# Company & product, batch 1: classic advice against companies funded in 2025–2026
+
+Sources (kept locally, not in this repository; quotes are checked by `agents/researcher/findings/cite-audit/company_audit.py`, results in `verified.tsv`).
+
+Books, from the user's library, cited by PDF page:
+- lean: Eric Ries, *The Lean Startup* (2011).
+- sprint: Jake Knapp, John Zeratsky & Braden Kowitz, *Sprint* (2016).
+- zero: Peter Thiel with Blake Masters, *Zero to One* (2014).
+- innov: Clayton M. Christensen, *The Innovator's Dilemma* (1997).
+
+Cases, fetched 2026-12-03, cited as whole articles:
+- wiki-lovable: Wikipedia, "Lovable (company)", https://en.wikipedia.org/wiki/Lovable_(company).
+- wiki-anysphere: Wikipedia, "Cursor (company)" (formerly Anysphere), https://en.wikipedia.org/wiki/Anysphere.
+- lobster-w26: Lobster Capital, "YC's Record Breaking W26 Demo Day Recap" (28 March 2026), quoting YC's CEO Garry Tan, https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day.
+- gtm-polsia: GTMnow, interview with Ben Cera of Polsia (1 June 2026), https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia.
+- skeptic-polsia: 311 Institute, "Polsia solo founder with no employees raises $30M at $250M valuation" (2026), https://www.311institute.com/polsia-solo-founder-with-no-employees-raises-30m-at-250m-valuation/.
+
+**Read every case with this in mind.** A funding round shows that investors bet on a company, not that its approach works. The cases are survivors chosen because they made news; their figures are mostly self-reported, and the "then versus now" lines are the card writer's reading of them, marked [inferred].
+
+"Niche" here means not among the claims Claude wrote from memory before opening the books (experiments/company-recall/memory.md).
+
+### company.test-demand-first
+- dial: learn before building ↔ build the whole product
+- ask: Before building the whole product, what is the smallest thing that shows real people want it, and how will you count the result honestly?
+- schools:
+  - The Lean Startup (pdf pp. 60, 109): build the minimum that starts learning, and judge progress by learning, not by "success theater": gross numbers juiced by marketing give investors "the illusion of traction" for a while. A low-quality first version is acceptable because "if we do not know who the customer is, we do not know what quality is".
+  - Sprint (pdf pp. 63, 182): test a realistic facade with five customers. Choose what to test by imagining the project has already failed and asking what caused it. A test only has to work for five people: Slack's bots were faked by humans, because "for just five customers, it would work".
+- 2026 cases:
+  - Lovable: began in 2023 as GPT Engineer, an open-source coding tool, then a commercial app, renamed Lovable in December 2024; reported $200M annual recurring revenue in November 2025; raised $330M in December 2025 at $6.6B and $400M in August 2026 at $13.3B (wiki-lovable). Fits the advice in a new form: a free open-source tool served as the public test before the company's product. [inferred]
+  - Y Combinator's Winter 2026 batch: 70% of companies applied with zero revenue; 14 reached $1M annualised revenue before raising beyond YC's first cheque, many in about three months (lobster-w26). Changes the advice: the test of demand is increasingly paid revenue within weeks, not a free prototype. [inferred]
+  - Polsia: reported $10M run rate at 14 months and raised $30M at $250M (gtm-polsia); sceptics say the run rate mixes about $4.6M of subscriptions with one-time packages and advertising spend and may annualise all of it (skeptic-polsia). The Lean Startup's warning about numbers that look like traction applies unchanged. [inferred]
+- then vs now: [inferred] Test before you build still holds. What moved is the cost of the test: with AI coding tools a working product can be the prototype, and paid revenue in weeks is the bar accelerators now report.
+- choose when:
+  - if a working version takes days to build -> let the product be the test, but decide beforehand which number would make you stop, and keep one-off and recurring revenue apart (lean p. 60).
+  - if building takes months -> a facade, a concierge service or humans behind the screen for five customers first (sprint p. 182).
+  - if you cannot yet say who the customer is -> do not polish; you do not know what quality means to them (lean p. 109).
+- niche:
+  - Ries's quality principle: quality is undefined until the customer is known (lean p. 109).
+  - Sprint's pre-mortem for choosing what to test (sprint p. 63).
+  - Humans faking the product is enough for a five-customer test (sprint p. 182).
+  - "Success theater" as the name for numbers that impress without showing progress (lean p. 60).
+- evidence:
+  - "If we do not know who the customer is, we do not know what quality is." [lean p. 109]
+  - "Imagine we travel into the future and our project failed. What might have caused that?" [sprint p. 63]
+  - "70% of the batch applied with zero revenue" [lobster-w26]
+  - "Some sceptics believe that Polsia calculates the ARR by multiplying all these revenues by 12" [skeptic-polsia]
+
+### company.compete-or-avoid
+- dial: find an empty space ↔ take on an incumbent
+- ask: Enter a market where a strong incumbent already sells, or look for a space nobody serves; and how honestly is "the market" being defined?
+- schools:
+  - Zero to One (pdf pp. 25, 33): aim for a monopoly by dominating a small market first. Beware the two lies of market definition: companies in competition call their market the intersection of small markets to look unique; monopolies call theirs the union of large markets to look small. "Rivalry causes us to overemphasize old opportunities and slavishly copy what has worked in the past."
+  - The Innovator's Dilemma (pdf p. 117): incumbents rationally ignore products that start in markets too small for them, and such markets cannot be analysed in advance: "suppliers and customers must discover them together", so plans must be plans for learning.
+- 2026 cases:
+  - Cursor (formerly Anysphere): founded in 2022 by four MIT students and built an AI-centred code editor while GitHub Copilot, owned by Microsoft, already served the same developers; valued at $29.3B in November 2025, at $3B annualised revenue by April 2026; SpaceX agreed in June 2026 to buy it for $60B in stock, closing in August 2026 (wiki-anysphere). Breaks the letter of "avoid competition": it entered a market an incumbent already served, and won. [inferred]
+- then vs now: [inferred] When a capability jump (new models) changes what a product can be, a newcomer that rebuilds the whole workflow can win inside an incumbent's market faster than the incumbent rebuilds its own product. Christensen's lens fits better than Thiel's here: the incumbent added a feature to its existing editor, the newcomer built a different product for the same users. That reading is the card writer's, not the sources'.
+- choose when:
+  - if your claim to be unique only holds as an intersection of small markets ("AI ∩ legal ∩ Brazil") -> you are probably in competition; apply Thiel's test (zero p. 25).
+  - if the incumbent can add what you do as a feature in a quarter -> compete only if you rebuild the whole workflow around the new capability. [inferred]
+  - if the market does not exist yet -> plan to learn, not to execute a forecast (innov p. 117).
+- niche:
+  - Thiel's two lies of market definition, intersection and union (zero p. 25).
+  - Rivalry makes companies copy old opportunities (zero p. 33).
+- caution: one case, in a year of record spending on AI coding tools; an acquisition price does not show the strategy generalises.
+- evidence:
+  - "Non-monopolists exaggerate their distinction by defining their market as the intersection of various smaller markets" [zero p. 25]
+  - "Markets that do not exist cannot be analyzed: Suppliers and customers must discover them together." [innov p. 117]
+  - "In June 2026, SpaceX agreed to buy the company for $60 billion in stock." [wiki-anysphere]
+
+### company.team-size-and-capital
+- dial: smallest possible team ↔ hire to build
+- ask: How small can the team stay, what is money raised for, and does working alone still carry the cost it used to?
+- schools:
+  - Zero to One (pdf p. 12): a startup must stay small enough to get things done, but "it's hard to develop new things in big organizations, and it's even harder to do it by yourself"; small size "affords space to think".
+  - The Innovator's Dilemma (pdf p. 102): match the size of the organisation to the size of the market, so that small early wins still matter to it.
+  - Brooks, in the system-design brain: see mmm.few-minds-own-the-concepts (a small number of minds keeps a design coherent).
+- 2026 cases:
+  - Y Combinator's Winter 2026 batch: many of the 14 companies at $1M annualised revenue got there "with founding team resources and 3 months of focus", before hiring (lobster-w26).
+  - Polsia: one founder and no employees; the founder says AI ran most of the fundraise, which closed at $30M and a $250M valuation (gtm-polsia); its revenue figures are disputed (skeptic-polsia, see company.test-demand-first).
+- then vs now: [inferred] Thiel's 2014 claim that building alone is even harder than in a big company is the one most directly contradicted by 2026 practice: one founder with AI agents now raises at a quarter-billion valuation. The other half of his point, that small size gives room to think, is what the new solo companies rely on. Whether solo companies last is not yet known.
+- choose when:
+  - if AI tools let you ship alone -> stay at founder size until you have a sale you can repeat; spend money on reaching customers, not on headcount. [inferred]
+  - if the market is still small -> keep the organisation small enough that a small win matters to it (innov p. 102).
+  - if more than one person shapes the product -> decide who owns its concepts (mmm.few-minds-own-the-concepts).
+- niche:
+  - Thiel's own warning against founding alone (zero p. 12), now the most contested line in the book. [inferred]
+  - Small size "affords space to think", more than nimbleness (zero p. 12).
+- caution: two cases, one with disputed numbers; YC's figures come from a recap quoting YC's CEO, not a YC publication.
+- evidence:
+  - "it’s hard to develop new things in big organizations, and it’s even harder to do it by yourself" [zero p. 12]
+  - "Match the Size of the Organization to the Size of the Market" [innov p. 102]
+  - "with founding team resources and 3 months of focus" [lobster-w26]
+  - "the AI ran most of the fundraise itself" [gtm-polsia]

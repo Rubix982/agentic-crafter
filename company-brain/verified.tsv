@@ -1,0 +1,14 @@
+# Written by agents/researcher/findings/cite-audit/company_audit.py on 2026-12-03: where each card's evidence quote
+# was found when checked against the cited source. The sources are not shipped; this record is.
+card	source	cited	result	checked
+company.test-demand-first	lean	p. 109	on page	2026-12-03
+company.test-demand-first	sprint	p. 63	on page	2026-12-03
+company.test-demand-first	lobster-w26	whole article	in the article	2026-12-03
+company.test-demand-first	skeptic-polsia	whole article	in the article	2026-12-03
+company.compete-or-avoid	zero	p. 25	on page	2026-12-03
+company.compete-or-avoid	innov	p. 117	on page	2026-12-03
+company.compete-or-avoid	wiki-anysphere	whole article	in the article	2026-12-03
+company.team-size-and-capital	zero	p. 12	on page	2026-12-03
+company.team-size-and-capital	innov	p. 102	on page	2026-12-03
+company.team-size-and-capital	lobster-w26	whole article	in the article	2026-12-03
+company.team-size-and-capital	gtm-polsia	whole article	in the article	2026-12-03

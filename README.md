@@ -87,10 +87,15 @@ It is built this way because of a check made first ([`experiments/coding-recall/
 cp -R agentic-crafter/coding-styles-brain ~/.claude/skills/coding-styles-brain
 ```
 
+## A third brain: company and product (started)
+
+[`company-brain/`](company-brain/) covers founder decisions for building a company proof of concept, often alone: how to test demand, whether to take on an incumbent, how small the team can stay. Each card sets classic books from the author's library (*The Lean Startup*, *Sprint*, *Zero to One*, *The Innovator's Dilemma*) against sourced cases of companies funded or sold in 2025–2026, and says where the old advice still holds and where it has broken. Every case carries a warning that funding is not evidence of success. The plan for further branches is in [`BRANCHES.md`](BRANCHES.md).
+
 ## Repository layout
 
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).
 - `coding-styles-brain/`: the second skill, on coding styles (`SKILL.md`, `lookup.py`, `cards/`).
+- `company-brain/`: the third skill, on founder decisions (`SKILL.md`, `lookup.py`, `cards/`).
 - [`experiments/`](experiments/): every test of the brain, with its question, result and ticket ([index](experiments/README.md)).
 - `agents/`: the records behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, and the citation audit (`agents/researcher/findings/cite-audit/`).
 - `CARD.md`, `threads.md`, `plan.md`, `CHANGELOG.md`: the working protocol. One question open at a time, with both outcomes written down before the work.

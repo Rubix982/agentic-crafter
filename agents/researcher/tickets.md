@@ -1031,3 +1031,36 @@ commit and push.
 - agents/shared/findings.md → [R-038]
 
 **Closed:** 2026-11-28
+
+---
+
+### R-039 · Company & product brain, batch 1: classic books against companies funded in 2026
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-03
+**Updated:** 2026-12-03
+
+**Description:**
+Live card in CARD.md. (1) experiments/company-recall/memory.md: claims from
+memory about The Lean Startup, Sprint, Zero to One, Crossing the Chasm and The
+Innovator's Dilemma, frozen by hash before reading. (2) Web research: companies
+that announced funding in 2026 with public detail on how they started; each case
+with date, round, amount and a source URL; saved copies local only. (3) Read
+the books' decision passages (local PDFs). (4) company-brain/cards/: cards per
+founder decision with the books' advice, 2026 cases that fit or break it, and
+checked quotes. State on every card that funding is not evidence of success.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/company-recall/memory.md, frozen.sha256 (19 claims; 17 supported, 2 partly)
+- agents/researcher/findings/web-sources/company/ (case sources, local only)
+- company-brain/ (SKILL.md, lookup.py, cards/core.md, verified.tsv); sources/ gitignored; skill installed
+- agents/researcher/findings/cite-audit/company_audit.py (11 of 11 quotes)
+- BRANCHES.md (brain map)
+- agents/shared/findings.md → [R-039]
+
+**Closed:** 2026-12-03

@@ -1,0 +1,23 @@
+# Brain map
+
+The long-range aim (the user, 2026-12-03): one person building a company proof of concept with a large brain behind them, callable from any part of the project. Brains are skills; branches are card files inside them. Built one branch at a time, each with the method that has worked: freeze Claude's recall, card only what it misses, check every quote, measure where possible.
+
+| Brain | Branch | Status | Sources (local library unless marked free) |
+|---|---|---|---|
+| Company & product | test demand; compete or avoid; team size and capital (3 cards) | built (R-039) | Lean Startup, Sprint, Zero to One, Crossing the Chasm; 2025–2026 funded companies (free, news) |
+| Company & product | what not to build; buy instead | proposed | Theory of Constraints, 80/20, Innovator's Dilemma |
+| Company & product | positioning and first customers | proposed | Crossing the Chasm, Zero to One, Innovator's Dilemma |
+| Company & product | deciding under uncertainty | proposed | Thinking Fast & Slow, Thinking in Systems, Great Mental Models |
+| System design | 20+ branches, 327 cards | built | see system-design-brain/ |
+| System design | networking and load balancing | proposed | Computer Networking (Kurose), HAProxy, NGINX |
+| System design | database depth | proposed | High Performance MySQL, SQL Cookbook, Fundamentals of Database Systems |
+| System design | cloud infrastructure for a small team | proposed | DevOps folder (AWS VPC, ECS/Fargate, EKS, Secrets Manager, Ansible, ...) |
+| Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |
+| Coding styles | testing | proposed | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper (free) |
+| Coding styles | legacy code and safe change; debugging | proposed | Working Effectively with Legacy Code, Debugging with GDB |
+| Delivery & operations | SRE, Accelerate, Release It!, MMM | built (in system design) | |
+| Delivery & operations | flow and bottlenecks; agile for one | proposed | Phoenix Project, Toyota Production System, Art of Agile Development |
+| Security & trust | BSRS, OWASP LLM | built (in system design) | |
+| Security & trust | web app checklist; auth, payments, secrets | proposed | OWASP ASVS and Cheat Sheets (free) |
+| AI applications | LLM, evals, platform, GPU serving, search ranking | built (in system design) | |
+| Access | router across brains; company decision profile (T-015); MCP server | proposed | — |

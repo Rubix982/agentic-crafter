@@ -83,3 +83,7 @@
 ## 2026-11-28 · Session close (second)
 
 - Coding-styles brain built (13 cards) and the change-cost benchmark with two pilots; resume points in plan.md.
+
+## 2026-12-03 · Session
+
+- [R-039] Company brain started: 3 cards setting Lean Startup, Sprint, Zero to One and Innovator's Dilemma against 2025–2026 cases (Lovable, Cursor, YC W26, Polsia); 11/11 quotes; recall 17/19 — findings [R-039]

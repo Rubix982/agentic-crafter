@@ -1140,3 +1140,17 @@ Sync task (three steps), Opus 5.5, plain (A), placebo (P), brain (B), 2 samples 
 - Implication: neither correctness nor bug-catching separates conditions on tasks where collaborators are injected. The user's concern (complex unit tests) needs harder test situations: patching a library the code calls directly, time and clocks, multi-step flows with partial failure.
 
 Confidence: high for the measurements; no inference about conditions.
+
+## [R-039] Finding: classic startup advice against companies funded in 2025–2026
+
+_Date: 2026-12-03_
+
+Five books from the user's library (The Lean Startup, Sprint, Zero to One, Crossing the Chasm, The Innovator's Dilemma) and sourced cases (Lovable, Cursor, Y Combinator Winter 2026, Polsia). Recall before reading: 17 of 19 claims supported, 2 partly, 0 invented ("competition is for losers" is Thiel's lecture line, not the book's).
+
+- Broken on two decisions: entering an incumbent's market (Cursor, against Zero to One) and founding alone (Polsia's solo, zero-employee $30M round, against Thiel's "even harder to do it by yourself").
+- Held, with a new form, on testing demand: Lovable's open-source tool came before its product; YC's Winter 2026 batch reports 70% of companies applying with zero revenue and 14 reaching $1M annualised revenue within about three months.
+- Unchanged: the warning about numbers that look like traction (Lean Startup's "success theater") fits the dispute over Polsia's run rate, which sceptics say mixes subscriptions with one-time and advertising revenue.
+- Niche points recall did not bring up: Ries's "if we do not know who the customer is, we do not know what quality is"; Sprint's pre-mortem for choosing what to test and Slack's human-faked bots for five customers; Thiel's two lies of market definition (intersection versus union).
+- Limits: cases are survivors chosen from public reporting; figures are self-reported; the then-versus-now readings are inferences and marked as such.
+
+Confidence: high for quotes; medium for the then-versus-now readings.

@@ -17,6 +17,49 @@
 
 ## Closed cards
 
+### Card 42 · Company & product, batch 1: classic advice against companies funded in 2026 (R-039) · 2026-12-03
+
+1. **WHERE WE ARE.** Two brains built (system design, coding styles); the
+   method (freeze recall, card the niche, check quotes) works. The user wants a
+   Company & product brain for building a company proof of concept alone, with
+   case studies of companies funded in 2026, because classic startup advice may
+   have moved.
+2. **WHAT WE ARE DOING.** Freeze Claude's recall of five local books (The
+   Lean Startup, Sprint, Zero to One, Crossing the Chasm, The Innovator's
+   Dilemma); collect sourced case notes on companies that raised money in
+   2026 (what they built first, how they found demand, team size, time to
+   revenue); then write cards that set each book's advice against the cases,
+   with checked quotes.
+3. **WHY.** It is not known whether founders funded in 2026 follow the
+   classic advice (small test first, narrow beachhead, avoid competition) or
+   break it, and on which decisions.
+4. **WHAT IS AFFECTED.** A new brain, company-brain/; BRANCHES.md; the router
+   idea.
+5. **CONCLUSION IF WE DO IT.**
+   - If the 2026 cases break the classic advice on at least two decisions (for
+     example building a complete product before testing demand, or entering a
+     crowded market head on), card those as "then versus now" with both sides.
+   - If they mostly fit it, say the advice has held, with the cases as current
+     examples.
+   Either way the cards state that funding is not evidence of success.
+6. **CONSEQUENCE OF NOT DOING IT.** A solo founder gets 1991 to 2014 advice
+   with no sign of where it has aged.
+
+**Result.** First branch fired: the 2026 cases break the classic advice on two
+decisions. Cursor entered a market GitHub Copilot already served and was
+bought for $60B (against Zero to One's advice to avoid competition), and a
+solo founder with no employees raised $30M at $250M (against Thiel's line
+that building alone is even harder than in a big organisation). On testing
+demand the advice held but its form moved: an open-source tool as the test
+(Lovable), paid revenue within three months (YC Winter 2026: 70% applied with
+zero revenue, 14 reached $1M annualised revenue). The vanity-metrics warning
+applies unchanged (Polsia's disputed run rate). Three cards, 11 of 11 quotes
+checked (6 book pages, 5 articles). Recall of the five books before reading:
+17 of 19 claims supported, 2 partly ("competition is for losers" is not in
+the book; Sprint's phrase differs), 0 invented. Skill at company-brain/.
+
+
+
 ### Card 41 · Mock-heavy pilot: sync task, plain vs placebo vs brain (E-033) · 2026-11-28
 
 1. **WHERE WE ARE.** The sync task and the tests-as-specification measure are

@@ -1,0 +1,25 @@
+---
+name: company-brain
+description: Look up founder decisions for building a company or product proof of concept (testing demand before building, whether to compete with an incumbent or find an empty space, how small the team can stay and what money is for), with what The Lean Startup, Sprint, Zero to One and The Innovator's Dilemma recommend, set against sourced cases of companies funded or sold in 2025–2026 (Lovable, Cursor, Y Combinator's Winter 2026 batch, Polsia) and whether each fits or breaks the classic advice. Use when planning a startup or a new product, deciding what to build first, how to test demand, how to position against competitors, or how to staff and fund an early company, and when someone asks whether classic startup advice still holds.
+---
+
+# Company brain
+
+Cards on founder decisions. Each card has: the decision and its **dial**; what each book says (**schools**), with PDF page; **2026 cases**, each dated and sourced and marked as fitting, breaking or changing the advice; a **then vs now** line; **choose when** conditions; **niche** points Claude did not bring up from memory (experiments/company-recall); a **caution**; and checked quotes.
+
+Three cards as of 2026-12-03.
+
+Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `page`), the same commands as the other brains.
+
+## Workflow
+
+1. Name the decision the founder faces and read the index.
+2. Give both sides: what the book says and what the 2026 cases did. Where they differ, say so; do not pick a winner by fame.
+3. **Funding is not evidence of success.** Say so whenever a case is used to argue for an approach. The cases are survivors that made the news, and most figures are self-reported.
+4. Lines marked [inferred] are the card writer's reading; say so if one decides the advice.
+5. The cases date quickly: give each case's date, and treat anything older than a year as history, not current practice.
+
+## Limits
+
+- Three decisions, four books, four cases. Cases are chosen from public reporting, not sampled.
+- Book quotes are checked at their PDF page; case quotes are checked in saved copies of the articles. Neither check makes a self-reported figure true.

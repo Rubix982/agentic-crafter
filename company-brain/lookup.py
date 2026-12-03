@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Company brain: founder decisions, with classic books set against companies funded in 2025-2026.
+
+  lookup.py index                   one line per card: id | dial | ask
+  lookup.py search TEXT...          top 10 cards for a decision (BM25)
+  lookup.py show ID [ID...]         the whole card, plus where each quote was checked
+  lookup.py page lean|sprint|zero|innov PAGE      the cited PDF page, if the book is on this machine
+  lookup.py page wiki-lovable|wiki-anysphere|lobster-w26|gtm-polsia|skeptic-polsia   a saved article
+
+Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv and the URL.
+Books are read from ~/code/books (or SD_BOOKS_DIR)."""
+import math, os, pathlib, re, subprocess, sys
+HERE = pathlib.Path(__file__).resolve().parent
+BOOKS_DIR = pathlib.Path(os.environ.get("SD_BOOKS_DIR", pathlib.Path.home() / "code" / "books"))
+SRC = HERE / "sources"
+PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick Ries.pdf", 0),
+       "sprint": (BOOKS_DIR / "Entrepreunership/Sprint, How To Solve Big Problems And Test New Ideas In Just Five Days - Jake Knapp.pdf", 0),
+       "zero": (BOOKS_DIR / "Finance & Enterpreunership/Zero To One - Peter Thiel, Blake Masters.pdf", 0),
+       "innov": (BOOKS_DIR / "Entrepreunership/The Innovators Dilemma, When New Technologies Cause Great Firms To Fail Management Of Innovation & Change Series - Clayton M. Christensen.pdf", 0)}
+TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster-w26", "gtm-polsia", "skeptic-polsia")}
+URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
+       "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
+       "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
+       "skeptic-polsia": "https://www.311institute.com/polsia-solo-founder-with-no-employees-raises-30m-at-250m-valuation/"}
+STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
+
+def cards():
+    out = {}
+    for f in sorted((HERE / "cards").glob("*.md")):
+        for block in re.split(r"\n### ", f.read_text())[1:]:
+            out[block.split("\n", 1)[0].strip()] = block
+    return out
+
+def field(b, name):
+    m = re.search(rf"^- {name}: (.+)$", b, re.M)
+    return m.group(1).strip() if m else ""
+
+def record():
+    f = HERE / "verified.tsv"
+    return [l.split("\t") for l in f.read_text().splitlines()[3:] if l] if f.exists() else []
+
+def main(a):
+    if len(a) < 2 or a[1] in ("-h", "--help"): print(__doc__); return
+    cmd, args, cs = a[1], a[2:], cards()
+    if cmd == "index":
+        for cid, b in cs.items(): print(f"{cid} | {field(b, 'dial')} | {field(b, 'ask')[:110]}")
+    elif cmd == "search":
+        words = [w for w in re.findall(r"[a-z][a-z'-]{2,}", " ".join(args).lower()) if w not in STOP]
+        low = {c: b.lower() for c, b in cs.items()}; n = len(low); avg = sum(map(len, low.values())) / n
+        df = {w: sum(w in t for t in low.values()) for w in set(words)}
+        sc = sorted((-sum(math.log(1 + (n - df[w] + .5) / (df[w] + .5)) * t.count(w) * 2.2 / (t.count(w) + 1.2 * (.25 + .75 * len(t) / avg))
+                         for w in words if w in t), c) for c, t in low.items())
+        for s, c in [x for x in sc if x[0] < 0][:10]: print(f"{c} | {field(cs[c], 'ask')[:110]}")
+    elif cmd == "show":
+        rec = record()
+        for cid in args:
+            b = cs.get(cid)
+            if not b: print(f"## {cid}: not found (run: lookup.py index)"); continue
+            print(f"## {b.rstrip()}")
+            for c, src, cited, res, date in rec:
+                if c == cid: print(f"checked: {src} {cited}: quote {res} ({date})")
+            print()
+    elif cmd == "page" and args:
+        src = args[0]
+        if src == "sicp-unused":
+            f = HERE / "sources" / "sicp.txt"
+            want = args[1] if len(args) > 1 else ""
+            if f.exists():
+                secs = re.split(r"\n(?=## )", f.read_text())
+                hits = [s for s in secs if re.match(r"##\s*" + re.escape(want) + r"\s", s)]
+                print("\n".join(hits[:1]) or f"no section {want}"); return
+            cited = f"§{want}"
+        elif src in TEXT:
+            words = [w.lower() for w in args[1:]]
+            if TEXT[src].exists():
+                secs = re.split(r"\n(?=## )", TEXT[src].read_text())
+                hits = [x for x in secs if all(w in x[:200].lower() for w in words)] if words else secs
+                print("\n".join(hits or ["no section matches"])); return
+            cited = 'section "' + " ".join(args[1:]) + '"' if words else "whole article"
+        else:
+            path, off = PDF[src]; page = int(args[1]); cited = f"p. {page}"
+            if path.exists():
+                p = page + off
+                print(subprocess.run(["pdftotext", "-layout", "-f", str(p), "-l", str(p), str(path), "-"], capture_output=True, text=True).stdout); return
+        print(f"--- {src} {cited} is not on this machine (sources are not shipped with the skill).")
+        if src in URL: print("source:", URL[src])
+        rows = [r for r in record() if r[1] == src and (r[2] == cited or src in TEXT)]
+        for c, s, p, res, date in rows: print(f"{c}: quote {res}, {p} (checked {date})")
+        if not rows: print("no recorded check for this location")
+    else:
+        print(__doc__)
+
+if __name__ == "__main__":
+    main(sys.argv)
