@@ -177,3 +177,11 @@ kept from going stale?
 **Opened:** 2026-11-28
 **Question:** The user reports Claude often struggles to write complex unit tests. Can the change-cost benchmark measure test quality (tests that break on a change that keeps behaviour, tests that miss a seeded bug), and would cards from local sources (Growing Object-Oriented Software, Working Effectively with Legacy Code, Clean Code ch. 9, Refactoring ch. 4) or Hughes's QuickCheck work improve it?
 **Answer:** Partly, [E-033]: with injected collaborators Opus's tests caught all 20 seeded bugs in 6 of 6 runs; avoidable brittleness was 5 to 10 whole-dict comparisons per run. Not yet tested: patching libraries, time, partial failure.
+
+### T-018 · Stemming and synonyms for search across brains
+
+**Status:** open
+**Parent:** T-013
+**Opened:** 2026-12-03
+**Question:** Would light stemming ("retry"/"retries", "isolated"/"isolation") and a small synonym list ("customer's data separate" -> tenant isolation) raise search recall on the system-design brain, measured on fresh questions written before the change (the E-034 questions were used for tuning)?
+**Answer:** —

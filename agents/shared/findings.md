@@ -1165,3 +1165,16 @@ _Date: 2026-12-03_
 - Two cards; 17 of 17 quotes on the company brain checked. Abridge was dropped because its sources could not be fetched.
 
 Confidence: high for quotes; medium for the inferences, which are marked.
+
+## [E-034] Finding: one entry point works for the small brains; the large brain needs its vocabulary
+
+_Date: 2026-12-03_
+
+crafter/ searches all three brains and ranks within each. Three mixed questions with expected cards fixed before running:
+
+- Coding styles and company: the expected card was in the top 5 for every question (style.errors 1st; company.test-demand-first 2nd; company.first-customers 3rd).
+- System design (327 cards): 0 of 3 expected cards found before, 1 of 3 after the one permitted retest (clause-by-clause search found llm.unbounded-consumption).
+- Diagnostic: rephrased in the cards' words ("retries", "isolation tenants"), the expected cards rank 3rd to 5th and 1st to 3rd. The misses come from vocabulary ("customer's data separate" against "tenant isolation") and word forms ("retry" against "retries"), not from the large brain drowning the small ones.
+- Consequence: crafter's SKILL.md tells the agent to rephrase into the system-design brain's terms or read its index; T-018 opened for stemming and synonyms, to be tested on fresh questions, since these three were used for tuning.
+
+Confidence: high for these three questions; three questions are not a recall estimate.

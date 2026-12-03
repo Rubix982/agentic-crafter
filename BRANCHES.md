@@ -20,4 +20,5 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Security & trust | BSRS, OWASP LLM | built (in system design) | |
 | Security & trust | web app checklist; auth, payments, secrets | proposed | OWASP ASVS and Cheat Sheets (free) |
 | AI applications | LLM, evals, platform, GPU serving, search ranking | built (in system design) | |
-| Access | router across brains; company decision profile (T-015); MCP server | proposed | — |
+| Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |
+| Access | company decision profile (T-015); MCP server | proposed | — |

@@ -96,6 +96,7 @@ cp -R agentic-crafter/coding-styles-brain ~/.claude/skills/coding-styles-brain
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).
 - `coding-styles-brain/`: the second skill, on coding styles (`SKILL.md`, `lookup.py`, `cards/`).
 - `company-brain/`: the third skill, on founder decisions (`SKILL.md`, `lookup.py`, `cards/`).
+- `crafter/`: one entry point that searches all brains at once and opens any card from the brain that owns it.
 - [`experiments/`](experiments/): every test of the brain, with its question, result and ticket ([index](experiments/README.md)).
 - `agents/`: the records behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, and the citation audit (`agents/researcher/findings/cite-audit/`).
 - `CARD.md`, `threads.md`, `plan.md`, `CHANGELOG.md`: the working protocol. One question open at a time, with both outcomes written down before the work.

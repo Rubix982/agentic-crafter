@@ -951,3 +951,30 @@ in parallel; record every measure per step; classify broken old tests by hand.
 - agents/shared/findings.md → [E-033]
 
 **Closed:** 2026-11-28
+
+---
+
+### E-034 · crafter/: one entry point that searches all brains
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-03
+**Updated:** 2026-12-03
+
+**Description:**
+Live card in CARD.md. crafter/lookup.py loads cards from system-design-brain,
+coding-styles-brain and company-brain through their own lookup modules;
+`brains` lists them with counts; `search TEXT` ranks with BM25 within each brain
+and prints the top 5 per brain; `show ID` delegates to the owning brain's lookup
+(so checked-quote lines appear). SKILL.md says when to use it. Test with the
+three questions and expected cards fixed in Card 44 before running.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- crafter/ (SKILL.md, lookup.py: brains, search with per-brain ranking and clause search, show delegated to the owning brain); installed at ~/.claude/skills/crafter
+- agents/shared/findings.md → [E-034]; threads.md → T-018
+
+**Closed:** 2026-12-03

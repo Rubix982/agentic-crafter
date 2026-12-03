@@ -17,6 +17,51 @@
 
 ## Closed cards
 
+### Card 44 · One entry point across the three brains (E-034) · 2026-12-03
+
+1. **WHERE WE ARE.** Three brains: system design (327 cards), coding styles
+   (13), company (5). Each has its own lookup; nothing searches them together.
+   The user's aim is a brain "like an API" callable from any part of a project.
+2. **WHAT WE ARE DOING.** Build crafter/, a skill whose lookup searches every
+   brain's cards at once and reports the top cards per brain, and delegates
+   `show` to the owning brain; test it on three mixed questions with the
+   expected cards written here first.
+3. **WHY.** It is not known whether one ranked search across brains of very
+   different sizes surfaces the right card from each brain, or whether the
+   327-card brain drowns the small ones.
+4. **WHAT IS AFFECTED.** A new skill; README; BRANCHES.md.
+5. **CONCLUSION IF WE DO IT.** Expected cards (any one per brain counts):
+   Q1 "solo founder building an AI app builder: validate demand, keep each
+   customer's data separate, control model costs" -> company.test-demand-first;
+   saas.isolation-not-auth or saas.silo-pool-bridge; llm.unbounded-consumption
+   or gpu.count-tokens-not-requests.
+   Q2 "make this payment retry code more functional and testable with mocks"
+   -> style.errors or style.effects-at-the-edges; sre.retry-behavior or
+   ddia.retry-twice.
+   Q3 "find first enterprise customers for a legal AI tool and keep client data
+   isolated" -> company.first-customers; saas.isolation-not-auth or
+   llm.retrieval-permissions.
+   - If every expected brain has an expected card in its top 5 for all three
+     questions: ship it.
+   - If not: rank within each brain separately (top 5 each) and retest once.
+6. **CONSEQUENCE OF NOT DOING IT.** The user must know which brain to ask,
+   which defeats one brain callable from anywhere.
+
+**Result.** Second branch, and it did not recover. Ranking within each brain
+was already the design. The small brains passed: the expected company and
+coding cards were in the top 5 for all three questions. The system-design
+brain missed its expected cards in all three before the one permitted retest
+(clause-by-clause search) and in two of three after it (Q1 found
+llm.unbounded-consumption; the isolation and retry cards stayed out). A
+diagnostic, not a further retest, showed the cause is vocabulary and word
+form: phrased as "retries" and "isolation tenants", the expected cards rank
+3rd to 5th and 1st to 3rd. Shipped with the limit written into SKILL.md
+(rephrase into the brain's terms, or read its index); stemming and synonyms
+opened as T-018. The retest also used the test questions, so they are no
+longer a clean test.
+
+
+
 ### Card 43 · Company brain, batch 2: first customers and distribution (R-040) · 2026-12-03
 
 1. **WHERE WE ARE.** Three company cards (R-039): the 2026 cases broke the
