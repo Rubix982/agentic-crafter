@@ -87,3 +87,4 @@
 ## 2026-12-03 · Session
 
 - [R-039] Company brain started: 3 cards setting Lean Startup, Sprint, Zero to One and Innovator's Dilemma against 2025–2026 cases (Lovable, Cursor, YC W26, Polsia); 11/11 quotes; recall 17/19 — findings [R-039]
+- [R-040] Company brain batch 2: first customers (Harvey) and distribution (Lovable, Harvey, Polsia), classic advice held; 17/17 quotes — findings [R-040]

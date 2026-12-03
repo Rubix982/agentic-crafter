@@ -1064,3 +1064,30 @@ checked quotes. State on every card that funding is not evidence of success.
 - agents/shared/findings.md → [R-039]
 
 **Closed:** 2026-12-03
+
+---
+
+### R-040 · Company brain, batch 2: first customers (beachhead) and distribution
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-03
+**Updated:** 2026-12-03
+
+**Description:**
+Live card in CARD.md. Read Crossing the Chasm (beachhead, whole product,
+bowling pin), Zero to One (distribution, small market), The Lean Startup
+(engines of growth). Find 2025–2026 funded companies with public, sourced
+accounts of their first customers and how they spread; save copies locally.
+Write two cards; extend company_audit.py and lookup.py sources; verify; install.
+Recall claims already frozen in experiments/company-recall/memory.md.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/market.md (company.first-customers, company.distribution); sources added to company_audit.py and lookup.py; verified.tsv (17 quotes); SKILL.md updated; skill reinstalled
+- agents/shared/findings.md → [R-040]
+
+**Closed:** 2026-12-03

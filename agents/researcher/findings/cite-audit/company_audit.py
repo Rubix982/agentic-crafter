@@ -11,9 +11,12 @@ CO = ROOT / "agents/researcher/findings/web-sources/company"
 PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Ries.pdf", 0),
        "sprint": (BOOKS / "Entrepreunership/Sprint, How To Solve Big Problems And Test New Ideas In Just Five Days - Jake Knapp.pdf", 0),
        "zero": (BOOKS / "Finance & Enterpreunership/Zero To One - Peter Thiel, Blake Masters.pdf", 0),
+       "chasm": (BOOKS / "Entrepreunership/Crossing The Chasm, Marketing & Selling High-Tech Products To Mainstream Customers - Geoffery A. Moore.pdf", 0),
        "innov": (BOOKS / "Entrepreunership/The Innovators Dilemma, When New Technologies Cause Great Firms To Fail Management Of Innovation & Change Series - Clayton M. Christensen.pdf", 0)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
-                               "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt"}.items()}
+                               "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
+                               "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",
+                               "businesscloud-lovable": "businesscloud-lovable.txt"}.items()}
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

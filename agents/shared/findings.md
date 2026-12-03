@@ -1154,3 +1154,14 @@ Five books from the user's library (The Lean Startup, Sprint, Zero to One, Cross
 - Limits: cases are survivors chosen from public reporting; figures are self-reported; the then-versus-now readings are inferences and marked as such.
 
 Confidence: high for quotes; medium for the then-versus-now readings.
+
+## [R-040] Finding: first customers and distribution, the classic advice held
+
+_Date: 2026-12-03_
+
+- First customers: Harvey (legal AI) matches Crossing the Chasm's beachhead closely: one elite segment, a famous first reference (Allen & Overy's trial, 3,500 lawyers, announced February 2023), and people from the profession on its product and sales teams; $190M annual recurring revenue by January 2026, raises at $11B (March) and $15.5B (September 2026).
+- Distribution: each case has one deliberate main channel, as Zero to One advises ("poor sales rather than bad product is the most common cause of failure"). For tools whose output is public, the product carries the channel (Lovable: "The growth of Lovable hinged on word of mouth"); Harvey sells through former Big Law attorneys and added consumer-style brand marketing in 2026.
+- Niche book points: pragmatists "want to see well-established references" (Crossing the Chasm); "if you think your initial market might be too big, it almost certainly is" and PayPal's $10 sign-up and referral payments (Zero to One).
+- Two cards; 17 of 17 quotes on the company brain checked. Abridge was dropped because its sources could not be fetched.
+
+Confidence: high for quotes; medium for the inferences, which are marked.

@@ -17,6 +17,41 @@
 
 ## Closed cards
 
+### Card 43 · Company brain, batch 2: first customers and distribution (R-040) · 2026-12-03
+
+1. **WHERE WE ARE.** Three company cards (R-039): the 2026 cases broke the
+   classic advice on competing with incumbents and on founding alone, and
+   changed the form of testing demand. The user is away and asked for the
+   plan to continue.
+2. **WHAT WE ARE DOING.** Card two more founder decisions: which customers to
+   win first (Crossing the Chasm's beachhead, Zero to One's small market) and
+   how the product reaches people (Zero to One on distribution, The Lean
+   Startup's engines of growth), each against sourced cases of companies
+   funded in 2025–2026.
+3. **WHY.** It is not known whether 2026 companies still start with one narrow
+   segment and plan distribution, or go broad and rely on the product to
+   spread.
+4. **WHAT IS AFFECTED.** company-brain/cards; company_audit.py sources.
+5. **CONCLUSION IF WE DO IT.**
+   - If the cases show a narrow first segment and deliberate distribution, the
+     classic advice held; card it with the cases as current examples.
+   - If they show broad launches that spread by themselves, card that as a
+     break, with the survivorship warning.
+6. **CONSEQUENCE OF NOT DOING IT.** The company brain stops before the two
+   decisions that follow a first test of demand.
+
+**Result.** First branch fired: the classic advice held on both decisions.
+Harvey followed the beachhead playbook closely (one elite segment, a trial at
+Allen & Overy with 3,500 lawyers, Big Law attorneys hired into product and
+sales) and raised at $11B and $15.5B in 2026. Every distribution case has one
+deliberate main channel, as Thiel advises; what moved is that for tools whose
+output is public, the product itself carries the channel (Lovable's co-founder:
+"The growth of Lovable hinged on word of mouth"). Two cards; 17 of 17 quotes on
+the five company cards checked. Abridge was dropped: its sources could not be
+fetched.
+
+
+
 ### Card 42 · Company & product, batch 1: classic advice against companies funded in 2026 (R-039) · 2026-12-03
 
 1. **WHERE WE ARE.** Two brains built (system design, coding styles); the
