@@ -111,7 +111,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: naming | descriptive or concise names (1 card, coding-styles brain) | built (R-069) | Clean Code ch. 2; Pike 1989 |
 | Coding: concurrency | shared memory with locks or messages (1 card) | built (R-078) | SICP §3.4; Effective Go; Armstrong 2003 |
 | Coding: types | static or dynamic types (1 card) | built (R-081) | Cardelli 2004; Gao, Bird & Barr ICSE 2017; Hickey 2017 talk transcript |
-| Coding: inheritance | inheritance or composition (1 card) | built (R-087) | Refactoring; Effective Go |
+| Coding: inheritance | inheritance or composition; Liskov substitution (1 card) | built (R-087, R-177) | Refactoring; Effective Go; Clean Architecture ch. 9 |
 | Coding: fail fast | fail fast or program defensively (1 card) | built (R-090) | The Pragmatic Programmer; Armstrong 2003 |
 | Coding: dependencies | pass them in or reach for them (1 card) | built (R-097) | Clean Code ch. 11; GOOS; WELC |
 | Coding: code review | when to approve, how big, how fast (1 card) | built (R-098) | Google Engineering Practices (free) |
