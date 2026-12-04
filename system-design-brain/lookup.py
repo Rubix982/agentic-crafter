@@ -157,6 +157,9 @@ WEB = {
     "docker-owasp": ("docker-owasp.txt", None),  # OWASP Docker Security Cheat Sheet (markdown) (R-107)
     "thirdjs-owasp": ("thirdjs-owasp.txt", None),  # OWASP Third Party JavaScript Management Cheat Sheet (markdown) (R-108)
     "jwt-rfc8725": ("jwt-rfc8725.txt", None),  # IETF RFC 8725, JSON Web Token Best Current Practices (R-109)
+    "graphql-owasp": ("graphql-owasp.txt", None),  # OWASP GraphQL Cheat Sheet (markdown) (R-111)
+    "graphql-org": ("graphql-org-security.txt", None),  # graphql.org, Learn: Security (MDX source) (R-111)
+    "graphql-detectify": ("graphql-detectify.txt", None),  # Detectify Labs, Bottarini, New Relic GraphQL licence key (14 March 2018) (R-111)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

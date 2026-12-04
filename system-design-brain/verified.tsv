@@ -407,3 +407,4 @@ websec.open-redirects	redirect-owasp	section "Preventing Unvalidated Redirects a
 websec.error-responses	errors-owasp	section "Objective"	in the cited section	2026-12-04
 websec.third-party-scripts	thirdjs-owasp	section "Major risks"	in the cited section	2026-12-04
 websec.jwt-verification	jwt-rfc8725	section "3.1."	in the cited section	2026-12-04
+websec.graphql-limits	graphql-owasp	section "Best Practices and Recommendations"	in the cited section	2026-12-04

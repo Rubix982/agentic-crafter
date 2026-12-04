@@ -1868,3 +1868,14 @@ One card appended to coding-styles-brain/cards/simplicity.md; 2 of 2 evidence qu
 - The Pragmatic Programmer: tip 45 estimate the order (p. 181); tip 46 test your estimates in production with real data, profilers (p. 182); best isn't always best; "be wary of premature optimization" (p. 182).
 - Coding-styles description shortened (writers list) to stay under 1,400 characters; full list moved to the body.
 Confidence: high.
+
+## [R-111] Finding: GraphQL query limits and field-level access
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 407 rows). Recall frozen first (experiments/security-recall/memory-13.md): 8 of 10 supported by the OWASP sheet, 9 of 10 once graphql.org's security page is added (trusted documents, GQ9). GQ10 (CSRF through mutations sent as GET) is in neither source: unsupported here, not refuted.
+- OWASP GraphQL Cheat Sheet: request counts miss expensive queries and many operations per request; depth and amount limits; pagination; timeouts per query and resolver; cost analysis (with Apollo's "try to crash staging first"); batching enables brute force and enumeration in one network call; authorisation on edges and nodes, node/nodes fields reach any object by ID; introspection, GraphiQL, field suggestions and stack traces off in production.
+- graphql.org "Learn: Security": trusted documents (allowlisted operations by ID) for first-party clients only; separate smaller limit on nested lists; breadth limits on aliases and top-level fields; cost deducted from a per-client budget; disabling introspection is not sufficient alone.
+- Story: New Relic (Bottarini, Detectify Labs, 14 March 2018): a restricted user added licenseKey inside currentAccount and got the admin-only licence key; patched to return null.
+Confidence: high.
+

@@ -17,6 +17,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc errors-owasp: OWASP Error Handling Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-106).
 - doc thirdjs-owasp: OWASP Third Party JavaScript Management Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-108).
 - doc jwt-rfc8725: IETF RFC 8725, "JSON Web Token Best Current Practices" (BCP 225, February 2020), plain text with section numbers turned into "## " headings for the audit (added R-109).
+- doc graphql-owasp: OWASP GraphQL Cheat Sheet (markdown, cited by "## " section); doc graphql-org: graphql.org, "Learn: Security" (MDX source from the graphql.github.io repository); doc graphql-detectify: Jon Bottarini, "GraphQL abuse: Bypass account level permissions through parameter smuggling", Detectify Labs (14 March 2018); fetched 2026-12-04 (added R-111).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -344,3 +345,21 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The RFC's own record of the attacks that led to it, including CVE-2015-9235, where an RS256 token re-labelled HS256 was checked using the RSA public key as the shared secret (jwt-rfc8725, "2.1.").
 - source: IETF RFC 8725, "JSON Web Token Best Current Practices", section "3.1." (also 2.1, 2.2, 3.5, 3.8–3.12) [doc jwt-rfc8725]
 - evidence: "Libraries MUST enable the caller to specify a supported set of algorithms and MUST NOT use any other algorithms when performing cryptographic operations."
+
+### websec.graphql-limits
+- phase: security
+- ask: If the API is GraphQL, what limits how much work one request can ask for (nesting depth, list sizes, aliases, operations per batch, total cost); where is access checked (every field and object, including lookups by ID); and, when only your own apps call it, is the schema closed to strangers?
+- drives: A maximum depth, with a smaller limit on nested lists; pagination with a capped page size on every list field; limits on aliases, top-level fields and operations per batch; weights per field and a per-client cost budget rather than a count of HTTP requests; timeouts per query and per resolver; authorisation in resolvers on both edges and nodes; introspection, GraphiQL, field suggestions and detailed errors off in production; trusted documents when only your own clients call the API.
+- branches:
+  - if rate limits count HTTP requests -> one request can hold many operations or ask for thousands of objects, so the count does not measure load; add limits in the business logic layer together with cost and batching limits (graphql-owasp; graphql-org).
+  - if a list field has no maximum -> a caller can ask for `posts(first: 99999999)`; paginate every list field and cap the page size (graphql-owasp; graphql-org).
+  - if types point at each other (album -> songs -> album) -> a query can nest as deep as the caller likes; set a maximum depth, and a smaller separate limit on nested lists, because nesting lists multiplies the data returned (graphql-owasp; graphql-org).
+  - if one request can repeat a field under aliases or batch many operations -> an attacker can try many passwords or one-time codes, or list every user, in one network call that proxies, WAFs and rate limiters count once; cap aliases and batch size, and refuse batching on sensitive objects such as logins and code checks (graphql-owasp; graphql-org).
+  - if some fields are expensive -> weight fields, reject queries above a maximum cost and deduct each query's cost from the client's budget; the sheet quotes Apollo's advice to first try to crash or slow staging with a nasty query to see whether you need this (graphql-owasp; graphql-org).
+  - if only your own apps call the API -> use trusted documents: operations are registered at build time and the server runs only known document IDs; this cannot work for a public API, whose third-party operations are not known in advance (graphql-org).
+  - if introspection is turned off -> the schema is still partly visible: field suggestions ("Did you mean ...") and guessed field names reveal it; turn off suggestions and detailed errors too, and rely on authorisation and trusted documents rather than hiding the schema (graphql-owasp; graphql-org).
+  - if access is checked on the endpoint or the root query only -> check it in resolvers, on edges and on nodes; a schema with `node` or `nodes` fields can fetch any object by ID, whether or not that was intended (graphql-owasp).
+- skip when: [inferred] The API is not GraphQL. For a GraphQL API used only by your own apps, trusted documents cover most of the demand limits at once; authorisation per field is never skipped.
+- story: New Relic, 2018: a restricted user, who could not see the account's licence key in the app, added the `licenseKey` field inside `currentAccount` in a GraphQL query and got the key back, because the server did not check whether the caller was an admin; New Relic patched it to return null (graphql-detectify).
+- source: OWASP GraphQL Cheat Sheet, section "Best Practices and Recommendations" (also "Common Attacks") [doc graphql-owasp]
+- evidence: "HTTP request counts alone do not account for expensive queries or multiple operations in one request."

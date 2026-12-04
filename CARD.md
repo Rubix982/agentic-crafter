@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 119 · System-design brain, GraphQL APIs: query cost and field-level access (R-111) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (406 cards) has rate limiting by request
+   count (sdi.rate-limit-algorithm) and per-object authorisation
+   (websec.object-ids-not-access) but nothing on GraphQL, where one request
+   can ask for an unbounded amount of work.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's GraphQL Cheat Sheet
+   (fetched after this card), quotes checked by audit.py. Recall frozen
+   first (experiments/security-recall/memory-13.md).
+3. **WHY.** GraphQL is a common choice for a solo founder's first API and
+   generated servers ship with introspection on and no depth or cost limits;
+   it is not known which of the sheet's rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the limits a GraphQL server needs; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs made with the brain that pick
+   GraphQL get request-count rate limits that one nested query walks past.
+
+   **Result.** Recall 8 of 10 against the OWASP sheet, 9 of 10 with
+   graphql.org's security page; the CSRF point is in neither source. One
+   card centred on demand limits and field-level access; 407 in the brain.
+
 ### Card 118 · Coding-styles brain, optimise up front or measure first (R-110) · 2026-12-04
 
 Process note: Pike's five rules were displayed while checking the source

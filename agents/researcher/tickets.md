@@ -3013,3 +3013,33 @@ test therefore covers only The Pragmatic Programmer's section.
 - agents/shared/findings.md → [R-110]
 
 **Closed:** 2026-12-04
+
+### R-111 · System-design brain: GraphQL APIs, query cost and field-level access
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 119). Freeze recall in
+experiments/security-recall/memory-13.md (sha256 appended to frozen.sha256)
+before fetching. Fetch OWASP "GraphQL Cheat Sheet" (cheatsheetseries,
+markdown from the OWASP/CheatSheetSeries repository) into
+system-design-brain/sources/ (gitignored), register WEB key graphql-owasp
+in lookup.py and a row in source-urls.tsv. Append one card
+(websec.graphql-limits) to cards/websec.md; audit; SKILL.md (asserted edit
+within 1,400; body "Sources covered"); BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.graphql-limits appended; sources in the file header); lookup.py WEB keys graphql-owasp, graphql-org, graphql-detectify; source-urls.tsv rows; sources/ (gitignored); verified.tsv (407 rows); SKILL.md description (asserted, within 1,400), index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-13.md (frozen, frozen.sha256): 9 of 10 supported across the two sources
+- agents/shared/findings.md → [R-111]
+
+**Closed:** 2026-12-04
+

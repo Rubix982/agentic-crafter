@@ -60,6 +60,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Error responses | no internals in errors; global handler (1 card, in websec.md) | built (R-106) | OWASP cheat sheet (free) |
 | Third-party scripts | vendor compromise, SRI, iframes, data layer (1 card, in websec.md) | built (R-108) | OWASP cheat sheet (free) |
 | JWT verification | algorithms, audience, typing, key entropy, kid/jku (1 card, in websec.md) | built (R-109) | IETF RFC 8725 (free) |
+| GraphQL APIs | depth, list sizes, aliases and batching, cost budgets, trusted documents, field-level access (1 card, in websec.md) | built (R-111) | OWASP cheat sheet; graphql.org (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |
