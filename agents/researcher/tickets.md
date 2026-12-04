@@ -3043,3 +3043,32 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-112 · Coding-styles brain: debugging, patch the symptom or find the cause
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 120). Freeze recall in
+experiments/coding-recall/memory-debug.md (frozen-debug.sha256) before
+opening any page. Then find and read The Pragmatic Programmer "Debugging"
+(key pragprog, offset 25) and Pressman and Maxim, Software Engineering: A
+Practitioner's Approach (8th ed., 2014), debugging section (new PDF key
+pressman in coding lookup.py and style_audit.py; offset measured from a
+printed page). Append style.debugging to coding-styles-brain/cards/testing.md;
+audit; SKILL.md (asserted description edit within 1,400; body "Sources
+covered"); BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.debugging appended; sources in the file header); lookup.py and style_audit.py PDF key pressman (offset 31); verified.tsv (84 quotes); SKILL.md description (asserted, within 1,400), stale card count corrected, "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-debug.md (frozen, frozen-debug.sha256): 13 of 13 supported
+- agents/shared/findings.md → [R-112]
+
+**Closed:** 2026-12-04
+

@@ -25,7 +25,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | System design | requirements, part 2: story splitting, story maps | proposed | needs the later chapters of Podeswa or Patton's User Story Mapping |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |
 | Coding styles | testing: test first; mocks or real; changing untested code; examples or properties (4 cards) | built (R-044) | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper, Fowler's Mocks Aren't Stubs (free) |
-| Coding styles | legacy code and safe change; debugging | proposed | Working Effectively with Legacy Code, Debugging with GDB |
+| Coding styles | legacy code and safe change (built as style.changing-untested-code); debugging (built, R-112) | built | Working Effectively with Legacy Code, Debugging with GDB |
 | Delivery & operations | SRE, Accelerate, Release It!, MMM | built (in system design) | |
 | Delivery & operations | flow: overproduction; stop and ask why; unplanned work; queues at busy people; done done (5 cards, in system design) | built (R-047) | Toyota Production System, The Phoenix Project, The Art of Agile Development 1st ed. |
 | Security & trust | BSRS, OWASP LLM | built (in system design) | |
@@ -79,6 +79,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: dependencies | pass them in or reach for them (1 card) | built (R-097) | Clean Code ch. 11; GOOS; WELC |
 | Coding: code review | when to approve, how big, how fast (1 card) | built (R-098) | Google Engineering Practices (free) |
 | Coding: measure first | optimise up front or measure first (1 card) | built (R-110) | Pike 1989; The Pragmatic Programmer |
+| Coding: debugging | reproduce, strategies (brute force, backtracking, cause elimination), checks after the fix (1 card) | built (R-112) | The Pragmatic Programmer; Pressman & Maxim |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |

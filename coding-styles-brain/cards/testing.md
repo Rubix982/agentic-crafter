@@ -6,6 +6,8 @@ Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.
 - welc: Michael Feathers, *Working Effectively with Legacy Code* (2004), printed pages.
 - quickcheck: Koen Claessen & John Hughes, "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs", ICFP 2000, https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf.
 - fowlermocks: Martin Fowler, "Mocks Aren't Stubs" (2 January 2007), https://martinfowler.com/articles/mocksArentStubs.html.
+- pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999), "Debugging", printed pages.
+- pressman: Roger S. Pressman & Bruce R. Maxim, *Software Engineering: A Practitioner's Approach*, 8th ed. (2014), section 22.9 "The Art of Debugging", printed pages.
 
 Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
 
@@ -170,3 +172,32 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - "there is no such thing as “perfect” code—there is only better code" [review section "The Standard of Code Review"]
   - "100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large" [review section "Small CLs"]
   - "One business day is the maximum time it should take to respond to a code review request" [review section "Speed of Code Reviews"]
+
+### style.debugging
+- dial: patch where it fails ↔ reproduce, find the cause, then fix
+- ask: Before changing code to fix a bug, can the bug be reproduced with a single command, has its cause been found (not only the place the error shows), and does the fix come with a test that would have caught it?
+- schools:
+  - The Pragmatic Programmer (pp. 91–93): tip 24, "Fix the Problem, Not the Blame"; tip 25, "Don't Panic": step back and think about what could cause the symptoms; resist fixing only the symptoms, because the fault may be several steps away from what you see; start from code that compiles without warnings; get accurate data, if need be by watching the user who reported the bug; make the bug reproducible with a single command.
+  - The Pragmatic Programmer (pp. 93–97): look at the data; use tracing where time matters (concurrent, real-time and event-based code), since a debugger shows only the present state; rubber ducking; tip 26, "'select' Isn't Broken": the bug is far more likely in your code than in the OS, compiler or a library, and if you changed only one thing and the system stopped working, that thing is probably responsible; binary search when there is no obvious place to start; tip 27, "Don't Assume It—Prove It", in this context and with this data.
+  - The Pragmatic Programmer (pp. 97–98): after a surprising bug, ask why it was not caught earlier and change the tests so it would be; look for the same bug elsewhere; if someone's wrong assumption caused it, discuss it with the whole team.
+  - Pressman and Maxim (pp. 488–491): debugging is not testing; it starts when a test fails and matches a symptom to its cause. Symptom and cause may be far apart (worse in tightly coupled code), the symptom may vanish when another error is fixed, and it may be intermittent or depend on timing. Three strategies: brute force (memory dumps, traces, output statements; the most common and least efficient), backtracking (read back from the symptom; workable in small programs) and cause elimination (a hypothesis tested against the data, or a list of possible causes ruled out one by one; binary partitioning).
+  - Pressman and Maxim (pp. 490–493): pressure leads developers to fix one error and introduce two more; set a time limit, say two hours, then get help. Before correcting, ask Van Vleck's three questions: is the cause repeated elsewhere, what next bug might this fix introduce, and what would have prevented it?
+- tune:
+  - more systematic -> write the reproduction first (a failing test is a single command), then test one hypothesis at a time (pragprog p. 93; pressman p. 491).
+  - faster to the cause -> binary search: check for the symptom at two distant points and then in the middle (pragprog p. 97); [inferred] `git bisect` does the same over commits when the bug is a regression.
+  - less brute force -> replace a flood of print statements with a hypothesis; keep tracing for timing and event-driven bugs (pressman p. 491; pragprog p. 94).
+  - with AI-generated fixes -> [inferred] ask for the reproduction and the named cause before the patch; a fix that only guards the crash site (a null check, a broad try/except, a retry) is the symptom fix both books warn against.
+- choose when:
+  - if the bug appeared after one change -> look at that change first, however unlikely it seems (pragprog p. 96).
+  - if you are sure a routine works -> prove it with this data and these boundary conditions; surprise means one of your assumptions is wrong (pragprog p. 97).
+  - if the program is small -> backtracking from the symptom is fine; in a large one the backward paths multiply, so eliminate causes instead (pressman p. 491).
+  - if you have been stuck for hours -> explain it to someone, or get help once the time limit is up (pragprog p. 95; pressman pp. 490, 492).
+  - if the fix touches tightly coupled code -> ask what next bug it may introduce before making it (pressman pp. 492–493).
+- niche:
+  - The brush-stroke story: a crash that happened only when a stroke went from the upper right to the lower left, missed because the programmer had tested only the other direction (pragprog p. 92).
+  - "Corrupt variables? Check their neighbourhood": the memory around a corrupted value can show what overwrote it (pragprog p. 95).
+  - Pressman's dialogue: an engineer stuck on a bug for about five hours, a colleague spotting it in about thirty seconds once it is explained (pressman p. 490).
+- evidence:
+  - "Resist the urge to fix just the symptoms you see" [pragprog p. 91]
+  - "Backtracking is a fairly common debugging approach that can be used successfully in small programs." [pressman p. 491]
+  - "Is the cause of the bug reproduced in another part of the program?" [pressman p. 492]

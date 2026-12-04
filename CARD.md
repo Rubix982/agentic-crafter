@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 120 · Coding-styles brain, debugging: patch the symptom or find the cause (R-112) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (26 cards) covers testing,
+   changing untested code and code review, but has no card on finding the
+   cause of a bug.
+2. **WHAT WE ARE DOING.** Write one card (style.debugging) from The Pragmatic
+   Programmer's "Debugging" section and Pressman's debugging strategies
+   (both in the user's library), quotes checked by style_audit.py. Recall
+   frozen first (experiments/coding-recall/memory-debug.md).
+3. **WHY.** Asked to fix a bug, a model tends to patch where the error shows
+   rather than reproduce it and find its cause; it is not known which of the
+   books' debugging rules Claude attributes correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, lookup.py,
+   verified.tsv, SKILL.md); style_audit.py (a pressman PDF key); BRANCHES.md;
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   choosing a strategy; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain has nothing to say when the
+   user's request is "this is broken, fix it", the most common coding request.
+
+   **Result.** Recall 13 of 13 (9 of 9 Pragmatic Programmer, 4 of 4
+   Pressman); the card centres on choosing a strategy and on the checks
+   after a fix. 27 cards in the coding-styles brain.
+
 ### Card 119 · System-design brain, GraphQL APIs: query cost and field-level access (R-111) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (406 cards) has rate limiting by request

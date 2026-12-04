@@ -19,7 +19,8 @@ PDF = {"cleancode": (BOOKS_DIR / "Software Engineering/Clean Code - Robert C Mar
        "hughes": (SRC / "hughes-whyfp.pdf", 0), "tarpit": (SRC / "tarpit.pdf", 0),
        "goos": (BOOKS_DIR / "Growing Object Oriented Software Guided by Tests.pdf", 25),
        "welc": (BOOKS_DIR / "Software Engineering/Working Effectively With Legacy Code.pdf", 23),
-       "pragprog": (BOOKS_DIR / "Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25)}
+       "pragprog": (BOOKS_DIR / "Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25),
+       "pressman": (BOOKS_DIR / "Software Engineering/Roger S. Pressman_ Bruce R. Maxin - Software Engineering_ A Practitioner’s Approach-McGraw-Hill Education (2014).pdf", 31)}
 TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-effective-ml.txt",
         "wlaschin": SRC / "wlaschin-against-rop.txt", "seemann": SRC / "seemann-impureim.txt",
         "hickey": SRC / "hickey-simple-made-easy.txt", "metz": SRC / "metz-wrong-abstraction.txt", "fowler": SRC / "fowler-yagni.txt",

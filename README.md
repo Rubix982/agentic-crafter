@@ -99,6 +99,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding dependencies 1 | Clean Code ch. 11 "Systems"; Growing Object-Oriented Software (context independence); Working Effectively with Legacy Code (singletons) |
 | coding review 1 | Google Engineering Practices, code review guide |
 | coding measure first 1 | Pike, "Notes on Programming in C" (Complexity); The Pragmatic Programmer, "Algorithm Speed" |
+| coding debugging 1 | The Pragmatic Programmer, "Debugging" (pp. 91–98); Pressman & Maxim, section 22.9 "The Art of Debugging" (pp. 488–493) |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |

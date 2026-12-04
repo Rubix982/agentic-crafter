@@ -1879,3 +1879,14 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - Story: New Relic (Bottarini, Detectify Labs, 14 March 2018): a restricted user added licenseKey inside currentAccount and got the admin-only licence key; patched to return null.
 Confidence: high.
 
+## [R-112] Finding: debugging, patch the symptom or find the cause
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quotes verified (coding verified.tsv, 84 quotes). Recall frozen first (experiments/coding-recall/memory-debug.md): 13 of 13 supported (9 of 9 for The Pragmatic Programmer, 4 of 4 for Pressman & Maxim).
+- The Pragmatic Programmer (pp. 91–98): tips 24–27; resist fixing symptoms; compile without warnings first; reproduce with a single command; visualise data; tracing for timing and event-driven bugs; rubber ducking; the change you made is the likely cause; binary search; after the fix, amend tests and look for the same bug elsewhere.
+- Pressman & Maxim (pp. 488–493): debugging is not testing; eight reasons symptom and cause are hard to match; brute force, backtracking, cause elimination (after Myers 1979); a two-hour limit before getting help; Van Vleck's three questions before correcting.
+- New PDF key pressman (offset 31, measured on printed 488 = PDF 519). A first evidence quote failed only because "efficient" is printed with an ffi ligature that norm() cannot match; replaced with another sentence from the same page.
+- Fixed a stale line in coding-styles-brain/SKILL.md ("Seventeen cards" while the brain had 26).
+Confidence: high.
+
