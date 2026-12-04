@@ -150,6 +150,8 @@ WEB = {
     "cors-owasp-html5": ("cors-owasp-html5.txt", None),  # OWASP HTML5 Security Cheat Sheet (markdown)
     "csrf-owasp": ("csrf-owasp.txt", None),  # OWASP Cross-Site Request Forgery Prevention Cheat Sheet (markdown) (R-101)
     "csp-owasp": ("csp-owasp.txt", None),  # OWASP Content Security Policy Cheat Sheet (markdown) (R-102)
+    "massassign-owasp": ("massassign-owasp.txt", None),  # OWASP Mass Assignment Cheat Sheet (markdown) (R-103)
+    "massassign-owasp-api3": ("massassign-owasp-api3.txt", None),  # OWASP API Security Top 10 2023, API3 (markdown)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

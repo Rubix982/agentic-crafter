@@ -2804,3 +2804,29 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-102]
 
 **Closed:** 2026-12-04
+
+### R-103 · System-design brain: mass assignment (which fields a request may set)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 111). Fetch OWASP's Mass Assignment Cheat Sheet
+(markdown, CheatSheetSeries) and API3:2023 (markdown, OWASP/API-Security)
+into agents/researcher/findings/web-sources/massassign/. Append one card
+(websec.which-fields-a-request-may-set) to system-design-brain/cards/websec.md;
+WEB entries; URL rows; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.which-fields-a-request-may-set, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (400, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-7.md (frozen, hash in frozen.sha256): 4 of 4 supported
+- agents/shared/findings.md → [R-103]
+
+**Closed:** 2026-12-04

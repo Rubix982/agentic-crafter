@@ -139,3 +139,5 @@ cors-mdn	https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 cors-owasp-html5	https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
 csrf-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
 csp-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+massassign-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
+massassign-owasp-api3	https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/

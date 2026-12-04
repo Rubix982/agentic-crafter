@@ -12,6 +12,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc cors-mdn: MDN, "Cross-Origin Resource Sharing (CORS)"; doc cors-owasp-html5: OWASP HTML5 Security Cheat Sheet, CORS subsection under "Communication APIs" (markdown); fetched 2026-12-04 (added R-100).
 - doc csrf-owasp: OWASP Cross-Site Request Forgery Prevention Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-101).
 - doc csp-owasp: OWASP Content Security Policy Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-102).
+- doc massassign-owasp: OWASP Mass Assignment Cheat Sheet; doc massassign-owasp-api3: OWASP API Security Top 10 2023, "API3:2023 Broken Object Property Level Authorization"; both markdown, fetched 2026-12-04, cited by "## " section (added R-103).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -243,3 +244,18 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's pointer to Google's research paper "CSP Is Dead, Long Live CSP!", which documented the weaknesses of allow-list policies and led to the strict, nonce-based approach (csp-owasp, "CSP Types (granular/allowlist based or strict)").
 - source: OWASP Content Security Policy Cheat Sheet, section "CSP Types (granular/allowlist based or strict)" (also "Context", "Policy Delivery", "CSP Sample Policies") [doc csp-owasp]
 - evidence: "current leading practice is to create a “Strict” CSP which is much easier to deploy and more secure as it is less likely to be bypassed"
+
+### websec.which-fields-a-request-may-set
+- phase: security
+- ask: For each endpoint that creates or updates a record, which fields may the caller set, and for each endpoint that returns a record, which fields may the caller see; or does the code bind the whole request body to the model and return the whole model?
+- drives: Input objects (DTOs or schemas) listing exactly the editable fields; output schemas listing exactly the readable fields; how the framework or ORM binds request bodies; review of create and update handlers.
+- branches:
+  - if a handler passes the request body straight into create or update -> an attacker can add fields the form never showed (isAdmin, role, owner, price) and the framework will set them; the problem is called mass assignment in Rails and Node, autobinding in Spring and ASP.NET MVC, and object injection in PHP (massassign-owasp, "Introduction").
+  - if you need to bind input -> prefer dedicated input objects containing only the fields the caller may edit, or explicitly allow-list fields; do not rely on a block-list as the only protection, because a new or overlooked sensitive field slips through (massassign-owasp, "Introduction").
+  - if an endpoint returns a whole object (a generic to_json of the model) -> it can expose properties the user should not read; cherry-pick the properties to return and keep responses to the minimum the endpoint needs (massassign-owasp-api3, "How To Prevent").
+  - in every case -> the 2023 OWASP API list treats both directions as one problem, broken object property level authorisation, merging 2019's excessive data exposure and mass assignment; add schema-based response validation as an extra layer (massassign-owasp-api3, "Is the API Vulnerable?"; "How To Prevent").
+  - if an AI assistant generated the CRUD handlers -> [inferred] check every create and update for whole-body binding and every read for whole-model serialisation; these are the patterns generated code reaches for first. Object-level checks (whose record is it) are in websec.object-ids-not-access.
+- skip when: [inferred] Endpoints that accept no client data and return only public fields.
+- story: GitHub, 2012: through mass assignment, a user was able to upload his public key to any organisation and so make changes in its repositories (massassign-owasp, "Introduction").
+- source: OWASP Mass Assignment Cheat Sheet, section "Introduction" (also OWASP API3:2023, "How To Prevent") [doc massassign-owasp]
+- evidence: "Prefer dedicated input objects, such as Data Transfer Objects (DTOs), containing only fields the caller may edit"

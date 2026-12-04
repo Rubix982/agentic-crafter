@@ -400,3 +400,4 @@ websec.serving-user-files	serving-google-content-hosting	whole document	in the s
 websec.cors-allow-list	cors-owasp-html5	section "Communication APIs"	in the cited section	2026-12-04
 websec.csrf-defences	csrf-owasp	section "Introduction"	in the cited section	2026-12-04
 websec.content-security-policy	csp-owasp	section "CSP Types (granular/allowlist based or strict)"	in the cited section	2026-12-04
+websec.which-fields-a-request-may-set	massassign-owasp	section "Introduction"	in the cited section	2026-12-04

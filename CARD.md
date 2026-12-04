@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 111 · System-design brain, mass assignment: which fields a request may set (R-103) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (399 cards) has authorisation per request and
+   object IDs, but not property-level control: whether a request can set or
+   read fields of an object it should not (role, price, owner, isAdmin).
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Mass Assignment Cheat
+   Sheet and OWASP API Security Top 10 2023, API3 Broken Object Property
+   Level Authorization (fetched after this card), quotes checked by audit.py.
+   Recall frozen first (experiments/security-recall/memory-7.md).
+3. **WHY.** Generated handlers often pass the request body straight into the
+   ORM's create or update; it is not known which of OWASP's specifics Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   allow-listing fields both ways; if lower, it corrects the specifics.
+6. **CONSEQUENCE OF NOT DOING IT.** A user can make themselves an admin by
+   adding one field to a profile update.
+
+   **Result.** Recall 4 of 4; the card centres on allow-listing fields in
+   both directions (input objects in, chosen properties out). 400 cards in
+   the brain.
+
 ### Card 110 · System-design brain, Content Security Policy (R-102) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (398 cards) mentions CSP only in passing (the

@@ -1801,3 +1801,12 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 399 rows). Recall frozen first (experiments/security-recall/memory-6.md): 4 supported, 2 partly.
 - OWASP: CSP as a second layer (does not remove vulnerabilities, makes them harder to exploit); header on all responses preferred, meta tag lacks framing, sandboxing and reporting; Report-Only header reports without enforcing; strict CSP (nonce or hash with 'strict-dynamic', object-src 'none', base-uri 'none') is current leading practice over allow-lists, citing Google's "CSP Is Dead, Long Live CSP!"; frame-ancestors obsoletes X-Frame-Options.
 Confidence: high.
+
+## [R-103] Finding: mass assignment and property-level authorisation
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 400 rows). Recall frozen first (experiments/security-recall/memory-7.md): 4 of 4 supported.
+- OWASP Mass Assignment: names by framework (mass assignment, autobinding, object injection); GitHub 2012 public-key case; prefer DTOs or explicit allow-lists; a block-list alone leaves new or overlooked fields bindable.
+- OWASP API3:2023: merges 2019's excessive data exposure and mass assignment; avoid generic to_json(), cherry-pick returned properties, avoid automatic binding, allow changes only to intended properties, schema-based response validation, minimal responses.
+Confidence: high.
