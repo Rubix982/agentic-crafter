@@ -4183,3 +4183,29 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-153 · Coding-styles brain: broken windows
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 161). Freeze recall in
+experiments/coding-recall/memory-windows.md (frozen-windows.sha256) before
+reading. Read Hunt and Thomas, The Pragmatic Programmer (key pragprog,
+offset 25), "Software Entropy" (pdf ~pp. 30–31). Append style.broken-windows
+to coding-styles-brain/cards/testing.md; audit; SKILL.md; BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.broken-windows appended); verified.tsv (106 quotes); SKILL.md description (asserted, within 1,400) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-windows.md (frozen, frozen-windows.sha256): 3 of 5 fully supported, 2 partly
+- agents/shared/findings.md → [R-153]
+
+**Closed:** 2026-12-05
+

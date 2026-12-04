@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 161 · Coding-styles brain, broken windows: fixing small rot before it spreads (R-153) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (34 cards) has code smells and
+   rewrite-or-refactor but no card on the decision to fix small problems as
+   soon as they are seen.
+2. **WHAT WE ARE DOING.** Write one card (style.broken-windows) from The
+   Pragmatic Programmer's "Software Entropy" (pdf pp. ~30–31, user's
+   library); quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-windows.md).
+3. **WHY.** With AI tools adding code quickly, small lapses (a disabled test,
+   a TODO hack, a copied block) accumulate faster; it is not known which of
+   the section's claims Claude states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   fixing or boarding up each window; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain names smells but not the habit
+   of not living with them.
+
+   **Result.** Recall 3 of 5 fully supported, 2 partly; the card centres on
+   fixing or boarding up each window, with a caution on the contested
+   policing evidence. 35 cards in the coding-styles brain.
+
 ### Card 160 · Coding-styles brain, programming by coincidence: knowing why the code works (R-152) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (33 cards) has debugging and

@@ -312,3 +312,25 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
 - evidence:
   - "Fred doesn't know why the code is failing because he didn't know why it worked in the first place." [pragprog p. 173]
   - "For routines you call, rely only on documented behavior." [pragprog p. 174]
+
+### style.broken-windows
+- dial: leave small problems for later ↔ fix or board up each one as soon as it is seen
+- ask: When you notice a bad design, a wrong decision or poor code (a disabled test, a copied block, a hack marked "temporary"), is it fixed now, or at least boarded up so everyone can see it is known, or left for later where it tells the next person that nobody cares?
+- schools:
+  - The Pragmatic Programmer (p. 5): one broken window left unrepaired instils a sense of abandonment; another gets broken, litter and graffiti follow, and the building decays past the owner's desire to fix it. Tip 4, "Don't Live with Broken Windows": fix each bad design, wrong decision or piece of poor code as soon as it is discovered; if there is not time to fix it properly, board it up (comment out the offending code, show "Not Implemented", substitute dummy data) to prevent further damage and show you are on top of it. Neglect accelerates software rot "faster than any other factor".
+  - The Pragmatic Programmer (p. 6): once a project has a few broken windows, it is easy to think "All the rest of this code is crap, I'll just follow suit"; in clean code people take care not to be the first to make a mess, like the firefighters who rolled out a mat before dragging their hoses through a burning house so as not to ruin the carpet. In the experiment behind the theory, an abandoned car sat untouched for a week, then was stripped within hours of one window being broken.
+- tune:
+  - cleaner over time -> fix the small thing in the same change that noticed it, or board it up with a visible marker (pragprog p. 5).
+  - safer with AI tools -> [inferred] generated code adds small lapses quickly (a skipped test to make CI pass, a duplicated helper, a broad except); treat each as a broken window in review rather than a cosmetic note.
+  - pragmatic under deadline -> board it up rather than leave it; the point is that the damage stops spreading and is visible (pragprog p. 5).
+- choose when:
+  - if the codebase is clean -> keep it so; the first mess is the expensive one (pragprog p. 6).
+  - if the codebase already has many broken windows -> fix the ones in the area you are changing, so that part stops signalling neglect (pragprog p. 6; style.changing-untested-code).
+  - if a lapse came from someone else's decision -> raise it; the book's challenge asks what you can do about a window broken by a management edict (pragprog p. 6).
+- niche:
+  - The section's opening image of decline: "In a relatively short space of time, the building becomes damaged beyond the owner's desire to fix it" (pragprog p. 5).
+  - The next section, "Stone Soup and Boiled Frogs", warns about the slow decline nobody notices (pragprog p. 7).
+- caution: The book presents the broken-window theory of crime as proven ("It works"); [inferred] its policing evidence is contested, so the card rests on the software analogy, not the criminology.
+- evidence:
+  - "Don't leave “broken windows” (bad designs, wrong decisions, or poor code) unrepaired." [pragprog p. 5]
+  - "neglect accelerates the rot faster than any other factor" [pragprog p. 5]

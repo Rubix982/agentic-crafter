@@ -2292,3 +2292,14 @@ One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quote
 - Not in recall: the chapter introduction's warning about tools that write reams of code you do not understand ("Evil Wizards"), which bears directly on generated code; the developer who rewrote all source to his own naming conventions.
 Confidence: high.
 
+## [R-153] Finding: broken windows
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quotes verified (coding verified.tsv, 106 quotes). Recall frozen first (experiments/coding-recall/memory-windows.md): 3 of 5 fully supported, 2 partly.
+- Supported: tip 4 and boarding up; neglect accelerates rot; "All the rest of this code is crap"; the firefighters' mat.
+- Partly: BW1 (the entropy page itself, pdf p. 29, was not read); BW2 (the book credits the theory to police practice in New York; Wilson and Kelling are not named on these pages).
+- Not in recall: the abandoned-car experiment, untouched for a week and stripped within hours of one broken window.
+- The card's caution, marked [inferred], notes that the policing evidence the book calls proven is contested; the card relies on the software analogy.
+Confidence: high for what the book says.
+
