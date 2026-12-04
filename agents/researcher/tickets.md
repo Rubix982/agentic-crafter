@@ -3482,3 +3482,33 @@ with &&.
 
 **Closed:** 2026-12-04
 
+### R-127 · Company brain: raising a first round with SAFEs
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 135). Freeze recall in
+experiments/company-recall/memory-17.md (sha256 appended to frozen.sha256)
+before reading. Fetch with plain curl: Y Combinator, "SAFE User Guide" (PDF
+linked from ycombinator.com/safe); one dated 2025–2026 source on SAFE use
+(e.g. Carta data), found with at most one standard web search. Save texts in
+web-sources/company/batch9 and company-brain/sources (gitignored); keys in
+lookup.py and company_audit.py. Append company.raising-with-safes to
+cards/focus-and-money.md; audit; SKILL.md (asserted description edit within
+1,400); BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.raising-with-safes appended; source in the file header); lookup.py and company_audit.py TEXT key yc-safe-guide; texts in web-sources/company/batch9 and company-brain/sources (gitignored); verified.tsv (110 quotes); SKILL.md description (asserted, within 1,400) and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-17.md (frozen, frozen.sha256): 5 of 8 fully supported, 3 partly
+- 2025–2026 source not available: carta.com refused plain curl (403); not worked around
+- agents/shared/findings.md → [R-127]
+
+**Closed:** 2026-12-04
+

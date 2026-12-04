@@ -187,3 +187,4 @@
 - [R-125] System-design brain: money amounts (Stripe currencies; PostgreSQL numeric and money; Python decimal); 415 cards — findings [R-125]
 - [E-040] System-design brain: last unverified quote fixed (Release It! p. 155, pull-quote interleaving); audit 0 not found — ticket E-040
 - [R-126] System-design brain: adding two-factor sign-in for users (OWASP Multifactor Authentication Cheat Sheet); 416 cards — findings [R-126]
+- [R-127] Company brain: raising a first round with SAFEs (YC post-money safe user guide; Carta refused plain fetch); 27 cards — findings [R-127]

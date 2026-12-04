@@ -17,6 +17,33 @@
 
 ## Closed cards
 
+### Card 135 · Company brain, raising a first round with SAFEs: what each one costs in ownership (R-127) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (26 cards) has whether to raise
+   (company.raise-or-bootstrap) but nothing on the instrument most first
+   rounds use, the SAFE, or the ownership it gives away.
+2. **WHAT WE ARE DOING.** Write one card (company.raising-with-safes) from
+   Y Combinator's SAFE User Guide (fetched after this card) and, for
+   2025–2026, one dated source on how SAFEs are used, if a plain-curl fetch
+   serves it; quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-17.md).
+3. **WHY.** Founders raising several SAFEs often add up the ownership they
+   gave away wrongly, especially mixing pre-money and post-money caps; it is
+   not known which of YC's rules and examples Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md,
+   lookup.py, verified.tsv, SKILL.md); company_audit.py keys; BRANCHES.md;
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the ownership arithmetic; if lower, it corrects the rules. The card says
+   it is US-specific and not legal or financial advice.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder can learn from the brain
+   whether to raise, but not what a stack of SAFEs will cost them at the
+   priced round.
+
+   **Result.** Recall 5 of 8 fully supported, 3 partly; the card centres on
+   the ownership arithmetic from YC's own worked examples. No 2025–2026
+   figure: Carta refused a plain fetch. 27 cards in the company brain.
+
 ### Card 134 · System-design brain, adding two-factor sign-in for users: factors, recovery and changes (R-126) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (415 cards) says when to offer a second

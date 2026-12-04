@@ -2,6 +2,7 @@
 
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, cited by PDF page: zero, pmba, hard (as in core.md and money-and-people.md); goal: Eliyahu M. Goldratt, *The Goal* (3rd revised edition; the user's file is named "Theory Of Constraints"); koch: Richard Koch, *The 80/20 Principle*.
+- Added R-127, fetched 2026-12-04: yc-safe-guide: Y Combinator, "Post-Money Safe User Guide" (PDF linked from https://www.ycombinator.com/documents), cited as a whole document.
 - Cases, fetched 2026-12-04, cited as whole articles:
   - tc-ai-graveyard: TechCrunch, "The AI graveyard: a running list of projects and startups that didn't make it" (14 November 2026), https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/.
   - tc-base44: TechCrunch, "6-month-old, solo-owned vibe coder Base44 sells to Wix for $80M cash" (18 June 2025), https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash.
@@ -75,3 +76,27 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "the scale and volume we need is not something we can organically grow into" [tc-base44]
   - "initial consideration of approximately $80 million plus additional earn-out payments paid through 2029" [wix-base44]
   - "raising $2 billion at a valuation of $12 billion overall" [wiki-thinking-machines]
+
+### company.raising-with-safes
+- dial: raise on SAFEs piece by piece ↔ price a round
+- ask: If the first money comes in on SAFEs, how much of the company does each one sell (the money divided by its post-money valuation cap), what do several SAFEs at different caps add up to, and what will pro rata rights and the priced round take on top of that?
+- schools:
+  - Y Combinator, SAFE User Guide: YC introduced the original safe in late 2013 to replace convertible notes. A safe has no maturity date and no interest, so no time or money goes on extending maturities, and founders and investors usually negotiate only the valuation cap.
+  - YC on the 2018 change: the safe became post-money because seed rounds raised on safes had become independent rounds giving multi-year runways rather than short bridges to a priced round; the biggest advantage is that the ownership sold is immediately transparent and calculable for both founder and investor.
+  - YC's arithmetic: ownership sold is the money raised divided by the post-money valuation cap. Targeting $1 million for 15% means a cap of about $6.7 million; raising $500k at a $5.5 million cap and $500k at $8.3 million sells about 9% plus 6%, about 15%.
+  - YC: safes are not diluted by each other, but they are diluted by the new money in the priced round; the cap is "post" the option pool that existed before that round, not the new or enlarged pool created in it. The default pro rata right was removed and moved to an optional side letter, which works only with capped safes. Mixing pre-money and post-money safes creates cap table uncertainty, so keep an accurate cap table.
+- 2025–2026 evidence: none checked. Carta publishes pre-seed data on how SAFEs and caps are used, but its pages refused a plain fetch (403), so no figure from it is used here.
+- then vs now: [inferred] YC's 2018 change assumed safes fund an independent seed round with a long runway. When building costs less, founders can raise smaller amounts on several safes over time, which is the case where adding up each safe's share matters most.
+- choose when:
+  - if you know how much of the company you will sell -> divide the amount by that share to get the post-money cap, and quote both: "$1 million at $6.7 million post" (yc-safe-guide).
+  - if you raise in pieces at different caps -> add each piece's amount divided by its cap; the total is the share sold before the priced round (yc-safe-guide).
+  - if investors ask for pro rata rights -> they come in a side letter; estimate their future dilution with the guide's formula before granting them widely, and consider a minimum investment to qualify (yc-safe-guide).
+  - if the priced round's valuation comes in below or close to the cap -> the safes may convert into more than the estimated ownership (yc-safe-guide).
+  - if you already have many pre-money safes -> mixing in post-money ones needs careful cap table modelling; YC's simplest route is to keep using the pre-money template (yc-safe-guide).
+- niche:
+  - The pro rata side letter cannot be used with uncapped safes, because pro rata ownership is calculated from the cap (yc-safe-guide).
+  - Safes also come in discount and MFN ("most favored nation") versions, described in the guide's appendix (yc-safe-guide).
+- caution: US-specific and not legal or financial advice. YC wrote both the safe and the guide, which argue for its own instrument; have a lawyer check any document before signing.
+- evidence:
+  - "The biggest advantage of the post-money safe is that the amount of ownership sold is immediately transparent and calculable for both the founder and the investor." [yc-safe-guide]
+  - "while the safes are not diluted by each other, the safes will be diluted by the new money raised in the Equity Financing" [yc-safe-guide]

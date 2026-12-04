@@ -2034,3 +2034,13 @@ One card appended to system-design-brain/cards/websec.md; evidence quote in the 
 - Not in recall: OTP handling (short TTL, single use, attempt limits, never logged, hashing only for short-term protection, 8 digits, overwrite on resend); TOTP seeds encrypted with KMS/HSM keys and never returned, a window of the current and one previous step, replay rejection, re-enrolment after a breach; passkeys as MFA need the user-verification flag checked on the server; factor changes need an existing factor and out-of-band notification.
 Confidence: high.
 
+## [R-127] Finding: raising a first round with SAFEs
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/focus-and-money.md; 2 of 2 evidence quotes verified (company verified.tsv, 110 quotes). Recall frozen first (experiments/company-recall/memory-17.md): 5 of 8 fully supported, 3 partly.
+- Supported: SF1 (late 2013, replacing notes, no maturity or interest); SF2 (ownership = amount / post-money cap; $1M at ~$6.7M = 15%); SF4 (diluted by the priced round's new money; cap is post the existing pool, not the new one); SF5 (pro rata moved to a side letter); SF7 (keep an accurate cap table; mixing pre- and post-money safes needs modelling).
+- Partly: SF3 (safes not diluted by each other, yes; the pre-money safe's mutual dilution not read); SF5b (MFN version exists, its mechanics not read); SF6 (versions in Appendix I, yes; YC's own investment terms are not in the guide).
+- 2025–2026: one standard web search found Carta's pre-seed reports (e.g. "State of Pre-Seed: 2025 in review"); carta.com returned 403 to plain curl, so per the no-workaround rule no Carta figure is on the card, and the card says so.
+Confidence: high for the arithmetic, which is YC's own worked example.
+
