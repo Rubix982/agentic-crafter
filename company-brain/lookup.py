@@ -30,6 +30,8 @@ PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick
        "ci": (BOOKS_DIR / "Entrepreunership/Cracked It! How To Solve Big Problems And Sell Solutions Like Top Strategy Consultants - Bernard Garrette, Corey Philips, Olivier Sibony.pdf", 17),
        "coder": (BOOKS_DIR / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
        "sommerville": (BOOKS_DIR / "Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17),
+       "cleanagile": (BOOKS_DIR / "Software Engineering/Clean Agile - Robert C Martin.pdf", 0),
+       "mmm": (BOOKS_DIR / "Software Project Management/The Mythical Man Month - Essays on Software Engineering, Anniversary Edition 2E, Brooks 1974.pdf", 14),
        "carnegie": (BOOKS_DIR / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
        "g2g": (BOOKS_DIR / "Philosoph/Good To Great, Jim Collins.pdf", 0),
        "drive": (BOOKS_DIR / "Philosoph/Drive, Surprising Truth About What Motivates Us - Daniel H Pink.pdf", 0),

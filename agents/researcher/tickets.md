@@ -4484,3 +4484,31 @@ source was read for R-162 before this ticket opened.
 
 **Closed:** 2026-12-05
 
+### R-164 · Company brain: when the date is fixed and the work does not fit
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 172). Freeze recall in
+experiments/company-recall/memory-39.md (frozen-39.sha256) before reading.
+Read Clean Agile (Martin), ch. 1 sections on the Iron Cross, data and hope
+(pdf pp. ~37–58), and The Mythical Man-Month ch. 2 (printed pp. 13–26,
+offset 14 as in the system-design lookup). Register PDF keys cleanagile and
+mmm in company_audit.py and company-brain/lookup.py. Append
+decide.date-scope-or-people to cards/deciding.md; audit; SKILL.md;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.date-scope-or-people appended; sources noted in the file header); lookup.py and company_audit.py PDF keys cleanagile (offset 0) and mmm (offset 14); verified.tsv (166 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-39.md (frozen, frozen-39.sha256): 11 of 11 supported
+- agents/shared/findings.md → [R-164]
+
+**Closed:** 2026-12-05
+

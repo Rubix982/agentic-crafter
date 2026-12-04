@@ -2403,3 +2403,14 @@ _Date: 2026-12-05_
 company.raising-with-safes had an empty 2025–2026 evidence field (Carta refused a plain fetch). It now carries Wilson Sonsini's Q1 2026 figures (deals the firm worked on): 90% of SAFEs used a post-money cap in Q1 2026 (81% in 2025); 88% were capped in 2026 so far (93% in 2025); median cap $15.0 million (2025: $20.0 million); median discount 20%; median amount raised on a SAFE $0.55 million, down from $1.0 million, which the firm reads as stronger start-ups choosing priced seed rounds. One evidence quote added and verified (company verified.tsv, 161 quotes). No recall test: the report was read for R-162 before this card opened.
 Confidence: high for what the report says; it covers one law firm's deals.
 
+## [R-164] Finding: when the date is fixed and the work does not fit
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md (decide.date-scope-or-people); 5 of 5 evidence quotes verified (company verified.tsv, 166 quotes). Sources: Clean Agile (Martin), ch. 1 (pdf pp. 37–61), the first use of this book in any brain; The Mythical Man-Month ch. 2 (pp. 14–26), not on any card before. New PDF keys cleanagile (offset 0) and mmm (offset 14) in the company lookup and audit. 2025–2026 evidence reuses metr-2025 and dora-2025. Recall frozen first (experiments/company-recall/memory-39.md): 11 of 11 supported.
+- Supported: the Iron Cross and its coefficients; velocity and burn-down as data; hope as the project killer; the four levers with scope as the one that moves; Brooks's five causes, the man-month, n(n-1)/2, the 1/3–1/6–1/4–1/4 rule, the 12 man-month example, Brooks's law.
+- Not in recall: "Take no small slips" (P. Fagg); the task getting "silently trimmed by hasty design and incomplete testing"; most projects spending half the schedule on testing though few planned it; Martin's trade-show and telephone-company examples; features chosen each iteration in order of business value.
+- This is the first recall test in this run at or above 90%: two very widely quoted texts, recalled as ranked lists and fixed phrases, which fits T-025 (structure recalled better than attributions and examples).
+- No description change (company description at 1,396 characters); the books are named in "Sources covered".
+Confidence: high for what the books say.
+

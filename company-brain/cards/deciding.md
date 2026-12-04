@@ -4,6 +4,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - Books, cited by PDF page, from the user's library: tfs: Daniel Kahneman, *Thinking, Fast and Slow* (2011); tis: Donella H. Meadows, *Thinking in Systems: A Primer* (2008); gmm: Shane Parrish (Farnam Street), *The Great Mental Models*, vol. 1 (2018).
 - Added R-132: hard: Ben Horowitz, *The Hard Thing About Hard Things* (2014), as in core.md, cited by PDF page.
 - Added R-159: sommerville: Ian Sommerville, *Software Engineering*, 9th ed. (2011), from the user's library, cited by printed page (offset 17).
+- Added R-164, from the user's library: cleanagile: Robert C. Martin, *Clean Agile* (2019), cited by PDF page (no printed page numbers in the text); mmm: Frederick P. Brooks, *The Mythical Man-Month* (1975 first edition, as in the system-design brain), cited by printed page (offset 14).
 - g2g: Jim Collins, *Good to Great* (2001), chapter 4 "Confront the Brutal Facts (Yet Never Lose Faith)", from the user's library; the PDF shows no printed page numbers, cited by PDF page (added R-088). tc-ai-graveyard as in focus-and-money.md.
 - Evidence, fetched 2026-12-04, cited as whole documents:
   - metr-2025: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025), a randomised controlled trial, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/.
@@ -325,3 +326,39 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
 - evidence:
   - "You should regularly assess the risk and your plans for risk mitigation and revise these when you learn more about the risk." [sommerville p. 597]
   - "It might be 5 or it might be 15." [sommerville p. 600]
+
+### decide.date-scope-or-people
+- dial: hold the date and add people or cut corners ↔ measure early and cut scope
+- ask: When the first measurements say the work will not fit the date, which of the four gives: the date, the people, the quality or the scope; who decides which features wait; and how early does the bad news go out?
+- schools:
+  - Clean Agile (pdf p. 37): the Iron Cross of project management: good, fast, cheap, done; pick any three, you can't have the fourth. A good manager drives a project to good enough, fast enough, cheap enough and done as much as necessary, managing the coefficients on the four rather than demanding all of them at 100%.
+  - Clean Agile (pdf pp. 52–55): a team almost never finishes all the stories it planned for its first iteration, but the stories it did finish are real data. Projecting from them gives a new end date that will almost certainly exceed the original by a significant factor; after four or five iterations the error bars shrink until there is no point hoping for the original date. Hope is what makes a team tell a manager "Pretty good"; Agile is not about going fast but about knowing, as early as possible, how bad things are.
+  - Clean Agile (pdf pp. 56–61), the four levers in turn. The date was usually chosen for good business reasons, but sometimes for convenience (one trade show is as good as another), so ask early, before the booth is bought. Added staff make things slower first, as the new people "suck the life out of the old people", and they cost money. Lower quality makes you slower, not faster: "The only way to go fast, is to go well." That leaves scope: the stakeholders pick the features they do not absolutely need by the date, and from then on choose the next features at the start of each iteration, in order of business value.
+  - The Mythical Man-Month, ch. 2 (pp. 14–19): lack of calendar time has sunk more software projects than all other causes combined. Estimates assume that all will go well and confuse effort with progress. Men and months are interchangeable only when a task can be split with no communication; a task bound by sequence does not speed up ("The bearing of a child takes nine months, no matter how many women are assigned"); and each added person brings training, which grows with their number, and intercommunication, which grows as n(n-1)/2.
+  - The Mythical Man-Month (pp. 22–25), the worked case: a 12 man-month task given to three people for four months misses its first monthly milestone. Adding two people costs a month of training by an experienced person and a repartitioning of the work five ways, and the product is just as late as if no one had been added. The alternatives are to reschedule with enough time that it will not slip again ("Take no small slips", after P. Fagg) or to trim the task formally and carefully, rather than watch it get "silently trimmed by hasty design and incomplete testing". Brooks's law follows.
+  - The Mythical Man-Month (pp. 20–21): his rule of thumb gives 1/3 of the schedule to planning, 1/6 to coding, 1/4 to component test and early system test and 1/4 to system test; few projects he examined allowed half the schedule for testing, but most spent half. Against a customer's urgency, defend the estimate with the "courteous stubbornness" of the chef at Antoine's: a poor hunch is better than an estimate derived from a wish.
+- 2025–2026 evidence:
+  - METR's randomised trial (July 2025): experienced open-source developers took 19% longer on tasks in their own repositories when allowed AI tools, while expecting a 24% speed-up (metr-2025).
+  - DORA 2025 (survey of nearly 5,000 professionals): AI adoption now raises software delivery throughput, but "it still increases delivery instability" (dora-2025).
+  - [inferred] Both bear on the two tempting levers: a new kind of help is not automatically a speed-up, and going faster at the cost of stability is the quality lever Martin says does not work.
+- then vs now: [inferred] Brooks's added people now include AI agents and contractors that can start within minutes. Their training cost is small, but the partitioning and integration he describes remain: someone must split the work, review it and test the joins, and the testing half of his schedule grows with the amount of code produced. Scope stays the lever that reliably moves the date.
+- choose when:
+  - if the first iteration finished less than was planned -> project the end date from what was actually done, and tell the people who set the date now (cleanagile pp. 52–56).
+  - if the date was chosen for convenience -> move it early, before money is committed to it (cleanagile p. 56).
+  - if the date is real -> cut scope: ask which features are not needed by the date, then build the rest in order of business value (cleanagile pp. 60–61).
+  - if tempted to add people or agents to a late project -> count the training, the repartitioning and the extra testing first; in Brooks's example the product came out just as late (mmm pp. 24–25).
+  - if tempted to skip tests or reviews to make the date -> don't; it makes the work slower (cleanagile p. 59).
+  - if rescheduling -> take no small slips: give enough time that the schedule will not need redoing (mmm p. 24).
+  - if planning a schedule -> give testing about half of it, since that is what it takes anyway (mmm p. 20).
+- niche:
+  - Brooks calls his law an outrageous oversimplification and says added people "may or may not help"; Martin calls adding staff a gamble that the area under the productivity curve ends up net positive, which needs enough time to recover the early loss (mmm pp. 21, 25; cleanagile p. 59).
+  - Martin's telephone-company project: told as early as possible that it would be six months late, the executives gave the team a standing ovation. "You should not expect this." (cleanagile p. 56).
+  - Brooks on why programmers are optimists: the medium is tractable, so we expect few difficulties in implementation, but our ideas are faulty, so we have bugs (mmm p. 15).
+- caution: Brooks wrote in 1975 from large-system experience at IBM, and this is the first edition; Martin's Iron Cross and charts are argued from experience, not measured. METR's trial is small and in mature repositories; DORA is a survey.
+- evidence:
+  - "Good, fast, cheap, done: Pick any three you like. You can’t have the fourth." [cleanagile p. 37]
+  - "Hope is the project killer." [cleanagile p. 55]
+  - "The schedule is primarily managed by manipulating scope." [cleanagile p. 61]
+  - "Men and months are interchangeable commodities only when a task can be partitioned among many workers with no communication among them" [mmm p. 16]
+  - "Adding manpower to a late software project makes it later." [mmm p. 25]
+

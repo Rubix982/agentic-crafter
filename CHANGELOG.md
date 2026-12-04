@@ -229,3 +229,4 @@
 - [R-161] Company brain: default alive or default dead (Graham 2014, 2015; a16z 2026); 47 cards — findings [R-161]
 - [R-162] Company brain: running a raise (Graham 2013; Wilson Sonsini Q1 2026); 48 cards — findings [R-162]
 - [R-163] Company brain: 2026 SAFE figures (Wilson Sonsini Q1 2026) on the SAFEs card — findings [R-163]
+- [R-164] Company brain: when the date is fixed and the work does not fit (Clean Agile; Mythical Man-Month ch. 2); 49 cards — findings [R-164]

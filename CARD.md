@@ -15,6 +15,33 @@
 
 ## Closed cards
 
+### Card 172 · Company brain, when the date is fixed and the work does not fit (R-164) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (48 cards) helps estimate
+   (decide.three-point-estimate, decide.trust-your-estimate) but has no card
+   on what to change once the estimate says the work will not fit the date;
+   Clean Agile is unused by any brain, and Mythical Man-Month ch. 2 (Brooks's
+   law) is not on any card.
+2. **WHAT WE ARE DOING.** Write one card (decide.date-scope-or-people) from
+   Clean Agile (the Iron Cross, data from iterations, hope) and The Mythical
+   Man-Month ch. 2, new PDF keys cleanagile and mmm in the company lookup and
+   audit; quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-39.md).
+3. **WHY.** It is not known whether Claude states the Iron Cross and Brooks's
+   argument (men and months not interchangeable, communication cost,
+   regenerative schedule disaster) correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the argument as recalled; if lower, it keeps strictly to the books.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder with a fixed launch date and
+   contractors or agents to add has no card saying which lever moves the date.
+
+   **Result.** Recall 11 of 11 supported; the card centres on the Iron
+   Cross and Brooks's argument as recalled, with METR and DORA 2025 on the
+   people and quality levers. 49 cards in the company brain.
+
+
 ### Card 171 · Company brain, 2026 SAFE figures on the SAFEs card (R-163) · 2026-12-05
 
 1. **WHERE WE ARE.** company.raising-with-safes says "2025–2026 evidence:
