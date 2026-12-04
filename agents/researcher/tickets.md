@@ -3371,3 +3371,30 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-123 · System-design brain: password reset and email sign-in links
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 131). Freeze recall in
+experiments/security-recall/memory-17.md (sha256 appended to frozen.sha256)
+before fetching. Fetch OWASP Forgot Password Cheat Sheet (markdown from the
+OWASP/CheatSheetSeries repository) into system-design-brain/sources/
+(gitignored), WEB key reset-owasp, source-urls.tsv row. Append
+websec.reset-and-sign-in-links to cards/websec.md; audit; SKILL.md body;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.reset-and-sign-in-links appended; source in the file header); lookup.py WEB key reset-owasp; source-urls.tsv; sources/ (gitignored); verified.tsv (414 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-17.md (frozen, frozen.sha256): 9 of 9 supported
+- agents/shared/findings.md → [R-123]
+
+**Closed:** 2026-12-04
+

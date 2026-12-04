@@ -1993,3 +1993,13 @@ One card appended to company-brain/cards/market.md; 3 of 3 evidence quotes verif
 - 2026: TechCrunch (30 July 2026), Christian & Timbers study: about 17,000 US forward-deployed engineers, demand projected to rise 2,100% by end of 2026 (the third card citing this article).
 Confidence: high for the quotes; the cases are founders' and investors' own accounts, stated on the card.
 
+## [R-123] Finding: password reset and email sign-in links
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote in the cited section (verified.tsv, 414 rows). Recall frozen first (experiments/security-recall/memory-17.md): 9 of 9 supported.
+- OWASP Forgot Password Cheat Sheet: consistent message and timing; per-account rate limits against inbox flooding; random, long, user-linked, securely stored, single-use, expiring tokens (JWTs possible but riskier); no Host header in reset URLs, HTTPS; Referrer-Policy no-referrer and guess limits on the reset page; confirm twice, normal policy, notify, no automatic sign-in, invalidate sessions; no lockout on request; security questions not alone; recovery after suspected compromise (not in recall): old recovery evidence, no restoring superseded addresses, invalidate outstanding links.
+- The sheet does not discuss email sign-in links; the card's branch for them is marked [inferred].
+- The first evidence quote failed because the raw markdown embeds link URLs inside the sentence; replaced with the next, link-free sentence (same lesson as the backslash quotes in R-102).
+Confidence: high.
+

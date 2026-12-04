@@ -414,3 +414,4 @@ websec.jwt-verification	jwt-rfc8725	section "3.1."	in the cited section	2026-12-
 websec.graphql-limits	graphql-owasp	section "Best Practices and Recommendations"	in the cited section	2026-12-04
 websec.asvs-level	asvs-what	section "Application Security Verification Levels"	in the cited section	2026-12-04
 websec.oauth-sign-in	oauth-rfc9700	section "2.1."	in the cited section	2026-12-04
+websec.reset-and-sign-in-links	reset-owasp	section "Methods"	in the cited section	2026-12-04

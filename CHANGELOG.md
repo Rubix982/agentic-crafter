@@ -182,3 +182,4 @@
 - [R-120] System-design brain: pay.webhook-events widened to GitHub (no new card; the receiver was already covered); 412 cards — findings [R-120]
 - [R-121] System-design brain: OAuth sign-in with outside providers (IETF RFC 9700); 413 cards — findings [R-121]
 - [R-122] Company brain: do things that don't scale (Graham 2013; Lean Startup concierge MVP; TechCrunch 2026); 26 cards — findings [R-122]
+- [R-123] System-design brain: password reset and email sign-in links (OWASP Forgot Password Cheat Sheet); 414 cards — findings [R-123]

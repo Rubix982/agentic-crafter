@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 131 · System-design brain, password reset and email sign-in links (R-123) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (413 cards) says reset responses must not
+   reveal whether an account exists (websec.passwords-and-sessions) and
+   what passwords a reset may accept (websec.password-rules-and-passkeys),
+   but nothing on the reset or sign-in link itself.
+2. **WHAT WE ARE DOING.** Write one card (websec.reset-and-sign-in-links)
+   from OWASP's Forgot Password Cheat Sheet (markdown, fetched after this
+   card), quotes checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory-17.md).
+3. **WHY.** Generated reset flows build the link from the request's Host
+   header, reuse tokens, or leave them valid for days; it is not known which
+   of the sheet's rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the token's life cycle; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The path that hands over an account to
+   whoever holds a link stays unchecked in designs made with the brain.
+
+   **Result.** Recall 9 of 9; the card centres on the token's life cycle,
+   with recovery after compromise added from the sheet. 414 in the brain.
+
 ### Card 130 · Company brain, do things that don't scale: first users by hand (R-122) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (25 cards) has which segment comes

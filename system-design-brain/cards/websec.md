@@ -20,6 +20,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc graphql-owasp: OWASP GraphQL Cheat Sheet (markdown, cited by "## " section); doc graphql-org: graphql.org, "Learn: Security" (MDX source from the graphql.github.io repository); doc graphql-detectify: Jon Bottarini, "GraphQL abuse: Bypass account level permissions through parameter smuggling", Detectify Labs (14 March 2018); fetched 2026-12-04 (added R-111).
 - doc asvs-front, asvs-what, asvs-cert, asvs-v4: OWASP Application Security Verification Standard 5.0.0 (May 2025): frontispiece; "What is the ASVS?"; "Assessment and Certification"; "Changes Compared to v4.x"; markdown from the OWASP/ASVS repository, fetched 2026-12-04, cited by "## " section (added R-113).
 - doc oauth-rfc9700: IETF RFC 9700, "Best Current Practice for OAuth 2.0 Security" (BCP 240, January 2025), plain text with section numbers turned into "## " headings for the audit (added R-121).
+- doc reset-owasp: OWASP Forgot Password Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-123).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -403,3 +404,21 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The RFC's own example: a client registered the redirect pattern https://*.somesite.example/*, and a naive matcher read the wildcard as "any character", so it also accepted https://attacker.example/.somesite.example, sending users' authorization codes to the attacker (oauth-rfc9700, "4.1.1.").
 - source: IETF RFC 9700, "Best Current Practice for OAuth 2.0 Security", section "2.1." (also 2.1.1, 2.1.2, 2.2.2, 2.3, 2.4, 4.1, 4.2.4) [doc oauth-rfc9700]
 - evidence: "authorization servers MUST utilize exact string matching except for port numbers in localhost redirection URIs of native apps"
+
+### websec.reset-and-sign-in-links
+- phase: security
+- ask: When a user asks to reset a password (or signs in with a link sent by email), is the token random, long, stored safely, tied to one user, single-use and short-lived; is the link built from a trusted domain rather than the request; and what happens to the account's other sessions and recovery settings afterwards?
+- drives: The token generator and length; how tokens are stored (hashed, like passwords) and when they expire; the configured base URL for links; rate limits on requests and on token guesses; the same message and timing whether or not the account exists; the reset page's Referrer-Policy; session invalidation and notification after the change.
+- branches:
+  - if someone requests a reset -> return the same message for existing and non-existing accounts, in the same time (follow the same code path instead of exiting early), and rate-limit per account so an attacker cannot flood the user's inbox with thousands of requests an hour (reset-owasp, "Forgot Password Service").
+  - if the token is generated -> use a cryptographically secure random generator, make it long enough to resist guessing, link it to one user, store it like a password, invalidate it after use and let it expire; JWTs can replace random tokens but add their own risks (reset-owasp, "Methods").
+  - if the email link is built from the incoming request -> do not use the Host header; hard-code the base URL or check it against a list of trusted domains, and use HTTPS (reset-owasp, "Methods").
+  - if the user opens the link -> send Referrer-Policy: no-referrer on the reset page so the token does not leak to other sites, and rate-limit token guesses (reset-owasp, "Methods").
+  - if the new password is set -> confirm it twice, apply the normal password policy, email the user that it changed (without the password), make them sign in through the usual login rather than signing them in automatically, and invalidate their other sessions or offer to (reset-owasp, "Forgot Password Service").
+  - if the account may have been taken over -> a reset alone may not restore control: the attacker may keep a session or have changed recovery details and MFA; use recovery evidence set up earlier, do not restore superseded addresses, review recovery settings with the owner, and invalidate sessions and outstanding reset links (reset-owasp, "Forgot Password Service").
+  - if a reset is requested -> do not lock or otherwise change the account until a valid token is presented; lockout here lets anyone deny access to a known username (reset-owasp, "Introduction"; "Account Lockout").
+  - if users sign in with a link sent by email instead of a password -> [inferred] the link is a credential of the same strength as a reset token, so the same rules apply: random, single-use, short-lived, trusted base URL, no-referrer.
+- skip when: [inferred] The product has no password and no email sign-in (only an outside identity provider); the provider's recovery flow then applies instead.
+- story: The sheet's warning about recovery after a compromise: an attacker may still hold an active session or may already have changed the recovery address or MFA method, so resetting the password alone may not give the account back (reset-owasp, "Forgot Password Service").
+- source: OWASP Forgot Password Cheat Sheet, section "Methods" (also "Introduction", "Forgot Password Service", "Account Lockout") [doc reset-owasp]
+- evidence: "The URL should either be hard-coded, or validated against a list of trusted domains."
