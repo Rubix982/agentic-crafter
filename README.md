@@ -91,6 +91,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company brutal facts 1 | Collins, Good to Great, ch. 4; TechCrunch, "The AI graveyard" (November 2026) |
 | company pay 1 | Pink, Drive; Kuvaas & Ding, Journal of Occupational and Organizational Psychology 98(3), 2025 (preprint) |
 | company one-on-ones 1 | Lopp, Managing Humans, ch. 6; Gallup (April 2025) |
+| company is it working 1 | The Lean Startup (measurement); Andreessen (2007); Vohra, First Round Review (Superhuman); RevenueCat (August 2026) |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |

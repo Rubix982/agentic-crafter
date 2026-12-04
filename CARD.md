@@ -17,6 +17,34 @@
 
 ## Closed cards
 
+### Card 126 · Company brain, is it working: retention cohorts, vanity metrics and the product-market fit test (R-118) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (23 cards) has testing demand before
+   building and pivot-or-persevere, but no card on how to tell, after
+   launch, whether the product is working.
+2. **WHAT WE ARE DOING.** Write one card (company.is-it-working) from The
+   Lean Startup's chapter on measurement (local), Marc Andreessen's "The
+   only thing that matters" (2007) and Rahul Vohra's account of
+   Superhuman's product-market fit survey (First Round Review, 2018), with
+   a dated 2025–2026 source on retention if one is served; quotes checked
+   by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-14.md).
+3. **WHY.** A founder with a working proof of concept and a few hundred
+   sign-ups cannot tell growth from novelty; it is not known which of these
+   sources' rules and numbers Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards, lookup.py, verified.tsv,
+   SKILL.md); company_audit.py keys; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   which measure to trust; if lower, it corrects the numbers and
+   attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** The pivot card says to compare results
+   with expectations, but nothing says which results to look at.
+
+   **Result.** Recall 9 of 10 fully supported, 1 partly; the card centres
+   on which measure to trust (cohorts and the "very disappointed" share
+   over totals), with RevenueCat's 2026 AI-app retention data. 24 cards in
+   the company brain.
+
 ### Card 125 · System-design brain, load-balancing algorithm and sticky sessions (R-117) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (411 cards) has one card from the HAProxy

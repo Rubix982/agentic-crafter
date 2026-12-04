@@ -3221,3 +3221,36 @@ chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-118 · Company brain: is it working (retention cohorts, vanity metrics, product-market fit test)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 126). Freeze recall in
+experiments/company-recall/memory-14.md (frozen sha256 alongside) before
+reading. Read The Lean Startup's measurement chapter (key lean, PDF pages)
+on vanity versus actionable metrics and cohort analysis. Fetch with plain
+curl, if served: Andreessen, "The only thing that matters" (pmarchive,
+2007); Vohra, "How Superhuman Built an Engine to Find Product/Market Fit"
+(First Round Review, 2018); one dated 2025–2026 source on retention or
+product-market fit for AI-era products. Save texts in
+agents/researcher/findings/web-sources/company/batch9 and
+company-brain/sources (both gitignored); keys in lookup.py and
+company_audit.py. Append company.is-it-working; audit; SKILL.md (asserted
+description edit within 1,400); BRANCHES.md; README; reinstall; commit and
+push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.is-it-working appended; sources in the file header); lookup.py and company_audit.py TEXT keys pmarca-pmf-2007, vohra-superhuman-2018, revenuecat-ai-retention-2026; texts in web-sources/company/batch9 and company-brain/sources (both gitignored); verified.tsv (101 quotes); SKILL.md description (asserted, within 1,400) and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-14.md (frozen, frozen.sha256): 9 of 10 fully supported, 1 partly
+- agents/shared/findings.md → [R-118]
+
+**Closed:** 2026-12-04
+

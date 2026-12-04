@@ -8,6 +8,8 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - tc-melius: TechCrunch, "Ex-Ramp engineers raise $20M for platform Melius after scrapping their first product" (6 October 2026), https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/.
   - tc-fde-2026: TechCrunch, "Forward-deployed engineers are the AI industry's latest talent obsession" (30 July 2026), https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession/.
 
+Added R-118, fetched 2026-12-04, cited as whole articles: pmarca-pmf-2007: Marc Andreessen, "The Pmarca Guide to Startups, part 4: The only thing that matters" (25 June 2007), https://pmarchive.com/guide_to_startups_part4.html; vohra-superhuman-2018: Rahul Vohra, "How Superhuman Built an Engine to Find Product/Market Fit" (First Round Review), https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/; revenuecat-ai-retention-2026: RevenueCat, "We studied 3,500+ AI-powered apps to see why some retain users better than others" (Margarita Loktionova, 18 August 2026), https://www.revenuecat.com/blog/growth/ai-app-retention-study. RevenueCat sells subscription infrastructure; the data are its customers' apps.
+
 Added R-096: ctci: Gayle Laakmann McDowell, *Cracking the Coding Interview*, 6th ed. (2015), from the user's library, cited by PDF page; lex-pichai-2025: transcript of Lex Fridman Podcast #471 with Sundar Pichai, CEO of Google (5 June 2025), https://lexfridman.com/sundar-pichai-transcript/, fetched 2026-12-04.
 
 The warning in core.md applies to every case here: funding is a bet by investors, not evidence that the approach works, and most figures are self-reported.
@@ -122,3 +124,33 @@ The warning in core.md applies to every case here: funding is a bet by investors
 - evidence:
   - "False negatives are acceptable." [ctci p. 17]
   - "we’ll introduce at least one round of in-person interviews for people just to make sure the fundamentals are there" [lex-pichai-2025]
+
+### company.is-it-working
+- dial: count totals that go up ↔ measure each cohort and ask the users who stay
+- ask: After launch, which numbers say whether the product is working: totals that only rise, or what each month's new users go on to do; how many would be very disappointed to lose it; and do users still come back after the first result or the first renewal?
+- schools:
+  - The Lean Startup (pdf pp. 123–124): cohort analysis looks at each group of customers who joined in the same period on its own, instead of cumulative totals. At IMVU the share of new customers who used the product at least five times rose from under 5% to almost 20% over seven months of work, while the share who paid stayed at about 1%; each cohort was "an independent report card".
+  - The Lean Startup (pdf pp. 128–129, 142–145): vanity metrics, such as total registered users and total revenue, give "the rosiest possible picture"; when they rise, everyone credits their own work. Good reports are actionable (clear cause and effect), accessible (people understand them) and auditable (the data can be checked by hand against real customers).
+  - Andreessen, "The only thing that matters" (2007): product/market fit means being in a good market with a product that can satisfy it, and you can feel when it is missing: customers not quite getting value, word of mouth not spreading, usage not growing fast, sales cycles too long, deals that never close. Before fit, do whatever it takes to get there; in a great market, the market pulls the product out of the startup.
+  - Vohra on Sean Ellis's survey (First Round Review): ask users who recently used the core product (Ellis: at least twice in the last two weeks) "How would you feel if you could no longer use the product?"; Ellis benchmarked nearly a hundred startups and found that those with strong traction almost always had over 40% answer "very disappointed". Results become directional at about 40 respondents.
+  - Vohra on Superhuman: it scored 22% in summer 2017, 33% after narrowing to the kind of user who answered "very disappointed", and 58% within three quarters, by spending half the roadmap on what those users loved and half on what held back the "somewhat disappointed" users who valued the same main benefit; it ignored the "not disappointed" users' requests and tracked the score weekly, monthly and quarterly.
+- 2025–2026 evidence:
+  - RevenueCat (August 2026), across its customers' subscription apps: AI apps earn 41% more revenue per payer in the first year than other subscription apps, but churn at 30% higher rates. Across 3,519 AI apps, the best-retaining third kept 13.9% of paid subscriptions after a year and the worst 1.4%; most of the gap opens at the first renewal (57.9% against 30.2% of monthly subscribers renewing once). It calls this a "one-and-done problem": users come for one impressive result and have no reason to return (revenuecat-ai-retention-2026).
+- then vs now: [inferred] Ries and Andreessen wrote when getting a product to work took most of a team's effort, so early usage said something about demand. Now a proof of concept can be built in days and novelty brings a first wave of sign-ups and payments, so first-month numbers say less than they did; the cohort that renews, and the share who would be very disappointed, carry more of the signal.
+- choose when:
+  - if the dashboard shows only totals (sign-ups, users, revenue to date) -> rebuild it by cohort: for each month's new users, the share who reached the core action, came back, paid and renewed (lean pp. 124, 129).
+  - if you have a few dozen active users -> run the survey on those who used the core product recently; around 40 answers give a direction, and over 40% "very disappointed" is the benchmark (vohra-superhuman-2018).
+  - if the score is under 40% -> narrow to the people who would be very disappointed, learn what they love, and split the roadmap between that and what holds back the nearly-convinced; ignore requests from the not-disappointed (vohra-superhuman-2018).
+  - if the product is an AI feature that delivers one striking result -> watch the first renewal and repeat use, not the first conversion, and build reasons to return (work that accumulates, results that improve with use) (revenuecat-ai-retention-2026).
+  - if a number went up -> ask what caused it before anyone takes credit, because people credit whatever they were working on (lean p. 142).
+- niche:
+  - Slack: in Hiten Shah's 2015 survey of 731 users, 51% said they would be very disappointed without it (vohra-superhuman-2018).
+  - Ries's test for auditability is that managers can spot-check the data with real customers: "Metrics are people, too" (lean p. 145).
+  - RevenueCat found 7-day trials more common among the best-retaining AI apps and no trial more common among the worst, but says these are patterns, not proof of causation (revenuecat-ai-retention-2026).
+- caution: The 40% line is an observed benchmark from one practitioner's surveys, not a law; RevenueCat's figures cover subscription apps on its own platform and are correlations; IMVU and Superhuman are single companies described by their founders.
+- evidence:
+  - "Each cohort represented an independent report card" [lean p. 124]
+  - "they give the rosiest possible picture" [lean p. 129]
+  - "Product/market fit means being in a good market with a product that can satisfy that market." [pmarca-pmf-2007]
+  - "Ellis found that the magic number was 40%" [vohra-superhuman-2018]
+  - "AI apps churn at 30% higher rates than traditional subscription apps." [revenuecat-ai-retention-2026]

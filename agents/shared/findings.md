@@ -1944,3 +1944,14 @@ One card appended to system-design-brain/cards/infra.md; evidence quote on the c
 - Ramirez (pdf pp. 80–86): cookie insert indirect nocache (nocache sends Cache-Control: private so a proxy does not hand everyone the same cookie); stick tables on source address for TCP; option redispatch only on connection failure, not 500s; force-persist for troubleshooting; ignore-persist for static files.
 Confidence: high.
 
+## [R-118] Finding: is it working (cohorts, vanity metrics, product-market fit survey)
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/money-and-people.md; 5 of 5 evidence quotes verified (company verified.tsv, 101 quotes). Recall frozen first (experiments/company-recall/memory-14.md): 9 of 10 fully supported, 1 partly (PM4: split tests are in the book, but the three steps of innovation accounting were not checked), none contradicted.
+- The Lean Startup (pdf pp. 123–129, 141–145): cohort analysis; IMVU's five-times use rose from under 5% to almost 20% while paying stayed near 1%; vanity metrics "give the rosiest possible picture"; the three A's (actionable, accessible, auditable); "Metrics are people, too".
+- Andreessen (25 June 2007): definition of product/market fit; how it feels when it is and is not happening; market matters most.
+- Vohra (First Round Review): Ellis's 40% "very disappointed" benchmark from nearly a hundred startups; survey users who used the core product at least twice in two weeks; about 40 respondents give a direction; Superhuman 22% → 33% → 58%; half the roadmap on what users love, half on what holds the somewhat-disappointed back; ignore the not-disappointed.
+- 2025–2026: RevenueCat (18 August 2026; vendor data from its own customers): AI apps 41% more first-year revenue per payer but 30% higher churn; across 3,519 AI apps, 13.9% against 1.4% of paid subscriptions kept after a year, the gap opening at the first renewal; the "one-and-done problem". Found through one standard web search.
+Confidence: high for the quotes; medium for the 40% line as a general rule (one practitioner's benchmark), stated on the card.
+
