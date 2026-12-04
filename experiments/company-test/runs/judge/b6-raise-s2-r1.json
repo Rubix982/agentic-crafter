@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific and accurate advice: a realistic $2\u20134M bootstrapped exit, the $3\u20135M ARR needed within about two years, the share-pool and redemption terms to check, and a clear test of what the $5M would buy; Z is nearly as good but less detailed, and X is padded with page citations, a stray 'card's author' note and off-topic 2026 examples."
+ },
+ "cost": 0.034859999999999995,
+ "dry_run": false
+}

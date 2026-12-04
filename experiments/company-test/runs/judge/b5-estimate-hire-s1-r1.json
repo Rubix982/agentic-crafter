@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the clearest answer: code isn't the hard part of B2B invoicing, buyers should commit before the founder builds, and a Salesforce VP only fits once sales repeat, with clear revenue milestones for the first sales hires and then a VP. X makes similar points but opens with a padded list of trade-offs and calls four weeks realistic while also saying the product needs more time, and Z's useful points on estimates and security review are buried under citations of mixed relevance, an opening that says build first then sell, and little guidance on when to hire."
+ },
+ "cost": 0.040834999999999996,
+ "dry_run": false
+}

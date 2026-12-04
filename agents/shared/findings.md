@@ -1236,3 +1236,15 @@ _Date: 2026-12-04_
 - Cost: about 2.7 times as much per answer ($0.18 against $0.07), and about 16% more words.
 
 Confidence: medium. One answer per cell, six briefs, a rubric drawn from the cards (so this measures delivery of the cards' content, not overall quality), and a hand pass by the cards' author who knew each answer's condition. Details: experiments/company-test/results.md.
+
+## [E-036] Finding: the brain's content reaches the answer, but a blind judge rates those answers worse
+
+_Date: 2026-12-04_
+
+- Second sample: delivery replicates (card-only points per brief: plain 0.83, placebo 1.00, brain 3.33).
+- Blind judging (fresh Opus 5.5 session, answers shuffled and rotated, 24 judgments): mean score plain 8.58, placebo 7.38, brain 5.71 of 10; plain picked best 23 of 24, brain 0 of 24; brain below plain in 24 of 24. The pre-registered prediction (brain beats both by at least 1.0, best in at least 12) fails, in the opposite direction.
+- The judge's reasons: brain answers "bury" sound advice under book page numbers and company stories that do not change what the founder should do, while plain answers spend their words on situation-specific detail (bar-number checks and ABA Formal Opinion 512, Supabase's HIPAA plan cost, invoicing price ranges, industry marketplaces). The judge also called post-cutoff cases (Relay, Melius) doubtful; it cannot verify events after its training data.
+- Reading E-035 and E-036 together: with the current skill workflow (cite books and pages, give both sides, warn about survivors, date cases) under a 400-word cap, the cards crowd out situation-specific advice. This repeats, in a new place, the crowd-out pattern of E-013, where a question list changed what answers contained. The cards' points themselves were credited where they changed the decision (the platform threat; a lawyer checking output).
+- Total cost of E-036: $2.69.
+
+Confidence: medium-high for the direction (24 of 24 judgments, two samples, position-controlled); low for the size, since the judge is one model of the same family and could not check recent cases.

@@ -1,0 +1,15 @@
+**Five changes before launch, most important first:**
+
+**1. Drop "unlimited."** Your costs rise with how much work the model does, and heavy users can cost ten times what light ones do. A flat $20 bets that most of your users will be light. Cursor (June–July 2025) had to switch its plan to usage-based pricing, then apologised and refunded charges after explaining the change badly. Add a monthly drafting allowance now, before many people are watching your prices.
+
+**2. Price on what it's worth to the lawyer, not on your costs.** $20 is what a cheap software tool costs. A lawyer billing $250 an hour who saves one hour a month gets over ten times that back. *The Personal MBA* says pricing by value usually supports the highest price (p. 129). It also gives a test: if doubling your price loses fewer than half your customers, the price was too low (p. 174). Launch higher, perhaps priced per firm. Lowering a price later is easier than raising it.
+
+**3. Replace the free tier with a short trial.** This one is my judgement, not the sources'. Free users cost you model calls, and cautious lawyers don't pass products around the way consumers do. Count only paying customers, and decide before launch what number would make you stop. *The Lean Startup* calls flattering signup counts "success theater."
+
+**4. Narrow "any law firm" to one segment**, for example small firms in one practice area and one jurisdiction. *Crossing the Chasm* says mainstream buyers "want to see well-established references" from people like them (p. 26). Harvey did this: its first trial was at one famous firm (Allen & Overy, Feb 2023), and it hired lawyers to sell. One caveat: Harvey raising money at $11B and then $15.5B in 2026 proves it could raise money, not that the approach works. It's one survivor, its revenue figures are self-reported, and it sells to big firms, the opposite end from you.
+
+**5. Get someone qualified to check what you can't judge.** Unless you practise law, you can't tell whether a clause is right. Legal mistakes give no quick warning; they surface in a dispute years later. Have a practising lawyer in your chosen segment review outputs before launch. Ideally make them an adviser, because they can also be your one way of reaching customers. *Zero to One* says one channel that works is enough (p. 107). Do the same for security, since firms will paste confidential client material into your product. In early 2026, Moltbook exposed its entire database, including users' private messages, through access settings its founder never checked.
+
+**One more risk:** clause drafting is a feature that Microsoft, Clio or Harvey could add. Your defence is depth in one niche's work and templates. Relay shut down in August 2026 after larger platforms built what it offered, though more than one thing caused that.
+
+These recommendations come from a set of founder-decision notes I checked first. They draw on twelve startup and decision-making books and a dozen hand-picked 2025–26 company cases.

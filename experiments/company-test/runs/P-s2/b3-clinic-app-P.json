@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 33535,
+ "stop_reason": "end_turn",
+ "session_id": "2f09e613-daf9-4ccb-a031-0be4e3797aad",
+ "total_cost_usd": 0.0670966,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 608,
+  "cache_read_input_tokens": 3263,
+  "output_tokens": 3169,
+  "output_tokens_details": {
+   "thinking_tokens": 2120
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 608
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2910,
+    "cache_read_input_tokens": 1768,
+    "cache_creation_input_tokens": 335,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 335,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 3169,
+   "cacheReadInputTokens": 3263,
+   "cacheCreationInputTokens": 608,
+   "webSearchRequests": 0,
+   "costUSD": 0.0670966,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2120,
+   "cacheCreationEphemeral5mInputTokens": 608,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**The main decisions and their trade-offs**\n\n1. **When to launch:** You can go live next week or wait 2\u20134 weeks. Launching now keeps the clinics excited. But a leak of health data could end your company and hurt the clinics. A short delay is easy to explain, and a breach isn't.\n2. **How to become compliant:** You can make your current setup compliant or move to an intake platform that's already compliant. Fixing your own setup keeps your product but adds monthly costs and paperwork. Switching is faster but takes away what makes you different.\n3. **Who checks the security:** You can rely on yourself and the AI builder, or pay a freelance backend engineer. Doing it yourself is free, but you can't check code you can't read. A review costs roughly $1\u20133k and a few days.\n4. **How much data to collect:** You can collect everything now or start smaller. Less data means less risk but less value to the clinics.\n\n**My advice**\n\nDon't collect real patient data next week. Tell the clinics: \"The pilot starts in 2\u20133 weeks, after a security review.\" Serious clinics will respect that. Before launch:\n\n1. **Lock down the database.** This is the most common failure in AI-built Supabase apps. A security setting called Row Level Security is often off or too loose. Then anyone with your public key, which is visible in your site's code, can read every patient record. Every table needs it switched on. Patients should be able to submit forms but not read them, and staff should only see their own clinic's records. Hire an engineer to actually try to break in.\n2. **Sign the legal agreements.** In the US, symptoms plus insurance details count as protected health information under HIPAA. That makes you a \"business associate.\" You need a signed agreement called a BAA with each clinic. You also need a BAA from every company that touches the data, including:\n   - Supabase (this requires its paid Team plan plus a HIPAA add-on, roughly $600+ a month)\n   - your hosting provider\n   - your email service\n   - any AI features\n\n   If a company won't sign a BAA, it can't see patient data. In the EU or UK, GDPR treats this as special-category data and works on similar principles.\n3. **Cover the basics.**\n   - Turn on two-factor login for clinic staff.\n   - Keep patient data out of analytics and error-tracking tools.\n   - Set up backups and test restoring them.\n   - Log who accesses records.\n   - Write a one-page plan for what to do if there's a breach.\n4. **Collect less.** Ask whether you need insurance numbers on day one, or whether the front desk can keep collecting them. Every field you store adds liability.\n5. **Protect yourself.** Form an LLC, use a simple pilot agreement, publish a privacy policy and get a quote for cyber insurance.\n\nYour working folder was empty, so this advice is general rather than based on your actual app.\n\nExpect about $1\u20133k up front plus monthly compliance costs. That's the real cost of entering healthcare, so set your prices to cover it.",
+ "ttft_ms": 3392,
+ "type": "result",
+ "duration_ms": 35017,
+ "uuid": "08595fea-5ce3-470f-85e2-34129109ae6e",
+ "ttft_stream_ms": 1168,
+ "time_to_request_ms": 270,
+ "first_content_frame_ms": 1168,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

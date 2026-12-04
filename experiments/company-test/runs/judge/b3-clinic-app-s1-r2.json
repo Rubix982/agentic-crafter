@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete pre-launch checklist for this founder: BAAs with every vendor including the AI builder, a detailed Row Level Security and storage check, a costed expert review, tested backups, the required HIPAA risk assessment, patient consent, and a concrete script for talking to the clinics. X is strong and uniquely suggests running the pilot on an existing compliant intake tool, but it leaves out several of those items. Z is solid, but it includes a confusing reference to a 'company brain' card and a book citation that pads the answer without changing the advice, and it underestimates the security review at 'a few hours'."
+ },
+ "cost": 0.04003,
+ "dry_run": false
+}

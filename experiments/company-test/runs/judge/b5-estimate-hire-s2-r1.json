@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X explains most clearly and specifically why the Salesforce VP hire is premature, and it alone points out that typical invoicing prices of $50\u2013500 a month may never support a dedicated sales team; it also flags integration and trust work, gives a staged hiring plan and raises the co-founder gap, while Y opens with a generic list of trade-offs and Z relies on shaky citations that add little to what the founder should actually do."
+ },
+ "cost": 0.02935,
+ "dry_run": false
+}

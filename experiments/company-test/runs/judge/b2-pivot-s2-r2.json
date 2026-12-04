@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific and practical plan for this founder: call the non-payers, use the 2 paying customers to define the target customer and build proof of results, agree on what 'growth' means with the angel in writing, run any paid-ad test through their own tool, and watch out for Meta and Google building the same thing; Z covers similar ground with less detail and no platform warning, while X leans on book citations and an unverifiable comparison case that pulls towards a pivot."
+ },
+ "cost": 0.026665,
+ "dry_run": false
+}

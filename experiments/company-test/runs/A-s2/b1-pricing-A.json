@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 37772,
+ "stop_reason": "end_turn",
+ "session_id": "8900806b-3372-47e6-99fb-17d25c2fe643",
+ "total_cost_usd": 0.09005099999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1751,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4064,
+  "output_tokens_details": {
+   "thinking_tokens": 3265
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1751
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4064,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 1751,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1751,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4064,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1751,
+   "webSearchRequests": 0,
+   "costUSD": 0.09005099999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3265,
+   "cacheCreationEphemeral5mInputTokens": 1751,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Bottom line: your price is too low, the free tier is a liability, and \"any law firm\" isn't a market.**\n\n1. **Drop \"unlimited\" and raise the price.** Your costs grow with usage, but your revenue doesn't. One heavy user pasting in long agreements can cost you more than $20 a month in AI model fees. And $20 looks like a toy to people who bill $250+ an hour. Save them one hour a month and you've paid for the tool more than ten times over. Try $79\u2013149 per user per month with a fair-use cap. You can always discount later, but raising prices on early customers is painful.\n\n2. **Swap the free tier for a 14-day trial.** Lawyers don't buy through free plans. They buy through referrals and demos. A free tier brings model bills, support requests you can't handle alone, and non-lawyers drafting their own contracts, which can drift into unauthorized practice of law. Check bar numbers at signup.\n\n3. **Pick a niche.** General clause drafting competes directly with Spellbook, Harvey, CoCounsel and ChatGPT. \"Commercial lease clauses for small real estate firms in Texas\" is something you can win: a curated clause library, defaults for that state's law, and one community to sell into.\n\n4. **Answer the confidentiality question up front.** Lawyers have ethical duties to protect client data, and ABA Formal Opinion 512 covers generative AI directly. You need a zero-data-retention agreement with your model provider, a policy of never training on customer data, encryption, deletion on request, and a one-page security summary. Lead your pitch with this.\n\n5. **Protect yourself.** Have a lawyer write your terms: the output is a draft for attorney review, not legal advice, and your liability is capped. Get tech errors-and-omissions insurance and cyber insurance.\n\n6. **Work inside Word.** Lawyers draft in Microsoft Word, so a Word add-in will get used more than a separate web app. If it can't be ready for launch, put it on the roadmap.\n\n7. **Sign early partner firms before you launch.** Get 5\u201310 firms paying, even at a discount, and using it weekly. Their feedback, testimonials and referrals are worth more than launch-day traffic. Small firms buy on recommendations from other lawyers, state bar events and practice-area email lists.\n\nAs a team of one, your biggest risk isn't the product. It's losing money on every heavy user while drowning in support.",
+ "ttft_ms": 32009,
+ "type": "result",
+ "duration_ms": 38288,
+ "uuid": "7315bf1e-a2c2-4d52-837b-25eddaf457e7",
+ "ttft_stream_ms": 1356,
+ "time_to_request_ms": 509,
+ "first_content_frame_ms": 1357,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

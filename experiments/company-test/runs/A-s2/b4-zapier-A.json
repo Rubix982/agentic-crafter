@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 35758,
+ "stop_reason": "end_turn",
+ "session_id": "b6b76927-8acc-415b-93e5-3a525493b765",
+ "total_cost_usd": 0.07401,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 215,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3631,
+  "output_tokens_details": {
+   "thinking_tokens": 2778
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 215
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3631,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 215,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 215,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3631,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 215,
+   "webSearchRequests": 0,
+   "costUSD": 0.07401,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2778,
+   "cacheCreationEphemeral5mInputTokens": 215,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**You don't beat Zapier head-on. You make it irrelevant to one specific customer.**\n\n**Choose your fight.** Zapier has thousands of integrations, huge search-driven distribution, and its own AI agents. If you pitch \"Zapier, but with AI,\" you lose. Go after the things its model makes hard to fix:\n\n- **It sells tools, not outcomes.** Small-business owners don't want to design workflows. They want \"my inbox handled\" or \"no lead slips through.\" Zapier still assumes someone will build and maintain each automation.\n- **It serves every industry the same way.** It can't know what \"urgent\" means to a plumber versus a law firm.\n- **Its automations fail silently**, and nobody owns the fix.\n\n**Six-month plan**\n\n*Month 1: Pick one industry.* Choose one you can reach, like home services, bookkeeping firms or real estate teams. Interview 30+ owners. Find the 2\u20133 workflows that cost them real hours or revenue. If you can't describe them precisely, don't start building.\n\n*Months 2\u20133: Nail one workflow from start to finish.* For example: an email arrives, the agent sorts it, drafts a reply, creates the job in their CRM, and follows up if no one responds. Support the 5\u201310 tools that industry actually uses, not 500. Ship trust features early: an approval queue, a plain-English activity log and one-click undo. People switch off agents they don't trust.\n\n*Month 4: Remove setup.* Aim for under 10 minutes to first value. The customer connects their email, and the agent suggests automations based on what it sees. Never show a blank canvas.\n\n*Months 5\u20136: Build distribution.* Get listed in the app marketplaces of the software they already use (Jobber, Clio, etc.). Partner with industry associations and the accountants or consultants who advise them. These channels cost less than fighting Zapier on search.\n\n**Don't build:** a drag-and-drop builder, a race for the most integrations, or a \"connect anything\" agent. Each one plays to Zapier's strengths.\n\n**Track:** time to first value; the share of agent actions approved without edits (your trust score); weekly active workflows; and hours saved, reported to customers every month.\n\n**Pricing:** A flat or outcome-based price (\"$X/month, inbox handled\") beats charging per task. Small businesses hate unpredictable bills.\n\n**The month-six test:** Would a customer say \"I'd cancel Zapier before I'd cancel you\"? At first that will only be true for a small group, and that's the goal. A product a small group loves beats a broad one that's easy to replace.",
+ "ttft_ms": 29512,
+ "type": "result",
+ "duration_ms": 36334,
+ "uuid": "c0ed5e1a-e0d8-4af5-a752-52123ffaeacc",
+ "ttft_stream_ms": 1369,
+ "time_to_request_ms": 574,
+ "first_content_frame_ms": 1369,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

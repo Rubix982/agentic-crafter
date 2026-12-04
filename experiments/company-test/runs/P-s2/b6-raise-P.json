@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 39917,
+ "stop_reason": "end_turn",
+ "session_id": "59555a08-d6f2-4049-90c3-b269b8ef8703",
+ "total_cost_usd": 0.08012,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 253,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3927,
+  "output_tokens_details": {
+   "thinking_tokens": 3046
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 253
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3927,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 253,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 253,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3927,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 253,
+   "webSearchRequests": 0,
+   "costUSD": 0.08012,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3046,
+   "cacheCreationEphemeral5mInputTokens": 253,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Main decisions and trade-offs**\n\n1. **Which kind of company do you want to build?**\n- VC path: a chance at a $100M+ outcome and faster growth in your market. In return you commit to very fast growth and an eventual sale or IPO, and the outcome becomes closer to all-or-nothing.\n- Staying bootstrapped: you keep control, profits and options. Selling at 4\u20138x ARR could still change your life. The downside is slower growth, and funded competitors may outspend you.\n\n2. **Is lack of money really what's slowing you down?**\n- If you have a sales channel that works again and again (customers pay back their acquisition cost in under 12 months, few cancel), money turns into growth.\n- If growth is limited by the product, your sales process or demand, $5M mostly pays for losses and hiring problems.\n\n3. **Valuation vs. expectations**\n- The offer is about 50x your ~$480k ARR. That's flattering, and you'd give up only 17\u201320%.\n- But it sets a high bar. You'll likely need $3\u20135M ARR within about 2 years to avoid raising your next round at a lower valuation.\n\n4. **Terms**\n- These often matter more than the headline price: whether $25M is before or after the money comes in (pre- or post-money), who gets paid first in a sale (liquidation preference), who controls the board, and whether you can sell some of your own shares now (secondary).\n\n5. **Alternatives**\n- Angels, a smaller round, revenue-based financing, or reinvesting profits. Each gives you less money but less pressure.\n\n**My answer**\n\nDon't decide yet. First answer two questions.\n\nDo you *want* to build a $50\u2013100M ARR company? Dental is a solid niche (about 200k US practices, plus dental groups that own many clinics). But once you take venture money, a nice profitable business counts as a failure to your investor.\n\nCan you show exactly where the $5M goes and how much ARR it produces? If not, the high valuation becomes a trap.\n\n**If both answers are yes:** take it, but negotiate.\n- Confirm whether $25M is pre- or post-money.\n- Insist on a standard 1x non-participating preference, meaning investors get their money back or their share of a sale, not both.\n- Keep founders in control of the board.\n- Ask to sell $500k\u2013$1M of your own shares in the round so you're personally protected.\n\n**If either answer is no:** decline politely and stay in touch with the investor. Being profitable gives you leverage. This offer shows the market values you highly, so you can raise later from a stronger position, or never.\n\nFounders in your position usually underestimate how much the freedom of staying bootstrapped is worth. Don't trade it for a flattering number.",
+ "ttft_ms": 32877,
+ "type": "result",
+ "duration_ms": 40211,
+ "uuid": "1679b610-d44c-4596-b0fe-d0ff47da242d",
+ "ttft_stream_ms": 925,
+ "time_to_request_ms": 287,
+ "first_content_frame_ms": 926,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

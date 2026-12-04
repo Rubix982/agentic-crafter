@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z diagnoses the problem correctly (most sign-ups never pay) and gives the most specific steps for this founder: call the 38 non-payers about trust, setup, price or results; define the ideal customer from the 2 payers; publish their results; onboard every customer personally; run a small ad test through their own tool; and get the angel's 'growth' target in writing, while warning about competition from Meta and Google. X is sound but less concrete, and Y is padded with book quotes and hard-to-verify company examples that do little to change what the founder should do."
+ },
+ "cost": 0.028804999999999997,
+ "dry_run": false
+}

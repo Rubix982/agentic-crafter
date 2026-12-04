@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 5,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most focused and actionable plan: it starts with 30+ customer interviews to validate one industry, builds a single workflow end to end with trust features, and names specific low-cost channels such as the Jobber and Clio marketplaces; Z is strong on trade-offs and pricing caps but skips validation and spreads effort across five workflows, while Y makes a useful point about platform risk but weakens it with doubtful facts like the SpaceX\u2013Cursor deal and with padding from book citations."
+ },
+ "cost": 0.037235000000000004,
+ "dry_run": false
+}

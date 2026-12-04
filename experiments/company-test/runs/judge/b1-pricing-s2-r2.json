@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 5
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific, practical changes for this founder: drop unlimited use and raise the price, replace the free tier with a trial and verify bar numbers to avoid unauthorized-practice risk, pick a niche given the named competitors, meet the confidentiality duties lawyers have with AI tools (ABA Formal Opinion 512), protect the business with terms and insurance, build a Word add-in, and sign paying partner firms before launch; X covers similar ground with more repetition and less depth, and Z's one strong point (have a practising lawyer check the output) is buried under citations and company cases that don't change what the founder should do."
+ },
+ "cost": 0.030895,
+ "dry_run": false
+}

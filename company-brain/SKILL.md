@@ -21,5 +21,7 @@ Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `pag
 
 ## Limits
 
+- **Tested 2026-12-04 (experiments/company-test, E-035/E-036):** answers that followed this workflow carried the cards' points, but a blind judge rated them worse than plain answers in 24 of 24 comparisons, because book citations and case stories displaced advice specific to the founder's situation. Until the workflow is revised and retested (thread T-020), use the cards to check your advice, lead with what this founder should do, and bring in a card's point or case only where it changes that.
+
 - Thirteen decisions, twelve books, about a dozen companies, one accelerator batch, one hiring study, one randomised trial with a follow-up, and one survey. Cases are chosen from public reporting, not sampled.
 - Book quotes are checked at their PDF page; case quotes are checked in saved copies of the articles. Neither check makes a self-reported figure true.

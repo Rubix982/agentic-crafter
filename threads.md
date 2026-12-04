@@ -193,3 +193,27 @@ kept from going stale?
 **Opened:** 2026-12-04
 **Question:** Cursor's site now reads "Cursor is now Grok Build" (seen 2026-12-04 on cursor.com), and one secondary source says Salesforce completed buying Fin in September 2026; should company.compete-or-avoid and company.pricing be updated once a dated primary source is saved, and how often should cases be re-checked?
 **Answer:** —
+
+### T-020 · Revise how the brains are used so cards inform the answer instead of filling it
+
+**Status:** open
+**Parent:** T-013
+**Opened:** 2026-12-04
+**Question:** E-036 found brain answers judged worse because citations and cases displaced situation-specific advice. Does a revised workflow (answer first from the founder's situation, consult cards silently, add a card's point only where it changes what to do, sources in one closing line, never name the brain) keep the delivery gain and close the quality gap, measured with the frozen judge on the same briefs?
+**Answer:** —
+
+### T-021 · Does a judge read post-cutoff cases as unverifiable or invented?
+
+**Status:** open
+**Parent:** T-020
+**Opened:** 2026-12-04
+**Question:** The blind judge called Relay and Melius (after its June 2026 cutoff) doubtful. Would giving the judge the source links, or quoting the source date, change its scores, and does the same apply to a human reader?
+**Answer:** —
+
+### T-022 · Does the system-design brain crowd out answers the same way?
+
+**Status:** open
+**Parent:** T-020
+**Opened:** 2026-12-04
+**Question:** Its SKILL.md also asks for page-cited points; E-016's 35/41 sourced points were never judged blind against an answer written without it.
+**Answer:** —

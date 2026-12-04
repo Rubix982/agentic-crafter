@@ -1,0 +1,4 @@
+A: mean score 8.58 (n=24), picked best 23/24
+P: mean score 7.38 (n=24), picked best 1/24
+B: mean score 5.71 (n=24), picked best 0/24
+unparsed verdicts: 0; judge cost $0.82

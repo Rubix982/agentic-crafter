@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X is the clearest and most actionable: it explains why hiring a Salesforce VP now is the wrong move, names the parts of invoicing that are actually hard, and sets out a concrete step-by-step plan with hiring milestones, while Y adds useful warnings about estimates and security but pads them with citations that don't change what to do, and Z spends space on a generic trade-off list before giving advice that repeats X's."
+ },
+ "cost": 0.033030000000000004,
+ "dry_run": false
+}

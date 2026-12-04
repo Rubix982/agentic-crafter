@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most direct plan that fits the founder's situation: find out why 38 of 40 sign-ups didn't pay, prove a measurable return for the 2 customers who did, sell by hand to a narrow group of customers, and agree a written definition of growth with the angel while keeping other investors in play. Z gives similar advice but spends space on a trade-off section that adds little. Y makes one useful point, that Meta's and Google's own tools already automate ad budgets, but it is padded with book references that don't change the advice and with company examples that can't be checked."
+ },
+ "cost": 0.03387,
+ "dry_run": false
+}

@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 39167,
+ "stop_reason": "end_turn",
+ "session_id": "2ec11d60-0775-4c7c-8765-09aa57d5647d",
+ "total_cost_usd": 0.1101422,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 7829,
+  "cache_read_input_tokens": 12986,
+  "output_tokens": 3418,
+  "output_tokens_details": {
+   "thinking_tokens": 1822
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 7829
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2755,
+    "cache_read_input_tokens": 4326,
+    "cache_creation_input_tokens": 5007,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5007,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3418,
+   "cacheReadInputTokens": 12986,
+   "cacheCreationInputTokens": 7829,
+   "webSearchRequests": 0,
+   "costUSD": 0.1101422,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1822,
+   "cacheCreationEphemeral5mInputTokens": 7829,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TUjwjLKb5RGLuhDrbGAidC",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.raise-or-bootstrap && echo ---- && python3 lookup.py show company.team-size-and-capital && echo ---- && python3 lookup.py show company.what-not-to-build",
+    "description": "Show raise-or-bootstrap and related cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wouldn't take it yet, and I wouldn't take it without thinking hard first. It makes sense only if you can name what $5M buys that your profits can't, and if you actually want to build a venture-scale company.\n\n**What the offer really is.** $5M at $25M values you at about 52 times your $480k of yearly revenue, and costs you 20% if $25M includes the new money. Thiel (*Zero to One*, p. 67) says venture firms should only back companies that could return their whole fund. So you'd be signing up to chase an exit of $250M or more, which means roughly tripling every year. You'd also be giving up the $15\u201330M sale that would change three people's lives. Once investors hold a $5M liquidation preference (they get paid back first in a sale) and a board seat, a small sale gets much harder to say yes to.\n\n**Three tests:**\n\n1. **Does the money buy something you can't earn in time?** Kaufman (*Personal MBA*, pp. 192\u2013196) calls funding \"rocket fuel.\" It speeds up a business that's already working and makes a flawed one explode. Use it only for things you couldn't do any other way. In dental software, the thing slowing growth is almost certainly selling to clinics, not writing code. If you have a repeatable sales channel with known costs and payback, and cash is the only limit, money helps. If not, $5M buys staff, not growth.\n\n2. **Can dental software return a venture fund?** One rule here comes from the card's author, not from a book: if the realistic ceiling is a very good business but not a fund-sized one, venture money is the wrong kind. Size your market honestly before deciding.\n\n3. **Do you have to decide now?** Horowitz (*Hard Thing*, p. 24) saw Loudcloud go from the hottest startup to unfundable in six months, so investor interest doesn't last. But you're profitable, so you aren't the one racing that clock. And one investor saying yes means others might too (p. 23).\n\n**The 2026 examples.** Base44 stayed bootstrapped and sold to Wix for about $80M rather than raise. That was June 2025, so treat it as history. Thinking Machines raised $2B before shipping anything, because nobody can pay for training AI models out of early revenue. You look much more like Base44. But both are survivors picked because they made the news, and Base44's profit is self-reported. Neither a big round nor a big sale proves the path was right.\n\n**What I'd do:** Write out exactly what the $5M pays for: which sales channels, which hires, and what you'd hit in 24 months. If you can't, decline politely and stay in touch. If you can, negotiate:\n- a smaller round\n- selling some of your own shares (secondary) to take money off the table\n- a 1\u00d7 non-participating preference\n- no control terms\n\nIf all you need is money for sales and marketing, look at revenue-based financing too. It doesn't commit you to a $250M outcome.",
+ "ttft_ms": 2187,
+ "type": "result",
+ "duration_ms": 42044,
+ "uuid": "f094c99f-91e5-4d41-bbe7-45aad50f5508",
+ "ttft_stream_ms": 1821,
+ "time_to_request_ms": 634,
+ "first_content_frame_ms": 1821,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

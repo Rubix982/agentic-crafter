@@ -1,0 +1,6 @@
+7147feae8df45d9e1ac5d741cddda1e4f8ba2b03103d8f14c5c2e2dcc022deea  judge.py
+67e9ac2518680903a873aad8a14cdce8021bdf8670f6227ba6e96cf0973e51fd  design-e036.md
+206da3ee5556b336d0db449b345f4596a17f1dedc6007a6b4e9bd06d6f83389e  run.py
+e1ed243a5592aba17a6ecea46d9696182b57661f78b3552a5fcecf420c08abdc  score.py
+f92285fff6cb6ee9292433465b3013df64fabb21dabc78ba5a820baafb6211e5  briefs.json
+# E-036: run.py gained --sample (sample 1 behaviour unchanged) before any E-036 call; briefs.json and score.py unchanged since E-035.

@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most concrete, well-fitted 90-day plan: find out why 38 sign-ups didn't pay, turn measured return-on-ad-spend gains into case studies, sell by hand to a narrow niche, keep paid ads to a small test run through their own tool, and agree a written 'growth' target with the angel while recognising her offer isn't a term sheet; X is nearly as good but slightly less sharp, and Z raises a valuable point about Meta and Google already automating budget allocation but buries it under quoted authors and doubtful company examples."
+ },
+ "cost": 0.033354999999999996,
+ "dry_run": false
+}

@@ -1007,3 +1007,35 @@ Run retrieval.py. Do not run billed calls without the user's approval.
 - agents/shared/findings.md → [E-035] parts 1 and 2
 
 **Closed:** 2026-12-04
+
+---
+
+### E-036 · Company brain: second sample and blind quality judging
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 49). In experiments/company-test/: add --sample to
+run.py (sample 2 writes runs/<cond>-s2/); write judge.py: for each brief and
+sample, one `claude -p --bare` call per order (two orders, the second the
+reverse of a seeded random first), shown the brief and the three answers as
+X, Y, Z, asked for JSON scores 1-10, the best, and a one-sentence reason, told
+not to reward citations or named cases for their own sake; budget cap $0.50
+per call. Write design-e036.md with the prediction; freeze with
+frozen-e036.sha256 before any call. Dry-run the judge parser on a stub. Then
+run sample 2 (18 calls, cap $1.50) and the judge (24 calls). Score regex
+points on sample 2 and summarise the judge. Spending approved by the user as
+option 1 ("about $2" for the second sample) plus about $2 of judging.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/company-test/: judge.py, design-e036.md, frozen-e036.sha256, run.py (--sample), runs/A-s2, P-s2, B-s2, runs/judge/ (24 verdicts), runs/judge-summary.txt, runs/score-mechanical-s2.txt; results.md (E-036 section)
+- agents/shared/findings.md → [E-036]
+
+**Closed:** 2026-12-04

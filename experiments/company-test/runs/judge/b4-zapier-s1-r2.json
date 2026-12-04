@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the most complete and actionable plan for this founder: one vertical and one outcome, four 6-week bets, trust features, a context moat that builds over time, three clear metrics, distribution through channels the industry already trusts, value pricing, and a test to run before committing to the roadmap; Y is nearly as good but says less about distribution, and Z has some sharp points (the threat from Gmail and Outlook, paying pilots, stop criteria) but is padded with hedged citations and possibly wrong facts."
+ },
+ "cost": 0.031920000000000004,
+ "dry_run": false
+}

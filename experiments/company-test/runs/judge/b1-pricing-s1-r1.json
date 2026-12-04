@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 5,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most complete advice for this founder, with clear actions and the right reasons for each: higher pricing with the minutes-of-billable-time math, a card-on-file trial, a niche with a concrete way to reach buyers, protection against non-lawyers misusing drafts and the liability that brings, a confidentiality checklist that covers what happens to data if the solo founder can't continue, lawyer-graded draft quality, a Word add-in, and paying partner firms. X covers much of the same ground with good trade-offs but leaves out checking draft quality, and Y makes useful points but buries them under book page numbers and company examples, some unverifiable, that don't change what the founder should do."
+ },
+ "cost": 0.044826,
+ "dry_run": false
+}

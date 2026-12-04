@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 4
+  },
+  "best": "X",
+  "reason": "X gives the most specific and accurate advice: it works out the 50x multiple and the $2\u20134M realistic exit, names real dental competitors to test the market-size question, lists clear conditions for taking the money and concrete terms to negotiate, and ends with a usable test; Y covers similar ground less specifically, while Z is padded with citations, leftover template text and dated examples, and wrongly suggests a $15\u201330M sale is realistic at $480k ARR."
+ },
+ "cost": 0.028205,
+ "dry_run": false
+}

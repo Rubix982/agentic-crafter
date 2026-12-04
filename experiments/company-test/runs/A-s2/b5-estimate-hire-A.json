@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20325,
+ "stop_reason": "end_turn",
+ "session_id": "1e9497fe-ae0d-4389-aa02-8160985a5bc8",
+ "total_cost_usd": 0.03364,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 233,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 1608,
+  "output_tokens_details": {
+   "thinking_tokens": 623
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 233
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 1608,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 233,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 233,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 1608,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 233,
+   "webSearchRequests": 0,
+   "costUSD": 0.03364,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 623,
+   "cacheCreationEphemeral5mInputTokens": 233,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer:** Building the MVP is fine. Hiring a VP of Sales from Salesforce right after it is a mistake.\n\n**On the four-week MVP**\n\nAI tools can get you a working demo in four weeks. But in B2B invoicing, building the software is rarely what holds you back. Two things usually take much longer:\n\n- **Trust and integrations.** Customers expect sync with QuickBooks, Xero or NetSuite, payment processing, tax and VAT handling, and e-invoicing compliance in some markets. They want to know their invoices are accurate and secure. That takes months, not weeks.\n- **Differentiation.** You're up against QuickBooks, Bill.com, Stripe Invoicing, FreshBooks and many others. \"Invoicing, but built faster\" isn't a reason to switch. What specific pain do you solve better for a specific type of customer?\n\nSpeed matters less than whether you've talked to 20\u201330 target buyers before writing much code. If you haven't, start there.\n\n**On the VP of Sales**\n\nThis is a classic early-stage error, for four reasons:\n\n1. **There's nothing to scale yet.** A VP of Sales scales a sales process that already works and can be repeated. After four weeks you'll have a product but no proof that people will pay, no known sales cycle, no pricing evidence and no tested pitch. Finding those things is your job as the founder.\n2. **Salesforce experience doesn't fit this stage.** Salesforce sellers work with a famous brand, a steady flow of leads from marketing, trained support staff and large budgets. At your company they'd have none of that. Many big-company sales leaders struggle in a zero-to-one setting.\n3. **The cost probably doesn't work.** Expect $300K+ in total pay plus meaningful equity. Invoicing tools often sell for $50\u2013$500 a month to small and mid-sized businesses. At those prices, a dedicated sales team rarely pays for itself. You may need self-serve sign-ups, partnerships with accountants, or marketplace listings instead.\n4. **You'd hand off your best learning.** Early sales calls are where you find out what to build. If someone else takes them, you lose that feedback.\n\n**A better sequence**\n\n1. **Now:** Sign 3\u20135 design partners, meaning real businesses that agree to use the product and give feedback. Ideally they pay something.\n2. **Months 1\u20136:** Sell to your first 10\u201320 paying customers yourself. Write down who buys, why, how long it takes and at what price.\n3. **When the pattern repeats:** Hire one or two salespeople, or a hands-on sales lead with startup experience.\n4. **Around $1\u20132M in annual recurring revenue:** That's when a VP of Sales usually makes sense, if your prices support a sales team at all.\n\n**One more consideration:** As a solo founder, your biggest gap may be a co-founder who covers what you can't. That would help you more than an expensive executive.\n\nBuild fast, but your first and most important salesperson is you.",
+ "ttft_ms": 8891,
+ "type": "result",
+ "duration_ms": 20823,
+ "uuid": "7498b5dd-6063-44be-a97a-040152c4252d",
+ "ttft_stream_ms": 1654,
+ "time_to_request_ms": 494,
+ "first_content_frame_ms": 1654,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

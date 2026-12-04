@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z gives the same core advice on HIPAA, the BAAs and locking down Supabase Row Level Security as the others, and adds the details that change the decision: Supabase's HIPAA setup costs about $600+ a month, buying an already-compliant intake platform is an option, patients should be able to submit forms but not read them, and pricing must cover compliance costs. X is clean and actionable but less specific, and Y buries good advice under mental-model and book references that read as padding."
+ },
+ "cost": 0.034805,
+ "dry_run": false
+}

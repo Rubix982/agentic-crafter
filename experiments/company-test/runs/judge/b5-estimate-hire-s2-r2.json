@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the same sound order as the others (validate the product, sell it yourself, then hire), and adds a key point the others miss: a typical invoicing price of $50\u2013$500 a month may never pay for a dedicated sales team, let alone a $300K+ VP, so self-serve sign-ups or accountant partnerships may suit better. X is solid but spends space on a generic trade-off list, and Y buries useful points (the AI time-estimate evidence, a security review) under citations and caveats."
+ },
+ "cost": 0.026035,
+ "dry_run": false
+}

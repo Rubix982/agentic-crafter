@@ -17,6 +17,38 @@
 
 ## Closed cards
 
+### Card 49 · Is the brain's advice better, judged blind? (E-036) · 2026-12-04
+
+1. **WHERE WE ARE.** E-035: consulting the company brain raised card-only
+   points per brief from 1.67 (plain) and 1.33 (placebo) to 3.17 of 4, with
+   one answer per cell, scored by a rubric drawn from the cards and a hand
+   pass by the cards' author.
+2. **WHAT WE ARE DOING.** Collect a second answer per brief and condition
+   (18 calls), then have a separate Claude session, blind to condition,
+   score the three answers to each brief from 1 to 10 and pick the best,
+   twice per brief and sample with the order reversed (24 calls).
+3. **WHY.** It is not known whether the brain's extra content makes the
+   advice better, or only better-sourced, nor how much one condition's
+   answers vary between samples.
+4. **WHAT IS AFFECTED.** experiments/company-test/ (run.py gains --sample;
+   new judge.py, design-e036.md); results.md; README's sentence on E-035.
+5. **CONCLUSION IF WE DO IT.** If B's mean blind score beats both A's and
+   P's by at least 1.0 and B is picked best in at least 12 of 24 judgments
+   (chance: 8), the brain improves the advice as judged blind. Otherwise
+   "no quality advantage detected at this size", and the README says the
+   brain delivers its content without a measured gain in quality.
+6. **CONSEQUENCE OF NOT DOING IT.** The only evidence for the brain is a
+   rubric made from its own cards, which a reviewer would call circular.
+
+   **Result.** Second branch, and stronger than it: a blind judge scored
+   the brain answers 5.71 against 8.58 (plain) and 7.38 (placebo), picked
+   plain best in 23 of 24 judgments and the brain in 0, and put the brain
+   below plain in 24 of 24. Delivery replicated (card-only points 3.33
+   against 0.83 and 1.00). The judge's reasons: citations and case stories
+   took the place of situation-specific advice. README corrected to say
+   the brain delivers its content but, as now used, made answers worse.
+   $2.69.
+
 ### Card 48 · Does the company brain change founder advice? (E-035) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain has 13 cards (68 quotes verified) and

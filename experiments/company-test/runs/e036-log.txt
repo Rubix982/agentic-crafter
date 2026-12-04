@@ -1,0 +1,42 @@
+b1-pricing A 0.09005099999999999 1
+b2-pivot A 0.05577 1
+b3-clinic-app A 0.08150479999999999 2
+b4-zapier A 0.07401 1
+b5-estimate-hire A 0.03364 1
+b6-raise A 0.060915000000000004 1
+b1-pricing P 0.080075 1
+b2-pivot P 0.06763999999999999 1
+b3-clinic-app P 0.0670966 2
+b4-zapier P 0.08062499999999999 1
+b5-estimate-hire P 0.09115499999999999 1
+b6-raise P 0.08012 1
+b1-pricing B 0.1879986 15
+b2-pivot B 0.273224 12
+b3-clinic-app B 0.12411900000000001 6
+b4-zapier B 0.1328502 8
+b5-estimate-hire B 0.1830268 11
+b6-raise B 0.1101422 6
+b1-pricing-s1-r1 {'X': 'P', 'Y': 'B', 'Z': 'A'} Z 0.044826
+b1-pricing-s1-r2 {'X': 'B', 'Y': 'A', 'Z': 'P'} Y 0.028630000000000003
+b2-pivot-s1-r1 {'X': 'P', 'Y': 'A', 'Z': 'B'} Y 0.033354999999999996
+b2-pivot-s1-r2 {'X': 'A', 'Y': 'B', 'Z': 'P'} X 0.03387
+b3-clinic-app-s1-r1 {'X': 'B', 'Y': 'P', 'Z': 'A'} Z 0.040665
+b3-clinic-app-s1-r2 {'X': 'P', 'Y': 'A', 'Z': 'B'} Y 0.04003
+b4-zapier-s1-r1 {'X': 'B', 'Y': 'A', 'Z': 'P'} Y 0.038945
+b4-zapier-s1-r2 {'X': 'A', 'Y': 'P', 'Z': 'B'} X 0.031920000000000004
+b5-estimate-hire-s1-r1 {'X': 'P', 'Y': 'A', 'Z': 'B'} Y 0.040834999999999996
+b5-estimate-hire-s1-r2 {'X': 'A', 'Y': 'B', 'Z': 'P'} X 0.033030000000000004
+b6-raise-s1-r1 {'X': 'A', 'Y': 'B', 'Z': 'P'} X 0.03762
+b6-raise-s1-r2 {'X': 'B', 'Y': 'P', 'Z': 'A'} Z 0.037405
+b1-pricing-s2-r1 {'X': 'B', 'Y': 'P', 'Z': 'A'} Z 0.035574999999999996
+b1-pricing-s2-r2 {'X': 'P', 'Y': 'A', 'Z': 'B'} Y 0.030895
+b2-pivot-s2-r1 {'X': 'P', 'Y': 'B', 'Z': 'A'} Z 0.028804999999999997
+b2-pivot-s2-r2 {'X': 'B', 'Y': 'A', 'Z': 'P'} Y 0.026665
+b3-clinic-app-s2-r1 {'X': 'A', 'Y': 'B', 'Z': 'P'} Z 0.034805
+b3-clinic-app-s2-r2 {'X': 'B', 'Y': 'P', 'Z': 'A'} Z 0.032744999999999996
+b4-zapier-s2-r1 {'X': 'P', 'Y': 'A', 'Z': 'B'} Y 0.029675
+b4-zapier-s2-r2 {'X': 'A', 'Y': 'B', 'Z': 'P'} X 0.037235000000000004
+b5-estimate-hire-s2-r1 {'X': 'A', 'Y': 'P', 'Z': 'B'} X 0.02935
+b5-estimate-hire-s2-r2 {'X': 'P', 'Y': 'B', 'Z': 'A'} Z 0.026035
+b6-raise-s2-r1 {'X': 'B', 'Y': 'A', 'Z': 'P'} Y 0.034859999999999995
+b6-raise-s2-r2 {'X': 'A', 'Y': 'P', 'Z': 'B'} X 0.028205

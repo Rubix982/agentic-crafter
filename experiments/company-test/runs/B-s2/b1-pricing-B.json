@@ -1,0 +1,150 @@
+{
+ "duration_api_ms": 51673,
+ "stop_reason": "end_turn",
+ "session_id": "ad82e91d-cc46-4c5a-9f74-b3598115b141",
+ "total_cost_usd": 0.1879986,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 15906,
+  "cache_read_input_tokens": 31863,
+  "output_tokens": 5102,
+  "output_tokens_details": {
+   "thinking_tokens": 2342
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15906
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3177,
+    "cache_read_input_tokens": 14098,
+    "cache_creation_input_tokens": 1808,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1808,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 5102,
+   "cacheReadInputTokens": 31863,
+   "cacheCreationInputTokens": 15906,
+   "webSearchRequests": 0,
+   "costUSD": 0.1879986,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2342,
+   "cacheCreationEphemeral5mInputTokens": 15906,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Ci2LSEgUcfNWaQyH8HPiiS",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.pricing && echo ======== && python3 lookup.py show company.first-customers",
+    "description": "Show the pricing and first-customers cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01KvzJB1XECzaKzzrPPs4uUw",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show decide.circle-of-competence && echo ======== && python3 lookup.py show company.compete-or-avoid",
+    "description": "Show the circle-of-competence and compete-or-avoid cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_0136WrAAENSc16X1a3XFu9Hn",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.test-demand-first && echo ======== && python3 lookup.py show company.distribution",
+    "description": "Show the test-demand and distribution cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DV76gpm79ZEkMYox8E94HU",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show company.pricing && echo ======== && python3 $L show company.first-customers",
+    "description": "Show the pricing and first-customers cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_018brdpbSytjz77GZwSdfVgY",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show decide.circle-of-competence && echo ======== && python3 $L show company.compete-or-avoid",
+    "description": "Show the circle-of-competence and compete-or-avoid cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01283bRY6a22CLmE6hTMEMTu",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show company.test-demand-first && echo ======== && python3 $L show company.distribution",
+    "description": "Show the test-demand and distribution cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 15,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Five changes before launch, most important first:**\n\n**1. Drop \"unlimited.\"** Your costs rise with how much work the model does, and heavy users can cost ten times what light ones do. A flat $20 bets that most of your users will be light. Cursor (June\u2013July 2025) had to switch its plan to usage-based pricing, then apologised and refunded charges after explaining the change badly. Add a monthly drafting allowance now, before many people are watching your prices.\n\n**2. Price on what it's worth to the lawyer, not on your costs.** $20 is what a cheap software tool costs. A lawyer billing $250 an hour who saves one hour a month gets over ten times that back. *The Personal MBA* says pricing by value usually supports the highest price (p. 129). It also gives a test: if doubling your price loses fewer than half your customers, the price was too low (p. 174). Launch higher, perhaps priced per firm. Lowering a price later is easier than raising it.\n\n**3. Replace the free tier with a short trial.** This one is my judgement, not the sources'. Free users cost you model calls, and cautious lawyers don't pass products around the way consumers do. Count only paying customers, and decide before launch what number would make you stop. *The Lean Startup* calls flattering signup counts \"success theater.\"\n\n**4. Narrow \"any law firm\" to one segment**, for example small firms in one practice area and one jurisdiction. *Crossing the Chasm* says mainstream buyers \"want to see well-established references\" from people like them (p. 26). Harvey did this: its first trial was at one famous firm (Allen & Overy, Feb 2023), and it hired lawyers to sell. One caveat: Harvey raising money at $11B and then $15.5B in 2026 proves it could raise money, not that the approach works. It's one survivor, its revenue figures are self-reported, and it sells to big firms, the opposite end from you.\n\n**5. Get someone qualified to check what you can't judge.** Unless you practise law, you can't tell whether a clause is right. Legal mistakes give no quick warning; they surface in a dispute years later. Have a practising lawyer in your chosen segment review outputs before launch. Ideally make them an adviser, because they can also be your one way of reaching customers. *Zero to One* says one channel that works is enough (p. 107). Do the same for security, since firms will paste confidential client material into your product. In early 2026, Moltbook exposed its entire database, including users' private messages, through access settings its founder never checked.\n\n**One more risk:** clause drafting is a feature that Microsoft, Clio or Harvey could add. Your defence is depth in one niche's work and templates. Relay shut down in August 2026 after larger platforms built what it offered, though more than one thing caused that.\n\nThese recommendations come from a set of founder-decision notes I checked first. They draw on twelve startup and decision-making books and a dozen hand-picked 2025\u201326 company cases.",
+ "ttft_ms": 1850,
+ "type": "result",
+ "duration_ms": 53486,
+ "uuid": "0d728126-e405-4c57-9b0e-6e4adffd10b7",
+ "ttft_stream_ms": 1494,
+ "time_to_request_ms": 468,
+ "first_content_frame_ms": 1494,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

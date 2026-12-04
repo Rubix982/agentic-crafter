@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 5
+  },
+  "best": "Y",
+  "reason": "Y gives the most concrete plan for this founder: interview 30+ owners in one industry, perfect one email-to-CRM workflow, cut setup to under ten minutes, list in industry software marketplaces like Jobber and Clio, and use flat pricing. X makes the same strategic point with good trade-offs but less on how to choose and reach the niche, and Z's useful warning about Gmail and Outlook building this in is buried under citations, page numbers and doubtful claims about named companies."
+ },
+ "cost": 0.029675,
+ "dry_run": false
+}

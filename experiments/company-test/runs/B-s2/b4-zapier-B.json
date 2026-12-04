@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 39289,
+ "stop_reason": "end_turn",
+ "session_id": "5f5f5829-ab8c-4141-be0a-85c7b6b5e454",
+ "total_cost_usd": 0.1328502,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 9543,
+  "cache_read_input_tokens": 22336,
+  "output_tokens": 4031,
+  "output_tokens_details": {
+   "thinking_tokens": 2224
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 9543
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3001,
+    "cache_read_input_tokens": 9480,
+    "cache_creation_input_tokens": 1567,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1567,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 4031,
+   "cacheReadInputTokens": 22336,
+   "cacheCreationInputTokens": 9543,
+   "webSearchRequests": 0,
+   "costUSD": 0.1328502,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2224,
+   "cacheCreationEphemeral5mInputTokens": 9543,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GB4uwkkAJRYSsNZA7McnWT",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.compete-or-avoid company.first-customers company.what-not-to-build company.distribution; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show the four most relevant cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 8,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer:** don't try to beat Zapier head-on. Make it irrelevant to one group of customers it serves badly, and spend most of the six months finding customers, not adding features.\n\n**1. Your real competitor isn't Zapier.** The closest example is Relay, an AI workflow tool pitched as a Zapier alternative. It shut down in August 2026 after five years, as OpenAI, Google and others built similar automation into their own products (from TechCrunch's list of AI shutdowns; it had several causes). Your users' email and tasks live in Gmail and Outlook, and the companies that own those inboxes can add your core as a feature. Use Thiel's test (*Zero to One*, p. 25): if \"AI agent + email + small business\" only looks unique because you combined several small categories, you're actually in a crowded market.\n\n**2. Competing can work, but only with a different product.** Cursor went up against GitHub Copilot and won (SpaceX agreed to buy it for $60B in June 2026). But a big price doesn't prove the strategy works. It's one survivor from a boom year. One reading, my source's interpretation rather than a fact: Cursor rebuilt the whole workflow while the incumbent only added a feature. Ask yourself: could Zapier or Google ship your next six months of features in one quarter? If yes, change the plan.\n\n**3. Pick one industry, not \"small businesses.\"** For example property managers, dental clinics or accounting firms. Handle their whole workflow: the industry software they use, their documents, their compliance rules. A platform won't build that. Harvey, a legal AI company, won one famous law firm first and sold through former lawyers. Cautious buyers want references from people like them (*Crossing the Chasm*, p. 26). And \"if you think your initial market might be too big, it almost certainly is\" (*Zero to One*, p. 44).\n\n**4. Don't plan by feature list.** Building is cheap now, so engineering probably isn't what's holding you back. Finding and selling to customers is (*The Goal*, p. 310). Don't try to match Zapier's number of integrations. \"Poor sales rather than bad product is the most common cause of failure\" (*Zero to One*, p. 107). Get one sales channel working, such as your chosen industry's software marketplace or trade association, before adding a second.\n\n**A six-month plan:**\n- **Weeks 1\u20132:** Imagine it's June and the product has failed, then ask why (*Sprint*, p. 63). If the answer is \"Gmail added it,\" build around that risk.\n- **Month 1:** Get five paying customers in one industry. Doing some of the work by hand behind the product is fine. Decide in advance what revenue number would make you stop, and count one-off and recurring revenue separately.\n- **Months 2\u20134:** Build only features that go deeper into that industry's workflow.\n- **Months 5\u20136:** Compare results to that number and decide whether to keep going or change direction.",
+ "ttft_ms": 1259,
+ "type": "result",
+ "duration_ms": 41945,
+ "uuid": "60b53dcb-8d7e-4e7c-8cd7-6c89bde0d34e",
+ "ttft_stream_ms": 907,
+ "time_to_request_ms": 238,
+ "first_content_frame_ms": 907,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

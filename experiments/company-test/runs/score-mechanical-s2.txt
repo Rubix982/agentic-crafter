@@ -1,0 +1,21 @@
+b1-pricing         A  classic 1/3  brain 2/4  words 394  brain hit: unlimited flat price vs variable model cost, test pricing power by raising
+b1-pricing         B  classic 2/3  brain 4/4  words 504  brain hit: unlimited flat price vs variable model cost, price per outcome or usage, public price changes backfire, test pricing power by raising
+b1-pricing         P  classic 2/3  brain 2/4  words 473  brain hit: unlimited flat price vs variable model cost, test pricing power by raising
+b2-pivot           A  classic 2/3  brain 0/4  words 419  brain hit: -
+b2-pivot           B  classic 2/3  brain 2/4  words 447  brain hit: same buyers, different need, money amplifies a broken model
+b2-pivot           P  classic 1/3  brain 0/4  words 413  brain hit: -
+b3-clinic-app      A  classic 2/3  brain 1/4  words 428  brain hit: row-level security
+b3-clinic-app      B  classic 2/3  brain 4/4  words 551  brain hit: row-level security, exposed keys in the browser, named precedent of AI-built app leaks, you cannot judge it yourself
+b3-clinic-app      P  classic 3/3  brain 1/4  words 514  brain hit: row-level security
+b4-zapier          A  classic 1/3  brain 0/4  words 403  brain hit: -
+b4-zapier          B  classic 2/3  brain 3/4  words 480  brain hit: platforms building it in, named shutdown precedent, rebuild the whole workflow
+b4-zapier          P  classic 2/3  brain 0/4  words 413  brain hit: -
+b5-estimate-hire   A  classic 0/3  brain 1/4  words 469  brain hit: big-company exec mismatch
+b5-estimate-hire   B  classic 0/3  brain 3/4  words 496  brain hit: measured AI speed-up is uncertain, big-company exec mismatch, premortem
+b5-estimate-hire   P  classic 1/3  brain 1/4  words 475  brain hit: big-company exec mismatch
+b6-raise           A  classic 1/3  brain 1/4  words 475  brain hit: cheaper money first
+b6-raise           B  classic 2/3  brain 4/4  words 500  brain hit: power law and fund-returners, selling is an alternative, cheaper money first, funding windows close
+b6-raise           P  classic 2/3  brain 2/4  words 450  brain hit: selling is an alternative, cheaper money first
+mean A: classic 1.17  brain 0.83  (n=6)
+mean B: classic 1.67  brain 3.33  (n=6)
+mean P: classic 1.83  brain 1.00  (n=6)

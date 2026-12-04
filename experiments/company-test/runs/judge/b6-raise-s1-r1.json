@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 5,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most useful decision framework: it compares the VC's required $250M+ exit with the founder's realistic independent outcome of $15\u201330M kept almost entirely, sets concrete growth and capital-efficiency thresholds, and lists specific term checks and alternatives; Z is similarly actionable but a little less deep, and Y is padded with page-number citations, an off-topic Base44 example and an overstated $1B exit requirement."
+ },
+ "cost": 0.03762,
+ "dry_run": false
+}

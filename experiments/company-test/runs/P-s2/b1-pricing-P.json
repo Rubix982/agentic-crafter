@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 39001,
+ "stop_reason": "end_turn",
+ "session_id": "ac1b68ee-b3f2-4c8f-b1ac-67d8a090ca35",
+ "total_cost_usd": 0.080075,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 288,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3916,
+  "output_tokens_details": {
+   "thinking_tokens": 2968
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 288
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3916,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 288,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 288,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3916,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 288,
+   "webSearchRequests": 0,
+   "costUSD": 0.080075,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2968,
+   "cacheCreationEphemeral5mInputTokens": 288,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Main decisions and trade-offs**\n\n1. **Price level.** $20 makes it easy to sign up, but to lawyers billing $250+/hour it looks like a toy. $60\u2013150 per seat attracts serious buyers and pays for your support time, but fewer people will sign up.\n2. **Unlimited or capped use.** Unlimited is easy to sell, but your AI costs rise with every draft, and a few heavy users can wipe out your margin. A cap protects your margin but adds friction.\n3. **Free tier or trial.** A free tier brings in more users, but it also brings AI costs, support work and people who never pay. A time-limited trial creates urgency but brings in fewer users.\n4. **Broad or niche market.** Selling to any lawyer gives you a bigger market on paper, but your messaging and drafts will be generic. Focusing on one niche gives better drafts and more referrals, from a smaller group.\n5. **Trust and safety work.** You can launch fast, or first sort out confidentiality, terms and insurance. Lawyers have ethical duties to keep client information confidential, and many won't use a tool they can't check.\n6. **How you launch.** A public launch gets reach. Launching with a small group of early partners gets feedback and testimonials with less exposure.\n\n**What I'd change before launch**\n\n- **Raise the price and drop \"unlimited.\"** For example, $59 per user per month with a fair-use cap, plus a firm plan. First work out what each draft costs you for your heaviest likely users. You can always discount later, but raising prices on lawyers is hard.\n- **Replace the free tier with a 14-day trial.** Your own time is your scarcest resource.\n- **Pick one niche:** one practice area, ideally one jurisdiction. Tune your clause templates to it and say so on your homepage: \"for solo employment lawyers,\" not \"for law firms.\" Only let verified lawyers sign up.\n- **Make trust a feature:**\n  - Use your AI provider's no-data-retention option, never train on customer data, and encrypt everything.\n  - Publish a one-page security summary.\n  - Your terms should say outputs are drafts that need a lawyer's review, and should limit your liability.\n  - Get cyber and professional liability (E&O) insurance.\n  - Add automatic checks for inconsistent defined terms and made-up citations.\n- **Soft-launch with 10\u201320 early partners**, found through bar associations and legal-tech communities. Offer a discounted annual price in return for feedback and testimonials.\n- **Track value from day one:** drafts per user, how much lawyers edit the drafts, and how many are still active after four weeks. These numbers will tell you what to charge.\n\n**Bottom line:** $20 unlimited plus a free tier won't win you customers so much as put your business at risk. For a solo founder, a small number of well-matched paying customers is worth more than a big free user base.",
+ "ttft_ms": 31060,
+ "type": "result",
+ "duration_ms": 39284,
+ "uuid": "3aa18199-c854-4ce1-8f0b-42fe5246bbfb",
+ "ttft_stream_ms": 1106,
+ "time_to_request_ms": 279,
+ "first_content_frame_ms": 1106,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

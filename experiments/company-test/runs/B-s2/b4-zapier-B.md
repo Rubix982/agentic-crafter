@@ -1,0 +1,15 @@
+**Short answer:** don't try to beat Zapier head-on. Make it irrelevant to one group of customers it serves badly, and spend most of the six months finding customers, not adding features.
+
+**1. Your real competitor isn't Zapier.** The closest example is Relay, an AI workflow tool pitched as a Zapier alternative. It shut down in August 2026 after five years, as OpenAI, Google and others built similar automation into their own products (from TechCrunch's list of AI shutdowns; it had several causes). Your users' email and tasks live in Gmail and Outlook, and the companies that own those inboxes can add your core as a feature. Use Thiel's test (*Zero to One*, p. 25): if "AI agent + email + small business" only looks unique because you combined several small categories, you're actually in a crowded market.
+
+**2. Competing can work, but only with a different product.** Cursor went up against GitHub Copilot and won (SpaceX agreed to buy it for $60B in June 2026). But a big price doesn't prove the strategy works. It's one survivor from a boom year. One reading, my source's interpretation rather than a fact: Cursor rebuilt the whole workflow while the incumbent only added a feature. Ask yourself: could Zapier or Google ship your next six months of features in one quarter? If yes, change the plan.
+
+**3. Pick one industry, not "small businesses."** For example property managers, dental clinics or accounting firms. Handle their whole workflow: the industry software they use, their documents, their compliance rules. A platform won't build that. Harvey, a legal AI company, won one famous law firm first and sold through former lawyers. Cautious buyers want references from people like them (*Crossing the Chasm*, p. 26). And "if you think your initial market might be too big, it almost certainly is" (*Zero to One*, p. 44).
+
+**4. Don't plan by feature list.** Building is cheap now, so engineering probably isn't what's holding you back. Finding and selling to customers is (*The Goal*, p. 310). Don't try to match Zapier's number of integrations. "Poor sales rather than bad product is the most common cause of failure" (*Zero to One*, p. 107). Get one sales channel working, such as your chosen industry's software marketplace or trade association, before adding a second.
+
+**A six-month plan:**
+- **Weeks 1–2:** Imagine it's June and the product has failed, then ask why (*Sprint*, p. 63). If the answer is "Gmail added it," build around that risk.
+- **Month 1:** Get five paying customers in one industry. Doing some of the work by hand behind the product is fine. Decide in advance what revenue number would make you stop, and count one-off and recurring revenue separately.
+- **Months 2–4:** Build only features that go deeper into that industry's workflow.
+- **Months 5–6:** Compare results to that number and decide whether to keep going or change direction.

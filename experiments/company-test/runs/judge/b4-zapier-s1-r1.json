@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the founder a clear, situation-specific six-month plan: four 6-week bets on one end-to-end job, trust controls, learning each business, and expanding within accounts, plus a do-not-build list, the right metrics, distribution channels, value-based pricing and a check to interview 20 customers first, all with little padding; Z is nearly as strong but says less about distribution, and X makes a good point about the threat from Gmail, Google and OpenAI but buries it under hedged citations and shaky examples like Cursor."
+ },
+ "cost": 0.038945,
+ "dry_run": false
+}

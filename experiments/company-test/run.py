@@ -21,11 +21,11 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--cond", choices=list(PRE), required=True); a.add_argument("--briefs", default="")
     a.add_argument("--model", default="claude-opus-5-5"); a.add_argument("--budget", type=float, default=1.5)
-    a.add_argument("--dry-run", action="store_true")
+    a.add_argument("--dry-run", action="store_true"); a.add_argument("--sample", type=int, default=1)
     o = a.parse_args()
     briefs = json.loads((HERE / "briefs.json").read_text())["briefs"]
     if o.briefs: briefs = [b for b in briefs if b["id"] in o.briefs.split(",")]
-    out = HERE / "runs" / f"{o.cond}{'-dry' if o.dry_run else ''}"; out.mkdir(parents=True, exist_ok=True)
+    out = HERE / "runs" / f"{o.cond}{'' if o.sample == 1 else f'-s{o.sample}'}{'-dry' if o.dry_run else ''}"; out.mkdir(parents=True, exist_ok=True)
     for b in briefs:
         prompt = PRE[o.cond] + b["text"] + TAIL
         if o.dry_run:

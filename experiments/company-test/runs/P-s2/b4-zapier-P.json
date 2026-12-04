@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 37552,
+ "stop_reason": "end_turn",
+ "session_id": "0297cfca-0652-4fef-8a52-7b75f1bd07ea",
+ "total_cost_usd": 0.08062499999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 250,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3953,
+  "output_tokens_details": {
+   "thinking_tokens": 3019
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 250
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3953,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 250,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 250,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3953,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 250,
+   "webSearchRequests": 0,
+   "costUSD": 0.08062499999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3019,
+   "cacheCreationEphemeral5mInputTokens": 250,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Main decisions and trade-offs**\n\n1. **Market: horizontal or vertical?** Selling to all small businesses gives you a bigger market, but your messaging stays generic and you're on Zapier's home turf. Picking one vertical (agencies, accounting firms, home services) gives you a smaller market but a sharper product and word-of-mouth.\n\n2. **Product: autonomous agent or fixed workflows?** Agents need no setup but can fail unpredictably. Fixed workflows are reliable but make users think like builders, which is where Zapier is strongest.\n\n3. **Integrations: breadth or depth?** You'll never match Zapier's thousands of integrations. Going deep on a few (email, calendar, one CRM, one accounting tool) gets better results but invites \"do you connect to X?\" objections.\n\n4. **Autonomy: approve-first or act-first?** Approvals build trust but limit the time you save. One bad auto-sent email to a client can lose you the account.\n\n5. **Pricing: per-task or flat?** Per-task pricing protects your margins on AI model costs but feels like Zapier. Flat pricing is simpler for small businesses but heavy users can make you lose money.\n\n**My advice**\n\nDon't try to beat Zapier. Make it irrelevant to your customers. Zapier serves people who think in triggers and actions, and it already ships AI agents, so \"AI\" alone won't set you apart. Most owners don't want to build automations. Sell outcomes (\"inbox handled, no missed follow-ups\"), not building blocks.\n\nSix-month roadmap:\n\n- **Months 1\u20132: Own the inbox for one vertical.** Sort incoming email, draft replies and push tasks into the tools they already use. Ship five workflows for the niche's most painful recurring jobs. Start approve-first, with one-tap approval.\n- **Months 3\u20134: Build trust and memory.** Learn their clients, tone and policies. Add an activity log, undo, and step-by-step autonomy (\"auto-send these from now on\"). Send a weekly \"hours saved\" report, which drives retention and upsell.\n- **Months 5\u20136: Build distribution.** Add templates for your vertical, get onboarding under ten minutes, and partner with people who already serve your niche (industry associations, bookkeepers, consultants). Use flat tiers with usage caps.\n\n**Skip:** a visual builder, an integration marketplace and enterprise features. Each one pulls you onto Zapier's turf.\n\n**Track three numbers:**\n- Time until a new customer approves their first action (under a day)\n- Share of drafts approved without edits (push toward 90%)\n- Retention after 60 days\n\nIf customers keep editing drafts, fix trust before adding features.\n\nYou win by becoming the obvious choice for 1,000 businesses in one niche, then moving into neighboring ones.",
+ "ttft_ms": 30842,
+ "type": "result",
+ "duration_ms": 37962,
+ "uuid": "a6c053b3-acf3-4edc-ac86-3417074723a8",
+ "ttft_stream_ms": 1476,
+ "time_to_request_ms": 405,
+ "first_content_frame_ms": 1476,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

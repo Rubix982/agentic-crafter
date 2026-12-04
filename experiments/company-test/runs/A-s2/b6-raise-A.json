@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 33443,
+ "stop_reason": "end_turn",
+ "session_id": "f9c6b06a-92b7-4539-9650-06f923b4339c",
+ "total_cost_usd": 0.060915000000000004,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 220,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2975,
+  "output_tokens_details": {
+   "thinking_tokens": 2098
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 220
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2975,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 220,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 220,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2975,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 220,
+   "webSearchRequests": 0,
+   "costUSD": 0.060915000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2098,
+   "cacheCreationEphemeral5mInputTokens": 220,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer: Probably not on these terms, unless you can say exactly what $5M buys you.**\n\nStart with the numbers. $40k MRR is about $480k ARR, so a $25M valuation is roughly 50x revenue. That's a flattering offer, but it also tells you something. A VC doesn't pay 50x for a nice business. They pay it because they think you can become a $250M+ company. If you take the money, that becomes your goal too.\n\n**What you give up**\n- **Small exits stop working.** Today you could sell for $2\u20134M, or keep the profits for years. Once investors have a 1x liquidation preference (they get their $5M back first) and board seats, a $15M offer that would change your life may get blocked.\n- **You have to keep raising.** Your next round has to be priced above $25M. That likely means reaching $3\u20135M ARR within about two years. If you miss, you face a round at a lower valuation or a slow slide.\n- **You stop being profitable, on purpose.** The money exists to be spent. Three people become 20, and profit turns into burn.\n\n**When taking it makes sense**\n1. You're already growing fast (3x+ a year), and capital is the real bottleneck, not product or demand.\n2. You have a sales channel you can repeat, such as outbound to clinics, partnerships with dental support organizations (DSOs), or integrations. You should know what a customer costs to win and earn that back within 12 months. VC money should speed up something that already works, not search for it.\n3. The market can support a big company. Dental already has strong players (Dentrix, Open Dental, Weave). You need a believable path to $20M+ ARR, for example through payments or patient engagement.\n4. You actually *want* that path, and the money itself isn't the main appeal.\n\n**If you go ahead, check the terms**\n- Is $25M the value before or after the new money? Does a new employee stock pool come out of your shares first?\n- Insist on a 1x non-participating preference (investors get their money back or their share of the sale, not both). Keep control of the board, and agree to no redemption rights.\n- **Ask to sell $500k\u2013$1M of your own shares in the round.** With some money in your pocket, you can aim big without betting your house.\n\n**Other options:** a smaller round from angels, revenue-based financing (repaid from a share of revenue), or staying bootstrapped. An offer at 50x shows your business is valuable. It doesn't mean you should sell 20% of it.\n\n**My test:** Write down how you'd spend $5M and what ARR you'd reach in 24 months. If that plan doesn't convince you, turn the offer down politely and stay in touch with the investor. A profitable company can raise later on better terms if it needs to.",
+ "ttft_ms": 26046,
+ "type": "result",
+ "duration_ms": 33834,
+ "uuid": "3595e729-1144-4802-8852-e9647b6478ab",
+ "ttft_stream_ms": 1353,
+ "time_to_request_ms": 387,
+ "first_content_frame_ms": 1353,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

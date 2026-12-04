@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 5,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete and practical pre-launch list for legal tech: a specific higher price with fair-use limits, a trial instead of the free tier, one niche, sign-ups limited to licensed lawyers to avoid unauthorized-practice claims, E&O insurance and liability caps, a confidentiality package that cites ABA Opinion 512, lawyer-graded quality testing, a Word add-in and paid partner firms, while Z covers most of this with less depth on quality and legal risk, and X relies on decorative citations and anecdotes and gives no concrete price."
+ },
+ "cost": 0.028630000000000003,
+ "dry_run": false
+}
