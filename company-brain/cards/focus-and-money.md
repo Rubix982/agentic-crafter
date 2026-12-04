@@ -5,6 +5,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - Added R-145: g2g: Jim Collins, *Good to Great* (2001), from the user's library, cited by PDF page (as in deciding.md).
 - Added R-127, fetched 2026-12-04: yc-safe-guide: Y Combinator, "Post-Money Safe User Guide" (PDF linked from https://www.ycombinator.com/documents), cited as a whole document.
 - Added R-161, fetched 2026-12-05, cited as whole essays: pg-aord-2015: Paul Graham, "Default Alive or Default Dead?" (October 2015), https://paulgraham.com/aord.html; pg-pinch-2014: Paul Graham, "The Fatal Pinch" (December 2014), https://paulgraham.com/pinch.html; a16z-charts-2026-09: Moses Sternstein, a16z, "Charts of the Week: So Many Apps, So Little Time" (18 September 2026), https://www.a16z.news/p/charts-of-the-week-so-many-apps-so.
+- Added R-162, fetched 2026-12-05: pg-fr-2013: Paul Graham, "How to Raise Money" (September 2013), https://paulgraham.com/fr.html, cited as a whole essay; wsgr-q1-2026: Wilson Sonsini, "The Entrepreneurs Report: Private Company Financing Trends, Q1 2026" (PDF), https://www.wsgr.com/a/web/53Cr6jTCinxG7PhbSHKt4H/entrepreneurs-report-q1-2026.pdf, cited as a whole document.
 - Cases, fetched 2026-12-04, cited as whole articles:
   - tc-ai-graveyard: TechCrunch, "The AI graveyard: a running list of projects and startups that didn't make it" (14 November 2026), https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/.
   - tc-base44: TechCrunch, "6-month-old, solo-owned vibe coder Base44 sells to Wix for $80M cash" (18 June 2025), https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash.
@@ -178,4 +179,38 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "Hiring too fast is by far the biggest killer of startups that raise money." [pg-aord-2015]
   - "Y Combinator tells founders who raise money to act as if it's the last they'll ever get." [pg-pinch-2014]
   - "techcos in all verticals tracked by SVB, began trading growth for profitability" [a16z-charts-2026-09]
+
+### company.running-a-raise
+- dial: talk to investors whenever they turn up ↔ raise in one focused burst, then stop
+- ask: Once you decide to raise, who do you talk to and in what order, how do you tell a real yes from a polite maybe, how much do you say you are raising and how much of the company do you sell, and when do you stop and go back to the company?
+- schools:
+  - Graham, "How to Raise Money" (September 2013), the advice Y Combinator gives its startups for "phase 2", a few hundred thousand to a few million to build the company. Investors are pinched between fear of backing startups that fizzle and fear of missing ones that take off, so they wait as long as they can and often mislead; an inexperienced founder should follow rules rather than intuition. Don't raise unless you want the money and it wants you; trying before you can convince investors wastes time and burns your reputation with them.
+  - Graham (2013), the mode: fundraising becomes the top idea in your mind, and early growth drops when the founders look away, so be in fundraising mode or not. Outside it, take money only if it needs no convincing and no negotiating. One founder, the CEO, runs the raise and keeps the details away from the others.
+  - Graham (2013), the search: get introductions, the best from a well-known investor who has just invested in you. Talk to investors in parallel, breadth-first, weighted by expected value (how likely a yes is, times how good it would be), counting the chance they would be the first to say yes; investors who will only follow a "lead" are worthless at the start. Hear no till you hear yes. Never leave a meeting without asking what happens next; if the answers are vague, assume the worst.
+  - Graham (2013), closing: getting the first substantial offer can be half the difficulty, and $50k from a well-known VC firm or angel will usually set things rolling. When someone commits, get the money, and follow the transfer until it arrives. Accept offers greedily: take an acceptable offer now rather than wait for a better one, roll investors up as they say yes, and when an offer would crowd out the others, give them a few days to make theirs.
+  - Graham (2013), amounts and price: have several plans, including one for raising nothing; say a lower target than you hope for (if you would like $500k, say $250k, so that $150k reads as more than half done). Valuation comes at best third, after getting the money you need and getting good investors; settle whether they will invest before discussing price, and leave "valuation sensitive" investors till last. Past about 40% of the company sold in total, a series A gets harder. Raising too much is a risk too: a $30 million post-money now means the next round's pre-money must be at least $50 million.
+  - Graham (2013), stopping: stop when you start to get "a lot of air in the straw"; don't get addicted to fundraising; assume this is the last money you will raise, because the bar is higher next time.
+- 2025–2026 evidence: Wilson Sonsini's Entrepreneurs Report for Q1 2026, from deals the firm worked on: the median seed pre-money valuation rose for the fourth straight quarter to $40.0 million, and the median seed raise to $7.8 million (from $6.0 million in Q4 2025). The median amount raised on a SAFE fell to $0.55 million from $1.0 million, which the firm reads as stronger start-ups choosing priced seed rounds; the median SAFE cap so far in 2026 was $15.0 million (2025: $20.0 million), 88% of SAFEs had a cap, and 90% of caps in Q1 2026 were post-money (wsgr-q1-2026).
+- then vs now: [inferred] Graham's phase 2 was a few hundred thousand to a few million; the median seed round in Wilson Sonsini's Q1 2026 deals raised $7.8 million. Dividing that by the median pre-money plus itself gives about 16%, inside his 25% rule, though two medians do not describe one typical deal. His process rules (one founder, parallel meetings, greedy acceptance, collecting the money) do not depend on the size of the round.
+- choose when:
+  - if you are not raising and an investor offers money -> take it only if it needs no convincing and comes on terms you would accept without negotiating (pg-fr-2013).
+  - if you decide to raise -> one founder runs it, full-time and as briefly as possible, while the others keep the company growing (pg-fr-2013).
+  - if building the list -> rank investors by chance of a yes, value of a yes, and chance they go first; meet them in parallel; leave followers and valuation-sensitive negotiators till late (pg-fr-2013).
+  - if an investor sounds keen -> it is a no until there is a definite offer without contingencies; ask what happens next after every meeting (pg-fr-2013).
+  - if asked how much you are raising -> give a first target you can beat, and keep a plan for raising nothing (pg-fr-2013; company.default-alive).
+  - if asked for a valuation before anyone has committed -> steer the talk to whether they want to invest (pg-fr-2013).
+  - if someone commits -> close and collect the money now (pg-fr-2013).
+  - if raising on SAFEs -> add up what each one sells (company.raising-with-safes) and keep the round under about 25% (pg-fr-2013).
+  - if meetings bring only air -> stop and go back to the company (pg-fr-2013).
+- niche:
+  - Graham was ambivalent about decks in 2013: many of YC's most successful startups never made one in phase 2. An executive summary of at most a page, in matter-of-fact language, says what you plan to do, why it is a good idea and what progress you have made (pg-fr-2013).
+  - Be nice: the rules amount to playing hardball back, so they need diplomacy; the only safe strategy is never to seem arrogant (pg-fr-2013).
+- caution: Graham writes as Y Combinator's founder, for YC startups raising after Demo Day, and investors may treat YC companies differently from others; the context is US venture capital. Wilson Sonsini's figures cover only deals the firm worked on, not all start-ups. Not legal or financial advice.
+- evidence:
+  - "Avoid investors till you decide to raise money, and then when you do, talk to them all in parallel, prioritized by expected value, and accept offers greedily." [pg-fr-2013]
+  - "Treat investors as saying no till they unequivocally say yes, in the form of a definite offer with no contingencies." [pg-fr-2013]
+  - "It's not a deal till the money's in the bank." [pg-fr-2013]
+  - "Our rule of thumb is not to sell more than 25% in phase 2, on top of whatever you sold in phase 1, which should be less than 15%." [pg-fr-2013]
+  - "Seed round median valuations increased for the fourth straight quarter to $40.0 million" [wsgr-q1-2026]
+  - "the median amount raised via SAFE financings dropped significantly to $0.55 million" [wsgr-q1-2026]
 

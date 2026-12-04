@@ -227,3 +227,4 @@
 - [R-159] Company brain: the top risks (Sommerville §22.1); 46 cards — findings [R-159]
 - [R-160] Coding-styles brain: Lehman's laws (Sommerville §9.2) added to the broken-windows card; 37 cards — findings [R-160]
 - [R-161] Company brain: default alive or default dead (Graham 2014, 2015; a16z 2026); 47 cards — findings [R-161]
+- [R-162] Company brain: running a raise (Graham 2013; Wilson Sonsini Q1 2026); 48 cards — findings [R-162]

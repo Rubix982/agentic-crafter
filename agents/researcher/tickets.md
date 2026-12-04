@@ -4431,3 +4431,31 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-162 · Company brain: running a raise
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 170). Freeze recall in
+experiments/company-recall/memory-38.md (frozen-38.sha256) before reading.
+Fetch paulgraham.com/fr.html with plain curl into its own folder under
+agents/researcher/findings/web-sources/company/batch9/, convert to
+pg-fr-2013.txt with python -I. Register the TEXT key in company_audit.py and
+company-brain/lookup.py. Append company.running-a-raise to
+cards/focus-and-money.md; audit; SKILL.md; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.running-a-raise appended; sources noted in the file header); lookup.py and company_audit.py TEXT keys pg-fr-2013, wsgr-q1-2026 (batch9); verified.tsv (160 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-38.md (frozen, frozen-38.sha256): 8 of 11 fully supported, 3 partly
+- agents/shared/findings.md → [R-162]
+
+**Closed:** 2026-12-05
+

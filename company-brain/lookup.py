@@ -45,7 +45,8 @@ TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster
                                          "kuvaas-2025", "lex-pichai-2025",
                                          "pmarca-pmf-2007", "vohra-superhuman-2018", "revenuecat-ai-retention-2026",
                                          "usc-83", "irs-f15620-2025", "pg-dont-scale-2013", "yc-safe-guide",
-                                         "pg-aord-2015", "pg-pinch-2014", "a16z-charts-2026-09")}
+                                         "pg-aord-2015", "pg-pinch-2014", "a16z-charts-2026-09",
+                                         "pg-fr-2013", "wsgr-q1-2026")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -80,6 +81,8 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "yc-safe-guide": "https://www.ycombinator.com/documents (SAFE User Guide PDF, post-money safe)",
        "pg-aord-2015": "https://paulgraham.com/aord.html", "pg-pinch-2014": "https://paulgraham.com/pinch.html",
        "a16z-charts-2026-09": "https://www.a16z.news/p/charts-of-the-week-so-many-apps-so (a16z, 18 September 2026)",
+       "pg-fr-2013": "https://paulgraham.com/fr.html",
+       "wsgr-q1-2026": "https://www.wsgr.com/a/web/53Cr6jTCinxG7PhbSHKt4H/entrepreneurs-report-q1-2026.pdf (Wilson Sonsini, Q1 2026)",
        "anthropic-agents": "https://www.anthropic.com/engineering/building-effective-agents"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 

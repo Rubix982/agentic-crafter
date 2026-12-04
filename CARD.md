@@ -15,6 +15,32 @@
 
 ## Closed cards
 
+### Card 170 · Company brain, running a raise (R-162) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (47 cards) covers whether to raise
+   (company.raise-or-bootstrap), what SAFEs sell (company.raising-with-safes)
+   and surviving without the next raise (company.default-alive), but not how
+   to run a raise once the decision is made.
+2. **WHAT WE ARE DOING.** Write one card (company.running-a-raise) from
+   Paul Graham's "How to Raise Money" (2013), fetched with plain curl, plus
+   2025–2026 evidence if a fetchable primary source exists; quotes checked by
+   company_audit.py. Recall frozen first (experiments/company-recall/memory-38.md).
+3. **WHY.** It is not known whether Claude states Graham's process advice
+   (when to raise, order of investors, closing, valuation) correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the process as recalled; if lower, it keeps strictly to the essay.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder who decides to raise gets no
+   help with the part that eats months: who to talk to, in what order, and
+   when to stop.
+
+   **Result.** Recall 8 of 11 fully supported, 3 partly; the card keeps
+   strictly to the essay, with Q1 2026 seed and SAFE medians from Wilson
+   Sonsini's report (Carta and Crunchbase refused a plain fetch). 48 cards
+   in the company brain.
+
+
 ### Card 169 · Company brain, default alive or default dead (R-161) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (46 cards) counts runway in pivots

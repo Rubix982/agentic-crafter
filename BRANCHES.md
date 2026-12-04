@@ -31,6 +31,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | bored people quit: detecting boredom, keeping interesting work in front of people (1 card) | built (R-148) | Managing Humans |
 | Company & product | top risks: identify, band, plan, monitor (1 card) | built (R-159) | Sommerville, Software Engineering 9E |
 | Company & product | default alive or default dead: profit on the money left, plan B, the fatal pinch (1 card) | built (R-161) | Graham 2014, 2015; a16z 2026 (SVB, SimpleClosure data) |
+| Company & product | running a raise: fundraising mode, investors in parallel by expected value, closing, how much to sell, when to stop (1 card) | built (R-162) | Graham 2013; Wilson Sonsini Q1 2026 |
 | Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence; state the problem first; three-point estimates (5 cards, R-043 and R-053) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | Company & product | leading the first team: trust and conflict; giving control to people and AI agents (2 cards) | built (R-049) | The Five Dysfunctions of a Team, Turn the Ship Around!; Gallup 2025, Anthropic on agents |
 | Company & product | selling (built: company.first-sales); negotiating (built: company.negotiating, R-134); managing managers (not built) | partly built | How to Win Friends, The Personal MBA |

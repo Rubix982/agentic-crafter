@@ -2384,3 +2384,15 @@ One card appended to company-brain/cards/focus-and-money.md (company.default-ali
 - No description change (company description at 1,396 characters); the essays and the a16z post are named in "Sources covered".
 Confidence: high for what the essays say; medium for the 2026 evidence, which is a venture firm's reading of others' data, with the counts in chart images.
 
+## [R-162] Finding: running a raise
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/focus-and-money.md (company.running-a-raise); 6 of 6 evidence quotes verified (company verified.tsv, 160 quotes). Sources: Graham, "How to Raise Money" (2013); Wilson Sonsini's Entrepreneurs Report, Q1 2026 (PDF, deals the firm worked on). Carta and Crunchbase News refused a plain fetch (403) and were not used. Recall frozen first (experiments/company-recall/memory-38.md): 8 of 11 fully supported, 3 partly.
+- Supported: fundraising mode; breadth-first search weighted by expected value; the first commitment as the hard part; closing committed money; valuation not the thing to optimise; a lower stated target; avoiding investors who don't lead; assuming this is the last money.
+- Partly wrong: rolling closes on notes or SAFEs are not named as such (the essay says roll investors up as they say yes); "tourists" and investors who keep asking for meetings are not in the essay; "don't let raising take more than a few weeks" is not a rule there (the rule is to stop when it stops working, "air in the straw").
+- Not in recall: hear no till you hear yes; ask what happens next after every meeting; yes or no before valuation; valuation-sensitive investors last; no more than 25% in phase 2 on top of under 15% in phase 1 (past about 40% a series A gets harder); one founder, the CEO, runs the raise; a one-page executive summary; don't raise too much ($30 million post-money means at least $50 million next).
+- 2026 figures: median seed pre-money $40.0 million and median seed raise $7.8 million in Q1 2026; median SAFE amount $0.55 million; median SAFE cap $15.0 million in 2026 so far; 88% of SAFEs capped; 90% of caps post-money. [inferred] The ratio of the two seed medians, about 16%, is inside Graham's 25% rule, but two medians do not describe one deal.
+- No description change (company description at 1,396 characters); sources named in "Sources covered".
+Confidence: high for what the essay and the report say; the report covers one law firm's deals.
+
