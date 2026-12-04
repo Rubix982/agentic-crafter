@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 154 · Company brain, first who, then what: the right people before the plan (R-146) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (42 cards) has first hires (Thiel,
+   Horowitz) and letting people go, but not Good to Great's chapter 3
+   ("First Who . . . Then What", pdf pp. ~52–77).
+2. **WHAT WE ARE DOING.** Write one card (company.first-who-then-what) from
+   that chapter (user's library); quotes checked by company_audit.py.
+   Recall frozen first (experiments/company-recall/memory-33.md).
+3. **WHY.** Founders hire to fill a plan and keep the wrong people too long;
+   it is not known which of Collins's three disciplines and findings Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/money-and-people.md,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the three practical disciplines; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain's hiring advice lacks the most
+   cited rule on when to hire and how to treat people who do not fit.
+
+   **Result.** Recall 5 of 7 fully supported, 2 partly; the card centres on
+   Collins's three practical disciplines and Packard's Law. 43 cards in the
+   company brain.
+
 ### Card 153 · Company brain, the hedgehog concept: what to be best at and how the money works (R-145) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (41 cards) uses Good to Great only for

@@ -12,6 +12,8 @@ Added R-118, fetched 2026-12-04, cited as whole articles: pmarca-pmf-2007: Marc 
 
 Added R-119, fetched 2026-12-04: usc-83: 26 U.S.C. § 83, "Property transferred in connection with performance of services" (text from Cornell Law School's Legal Information Institute), https://www.law.cornell.edu/uscode/text/26/83; irs-f15620-2025: IRS Form 15620, "Section 83(b) Election", with its instructions (Rev. April 2025), https://www.irs.gov/pub/irs-pdf/f15620.pdf. The IRS "About Form 15620" page returned 404, so the form PDF is used.
 
+Added R-146: g2g: Jim Collins, *Good to Great* (2001), from the user's library, cited by PDF page.
+
 Added R-096: ctci: Gayle Laakmann McDowell, *Cracking the Coding Interview*, 6th ed. (2015), from the user's library, cited by PDF page; lex-pichai-2025: transcript of Lex Fridman Podcast #471 with Sundar Pichai, CEO of Google (5 June 2025), https://lexfridman.com/sundar-pichai-transcript/, fetched 2026-12-04.
 
 The warning in core.md applies to every case here: funding is a bet by investors, not evidence that the approach works, and most figures are self-reported.
@@ -185,3 +187,26 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "A board of three is ideal." [zero p. 88]
   - "An 83(b) election must be filed no later than 30 days after the date the property was transferred." [irs-f15620-2025]
   - "Such election may not be revoked except with the consent of the Secretary." [usc-83]
+
+### company.first-who-then-what
+- dial: set the plan, then hire to fill it ↔ get the right people, then decide where to go
+- ask: Before adding people (or contractors, or a co-founder), are you hiring the right person or the available one; do you know whom you already need to move or let go; and are your best people on your biggest opportunities or your biggest problems?
+- schools:
+  - Good to Great (pdf p. 52): the executives who led the transformations "did not first figure out where to drive the bus and then get people to take it there"; they first got the right people on the bus (and the wrong people off), and then decided where to drive. Great vision without great people is irrelevant; Wells Fargo's Dick Cooley built one of the strongest teams in banking before he knew what form deregulation's change would take.
+  - Good to Great (pdf pp. 66–70), three practical disciplines for being rigorous rather than ruthless: (1) when in doubt, don't hire, keep looking; Packard's Law says no company can grow revenues consistently faster than its ability to get enough of the right people; (2) when you know you need to make a people change, act: "The moment you feel the need to tightly manage someone, you've made a hiring mistake"; (3) put your best people on your biggest opportunities, not your biggest problems (Philip Morris put its strongest people on international markets while R. J. Reynolds waited for the world to call).
+  - Good to Great (pdf pp. 60, 65): rigour applies first at the top; Wells Fargo did fewer big layoffs than Bank of America, and senior management suffered more, in percentage terms, than lower-level staff. The study found no systematic pattern linking executive compensation to the shift from good to great.
+  - Good to Great (pdf p. 57): many comparison companies followed a "genius with a thousand helpers" model, a platform for one extraordinary individual that works only as long as the genius stays.
+- 2025–2026 evidence: none checked for this card; it rests on Collins's study.
+- then vs now: [inferred] A founder with AI tools can postpone hiring longer than ever, which makes Collins's first discipline easier to follow and the "genius with a thousand helpers" model easier to fall into, the helpers now being agents.
+- choose when:
+  - if you are unsure about a candidate -> do not hire; keep looking (g2g p. 66).
+  - if you are spending effort managing someone tightly -> you have made a hiring mistake; act on it (g2g p. 68; company.letting-people-go).
+  - if your strongest person is fixing the worst problem -> move them to the biggest opportunity (g2g p. 70).
+  - if growth is outrunning the people you can find -> slow the growth or the hiring standard will fall (Packard's Law, g2g p. 66).
+- niche:
+  - Collins's test for a doubtful person: if they told you they were leaving for an exciting new opportunity, would you be terribly disappointed or secretly relieved? (g2g p. 70).
+  - The chapter opens with Ken Kesey: "you're either on the bus or off the bus" (g2g p. 52).
+- caution: Collins studied large public companies chosen by past stock returns; a three-person startup applies the disciplines at a much smaller scale.
+- evidence:
+  - "No company can grow revenues consistently faster than its ability to get enough of the right people to implement that growth and still become a great company." [g2g p. 66]
+  - "The moment you feel the need to tightly manage someone, you've made a hiring mistake." [g2g p. 68]

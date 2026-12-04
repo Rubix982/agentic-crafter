@@ -2226,3 +2226,13 @@ One card appended to company-brain/cards/focus-and-money.md; 2 of 2 evidence quo
 - The card's caution about the companies' later decline is marked [inferred]; it is not in the book.
 Confidence: high for what the book says.
 
+## [R-146] Finding: first who, then what
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/money-and-people.md; 2 of 2 evidence quotes verified (company verified.tsv, 144 quotes). Recall frozen first (experiments/company-recall/memory-33.md): 5 of 7 fully supported, 2 partly.
+- Supported: the bus metaphor and its order; the three practical disciplines and Packard's Law; rigorous rather than ruthless, rigour first at the top (Wells Fargo against Bank of America); no systematic pattern linking executive pay to the shift; the "genius with a thousand helpers" model.
+- Partly: FW2 (the best people do not need to be tightly managed, yes; "begin with who to adapt more easily" not on the pages read); FW6 (Cooley building a strong team before knowing the change, yes; the "hire outstanding people whenever and wherever" line not read).
+- First draft cited [g2g] without pages; g2g is a PDF key, so each claim was located (pp. 52, 57, 60, 65, 66, 68, 70) before the audit.
+Confidence: high for what the book says.
+

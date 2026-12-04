@@ -3995,3 +3995,29 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-146 · Company brain: first who, then what
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 154). Freeze recall in
+experiments/company-recall/memory-33.md (sha256 appended to frozen.sha256)
+before reading. Read Collins, Good to Great (key g2g, PDF pages), ch. 3
+"First Who . . . Then What" (~pp. 52–77). Append company.first-who-then-what
+to company-brain/cards/money-and-people.md; audit; SKILL.md body;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.first-who-then-what appended; g2g noted in the file header); verified.tsv (144 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-33.md (frozen, frozen.sha256): 5 of 7 fully supported, 2 partly
+- agents/shared/findings.md → [R-146]
+
+**Closed:** 2026-12-05
+
