@@ -17,6 +17,40 @@
 
 ## Closed cards
 
+### Card 46 · Company brain, batch 4: what not to build, raise or bootstrap (R-042) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain has 8 cards (35 quotes verified). Of
+   eight pieces of classic advice tested, two broke against 2026 cases
+   (compete-or-avoid, team size); the rest held with a changed form.
+2. **WHAT WE ARE DOING.** Write two cards (company.what-not-to-build,
+   company.raise-or-bootstrap) from Theory of Constraints, The 80/20
+   Principle, The Personal MBA, Zero to One and The Hard Thing About Hard
+   Things, each set against sourced 2025–2026 cases, with every quote checked
+   by company_audit.py. Recall frozen first (memory-4.md, sha256 66250def…).
+3. **WHY.** It is not known whether advice to build only what relieves the
+   constraint and to avoid outside money until needed holds when AI makes
+   building cheap (so founders can build everything) and seed rounds reach
+   record sizes.
+4. **WHAT IS AFFECTED.** company-brain (new cards file, SKILL.md, lookup.py
+   sources, verified.tsv); company_audit.py; BRANCHES.md rows ("what not to
+   build; buy instead" from proposed to built); README; recall tally.
+5. **CONCLUSION IF WE DO IT.** If both hold, the tally becomes 2 broken of 10
+   and the claim "advice about customers and focus ages slowly" strengthens.
+   If either breaks, money joins competition and team size as the advice that
+   AI changed, and the SKILL.md workflow should flag those three cards.
+6. **CONSEQUENCE OF NOT DOING IT.** A solo founder with cheap building
+   capacity has no card on what to leave out, and no card on whether to raise
+   at all, which are the two decisions that cheap AI building makes easiest to
+   get wrong.
+
+   **Result.** Both held, so the first branch: 2 broken of 10, and "advice
+   about customers and focus ages slowly" strengthens. What not to build:
+   Goldratt's moving constraint fits cheap building; the cases add a kind the
+   books do not name (products a platform absorbs: Relay, Huxe). Raise or
+   bootstrap: Kaufman's hierarchy holds at both ends (Base44 bootstrapped then
+   sold; Thinking Machines raised $2B for compute). Recall 16/17, 1 partly.
+   49/49 quotes checked.
+
 ### Card 45 · Company brain, batch 3: pricing, pivot or persevere, first hires (R-041) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain has 5 cards (17 quotes verified). Of the

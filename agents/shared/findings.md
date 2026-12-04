@@ -1191,3 +1191,14 @@ _Date: 2026-12-04_
 - Not used: Carta's 2026 compensation report and CX Today's article on the Fin rename returned 403; the claim that Salesforce bought Fin had one secondary source and was left out.
 
 Confidence: high for quotes; medium for the inferences, which are marked.
+
+## [R-042] Finding: what not to build and whether to raise, the classic advice held; the line moved
+
+_Date: 2026-12-04_
+
+- What not to build: The Goal's five focusing steps and its plant, where the constraint moved from machines to the market, describe AI-built companies: once building is cheap, more features stop adding anything. Koch's 50/5 Principle (half of products and customers add under 5% of revenue and profit; Corning freed 25% of engineering by cutting them) agrees on leaving things out but disagrees on what to keep: Goldratt files the 80/20 rule under the "cost world". The 2026 cases add a kind of thing not to build that neither book names: a product whose core a larger platform can add. Relay (shut August 2026) "struggled to hold on to a reason to exist as a stand-alone product" once OpenAI and Google built similar automation; Huxe (May 2026) lost to platforms such as Spotify.
+- Raise or bootstrap: Kaufman's hierarchy of funding holds at both ends. Base44 was bootstrapped, reported $189,000 of profit in a month, and sold to Wix for about $80M plus earn-outs (June 2025) because "the scale and volume we need is not something we can organically grow into". Thinking Machines Lab raised about $2B at $12B before any product, for training compute that no early revenue could cover. Thiel's power law states what venture money expects; Horowitz's Loudcloud went from hottest to unfundable in six months.
+- Recall before reading: 16 of 17 frozen claims (memory-4.md) supported, 1 partly (Horowitz's IPO story is there, but "raise money when you can" is not his wording); several checked by topic only. The user's "Theory Of Constraints" PDF is The Goal, 3rd revised edition.
+- Two cards; 49 of 49 quotes on the company brain checked (14 new). Card 46's branch: both held, so the tally is 2 broken of 10.
+
+Confidence: high for quotes; medium for the inferences, which are marked.

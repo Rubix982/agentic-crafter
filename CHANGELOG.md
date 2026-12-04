@@ -93,3 +93,4 @@
 ## 2026-12-04 · Session
 
 - [R-041] Company brain batch 3: pricing (Fin, Cursor), pivot or persevere (Melius; Loudcloud/Opsware), first hires (forward-deployed engineers); classic advice held with changed units; 35/35 quotes; recall 21/21 — findings [R-041]
+- [R-042] Company brain batch 4: what not to build (The Goal vs The 80/20 Principle; Relay, Huxe absorbed by platforms) and raise or bootstrap (Base44, Thinking Machines Lab); both held; 49/49 quotes; recall 16/17 — findings [R-042]

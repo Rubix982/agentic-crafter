@@ -1122,3 +1122,36 @@ company_audit.py and lookup.py; verify every quote; update SKILL.md; reinstall.
 - agents/shared/findings.md → [R-041]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-042 · Company brain, batch 4: what not to build, raise or bootstrap
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 46). Recall frozen in
+experiments/company-recall/memory-4.md. Read Theory of Constraints (focusing
+steps, policy constraints), The 80/20 Principle (unprofitable tail,
+simplicity), The Personal MBA (bootstrapping, financing, sufficiency), Zero to
+One (power law) and The Hard Thing About Hard Things (raising at Loudcloud).
+Find 2025–2026 cases with dated public sources: startups whose product a model
+provider or platform absorbed, or that chose not to build a part; record
+seed rounds and bootstrapped companies. Save copies locally (gitignored).
+Write cards/focus-and-money.md with two cards; add sources to
+company_audit.py and lookup.py; verify every quote; update SKILL.md; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.what-not-to-build, company.raise-or-bootstrap)
+- experiments/company-recall/memory-4.md (frozen): 16/17 supported, 1 partly
+- sources added to company_audit.py and lookup.py (goal, koch, tc-ai-graveyard, tc-base44, wix-base44, wiki-thinking-machines); verified.tsv (49 quotes); SKILL.md, BRANCHES.md, README updated; skill reinstalled
+- agents/shared/findings.md → [R-042]
+
+**Closed:** 2026-12-04
