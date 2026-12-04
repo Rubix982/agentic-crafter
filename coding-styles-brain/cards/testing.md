@@ -334,3 +334,26 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
 - evidence:
   - "Don't leave “broken windows” (bad designs, wrong decisions, or poor code) unrepaired." [pragprog p. 5]
   - "neglect accelerates the rot faster than any other factor" [pragprog p. 5]
+
+### style.test-the-tests
+- dial: trust the suite because it passes and covers the lines ↔ check the tests can fail and cover the states that matter
+- ask: If a bug were introduced into this code, would the tests catch it; do they cover the important states (the data values and orders that break things), not only the lines; and when a bug gets past them, is a test added so it is never found by hand again?
+- schools:
+  - The Pragmatic Programmer (pp. 237–238): most developers test gently, avoiding the weak spots they know about; tip 62, "Test Early. Test Often. Test Automatically."; tests that run with every build beat test plans on a shelf; a good project may have more test code than production code; tip 63, "Coding Ain't Done 'Til All the Tests Run".
+  - The Pragmatic Programmer (pp. 244–245), testing the tests: we cannot write perfect test software either; after writing a test for a bug, cause the bug deliberately and make sure the test complains. Tip 64, "Use Saboteurs to Test Your Testing": a saboteur takes a separate copy of the source, introduces bugs on purpose and checks the tests catch them.
+  - The Pragmatic Programmer (p. 245): coverage tools give a general feel, but even hitting every line is not the whole picture; what matters is the number of states. The function a / (a + b), with a and b from 0 to 999, has 1,000,000 logical states and fails in exactly one (a + b equals zero), which line coverage cannot show. Tip 65, "Test State Coverage, Not Code Coverage"; the order in which code is traversed may matter most of all.
+  - The Pragmatic Programmer (pp. 246–247): test as soon as production code exists, automatically, with results interpreted automatically; tip 66, "Find Bugs Once": when a bug slips through, add a test that checks for it from then on, however trivial.
+- tune:
+  - more trustworthy -> for each important test, break the code on purpose once and watch it fail (pragprog p. 244); [inferred] mutation-testing tools automate the saboteur's job.
+  - more thorough -> choose test data for the risky states (zero, empty, boundaries, orderings) rather than raising line coverage (pragprog p. 245; style.examples-or-properties for generating many states).
+  - with AI-generated tests -> [inferred] generated suites often assert what the code currently does, so they pass by construction; sabotage the code once to see whether they notice, and count states, not lines.
+- choose when:
+  - if coverage is high but bugs still reach users -> look at states and orderings, not more lines (pragprog p. 245).
+  - if a bug is found by hand -> add the automated test before fixing it (pragprog p. 247; style.debugging).
+  - if a test was written after the code by the same author or tool -> break the code once and confirm the test fails (pragprog p. 244).
+- niche:
+  - The fishing-net picture: fine nets (unit tests) for minnows, coarse nets (integration tests) for sharks, patching holes as fish escape (pragprog p. 237).
+  - Integration is "often the single largest source of bugs in the system" when contracts are not well tested (pragprog p. 239).
+- evidence:
+  - "After you have written a test to detect a particular bug, cause the bug deliberately and make sure the test complains." [pragprog p. 244]
+  - "What is important is the number of states that your program may have." [pragprog p. 245]

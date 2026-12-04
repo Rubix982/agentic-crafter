@@ -219,3 +219,4 @@
 - [R-152] Coding-styles brain: programming by coincidence (The Pragmatic Programmer); 34 cards — findings [R-152]
 - [R-153] Coding-styles brain: broken windows (The Pragmatic Programmer); 35 cards — findings [R-153]
 - [E-042] Coding-styles description: shorter source list, room for new topics — ticket E-042
+- [R-154] Coding-styles brain: testing the tests (The Pragmatic Programmer); 36 cards — findings [R-154]

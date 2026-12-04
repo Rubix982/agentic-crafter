@@ -2303,3 +2303,13 @@ One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quote
 - The card's caution, marked [inferred], notes that the policing evidence the book calls proven is contested; the card relies on the software analogy.
 Confidence: high for what the book says.
 
+## [R-154] Finding: testing the tests (saboteurs, state coverage)
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quotes verified (coding verified.tsv, 108 quotes). Recall frozen first (experiments/coding-recall/memory-ruthless.md): 5 of 7 fully supported, 2 partly.
+- Supported: tips 62 and 63; the kinds of testing; saboteurs (tip 64); find bugs once (tip 66).
+- Partly: RT5 (state over code coverage, yes; the book's example is a / (a + b) failing when a + b is zero among a million states, not the recalled a - b); RT7 (automated tests run with every build, yes; "test code is as good as production code" is not in this section).
+- The link from saboteurs to mutation-testing tools is marked [inferred] on the card.
+Confidence: high.
+

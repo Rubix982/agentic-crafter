@@ -4209,3 +4209,30 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-154 · Coding-styles brain: testing the tests (saboteurs, state coverage)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 162). Freeze recall in
+experiments/coding-recall/memory-ruthless.md (frozen-ruthless.sha256)
+before reading. Read Hunt and Thomas, The Pragmatic Programmer (key
+pragprog, offset 25), "Ruthless Testing" (pdf ~pp. 262–272). Append
+style.test-the-tests to coding-styles-brain/cards/testing.md; audit;
+SKILL.md (asserted description edit within 1,400); BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.test-the-tests appended); verified.tsv (108 quotes); SKILL.md description (asserted, within 1,400) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-ruthless.md (frozen, frozen-ruthless.sha256): 5 of 7 fully supported, 2 partly
+- agents/shared/findings.md → [R-154]
+
+**Closed:** 2026-12-05
+

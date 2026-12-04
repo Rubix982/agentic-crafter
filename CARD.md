@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 162 · Coding-styles brain, testing the tests: saboteurs and state coverage (R-154) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (35 cards) has test first,
+   mocks, examples or properties and debugging, but nothing on whether a
+   test suite actually catches bugs, the question raised by generated tests
+   with high line coverage.
+2. **WHAT WE ARE DOING.** Write one card (style.test-the-tests) from The
+   Pragmatic Programmer's "Ruthless Testing" (pdf pp. ~262–272, user's
+   library): saboteurs, state coverage, finding bugs once; quotes checked by
+   style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-ruthless.md).
+3. **WHY.** It is not known which of the section's rules Claude states
+   correctly, and AI-written tests are often judged by coverage alone.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   checking that tests can fail; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain says how to write tests but
+   not how to tell whether they protect anything.
+
+   **Result.** Recall 5 of 7 fully supported, 2 partly; the card centres on
+   checking that tests can fail and on state coverage. 36 cards in the
+   coding-styles brain.
+
 ### Card 161 · Coding-styles brain, broken windows: fixing small rot before it spreads (R-153) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (34 cards) has code smells and
