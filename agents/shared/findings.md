@@ -2063,3 +2063,13 @@ One card appended to company-brain/cards/team.md; 3 of 3 evidence quotes verifie
 - No 2025–2026 source checked; the card says so.
 Confidence: high for what the book says.
 
+## [R-130] Finding: management debt and politics
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/team.md; 2 of 2 evidence quotes verified (company verified.tsv, 115 quotes). Recall frozen first (experiments/company-recall/memory-19.md): 7 of 9 fully supported, 2 partly; below 90%, the card keeps to the chapters read.
+- Supported: the definition (after Cunningham's technical debt), the three startup forms (two in the box; matching a competing offer; no performance management), the "silent tax"; politics defined as advancement by means other than merit, starting with the CEO; Grove's right kind of ambition; strict processes for evaluation and compensation, organisational design and promotions.
+- Partly: MD5 ("Management Quality Assurance" is a separate chapter, not read); PL4 (on remit requests the advice is to say little, decide on your own cycle and reorganise at once; the recalled "bring both together" was not checked).
+- Not in recall: "management bankruptcy"; the CFO-to-COO example; experienced CEOs choose the hard answer because they have paid management debt before.
+Confidence: high for what the book says.
+

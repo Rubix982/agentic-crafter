@@ -3568,3 +3568,30 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-130 · Company brain: management debt and politics
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 138). Freeze recall in
+experiments/company-recall/memory-19.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard,
+PDF pages): "Management Debt" and "How to Minimize Politics in Your
+Company". Append company.management-debt to company-brain/cards/team.md;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.management-debt appended); verified.tsv (115 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-19.md (frozen, frozen.sha256): 7 of 9 fully supported, 2 partly
+- agents/shared/findings.md → [R-130]
+
+**Closed:** 2026-12-05
+

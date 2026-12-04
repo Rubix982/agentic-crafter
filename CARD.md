@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 138 · Company brain, management debt and politics: the shortcuts in people decisions (R-130) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (28 cards) covers pay, one-on-ones,
+   trust and letting people go, but not the quick people decisions (match a
+   counter-offer, split one job between two people, skip reviews, promote
+   whoever asks loudest) that cost more later.
+2. **WHAT WE ARE DOING.** Write one card (company.management-debt) from The
+   Hard Thing About Hard Things, "Management Debt" and "How to Minimize
+   Politics in Your Company" (user's library); quotes checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-19.md).
+3. **WHY.** Founders treat each of these as a one-off favour or emergency;
+   it is not known which of Horowitz's examples and rules Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   naming the debt before taking it on; if lower, it corrects the examples.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain warns about technical debt in
+   code but not the people version that small teams take on first.
+
+   **Result.** Recall 7 of 9 fully supported, 2 partly; the card names the
+   debt before it is taken on and keeps to the two chapters read. 29 cards
+   in the company brain.
+
 ### Card 137 · Company brain, letting people go: layoffs and firing an executive (R-129) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (27 cards) covers hiring, pay,

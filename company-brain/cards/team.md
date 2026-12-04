@@ -132,3 +132,25 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - "Managers must lay off their own people." [hard p. 63]
   - "You are laying people off because the company failed to hit its plan." [hard p. 62]
   - "you cannot let him keep his job, but you absolutely can let him keep his respect" [hard p. 70]
+
+### company.management-debt
+- dial: the expedient people decision today ↔ a process that holds tomorrow
+- ask: When a people problem needs a quick answer (two good people for one job, a counter-offer to match, reviews you have not set up, someone asking for a raise, a promotion or a bigger remit), what long-term cost does the quick answer carry, and which of these decisions should run through a fixed process instead?
+- schools:
+  - The Hard Thing About Hard Things (pdf pp. 115–118), "Management Debt": like technical debt, it is incurred by an expedient, short-term management decision with an expensive, long-term consequence; unaccounted for, it ends in "management bankruptcy". Three common forms in startups: putting two people in one job ("two in the box"), which leaves engineers unsure whom to ask and removes accountability; overcompensating an employee because she has another offer, which the whole team soon learns is the way to get a raise; and no performance management or feedback process, whose payment is a "silent tax" of systematically poor performance.
+  - The Hard Thing (pdf pp. 129–132), "How to Minimize Politics": politics, people advancing their careers or agendas by means other than merit and contribution, almost always starts with the CEO, often an apolitical one who rewards a request for a raise or encourages an ambition without thinking. The techniques: hire people with the right kind of ambition (for the company's success, after Andy Grove), and build strict processes for the issues that attract politics (performance evaluation and compensation, organisational design and territory, promotions) and do not deviate.
+- 2025–2026 evidence: none checked for this card; it rests on Horowitz's accounts.
+- then vs now: [inferred] A team of three or four, perhaps working alongside AI agents, has fewer of these moments but feels each one more; the first counter-offer or the first "can I run this too?" sets the precedent the next ten hires will learn from.
+- choose when:
+  - if two strong people want the same job -> choose one; "two in the box" postpones the decision and charges interest on it (hard pp. 115–116).
+  - if a key person brings a competing offer -> remember the counter-offer will not stay secret; fix pay through the regular review instead (hard pp. 116–117; company.pay-and-motivation).
+  - if the team is around 25 people and has no reviews -> set up regular performance and compensation reviews now; nobody improves on a weakness they do not know about (hard pp. 117, 131–132).
+  - if someone asks for a bigger remit or a colleague's job -> say little, ask "why?" at most without reacting, decide organisational design on your own regular cycle, and when you reorganise, do it at once, leaving no time for leaks and lobbying (hard p. 132).
+  - if you promote someone -> use a formal, visible, defensible process, because everyone at that level judges whether merit or politics produced it (hard p. 132).
+- niche:
+  - Horowitz's CFO example: told he might be COO someday, the CFO asked another executive within a week whether she would work for him (hard p. 130).
+  - Good, experienced CEOs tend to choose the hard answer, sharp rewards over equal bonuses, because they have paid off management debt before (hard pp. 117–118).
+- caution: Horowitz describes executives in a venture-backed company of hundreds; the processes need scaling down for a team of a few, and employment practice differs by country.
+- evidence:
+  - "management debt is incurred when you make an expedient, short-term management decision with an expensive, long-term consequence" [hard p. 115]
+  - "Political behavior almost always starts with the CEO." [hard p. 129]
