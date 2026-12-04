@@ -5015,3 +5015,30 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-182 · System-design brain: OWASP AI Agent Security on the tool-permissions card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 192). Freeze recall in
+experiments/agents-recall/memory-3.md (hash appended to frozen.sha256)
+before reading. Fetch OWASP's AI Agent Security Cheat Sheet with plain
+curl; text into system-design-brain/sources/agent-owasp.txt; register the
+WEB key in lookup.py and source-urls.tsv. Add branches to
+llm.tool-permissions; audit; BRANCHES.md; README; reinstall; commit and
+push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/llm.md (llm.tool-permissions: two branches citing agent-owasp sections; source noted in the file header); lookup.py WEB key agent-owasp; source-urls.tsv; verified.tsv unchanged in count (428 rows; the card's evidence quote is unchanged); BRANCHES.md; README; skill reinstalled
+- experiments/agents-recall/memory-3.md (hash appended to frozen.sha256): 5 of 7 fully supported, 2 partly
+- agents/shared/findings.md → [R-182]
+
+**Closed:** 2026-12-05
+

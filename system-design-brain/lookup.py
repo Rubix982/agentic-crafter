@@ -204,6 +204,7 @@ WEB = {
     "eaa-ec": ("eaa-ec.txt", None),  # European Commission, European Accessibility Act page (R-175)
     "mcp-owasp": ("mcp-owasp.txt", None),  # OWASP MCP Security Cheat Sheet (R-180)
     "mcp-spec-security": ("mcp-spec-security.txt", None),  # MCP docs, Security Best Practices, version 2026-07-28 (R-180)
+    "agent-owasp": ("agent-owasp.txt", None),  # OWASP AI Agent Security Cheat Sheet (R-182)
     "money-py-decimal": ("money-py-decimal.txt", None),  # Python docs, decimal module (R-125)
     "push-fcm-tokens": ("push-fcm-tokens.txt", None),  # Firebase docs, Best practices for FCM registration management (R-128)
     "edge-nginx-limit-req": ("edge-nginx-limit-req.txt", None),  # nginx.org, Module ngx_http_limit_req_module (R-133)

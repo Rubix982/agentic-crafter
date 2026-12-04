@@ -15,6 +15,33 @@
 
 ## Closed cards
 
+### Card 192 · System-design brain, OWASP AI Agent Security on the tool-permissions card (R-182) · 2026-12-05
+
+1. **WHERE WE ARE.** llm.tool-permissions rests on the OWASP Top 10 for LLM
+   Applications (LLM01, LLM06); OWASP's newer AI Agent Security Cheat Sheet,
+   which the MCP and Secure Coding with AI sheets point to for binding
+   approvals to actions, is not cited.
+2. **WHAT WE ARE DOING.** Fetch the sheet with plain curl and add what it
+   says beyond the card (approvals, memory, multi-agent trust) as branches,
+   cited by the new doc key; evidence stays as is unless a stronger quote
+   appears. Recall frozen first (experiments/agents-recall/memory-3.md).
+3. **WHY.** It is not known how OWASP says approvals should be bound to
+   actions and arguments, or whether Claude would state it correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/llm.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the sheet says an approval must cover the
+   exact action and arguments and not be reusable, the card states it; if
+   not, the card is unchanged except for the citation.
+6. **CONSEQUENCE OF NOT DOING IT.** "Human approval for high-impact
+   actions" stays vague about what is being approved.
+
+   **Result.** The sheet says an approval must belong to the current actor
+   and the exact tool call, be consumed once, and be asked again when
+   parameters change; the card states it, with the approval-fatigue figure
+   OWASP cites. Recall 5 of 7 fully supported (flagged as guesses), 2
+   partly.
+
+
 ### Card 191 · Coding-styles brain, OWASP's Secure Coding with AI on the generated-code card (R-181) · 2026-12-05
 
 1. **WHERE WE ARE.** style.reviewing-generated-code rests on two studies

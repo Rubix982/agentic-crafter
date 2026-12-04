@@ -2582,3 +2582,10 @@ style.reviewing-generated-code gains the OWASP "Secure Coding with AI" cheat she
 - Not in recall: outdated dependency versions with known CVEs from training data; out-of-scope edits as "the most common review failure mode in agentic coding"; test fabrication and deletion (links to style.test-the-tests); rolling back and starting a fresh session after an untrusted fetch; CI agents as confused deputies; Unicode and markdown injection; propagation across sub-agents.
 Confidence: high for what the sheet says on the fetch date; it changes often.
 
+## [R-182] Finding: approvals bound to the exact tool call
+
+_Date: 2026-12-05_
+
+llm.tool-permissions gains two branches from OWASP's AI Agent Security Cheat Sheet (fetched 2026-12-05): approvals enforced in the executing component, bound to the current actor and the exact tool call, consumed once and atomically, re-asked when the target or parameters change, failing closed for unknown tools; and approval fatigue (OWASP cites Anthropic's report that Claude Code users approve 93% of permission prompts), with pre-execution hooks that judge the pending action rather than the agent's description. The quoted phrases were checked against the saved copy; the card's audited evidence quote (LLM06) is unchanged. Recall frozen first and flagged as guesses (experiments/agents-recall/memory-3.md): 5 of 7 fully supported, including approvals tied to the specific action and not reusable; 2 partly (memory and multi-agent sections exist, details not checked).
+Confidence: high for what the sheet says on the fetch date. The 93% figure is OWASP's citation of Anthropic and was not traced to Anthropic's own page here.
+

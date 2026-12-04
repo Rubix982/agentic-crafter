@@ -4,6 +4,7 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
 - doc llm-owasp-01 … llm-owasp-10: OWASP Top 10 for LLM Applications 2025, entries LLM01, 02, 05, 06, 07, 08, 10, from https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/tree/main/2_0_vulns
 - doc llm-anthropic-agents: Anthropic, "Building effective agents" (Erik S. and Barry Zhang, published 2024-12-19, page since updated), https://www.anthropic.com/engineering/building-effective-agents
 - doc mcp-owasp: OWASP MCP Security Cheat Sheet (fetched 2026-12-05); doc mcp-spec-security: Model Context Protocol documentation, "Security Best Practices", version 2026-07-28 (the specification's "latest" URL redirects there; fetched 2026-12-05). Added R-180.
+- doc agent-owasp: OWASP AI Agent Security Cheat Sheet (fetched 2026-12-05), cited by section. Added R-182.
 
 ### llm.simplest-that-works
 - phase: scale-and-stakes
@@ -30,6 +31,8 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
   - narrow permissions -> a tool's own database identity gets only what it needs, such as read access to one table; give the application its own API tokens and handle privileged calls in code, not through the model (LLM06 mitigation 4; LLM01 mitigation 4).
   - act as the user -> run actions on downstream systems in the requesting user's context with minimal scope, for example via that user's OAuth grant (LLM06 mitigation 5).
   - authorize outside the model -> downstream systems check every request against policy instead of trusting the model's judgement ("complete mediation"), and high-impact actions need human approval (LLM06 mitigations 6–7; LLM01 mitigation 5).
+  - if an action needs a person's approval -> enforce it in the component that executes the action, outside the agent's context: a "user confirmed" flag is not enough; check that the approval belongs to the current actor and the exact tool call, is still valid and has not been used, consume it in one atomic step just before execution, ask again if the target or parameters change, and fail closed for unknown tools (agent-owasp, "Tool Authorization Middleware").
+  - if people are asked to approve many actions -> expect approval to become a habit (OWASP cites Anthropic's report that Claude Code users approve 93% of permission prompts); for coding agents, a pre-execution hook outside the agent can allow, block or escalate each pending action, judging the action itself rather than the agent's description of it (agent-owasp, "Coding Agents: Pre-Execution Hooks").
   - also -> mark external content as untrusted, rate-limit actions, log what tools do, and test by treating the model as an untrusted user (LLM01 mitigations 6–7; LLM06 "Log and monitor", "rate-limiting"). Compare bsrs.smallest-trusted-core, bsrs.damage-by-access.
 - books differ: The AWS Generative AI Lens, to save cost, runs input guardrails only on user input and new or unverified content, leaving "verified" search results and earlier turns unchecked (awsai.guardrail-scope). This card assumes any retrieved text can steer the model; what counts as verified is the decision.
 - skip when: [inferred] The model has no tools and its output is only shown to the user who asked.
