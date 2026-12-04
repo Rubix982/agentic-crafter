@@ -1507,3 +1507,13 @@ One card appended to system-design-brain/cards/db.md; evidence quote found in th
 - Sato (13 May 2014): expand, migrate, contract; most database refactorings follow it; canary and blue-green deployments are applications of it.
 - Xu, Stripe (2 February 2017): dual write and backfill; switch reads (compared with Scientist); switch writes; remove old data. Backfill ran offline on database snapshots with MapReduce; one second per object would mean over three years for 100 million objects; leftover access to the old field was made to raise an error before removal.
 Confidence: high.
+
+## [R-073] Finding: the first sales conversations
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/channels.md; 3 of 3 evidence quotes verified (company verified.tsv, 85 quotes). Recall frozen first (experiments/company-recall/memory-9.md): 9 of 9 supported.
+- Carnegie (PDF pages equal printed pages): principle 5, talk in terms of the other person's interests (p. 100); principle 1 of part 3, avoid arguments (p. 117); principle 6, let the other person do a great deal of the talking (p. 149), with the laryngitis story, a $1,600,000 upholstery contract (pp. 146–147).
+- The Personal MBA (PDF pages): value-based selling (p. 130), education-based selling (p. 131), next best alternative (p. 133), five barriers to purchase (p. 143), risk reversal and the decision maker (pp. 144–145).
+- TechCrunch 2026 (Christian & Timbers): companies planning to hire forward-deployed engineers rose from 5–10% to 70% in the first half of 2026.
+Confidence: high for the book claims; medium for the 2026 figures (one search firm's study).

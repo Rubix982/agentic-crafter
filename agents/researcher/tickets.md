@@ -1969,3 +1969,31 @@ E-037); BRANCHES.md; README; reinstall; commit and push.
 - agents/shared/findings.md → [R-072]
 
 **Closed:** 2026-12-04
+
+### R-073 · Company brain: the first sales conversations
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 79). Read The Personal MBA's "Sales" chapter
+(key pmba, PDF pages) and Carnegie's How to Win Friends and Influence People
+(Entrepreunership folder; new key carnegie, PDF pages) from the user's
+library; reuse tc-fde-2026 (batch3) for the 2026 case. Write one card
+(company.first-sales) appended to company-brain/cards/channels.md; register
+carnegie in company-brain/lookup.py and company_audit.py; audit; update
+SKILL.md (description only if it stays within 1,400 characters, per E-037),
+BRANCHES.md, README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/channels.md (company.first-sales appended; file retitled "channels and the first sales"); carnegie key in company-brain/lookup.py and company_audit.py (PDF pages equal printed pages); verified.tsv (85 quotes); SKILL.md description (within 1,400 characters); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-9.md (frozen, hash in frozen.sha256): 9 of 9 supported
+- agents/shared/findings.md → [R-073]
+
+**Closed:** 2026-12-04

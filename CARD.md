@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 79 · Company brain, the first sales conversations (R-073) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (18 cards) covers which customers to
+   win first and how the product reaches people, but not how a founder runs
+   the conversation that turns a prospect into a buyer.
+2. **WHAT WE ARE DOING.** Write one card from The Personal MBA's sales
+   chapter and Carnegie's How to Win Friends and Influence People (user's
+   library), set against the 2026 forward-deployed-engineer case already in
+   the sources, quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-9.md).
+3. **WHY.** Technical founders pitch features; it is not known which of the
+   books' specific rules Claude attributes correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/channels.md, lookup.py PDF,
+   company_audit.py PDF, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the conversation's order; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** "Find customers" advice stops at the
+   segment and never reaches the conversation.
+
+   **Result.** Recall 9 of 9; the card centres on the conversation's order
+   (listen, value in the buyer's numbers, answer the five barriers, reverse
+   the risk, find the decision maker). 19 cards in the company brain.
+
 ### Card 78 · System-design brain, changing a schema in steps: expand, migrate, contract (R-072) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (379 cards) covers table locks during schema
@@ -37,9 +60,9 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The brain warns about locks and version
    skew but never gives the order of operations that avoids both.
 
-   **Result.** Recall 7 of 7; the card centres on the deploy sequence, plus
-   two steps recall did not list (compare reads before switching was listed;
-   failing loudly on leftover use of the old shape was not). 380 cards.
+   **Result.** Recall 7 of 7; the card centres on the deploy sequence and
+   adds one step recall did not list: make leftover use of the old shape
+   fail loudly before removing it. 380 cards.
 
 ### Card 77 · Make each brain's "Use when" visible in the skill listing (R-071) · 2026-12-04
 

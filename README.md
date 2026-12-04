@@ -69,6 +69,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | websec +1 | NIST SP 800-63B-4, "Password Verifiers" and related sections |
 | pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |
+| company sales 1 | The Personal MBA ("Sales"); Carnegie, How to Win Friends and Influence People; TechCrunch on forward-deployed engineers (2026) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
