@@ -1248,3 +1248,25 @@ duplicates, so the chained close-out stops. Test with a temporary duplicate.
 
 **Closed:** 2026-12-05
 
+### E-045 · Crafter states stale card counts
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+crafter/SKILL.md said "Three brains as of 2026-12-03: system design (327
+cards), coding styles (13), company (5)"; the brains hold 429, 38 and 52.
+Update the line and point to `search`, which prints each brain's current
+count. Too small for a card of its own (one line, no question to answer).
+
+**Blockers:** none
+
+**Artifacts:**
+
+- crafter/SKILL.md (counts line); skill reinstalled
+
+**Closed:** 2026-12-05
+

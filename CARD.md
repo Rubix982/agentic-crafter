@@ -13,6 +13,7 @@
 
 ## Live card · none open
 
+
 ## Closed cards
 
 ### Card 196 · System-design brain, what a model provider does with your data (R-186) · 2026-12-05

@@ -254,3 +254,4 @@
 - [R-184] Company brain: a free plan, a free trial or paid from the start (Lean Startup; Graham; RevenueCat 2026); 52 cards — findings [R-184]
 - [R-185] Company brain: the engines of growth, with Ries's numbers and pages, on the distribution card — findings [R-185]
 - [R-186] System-design brain: what a model provider does with your data (Gemini, OpenAI, Anthropic terms); 429 cards — findings [R-186]
+- [E-045] Crafter: card counts brought up to date — ticket E-045
