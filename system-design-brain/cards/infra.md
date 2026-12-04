@@ -190,3 +190,22 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: NSA and CISA assessment teams have often got into operational technology networks that organisations had assured them were fully air gapped, through special-purpose, forgotten or even accidental connections (net-cisa-aa23-278a).
 - source: NSA and CISA, "NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations", advisory AA23-278A (5 October 2023) [doc net-cisa-aa23-278a]
 - evidence: "Insufficient network segmentation allows an actor who has compromised a resource on the network to move laterally across a variety of systems uncontested."
+
+### ha.algorithm-and-stickiness
+- phase: operate
+- ask: Once there is more than one server, how is each request assigned (in turn, to the least busy, by URL, or fill one server first); must a user keep returning to the same server; and if so, what happens to that user when the server fails?
+- drives: The balancing algorithm for each backend; server weights; slow start for servers coming back under least-connections; maxconn per server so the load balancer does the queueing; whether sessions are sticky, and by cookie or source address; redispatch when a connection fails; static files excluded from stickiness; spare capacity for one or two failed servers.
+- branches:
+  - if requests are short and similar (web pages, static content) -> roundrobin, the default: each server in turn, equal shares; it does not check how busy a server is before sending it the next request (ha pdf p. 47).
+  - if request times vary or connections are long (database queries across read replicas) -> leastconn: each request goes to the server with the fewest active connections; add slowstart so a server that comes back is not hit by the whole rush at once (ha pdf p. 49).
+  - if servers differ in power -> give them weights (0 to 256); weight 0 or `disabled` takes one out for maintenance; a small weight on one server can carry a canary release, which works best when each client stays on one server (ha pdf p. 48).
+  - if the backends are caches -> hash the URI so the same file always goes to the same cache, which raises the hit rate (ha pdf pp. 50–51).
+  - if you want to keep server costs down -> `first` fills one server up to its maxconn before using the next, so idle ones can be switched off; set maxconn per server in any case, so connections queue at the load balancer, which can send them elsewhere, rather than at a slow server (ha pdf pp. 51–52).
+  - if sessions live in one server's memory -> make them sticky: an inserted cookie is the most dependable way and stays unique per user even behind a shared address; a stick table keyed on source address also works for TCP, but sends everyone behind one NAT to the same server (ha pdf pp. 80–81).
+  - if a server with sticky users fails -> health checks reroute its users once it is marked down, and `option redispatch` moves them as soon as a connection fails; redispatch covers failed connections only, not 500 errors (ha pdf pp. 83–84).
+  - if static files go through the same backend -> exclude them from stickiness so any server can serve them (ha pdf pp. 85–86).
+  - if sessions can be kept out of server memory -> [inferred] put them in a shared store or a signed token so any server can answer and stickiness is not needed; see twelve.parity-and-disposability and websec.session-lifetime.
+- skip when: [inferred] One server, or a managed platform whose load balancer you cannot configure; the question of where sessions live still applies.
+- story: Ramirez's warning on sticky cookies: without the `nocache` option, an intermediary proxy may cache the response that sets the cookie, and "all users may have gotten the same, cached cookie", putting everyone on one server; `nocache` sends Cache-Control: private (ha pdf p. 80; compare http.personal-responses-not-shared).
+- source: Ramirez, "Load Balancing with HAProxy", pdf p. 47 (chapter "Load Balancing Algorithms"; also pp. 48–52, 80–86)
+- evidence: "The roundrobin algorithm doesn't check how much load is on a server before sending the next request."

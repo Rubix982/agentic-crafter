@@ -3194,3 +3194,30 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-117 · System-design brain: load-balancing algorithm and sticky sessions
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 125). Freeze recall in
+experiments/infra-recall/memory-7.md (sha256 appended to frozen.sha256)
+before reading. Read Ramirez, Load Balancing with HAProxy (key ha, cited by
+PDF page) on balancing algorithms (pdf pp. ~47–52) and session persistence
+(pdf pp. ~80–88). Append ha.algorithm-and-stickiness to cards/infra.md;
+audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (ha.algorithm-and-stickiness appended); verified.tsv (412 rows); SKILL.md index count; BRANCHES.md; README; skill reinstalled
+- experiments/infra-recall/memory-7.md (frozen, frozen.sha256): 6 of 8 fully supported, 2 partly
+- agents/shared/findings.md → [R-117]
+
+**Closed:** 2026-12-04
+

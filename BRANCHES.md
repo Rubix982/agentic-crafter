@@ -12,7 +12,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | leading the first team: trust and conflict; giving control to people and AI agents (2 cards) | built (R-049) | The Five Dysfunctions of a Team, Turn the Ship Around!; Gallup 2025, Anthropic on agents |
 | Company & product | selling and negotiating; managing managers | proposed | Cracked It!, How to Win Friends, Managing Humans |
 | System design | 20+ branches, 327 cards | built | see system-design-brain/ |
-| System design | networking and load balancing | proposed | Computer Networking (Kurose), HAProxy, NGINX |
+| System design | networking and load balancing | built (kurose 3 cards; ha.health-checks; ha.algorithm-and-stickiness, R-117) | Computer Networking (Kurose), HAProxy |
 | System design | database depth: measure response time; index column order; random primary keys; blocking schema changes; deep OFFSET; NOT IN with NULLs (6 cards) | built (R-046) | High Performance MySQL 3rd ed., SQL Cookbook 2nd ed. |
 | System design | database depth, part 2: replication and backups in practice; isolation levels; normal forms | proposed | High Performance MySQL, Fundamentals of Database Systems |
 | System design | infrastructure for a small team: remote state; refactor without destroy; small images; health checks (4 cards) | built (R-048) | Terraform in Action, Docker Deep Dive, Load Balancing with HAProxy |

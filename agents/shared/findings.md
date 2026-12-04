@@ -1935,3 +1935,12 @@ One card appended to coding-styles-brain/cards/testing.md; 5 of 5 evidence quote
 - Cockburn & Williams fetched from the Internet Archive because the NCSU host no longer resolves; the subjects were students, which the card states.
 Confidence: high for the quotes; medium for transferring 1999 student results to professionals, stated on the card.
 
+## [R-117] Finding: load-balancing algorithm and sticky sessions
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote on the cited page (verified.tsv, 412 rows). Recall frozen first (experiments/infra-recall/memory-7.md): 6 of 8 fully supported, 2 partly, none contradicted. LB3 (`balance source`) is not in the book; it covers a stick table keyed on source address instead, with the same NAT caveat, and says nothing about redistribution when servers change. LB7: the book has session loss and redispatch, but not "keep sessions in a shared store"; the card marks that branch [inferred].
+- Ramirez (pdf pp. 47–52): roundrobin default, no load check; weights 0–256 and canary by weight; leastconn for variable or long connections, with slowstart; uri hashing for caches; `first` with per-server maxconn to save cost; queueing at HAProxy rather than at servers; global maxconn defaults to 2000.
+- Ramirez (pdf pp. 80–86): cookie insert indirect nocache (nocache sends Cache-Control: private so a proxy does not hand everyone the same cookie); stick tables on source address for TCP; option redispatch only on connection failure, not 500s; force-persist for troubleshooting; ignore-persist for static files.
+Confidence: high.
+

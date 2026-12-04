@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 125 · System-design brain, load-balancing algorithm and sticky sessions (R-117) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (411 cards) has one card from the HAProxy
+   book (ha.health-checks) and none on how requests are spread across
+   servers or kept on one server.
+2. **WHAT WE ARE DOING.** Write one card (ha.algorithm-and-stickiness) from
+   Ramirez, Load Balancing with HAProxy (local; pdf pp. ~47–52 algorithms,
+   ~80–88 session persistence), quotes checked by audit.py. Recall frozen
+   first (experiments/infra-recall/memory-7.md).
+3. **WHY.** A second app server is the first scaling step for most products,
+   and the choice between round robin, least connections and sticky
+   sessions decides whether sessions break; it is not known which of the
+   book's rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, verified.tsv,
+   SKILL.md body); BRANCHES.md (networking and load balancing row); README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   choosing an algorithm; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain says when to add servers
+   (sdi cards) but not how traffic is shared between them.
+
+   **Result.** Recall 6 of 8 fully supported, 2 partly (none
+   contradicted), below 90%, so the card keeps to the book and marks the
+   shared-session branch [inferred]. 412 in the brain.
+
 ### Card 124 · Coding-styles brain, pair with a person, pair with an AI, or work alone and review (R-116) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (27 cards) has code review
