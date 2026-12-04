@@ -202,6 +202,8 @@ WEB = {
     "vat-hmrc-digital": ("vat-hmrc-digital.txt", None),  # HMRC guidance, digital services to consumers, updated 2022-03-28 (R-173)
     "eaa-ie-si636": ("eaa-ie-si636.txt", None),  # Ireland S.I. 636/2023, transposing the European Accessibility Act (R-175)
     "eaa-ec": ("eaa-ec.txt", None),  # European Commission, European Accessibility Act page (R-175)
+    "mcp-owasp": ("mcp-owasp.txt", None),  # OWASP MCP Security Cheat Sheet (R-180)
+    "mcp-spec-security": ("mcp-spec-security.txt", None),  # MCP docs, Security Best Practices, version 2026-07-28 (R-180)
     "money-py-decimal": ("money-py-decimal.txt", None),  # Python docs, decimal module (R-125)
     "push-fcm-tokens": ("push-fcm-tokens.txt", None),  # Firebase docs, Best practices for FCM registration management (R-128)
     "edge-nginx-limit-req": ("edge-nginx-limit-req.txt", None),  # nginx.org, Module ngx_http_limit_req_module (R-133)

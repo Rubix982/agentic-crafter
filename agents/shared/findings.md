@@ -2564,3 +2564,13 @@ company.default-alive gains Graham's "Ramen Profitable" (2009): the definition (
 - Not in recall: the four advantages as a list; investors' three worries that ramen profitability answers; Joe Kraus's "business model in beta", which Graham calls too constraining.
 Confidence: high for what the essay says.
 
+## [R-180] Finding: connecting tools through MCP servers
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/llm.md (llm.mcp-servers); evidence from the OWASP MCP Security Cheat Sheet, found in the saved copy (428 rows). The MCP specification's "latest" security page redirected to version 2026-07-28, newer than my training; only its article body was saved (the page also carries a script payload). Recall frozen first (experiments/agents-recall/memory-2.md): 7 of 8 supported.
+- Supported: token passthrough forbidden and audience validation; the confused deputy with static client IDs and dynamic registration; tool poisoning and rug pulls with pinned definitions; least privilege, sandboxing and stdio for local servers; human confirmation with full arguments; supply-chain risk from registries; SSRF in OAuth metadata discovery and DNS rebinding.
+- Partly: session hijacking, which the 2026-07-28 page says is in the 2025-11-25 version, so it is not on the card.
+- Not in recall: tool shadowing across servers; data exfiltration through legitimate tool calls; hashing the complete tool definition including annotations, which are hints, not enforcement; enforcing read-only at the data source (OWASP's CVE-2026-61788 example, cited as OWASP states it, not checked further); progressive scope minimisation and its list of common mistakes; one-click local setup having to show the exact command.
+Confidence: high for what the two documents say on the fetch date; both change often.
+

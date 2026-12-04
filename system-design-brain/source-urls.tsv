@@ -194,3 +194,5 @@ vat-oss-declare	https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and
 vat-hmrc-digital	https://www.gov.uk/guidance/the-vat-rules-if-you-supply-digital-services-to-private-consumers
 eaa-ie-si636	https://www.irishstatutebook.ie/eli/2023/si/636/made/en/print
 eaa-ec	https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en
+mcp-owasp	https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
+mcp-spec-security	https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices

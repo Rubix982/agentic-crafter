@@ -15,6 +15,33 @@
 
 ## Closed cards
 
+### Card 190 · System-design brain, connecting tools through MCP servers (R-180) · 2026-12-05
+
+1. **WHERE WE ARE.** The llm cards cover tool permissions, untrusted output
+   and agent tool design, but none covers the Model Context Protocol: which
+   MCP servers an app or agent connects to, how they authenticate, and how
+   their tool descriptions are trusted; "MCP" appears nowhere.
+2. **WHAT WE ARE DOING.** Write one card (llm.mcp-servers) from the OWASP MCP
+   Security Cheat Sheet and the MCP specification's security best practices,
+   fetched with plain curl; evidence checked by audit.py. Recall frozen first
+   (experiments/agents-recall/memory-2.md).
+3. **WHY.** It is not known whether Claude states the MCP-specific threats
+   (tool poisoning, token passthrough, confused deputy) and their controls
+   correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (the llm card file, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If the specification forbids passing a
+   client's token through to downstream APIs, the card states it as a rule;
+   if it only advises against it, the card says so.
+6. **CONSEQUENCE OF NOT DOING IT.** A proof of concept wires third-party MCP
+   servers into an agent with broad tokens, and no review asks about it.
+
+   **Result.** The specification calls token passthrough "explicitly
+   forbidden" and says a server MUST NOT accept tokens not issued for it,
+   so the card states it as a rule. Recall 7 of 8 supported (session
+   hijacking has moved off the current page). 428 cards.
+
+
 ### Card 189 · Company brain, ramen profitability on the default-alive card (R-179) · 2026-12-05
 
 1. **WHERE WE ARE.** company.default-alive asks whether the company reaches

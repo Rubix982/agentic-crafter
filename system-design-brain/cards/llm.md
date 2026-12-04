@@ -3,6 +3,7 @@
 Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entry and section, no page numbers:
 - doc llm-owasp-01 … llm-owasp-10: OWASP Top 10 for LLM Applications 2025, entries LLM01, 02, 05, 06, 07, 08, 10, from https://github.com/OWASP/www-project-top-10-for-large-language-model-applications/tree/main/2_0_vulns
 - doc llm-anthropic-agents: Anthropic, "Building effective agents" (Erik S. and Barry Zhang, published 2024-12-19, page since updated), https://www.anthropic.com/engineering/building-effective-agents
+- doc mcp-owasp: OWASP MCP Security Cheat Sheet (fetched 2026-12-05); doc mcp-spec-security: Model Context Protocol documentation, "Security Best Practices", version 2026-07-28 (the specification's "latest" URL redirects there; fetched 2026-12-05). Added R-180.
 
 ### llm.simplest-that-works
 - phase: scale-and-stakes
@@ -34,6 +35,24 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
 - skip when: [inferred] The model has no tools and its output is only shown to the user who asked.
 - source: OWASP Top 10 for LLM Applications 2025, LLM06 "Excessive Agency", section "Prevention and Mitigation Strategies" (also LLM01 "Prompt Injection") [doc llm-owasp-06]
 - evidence: "Implement authorization in downstream systems rather than relying on an LLM to decide if an action is allowed or not."
+
+### llm.mcp-servers
+- phase: security
+- ask: If the product or its agent connects to tools through MCP servers (your own, or third-party ones from a registry), what can each server do and with which credentials, are its tool definitions reviewed and pinned, does it accept only tokens issued for it, and does a person approve consequential calls?
+- drives: An allow-list of MCP servers and pinned versions; per-server, narrowly scoped, short-lived credentials; a review-and-hash step for tool definitions; sandboxing for local servers; confirmation prompts showing full arguments; read-only enforced at the data source.
+- branches:
+  - if a server will be connected -> treat every tool description, parameter schema and return value as possible injection: tool poisoning hides instructions there, a rug pull changes definitions after approval, and one server's descriptions can steer how the agent uses another server's tools, since the model sees all of them at once (mcp-owasp).
+  - if a tool definition is approved -> pin it with a hash of the complete definition, including input and output schemas and annotations, and require review when it changes; annotations such as readOnlyHint are hints, not enforcement (mcp-owasp).
+  - if a server needs credentials -> give it its own scoped, short-lived credentials, never shared across servers; request narrow scopes (read-only mail rather than full access) and enforce read-only at the data source with a read-only role, not by filtering the queries the model sends (mcp-owasp).
+  - if you build a server that receives OAuth tokens -> it must not accept tokens that were not issued for it, and must not pass the client's token through to downstream APIs; the authorization specification forbids token passthrough (mcp-spec-security).
+  - if you design a server's scopes -> start with a minimal set and ask for more with a targeted challenge when a privileged operation is first attempted; publishing every scope, or wildcard scopes such as "*" or "full-access", are listed as common mistakes (mcp-spec-security).
+  - if a server runs on the user's machine -> run it sandboxed, with file system access only to the directories it needs and no network unless needed; a client offering one-click local setup must show the exact command, untruncated, and get explicit approval first (mcp-owasp; mcp-spec-security).
+  - if a tool call is destructive, financial or shares data -> require explicit confirmation showing the full parameters, never auto-approve, and make sure the model's output cannot bypass the confirmation screen (mcp-owasp; llm.tool-permissions).
+  - if MCP clients fetch URLs during OAuth metadata discovery -> a malicious server can point them at internal addresses or cloud metadata endpoints; treat those URLs as untrusted (mcp-spec-security; pay.sending-webhooks for the same SSRF checks on outgoing calls).
+- skip when: [inferred] The model has no tools, or only tools you wrote and call in-process; the permission questions in llm.tool-permissions still apply.
+- story: OWASP's cheat sheet cites an advisory (CVE-2026-61788) in which a read-only mode that inspected each query let writes through, and the setting's enforcement at the database never ran; hence enforcing read-only at the data source and checking that writes are really rejected (mcp-owasp).
+- source: OWASP MCP Security Cheat Sheet [doc mcp-owasp]
+- evidence: "Pin reviewed tool definitions using cryptographic hashes and require review when they change."
 
 ### llm.output-untrusted
 - phase: security

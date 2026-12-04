@@ -4959,3 +4959,31 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-180 · System-design brain: connecting tools through MCP servers
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 190). Freeze recall in
+experiments/agents-recall/memory-2.md (hash appended to frozen.sha256)
+before reading. Fetch with plain curl: OWASP MCP Security Cheat Sheet and
+the MCP specification's "Security Best Practices" page (current version).
+Register WEB keys in lookup.py and source-urls.tsv. Confirm
+`grep -c "^### llm.mcp-servers"` is 0. Add the card next to
+llm.tool-permissions; audit; BRANCHES.md; README; SKILL.md count;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/llm.md (llm.mcp-servers, before llm.output-untrusted; sources noted in the file header); lookup.py WEB keys mcp-owasp, mcp-spec-security; source-urls.tsv; verified.tsv (428 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/agents-recall/memory-2.md (hash appended to frozen.sha256): 7 of 8 supported, 1 partly
+- agents/shared/findings.md → [R-180]
+
+**Closed:** 2026-12-05
+
