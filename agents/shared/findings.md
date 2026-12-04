@@ -2547,3 +2547,11 @@ _Date: 2026-12-05_
 style.inheritance-or-composition gains Clean Architecture ch. 9 (pdf pp. 89–94) as a school: Liskov's 1988 definition, License as a conforming example, Square and Rectangle as the canonical violation, and the extension to interfaces and services (a taxi company's REST API that says "dest" instead of "destination"). One choose-when line: a caller that must check the type, or a company name in the code, means the types are not substitutable. One evidence quote verified (118 quotes). Recall frozen first (experiments/coding-recall/memory-lsp.md): 6 of 6 supported, the second recall test in this run with nothing missed; like R-164, the text is short, widely quoted and built around one canonical example (T-025).
 Confidence: high for what the book says.
 
+## [R-178] Finding: dependency inversion on the dependencies card
+
+_Date: 2026-12-05_
+
+style.dependencies-in gains Clean Architecture ch. 11 (pdf pp. 99–103) as a school: depend on abstractions, tolerate stable platform classes, avoid naming volatile concrete ones, create them through an abstract factory, and gather the remaining violations in main. A books-differ line records that Martin's own example puts the factory in a global variable, against Clean Code (same author), GOOS and WELC on passing collaborators in. One evidence quote verified (119 quotes). Recall frozen first (experiments/coding-recall/memory-dip.md): 6 of 6 supported.
+- Three recall tests in a row on Clean Architecture's SOLID chapters (R-176's SRP part, R-177, R-178) came back complete: short chapters, each built on a canonical example. Consistent with T-025; no new thread opened.
+Confidence: high for what the books say.
+

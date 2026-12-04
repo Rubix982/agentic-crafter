@@ -4905,3 +4905,29 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-178 · Coding-styles brain: dependency inversion on the dependencies card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 188). Freeze recall in
+experiments/coding-recall/memory-dip.md (frozen-dip.sha256) before reading.
+Read Clean Architecture ch. 11 "DIP: The Dependency Inversion Principle"
+(key cleanarch). Edit style.dependencies-in: a school, a tune or
+choose-when line and an evidence quote; audit; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.dependencies-in: Clean Architecture school, a tune line, a books-differ line, one evidence quote); verified.tsv (119 quotes); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-dip.md (frozen, frozen-dip.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-178]
+
+**Closed:** 2026-12-05
+

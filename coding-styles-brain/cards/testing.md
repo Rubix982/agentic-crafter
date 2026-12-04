@@ -135,16 +135,19 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - Growing Object-Oriented Software (p. 54): context independence: "whatever an object needs to know about the larger environment it's running in must be passed in"; the same chapter's practices include avoiding global variables and singletons (p. 50).
   - Growing Object-Oriented Software (p. 52): an object's peers are dependencies (it cannot work without them, so it should not be possible to create it without them), notifications (listeners it informs without knowing who they are) and adjustments.
   - Working Effectively with Legacy Code (p. 120): in Java the singleton "is one of the mechanisms people use to make global variables", and global variables make code opaque: you cannot tell what a piece of code affects by looking at what is passed in.
+  - Clean Architecture (pdf pp. 99–102), the Dependency Inversion Principle: source-code dependencies should refer only to abstractions. Depending on stable concrete platform classes such as String is tolerated; it is the volatile concrete modules, the ones under active development, that code should not name. The practices: refer to abstract interfaces, do not derive from volatile concrete classes, do not override concrete functions, and create volatile objects through an abstract factory. Dependencies then point across the boundary toward the abstract side while control flows the other way, hence "inversion". The violations that remain are gathered into a few concrete components, usually main.
 - tune:
   - more testable -> pass each dependency through the constructor; a test then supplies a fake without any framework (cleancode p. 157; goos p. 54).
   - simpler -> wire everything by hand in main; a container is optional, and the book names main first (cleancode p. 157).
   - changing legacy code that uses a singleton -> as a first step, add a static setter or a reset method for tests, then move toward passing the dependency in (welc pp. 120–122).
   - with AI-generated code -> [inferred] generated code often creates clients and database connections inside functions or at module import; move their creation to the entry point and pass them in, which also makes the effects visible (see style.effects-at-the-edges).
+  - toward stable code -> type each dependency as an interface the calling code owns, and keep the concrete classes, and the code that creates them, in main (cleanarch pp. 100–102).
 - choose when:
   - if an object cannot work without a collaborator -> require it in the constructor, so the object cannot exist without it (goos p. 52).
   - if the object only informs others of what happened -> use notifications (listeners), not dependencies (goos p. 52).
   - if code reads a global or singleton -> treat it as a hidden parameter, and make it visible by passing it in (welc p. 120).
   - if a function is pure computation with no collaborators -> nothing to inject; do not add indirection for its own sake (see style.layers). [inferred]
+- books differ: In Clean Architecture's own example, main puts the factory in a global variable that the application reads (cleanarch pp. 102–103); Clean Code, by the same author, and GOOS want collaborators passed in, and Working Effectively with Legacy Code calls singletons a way of making global variables, which hide what code depends on (cleancode p. 157; goos p. 54; welc p. 120). Both keep source dependencies pointing at abstractions; they differ on how the instance arrives.
 - niche:
   - Clean Code: "One occurrence of LAZY-INITIALIZATION isn't a serious problem", but such idioms scatter the setup strategy across the application (cleancode p. 155).
   - Feathers's quick fix for singletons in tests is a resetForTesting() method called in setUp and tearDown (welc p. 122).
@@ -152,6 +155,7 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - "The class takes no direct steps to resolve its dependencies; it is completely passive." [cleancode p. 157]
   - "whatever an object needs to know about the larger environment it’s running in must be passed in" [goos p. 54]
   - "the singleton pattern is one of the mechanisms people use to make global variables" [welc p. 120]
+  - "It is the volatile concrete elements of our system that we want to avoid depending on." [cleanarch p. 100]
 
 ### style.code-review
 - dial: approve only when perfect ↔ approve when it improves code health

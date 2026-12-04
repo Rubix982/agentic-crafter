@@ -15,6 +15,32 @@
 
 ## Closed cards
 
+### Card 188 · Coding-styles brain, dependency inversion on the dependencies card (R-178) · 2026-12-05
+
+1. **WHERE WE ARE.** style.dependencies-in covers passing collaborators in
+   (Clean Code, GOOS, WELC) but not which way source-code dependencies
+   should point; "dependency inversion" appears in no coding card.
+2. **WHAT WE ARE DOING.** Read Clean Architecture ch. 11 "DIP" (key
+   cleanarch) and add it as a school, with a tune or choose-when line and an
+   evidence quote checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-dip.md).
+3. **WHY.** It is not known whether Claude states Martin's rules (stable
+   abstractions, volatile concretions, factories, the tolerated exception)
+   correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (the card's file, verified.tsv);
+   BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the chapter says to depend on stable
+   abstractions but tolerates concrete dependencies on stable platform
+   classes, the card states both; if not, it states the rule as written.
+6. **CONSEQUENCE OF NOT DOING IT.** The card says how dependencies arrive
+   but not what type they should have.
+
+   **Result.** The chapter tolerates concrete dependencies on stable platform
+   classes and targets volatile ones, so the card states both; it also puts
+   the factory in a global, which the card's other schools argue against, so
+   a books-differ line was added. Recall 6 of 6 supported.
+
+
 ### Card 187 · Coding-styles brain, Liskov substitution on the inheritance card (R-177) · 2026-12-05
 
 1. **WHERE WE ARE.** style.inheritance-or-composition asks whether a

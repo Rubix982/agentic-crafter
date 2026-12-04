@@ -113,7 +113,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: types | static or dynamic types (1 card) | built (R-081) | Cardelli 2004; Gao, Bird & Barr ICSE 2017; Hickey 2017 talk transcript |
 | Coding: inheritance | inheritance or composition; Liskov substitution (1 card) | built (R-087, R-177) | Refactoring; Effective Go; Clean Architecture ch. 9 |
 | Coding: fail fast | fail fast or program defensively (1 card) | built (R-090) | The Pragmatic Programmer; Armstrong 2003 |
-| Coding: dependencies | pass them in or reach for them (1 card) | built (R-097) | Clean Code ch. 11; GOOS; WELC |
+| Coding: dependencies | pass them in or reach for them; which way they point (1 card) | built (R-097, R-178) | Clean Code ch. 11; GOOS; WELC; Clean Architecture ch. 11 |
 | Coding: code review | when to approve, how big, how fast (1 card) | built (R-098) | Google Engineering Practices (free) |
 | Coding: measure first | optimise up front or measure first (1 card) | built (R-110) | Pike 1989; The Pragmatic Programmer |
 | Coding: debugging | reproduce, strategies (brute force, backtracking, cause elimination), checks after the fix (1 card) | built (R-112) | The Pragmatic Programmer; Pressman & Maxim |
