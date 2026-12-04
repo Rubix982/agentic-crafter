@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 146 · Company brain, programming the culture of a small company (R-138) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (34 cards) has trust and conflict,
+   giving control and management debt, but no card on deliberately setting
+   a culture while the company is small.
+2. **WHAT WE ARE DOING.** Write one card (company.programming-culture) from
+   The Hard Thing About Hard Things, "Programming Your Culture" (pdf p.
+   ~152, user's library); quotes checked by company_audit.py. Recall frozen
+   first (experiments/company-recall/memory-25.md).
+3. **WHY.** Founders write values on a wall; it is not known which of
+   Horowitz's mechanisms and examples Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   choosing a few concrete, surprising rules; if lower, it corrects the
+   examples.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain covers how a team argues and
+   decides, but not what makes the company recognisably itself.
+
+   **Result.** Recall 6 of 6; the card centres on one or two concrete,
+   slightly shocking rules that fit the business, after product and market.
+   35 cards in the company brain.
+
 ### Card 145 · Company brain, peacetime or wartime: which mode the company is in (R-137) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (33 cards) has giving control,

@@ -154,3 +154,25 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - evidence:
   - "management debt is incurred when you make an expedient, short-term management decision with an expensive, long-term consequence" [hard p. 115]
   - "Political behavior almost always starts with the CEO." [hard p. 129]
+
+### company.programming-culture
+- dial: values on a wall and perks ↔ a few concrete rules that change daily behaviour
+- ask: Which one or two ways of working should distinguish this company and keep mattering as it grows, what small, slightly shocking rule would make people ask "why?" and learn that value every day, and does that rule fit what the business is trying to be great at?
+- schools:
+  - The Hard Thing About Hard Things (p. 152): culture comes after the two things a startup must do first, build a product at least ten times better than the prevailing way and take the market; "Culture does not make a company", and the world is full of bankrupt companies with world-class cultures. It matters to the extent it helps those goals, preserves key values as the company grows, and keeps the company a place you still want to work.
+  - The Hard Thing (p. 153): culture here means a way of working that distinguishes you from competitors, keeps critical operating values (delighting customers, beautiful products) alive, and helps identify people who fit the mission. Most of what will later be called your culture will have evolved from your behaviour and your early employees', so pick a small number of design points that are trivial to implement but change many behaviours for a long time; shock value is the mechanism.
+  - The Hard Thing (pp. 154–155), three examples: Amazon's desks made from cheap doors (frugality, so the company can deliver the lowest cost); Andreessen Horowitz's ruthlessly enforced fine of ten dollars a minute for being late to a meeting with an entrepreneur (respect for founders); Facebook's "move fast and break things" (innovation over being right). Check the mechanism agrees with your values: Square will never use door desks, because there beautiful design trumps frugality.
+  - The Hard Thing (p. 155): dogs at work and yoga are perks, not culture; they do not connect to what the business aims to achieve.
+- 2025–2026 evidence: none checked for this card; it rests on Horowitz's account.
+- then vs now: [inferred] In a company of two or three people working with AI agents, the first rules are set by the founders' own habits within weeks; agent instructions (what the agents are told to value, check and refuse) are now part of how a small company's way of working is written down.
+- choose when:
+  - if the product is not yet clearly better than the alternative -> work on that first; culture will not save it (hard p. 152).
+  - if you want a value to survive growth -> attach it to one visible, slightly uncomfortable rule that newcomers will ask about (hard pp. 153–154).
+  - if a proposed rule is a perk -> keep it if you like, but do not mistake it for culture (hard p. 155).
+- niche:
+  - Horowitz finds Jim Collins's "cultlike culture" misleading as a design principle: good cultures look cultlike in retrospect, but the aim is to change what people do every day, not to seem bizarre (hard p. 153).
+  - The bacon-and-eggs line behind the lateness fine: the venture firm is the chicken, involved; the entrepreneur is the pig, committed (hard p. 154).
+- caution: The examples are famous companies described by an investor in two of them; a shock rule that embarrasses or fines employees can also damage trust in a small team, so test it against company.team-trust-and-conflict.
+- evidence:
+  - "Culture does not make a company." [hard p. 152]
+  - "Shock is a great mechanism for behavioral change." [hard p. 153]

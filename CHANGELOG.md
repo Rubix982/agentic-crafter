@@ -202,3 +202,4 @@
 - [R-135] Coding-styles brain: rewrite or refactor (Spolsky 2000; Fowler); 30 cards — findings [R-135]
 - [R-136] Company brain: the struggle (Horowitz); 33 cards — findings [R-136]
 - [R-137] Company brain: peacetime or wartime (Horowitz); 34 cards — findings [R-137]
+- [R-138] Company brain: programming the culture of a small company (Horowitz); 35 cards — findings [R-138]

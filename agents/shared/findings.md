@@ -2148,3 +2148,12 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - The card cautions that several listed wartime behaviours are also what bullying looks like and does not recommend them.
 Confidence: high for what the book says.
 
+## [R-138] Finding: programming the culture of a small company
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/team.md; 2 of 2 evidence quotes verified (company verified.tsv, 127 quotes). Recall frozen first (experiments/company-recall/memory-25.md): 6 of 6 supported (perks are not culture; small, shocking design points; Amazon's door desks; the ten-dollar-a-minute fine; "move fast and break things"; fit the rule to the business, as Square does with design).
+- Not in recall: culture ranks after a ten-times-better product and taking the market ("Culture does not make a company"); most culture evolves from early behaviour; Horowitz's reading of Collins's "cultlike culture".
+- The card's caution notes that shock rules that embarrass or fine people can damage trust in a small team.
+Confidence: high for what the book says.
+

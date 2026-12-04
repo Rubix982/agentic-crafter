@@ -3783,3 +3783,29 @@ with &&.
 
 **Closed:** 2026-12-05
 
+### R-138 · Company brain: programming the culture of a small company
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 146). Freeze recall in
+experiments/company-recall/memory-25.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard),
+"Programming Your Culture" (pdf p. ~152 onward). Append
+company.programming-culture to company-brain/cards/team.md; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.programming-culture appended); verified.tsv (127 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-25.md (frozen, frozen.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-138]
+
+**Closed:** 2026-12-05
+
