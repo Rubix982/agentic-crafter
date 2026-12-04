@@ -15,6 +15,28 @@
 
 ## Closed cards
 
+### Card 171 · Company brain, 2026 SAFE figures on the SAFEs card (R-163) · 2026-12-05
+
+1. **WHERE WE ARE.** company.raising-with-safes says "2025–2026 evidence:
+   none checked", because Carta refused a plain fetch; Wilson Sonsini's Q1
+   2026 report, read for R-162, has SAFE amounts, caps and terms.
+2. **WHAT WE ARE DOING.** Replace the empty evidence field with the report's
+   SAFE figures and add one evidence quote checked by company_audit.py. No
+   recall test: the source was read before this card opened (for R-162).
+3. **WHY.** It is not known on the card whether its 2018-era framing still
+   matches how SAFEs are used in 2026.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md,
+   verified.tsv); BRANCHES.md row for SAFEs.
+5. **CONCLUSION IF WE DO IT.** If the report shows post-money caps dominate,
+   the card's YC framing holds for 2026; if not, the card says so.
+6. **CONSEQUENCE OF NOT DOING IT.** The card keeps an empty evidence field
+   while a checked source is already on disk.
+
+   **Result.** Post-money caps were 90% of SAFEs in Wilson Sonsini's Q1
+   2026 deals (81% in 2025), so the card's YC framing holds; the field now
+   carries the 2026 figures. Still 48 cards.
+
+
 ### Card 170 · Company brain, running a raise (R-162) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (47 cards) covers whether to raise

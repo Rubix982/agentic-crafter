@@ -88,7 +88,7 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - YC on the 2018 change: the safe became post-money because seed rounds raised on safes had become independent rounds giving multi-year runways rather than short bridges to a priced round; the biggest advantage is that the ownership sold is immediately transparent and calculable for both founder and investor.
   - YC's arithmetic: ownership sold is the money raised divided by the post-money valuation cap. Targeting $1 million for 15% means a cap of about $6.7 million; raising $500k at a $5.5 million cap and $500k at $8.3 million sells about 9% plus 6%, about 15%.
   - YC: safes are not diluted by each other, but they are diluted by the new money in the priced round; the cap is "post" the option pool that existed before that round, not the new or enlarged pool created in it. The default pro rata right was removed and moved to an optional side letter, which works only with capped safes. Mixing pre-money and post-money safes creates cap table uncertainty, so keep an accurate cap table.
-- 2025–2026 evidence: none checked. Carta publishes pre-seed data on how SAFEs and caps are used, but its pages refused a plain fetch (403), so no figure from it is used here.
+- 2025–2026 evidence: Wilson Sonsini's Entrepreneurs Report for Q1 2026, from deals the firm worked on: 90% of SAFEs in Q1 2026 used a post-money valuation cap, up from 81% in 2025; 88% of SAFEs so far in 2026 had a cap (93% in 2025); the median cap was $15.0 million, down from $20.0 million in 2025; the median discount stayed at 20%, with 32% of SAFEs that had a discount using a different rate. The median amount raised on a SAFE fell to $0.55 million from $1.0 million over the last three quarters of 2025, which the firm reads as stronger start-ups choosing priced seed rounds instead (wsgr-q1-2026). Carta also publishes SAFE data, but its pages refused a plain fetch (403), so no figure from it is used here.
 - then vs now: [inferred] YC's 2018 change assumed safes fund an independent seed round with a long runway. When building costs less, founders can raise smaller amounts on several safes over time, which is the case where adding up each safe's share matters most.
 - choose when:
   - if you know how much of the company you will sell -> divide the amount by that share to get the post-money cap, and quote both: "$1 million at $6.7 million post" (yc-safe-guide).
@@ -96,13 +96,15 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - if investors ask for pro rata rights -> they come in a side letter; estimate their future dilution with the guide's formula before granting them widely, and consider a minimum investment to qualify (yc-safe-guide).
   - if the priced round's valuation comes in below or close to the cap -> the safes may convert into more than the estimated ownership (yc-safe-guide).
   - if you already have many pre-money safes -> mixing in post-money ones needs careful cap table modelling; YC's simplest route is to keep using the pre-money template (yc-safe-guide).
+  - if a strong start-up is choosing between a SAFE and a priced seed round -> weigh both; in Wilson Sonsini's Q1 2026 deals, median SAFE amounts fell while seed rounds grew, which the firm reads as stronger companies moving to priced rounds (wsgr-q1-2026; company.running-a-raise).
 - niche:
   - The pro rata side letter cannot be used with uncapped safes, because pro rata ownership is calculated from the cap (yc-safe-guide).
   - Safes also come in discount and MFN ("most favored nation") versions, described in the guide's appendix (yc-safe-guide).
-- caution: US-specific and not legal or financial advice. YC wrote both the safe and the guide, which argue for its own instrument; have a lawyer check any document before signing.
+- caution: US-specific and not legal or financial advice. YC wrote both the safe and the guide, which argue for its own instrument; have a lawyer check any document before signing. Wilson Sonsini's figures cover only deals the firm worked on.
 - evidence:
   - "The biggest advantage of the post-money safe is that the amount of ownership sold is immediately transparent and calculable for both the founder and the investor." [yc-safe-guide]
   - "while the safes are not diluted by each other, the safes will be diluted by the new money raised in the Equity Financing" [yc-safe-guide]
+  - "90% of SAFEs in Q1 2026 employed a post-money valuation cap structure, up from 81% in 2025" [wsgr-q1-2026]
 
 ### company.sell-or-keep-going
 - dial: sell when a good offer comes ↔ stay independent to own a much larger market

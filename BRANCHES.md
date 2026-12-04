@@ -11,7 +11,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | is it working: cohorts, vanity metrics, product-market fit survey (1 card) | built (R-118) | Lean Startup; Andreessen 2007; Vohra (Superhuman); RevenueCat 2026 |
 | Company & product | founder foundations: ownership, possession, control; board size; 83(b) (1 card, US-specific) | built (R-119) | Zero to One; IRS Form 15620; 26 U.S.C. 83 |
 | Company & product | do things that don't scale: first users by hand, concierge, consulting for one user (1 card) | built (R-122) | Graham 2013; Lean Startup; TechCrunch 2026 |
-| Company & product | raising with SAFEs: ownership per cap, stacking, pro rata, priced round (1 card, US-specific) | built (R-127) | YC post-money safe user guide (2025–2026 data: Carta refused plain fetch) |
+| Company & product | raising with SAFEs: ownership per cap, stacking, pro rata, priced round (1 card, US-specific) | built (R-127, R-163) | YC post-money safe user guide; Wilson Sonsini Q1 2026 (Carta refused plain fetch) |
 | Company & product | letting people go: layoffs, firing an executive, demoting a loyal friend (1 card) | built (R-129) | The Hard Thing About Hard Things |
 | Company & product | management debt and politics: two in a box, counter-offers, reviews, remit, promotions (1 card) | built (R-130) | The Hard Thing About Hard Things |
 | Company & product | positioning: the two-sentence claim, the elevator test, the whole product (1 card) | built (R-131) | Crossing the Chasm |

@@ -2396,3 +2396,10 @@ One card appended to company-brain/cards/focus-and-money.md (company.running-a-r
 - No description change (company description at 1,396 characters); sources named in "Sources covered".
 Confidence: high for what the essay and the report say; the report covers one law firm's deals.
 
+## [R-163] Finding: 2026 SAFE figures on the SAFEs card
+
+_Date: 2026-12-05_
+
+company.raising-with-safes had an empty 2025–2026 evidence field (Carta refused a plain fetch). It now carries Wilson Sonsini's Q1 2026 figures (deals the firm worked on): 90% of SAFEs used a post-money cap in Q1 2026 (81% in 2025); 88% were capped in 2026 so far (93% in 2025); median cap $15.0 million (2025: $20.0 million); median discount 20%; median amount raised on a SAFE $0.55 million, down from $1.0 million, which the firm reads as stronger start-ups choosing priced seed rounds. One evidence quote added and verified (company verified.tsv, 161 quotes). No recall test: the report was read for R-162 before this card opened.
+Confidence: high for what the report says; it covers one law firm's deals.
+

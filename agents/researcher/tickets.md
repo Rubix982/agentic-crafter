@@ -4459,3 +4459,28 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-163 · Company brain: 2026 SAFE figures on the SAFEs card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 171). Edit company.raising-with-safes in
+company-brain/cards/focus-and-money.md: replace "2025–2026 evidence: none
+checked" with Wilson Sonsini's Q1 2026 SAFE figures (key wsgr-q1-2026,
+registered in R-162) and add one evidence quote; audit; BRANCHES.md;
+reinstall; commit and push, chained with &&. No recall test, because the
+source was read for R-162 before this ticket opened.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.raising-with-safes: 2025–2026 evidence filled, one choose-when line, caution widened, one evidence quote); verified.tsv; BRANCHES.md; skill reinstalled
+- agents/shared/findings.md → [R-163]
+
+**Closed:** 2026-12-05
+
