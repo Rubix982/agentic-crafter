@@ -145,6 +145,8 @@ WEB = {
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)
+    "sms-twilio-preventing-fraud": ("sms-twilio-preventing-fraud.txt", None),  # Twilio Verify docs, Preventing toll fraud (R-084)
+    "sms-twilio-pumping-glossary": ("sms-twilio-pumping-glossary.txt", None),  # Twilio glossary, What is SMS pumping fraud
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

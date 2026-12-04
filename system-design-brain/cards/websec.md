@@ -7,6 +7,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc websec-nist-63b: NIST Special Publication 800-63B-4, "Digital Identity Guidelines: Authentication and Authenticator Management" (final; web page dated 26 August 2025), https://pages.nist.gov/800-63-4/sp800-63b.html; cited by section (added R-064).
 - doc websec-owasp-logging: OWASP Logging Cheat Sheet, fetched 2026-12-04 as markdown from the CheatSheetSeries repository, cited by "## " section (added R-080).
 - doc apikeys-github-format: GitHub blog, "Behind GitHub's new authentication token formats" (5 April 2021, updated 10 May 2023); doc apikeys-github-partner: GitHub Docs, "Secret scanning partner program"; doc apikeys-owasp-api2: OWASP API Security Top 10 2023, "API2:2023 Broken Authentication" (markdown); fetched 2026-12-04 (added R-083).
+- doc sms-twilio-preventing-fraud: Twilio Verify documentation, "Preventing toll fraud"; doc sms-twilio-pumping-glossary: Twilio glossary, "What is SMS pumping fraud?"; fetched 2026-12-04; a vendor's guidance, cited because it is the most specific public account (added R-084).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -154,3 +155,20 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: GitHub's old tokens were 40-character hex strings indistinguishable from SHA hashes, which made detecting compromised tokens inefficient or even inaccurate; the 2021 format change added prefixes and checksums for that reason (apikeys-github-format).
 - source: GitHub blog, "Behind GitHub's new authentication token formats" (2021) [doc apikeys-github-format]
 - evidence: "A checksum virtually eliminates false positives for secret scanning offline."
+
+### websec.sms-pumping
+- phase: security
+- ask: If anyone can type a phone number and make the product send a text (a sign-up code, a login code, a download link), what stops an attacker from sending thousands of texts to numbers they profit from, and how soon would you notice?
+- drives: Which countries the product may text; rate limits per number, user, IP and device; delays between resends; bot checks before sending; a line-type check before sending; an alert on the share of codes actually entered; account-level spending alerts.
+- branches:
+  - if a form sends SMS on request -> expect pumping: fraudsters send messages to a range of numbers run by a mobile operator that shares the revenue with them, knowingly or because it was itself deceived, and you pay for every message (sms-twilio-pumping-glossary).
+  - if you want to spot an attack -> look for a spike of messages to blocks of adjacent numbers on one operator, and, for one-time codes, verifications that are never completed (sms-twilio-pumping-glossary).
+  - if the product serves a few countries -> switch off SMS to every country you do not plan to serve, or allow-list country codes, with tighter limits where you expect few real users (sms-twilio-preventing-fraud).
+  - if a user asks for another code -> grow the delay between retries for the same number, and set rate limits by user, IP or device; limits "can slow the attackers down enough that they decide it's not worth it" (sms-twilio-preventing-fraud).
+  - before sending -> detect bots (a CAPTCHA, or asking for a confirmed email first), check the number's line type and send only to mobiles (sms-twilio-preventing-fraud).
+  - in operation -> monitor the ratio of codes entered to codes sent and alert when it drops, especially in an unexpected country; set a usage alert on the SMS account (sms-twilio-preventing-fraud; see cost.budget-is-not-a-cap).
+  - if SMS is optional -> [inferred] prefer email links, authenticator apps or passkeys for verification (see websec.password-rules-and-passkeys), and keep SMS behind the checks above.
+- skip when: [inferred] The product never sends a text message to a number a user can enter.
+- story: Twilio's description of the scheme: a fraudster can set up a fake company promising traffic to a small operator, which gets paid by larger operators for traffic and may not ask where it comes from (sms-twilio-pumping-glossary).
+- source: Twilio glossary, "What is SMS pumping fraud?" [doc sms-twilio-pumping-glossary]
+- evidence: "the fraudsters get a share of the generated revenue"

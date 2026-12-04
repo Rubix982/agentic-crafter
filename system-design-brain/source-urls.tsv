@@ -121,3 +121,5 @@ search-pg-pgtrgm	https://www.postgresql.org/docs/current/pgtrgm.html
 apikeys-github-format	https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/
 apikeys-github-partner	https://docs.github.com/en/code-security/secret-scanning/secret-scanning-partnership-program/secret-scanning-partner-program
 apikeys-owasp-api2	https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/
+sms-twilio-preventing-fraud	https://www.twilio.com/docs/verify/preventing-toll-fraud
+sms-twilio-pumping-glossary	https://www.twilio.com/docs/glossary/what-is-sms-pumping-fraud

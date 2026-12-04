@@ -2279,3 +2279,30 @@ close-out steps with && so a failed assertion stops the commit.
 - agents/shared/findings.md → [R-083]
 
 **Closed:** 2026-12-04
+
+### R-084 · System-design brain: SMS verification abuse (SMS pumping)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 90). Fetch Twilio's documentation on preventing
+toll fraud / SMS pumping (Verify docs and the Messaging "SMS pumping" help
+page) into agents/researcher/findings/web-sources/sms/, one folder per
+source, plain curl, parsed with `python3 -I`. Append one card
+(websec.sms-pumping) to system-design-brain/cards/websec.md; copy sources;
+WEB entries; URL rows; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.sms-pumping, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (389); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/sms-recall/memory.md (frozen): 2 supported, 1 partly (SP1: the name "artificially inflated traffic" is not on the pages)
+- agents/shared/findings.md → [R-084]
+
+**Closed:** 2026-12-04

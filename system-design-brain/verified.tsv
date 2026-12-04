@@ -389,3 +389,4 @@ websec.file-uploads	owasp-cs-upload	section "Introduction"	in the cited section	
 websec.password-rules-and-passkeys	websec-nist-63b	section "Password Verifiers"	in the cited section	2026-12-04
 websec.logging-what-and-what-not	websec-owasp-logging	section "Design, implementation, and testing"	in the cited section	2026-12-04
 websec.issuing-api-keys	apikeys-github-format	whole document	in the saved copy	2026-12-04
+websec.sms-pumping	sms-twilio-pumping-glossary	whole document	in the saved copy	2026-12-04

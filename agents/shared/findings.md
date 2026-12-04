@@ -1612,3 +1612,11 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - GitHub secret scanning partner program: public repositories and npm packages scanned by default; matches sent to the provider, who should treat them as compromised, revoke and notify.
 - OWASP API2:2023: "OAuth is not authentication, and neither are API keys"; API keys for client authentication only; no credentials in URLs; validate JWT signatures and expiry.
 Confidence: high.
+
+## [R-084] Finding: SMS verification abuse (SMS pumping)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the saved copy (verified.tsv, 389 rows). Recall frozen first (experiments/sms-recall/memory.md): 2 of 3 supported, 1 partly.
+- Twilio: fraudsters use phone-number fields to send SMS to number ranges of an operator that shares revenue (complicit or itself deceived); signs are spikes to adjacent numbers and unfinished verifications; controls are geographic permissions, exponential retry delays, rate limits by user/IP/device, bot detection, line-type lookup, OTP conversion monitoring with alerts, and usage triggers.
+Confidence: medium-high (a vendor's own guidance, consistent across its two pages).

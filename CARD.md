@@ -17,6 +17,27 @@
 
 ## Closed cards
 
+### Card 90 · System-design brain, SMS verification abuse (SMS pumping) (R-084) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (388 cards) restricts text-message codes as
+   an authenticator (websec.password-rules-and-passkeys) but has nothing on
+   the cost attack against any feature that sends SMS on request.
+2. **WHAT WE ARE DOING.** Write one card from Twilio's documentation on
+   preventing SMS pumping and toll fraud (fetched after this card), quotes
+   checked by audit.py. Recall frozen first (experiments/sms-recall/memory.md).
+3. **WHY.** A sign-up form that sends a code to any number lets attackers
+   run up the bill; it is not known which signals and controls Claude names.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB,
+   sources, verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the controls; if lower, it corrects the facts.
+6. **CONSEQUENCE OF NOT DOING IT.** Phone sign-up is designed without the
+   attack that most often makes it expensive.
+
+   **Result.** Recall 2 of 3 supported, 1 partly; the card centres on the
+   controls (countries, retry delays, limits, bot checks, line type,
+   conversion alerts). 389 in the brain.
+
 ### Card 89 · System-design brain, issuing API keys to customers (R-083) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (387 cards) covers keeping your own secrets
