@@ -1091,3 +1091,34 @@ Recall claims already frozen in experiments/company-recall/memory.md.
 - agents/shared/findings.md → [R-040]
 
 **Closed:** 2026-12-03
+
+---
+
+### R-041 · Company brain, batch 3: pricing, pivot or persevere, first hires
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 45). Freeze recall claims first
+(experiments/company-recall/memory-3.md). Read The Personal MBA (pricing,
+value, revenue), The Lean Startup ch. 8 (pivot or persevere), The Hard Thing
+About Hard Things (hiring executives, people first, the Loudcloud/Opsware
+turn) and Zero to One ch. 10 (equity, one job each). Find 2025–2026 cases with
+public, dated sources on AI pricing, pivots and early hiring; save copies
+locally (gitignored). Write cards/people.md with three cards; add sources to
+company_audit.py and lookup.py; verify every quote; update SKILL.md; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.pricing, company.pivot-or-persevere, company.first-hires); file named for its contents instead of cards/people.md, since pricing is not about people
+- experiments/company-recall/memory-3.md (frozen, sha256 in frozen.sha256): 21/21 found
+- sources added to company_audit.py and lookup.py (pmba, hard, fin-facts, cursor-pricing-2025, tc-melius, tc-fde-2026); verified.tsv (35 quotes); SKILL.md, BRANCHES.md, README updated; skill reinstalled
+- agents/shared/findings.md → [R-041]
+
+**Closed:** 2026-12-04

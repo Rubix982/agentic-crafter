@@ -4,7 +4,7 @@
   lookup.py index                   one line per card: id | dial | ask
   lookup.py search TEXT...          top 10 cards for a decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
-  lookup.py page lean|sprint|zero|innov|chasm PAGE      the cited PDF page, if the book is on this machine
+  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard PAGE      the cited PDF page, if the book is on this machine
   lookup.py page wiki-lovable|wiki-anysphere|lobster-w26|gtm-polsia|skeptic-polsia   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv and the URL.
@@ -17,16 +17,22 @@ PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick
        "sprint": (BOOKS_DIR / "Entrepreunership/Sprint, How To Solve Big Problems And Test New Ideas In Just Five Days - Jake Knapp.pdf", 0),
        "zero": (BOOKS_DIR / "Finance & Enterpreunership/Zero To One - Peter Thiel, Blake Masters.pdf", 0),
        "chasm": (BOOKS_DIR / "Entrepreunership/Crossing The Chasm, Marketing & Selling High-Tech Products To Mainstream Customers - Geoffery A. Moore.pdf", 0),
-       "innov": (BOOKS_DIR / "Entrepreunership/The Innovators Dilemma, When New Technologies Cause Great Firms To Fail Management Of Innovation & Change Series - Clayton M. Christensen.pdf", 0)}
+       "innov": (BOOKS_DIR / "Entrepreunership/The Innovators Dilemma, When New Technologies Cause Great Firms To Fail Management Of Innovation & Change Series - Clayton M. Christensen.pdf", 0),
+       "pmba": (BOOKS_DIR / "Entrepreunership/Kaufman J. The Personal MBA - Master the Art of Business.pdf", 0),
+       "hard": (BOOKS_DIR / "Entrepreunership/The Hard Thing About Hard Things,  Building a Business When There Are No Easy Answers - Ben Hororwitz.pdf", 0)}
 TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster-w26", "gtm-polsia", "skeptic-polsia",
-                                         "wiki-harvey", "cnbc-harvey", "harvey-2026-09", "businesscloud-lovable")}
+                                         "wiki-harvey", "cnbc-harvey", "harvey-2026-09", "businesscloud-lovable",
+                                         "fin-facts", "cursor-pricing-2025", "tc-melius", "tc-fde-2026")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
        "skeptic-polsia": "https://www.311institute.com/polsia-solo-founder-with-no-employees-raises-30m-at-250m-valuation/",
        "wiki-harvey": "https://en.wikipedia.org/wiki/Harvey_(software)", "cnbc-harvey": "https://www.cnbc.com/2026/03/25/legal-ai-startup-harvey-raises-200-million-at-11-billion-valuation.html",
        "harvey-2026-09": "https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence",
-       "businesscloud-lovable": "https://businesscloud.co.uk/opinion/lovable-the-13bn-power-of-word-of-mouth/"}
+       "businesscloud-lovable": "https://businesscloud.co.uk/opinion/lovable-the-13bn-power-of-word-of-mouth/",
+       "fin-facts": "https://fin.ai/ai-instructions", "cursor-pricing-2025": "https://cursor.com/blog/june-2025-pricing",
+       "tc-melius": "https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/",
+       "tc-fde-2026": "https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession/"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

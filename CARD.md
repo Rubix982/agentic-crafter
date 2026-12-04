@@ -17,6 +17,42 @@
 
 ## Closed cards
 
+### Card 45 · Company brain, batch 3: pricing, pivot or persevere, first hires (R-041) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain has 5 cards (17 quotes verified). Of the
+   classic advice tested, test-demand, first-customers and distribution held;
+   compete-or-avoid and team-size broke against 2026 cases.
+2. **WHAT WE ARE DOING.** Write three cards (company.pricing,
+   company.pivot-or-persevere, company.first-hires) from The Personal MBA,
+   The Lean Startup, The Hard Thing About Hard Things and Zero to One, each set
+   against sourced 2025–2026 cases, with every quote checked by
+   company_audit.py. Claims written from memory are frozen first
+   (experiments/company-recall/memory-3.md, sha256 3919a352…).
+3. **WHY.** It is not known whether the books' advice on pricing (by value),
+   pivoting (by evidence, at set intervals) and hiring (for strength, with
+   equity) holds for AI companies in 2026, where pricing is moving to usage
+   and outcomes and teams stay small.
+4. **WHAT IS AFFECTED.** company-brain (cards/people.md new, SKILL.md,
+   lookup.py sources, verified.tsv); company_audit.py; the recall tally;
+   BRANCHES.md row; README count.
+5. **CONCLUSION IF WE DO IT.** If the 2026 cases mostly fit, the brain's
+   claim is "the classic advice moves slowly; only competition and team size
+   broke". If two or more of the three break, the claim becomes "advice about
+   money and people dated faster than advice about customers". Recall: if
+   more than 2 of the 21 frozen claims are wrong, the brain should card more of
+   the basics for these books, not only niche points.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain covers what to build and who
+   buys it, but not what to charge, when to change course, or who to hire,
+   which are the next decisions a solo founder hits.
+
+   **Result.** 3 of 3 cards fit the classic advice with a changed form; none
+   broke outright, so the first branch holds: "the classic advice moves
+   slowly; only competition and team size broke". Pricing moved its unit
+   (seat to usage or outcome: Fin, Cursor); pivots got cheaper in code
+   (Melius); first hires shifted toward people who deploy inside customers
+   (forward-deployed engineers, an interested source). Recall 21/21, so the
+   cards stay on niche points. 35/35 quotes checked.
+
 ### Card 44 · One entry point across the three brains (E-034) · 2026-12-03
 
 1. **WHERE WE ARE.** Three brains: system design (327 cards), coding styles

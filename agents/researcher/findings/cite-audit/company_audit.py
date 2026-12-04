@@ -12,11 +12,15 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "sprint": (BOOKS / "Entrepreunership/Sprint, How To Solve Big Problems And Test New Ideas In Just Five Days - Jake Knapp.pdf", 0),
        "zero": (BOOKS / "Finance & Enterpreunership/Zero To One - Peter Thiel, Blake Masters.pdf", 0),
        "chasm": (BOOKS / "Entrepreunership/Crossing The Chasm, Marketing & Selling High-Tech Products To Mainstream Customers - Geoffery A. Moore.pdf", 0),
-       "innov": (BOOKS / "Entrepreunership/The Innovators Dilemma, When New Technologies Cause Great Firms To Fail Management Of Innovation & Change Series - Clayton M. Christensen.pdf", 0)}
+       "innov": (BOOKS / "Entrepreunership/The Innovators Dilemma, When New Technologies Cause Great Firms To Fail Management Of Innovation & Change Series - Clayton M. Christensen.pdf", 0),
+       "pmba": (BOOKS / "Entrepreunership/Kaufman J. The Personal MBA - Master the Art of Business.pdf", 0),
+       "hard": (BOOKS / "Entrepreunership/The Hard Thing About Hard Things,  Building a Business When There Are No Easy Answers - Ben Hororwitz.pdf", 0)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
                                "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
                                "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",
-                               "businesscloud-lovable": "businesscloud-lovable.txt"}.items()}
+                               "businesscloud-lovable": "businesscloud-lovable.txt",
+                               "fin-facts": "batch3/fin-facts.txt", "cursor-pricing-2025": "batch3/cursor-pricing-2025.txt",
+                               "tc-melius": "batch3/tc-melius.txt", "tc-fde-2026": "batch3/tc-fde-2026.txt"}.items()}
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

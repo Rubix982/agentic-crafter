@@ -1,13 +1,13 @@
 ---
 name: company-brain
-description: Look up founder decisions for building a company or product proof of concept (testing demand before building, whether to compete with an incumbent or find an empty space, how small the team can stay and what money is for, which customers to win first, how the product reaches people), with what The Lean Startup, Sprint, Zero to One, Crossing the Chasm and The Innovator's Dilemma recommend, set against sourced cases of companies funded or sold in 2025–2026 (Lovable, Cursor, Harvey, Y Combinator's Winter 2026 batch, Polsia) and whether each fits or breaks the classic advice. Use when planning a startup or a new product, deciding what to build first, how to test demand, how to position against competitors, or how to staff and fund an early company, and when someone asks whether classic startup advice still holds.
+description: Look up founder decisions for building a company or product proof of concept (testing demand before building, whether to compete with an incumbent or find an empty space, how small the team can stay and what money is for, which customers to win first, how the product reaches people, what unit to charge for and how to set the price, when to pivot or persevere, who the co-founders and first hires should be), with what The Lean Startup, Sprint, Zero to One, Crossing the Chasm, The Innovator's Dilemma, The Personal MBA and The Hard Thing About Hard Things recommend, set against sourced cases of companies funded or sold in 2025–2026 (Lovable, Cursor, Harvey, Fin, Melius, Y Combinator's Winter 2026 batch, Polsia) and whether each fits or breaks the classic advice. Use when planning a startup or a new product, deciding what to build first, how to test demand, how to position against competitors, how to price, whether to change direction, or how to staff and fund an early company, and when someone asks whether classic startup advice still holds.
 ---
 
 # Company brain
 
 Cards on founder decisions. Each card has: the decision and its **dial**; what each book says (**schools**), with PDF page; **2026 cases**, each dated and sourced and marked as fitting, breaking or changing the advice; a **then vs now** line; **choose when** conditions; **niche** points Claude did not bring up from memory (experiments/company-recall); a **caution**; and checked quotes.
 
-Five cards as of 2026-12-03: testing demand, competing or avoiding, team size and capital (core.md); first customers and distribution (market.md).
+Eight cards as of 2026-12-04: testing demand, competing or avoiding, team size and capital (core.md); first customers and distribution (market.md); pricing, pivot or persevere, first hires (money-and-people.md).
 
 Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `page`), the same commands as the other brains.
 
@@ -21,5 +21,5 @@ Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `pag
 
 ## Limits
 
-- Five decisions, five books, five companies plus one accelerator batch. Cases are chosen from public reporting, not sampled.
+- Eight decisions, seven books, seven companies, one accelerator batch and one hiring study. Cases are chosen from public reporting, not sampled.
 - Book quotes are checked at their PDF page; case quotes are checked in saved copies of the articles. Neither check makes a self-reported figure true.

@@ -1,20 +1,38 @@
-# Written by agents/researcher/findings/cite-audit/company_audit.py on 2026-12-03: where each card's evidence quote
+# Written by agents/researcher/findings/cite-audit/company_audit.py on 2026-12-04: where each card's evidence quote
 # was found when checked against the cited source. The sources are not shipped; this record is.
 card	source	cited	result	checked
-company.test-demand-first	lean	p. 109	on page	2026-12-03
-company.test-demand-first	sprint	p. 63	on page	2026-12-03
-company.test-demand-first	lobster-w26	whole article	in the article	2026-12-03
-company.test-demand-first	skeptic-polsia	whole article	in the article	2026-12-03
-company.compete-or-avoid	zero	p. 25	on page	2026-12-03
-company.compete-or-avoid	innov	p. 117	on page	2026-12-03
-company.compete-or-avoid	wiki-anysphere	whole article	in the article	2026-12-03
-company.team-size-and-capital	zero	p. 12	on page	2026-12-03
-company.team-size-and-capital	innov	p. 102	on page	2026-12-03
-company.team-size-and-capital	lobster-w26	whole article	in the article	2026-12-03
-company.team-size-and-capital	gtm-polsia	whole article	in the article	2026-12-03
-company.first-customers	chasm	p. 26	on page	2026-12-03
-company.first-customers	zero	p. 44	on page	2026-12-03
-company.first-customers	wiki-harvey	whole article	in the article	2026-12-03
-company.distribution	zero	p. 107	on page	2026-12-03
-company.distribution	businesscloud-lovable	whole article	in the article	2026-12-03
-company.distribution	gtm-polsia	whole article	in the article	2026-12-03
+company.test-demand-first	lean	p. 109	on page	2026-12-04
+company.test-demand-first	sprint	p. 63	on page	2026-12-04
+company.test-demand-first	lobster-w26	whole article	in the article	2026-12-04
+company.test-demand-first	skeptic-polsia	whole article	in the article	2026-12-04
+company.compete-or-avoid	zero	p. 25	on page	2026-12-04
+company.compete-or-avoid	innov	p. 117	on page	2026-12-04
+company.compete-or-avoid	wiki-anysphere	whole article	in the article	2026-12-04
+company.team-size-and-capital	zero	p. 12	on page	2026-12-04
+company.team-size-and-capital	innov	p. 102	on page	2026-12-04
+company.team-size-and-capital	lobster-w26	whole article	in the article	2026-12-04
+company.team-size-and-capital	gtm-polsia	whole article	in the article	2026-12-04
+company.first-customers	chasm	p. 26	on page	2026-12-04
+company.first-customers	zero	p. 44	on page	2026-12-04
+company.first-customers	wiki-harvey	whole article	in the article	2026-12-04
+company.distribution	zero	p. 107	on page	2026-12-04
+company.distribution	businesscloud-lovable	whole article	in the article	2026-12-04
+company.distribution	gtm-polsia	whole article	in the article	2026-12-04
+company.pricing	pmba	p. 126	on page	2026-12-04
+company.pricing	pmba	p. 129	on page	2026-12-04
+company.pricing	pmba	p. 174	on page	2026-12-04
+company.pricing	pmba	p. 175	on page	2026-12-04
+company.pricing	fin-facts	whole article	in the article	2026-12-04
+company.pricing	cursor-pricing-2025	whole article	in the article	2026-12-04
+company.pricing	cursor-pricing-2025	whole article	in the article	2026-12-04
+company.pivot-or-persevere	lean	p. 158	on page	2026-12-04
+company.pivot-or-persevere	lean	p. 158	on page	2026-12-04
+company.pivot-or-persevere	lean	p. 161	on page	2026-12-04
+company.pivot-or-persevere	hard	p. 36	on page	2026-12-04
+company.pivot-or-persevere	tc-melius	whole article	in the article	2026-12-04
+company.first-hires	hard	p. 103	on page	2026-12-04
+company.first-hires	hard	p. 108	on page	2026-12-04
+company.first-hires	hard	p. 108	on page	2026-12-04
+company.first-hires	zero	p. 86	on page	2026-12-04
+company.first-hires	zero	p. 90	on page	2026-12-04
+company.first-hires	tc-fde-2026	whole article	in the article	2026-12-04

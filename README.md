@@ -89,7 +89,7 @@ cp -R agentic-crafter/coding-styles-brain ~/.claude/skills/coding-styles-brain
 
 ## A third brain: company and product (started)
 
-[`company-brain/`](company-brain/) covers founder decisions for building a company proof of concept, often alone: how to test demand, whether to take on an incumbent, how small the team can stay. Each card sets classic books from the author's library (*The Lean Startup*, *Sprint*, *Zero to One*, *The Innovator's Dilemma*) against sourced cases of companies funded or sold in 2025–2026, and says where the old advice still holds and where it has broken. Every case carries a warning that funding is not evidence of success. The plan for further branches is in [`BRANCHES.md`](BRANCHES.md).
+[`company-brain/`](company-brain/) covers founder decisions for building a company proof of concept, often alone: how to test demand, whether to take on an incumbent, how small the team can stay, what to charge, when to pivot, whom to hire first. Each card sets classic books from the author's library (*The Lean Startup*, *Sprint*, *Zero to One*, *Crossing the Chasm*, *The Innovator's Dilemma*, *The Personal MBA*, *The Hard Thing About Hard Things*) against sourced cases of companies funded or sold in 2025–2026, and says where the old advice still holds and where it has broken. Every case carries a warning that funding is not evidence of success. The plan for further branches is in [`BRANCHES.md`](BRANCHES.md).
 
 ## Repository layout
 

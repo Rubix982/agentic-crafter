@@ -1178,3 +1178,16 @@ crafter/ searches all three brains and ranks within each. Three mixed questions 
 - Consequence: crafter's SKILL.md tells the agent to rephrase into the system-design brain's terms or read its index; T-018 opened for stemming and synonyms, to be tested on fresh questions, since these three were used for tuning.
 
 Confidence: high for these three questions; three questions are not a recall estimate.
+
+## [R-041] Finding: pricing, pivots and first hires, the classic advice held but its units moved
+
+_Date: 2026-12-04_
+
+- Pricing: Kaufman's four methods still describe the choice, but AI products changed the unit. Fin (formerly Intercom) prices its agent per outcome, "starting at $0.99 per resolution" (self-reported 12,000 customers, 2 million resolutions a week), which is value comparison. Cursor moved from 500 requests a month to $20 of usage at API prices because "the hardest requests cost an order of magnitude more than simple ones", and had to apologise and refund, as Kaufman's caveat about publicised prices predicts.
+- Pivot or persevere: Melius (October 2026) dropped an ad-spend tool after more than six months, "scrapped the entire codebase", and relaunched on the same buyers with a different need; it reports $1M annualised revenue within two months and raised $25M. Ries's "runway is the number of pivots left" fits better when code is cheap. Horowitz's Loudcloud sale (kept Opsware, sold the business for $63.5M) is the opposite move: keep the technology, drop the business.
+- First hires: Horowitz's numbers (at most three new initiatives a quarter at a big company, eight to ten a day at a startup) and his advice to act in a role before hiring for it; Thiel's $150,000 ceiling on an early CEO's salary and one job per person. 2026 case: forward-deployed engineers, 5–10% of companies planning to hire them at the start of 2026 and 70% by the end of the second quarter, per a recruiting firm's study (an interested source).
+- Recall before reading: 21 of 21 frozen claims (experiments/company-recall/memory-3.md) found in the books; 6 of them checked by topic only, not wording. So the cards centre on niche points (doubling rule, pivot-meeting cadence, the initiative counts, the salary ceiling).
+- Three cards; 35 of 35 quotes on the company brain checked (18 new). Card 45's branch: none of the three broke outright, so the brain's claim stays "the classic advice moves slowly; only competition and team size broke".
+- Not used: Carta's 2026 compensation report and CX Today's article on the Fin rename returned 403; the claim that Salesforce bought Fin had one secondary source and was left out.
+
+Confidence: high for quotes; medium for the inferences, which are marked.

@@ -89,3 +89,7 @@
 - [R-039] Company brain started: 3 cards setting Lean Startup, Sprint, Zero to One and Innovator's Dilemma against 2025–2026 cases (Lovable, Cursor, YC W26, Polsia); 11/11 quotes; recall 17/19 — findings [R-039]
 - [R-040] Company brain batch 2: first customers (Harvey) and distribution (Lovable, Harvey, Polsia), classic advice held; 17/17 quotes — findings [R-040]
 - [E-034] crafter/: one entry point across the three brains; small brains found every expected card, the system-design brain needs its own vocabulary (T-018) — findings [E-034]
+
+## 2026-12-04 · Session
+
+- [R-041] Company brain batch 3: pricing (Fin, Cursor), pivot or persevere (Melius; Loudcloud/Opsware), first hires (forward-deployed engineers); classic advice held with changed units; 35/35 quotes; recall 21/21 — findings [R-041]

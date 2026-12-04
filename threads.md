@@ -185,3 +185,11 @@ kept from going stale?
 **Opened:** 2026-12-03
 **Question:** Would light stemming ("retry"/"retries", "isolated"/"isolation") and a small synonym list ("customer's data separate" -> tenant isolation) raise search recall on the system-design brain, measured on fresh questions written before the change (the E-034 questions were used for tuning)?
 **Answer:** —
+
+### T-019 · Keep acquired companies' cases current
+
+**Status:** open
+**Parent:** T-013
+**Opened:** 2026-12-04
+**Question:** Cursor's site now reads "Cursor is now Grok Build" (seen 2026-12-04 on cursor.com), and one secondary source says Salesforce completed buying Fin in September 2026; should company.compete-or-avoid and company.pricing be updated once a dated primary source is saved, and how often should cases be re-checked?
+**Answer:** —

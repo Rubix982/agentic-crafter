@@ -7,6 +7,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | test demand; compete or avoid; team size and capital (3 cards) | built (R-039) | Lean Startup, Sprint, Zero to One, Crossing the Chasm; 2025–2026 funded companies (free, news) |
 | Company & product | what not to build; buy instead | proposed | Theory of Constraints, 80/20, Innovator's Dilemma |
 | Company & product | first customers and distribution (2 cards) | built (R-040) | Crossing the Chasm, Zero to One, Innovator's Dilemma |
+| Company & product | pricing; pivot or persevere; first hires (3 cards) | built (R-041) | Personal MBA, Lean Startup, Hard Thing About Hard Things, Zero to One |
 | Company & product | deciding under uncertainty | proposed | Thinking Fast & Slow, Thinking in Systems, Great Mental Models |
 | System design | 20+ branches, 327 cards | built | see system-design-brain/ |
 | System design | networking and load balancing | proposed | Computer Networking (Kurose), HAProxy, NGINX |
