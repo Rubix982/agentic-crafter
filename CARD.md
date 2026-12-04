@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 121 · System-design brain, OWASP ASVS: which verification level, and using it as the checklist (R-113) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (407 cards) has twenty OWASP-based websec
+   cards, each one control, but nothing on choosing a whole security
+   requirement level for a product.
+2. **WHAT WE ARE DOING.** Write one card from the OWASP Application Security
+   Verification Standard (ASVS) 5.0, fetched as markdown from its repository
+   after this card, quotes checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory-14.md).
+3. **WHY.** A founder asked "is the app secure enough" or sent a customer's
+   security questionnaire has no yardstick; it is not known whether Claude
+   states ASVS 5.0's levels and scope correctly (it changed from 4.0 in 2025).
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md (Security & trust row); README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   choosing a level; if lower, it corrects the levels and what changed in 5.0.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain gives single controls but no
+   way to say which set is enough for a given product.
+
+   **Result.** Recall 8 of 8 in substance (one unsupported detail, the
+   launch venue, not used). The card centres on choosing a level, with
+   OWASP's numbers: Level 1 is 70 of 345 requirements. 408 in the brain.
+
 ### Card 120 · Coding-styles brain, debugging: patch the symptom or find the cause (R-112) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (26 cards) covers testing,

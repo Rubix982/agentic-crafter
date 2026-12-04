@@ -31,7 +31,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Security & trust | BSRS, OWASP LLM | built (in system design) | |
 | Security & trust | web-app checklist: authorize every request; object IDs; secrets; passwords and sessions; injection; uploads (6 websec.* cards, in system design) | built (R-045) | OWASP Cheat Sheets (free); Moltbook and CVE-2025-48757 as stories |
 | Integrations | payment webhooks; idempotency keys; email sender requirements (3 cards) | built (R-056) | Stripe Docs; Google email sender guidelines (free) |
-| Security & trust | ASVS levels; dependency risk; PCI scope | proposed | OWASP ASVS (free), PCI guidance (free) |
+| Security & trust | ASVS levels (built, R-113); dependency risk (built, R-058); PCI scope (built as pay.card-data-scope) | built | OWASP ASVS (free), PCI guidance (free) |
 | AI applications | LLM, evals, platform, GPU serving, search ranking | built (in system design) | |
 | AI applications | ML project hygiene: test set before looking; accuracy on skewed classes; models rot (3 cards) | built (R-051) | Géron, Hands-On Machine Learning 2nd ed. |
 | Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |
@@ -61,6 +61,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Third-party scripts | vendor compromise, SRI, iframes, data layer (1 card, in websec.md) | built (R-108) | OWASP cheat sheet (free) |
 | JWT verification | algorithms, audience, typing, key entropy, kid/jku (1 card, in websec.md) | built (R-109) | IETF RFC 8725 (free) |
 | GraphQL APIs | depth, list sizes, aliases and batching, cost budgets, trusted documents, field-level access (1 card, in websec.md) | built (R-111) | OWASP cheat sheet; graphql.org (free) |
+| Security requirement level | OWASP ASVS 5.0 levels, trimming chapters, documented decisions, scanners vs tests, certification claims (1 card, in websec.md) | built (R-113) | OWASP ASVS 5.0.0 (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |

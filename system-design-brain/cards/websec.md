@@ -18,6 +18,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc thirdjs-owasp: OWASP Third Party JavaScript Management Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-108).
 - doc jwt-rfc8725: IETF RFC 8725, "JSON Web Token Best Current Practices" (BCP 225, February 2020), plain text with section numbers turned into "## " headings for the audit (added R-109).
 - doc graphql-owasp: OWASP GraphQL Cheat Sheet (markdown, cited by "## " section); doc graphql-org: graphql.org, "Learn: Security" (MDX source from the graphql.github.io repository); doc graphql-detectify: Jon Bottarini, "GraphQL abuse: Bypass account level permissions through parameter smuggling", Detectify Labs (14 March 2018); fetched 2026-12-04 (added R-111).
+- doc asvs-front, asvs-what, asvs-cert, asvs-v4: OWASP Application Security Verification Standard 5.0.0 (May 2025): frontispiece; "What is the ASVS?"; "Assessment and Certification"; "Changes Compared to v4.x"; markdown from the OWASP/ASVS repository, fetched 2026-12-04, cited by "## " section (added R-113).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -363,3 +364,22 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: New Relic, 2018: a restricted user, who could not see the account's licence key in the app, added the `licenseKey` field inside `currentAccount` in a GraphQL query and got the key back, because the server did not check whether the caller was an admin; New Relic patched it to return null (graphql-detectify).
 - source: OWASP GraphQL Cheat Sheet, section "Best Practices and Recommendations" (also "Common Attacks") [doc graphql-owasp]
 - evidence: "HTTP request counts alone do not account for expensive queries or multiple operations in one request."
+
+### websec.asvs-level
+- phase: security
+- ask: Which set of security requirements is the product held to: which OWASP ASVS level (1, 2 or 3), which chapters apply, and which security decisions are written down so the code can be checked against them; and when a customer asks how secure it is, what evidence can you show?
+- drives: The target level now and when to move up; a trimmed copy (fork) of ASVS without chapters that do not apply; documented security decisions (allowed file types, permission rules, session timeouts, data sensitivity); tests for the requirements that can be automated; what to show customers and buyers (a verification report naming the ASVS version and level).
+- branches:
+  - if the product is early and holds little sensitive data -> start with Level 1: 70 of 345 requirements in 5.0.0, the first-layer defences against common attacks that need no other flaw to work; OWASP's example is an early-stage startup collecting limited sensitive data (asvs-what; asvs-v4).
+  - if the product holds data customers care about, or sells to companies -> aim for Level 2: OWASP says most applications should strive for it, and complying means meeting all L1 and L2 requirements, about 70% of the standard (asvs-what).
+  - if customers expect a bank's level of trust -> Level 3 adds the remaining defence-in-depth and hard-to-implement controls; OWASP's example is online banking (asvs-what).
+  - if a chapter does not apply -> drop it: a machine-to-machine API skips the web frontend chapter, and a product without OAuth or WebRTC skips those; OWASP encourages a fork that starts from Level 1 (asvs-what).
+  - if you have a checklist built on ASVS 4.0 -> 5.0.0 (May 2025) renumbered it: of 278 requirements in 4.0.3 only 11 are unchanged; cite requirements with the version, for example v5.0.0-1.2.5 (asvs-v4; asvs-what; asvs-front).
+  - if a rule depends on your product (which file types may be uploaded, how long sessions last, who may see what) -> 5.0 requires the decision to be documented and the code checked against it; the decision can live in a document or in a shared library everyone must use (asvs-what).
+  - if you plan to rely on scanners -> SAST and DAST tools find some basic technical issues but cannot verify business logic or access control requirements; write application-specific tests alongside your unit and integration tests (asvs-cert).
+  - if you buy a penetration test -> prefer one with access to code and documentation, since OWASP calls testing without them inefficient and ineffective; the report should list every requirement checked, not only the failures (asvs-cert).
+  - if someone offers "ASVS certification" -> OWASP certifies no vendors, verifiers or software, so be cautious of such claims (asvs-cert).
+- skip when: [inferred] A prototype with no real users or data; read Level 1 before the first real user's data arrives.
+- story: ASVS 4.0.3 put 128 of its 278 requirements (46%) at Level 1, a "minimum" described as not good enough for most applications; feedback said this discouraged adoption, so 5.0.0 rebuilt Level 1 around first-layer defences, 70 of 345 requirements (20%) (asvs-v4).
+- source: OWASP ASVS 5.0.0, "What is the ASVS?", section "Application Security Verification Levels" [doc asvs-what]
+- evidence: "Most applications should be striving to achieve this level of security."

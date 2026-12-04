@@ -3072,3 +3072,32 @@ covered"); BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-113 · System-design brain: OWASP ASVS, which verification level
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 121). Freeze recall in
+experiments/security-recall/memory-14.md (sha256 appended to frozen.sha256)
+before fetching. Fetch the ASVS 5.0 front matter (preface, "What's new",
+"Using the ASVS" with the level definitions) as markdown from the
+OWASP/ASVS repository into system-design-brain/sources/ (gitignored);
+register WEB key(s) asvs-*; source-urls.tsv rows. Append one card
+(websec.asvs-level) to cards/websec.md; audit; SKILL.md (asserted edit
+within 1,400; body "Sources covered"); BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.asvs-level appended; sources in the file header); lookup.py WEB keys asvs-front, asvs-what, asvs-cert, asvs-v4; source-urls.tsv rows; sources/ (gitignored); verified.tsv (408 rows); SKILL.md index count and "Sources covered" (no description change: at 1,395 characters it has no room, and "OWASP" is already named); BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-14.md (frozen, frozen.sha256): 8 of 8 supported in substance
+- agents/shared/findings.md → [R-113]
+
+**Closed:** 2026-12-04
+

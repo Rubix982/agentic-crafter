@@ -83,6 +83,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | websec +1 (third-party scripts) | OWASP Third Party JavaScript Management Cheat Sheet |
 | websec +1 (JWT) | IETF RFC 8725, JSON Web Token Best Current Practices |
 | websec +1 (GraphQL) | OWASP GraphQL Cheat Sheet; graphql.org, "Learn: Security"; Detectify Labs on New Relic (2018) |
+| websec +1 (ASVS level) | OWASP Application Security Verification Standard 5.0.0: "What is the ASVS?", "Assessment and Certification", "Changes Compared to v4.x" |
 | pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |
 | company sales 1 | The Personal MBA ("Sales"); Carnegie, How to Win Friends and Influence People; TechCrunch on forward-deployed engineers (2026) |

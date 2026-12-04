@@ -149,3 +149,7 @@ jwt-rfc8725	https://www.rfc-editor.org/rfc/rfc8725
 graphql-owasp	https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html
 graphql-org	https://graphql.org/learn/security/
 graphql-detectify	https://labs.detectify.com/crowdsource-community/graphql-abuse-bypass-account-level-permissions-through-parameter-smuggling/
+asvs-front	https://github.com/OWASP/ASVS/blob/master/5.0/en/0x01-Frontispiece.md
+asvs-what	https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md
+asvs-cert	https://github.com/OWASP/ASVS/blob/master/5.0/en/0x04-Assessment_and_Certification.md
+asvs-v4	https://github.com/OWASP/ASVS/blob/master/5.0/en/0x05-For-Users-Of-4.0.md

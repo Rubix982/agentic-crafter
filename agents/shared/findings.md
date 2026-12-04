@@ -1890,3 +1890,15 @@ One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quote
 - Fixed a stale line in coding-styles-brain/SKILL.md ("Seventeen cards" while the brain had 26).
 Confidence: high.
 
+## [R-113] Finding: OWASP ASVS 5.0, choosing a verification level
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 408 rows). Recall frozen first (experiments/security-recall/memory-14.md): 8 of 8 supported in substance; the launch venue (Barcelona) in AS1 is not in the source and is not used.
+- Levels in 5.0.0: L1 = 70 of 345 requirements (20%), first-layer defences; most applications should strive for L2 (all L1+L2, about 70%); L3 the remaining defence-in-depth. Startup example for L1, online banking for L3.
+- 4.0.3 had 128 L1 requirements of 278 (46%); feedback said that discouraged adoption. Only 11 of 278 4.0.3 requirements unchanged in 5.0; CWE and NIST mappings dropped; levels set by risk reduction against effort, not black-box testability.
+- New in 5.0: documented security decisions (rules that differ per application are written down, then the implementation is checked against them).
+- Assessment: OWASP certifies no one; SAST/DAST cannot verify business logic or access control; hybrid (code- and documentation-led) penetration tests preferred; reports list all requirements checked.
+- No description change: the system-design description is at 1,395 characters; ASVS is named in the body's "Sources covered".
+Confidence: high.
+
