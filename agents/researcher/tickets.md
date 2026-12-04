@@ -1500,3 +1500,30 @@ register the books; audit; update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-054]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-055 · System-design brain: requirements as specification (Podeswa)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 61). Read The Agile Guide to Business Analysis and
+Planning on acceptance criteria (Given-When-Then), story splitting and MVP
+planning. Write system-design-brain/cards/req.md; register the book; audit;
+update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/req.md (podeswa.acceptance-criteria-first); lookup.py BOOKS (podeswa); verified.tsv (359); SKILL.md; skill reinstalled
+- Not carded: story splitting and story maps; the local copy has only the early chapters
+- experiments/req-recall/memory.md (frozen): PO1 (INVEST, topic), PO2 (Gherkin, ATDD), PO4 (MVP, story map, topic), PO5 (Definition of Ready, topic) found; PO3, PO6, PO7 not checkable in the partial copy
+- agents/shared/findings.md → [R-055]
+
+**Closed:** 2026-12-04

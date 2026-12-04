@@ -45,6 +45,7 @@ BOOKS = {
     "geron": ("Artificial Intelligence/Aurélien Géron - Hands-On Machine Learning with Scikit-Learn, Keras, and Tensorflow_ Concepts, Tools, and Techniques to Build Intelligent Systems-(2019).pdf", 26),  # 2nd ed. (2019), R-051  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
     "kurose": ("Computer Networking/Computer Networking - A Top Down Approach, 7E.pdf", 0),  # 7th ed. (2017); no printed page numbers (R-052)
     "pcs": ("DevOps/Practical Cloud Security.pdf", 10),  # Dotson 2019; local copy is a 90-page excerpt (R-054)
+    "podeswa": ("Agile/The Agile Guide to Business Analysis & Planning, From Strategic Plan to Detailed Requirements - Addison Wesley Professional, Howard Podeswa.pdf", 0),  # 2021; partial local copy, no printed page numbers (R-055)
 }
 
 

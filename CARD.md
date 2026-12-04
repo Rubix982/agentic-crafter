@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 61 · System-design brain, requirements as specification (R-055) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (358 cards) has outside-in
+   acceptance testing (goos.*) and "done done" (aad), but nothing on how to
+   write acceptance criteria or split stories.
+2. **WHAT WE ARE DOING.** Write two or three podeswa.* cards from The Agile
+   Guide to Business Analysis and Planning (Podeswa, 2021), page-cited,
+   quotes checked by audit.py. Recall frozen first (experiments/req-recall/).
+3. **WHY.** When a model writes the code, the written requirement is the
+   specification it follows; it is not known which of the book's specific
+   techniques Claude omits unprompted.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/req.md, BOOKS, verified,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, cards centre on specific
+   techniques and examples; if lower, on the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain cannot help turn an idea into
+   a specification a model, or a tester, can check.
+
+   **Result.** One card (acceptance criteria written first, as examples,
+   agreed three ways, run as tests); the local copy lacks the splitting
+   chapters, so the second card was not written. 359 cards.
+
 ### Card 60 · System-design brain, cloud account basics and rate limiting at the edge (R-054) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (357 cards) has secrets and

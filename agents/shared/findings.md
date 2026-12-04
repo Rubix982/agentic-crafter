@@ -1349,3 +1349,10 @@ _Date: 2026-12-04_
 
 - One card, pcs.mfa-for-privileged-access (Dotson, Practical Cloud Security pp. 29–30): two factors are a must wherever stolen credentials have high impact, including email accounts that can reset other passwords; SMS codes are falling out of favour (SIM cloning, number porting); TOTP setup secrets should be forgotten or locked away. 358 cards.
 - The two local NGINX books only list the rate-limiting module, so no rate-limiting card was written; the branch is logged as needing a source.
+
+## [R-055] Finding: acceptance criteria first (Podeswa)
+
+_Date: 2026-12-04_
+
+- One card, podeswa.acceptance-criteria-first: criteria specified before implementation by business, testers and developers together ("the Triad"), as Given-When-Then examples that "serve as requirements, guiding the work of developers through specific examples", kept executable; when an estimate is high, ask which requirement drives it and look for a cheaper workaround. 359 cards.
+- The local copy has only the early chapters; story splitting and story maps are logged as a branch needing a source.
