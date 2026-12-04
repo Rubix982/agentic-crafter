@@ -91,6 +91,11 @@ WEB = {
     "gh-secure-use": ("gh-secure-use.txt", None),  # GitHub Docs, secure use of Actions (R-050)
     "stripe-webhooks": ("stripe-webhooks.txt", None),  # Stripe Docs (R-056)
     "stripe-idempotency": ("stripe-idempotency.txt", None),
+    "deps-hallucination": ("deps-hallucination.txt", None),  # Spracklen et al., package hallucinations (R-058)
+    "deps-cox": ("deps-cox.txt", None),  # Russ Cox, Our Software Dependency Problem (2019)
+    "deps-npm-ci": ("deps-npm-ci.txt", None),  # npm docs, npm ci
+    "deps-pip-secure": ("deps-pip-secure.txt", None),  # pip docs, Secure installs
+    "deps-nvd-xz": ("deps-nvd-xz.txt", None),  # NVD, CVE-2024-3094 (xz)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

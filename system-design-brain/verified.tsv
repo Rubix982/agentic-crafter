@@ -140,6 +140,9 @@ ddia.linearizability-needs	ddia	p. 338	on page	2026-12-04
 ddia.distributed-transactions	ddia	p. 363	on page	2026-12-04
 ddia.queue-or-log	ddia	p. 446	on page	2026-12-04
 ddia.event-time	ddia	p. 469	on page	2026-12-04
+deps.invented-packages	deps-hallucination	whole document	in the saved copy	2026-12-04
+deps.inspect-before-adopting	deps-cox	whole document	in the saved copy	2026-12-04
+deps.install-what-you-reviewed	deps-npm-ci	whole document	in the saved copy	2026-12-04
 dora.ai-adoption-delivery	dora-2024	p. 40	on page	2026-12-04
 dora.internal-platform	dora-2024	p. 49	on page	2026-12-04
 dora.cloud-flexibility	dora-2024	p. 75	on page	2026-12-04

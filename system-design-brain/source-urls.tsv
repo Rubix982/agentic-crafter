@@ -67,3 +67,8 @@ google-senders	https://support.google.com/a/answer/81126
 webdev-vitals	https://web.dev/articles/vitals
 w3c-wcag22-new	https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
 w3c-contrast	https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+deps-hallucination	https://arxiv.org/abs/2406.10279
+deps-cox	https://research.swtch.com/deps
+deps-npm-ci	https://docs.npmjs.com/cli/v10/commands/npm-ci
+deps-pip-secure	https://pip.pypa.io/en/stable/topics/secure-installs/
+deps-nvd-xz	https://nvd.nist.gov/vuln/detail/CVE-2024-3094

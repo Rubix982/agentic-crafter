@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 64 · System-design brain, choosing and installing dependencies (R-058) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (364 cards) covers build
+   provenance (bsrs.*) and CI action pinning, but nothing on choosing a
+   package, installing exactly what was reviewed, or packages a model invents.
+2. **WHAT WE ARE DOING.** Write two or three cards from Spracklen et al.'s
+   package-hallucination paper (arXiv 2406.10279), Russ Cox's "Our Software
+   Dependency Problem", npm's `npm ci` and pip's secure-installs pages and the
+   NVD record for CVE-2024-3094 (fetched after this card), quotes checked by
+   audit.py. Recall frozen first (experiments/deps-recall/memory.md).
+3. **WHY.** Code written by models adds packages freely, sometimes ones that
+   do not exist; it is not known which of the paper's numbers Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/deps.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall of the numbers is at least 90%,
+   the cards centre on the practices; if lower, they correct the numbers.
+6. **CONSEQUENCE OF NOT DOING IT.** An AI-built product's largest body of
+   code, its dependencies, stays outside every brain.
+
+   **Result.** Recall 9 of 11 fully supported, 2 partly; the paper's numbers
+   were right (19.7%, 5.2%, 21.7%, 205,474, 58%). Three cards; 367 in the brain.
+
 ### Card 63 · System-design brain, web product quality: Core Web Vitals and accessibility (R-057) · 2026-12-04
 
 1. **WHERE WE ARE.** No brain covers how a web product performs for users

@@ -1370,3 +1370,13 @@ _Date: 2026-12-04_
 
 - Two cards: webq.core-web-vitals (LCP within 2.5 s, INP 200 ms or less, CLS 0.1 or less, judged at the 75th percentile of real page loads, mobile and desktop separately, passing only if all three meet the target; lab and field differ; INP replaced FID in 2024) and webq.accessibility-baseline (contrast 4.5:1, 3:1 for large text; WCAG 2.2's 24 by 24 CSS pixel targets, dragging alternatives, unobscured focus, accessible authentication; 4.1.1 Parsing removed). 364 cards.
 - Recall held on every threshold; one date only partly right.
+
+## [R-058] Finding: choosing and installing dependencies (package hallucinations, Cox, frozen installs)
+
+_Date: 2026-12-04_
+
+Three cards in system-design-brain/cards/deps.md, all evidence quotes found in the saved copies (verified.tsv, 367 rows). Recall frozen first (experiments/deps-recall/memory.md, sha256 3c442d05…): 9 of 11 claims fully supported, 2 partly (RC1: Cox frames the problem as overlooked risk, not "cost near zero"; XZ1: NVD confirms tarballs from 5.6.0 and a 10.0 score, but not 5.6.1, the git/tarball difference or the discoverer).
+- Spracklen et al.: 16 models, 576,000 samples, 2.23 million package references, 19.7% non-existent (at least 5.2% commercial, 21.7% open-source); 205,474 unique invented names; 43% recur in all 10 repeats, 58% more than once; Python 15.8% vs JavaScript 21.3%; combined mitigations cut the rate 85% and 64% for two open models.
+- Cox: inspect design, code quality, tests, maintenance, usage, security record, licence and transitive dependencies; isolate or avoid; recorded hashes forced the event-stream attacker to publish a new version; Equifax timeline.
+- npm ci errors on a lockfile mismatch and never writes the lock; pip hash-checking requires == pins and a hash for every dependency.
+Confidence: high for the quoted numbers; the paper's models (GPT-3.5/4, 2024 open models) predate current ones, so the rates are a floor on the risk's existence, not a current rate.

@@ -1583,3 +1583,30 @@ update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-057]
 
 **Closed:** 2026-12-04
+
+### R-058 · System-design brain: choosing and installing dependencies
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 64). Fetch arXiv 2406.10279 (HTML), Cox's
+"Our Software Dependency Problem" (research.swtch.com/deps), npm's `npm ci`
+page, pip's "Secure installs" page and NVD's CVE-2024-3094 record (API JSON)
+into agents/researcher/findings/web-sources/deps/, one folder per source,
+parsed with `python3 -I`. Write system-design-brain/cards/deps.md (2–3
+cards); copy sources to system-design-brain/sources/; WEB entries; URL rows;
+audit; update SKILL.md, BRANCHES.md, README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/deps.md (deps.invented-packages, deps.inspect-before-adopting, deps.install-what-you-reviewed); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (367); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/deps-recall/memory.md (frozen): 9 of 11 fully supported, 2 partly
+- agents/shared/findings.md → [R-058]
+
+**Closed:** 2026-12-04
