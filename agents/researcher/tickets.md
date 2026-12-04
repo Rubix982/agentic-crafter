@@ -1556,3 +1556,30 @@ rows; audit; update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-056]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-057 · System-design brain: Core Web Vitals and WCAG 2.2
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 63). Fetch web.dev's "Web Vitals" page and W3C's
+"What's new in WCAG 2.2" and WCAG 2.2 Understanding pages for contrast and
+target size into agents/researcher/findings/web-sources/webq/. Write
+system-design-brain/cards/webq.md; copy sources; WEB entries; URL rows; audit;
+update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/webq.md (webq.core-web-vitals, webq.accessibility-baseline); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (364); SKILL.md; skill reinstalled
+- experiments/webq-recall/memory.md (frozen): CW1 thresholds, CW2, WC2, WC3, WC4 found; INP date partly (page says 2024, not March); CW3, WC1 unchecked
+- agents/shared/findings.md → [R-057]
+
+**Closed:** 2026-12-04

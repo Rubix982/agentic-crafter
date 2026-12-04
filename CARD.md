@@ -17,6 +17,27 @@
 
 ## Closed cards
 
+### Card 63 · System-design brain, web product quality: Core Web Vitals and accessibility (R-057) · 2026-12-04
+
+1. **WHERE WE ARE.** No brain covers how a web product performs for users
+   in the field or whether people with disabilities can use it.
+2. **WHAT WE ARE DOING.** Write two or three cards from web.dev's Core Web
+   Vitals pages and W3C's WCAG 2.2 (fetched after this card), quotes checked
+   by audit.py. Recall frozen first (experiments/webq-recall/memory.md).
+3. **WHY.** AI-generated front ends often ship slow, shifting layouts and
+   inaccessible controls; these are measurable and, for accessibility, often
+   legally required. It is not known which thresholds Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/webq.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, the cards centre on the
+   thresholds and measurement rules; if lower, the cards correct them.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain designs back ends well and
+   says nothing about the part of the product users see.
+
+   **Result.** Recall held on the thresholds (LCP 2.5 s, INP 200 ms, CLS 0.1
+   at the 75th percentile; contrast 4.5:1 and 3:1; 24×24 px targets; 4.1.1
+   removed), one date partly. Two cards; 364 cards in the brain.
+
 ### Card 62 · System-design brain, payments webhooks and email deliverability (R-056) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (359 cards) has idempotency in

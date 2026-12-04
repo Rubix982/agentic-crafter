@@ -64,3 +64,6 @@ gh-secure-use	https://docs.github.com/en/actions/reference/security/secure-use
 stripe-webhooks	https://docs.stripe.com/webhooks
 stripe-idempotency	https://docs.stripe.com/api/idempotent_requests
 google-senders	https://support.google.com/a/answer/81126
+webdev-vitals	https://web.dev/articles/vitals
+w3c-wcag22-new	https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+w3c-contrast	https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html

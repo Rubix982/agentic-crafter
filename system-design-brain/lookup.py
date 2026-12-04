@@ -92,6 +92,9 @@ WEB = {
     "stripe-webhooks": ("stripe-webhooks.txt", None),  # Stripe Docs (R-056)
     "stripe-idempotency": ("stripe-idempotency.txt", None),
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
+    "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
+    "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2
+    "w3c-contrast": ("w3c-contrast.txt", None),
     "dora-2024": ("dora-2024.txt", 0),                 # DORA 2024 report, text with page breaks (PDF is 39 MB)
     # Google API Improvement Proposals (markdown from the aip-dev repository)
     "aip-151": ("aip-151.txt", None),

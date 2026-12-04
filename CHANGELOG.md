@@ -113,3 +113,4 @@
 - [R-054] System-design brain: two-factor authentication on privileged accounts (Practical Cloud Security); NGINX rate limiting not carded (no source depth); 358 cards — findings [R-054]
 - [R-055] System-design brain: acceptance criteria first (Podeswa); story splitting not carded (partial copy); 359 cards — findings [R-055]
 - [R-056] System-design brain: payment webhooks, idempotency keys, email sender requirements (Stripe, Google docs); 362 cards (process lapse noted) — findings [R-056]
+- [R-057] System-design brain, web product quality: Core Web Vitals, WCAG 2.2 accessibility baseline; 364 cards — findings [R-057]

@@ -1363,3 +1363,10 @@ _Date: 2026-12-04_
 
 - Three cards from provider documentation: pay.webhook-events (verify the signature on the raw body; return 2xx quickly; "Webhook endpoints might occasionally receive the same event more than once", and two Event objects can describe one change; no ordering guarantee, and created timestamps can collide; live-mode retries for up to three days), pay.idempotency-keys (one key per operation, reused across retries; v1 replays the first response including 500 errors; differing parameters are rejected; keys may be pruned after 24 hours), mail.sender-requirements (all Gmail senders: SPF or DKIM, spam rate below 0.3%, valid forward and reverse DNS, TLS; above 5,000 a day since 1 February 2024: DMARC, From alignment, one-click unsubscribe). 362 cards.
 - Process: sources were fetched, and the Stripe page keyword-scanned, before the card, ticket and recall file; the affected recall claims are excluded from the tally.
+
+## [R-057] Finding: web product quality (Core Web Vitals; WCAG 2.2)
+
+_Date: 2026-12-04_
+
+- Two cards: webq.core-web-vitals (LCP within 2.5 s, INP 200 ms or less, CLS 0.1 or less, judged at the 75th percentile of real page loads, mobile and desktop separately, passing only if all three meet the target; lab and field differ; INP replaced FID in 2024) and webq.accessibility-baseline (contrast 4.5:1, 3:1 for large text; WCAG 2.2's 24 by 24 CSS pixel targets, dragging alternatives, unobscured focus, accessible authentication; 4.1.1 Parsing removed). 364 cards.
+- Recall held on every threshold; one date only partly right.

@@ -59,6 +59,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | pcs 1 | Dotson, *Practical Cloud Security* (2019) |
 | podeswa 1 | Podeswa, *The Agile Guide to Business Analysis and Planning* (2021) |
 | pay 2, mail 1 | Stripe Docs (webhooks; idempotent requests); Google, "Email sender guidelines" |
+| webq 2 | web.dev, "Web Vitals"; W3C, "What's New in WCAG 2.2" and Understanding 1.4.3 |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |
 | gpu 12 | Mooncake (Kimi's serving system), DeepSeek's V3/R1 inference overview, Orca, vLLM, and two model providers' docs on rate limits, prompt caching and batch processing |

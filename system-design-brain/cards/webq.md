@@ -1,0 +1,38 @@
+# Web product quality: field performance and accessibility (standards documents)
+
+Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page and section:
+- doc webdev-vitals: web.dev, "Web Vitals", https://web.dev/articles/vitals
+- doc w3c-wcag22-new: W3C WAI, "What's New in WCAG 2.2" (updated 5 October 2023), https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+- doc w3c-contrast: W3C, "Understanding Success Criterion 1.4.3: Contrast (Minimum)", https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+
+Server-side latency is in hpm.measure-response-time and the sre.* cards; round trips in kurose.round-trips.
+
+### webq.core-web-vitals
+- phase: what-working-means
+- ask: How fast does the main content appear, how quickly does the page respond to a tap or click, and how much does the layout jump, for most real users on mobile as well as desktop?
+- drives: Field measurement of Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift; judging at the 75th percentile, mobile and desktop separately; image sizing, script weight and layout reservation in the front end.
+- branches:
+  - if you need targets -> good is LCP within 2.5 seconds of the page starting to load, INP of 200 milliseconds or less, and CLS of 0.1 or less ("Core Web Vitals").
+  - if you judge by averages or by your own fast machine -> measure the 75th percentile of real page loads, segmented by mobile and desktop; a page passes only if it meets all three targets at that percentile ("Core Web Vitals").
+  - if lab scores look good but users complain -> lab and field data differ; trust field measurement for the verdict and use lab tools to debug ("Lab tools to measure Core Web Vitals").
+  - if a metric is retired -> stable metrics can be replaced, as INP replaced First Input Delay; check the current set before setting targets ("Lifecycle"). 
+- skip when: [inferred] Internal tools with a handful of users on fixed hardware.
+- story: INP was promoted from experimental to pending and then replaced First Input Delay as the responsiveness metric, an example of a "stable" metric being retired ("Lifecycle").
+- source: web.dev, "Web Vitals", section "Core Web Vitals" (also "Lifecycle", "Lab tools to measure Core Web Vitals") [doc webdev-vitals]
+- evidence: "a good threshold to measure is the 75th percentile of page loads, segmented across mobile and desktop devices"
+
+### webq.accessibility-baseline
+- phase: what-working-means
+- ask: Can someone using only a keyboard, a screen magnifier or low vision use every function, and does the product meet the WCAG 2.2 AA criteria that most accessibility laws point to? [inferred: the legal reference is not in these sources]
+- drives: Text contrast; target sizes for touch and pointer; visible, unobscured keyboard focus; alternatives to dragging; login that does not depend on memory puzzles; which WCAG version and level you test against.
+- branches:
+  - if text colour is chosen by eye -> check contrast: at least 4.5:1 for normal text and 3:1 for large text at level AA (w3c-contrast, "Success Criterion 1.4.3").
+  - if buttons and links are small or crowded -> WCAG 2.2 requires pointer targets of at least 24 by 24 CSS pixels at AA, or enough spacing around smaller ones (w3c-wcag22-new, "2.5.8 Target Size (Minimum)").
+  - if an action needs dragging (reordering, sliders) -> provide a simple pointer alternative ("2.5.7 Dragging Movements").
+  - if sticky headers or chat widgets can cover the focused element -> keep focus at least partly visible ("2.4.11 Focus Not Obscured (Minimum)").
+  - if login asks users to solve a puzzle or recall information -> 2.2 adds Accessible Authentication (Minimum) at AA ("Changes from WCAG 2.1 to WCAG 2.2").
+  - if you test against WCAG 2.1 -> 2.2 keeps the 2.0 and 2.1 criteria except 4.1.1 Parsing, which is obsolete and removed ("Changes from WCAG 2.1 to WCAG 2.2").
+- skip when: [inferred] Never for a public product; the depth of testing scales with the audience.
+- story: WCAG 2.2 became a W3C Recommendation on 5 October 2023 and the page lists nine new success criteria, including target size and accessible authentication (w3c-wcag22-new).
+- source: W3C WAI, "What's New in WCAG 2.2", section "Changes from WCAG 2.1 to WCAG 2.2" (also Understanding 1.4.3) [doc w3c-wcag22-new]
+- evidence: "The size of the target for pointer inputs is at least 24 by 24 CSS pixels"

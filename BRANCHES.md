@@ -36,3 +36,4 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | AI applications | ML project hygiene: test set before looking; accuracy on skewed classes; models rot (3 cards) | built (R-051) | Géron, Hands-On Machine Learning 2nd ed. |
 | Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |
 | Access | company decision profile (T-015); MCP server | proposed | — |
+| Product quality (web) | Core Web Vitals; accessibility baseline (2 cards) | built (R-057) | web.dev; W3C WCAG 2.2 (free) |
