@@ -118,3 +118,6 @@ search-pg-textsearch-controls	https://www.postgresql.org/docs/current/textsearch
 search-pg-textsearch-indexes	https://www.postgresql.org/docs/current/textsearch-indexes.html
 search-pg-textsearch-tables	https://www.postgresql.org/docs/current/textsearch-tables.html
 search-pg-pgtrgm	https://www.postgresql.org/docs/current/pgtrgm.html
+apikeys-github-format	https://github.blog/engineering/platform-security/behind-githubs-new-authentication-token-formats/
+apikeys-github-partner	https://docs.github.com/en/code-security/secret-scanning/secret-scanning-partnership-program/secret-scanning-partner-program
+apikeys-owasp-api2	https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/

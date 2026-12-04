@@ -1602,3 +1602,13 @@ One card appended to system-design-brain/cards/db.md; evidence quote found in th
 - PostgreSQL docs: LIKE/regex lack linguistic support, ranking and index support; full text search normalises tokens into lexemes with dictionaries; GIN is the preferred text-search index, GiST is lossy; ranking reads every matching document's tsvector and can be I/O bound; generated tsvector column plus GIN index; pg_trgm similarity with a 0.3 default threshold, and trigram indexes also serve LIKE/ILIKE.
 - Tested backups checked: covered by bsrs.restore-from-loss and bsrs.disaster-readiness.
 Confidence: high.
+
+## [R-083] Finding: issuing API keys to customers
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the saved copy (verified.tsv, 388 rows). Recall frozen first (experiments/apikeys-recall/memory.md): 4 of 4 supported.
+- GitHub (5 April 2021): three-letter prefixes (gh + type), underscore separator (not Base64, double-click selects all), prefix alone expected to cut secret-scanning false positives to 0.5%, 32-bit checksum in the last 6 characters "virtually eliminates" false positives offline; old 40-character hex tokens looked like SHA hashes.
+- GitHub secret scanning partner program: public repositories and npm packages scanned by default; matches sent to the provider, who should treat them as compromised, revoke and notify.
+- OWASP API2:2023: "OAuth is not authentication, and neither are API keys"; API keys for client authentication only; no credentials in URLs; validate JWT signatures and expiry.
+Confidence: high.

@@ -6,6 +6,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc sec-nvd-lovable: NVD, CVE-2025-48757 (published 30 May 2025), https://nvd.nist.gov/vuln/detail/CVE-2025-48757
 - doc websec-nist-63b: NIST Special Publication 800-63B-4, "Digital Identity Guidelines: Authentication and Authenticator Management" (final; web page dated 26 August 2025), https://pages.nist.gov/800-63-4/sp800-63b.html; cited by section (added R-064).
 - doc websec-owasp-logging: OWASP Logging Cheat Sheet, fetched 2026-12-04 as markdown from the CheatSheetSeries repository, cited by "## " section (added R-080).
+- doc apikeys-github-format: GitHub blog, "Behind GitHub's new authentication token formats" (5 April 2021, updated 10 May 2023); doc apikeys-github-partner: GitHub Docs, "Secret scanning partner program"; doc apikeys-owasp-api2: OWASP API Security Top 10 2023, "API2:2023 Broken Authentication" (markdown); fetched 2026-12-04 (added R-083).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -136,3 +137,20 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's example of log injection: untrusted data containing CR and LF characters lets an attacker add an entry that looks as if it came from a completely different user (websec-owasp-logging, "Attacks on Logs").
 - source: OWASP Logging Cheat Sheet, section "Design, implementation, and testing" (also "Attacks on Logs", "Deployment and operation") [doc websec-owasp-logging]
 - evidence: "The following should usually not be recorded directly in the logs, but instead should be removed, masked, sanitized, hashed, or encrypted"
+
+### websec.issuing-api-keys
+- phase: security
+- ask: If the product gives customers API keys, can a leaked key be recognised as yours wherever it turns up, can it be checked without a database lookup, what can each key do, and what happens when one is found in public code?
+- drives: The key format (a product prefix, a separator, a checksum); what each key is allowed to do; how keys are stored and shown; a revocation path; joining secret-scanning programmes; whether API keys are being used where user authentication belongs.
+- branches:
+  - if keys are random strings -> leaked ones look like any other hash and scanners miss them; give them a short prefix naming your product and the key type, as GitHub, Slack and Stripe do (apikeys-github-format).
+  - if you add a prefix -> separate it with an underscore: it is not a Base64 character, so random strings will not match by accident, and a double click selects the whole key; GitHub expected the prefix alone to bring secret-scanning false positives down to 0.5% (apikeys-github-format).
+  - if you want scanners to reject fake matches offline -> end the key with a checksum; GitHub uses a 32-bit checksum in the last 6 characters, which "virtually eliminates false positives" without a database lookup (apikeys-github-format).
+  - if a key leaks into a public repository -> register your format with GitHub's secret scanning partner program, which scans public repositories and npm packages and sends matches to your endpoint; treat every reported key as compromised, revoke it and notify the customer (apikeys-github-partner).
+  - if API keys stand in for user login -> they should not: API keys authenticate API clients, not users; "OAuth is not authentication, and neither are API keys" (apikeys-owasp-api2).
+  - if keys or tokens travel in URLs, or tokens are JWTs -> keep credentials out of URLs, validate signatures and expiry, and refuse unsigned tokens (alg "none") (apikeys-owasp-api2).
+  - if you store keys -> [inferred] store only a hash of each key, show the full key once at creation, and give each key the narrowest scope the customer chose; this follows the password-storage reasoning in websec.passwords-and-sessions.
+- skip when: [inferred] The product offers no API to customers, or only first-party clients signed in as users.
+- story: GitHub's old tokens were 40-character hex strings indistinguishable from SHA hashes, which made detecting compromised tokens inefficient or even inaccurate; the 2021 format change added prefixes and checksums for that reason (apikeys-github-format).
+- source: GitHub blog, "Behind GitHub's new authentication token formats" (2021) [doc apikeys-github-format]
+- evidence: "A checksum virtually eliminates false positives for secret scanning offline."

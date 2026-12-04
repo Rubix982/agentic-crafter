@@ -142,6 +142,9 @@ WEB = {
     "search-pg-textsearch-indexes": ("search-pg-textsearch-indexes.txt", None),  # PostgreSQL docs, textsearch-indexes (R-082)
     "search-pg-textsearch-tables": ("search-pg-textsearch-tables.txt", None),  # PostgreSQL docs, textsearch-tables (R-082)
     "search-pg-pgtrgm": ("search-pg-pgtrgm.txt", None),  # PostgreSQL docs, pgtrgm (R-082)
+    "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
+    "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
+    "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

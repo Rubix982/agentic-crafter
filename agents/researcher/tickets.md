@@ -2250,3 +2250,32 @@ reinstall; commit and push.
 - note: the first close-out commit (c791621) went out without these closures because a failed length assertion stopped only the Python step, not the shell chain; completed in a follow-up commit
 
 **Closed:** 2026-12-04
+
+### R-083 · System-design brain: issuing API keys to customers
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 89). Fetch GitHub's blog post "Behind GitHub's new
+authentication token formats", GitHub Docs' "Secret scanning partner
+program" page and OWASP API Security Top 10 2023 API2 (markdown from the
+OWASP/API-Security repository) into
+agents/researcher/findings/web-sources/apikeys/, one folder per source,
+parsed with `python3 -I`. Append one card (websec.issuing-api-keys) to
+system-design-brain/cards/websec.md; copy sources; WEB entries; URL rows;
+audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and push. Chain
+close-out steps with && so a failed assertion stops the commit.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.issuing-api-keys, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (388); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/apikeys-recall/memory.md (frozen): 4 of 4 supported
+- agents/shared/findings.md → [R-083]
+
+**Closed:** 2026-12-04

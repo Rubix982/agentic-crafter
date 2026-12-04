@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 89 · System-design brain, issuing API keys to customers (R-083) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (387 cards) covers keeping your own secrets
+   out of code (websec.secrets-out-of-code) but not designing the keys your
+   product issues when it offers an API.
+2. **WHAT WE ARE DOING.** Write one card from GitHub's engineering post on
+   its token formats, GitHub's secret scanning partner program documentation
+   and OWASP API Security Top 10 2023, API2 Broken Authentication (fetched
+   after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/apikeys-recall/memory.md).
+3. **WHY.** Keys customers paste into code leak; a recognisable format lets
+   scanners catch them; it is not known which specifics Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB,
+   sources, verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the design choices; if lower, it corrects the specifics.
+6. **CONSEQUENCE OF NOT DOING IT.** A product's API keys are random strings
+   nobody can recognise when they leak.
+
+   **Result.** Recall 4 of 4; the card centres on the key format (prefix,
+   underscore, checksum), the leak path through secret scanning, and keeping
+   API keys out of user authentication. 388 in the brain.
+
 ### Card 88 · System-design brain, keyword search inside the product (R-082) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (386 cards) evaluates search (ir.*) and
