@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 88 · System-design brain, keyword search inside the product (R-082) · 2026-12-04
+## Live card · none open
+
+---
+
+## Closed cards
+
+### Card 88 · System-design brain, keyword search inside the product (R-082) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (386 cards) evaluates search (ir.*) and
    designs indexes (ddia.index-design) but has no card on building the search
@@ -30,9 +36,9 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Small products ship a search box that
    misses word forms, cannot rank, and scans the whole table.
 
----
-
-## Closed cards
+   **Result.** Recall 6 of 6; the card centres on the choice between LIKE,
+   full text with a GIN index, trigram similarity and a dedicated engine.
+   387 in the brain.
 
 ### Card 87 · Coding-styles brain, static or dynamic types (R-081) · 2026-12-04
 

@@ -81,6 +81,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |
 | infra +1 | Kubernetes, "CronJob"; GitHub Docs, "Events that trigger workflows" (schedule) |
 | db +1 (time) | W3C, "Working with Time and Timezones" (2026 draft); Skeet, "Storing UTC is not a silver bullet" (2019) |
+| db +1 (search) | PostgreSQL documentation, chapter 12 "Full Text Search" and "pg_trgm" |
 | pay +1 (webhooks) | Standard Webhooks specification; OWASP SSRF Prevention Cheat Sheet |
 | webq +1 | Google Search Central, "Introduction to robots.txt" and "Block Search indexing with noindex"; "Overview of the Google-Extended token" |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |

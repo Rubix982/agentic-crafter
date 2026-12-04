@@ -2223,7 +2223,7 @@ reinstall; commit and push.
 
 ### R-082 · System-design brain: keyword search inside the product
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** medium
 **Created:** 2026-12-04
@@ -2242,6 +2242,11 @@ reinstall; commit and push.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
 
-**Closed:** —
+- system-design-brain/cards/db.md (search.keyword-search-in-product, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (387); SKILL.md body and description (asserted, within 1,400); BRANCHES.md (tested backups marked covered); README; skill reinstalled
+- experiments/search-recall/memory.md (frozen): 6 of 6 supported
+- agents/shared/findings.md → [R-082]
+- note: the first close-out commit (c791621) went out without these closures because a failed length assertion stopped only the Python step, not the shell chain; completed in a follow-up commit
+
+**Closed:** 2026-12-04
