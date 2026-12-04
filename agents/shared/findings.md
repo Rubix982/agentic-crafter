@@ -2457,3 +2457,14 @@ company.is-it-working gains Graham's "Startup = Growth" (2012) as a school: grow
 - The card now links the weekly rate to decide.signal-or-noise, since one week's rate on a small base is noisy.
 Confidence: high for what the essay says.
 
+## [R-169] Finding: what a dependency's licence obliges
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/deps.md (deps.licence-obligations), evidence from AGPL v3 section 13, found in the saved copy (423 rows). Texts fetched with plain curl: AGPL v3 and GPL v3 from the SPDX licence list (gnu.org timed out three times, a connection failure rather than a refusal), Apache 2.0 from apache.org, MIT from the Open Source Initiative. The GNU licence FAQ is only on gnu.org and is not used. Recall frozen first (experiments/deps-recall/memory-2.md).
+- Supported: MIT's notice condition; Apache 2.0 sections 3 (patent licence, terminated by patent litigation), 4 (licence copy, change notices, retained notices, NOTICE file) and 6 (no trademark rights); GPL v3's tie of conditions to conveying, with network interaction not conveying; AGPL v3 section 13 applying to modified versions used over a network.
+- Partly: that linking a GPL library makes the whole program subject to the GPL is the FSF's FAQ position, which could not be fetched; the GPL text itself says the entire work must be licensed under it when you convey a work based on the program.
+- Not checkable here: LGPL's relinking terms (not fetched); recall's claim that some companies, such as Google, ban AGPL dependencies (no source fetched, so not on the card).
+- The card's branch on whether embedding or linking a library counts as "modifying" or "conveying" is marked [inferred] and sends the question to a lawyer: the texts define the terms but do not settle every combination.
+Confidence: high for what the licence texts say; not legal advice.
+

@@ -235,3 +235,4 @@
 - [R-167] System-design brain: loading related rows in an ORM (Django 6.1, Rails, SQLAlchemy docs); 422 cards — findings [R-167]
 - [E-043] System-design lookup: page no longer prints a fixed fetch date for web documents — ticket E-043
 - [R-168] Company brain: weekly growth rate (Graham, "Startup = Growth") on the is-it-working card — findings [R-168]
+- [R-169] System-design brain: what a dependency's licence obliges (MIT, Apache 2.0, GPL v3, AGPL v3 texts); 423 cards — findings [R-169]

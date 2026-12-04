@@ -15,6 +15,35 @@
 
 ## Closed cards
 
+### Card 178 · System-design brain, what a dependency's licence obliges (R-169) · 2026-12-05
+
+1. **WHERE WE ARE.** deps.inspect-before-adopting says a package with no
+   licence cannot ship, but no card says what MIT, Apache 2.0, GPL or AGPL
+   oblige a product to do; "AGPL" and "copyleft" appear nowhere in the brains.
+2. **WHAT WE ARE DOING.** Write one card (deps.licence-obligations) in
+   system-design-brain/cards/deps.md from the licence texts and the GNU GPL
+   FAQ, fetched with plain curl, registered in lookup.py WEB and
+   source-urls.tsv; evidence checked by audit.py. Recall frozen first
+   (experiments/deps-recall/memory-2.md).
+3. **WHY.** It is not known whether Claude states the obligations correctly,
+   in particular when the GPL's conditions apply (distribution) and what the
+   AGPL adds for software used over a network.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/deps.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If the texts tie GPL obligations to conveying
+   and AGPL obligations to network interaction, the card branches on how the
+   product is delivered (installed, served, or internal); if not, it says
+   what triggers them instead.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder ships an AGPL library inside a
+   hosted product, or omits required notices, without the review asking.
+
+   **Result.** The texts tie GPL conditions to conveying (network use alone
+   is not conveying) and AGPL section 13 to modified versions used over a
+   network, so the card branches on how the product is delivered. Recall: 4
+   of 5 checkable items fully supported, 1 partly; 2 not checkable because
+   gnu.org timed out. 423 cards in the system-design brain.
+
+
 ### Card 177 · Company brain, a weekly growth rate on the is-it-working card (R-168) · 2026-12-05
 
 1. **WHERE WE ARE.** company.is-it-working measures cohorts and the

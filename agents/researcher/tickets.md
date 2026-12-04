@@ -4630,3 +4630,33 @@ SKILL.md; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-169 · System-design brain: what a dependency's licence obliges
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 178). Freeze recall in
+experiments/deps-recall/memory-2.md (hash appended to frozen.sha256) before
+reading. Fetch with plain curl (each into its own scratchpad folder, text
+into system-design-brain/sources/): GNU AGPL v3 text, GNU GPL v3 text, GNU
+"Frequently Asked Questions about the GNU Licenses", Apache License 2.0
+text, and the MIT licence text from the Open Source Initiative. Register
+WEB keys (lic-agpl3, lic-gpl3, lic-gpl-faq, lic-apache2, lic-mit) in
+lookup.py and source-urls.tsv. Add deps.licence-obligations to
+cards/deps.md; audit; BRANCHES.md; README; SKILL.md count; reinstall;
+commit and push, chained with &&. Not legal advice; the card says so.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/deps.md (deps.licence-obligations; licence texts noted in the file header); lookup.py WEB keys lic-agpl3, lic-gpl3, lic-apache2, lic-mit; source-urls.tsv (SPDX copies for the GNU texts, noted); verified.tsv (423 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/deps-recall/memory-2.md (hash appended to frozen.sha256): 4 of 5 checkable items fully supported, 1 partly, 2 not checkable
+- agents/shared/findings.md → [R-169]
+
+**Closed:** 2026-12-05
+

@@ -178,3 +178,7 @@ orm-django-fetch-modes	https://docs.djangoproject.com/en/6.1/topics/db/fetch-mod
 orm-django-optimization	https://docs.djangoproject.com/en/6.1/topics/db/optimization/
 orm-rails-querying	https://guides.rubyonrails.org/active_record_querying.html
 orm-sqlalchemy-loading	https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html
+lic-agpl3	https://spdx.org/licenses/AGPL-3.0-only.html (gnu.org/licenses/agpl-3.0.txt timed out on 2026-12-05)
+lic-gpl3	https://spdx.org/licenses/GPL-3.0-only.html (gnu.org/licenses/gpl-3.0.txt timed out on 2026-12-05)
+lic-apache2	https://www.apache.org/licenses/LICENSE-2.0.txt
+lic-mit	https://opensource.org/license/mit

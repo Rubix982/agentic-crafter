@@ -64,7 +64,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |
 | Access | company decision profile (T-015); MCP server | proposed | — |
 | Product quality (web) | Core Web Vitals; accessibility baseline (2 cards) | built (R-057) | web.dev; W3C WCAG 2.2 (free) |
-| Dependencies | packages models invent; inspect before adopting; install what you reviewed (3 cards) | built (R-058) | arXiv 2406.10279; Cox 2019; npm, pip docs; NVD CVE-2024-3094 (free) |
+| Dependencies | packages models invent; inspect before adopting; install what you reviewed; licence obligations (4 cards) | built (R-058, R-169) | arXiv 2406.10279; Cox 2019; npm, pip docs; NVD CVE-2024-3094; MIT, Apache 2.0, GPL v3 and AGPL v3 texts (free) |
 | HTTP caching | personal responses never in shared caches; versioned static assets (2 cards) | built (R-059) | RFC 9111; MDN; Valve statement 2015 (free) |
 | TLS and HTTPS | automated certificate renewal; HTTPS-only with HSTS (2 cards) | built (R-060) | CA/B Forum SC-081; Let's Encrypt posts; MDN; hstspreload.org (free) |
 | Cloud spend | budgets alert, they do not cap; spend caps and budget actions (1 card) | built (R-061) | Google Cloud Billing docs; AWS Cost Management docs (free) |

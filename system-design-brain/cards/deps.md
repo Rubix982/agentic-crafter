@@ -7,6 +7,8 @@ Sources, fetched 2026-12-04, cited as whole documents:
 - deps-pip-secure: pip documentation, "Secure installs" (v26.3).
 - deps-nvd-xz: NIST National Vulnerability Database, CVE-2024-3094 (xz), published 29 March 2024.
 
+Licence texts, fetched 2026-12-05, cited as whole documents (added R-169): lic-agpl3: GNU Affero General Public License v3 (SPDX licence list copy; gnu.org timed out); lic-gpl3: GNU General Public License v3 (SPDX copy); lic-apache2: Apache License 2.0 (apache.org); lic-mit: the MIT License (Open Source Initiative). The GNU licence FAQ was not reachable (gnu.org timed out) and is not used.
+
 Build provenance and signed artifacts are in the bsrs.* cards; pinning CI actions is in gha.pin-and-least-privilege.
 
 ### deps.invented-packages
@@ -53,3 +55,22 @@ Build provenance and signed artifacts are in the bsrs.* cards; pinning CI action
 - story: CVE-2024-3094: malicious code in xz's release tarballs modified the liblzma library, so any software linked against it could have its data intercepted; rated 10.0 (deps-nvd-xz).
 - source: npm documentation, "npm ci" [doc deps-npm-ci]
 - evidence: "installs are essentially frozen"
+
+### deps.licence-obligations
+- phase: security
+- ask: Which licences do the product's dependencies carry, and what does each oblige you to do given how the product reaches people: installed or downloaded copies (an app, a binary, a container image you hand over), a hosted service people use over a network, or internal use only?
+- drives: An allowed-licence list checked when a dependency is added; a notices file or screen shipped with the product; whether copyleft code may be modified, and where; how the product is delivered.
+- branches:
+  - if a dependency is MIT-licensed -> the copyright notice and permission notice must be included in all copies or substantial portions of the software, so ship them with the product (lic-mit).
+  - if a dependency is Apache 2.0 and you distribute it -> give recipients a copy of the licence, mark files you changed, keep its copyright, patent, trademark and attribution notices, and carry the attribution notices of its NOTICE file if it has one (in your own NOTICE file, the documentation or a display); the licence grants no trademark rights (lic-apache2).
+  - if you might ever sue over patents -> the Apache 2.0 patent licence from contributors terminates for anyone who starts patent litigation alleging the work infringes (lic-apache2).
+  - if GPL v3 code is in something you convey (an app, a binary or a device that others receive a copy of) -> the whole work must be licensed under the GPL to anyone who gets a copy, and object code must come with the Corresponding Source by one of the ways section 6 lists (lic-gpl3).
+  - if GPL v3 code only runs on your own servers -> running and modifying copies you do not convey carries no conditions, and mere interaction with users over a network, with no transfer of a copy, is not conveying (lic-gpl3).
+  - if AGPL v3 code is modified and users reach it over a network -> the modified version must prominently offer those users its Corresponding Source, at no charge, from a network server (lic-agpl3, section 13).
+  - if you are unsure whether embedding or linking an AGPL or GPL library in your service counts as modifying or conveying it -> [inferred] treat it as needing a lawyer's answer before the dependency is adopted, not after launch; the texts define the terms but not every combination.
+  - if a dependency has no licence -> it cannot safely ship (deps.inspect-before-adopting).
+- skip when: [inferred] Never for code that ships or serves customers; internal scripts only need the no-licence check.
+- story: The AGPL's own preamble gives its reason: "The GNU General Public License permits making a modified version and letting the public access it on a server without ever releasing its source code to the public", and the AGPL requires the operator of a network server to provide the modified source to that server's users (lic-agpl3; the GPL's definition of conveying is in lic-gpl3, section 0).
+- source: GNU Affero General Public License v3, section "13. Remote Network Interaction" (also section 0) [doc lic-agpl3]
+- evidence: "your modified version must prominently offer all users interacting with it remotely through a computer network (if your version supports such interaction) an opportunity to receive the Corresponding Source of your version"
+
