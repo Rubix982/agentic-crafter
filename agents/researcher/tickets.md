@@ -1692,3 +1692,30 @@ README; reinstall; commit and push.
 - agents/shared/findings.md → [R-061]
 
 **Closed:** 2026-12-04
+
+### R-062 · System-design brain: GDPR duties (breach clock, processors, requests)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 68). Fetch the GDPR's English HTML from EUR-Lex
+(CELEX 32016R0679) into agents/researcher/findings/web-sources/gdpr/eurlex/,
+parsed with `python3 -I`. Write system-design-brain/cards/privacy.md (two
+cards: breach clock; processors and data-subject requests); save the text as
+sources/privacy-gdpr.txt with one "## Article N" heading per article so the
+audit can check sections; WEB entry; URL row; audit; update SKILL.md,
+BRANCHES.md, README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/privacy.md (privacy.breach-72-hours, privacy.processors-and-requests); sources/privacy-gdpr.txt (gitignored; "## Article N" sections; EUR-Lex returned an empty 202 bot check, so the text is legislation.gov.uk's "as adopted" copy); lookup.py WEB; source-urls.tsv; verified.tsv (374, both "in the cited section"); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/gdpr-recall/memory.md (frozen): 8 of 8 supported
+- agents/shared/findings.md → [R-062]
+
+**Closed:** 2026-12-04

@@ -1410,3 +1410,12 @@ One card in system-design-brain/cards/cost.md, evidence quote found in the saved
 - AWS Budgets update up to three times a day, 8–12 hours apart; budget actions apply IAM policies or SCPs or stop EC2/RDS instances, automatically or after approval.
 - Rate limiting at the edge: no new card; five existing cards cover it (BRANCHES.md).
 Confidence: high; vendor pages change often, so the card names the fetch date.
+
+## [R-062] Finding: GDPR duties with deadlines (breach clock, processors, requests)
+
+_Date: 2026-12-04_
+
+Two cards in system-design-brain/cards/privacy.md; both evidence quotes found in the cited article sections (verified.tsv, 374 rows). Recall frozen first (experiments/gdpr-recall/memory.md): 8 of 8 claims supported by the adopted text (Art. 33(1) 72 hours and reasons for delay; 33(2) processor notice; 33(5) register; Art. 34 high-risk communication; Art. 28 contract terms; Art. 12(3) one month plus two; Art. 3(2) scope; Art. 83 tiers, with Articles 25–39 in the lower tier).
+- Not in recall, added: Art. 27 requires a non-EU controller covered by Art. 3(2) to designate an EU representative in writing, unless processing is occasional and low-risk; Art. 34(3)(a) exempts telling people when the data was unintelligible, such as by encryption.
+- Source note: EUR-Lex returned HTTP 202 with an empty body (a bot check) and was not worked around; the text is The National Archives' copy of the regulation as adopted.
+Confidence: high for what the text says; how regulators apply it is outside these cards.

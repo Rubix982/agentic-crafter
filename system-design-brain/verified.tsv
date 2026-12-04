@@ -248,6 +248,8 @@ microservices.patches-welcome	microservices	p. 169	on page	2026-12-04
 pay.webhook-events	stripe-webhooks	section "Handle duplicate events"	in the saved copy	2026-12-04
 pay.idempotency-keys	stripe-idempotency	whole document	in the saved copy	2026-12-04
 mail.sender-requirements	google-senders	section "Requirements for sending 5,000 or more messages per day"	in the saved copy	2026-12-04
+privacy.breach-72-hours	privacy-gdpr	section "Article 33"	in the cited section	2026-12-04
+privacy.processors-and-requests	privacy-gdpr	section "Article 28"	in the cited section	2026-12-04
 releaseit.slow-or-silent-dependency	releaseit	p. 46	on page	2026-12-04
 releaseit.answer-now-or-later	releaseit	p. 143	on page	2026-12-04
 releaseit.business-rules-when-dependency-down	releaseit	p. 117	on page	2026-12-04

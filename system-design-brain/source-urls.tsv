@@ -87,3 +87,4 @@ cost-gcp-spendcap	https://cloud.google.com/billing/docs/how-to/budgets-spend-cap
 cost-aws-budgets	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
 cost-aws-actions	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
 cost-aws-block-bedrock	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-block-bedrock.html
+privacy-gdpr	https://www.legislation.gov.uk/eur/2016/679/contents/adopted

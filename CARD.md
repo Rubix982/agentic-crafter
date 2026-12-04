@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 68 · System-design brain, GDPR duties for a small product: breach clock, processors, requests (R-062) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (372 cards) has data minimisation and
+   deletion (ddia.personal-data) but none of the legal duties with deadlines
+   that apply to a product with users in the EU.
+2. **WHAT WE ARE DOING.** Write two cards from the text of the GDPR
+   (Regulation (EU) 2016/679 on EUR-Lex, fetched after this card), quotes
+   checked by audit.py. Recall frozen first (experiments/gdpr-recall/memory.md).
+3. **WHY.** A founder outside the EU selling to EU users is covered by the
+   law and usually learns its deadlines during a breach; it is not known
+   which article details Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/privacy.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the cards centre on
+   what the product must be able to do (detect, record, export, delete); if
+   lower, they correct the articles.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain designs logging, vendors and
+   deletion without the deadlines that decide whether they are adequate.
+
+   **Result.** Recall 8 of 8; two cards centred on what the product must be
+   able to do, plus Article 27 (EU representative), which recall did not
+   list. 374 cards in the brain.
+
 ### Card 67 · System-design brain, cloud spend: budgets alert, they do not stop (R-061) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (371 cards) covers model-cost runaway
