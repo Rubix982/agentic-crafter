@@ -4820,3 +4820,33 @@ chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-175 · System-design brain: the European Accessibility Act
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 185). Freeze recall in
+experiments/webq-recall/memory-2.md (hash appended to frozen.sha256) before
+reading. Fetch with plain curl Directive (EU) 2019/882 from EUR-Lex; if it
+refuses (it returned an empty 202 to a plain fetch on 2026-12-05 for
+another document), use the European Commission's page on the Act. Register
+the WEB key in lookup.py and source-urls.tsv. Before writing, confirm
+`grep -c "^### webq.eu-accessibility-act"` is 0 (R-174 lesson). Add the
+card next to webq.accessibility-baseline; audit; BRANCHES.md; README;
+SKILL.md count; reinstall; commit and push, chained with &&. Not legal
+advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/webq.md (webq.eu-accessibility-act, before webq.indexing-control; webq.accessibility-baseline's ask now points to it; sources noted in the file header); lookup.py WEB keys eaa-ie-si636, eaa-ec; source-urls.tsv; verified.tsv (427 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/webq-recall/memory-2.md (hash appended to frozen.sha256): 5 fully supported, 2 partly
+- agents/shared/findings.md → [R-175]
+
+**Closed:** 2026-12-05
+

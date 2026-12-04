@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 426 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 427 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
@@ -63,6 +63,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | sommerville 2 | Sommerville, *Software Engineering*, 9th ed. (2011), ch. 4 (non-functional requirements; requirements validation) |
 | pay 2, mail 1 | Stripe Docs (webhooks; idempotent requests); Google, "Email sender guidelines" |
 | webq 2 | web.dev, "Web Vitals"; W3C, "What's New in WCAG 2.2" and Understanding 1.4.3 |
+| webq +1 (European Accessibility Act) | Ireland, S.I. No. 636 of 2023 (transposing Directive (EU) 2019/882); European Commission, "European Accessibility Act" |
 | deps 4 | Spracklen et al., package hallucinations (arXiv 2406.10279); Cox, "Our Software Dependency Problem"; npm ci and pip secure-installs docs; NVD CVE-2024-3094; licence texts (MIT, Apache 2.0, GPL v3, AGPL v3) |
 | http 2 | RFC 9111 "HTTP Caching"; MDN "HTTP caching"; Valve, "Update on Christmas Issues" (2015) |
 | tls 2 | CA/Browser Forum ballot SC-081v3; Let's Encrypt posts (2025-06, 2025-12, 2026-10); MDN Strict-Transport-Security; hstspreload.org |

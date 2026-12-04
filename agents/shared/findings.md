@@ -2521,3 +2521,12 @@ websec.file-uploads (R-045) already covered the OWASP File Upload Cheat Sheet's 
 - Recall frozen first (experiments/security-recall/memory-19.md): 7 of 8 fully supported; it expanded CDR as "Content Disaster Recovery" where the sheet says "Content Disarm & Reconstruct".
 Confidence: high for what the cheat sheet says.
 
+## [R-175] Finding: the European Accessibility Act
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/webq.md (webq.eu-accessibility-act); evidence from Ireland's S.I. 636/2023, Regulation 5(4), found in the saved copy (427 rows). EUR-Lex refused a plain fetch of Directive (EU) 2019/882 (empty 202, not worked around), so an official transposition stands in for the directive, and the card says other member states' laws may differ in detail. The European Commission's page gives the list of covered products and services and the June 2022 transposition deadline. webq.accessibility-baseline's ask, which said its legal reference was not in its sources, now points to the new card.
+- Recall frozen first (experiments/webq-recall/memory-2.md): 5 fully supported (dates; services and products covered; microenterprise definition and service exemption; lighter duties for microenterprises dealing in products; transitional periods to 2030 and five-year contracts); 2 partly (the disproportionate-burden assessment is supported but its renewal interval was not checked; EN 301 549 as the harmonised standard was not on the fetched pages).
+- Not in recall: the Act's definition of e-commerce services, which reaches any website or app where a consumer concludes a contract at a distance; Ireland's exclusion of some content published before 28 June 2025 (pre-recorded media, office files).
+Confidence: high for what Ireland's regulations and the Commission's page say; not legal advice.
+

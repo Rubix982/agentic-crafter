@@ -15,6 +15,35 @@
 
 ## Closed cards
 
+### Card 185 · System-design brain, the European Accessibility Act (R-175) · 2026-12-05
+
+1. **WHERE WE ARE.** webq.accessibility-baseline covers WCAG 2.2 AA but
+   says its legal reference is [inferred], "not in these sources"; no card
+   cites the European Accessibility Act (Directive (EU) 2019/882).
+2. **WHAT WE ARE DOING.** Write one card (webq.eu-accessibility-act) from
+   the directive's text (EUR-Lex if it serves a plain fetch) or the European
+   Commission's page on the Act: which products and services it covers, from
+   when, and the microenterprise exemption; evidence checked by audit.py.
+   Recall frozen first (experiments/webq-recall/memory-2.md).
+3. **WHY.** It is not known whether Claude states the Act's scope, start
+   date and exemption correctly; for a solo founder the exemption decides
+   whether it applies at all.
+4. **WHAT IS AFFECTED.** system-design-brain (the webq card file, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If microenterprises providing services are
+   exempt, the card's first branch is that test; if not, the card lists the
+   covered services and the deadline.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder either spends effort on
+   compliance the Act does not require of them, or misses it once the
+   company grows past the exemption.
+
+   **Result.** Services provided by a microenterprise (fewer than 10 people,
+   turnover or balance sheet up to €2 million) are exempt, so that test is
+   the card's second branch, after what counts as an e-commerce service.
+   EUR-Lex refused a plain fetch; Ireland's transposing regulations stand in
+   for the directive's text. Recall about 6 of 7 supported. 427 cards.
+
+
 ### Card 184 · Audits fail on duplicate card IDs (E-044) · 2026-12-05
 
 1. **WHERE WE ARE.** In R-174 a card was written under an ID that already

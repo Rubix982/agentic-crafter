@@ -64,7 +64,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | AI applications | ML project hygiene: test set before looking; accuracy on skewed classes; models rot (3 cards) | built (R-051) | Géron, Hands-On Machine Learning 2nd ed. |
 | Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |
 | Access | company decision profile (T-015); MCP server | proposed | — |
-| Product quality (web) | Core Web Vitals; accessibility baseline (2 cards) | built (R-057) | web.dev; W3C WCAG 2.2 (free) |
+| Product quality (web) | Core Web Vitals; accessibility baseline; the European Accessibility Act (3 cards) | built (R-057, R-175) | web.dev; W3C WCAG 2.2; Ireland S.I. 636/2023 and European Commission on the Act (free) |
 | Dependencies | packages models invent; inspect before adopting; install what you reviewed; licence obligations (4 cards) | built (R-058, R-169) | arXiv 2406.10279; Cox 2019; npm, pip docs; NVD CVE-2024-3094; MIT, Apache 2.0, GPL v3 and AGPL v3 texts (free) |
 | HTTP caching | personal responses never in shared caches; versioned static assets (2 cards) | built (R-059) | RFC 9111; MDN; Valve statement 2015 (free) |
 | TLS and HTTPS | automated certificate renewal; HTTPS-only with HSTS (2 cards) | built (R-060) | CA/B Forum SC-081; Let's Encrypt posts; MDN; hstspreload.org (free) |
