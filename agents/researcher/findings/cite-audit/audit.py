@@ -39,6 +39,9 @@ def classify(q, P, i):
 
 BY_EYE = {"releaseit.per-visitor-server-state": "confirmed by eye (a pull-quote both PDF extractions scramble)"}
 texts, tally, rows, rec = {}, Counter(), [], []
+_ids = [l[4:].strip() for f in sorted((SKILL / "cards").glob("*.md")) for l in f.read_text().splitlines() if l.startswith("### ")]
+_dup = sorted(k for k, v in Counter(_ids).items() if v > 1)  # E-044: the index keeps one card per ID silently
+if _dup: sys.exit(f"DUPLICATE card IDs (lookup.py keeps only one of each): {', '.join(_dup)}")
 for cid, block in lk.cards().items():
     book = cid.split(".")[0]
     src = re.search(r"^- source: .*?\"\)?, (?:pdf )?pp?\. (\d+)", block, re.M)

@@ -1224,3 +1224,27 @@ reinstall copy (cp -R) resets them.
 
 **Closed:** 2026-12-05
 
+### E-044 · Audits fail on duplicate card IDs
+
+**Status:** closed
+**Type:** implement
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 184). lookup.py builds its index as a dict keyed
+by card ID, so a second card with an existing ID silently replaces the
+first, and a duplicate check run through `lookup.py index` cannot see it
+(R-174's RCA). Add a file-level count of "### " IDs to audit.py,
+style_audit.py and company_audit.py that exits with an error naming the
+duplicates, so the chained close-out stops. Test with a temporary duplicate.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- agents/researcher/findings/cite-audit/audit.py, style_audit.py, company_audit.py (duplicate-ID guard); tested: a temporary second "### style.debugging" gave exit 1 with the ID named; real card files give exit 0
+
+**Closed:** 2026-12-05
+

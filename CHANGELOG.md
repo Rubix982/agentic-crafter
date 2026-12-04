@@ -241,3 +241,4 @@
 - [R-172] System-design brain: personal data leaving the EU (GDPR Articles 44–46, 49; Commission adequacy list); 425 cards — findings [R-172]
 - [R-173] System-design brain: tax on digital sales to consumers abroad (EU One Stop Shop; HMRC); 426 cards — findings [R-173]
 - [R-174] System-design brain: file-uploads card widened (bypasses, decompression, image re-encoding, config overrides, public files) — findings [R-174]
+- [E-044] Audits fail on duplicate card IDs — ticket E-044

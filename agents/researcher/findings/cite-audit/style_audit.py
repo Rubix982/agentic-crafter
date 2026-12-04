@@ -54,6 +54,10 @@ def pdf_pages(book, printed):
     return out
 
 def main():
+    from collections import Counter  # E-044: the index keeps one card per ID silently, so fail on duplicates here
+    ids = [l[4:].strip() for f in sorted(CARDS.glob("*.md")) for l in f.read_text().splitlines() if l.startswith("### ")]
+    dup = sorted(k for k, v in Counter(ids).items() if v > 1)
+    if dup: sys.exit(f"DUPLICATE card IDs (lookup.py keeps only one of each): {', '.join(dup)}")
     secs, raw = sicp_sections()
     rec, tally = [], {}
     for f in sorted(CARDS.glob("*.md")):

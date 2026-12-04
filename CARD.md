@@ -15,6 +15,27 @@
 
 ## Closed cards
 
+### Card 184 · Audits fail on duplicate card IDs (E-044) · 2026-12-05
+
+1. **WHERE WE ARE.** In R-174 a card was written under an ID that already
+   existed; lookup.py's index keeps one card per ID without complaint, and
+   the health check counted duplicates through that index, so it could not
+   see them. A file-level count caught it.
+2. **WHAT WE ARE DOING.** Make audit.py, style_audit.py and company_audit.py
+   exit with an error naming any duplicate "### " ID in their card files.
+3. **WHY.** Every close-out chains the audit with &&, so a duplicate would
+   then stop the commit instead of silently replacing a card.
+4. **WHAT IS AFFECTED.** The three audit scripts only.
+5. **CONCLUSION IF WE DO IT.** A test duplicate makes each audit exit
+   non-zero; the real card files pass.
+6. **CONSEQUENCE OF NOT DOING IT.** The next duplicate overwrites a card in
+   the index and nobody is told.
+
+   **Result.** A test duplicate (a second "### style.debugging") made
+   style_audit.py exit 1 naming the ID; all three audits exit 0 on the real
+   card files.
+
+
 ### Card 183 · System-design brain, accepting uploaded files safely (R-174) · 2026-12-05
 
 1. **WHERE WE ARE.** sdi.upload-pipeline covers how large uploads get in
