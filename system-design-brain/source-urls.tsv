@@ -104,3 +104,5 @@ cron-k8s-cronjob	https://kubernetes.io/docs/concepts/workloads/controllers/cron-
 cron-gha-schedule	https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 time-w3c	https://www.w3.org/TR/timezone/
 time-skeet	https://codeblog.jonskeet.uk/2019/03/27/storing-utc-is-not-a-silver-bullet/
+webhooks-standard	https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md
+webhooks-owasp-ssrf	https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html

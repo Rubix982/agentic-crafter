@@ -7,6 +7,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc pay-stripe-pci-guide: Stripe, "A guide to PCI compliance", https://stripe.com/guides/pci-compliance (added R-065)
 - doc pay-stripe-security-guide: Stripe Docs, "Integration security guide", https://docs.stripe.com/security/guide
 - doc pay-pcissc-saqa-2025: PCI Security Standards Council blog, "Important Updates Announced for Merchants Validating to Self-Assessment Questionnaire A" (30 January 2025)
+- doc webhooks-standard: Standard Webhooks specification (standard-webhooks/standard-webhooks on GitHub, spec/standard-webhooks.md); doc webhooks-owasp-ssrf: OWASP Server-Side Request Forgery Prevention Cheat Sheet; both fetched 2026-12-04 as markdown, cited by "## " section (added R-076)
 
 General idempotency and retries are in the ddia.* and aip.* cards; secrets in websec.secrets-out-of-code.
 
@@ -70,3 +71,20 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - story: The PCI Council's January 2025 change came "in response to stakeholder feedback regarding the complexity" of the new payment-page script requirements, and it changed only how SAQ A merchants report, not what PCI DSS requires (pay-pcissc-saqa-2025).
 - source: Stripe, "A guide to PCI compliance", integration table (Checkout or Elements: SAQ A; Direct API: SAQ D) [doc pay-stripe-pci-guide]
 - evidence: "your customers’ card information never touches your servers"
+
+### pay.sending-webhooks
+- phase: security
+- ask: If the product sends webhooks to its customers' URLs, how does a receiver know a message is genuine and new, what happens when their endpoint is down for a day, and what stops a customer from entering a URL that points into your own network?
+- drives: The signature scheme and per-endpoint secrets; message IDs that stay the same across retries; a retry schedule and when to disable an endpoint; timeouts; which events each endpoint subscribes to; a sending path that cannot reach internal addresses.
+- branches:
+  - if you sign messages -> sign the message ID, the timestamp and the body together; the Standard Webhooks headers are webhook-id, webhook-timestamp and webhook-signature, with HMAC-SHA256 (secrets prefixed whsec_) or ed25519 (webhooks-standard, "Specification").
+  - if you use shared secrets -> make each endpoint's secret unique; reusing keys across customers is a security problem (webhooks-standard, "Specification").
+  - if a secret must change -> send signatures from the old and new secret side by side for a while, space-separated in one header, so receivers never miss a message (webhooks-standard, "Specification").
+  - if a delivery fails -> retry with exponential backoff and jitter over several days (the example schedule runs about 75 hours); count only 2xx as success; on 410 Gone disable the endpoint; on 429, 502 or 504 slow down; after long failure, disable the endpoint and tell the customer by email (webhooks-standard, "Specification").
+  - if receivers might process a message twice -> keep the webhook-id the same on every retry so it can serve as their idempotency key, and tell them to reject old timestamps to stop replays (webhooks-standard, "Specification").
+  - if customers can enter any URL -> you cannot allowlist destinations, so after resolving the name, refuse loopback, link-local, private and other special addresses, connect only to the address you checked (a second lookup can be rebound to an internal one), and do not follow redirects (webhooks-owasp-ssrf, "Cases").
+  - in every case -> send webhooks through a proxy that filters internal addresses, from workers in a subnet that cannot reach internal services; on AWS also require IMDSv2 so the metadata service is harder to reach (webhooks-standard, "Specification"; webhooks-owasp-ssrf, "IMDSv2 in AWS").
+- skip when: [inferred] The product sends no outbound calls to URLs that customers control.
+- story: The specification's own warning: webhook systems are especially exposed to server-side request forgery because customers choose the URLs, so an attacker can make your server read cloud metadata such as credentials or post to internal services not meant to be reachable (webhooks-standard, "Specification").
+- source: Standard Webhooks specification, section "Specification" (Server side request forgery) [doc webhooks-standard]
+- evidence: "Webhooks implementations are especially vulnerable to SSRF as they let their consumers (customers) add any URLs they want"

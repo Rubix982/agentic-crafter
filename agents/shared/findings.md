@@ -1535,3 +1535,13 @@ One card appended to system-design-brain/cards/db.md; evidence quote found in th
 - W3C "Working with Time and Timezones" (Group Note Draft, 20 November 2026): incremental vs field-based vs floating time; for past and future events use the time zone, not only the offset; stored instants for future events need refreshing after time-zone database updates; recurring events stored as rules expressing intent.
 - Skeet (27 March 2019): converting all local times to UTC discards information; store local time and zone for future events; machine timestamps as UTC are fine; recent-past conversions can use stale rules because changes sometimes arrive with almost no notice.
 Confidence: high.
+
+## [R-076] Finding: sending webhooks to customers
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/pay.md; evidence quote found in the cited section (verified.tsv, 383 rows). Recall frozen first (experiments/webhooks-recall/memory.md): 7 of 7 supported.
+- Standard Webhooks: sign msg_id.timestamp.payload; webhook-id/-timestamp/-signature headers; HMAC-SHA256 with whsec_ secrets unique per endpoint, or ed25519; space-separated signatures for zero-downtime rotation; retries with exponential backoff and jitter over days (example schedule ends at 75:35:05); 2xx success, 410 disables, 429/502/504 throttle; 15–30 s timeouts; proxy outbound calls through an internal-address filter in an isolated subnet.
+- OWASP SSRF: webhooks are the case where allowlists are impossible; validate resolved addresses as public, bind the connection to the checked address (DNS rebinding), disable redirects; IMDSv2 on AWS.
+- Incident communication checked: already covered by five sre.incident-* cards.
+Confidence: high.

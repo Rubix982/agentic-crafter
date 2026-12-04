@@ -2052,3 +2052,32 @@ commit and push.
 - agents/shared/findings.md → [R-075]
 
 **Closed:** 2026-12-04
+
+### R-076 · System-design brain: sending webhooks to customers
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 82). Fetch the Standard Webhooks specification
+(raw markdown from github.com/standard-webhooks/standard-webhooks, spec/
+standard-webhooks.md) and OWASP's SSRF Prevention Cheat Sheet (raw markdown
+from the OWASP CheatSheetSeries repository) into
+agents/researcher/findings/web-sources/webhooks/, one folder per source.
+Append one card (pay.sending-webhooks) to system-design-brain/cards/pay.md;
+copy sources (markdown keeps "## " sections); WEB entries; URL rows; audit;
+SKILL.md body; BRANCHES.md (also: incident communication covered by
+sre.incident-*); README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.sending-webhooks, appended); sources (gitignored, markdown with "## " sections); lookup.py WEB; source-urls.tsv; verified.tsv (383, "in the cited section"); SKILL.md body and description (within 1,400); BRANCHES.md (incident communication marked covered); README; skill reinstalled
+- experiments/webhooks-recall/memory.md (frozen): 7 of 7 supported
+- agents/shared/findings.md → [R-076]
+
+**Closed:** 2026-12-04

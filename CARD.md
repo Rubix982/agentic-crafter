@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 82 · System-design brain, sending webhooks to customers (R-076) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (382 cards) covers receiving a provider's
+   webhooks (pay.webhook-events) but not offering webhooks to your own
+   customers, where your server calls URLs they supply.
+2. **WHAT WE ARE DOING.** Write one card from the Standard Webhooks
+   specification and OWASP's Server-Side Request Forgery Prevention Cheat
+   Sheet (fetched after this card), quotes checked by audit.py. Recall frozen
+   first (experiments/webhooks-recall/memory.md). Also mark incident
+   communication as covered by the sre.incident-* cards in BRANCHES.md.
+3. **WHY.** A SaaS that sends webhooks must sign, retry and dedupe them, and
+   must not let a customer's URL reach its internal network; it is not known
+   which of the spec's specifics or the SSRF defences Claude omits.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the sender's design choices; if lower, it corrects the specifics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain helps a product consume
+   webhooks and is silent when the product starts sending them.
+
+   **Result.** Recall 7 of 7; the card centres on the sender's choices
+   (per-endpoint secrets, stable IDs, a multi-day retry schedule, an outbound
+   path that cannot reach internal addresses). 383 in the brain.
+
 ### Card 81 · System-design brain, storing times: instants, wall times and zones (R-075) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (381 cards) has clocks in distributed
