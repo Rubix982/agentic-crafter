@@ -216,3 +216,4 @@
 - [R-149] Coding-styles brain: third-party code at the boundary (Clean Code ch. 8); 31 cards — findings [R-149]
 - [R-150] Coding-styles brain: code smells (Beck and Fowler, Refactoring ch. 3); 32 cards — findings [R-150]
 - [R-151] Coding-styles brain: function arguments (Clean Code ch. 3; Refactoring); 33 cards — findings [R-151]
+- [R-152] Coding-styles brain: programming by coincidence (The Pragmatic Programmer); 34 cards — findings [R-152]

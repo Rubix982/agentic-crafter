@@ -134,6 +134,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding third-party boundaries 1 | Clean Code, ch. 8 "Boundaries" |
 | coding code smells 1 | Beck and Fowler, Refactoring, ch. 3 "Bad Smells in Code" |
 | coding function arguments 1 | Clean Code, ch. 3 (function arguments; command query separation); Refactoring (long parameter list) |
+| coding know why it works 1 | The Pragmatic Programmer, "Programming by Coincidence" (and the "Evil Wizards" warning) |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |

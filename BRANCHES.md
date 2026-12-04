@@ -114,6 +114,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: third-party boundaries | wrapping libraries and SDKs, learning tests, the interface you wish you had (1 card) | built (R-149) | Clean Code ch. 8 |
 | Coding: code smells | the named smells for reviewing, with the data-class disagreement stated (1 card) | built (R-150) | Refactoring ch. 3 |
 | Coding: function arguments | number of arguments, flags, argument objects, command-query separation (1 card) | built (R-151) | Clean Code ch. 3; Refactoring |
+| Coding: know why it works | programming by coincidence; accidents of implementation and context (1 card) | built (R-152) | The Pragmatic Programmer |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |

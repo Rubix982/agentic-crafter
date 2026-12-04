@@ -288,3 +288,27 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - "In our experience no set of metrics rivals informed human intuition." [refactoring p. 63]
   - "Number one in the stink parade is duplicated code." [refactoring p. 63]
   - "The fundamental rule of thumb is to put things together that change together." [refactoring p. 67]
+
+### style.know-why-it-works
+- dial: it runs, so keep it ↔ know why it works before relying on it
+- ask: For the code about to be accepted (yours or generated), can you say why it works, which documented behaviour it relies on, and what it assumes about its context (environment, locale, call order, input), and have those assumptions been tested rather than observed once?
+- schools:
+  - The Pragmatic Programmer (pp. 172–173): the soldier who probes a field, finds no mines, concludes it is safe and is blown up; Fred adds code that seems to work for weeks until it stops and he cannot fix it, because "he didn't know why it worked in the first place". Developers who don't actively think about their code "are programming by coincidence".
+  - The Pragmatic Programmer (pp. 173–174), accidents of implementation: relying on undocumented error or boundary behaviour of a routine you call, or on calling things in an order that happens to work (Fred's paint(); invalidate(); validate(); revalidate(); repaint()); it may not really be working, may change with the next library release, and the extra calls slow the code and add bugs. Rely only on documented behaviour, or document the assumption.
+  - The Pragmatic Programmer (p. 174): accidents of context (a GUI being present, English-speaking or literate users) and implicit assumptions, especially in testing, where it is easy to assume X causes Y: "don't assume it, prove it".
+  - The Pragmatic Programmer (pp. 175–176), tip 44, "Don't Program by Coincidence"; program deliberately: always know what you are doing; don't code blindfolded in a technology you don't understand; proceed from a plan; rely only on reliable things and assume the worst when you can't tell; document assumptions (design by contract); test assumptions with assertions, not only code; prioritise the hard parts; don't let existing code dictate future code.
+  - The Pragmatic Programmer (p. 172): be careful of tools that write reams of code on your behalf unless you understand what they are doing (the section "Evil Wizards").
+- tune:
+  - more deliberate -> state each assumption as an assertion or a test before relying on it (pragprog p. 175; style.fail-fast).
+  - simpler -> remove calls that are there only because adding them made it work (pragprog p. 174).
+  - with AI-generated code -> [inferred] ask the model why each non-obvious line is needed and what documented behaviour it relies on; delete the lines it cannot justify and re-run the tests; this is Fred's spurious-calls problem at scale.
+- choose when:
+  - if code works but nobody can say why -> treat it as untested and find out before building on it (pragprog p. 173).
+  - if code relies on how a library behaves today rather than what it documents -> document the assumption or change the code (pragprog p. 174; style.third-party-boundaries for learning tests).
+  - if you are working in a technology you don't understand -> learn it in isolation first (learning tests) rather than in production code (pragprog p. 175).
+- niche:
+  - The authors once knew a developer who rewrote all the source he was given because he had his own naming conventions, an example of going too far the other way (pragprog p. 176).
+  - Coding is not mechanical: "There are decisions to be made every minute" (pragprog p. 171).
+- evidence:
+  - "Fred doesn't know why the code is failing because he didn't know why it worked in the first place." [pragprog p. 173]
+  - "For routines you call, rely only on documented behavior." [pragprog p. 174]

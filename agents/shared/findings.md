@@ -2284,3 +2284,11 @@ One card appended to coding-styles-brain/cards/core.md; 2 of 2 evidence quotes v
 - Coding description: "function size and arguments"; the writers' names in parentheses moved to the body, where they were already listed.
 Confidence: high.
 
+## [R-152] Finding: programming by coincidence
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quotes verified (coding verified.tsv, 104 quotes). Recall frozen first (experiments/coding-recall/memory-coincidence.md): 7 of 7 supported (the minefield soldier; Fred; accidents of implementation, including the repeated paint and validate calls; accidents of context; implicit assumptions; programming deliberately; tip 44).
+- Not in recall: the chapter introduction's warning about tools that write reams of code you do not understand ("Evil Wizards"), which bears directly on generated code; the developer who rewrote all source to his own naming conventions.
+Confidence: high.
+

@@ -4156,3 +4156,30 @@ chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-152 · Coding-styles brain: programming by coincidence
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 160). Freeze recall in
+experiments/coding-recall/memory-coincidence.md (frozen-coincidence.sha256)
+before reading. Read Hunt and Thomas, The Pragmatic Programmer (key
+pragprog, offset 25), "Programming by Coincidence" (pdf ~pp. 196–201).
+Append style.know-why-it-works to coding-styles-brain/cards/testing.md;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.know-why-it-works appended); verified.tsv (104 quotes); SKILL.md description (asserted, within 1,400) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-coincidence.md (frozen, frozen-coincidence.sha256): 7 of 7 supported
+- agents/shared/findings.md → [R-152]
+
+**Closed:** 2026-12-05
+

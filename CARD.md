@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 160 · Coding-styles brain, programming by coincidence: knowing why the code works (R-152) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (33 cards) has debugging and
+   code review but no card on code that works for reasons nobody can state,
+   the usual state of accepted AI output.
+2. **WHAT WE ARE DOING.** Write one card (style.know-why-it-works) from The
+   Pragmatic Programmer's "Programming by Coincidence" (pdf pp. ~196–201,
+   user's library); quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-coincidence.md).
+3. **WHY.** "It runs, ship it" is how generated code gets accepted; it is not
+   known which of the section's examples and rules Claude states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   programming deliberately; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The coding brain has no card for the
+   most common failure in accepting generated code.
+
+   **Result.** Recall 7 of 7; the card centres on programming deliberately
+   and on removing calls nobody can justify. 34 cards in the coding-styles
+   brain.
+
 ### Card 159 · Coding-styles brain, function arguments: how many, flags, and commands versus queries (R-151) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (32 cards) has function size,
