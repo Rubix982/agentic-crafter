@@ -15,6 +15,36 @@
 
 ## Closed cards
 
+### Card 198 · Company brain, who owns what the AI generated (R-188) · 2026-12-05
+
+1. **WHERE WE ARE.** No card asks whether a company or its users can own
+   content a model generates; "copyright" appears only in licence and
+   upload cards.
+2. **WHAT WE ARE DOING.** Write one card (company.owning-ai-output) from
+   the US Copyright Office's report "Copyright and Artificial Intelligence,
+   Part 2: Copyrightability" (January 2025) and the D.C. Circuit's opinion
+   in Thaler v. Perlmutter (2025), fetched with plain curl; quotes checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-45.md).
+3. **WHY.** It is not known whether Claude states the Office's position on
+   prompts, expressive inputs, selection and arrangement, and modification
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (a card file, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If prompts alone do not make a user the
+   author, the card says a product's purely generated output may not be
+   protectable, and what human contribution changes that; if not, it
+   follows the report.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder promises customers they "own"
+   generated assets, or builds a moat on content nobody can own.
+
+   **Result.** The Office says prompts alone do not currently give enough
+   control, and protection covers human expression perceptible in the
+   output, creative selection and arrangement, and creative modification;
+   the card says what to design for and what not to promise. Recall 6 of 7
+   fully supported. 53 cards in the company brain.
+
+
 ### Card 197 · System-design brain, consent and opt-out for marketing email (R-187) · 2026-12-05
 
 1. **WHERE WE ARE.** mail.sender-requirements covers deliverability

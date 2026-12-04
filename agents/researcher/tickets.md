@@ -5179,3 +5179,32 @@ advice.
 
 **Closed:** 2026-12-05
 
+### R-188 · Company brain: who owns what the AI generated
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 198). Freeze recall in
+experiments/company-recall/memory-45.md (frozen-45.sha256) before reading.
+Fetch with plain curl: US Copyright Office, "Copyright and Artificial
+Intelligence, Part 2: Copyrightability" (PDF, copyright.gov), and the D.C.
+Circuit opinion in Thaler v. Perlmutter (2025). Do not work around
+refusals or TLS errors. Register TEXT keys in company_audit.py and
+company-brain/lookup.py. Confirm the card ID is unused. Add the card;
+audit; SKILL.md; BRANCHES.md; README; reinstall; commit and push, chained
+with &&. US-specific; not legal advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/core.md (company.owning-ai-output appended; sources noted in the file header); lookup.py and company_audit.py TEXT keys uscop-ai-part2-2025, thaler-2025 (batch9; PDFs in batch9/raw-ai-copyright/); verified.tsv (181 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; crafter count; skills reinstalled
+- experiments/company-recall/memory-45.md (frozen, frozen-45.sha256): 6 of 7 fully supported, 1 partly
+- agents/shared/findings.md → [R-188]
+
+**Closed:** 2026-12-05
+

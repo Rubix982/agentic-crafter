@@ -2631,3 +2631,11 @@ One card added to system-design-brain/cards/pay.md (mail.marketing-consent); evi
 - The card's story uses a free waitlist as an example of an address that does not clearly come from a sale or negotiation for a sale; that application is marked [inferred].
 Confidence: high for what the texts say; not legal advice, and EU member states' rules are not covered.
 
+## [R-188] Finding: who owns what the AI generated
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/core.md (company.owning-ai-output); 2 evidence quotes verified (181 quotes). Sources: the US Copyright Office's "Copyright and Artificial Intelligence, Part 2: Copyrightability" (29 January 2025, PDF from copyright.gov) and the D.C. Circuit's opinion in Thaler v. Perlmutter (decided 18 March 2025). Recall frozen first (experiments/company-recall/memory-45.md): 6 of 7 fully supported (the date; human authorship; prompts alone insufficient; protection for perceptible human inputs, selection and arrangement, and modification; no sui generis protection; Thaler's holding), 1 partly (the registration-disclosure rule from the Office's 2023 guidance was not checked in this report).
+- Not in recall: the court left open whether the Constitution itself requires human authorship, and did not reach Thaler's claim to be the author himself because it was waived before the agency.
+Confidence: high for what the two documents say; US only; not legal advice.
+

@@ -51,7 +51,7 @@ TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster
                                          "pg-aord-2015", "pg-pinch-2014", "a16z-charts-2026-09",
                                          "pg-fr-2013", "wsgr-q1-2026", "pg-growth-2012",
                                          "yc-faq", "irs-corporations", "irs-llc", "irs-i5472-2024", "de-annual-report", "de-franchise-methods",
-                                         "pg-ramen-2009")}
+                                         "pg-ramen-2009", "uscop-ai-part2-2025", "thaler-2025")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -88,6 +88,8 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "a16z-charts-2026-09": "https://www.a16z.news/p/charts-of-the-week-so-many-apps-so (a16z, 18 September 2026)",
        "pg-fr-2013": "https://paulgraham.com/fr.html",
        "pg-growth-2012": "https://paulgraham.com/growth.html", "pg-ramen-2009": "https://paulgraham.com/ramenprofitable.html",
+       "uscop-ai-part2-2025": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf (29 January 2025)",
+       "thaler-2025": "https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf (D.C. Cir., decided 18 March 2025)",
        "yc-faq": "https://www.ycombinator.com/faq", "irs-corporations": "https://www.irs.gov/businesses/small-businesses-self-employed/corporations",
        "irs-llc": "https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc",
        "irs-i5472-2024": "https://www.irs.gov/pub/irs-pdf/i5472.pdf (Instructions for Form 5472, Rev. December 2024)",

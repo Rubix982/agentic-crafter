@@ -103,6 +103,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company brutal facts 1 | Collins, Good to Great, ch. 4; TechCrunch, "The AI graveyard" (November 2026) |
 | company pay 1 | Pink, Drive; Kuvaas & Ding, Journal of Occupational and Organizational Psychology 98(3), 2025 (preprint) |
 | company one-on-ones 1 | Lopp, Managing Humans, ch. 6; Gallup (April 2025) |
+| company owning AI output 1 | US Copyright Office, "Copyright and Artificial Intelligence, Part 2: Copyrightability" (January 2025); Thaler v. Perlmutter (D.C. Cir. 2025) |
 | company free or paid 1 | The Lean Startup (pdf pp. 98, 163–164); Graham, "Ramen Profitable" (2009); RevenueCat on AI app retention (August 2026) |
 | company is it working 1 | The Lean Startup (measurement); Andreessen (2007); Vohra, First Round Review (Superhuman); RevenueCat (August 2026); Graham, "Startup = Growth" (2012) |
 | company foundations 1 | Zero to One, "Foundations"; IRS Form 15620 (Rev. April 2025); 26 U.S.C. § 83 |

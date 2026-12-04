@@ -13,6 +13,7 @@ Cases, fetched 2026-12-03, cited as whole articles:
 - wiki-anysphere: Wikipedia, "Cursor (company)" (formerly Anysphere), https://en.wikipedia.org/wiki/Anysphere.
 - lobster-w26: Lobster Capital, "YC's Record Breaking W26 Demo Day Recap" (28 March 2026), quoting YC's CEO Garry Tan, https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day.
 - gtm-polsia: GTMnow, interview with Ben Cera of Polsia (1 June 2026), https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia.
+- Added R-188, fetched 2026-12-05, cited as whole documents: uscop-ai-part2-2025: US Copyright Office, "Copyright and Artificial Intelligence, Part 2: Copyrightability" (29 January 2025), https://www.copyright.gov/ai/; thaler-2025: Thaler v. Perlmutter, No. 23-5233 (D.C. Cir., decided 18 March 2025), https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf.
 - skeptic-polsia: 311 Institute, "Polsia solo founder with no employees raises $30M at $250M valuation" (2026), https://www.311institute.com/polsia-solo-founder-with-no-employees-raises-30m-at-250m-valuation/.
 
 **Read every case with this in mind.** A funding round shows that investors bet on a company, not that its approach works. The cases are survivors chosen because they made news; their figures are mostly self-reported, and the "then versus now" lines are the card writer's reading of them, marked [inferred].
@@ -134,3 +135,23 @@ Cases, fetched 2026-12-03, cited as whole articles:
 - evidence:
   - "85 percent of the problems were observed after just five people" [sprint p. 202]
   - "DON'T ask multiple choice or “yes/no” questions." [sprint p. 218]
+
+### company.owning-ai-output
+- dial: treat generated output as yours to own and sell exclusively ↔ own only the human contribution in it
+- ask: If the product's value is content a model generates (images, text, code, designs), can the company or its users own it under copyright, what human contribution makes it protectable, and what do your terms promise customers about it?
+- schools:
+  - US Copyright Office, "Copyright and Artificial Intelligence, Part 2: Copyrightability" (29 January 2025): existing law is enough, without legislation; using AI to assist rather than stand in for human creativity does not affect protection; copyright protects a human author's original expression even when the work also includes AI-generated material, but not purely AI-generated material or material where a human had insufficient control over the expressive elements; this is decided case by case; with current, generally available technology, prompts alone do not give sufficient control; human authors own their expression that is perceptible in the output, and their creative selection, coordination or arrangement of material, or creative modification of it; the case for new or sui generis protection for AI-generated content has not been made.
+  - D.C. Circuit, Thaler v. Perlmutter (decided 18 March 2025): the Copyright Act of 1976 requires every eligible work to be authored in the first instance by a human being; the court did not decide whether the Constitution also requires it, and did not reach Thaler's argument that he was the author by making and using his "Creativity Machine", which he had not raised before the agency.
+- 2025–2026 evidence: both sources are from 2025 and are the current US positions found; the Office says it will keep monitoring developments and may revisit its conclusions (uscop-ai-part2-2025).
+- then vs now: [inferred] When generation is cheap, output that nobody can own is also output anyone can produce again; a product built only on generated assets has to find its defensible part elsewhere: the human selection and editing, the data, the workflow or the brand.
+- choose when:
+  - if customers will expect to own and enforce rights in what they make -> design for human contribution they can claim: their own expressive inputs that show in the output, creative selection and arrangement, and creative editing of the result (uscop-ai-part2-2025).
+  - if the product only takes a prompt and returns an output -> [inferred] do not promise users copyright in that output; the Office's view is that prompts alone do not currently provide enough control (uscop-ai-part2-2025).
+  - if AI is a tool inside work people make -> using it does not by itself remove protection for their expression (uscop-ai-part2-2025).
+- niche:
+  - The Office received more than 10,000 comments on its inquiry, about half of them on copyrightability, and most agreed that material generated wholly by AI is not copyrightable (uscop-ai-part2-2025).
+- caution: US only; the report's Section III describes other countries' approaches, not summarised here. Determinations are case by case. Not legal advice.
+- evidence:
+  - "Based on the functioning of current generally available technology, prompts do not alone provide sufficient control." [uscop-ai-part2-2025]
+  - "requires all eligible work to be authored in the first instance by a human being" [thaler-2025]
+
