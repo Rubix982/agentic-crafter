@@ -113,3 +113,31 @@ Architecture-level testing (outside-in slices, testing in isolation, misbehaving
   - "On the other hand, we did find errors in the specification." [quickcheck section "Errors Found"]
   - "In the end, I prefer the multiple asserts in Listing 9-2." [cleancode p. 130]
   - "the number of asserts in a test ought to be minimized" [cleancode p. 131]
+
+### style.dependencies-in
+- dial: reach for dependencies (create inside, globals, singletons) ↔ pass them in
+- ask: Where do this code's collaborators (database, HTTP client, clock, mailer, model client) come from: does it create them itself, fetch them from a global or singleton, or receive them from whoever builds it; and where is the one place the system is wired together?
+- schools:
+  - Clean Code (p. 154): "Software systems should separate the startup process", when objects are built and wired, from the runtime logic that uses them.
+  - Clean Code (p. 155): lazy initialisation inside a method (if the service is null, create a concrete one) hard-codes a dependency on that class and everything its constructor needs, makes tests assign a test double first, mixes construction into runtime logic, and assumes one object is right in every context.
+  - Clean Code (p. 157): Dependency Injection is Inversion of Control applied to dependencies; in "true" DI the class "takes no direct steps to resolve its dependencies; it is completely passive" and receives them through constructor arguments or setters, wired by main or a container.
+  - Growing Object-Oriented Software (p. 54): context independence: "whatever an object needs to know about the larger environment it's running in must be passed in"; the same chapter's practices include avoiding global variables and singletons (p. 50).
+  - Growing Object-Oriented Software (p. 52): an object's peers are dependencies (it cannot work without them, so it should not be possible to create it without them), notifications (listeners it informs without knowing who they are) and adjustments.
+  - Working Effectively with Legacy Code (p. 120): in Java the singleton "is one of the mechanisms people use to make global variables", and global variables make code opaque: you cannot tell what a piece of code affects by looking at what is passed in.
+- tune:
+  - more testable -> pass each dependency through the constructor; a test then supplies a fake without any framework (cleancode p. 157; goos p. 54).
+  - simpler -> wire everything by hand in main; a container is optional, and the book names main first (cleancode p. 157).
+  - changing legacy code that uses a singleton -> as a first step, add a static setter or a reset method for tests, then move toward passing the dependency in (welc pp. 120–122).
+  - with AI-generated code -> [inferred] generated code often creates clients and database connections inside functions or at module import; move their creation to the entry point and pass them in, which also makes the effects visible (see style.effects-at-the-edges).
+- choose when:
+  - if an object cannot work without a collaborator -> require it in the constructor, so the object cannot exist without it (goos p. 52).
+  - if the object only informs others of what happened -> use notifications (listeners), not dependencies (goos p. 52).
+  - if code reads a global or singleton -> treat it as a hidden parameter, and make it visible by passing it in (welc p. 120).
+  - if a function is pure computation with no collaborators -> nothing to inject; do not add indirection for its own sake (see style.layers). [inferred]
+- niche:
+  - Clean Code: "One occurrence of LAZY-INITIALIZATION isn't a serious problem", but such idioms scatter the setup strategy across the application (cleancode p. 155).
+  - Feathers's quick fix for singletons in tests is a resetForTesting() method called in setUp and tearDown (welc p. 122).
+- evidence:
+  - "The class takes no direct steps to resolve its dependencies; it is completely passive." [cleancode p. 157]
+  - "whatever an object needs to know about the larger environment it’s running in must be passed in" [goos p. 54]
+  - "the singleton pattern is one of the mechanisms people use to make global variables" [welc p. 120]

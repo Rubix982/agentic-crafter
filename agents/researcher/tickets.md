@@ -2643,3 +2643,30 @@ asserted); BRANCHES.md; README; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-096]
 
 **Closed:** 2026-12-04
+
+### R-097 · Coding-styles brain: pass dependencies in or reach for them
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 105). After freezing recall, read Clean Code
+ch. 11 pp. 154–157 (key cleancode), GOOS on context independence and
+object peer stereotypes (key goos) and WELC on singletons and global
+dependencies (key welc). Append one card (style.dependencies-in) to
+coding-styles-brain/cards/testing.md; audit; SKILL.md (asserted description
+edit within 1,400); BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.dependencies-in appended); verified.tsv (76 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-di.md (frozen, frozen-di.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-097]
+
+**Closed:** 2026-12-04

@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 105 · Coding-styles brain, pass dependencies in or reach for them (R-097) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (23 cards) has effects at the
+   edges and mocks, but not how an object gets the things it uses: created
+   inside, fetched from a global or singleton, or passed in.
+2. **WHAT WE ARE DOING.** Write one card from Clean Code ch. 11 "Systems",
+   Growing Object-Oriented Software and Working Effectively with Legacy Code
+   (user's library), quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-di.md).
+3. **WHY.** Generated code creates clients and connections inside functions
+   or reaches for module-level singletons; it is not known which of the
+   books' rules Claude attributes correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md or core.md,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** "Make this testable" requests get
+   frameworks instead of the simpler move the books describe.
+
+   **Result.** Recall 6 of 6; the card centres on tuning (constructor
+   injection, wiring in main, singletons as hidden globals). 24 cards in the
+   coding-styles brain.
+
 ### Card 104 · Make room in the company brain's description (E-039) · 2026-12-04
 
 1. **WHERE WE ARE.** The company description is at 1,371 of 1,400

@@ -74,3 +74,6 @@ style.examples-or-properties	quickcheck	section "Monitoring test data"	in the ar
 style.examples-or-properties	quickcheck	section "Errors Found"	in the article	2026-12-04
 style.examples-or-properties	cleancode	p. 130	on page	2026-12-04
 style.examples-or-properties	cleancode	p. 131	on page	2026-12-04
+style.dependencies-in	cleancode	p. 157	on page	2026-12-04
+style.dependencies-in	goos	p. 54	on page	2026-12-04
+style.dependencies-in	welc	p. 120	on page	2026-12-04

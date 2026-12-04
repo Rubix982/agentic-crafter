@@ -1743,3 +1743,13 @@ One card appended to company-brain/cards/money-and-people.md; 2 of 2 evidence qu
 - Cracking the Coding Interview, 6th ed. (PDF pages): assessment criteria and gut-feel scoring (p. 16); "False negatives are acceptable", false positives are the concern (p. 17); the author's verdict that it is often done badly, not right for every company, and does not measure work ethic (p. 18).
 - Pichai, Lex Fridman Podcast #471 (5 June 2025): at least one in-person round "to make sure the fundamentals are there", and using the tools to generate better code is "an asset".
 Confidence: high for quotes; one CEO's statement is not evidence of an industry-wide shift.
+
+## [R-097] Finding: pass dependencies in or reach for them
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quotes verified (coding verified.tsv, 76 quotes). Recall frozen first (experiments/coding-recall/memory-di.md): 6 of 6 supported.
+- Clean Code ch. 11 (printed pages): separate startup from runtime (p. 154); lazy initialisation hard-codes dependencies and scatters setup (p. 155); true DI is passive, wired by main or a container (p. 157).
+- GOOS: avoid global variables and singletons (p. 50); dependencies, notifications, adjustments (p. 52); context independence, what an object needs must be passed in (p. 54).
+- WELC: the singleton as Java's way to make globals; opacity (p. 120); resetForTesting and Introduce Static Setter (p. 122).
+Confidence: high.
