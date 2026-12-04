@@ -167,6 +167,11 @@ WEB = {
     "stories-patton": ("stories-patton.txt", None),  # Jeff Patton, "The New User Story Backlog is a Map" (8 October 2008) (R-114)
     "stories-wake": ("stories-wake.txt", None),  # Bill Wake, "INVEST in Good Stories, and SMART Tasks" (17 August 2003) (R-114)
     "stories-lawrence": ("stories-lawrence.txt", None),  # Humanizing Work (Lawrence, Green), "Guide to Splitting User Stories" (R-114)
+    "net-cisa-aa23-278a": ("net-cisa-aa23-278a.txt", None),  # NSA and CISA, Top Ten Cybersecurity Misconfigurations, AA23-278A (5 October 2023) (R-115)
+    "net-aws-vpc-practices": ("net-aws-vpc-practices.txt", None),  # AWS VPC User Guide, Security best practices for your VPC (R-115)
+    "net-aws-private-nat": ("net-aws-private-nat.txt", None),  # AWS VPC User Guide, Example: VPC with servers in private subnets and NAT (R-115)
+    "net-aws-rds-scenarios": ("net-aws-rds-scenarios.txt", None),  # AWS RDS User Guide, Scenarios for accessing a DB instance in a VPC (R-115)
+    "net-aws-rds-vpc": ("net-aws-rds-vpc.txt", None),  # AWS RDS User Guide, Working with a DB instance in a VPC (R-115)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

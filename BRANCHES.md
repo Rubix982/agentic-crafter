@@ -18,7 +18,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | System design | infrastructure for a small team: remote state; refactor without destroy; small images; health checks (4 cards) | built (R-048) | Terraform in Action, Docker Deep Dive, Load Balancing with HAProxy |
 | System design | infrastructure, part 2: liveness vs readiness; requests and limits; CI pinning and least privilege (3 cards) | built (R-050) | Kubernetes: Up and Running 2nd ed.; GitHub Docs, secure use of Actions (free) |
 | System design | networking for app builders: round trips; DNS caching; traffic intensity (3 cards) | built (R-052) | Kurose & Ross, Computer Networking 7th ed. |
-| System design | networking, part 2: VPC layout, TLS, CDNs | proposed | AWS VPC, NGINX books |
+| System design | networking, part 2: VPC layout (built, R-115), TLS (built, tls.md), CDNs (sdi.cdn-cost, http.md) | built | NSA/CISA AA23-278A; AWS docs (free) |
 | Security & trust | privileged-account 2FA (1 card) | built (R-054) | Practical Cloud Security (local 90-page excerpt) |
 | System design | rate limiting at the edge | proposed | needs a source: the two local NGINX books only name the module |
 | System design | requirements: acceptance criteria first (1 card) | built (R-055) | Podeswa (partial local copy) |

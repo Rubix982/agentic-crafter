@@ -17,6 +17,33 @@
 
 ## Closed cards
 
+### Card 123 · System-design brain, what the internet can reach: network layout and exposed databases (R-115) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (410 cards) has no card on network exposure:
+   private subnets, security groups, databases without public addresses.
+   The local Practical Cloud Security copy is a 91-page excerpt without its
+   network chapter ("subnet" on 2 pages).
+2. **WHAT WE ARE DOING.** Write one card from the NSA/CISA joint advisory
+   AA23-278A, "Top Ten Cybersecurity Misconfigurations" (2023), and AWS's
+   documentation on VPC security and database public access, fetched with
+   plain curl after this card; quotes checked by audit.py. Recall frozen
+   first (experiments/infra-recall/memory-6.md).
+3. **WHY.** Generated infrastructure often gives databases public addresses
+   or opens ports to 0.0.0.0/0 for convenience; it is not known which of
+   these sources' rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md (networking part 2 row);
+   README.
+5. **CONCLUSION IF WE DO IT.** If the sources are served and recall is at
+   least 90%, the card centres on the default layout; if lower, it corrects
+   the rules; if the sites refuse, the row stays proposed with the reason.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs made with the brain say nothing
+   when the database is one setting away from the public internet.
+
+   **Result.** Recall 6 of 8 fully supported (one partly, one not in the
+   sources, none contradicted), below 90%, so the card keeps to the
+   supported points and leaves the two unsourced ones out. 411 in the brain.
+
 ### Card 122 · System-design brain, story maps and splitting work into thin slices (R-114) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (408 cards) has one requirements card

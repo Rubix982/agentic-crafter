@@ -1913,3 +1913,13 @@ Two cards appended to system-design-brain/cards/req.md (stories.map-the-first-re
 - Podeswa's local chapters mention story maps only in overview (pdf pp. 87, 110), confirming the earlier note that the detail is in chapters not in the local copy.
 Confidence: high.
 
+## [R-115] Finding: what the internet can reach (network layout, exposed databases)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote found in the saved copy (verified.tsv, 411 rows). Recall frozen first (experiments/infra-recall/memory-6.md): 6 of 8 fully supported, 1 partly (NA2: security groups naming other groups and network ACLs at subnet level are supported; "stateful versus stateless" is not in the fetched pages), 1 not in the sources (NA3: SSH or RDP open to 0.0.0.0/0, Session Manager). Below the 90% line, so the card uses only the supported points; nothing in recall was contradicted.
+- NSA/CISA AA23-278A (5 October 2023): the ten misconfigurations; lack of segmentation enables lateral movement; separate VPCs for essential cloud systems; secure-by-design asks of software makers (no shared default passwords, MFA by default, audit logs free). Story: "air gapped" OT networks reached through forgotten or accidental connections.
+- AWS: production example with servers in private subnets behind a load balancer and NAT; RDS public access off means a private address only, and even when on, the security group decides; app-to-database rules that name the app's security group; flow logs and Network Access Analyzer.
+- The local Practical Cloud Security copy (91-page excerpt) lacks its network chapter. The media.defense.gov PDF of the advisory refused plain curl (403); the cisa.gov HTML was used instead.
+Confidence: high.
+

@@ -7,6 +7,7 @@ Sources, from the user's library:
 - doc cron-k8s-cronjob: Kubernetes documentation, "CronJob" (concept page), and doc cron-gha-schedule: GitHub Docs, "Events that trigger workflows" (schedule), both fetched 2026-12-04, cited as whole documents (added R-074).
 - doc twelve-factor: The Twelve-Factor App (12factor.net), factors III Config, IV Backing services, IX Disposability, X Dev/prod parity, XI Logs, fetched 2026-12-04, cited by "## " section (added R-099).
 - doc docker-owasp: OWASP Docker Security Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-107).
+- doc net-cisa-aa23-278a: NSA and CISA joint advisory AA23-278A, "NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations" (5 October 2023; the media.defense.gov PDF refused plain curl with 403, so the cisa.gov HTML is used); doc net-aws-vpc-practices, net-aws-private-nat: AWS VPC User Guide pages; doc net-aws-rds-scenarios, net-aws-rds-vpc: AWS RDS User Guide pages; fetched 2026-12-04 (added R-115).
 
 The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts as font-shifted text that cannot be quote-checked, so it is not used. Secrets handling is in websec.secrets-out-of-code; timeouts in general are in the releaseit.* cards; rollbacks in bl.* cards.
 
@@ -171,3 +172,21 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: The sheet's firewall trap: an operator adds a UFW rule to deny a port, publishes a container on that port, and the service is still reachable from the internet because Docker's rules are applied before the deny (docker-owasp, "Rules").
 - source: OWASP Docker Security Cheat Sheet, section "Rules" [doc docker-owasp]
 - evidence: "Giving someone access to it is equivalent to giving unrestricted root access to your host."
+
+### net.what-the-internet-can-reach
+- phase: security
+- ask: Which parts of the system can be reached from the internet (only the load balancer or the platform's front door, or also app servers, the database, admin panels and caches), and if one part is taken over, what else can it reach?
+- drives: Public and private subnets; where the database lives and whether it has a public address; database rules that name the app servers' security group rather than address ranges; outbound access through NAT; production separated from staging, CI and office machines; default credentials and settings changed before deploy; flow logs and an access analyser to find unintended paths.
+- branches:
+  - if servers run on a cloud network you control -> put the app servers in private subnets that receive requests only through a load balancer in the public subnets, with outbound internet through a NAT gateway; this is AWS's own production example (net-aws-private-nat).
+  - if the database has a public access setting -> leave it off, so the instance has only a private address inside the network; when it is on, the endpoint resolves to a public address from outside and only the security group's rules stand between it and the internet (net-aws-rds-vpc).
+  - if the app must reach the database -> allow the app servers' security group as the source on the database port, rather than an address range (net-aws-rds-scenarios).
+  - if production shares a network with staging, CI or office machines -> segment it: NSA and CISA list lack of network segmentation among the ten most common misconfigurations they find, because a foothold anywhere lets an attacker move laterally; one of their mitigations is separate VPCs for essential cloud systems (net-cisa-aa23-278a).
+  - if a component ships with default credentials or settings (admin consoles, databases, dashboards) -> change them before deployment; default configurations come first on the list (net-cisa-aa23-278a).
+  - if customers deploy your software themselves -> the advisory asks software makers to carry the burden: no shared default passwords (make administrators set a strong one at installation), MFA on by default for privileged users, audit logs at no extra charge (net-cisa-aa23-278a).
+  - if you want to know what is actually reachable -> flow logs show the traffic, and a tool such as AWS Network Access Analyzer finds unintended access paths (net-aws-vpc-practices).
+  - if you run on a managed platform or a hosted database -> [inferred] the provider owns most of the network; what stays yours is the database's network setting, its address allow-list and its credentials.
+- skip when: [inferred] A local prototype with no real data; never once production data exists.
+- story: NSA and CISA assessment teams have often got into operational technology networks that organisations had assured them were fully air gapped, through special-purpose, forgotten or even accidental connections (net-cisa-aa23-278a).
+- source: NSA and CISA, "NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations", advisory AA23-278A (5 October 2023) [doc net-cisa-aa23-278a]
+- evidence: "Insufficient network segmentation allows an actor who has compromised a resource on the network to move laterally across a variety of systems uncontested."

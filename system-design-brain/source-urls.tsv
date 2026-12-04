@@ -156,3 +156,8 @@ asvs-v4	https://github.com/OWASP/ASVS/blob/master/5.0/en/0x05-For-Users-Of-4.0.m
 stories-patton	https://jpattonassociates.com/the-new-backlog/
 stories-wake	https://xp123.com/invest-in-good-stories-and-smart-tasks/
 stories-lawrence	https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/
+net-cisa-aa23-278a	https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a
+net-aws-vpc-practices	https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html
+net-aws-private-nat	https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-private-subnets-nat.html
+net-aws-rds-scenarios	https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Scenarios.html
+net-aws-rds-vpc	https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html

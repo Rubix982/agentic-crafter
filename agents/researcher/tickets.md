@@ -3133,3 +3133,32 @@ with &&. If the sources are too thin, close with that finding instead.
 
 **Closed:** 2026-12-04
 
+### R-115 · System-design brain: what the internet can reach (network layout, exposed databases)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 123). Freeze recall in
+experiments/infra-recall/memory-6.md (sha256 appended to frozen.sha256)
+before fetching. Fetch with plain curl (no workarounds if refused): NSA/CISA
+advisory AA23-278A (PDF or HTML); AWS VPC User Guide "Security best
+practices for your VPC"; AWS RDS guidance on public accessibility / a DB
+instance in a VPC. Save texts to system-design-brain/sources/ (gitignored),
+WEB keys net-*, source-urls.tsv rows. Append one card (net.what-the-internet-can-reach)
+to cards/infra.md; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (net.what-the-internet-can-reach appended; sources in the file header); lookup.py WEB keys net-cisa-aa23-278a, net-aws-vpc-practices, net-aws-private-nat, net-aws-rds-scenarios, net-aws-rds-vpc; source-urls.tsv rows; sources/ (gitignored); verified.tsv (411 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/infra-recall/memory-6.md (frozen, frozen.sha256): 6 of 8 fully supported, 1 partly, 1 not in the sources
+- agents/shared/findings.md → [R-115]
+
+**Closed:** 2026-12-04
+
