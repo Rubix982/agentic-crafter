@@ -51,6 +51,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Issuing API keys | format, checksum, scanning, scope (1 card, in websec.md) | built (R-083) | GitHub blog and docs; OWASP API Security 2023 (free) |
 | SMS pumping | abuse of send-a-code forms (1 card, in websec.md) | built (R-084) | Twilio docs (vendor, free) |
 | Serving user files | separate domain, headers, expiring links (1 card, in websec.md) | built (R-086) | Google security blog 2012; MDN; AWS docs (free) |
+| CORS | allow-list, credentials, no reflected origin (1 card, in websec.md) | built (R-100) | MDN; OWASP HTML5 cheat sheet (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |

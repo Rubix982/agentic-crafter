@@ -9,6 +9,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc apikeys-github-format: GitHub blog, "Behind GitHub's new authentication token formats" (5 April 2021, updated 10 May 2023); doc apikeys-github-partner: GitHub Docs, "Secret scanning partner program"; doc apikeys-owasp-api2: OWASP API Security Top 10 2023, "API2:2023 Broken Authentication" (markdown); fetched 2026-12-04 (added R-083).
 - doc sms-twilio-preventing-fraud: Twilio Verify documentation, "Preventing toll fraud"; doc sms-twilio-pumping-glossary: Twilio glossary, "What is SMS pumping fraud?"; fetched 2026-12-04; a vendor's guidance, cited because it is the most specific public account (added R-084).
 - doc serving-google-content-hosting: Google Online Security Blog, "Content hosting for the modern web" (Michal Zalewski, 29 August 2012; post body extracted from the page's HTML); doc serving-mdn-nosniff, serving-mdn-disposition: MDN header references; doc serving-aws-presigned: AWS S3 User Guide, "Sharing objects with presigned URLs"; fetched 2026-12-04 (added R-086).
+- doc cors-mdn: MDN, "Cross-Origin Resource Sharing (CORS)"; doc cors-owasp-html5: OWASP HTML5 Security Cheat Sheet, CORS subsection under "Communication APIs" (markdown); fetched 2026-12-04 (added R-100).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -189,3 +190,19 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: Google's account: by the mid-2000s attackers could get browsers to treat harmless-looking images or text documents as HTML, Java or Flash, and for every content-sniffing problem fixed, researchers found another, which is why Google stopped relying on browsers and moved such content to sandbox domains (serving-google-content-hosting).
 - source: Google Online Security Blog, "Content hosting for the modern web" (2012) [doc serving-google-content-hosting]
 - evidence: "we reacted to this raft of content hosting problems by placing some of the high-risk content in separate, isolated web origins"
+
+### websec.cors-allow-list
+- phase: security
+- ask: Which other websites may read your API's responses from a user's browser, with or without the user's cookies; and is that an explicit list, or whatever origin happens to ask?
+- drives: The Access-Control-Allow-Origin policy per route; whether credentialed (cookie) requests are allowed cross-origin; which routes need CORS at all; server-side authorisation and CSRF protection that do not rely on CORS.
+- branches:
+  - if a "CORS error" blocks development -> allow the specific origin that needs access, on the routes that need it; do not use the wildcard or "blindly return the Origin header content without any checks" (cors-owasp-html5, "Communication APIs").
+  - if responses are sent with Access-Control-Allow-Origin: * -> make sure they contain nothing sensitive, and use the header only on the URLs that must be reachable cross-domain, not across the whole domain (cors-owasp-html5, "Communication APIs").
+  - if the request carries cookies -> the browser rejects the response unless the server sends Access-Control-Allow-Credentials: true and names the origin; the wildcard is not allowed for credentialed requests (cors-mdn).
+  - if requests are "simple" (form-like GET or POST) -> browsers send them without a preflight, so the server must already protect against cross-site request forgery; CORS governs who can read the response, not whether the request arrives (cors-mdn; cors-owasp-html5, "Communication APIs").
+  - in every case -> do not rely only on the Origin header for access control; it can be spoofed outside a browser; authorise each request on the server (cors-owasp-html5, "Communication APIs"; websec.authorize-every-request).
+  - if the allowed origin varies by request -> [inferred] send Vary: Origin so caches do not hand one origin's response to another (MDN's examples include it; see http.personal-responses-not-shared).
+- skip when: [inferred] The API is only called from its own origin, or only server to server.
+- story: MDN's explanation of why simple requests skip the preflight: HTML forms could already submit them to any origin before fetch existed, so servers were assumed to protect against CSRF already (cors-mdn).
+- source: OWASP HTML5 Security Cheat Sheet, section "Communication APIs" (Cross Origin Resource Sharing) [doc cors-owasp-html5]
+- evidence: "do not use `*` wildcard nor blindly return the `Origin` header content without any checks"

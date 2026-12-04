@@ -146,6 +146,8 @@ WEB = {
     "search-pg-pgtrgm": ("search-pg-pgtrgm.txt", None),  # PostgreSQL docs, pgtrgm (R-082)
     "agents-metr-reward-hacking": ("agents-metr-reward-hacking.txt", None),  # METR, Recent Frontier Models Are Reward Hacking (5 Jun 2025) (R-095)
     "twelve-factor": ("twelve-factor.txt", None),  # The Twelve-Factor App, config/backing services/parity/disposability/logs (R-099)
+    "cors-mdn": ("cors-mdn.txt", None),  # MDN, Cross-Origin Resource Sharing (CORS) guide (R-100)
+    "cors-owasp-html5": ("cors-owasp-html5.txt", None),  # OWASP HTML5 Security Cheat Sheet (markdown)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

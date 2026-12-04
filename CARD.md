@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 108 · System-design brain, CORS: which other sites may call your API from a browser (R-100) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (396 cards) has no card on cross-origin
+   resource sharing, which decides whether another website's scripts can
+   read your API's responses with your users' cookies.
+2. **WHAT WE ARE DOING.** Write one card from MDN's CORS guide and OWASP's
+   HTML5 Security Cheat Sheet (CORS section), fetched after this card, quotes
+   checked by audit.py. Recall frozen first (experiments/security-recall/
+   memory-4.md).
+3. **WHY.** "Fix the CORS error" is a common prompt, and the quick fixes
+   (allow every origin, echo the Origin header) open the API to any site; it
+   is not known which rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the allow-list decision; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain says nothing when a model
+   "fixes" CORS by allowing everything.
+
+   **Result.** Recall 4 of 5 supported, 1 partly; the card centres on the
+   allow-list decision, credentials, and CORS not being access control. 397
+   in the brain.
+
 ### Card 107 · System-design brain, dev/prod parity and disposable processes (Twelve-Factor App) (R-099) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (395 cards) has secrets out of code and

@@ -1776,3 +1776,12 @@ One card appended to system-design-brain/cards/infra.md; evidence quote found in
 - Disposability: graceful SIGTERM for web and worker processes; reentrant (transactional or idempotent) jobs; robust against sudden death via queues that return jobs.
 - Logs as unbuffered event streams to stdout.
 Confidence: high.
+
+## [R-100] Finding: CORS (which other sites may call your API from a browser)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 397 rows). Recall frozen first (experiments/security-recall/memory-4.md): 4 of 5 supported, 1 partly.
+- OWASP HTML5 cheat sheet: allow only selected trusted domains; no `*` and no blindly reflected Origin; `*` only for non-sensitive URLs; CORS does not replace CSRF prevention; do not rely only on the Origin header.
+- MDN: credentialed requests need Access-Control-Allow-Credentials: true and a named origin, never the wildcard; simple requests skip the preflight because forms could already send them; preflight with OPTIONS otherwise.
+Confidence: high.

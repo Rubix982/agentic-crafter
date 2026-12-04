@@ -159,3 +159,4 @@
 - [R-097] Coding-styles brain: pass dependencies in or reach for them (Clean Code, GOOS, WELC); 24 cards — findings [R-097]
 - [R-098] Coding-styles brain: code review (Google Engineering Practices); 25 cards — findings [R-098]
 - [R-099] System-design brain: dev/prod parity and disposable processes (Twelve-Factor App); 396 cards — findings [R-099]
+- [R-100] System-design brain: CORS allow-list (MDN; OWASP HTML5 cheat sheet); 397 cards — findings [R-100]

@@ -2726,3 +2726,29 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-099]
 
 **Closed:** 2026-12-04
+
+### R-100 · System-design brain: CORS (which other sites may call your API from a browser)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 108). Fetch MDN's "Cross-Origin Resource Sharing
+(CORS)" guide and OWASP's HTML5 Security Cheat Sheet (markdown, OWASP
+CheatSheetSeries) into agents/researcher/findings/web-sources/cors/, parsed
+with `python3 -I`. Append one card (websec.cors-allow-list) to
+system-design-brain/cards/websec.md; WEB entries; URL rows; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.cors-allow-list, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (397, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-4.md (frozen, hash in frozen.sha256): 4 supported, 1 partly (CO4: Vary: Origin appears in MDN's examples, not as a stated rule; the card marks it [inferred])
+- agents/shared/findings.md → [R-100]
+
+**Closed:** 2026-12-04

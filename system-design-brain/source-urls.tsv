@@ -135,3 +135,5 @@ children-uk-osa-s12	https://www.legislation.gov.uk/ukpga/2023/50/section/12
 children-uk-osa-sch13	https://www.legislation.gov.uk/ukpga/2023/50/schedule/13
 agents-metr-reward-hacking	https://metr.org/blog/2025-06-05-recent-reward-hacking/
 twelve-factor	https://12factor.net/ (pages config, backing-services, dev-prod-parity, disposability, logs)
+cors-mdn	https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+cors-owasp-html5	https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
