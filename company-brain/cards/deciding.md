@@ -2,6 +2,7 @@
 
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, cited by PDF page, from the user's library: tfs: Daniel Kahneman, *Thinking, Fast and Slow* (2011); tis: Donella H. Meadows, *Thinking in Systems: A Primer* (2008); gmm: Shane Parrish (Farnam Street), *The Great Mental Models*, vol. 1 (2018).
+- g2g: Jim Collins, *Good to Great* (2001), chapter 4 "Confront the Brutal Facts (Yet Never Lose Faith)", from the user's library; the PDF shows no printed page numbers, cited by PDF page (added R-088). tc-ai-graveyard as in focus-and-money.md.
 - Evidence, fetched 2026-12-04, cited as whole documents:
   - metr-2025: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025), a randomised controlled trial, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/.
   - metr-2026: METR, update on the productivity impact of late-2025 AI tools (24 February 2026), https://metr.org/blog/2026-02-24-uplift-update/.
@@ -145,3 +146,28 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
   - "An estimate is not a number. An estimate is a distribution." [coder p. 138]
   - "Agreeing to try is agreeing to succeed." [coder p. 141]
   - "Professionals draw a clear distinction between estimates and commitments." [coder p. 141]
+
+### decide.hear-the-brutal-facts
+- dial: keep faith in the plan ↔ confront the brutal facts (and keep faith anyway)
+- ask: How does bad news reach you: do customers, data, co-founders and your AI tools have a way to tell you what is going wrong, and when they do, do you act on it or explain it away?
+- schools:
+  - Good to Great (pdf pp. 81–82): A&P and Kroger both knew in the 1960s that customers wanted superstores. A&P opened an experimental store, The Golden Key, "didn't like the answers that it gave, so they closed it", and then lurched between price wars and new CEOs; Kroger concluded its old stores would go extinct and rebuilt its whole system around the new model.
+  - Good to Great (pdf p. 86): strong, charismatic leaders can become the de facto reality of a company, so people worry more about the leader's reaction than about the facts.
+  - Good to Great (pdf pp. 88–94): four practices for a climate where the truth is heard: lead with questions, not answers; engage in dialogue and debate, not coercion; conduct autopsies without blame; build red flag mechanisms that turn information into information that cannot be ignored.
+  - Good to Great (pdf pp. 100–101): the Stockdale Paradox. Admiral Jim Stockdale, a prisoner of war for eight years, said the prisoners who did not make it out were the optimists who expected release by Christmas, then Easter; keep faith that you will prevail in the end, and confront the most brutal facts of your current reality.
+- 2025–2026 evidence:
+  - TechCrunch's running list of AI shutdowns (November 2026): Relay, a five-year-old AI workflow tool, shut down in August 2026 as OpenAI, Google and other platforms built similar automation into their own tools; the assistant Ollie's co-founder wrote, "We got close, but ultimately couldn't keep up"; and the article cites S&P Global Market Intelligence for about 42% of AI initiatives being abandoned by the companies that start them (tc-ai-graveyard).
+- then vs now: [inferred] In Collins's cases the brutal fact took years to arrive (superstores, deregulation). In 2026 it can arrive in one platform announcement, and a solo founder's main daily conversation partner may be an AI assistant inclined to agree; the red flag mechanism has to be built on purpose, for example a weekly look at the numbers that would show the product is failing, and asking the AI tools for the case against the plan.
+- choose when:
+  - if an experiment gives an answer you dislike -> act on it rather than closing the experiment (g2g p. 82).
+  - if people around you rarely bring bad news -> lead with questions, and give them a red flag they can raise at any time (g2g pp. 88, 94).
+  - if a project failed -> hold an autopsy without blame and write down what you would do differently (g2g p. 92).
+  - if the facts are grim -> separate faith in the end from expectations about dates; "We're not getting out by Christmas; deal with it" (g2g p. 100).
+- niche:
+  - Collins found companies rarely fail for lack of information; Bethlehem Steel knew about the mini-mills for years (g2g p. 93).
+  - His own red flag: a student used hers to tell him his questioning style was stifling the class (g2g p. 94).
+- caution: Good to Great is a retrospective study of companies chosen for their results, and some of its "great" companies later declined; the shutdown list is a journalist's selection, not a sample.
+- evidence:
+  - "They didn’t like the answers that it gave, so they closed it." [g2g p. 82]
+  - "The optimists." [g2g p. 100]
+  - "We got close, but ultimately couldn’t keep up" [tc-ai-graveyard]

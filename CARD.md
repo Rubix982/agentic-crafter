@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 94 · Company brain, hearing the brutal facts (Good to Great) (R-088) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (19 cards) has when to pivot
+   (company.pivot-or-persevere) but nothing on how a founder makes sure bad
+   news reaches them in time to decide.
+2. **WHAT WE ARE DOING.** Write one card from Good to Great's chapter
+   "Confront the Brutal Facts (Yet Never Lose Faith)" (user's library), set
+   against the 2026 shutdowns already saved (tc-ai-graveyard), quotes checked
+   by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-10.md).
+3. **WHY.** Solo founders working with agreeable AI tools may hear fewer
+   unwelcome facts; it is not known which of Collins's specific practices
+   Claude recalls correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, lookup.py,
+   company_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the practices; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** The decide branch covers estimating and
+   judging but not keeping the channel for bad news open.
+
+   **Result.** Recall 5 of 5; the card centres on the four practices and the
+   Stockdale Paradox, set against 2026 shutdowns where platforms absorbed the
+   product. 20 cards in the company brain.
+
 ### Card 93 · Coding-styles brain, inheritance or composition (R-087) · 2026-12-04
 
 Opened after the sources were read (process lapse, recorded on R-087); no

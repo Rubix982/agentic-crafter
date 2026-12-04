@@ -1649,3 +1649,12 @@ One card appended to coding-styles-brain/cards/core.md; 3 of 3 evidence quotes v
 - Refactoring: Replace Inheritance with Delegation when a subclass uses only part of the superclass interface or inherits unsuitable data (pp. 287–288; forwarding methods "boring to write but too simple to go wrong"); Replace Delegation with Inheritance when every method is forwarded, but never if only part of the interface is used or the delegate is shared mutable state (p. 290); Refused Bequest usually too faint to clean (p. 71).
 - Effective Go: no subclassing; embedding borrows implementation, with the inner value as receiver.
 Confidence: high for what the sources say.
+
+## [R-088] Finding: hearing the brutal facts (Good to Great)
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/deciding.md; 3 of 3 evidence quotes verified (company verified.tsv, 88 quotes). Recall frozen first (experiments/company-recall/memory-10.md): 5 of 5 supported.
+- Good to Great ch. 4 (PDF pages): A&P closed The Golden Key because it "didn't like the answers" (p. 82) while Kroger rebuilt around superstores; charismatic leaders become the de facto reality (p. 86); four practices: questions, dialogue and debate, autopsies without blame, red flag mechanisms (pp. 88–94), "turning information into information that cannot be ignored"; companies rarely fail for lack of information (p. 93); Stockdale: "The optimists" (p. 100).
+- TechCrunch AI graveyard (November 2026): Relay shut down in August 2026 as platforms built similar automation; Ollie's co-founder: "We got close, but ultimately couldn't keep up"; S&P Global figure of about 42% of AI initiatives abandoned.
+Confidence: high for quotes; Good to Great's method (retrospective selection) is noted on the card.

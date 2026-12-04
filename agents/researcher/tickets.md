@@ -2393,3 +2393,31 @@ measurement. Recorded rather than back-dated (as with R-050 and R-056).
 - agents/shared/findings.md → [R-087]
 
 **Closed:** 2026-12-04
+
+### R-088 · Company brain: hearing the brutal facts (Good to Great)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 94). Read Good to Great's chapter 4 "Confront the
+Brutal Facts (Yet Never Lose Faith)" (Philosoph folder; new key g2g, check
+the PDF-to-printed page offset) after freezing recall. Reuse tc-ai-graveyard
+(batch4) for 2026 cases. Append one card (decide.hear-the-brutal-facts) to
+company-brain/cards/deciding.md; register g2g in company-brain/lookup.py and
+company_audit.py; audit; SKILL.md (asserted description edit within 1,400);
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.hear-the-brutal-facts appended; g2g added to sources); g2g key (PDF pages, offset 0) in company-brain/lookup.py and company_audit.py; verified.tsv (88 quotes); SKILL.md description (asserted, within 1,400; two phrases shortened to fit); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-10.md (frozen, hash in frozen.sha256): 5 of 5 supported
+- the excluded company named in the same TechCrunch paragraph is not quoted or mentioned
+- agents/shared/findings.md → [R-088]
+
+**Closed:** 2026-12-04

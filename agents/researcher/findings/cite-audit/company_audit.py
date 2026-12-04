@@ -24,7 +24,8 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "ship": (BOOKS / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0),
        "ci": (BOOKS / "Entrepreunership/Cracked It! How To Solve Big Problems And Sell Solutions Like Top Strategy Consultants - Bernard Garrette, Corey Philips, Olivier Sibony.pdf", 17),
        "coder": (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
-       "carnegie": (BOOKS / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0)}
+       "carnegie": (BOOKS / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
+       "g2g": (BOOKS / "Philosoph/Good To Great, Jim Collins.pdf", 0)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
                                "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
                                "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",

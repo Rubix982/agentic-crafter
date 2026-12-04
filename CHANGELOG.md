@@ -145,3 +145,4 @@
 - [R-085] System-design brain: text for many languages (UTF-8, personal names, CLDR plurals); 390 cards — findings [R-085]
 - [R-086] System-design brain: serving user-uploaded files safely (separate origin, headers, expiring links); 391 cards — findings [R-086]
 - [R-087] Coding-styles brain: inheritance or composition (Refactoring, Effective Go); process lapse recorded; 22 cards — findings [R-087]
+- [R-088] Company brain: hearing the brutal facts (Good to Great, 2026 AI shutdowns); 20 cards — findings [R-088]
