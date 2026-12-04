@@ -17,6 +17,27 @@
 
 ## Closed cards
 
+### Card 115 · System-design brain, running containers with least privilege (R-107) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (403 cards) has small images (dd.small-images)
+   and Kubernetes probes and limits, but not how a container should run:
+   as which user, with which capabilities, and with what access to the host.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Docker Security Cheat
+   Sheet (fetched after this card), quotes checked by audit.py. Recall frozen
+   first (experiments/infra-recall/memory-5.md).
+3. **WHY.** Generated Dockerfiles and compose files run as root and mount the
+   Docker socket for convenience; it is not known which of the sheet's rules
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the runtime settings; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** One compromised container can become
+   control of the host.
+
+   **Result.** Recall 6 of 6, plus one rule recall did not list (Docker's
+   port publishing bypasses UFW). One card; 404 in the brain.
+
 ### Card 114 · System-design brain, error responses that leak internals (R-106) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (402 cards) has the shape of API errors

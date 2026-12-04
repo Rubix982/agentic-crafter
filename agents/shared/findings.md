@@ -1834,3 +1834,11 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 403 rows). Recall frozen first (experiments/security-recall/memory-10.md): 2 supported, 2 partly.
 - OWASP: errors can disclose stack, versions, paths and SQL (Struts2/Tomcat and PHP examples); a global error handler returns a generic response and logs details server-side; 5xx only for unfulfillable requests, no implementation details; RFC 7807/9457 problem details.
 Confidence: high for what the sheet states.
+
+## [R-107] Finding: running containers with least privilege
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote found in the cited section (verified.tsv, 404 rows). Recall frozen first (experiments/infra-recall/memory-5.md): 6 of 6 supported.
+- OWASP Docker rules: patch host and Docker; never expose the daemon socket (read-only mount does not help) or TCP daemon; unprivileged user; drop all capabilities, never --privileged; no-new-privileges; Docker's iptables rules bypass UFW, so bind published ports to localhost where needed; LSMs; resource limits; read-only filesystems; scanning in CI; rootless mode.
+Confidence: high.

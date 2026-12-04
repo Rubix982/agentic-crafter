@@ -6,6 +6,7 @@ Sources, from the user's library:
 - ha: Nick Ramirez, *Load Balancing with HAProxy* (2016); the PDF has no printed page numbers, cited by PDF page.
 - doc cron-k8s-cronjob: Kubernetes documentation, "CronJob" (concept page), and doc cron-gha-schedule: GitHub Docs, "Events that trigger workflows" (schedule), both fetched 2026-12-04, cited as whole documents (added R-074).
 - doc twelve-factor: The Twelve-Factor App (12factor.net), factors III Config, IV Backing services, IX Disposability, X Dev/prod parity, XI Logs, fetched 2026-12-04, cited by "## " section (added R-099).
+- doc docker-owasp: OWASP Docker Security Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-107).
 
 The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts as font-shifted text that cannot be quote-checked, so it is not used. Secrets handling is in websec.secrets-out-of-code; timeouts in general are in the releaseit.* cards; rollbacks in bl.* cards.
 
@@ -154,3 +155,19 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: The methodology's own example of the tools gap: developers on Nginx, SQLite and OS X while production runs Apache, MySQL and Linux (twelve-factor, "Dev/prod parity").
 - source: The Twelve-Factor App, section "Dev/prod parity" (also "Config", "Backing services", "Disposability", "Logs") [doc twelve-factor]
 - evidence: "The twelve-factor developer resists the urge to use different backing services between development and production"
+
+### dd.run-least-privilege
+- phase: security
+- ask: When a container runs, as which user, with which kernel capabilities, with what access to the Docker daemon and the host's network, and could a compromise inside it become control of the host?
+- drives: The USER in the Dockerfile or run command; --cap-drop all with only needed capabilities added; no --privileged; no-new-privileges; never mounting the Docker socket; how ports are published on a host firewall; read-only filesystems; resource limits; image scanning in CI.
+- branches:
+  - if a container mounts /var/run/docker.sock (or the daemon listens on TCP) -> anyone who reaches it has unrestricted root on the host; mounting the socket read-only does not make the API read-only (docker-owasp, "Rules").
+  - if the image runs as root -> set an unprivileged user; the sheet calls this the best way to prevent privilege escalation (docker-owasp, "Rules").
+  - if the container has default or extra capabilities -> drop all and add back only what is needed, never use --privileged, and run with --security-opt=no-new-privileges so setuid binaries cannot raise privileges (docker-owasp, "Rules").
+  - if the host relies on UFW or a similar firewall -> Docker writes its own iptables rules and bypasses it: publishing -p 8000:8000 opens the port on all interfaces even if the firewall says deny; bind published ports to 127.0.0.1 for services only the host should reach (docker-owasp, "Rules").
+  - if the app does not need to write to its filesystem -> make the root filesystem and volumes read-only, and set limits on memory, CPU, processes and restarts (docker-owasp, "Rules").
+  - in every case -> keep the host and Docker patched, and scan images in CI (docker-owasp, "Rules"; dependencies in deps.*).
+- skip when: [inferred] A managed platform that runs your code without giving you control of the container runtime; check its equivalent settings instead.
+- story: The sheet's firewall trap: an operator adds a UFW rule to deny a port, publishes a container on that port, and the service is still reachable from the internet because Docker's rules are applied before the deny (docker-owasp, "Rules").
+- source: OWASP Docker Security Cheat Sheet, section "Rules" [doc docker-owasp]
+- evidence: "Giving someone access to it is equivalent to giving unrestricted root access to your host."

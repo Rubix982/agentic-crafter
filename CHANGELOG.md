@@ -166,3 +166,4 @@
 - [R-104] System-design brain: session lifetime (timeouts, renewal, logout; OWASP); 401 cards — findings [R-104]
 - [R-105] System-design brain: open redirects (OWASP); 402 cards — findings [R-105]
 - [R-106] System-design brain: error responses that leak internals (OWASP); 403 cards — findings [R-106]
+- [R-107] System-design brain: running containers with least privilege (OWASP Docker cheat sheet); 404 cards — findings [R-107]

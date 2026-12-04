@@ -2907,3 +2907,28 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-106]
 
 **Closed:** 2026-12-04
+
+### R-107 · System-design brain: running containers with least privilege
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 115). Fetch OWASP's Docker Security Cheat Sheet
+as markdown into agents/researcher/findings/web-sources/docker/. Append one
+card (dd.run-least-privilege) to system-design-brain/cards/infra.md (doc
+key, so the dd prefix is allowed); WEB entry; URL row; audit; SKILL.md body;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (dd.run-least-privilege, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (404, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/infra-recall/memory-5.md (frozen, hash in frozen.sha256): 6 of 6 supported; not recalled: Docker's iptables rules bypass UFW (rule 5a)
+- agents/shared/findings.md → [R-107]
+
+**Closed:** 2026-12-04

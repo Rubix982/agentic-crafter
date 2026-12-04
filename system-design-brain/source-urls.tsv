@@ -143,3 +143,4 @@ massassign-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_
 massassign-owasp-api3	https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
 redirect-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
 errors-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+docker-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
