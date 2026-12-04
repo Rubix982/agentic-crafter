@@ -96,6 +96,9 @@ WEB = {
     "deps-npm-ci": ("deps-npm-ci.txt", None),  # npm docs, npm ci
     "deps-pip-secure": ("deps-pip-secure.txt", None),  # pip docs, Secure installs
     "deps-nvd-xz": ("deps-nvd-xz.txt", None),  # NVD, CVE-2024-3094 (xz)
+    "http-rfc9111": ("http-rfc9111.txt", None),  # RFC 9111, HTTP Caching (R-059)
+    "http-mdn-caching": ("http-mdn-caching.txt", None),  # MDN, HTTP caching guide
+    "http-steam-2015": ("http-steam-2015.txt", None),  # Valve, "Update on Christmas Issues" (Steam, December 2015)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

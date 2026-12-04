@@ -183,6 +183,8 @@ gpu.defer-to-batch	prov-openai-batch	section "Overview"	in the cited section	202
 gpu.cap-reply-length	aws-genai-lens	p. 218	on page	2026-12-04
 gpu.continuous-batching	gpu-orca	p. 2	on page	2026-12-04
 gpu.memory-reservation	gpu-vllm	p. 2	on page	2026-12-04
+http.personal-responses-not-shared	http-steam-2015	whole document	in the saved copy	2026-12-04
+http.versioned-static-assets	http-mdn-caching	whole document	in the saved copy	2026-12-04
 tia.remote-state	tia	p. 129	on page	2026-12-04
 tia.refactor-without-destroy	tia	p. 252	on page	2026-12-04
 dd.small-images	dd	p. 112	on page	2026-12-04

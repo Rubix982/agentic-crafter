@@ -72,3 +72,6 @@ deps-cox	https://research.swtch.com/deps
 deps-npm-ci	https://docs.npmjs.com/cli/v10/commands/npm-ci
 deps-pip-secure	https://pip.pypa.io/en/stable/topics/secure-installs/
 deps-nvd-xz	https://nvd.nist.gov/vuln/detail/CVE-2024-3094
+http-rfc9111	https://www.rfc-editor.org/rfc/rfc9111
+http-mdn-caching	https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+http-steam-2015	https://store.steampowered.com/news/19852/

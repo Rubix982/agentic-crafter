@@ -38,3 +38,4 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Access | company decision profile (T-015); MCP server | proposed | — |
 | Product quality (web) | Core Web Vitals; accessibility baseline (2 cards) | built (R-057) | web.dev; W3C WCAG 2.2 (free) |
 | Dependencies | packages models invent; inspect before adopting; install what you reviewed (3 cards) | built (R-058) | arXiv 2406.10279; Cox 2019; npm, pip docs; NVD CVE-2024-3094 (free) |
+| HTTP caching | personal responses never in shared caches; versioned static assets (2 cards) | built (R-059) | RFC 9111; MDN; Valve statement 2015 (free) |

@@ -1380,3 +1380,12 @@ Three cards in system-design-brain/cards/deps.md, all evidence quotes found in t
 - Cox: inspect design, code quality, tests, maintenance, usage, security record, licence and transitive dependencies; isolate or avoid; recorded hashes forced the event-stream attacker to publish a new version; Equifax timeline.
 - npm ci errors on a lockfile mismatch and never writes the lock; pip hash-checking requires == pins and a hash for every dependency.
 Confidence: high for the quoted numbers; the paper's models (GPT-3.5/4, 2024 open models) predate current ones, so the rates are a floor on the risk's existence, not a current rate.
+
+## [R-059] Finding: HTTP caching of personal responses and static assets
+
+_Date: 2026-12-04_
+
+Two cards in system-design-brain/cards/http.md, evidence quotes found in the saved copies (verified.tsv, 369 rows). Recall frozen first (experiments/http-recall/memory.md): 9 of 9 claims supported by RFC 9111 or MDN (Authorization rule and its three exceptions; private, no-store, no-cache, s-maxage; heuristic freshness about 10%; cache busting with max-age=31536000, immutable and no-cache HTML; Vary on User-Agent fragments the cache). Recall was complete, so the cards centre on decisions and the failure case.
+- Valve's statement on Steam, 25 December 2015: a caching configuration deployed during a DoS attack cached traffic for authenticated users; between 11:50 and 13:20 PST pages for about 34k users could be served to others.
+- MDN: a cookie alone does not make a response private; there is no way to delete a long-lived response from intermediate caches.
+Confidence: high.

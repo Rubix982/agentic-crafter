@@ -17,6 +17,26 @@
 
 ## Closed cards
 
+### Card 65 · System-design brain, HTTP caching: personal responses and static assets (R-059) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (367 cards) has CDN cost and placement
+   (sdi.cdn-cost, sdi.static-files-far-users) and server-side caches
+   (bl-caching), but nothing on which HTTP responses a shared cache may store.
+2. **WHAT WE ARE DOING.** Write two cards from RFC 9111 (HTTP Caching) and
+   MDN's "HTTP caching" guide (fetched after this card), quotes checked by
+   audit.py. Recall frozen first (experiments/http-recall/memory.md).
+3. **WHY.** A CDN put in front of an app can serve one user's page to
+   another; it is not known which of the standard's defaults Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/http.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the cards centre on
+   the decisions; if lower, they correct the defaults Claude gets wrong.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain recommends a CDN without the
+   one header rule that keeps it from leaking accounts.
+
+   **Result.** Recall 9 of 9; two cards built around the decisions, with
+   Valve's 2015 Steam cache leak as the case. 369 cards in the brain.
+
 ### Card 64 · System-design brain, choosing and installing dependencies (R-058) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (364 cards) covers build

@@ -1610,3 +1610,29 @@ audit; update SKILL.md, BRANCHES.md, README; reinstall; commit and push.
 - agents/shared/findings.md → [R-058]
 
 **Closed:** 2026-12-04
+
+### R-059 · System-design brain: HTTP caching of personal responses and static assets
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 65). Fetch RFC 9111 (plain text from
+rfc-editor.org) and MDN's "HTTP caching" guide into
+agents/researcher/findings/web-sources/http/, one folder per source, parsed
+with `python3 -I`. Write system-design-brain/cards/http.md (two cards); copy
+sources; WEB entries; URL rows; audit; update SKILL.md, BRANCHES.md, README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/http.md (http.personal-responses-not-shared, http.versioned-static-assets); sources (gitignored, incl. Valve's 2015 statement); lookup.py WEB; source-urls.tsv; verified.tsv (369); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/http-recall/memory.md (frozen): 9 of 9 supported
+- agents/shared/findings.md → [R-059]
+
+**Closed:** 2026-12-04
