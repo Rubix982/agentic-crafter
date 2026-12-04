@@ -106,3 +106,4 @@
 - [R-047] System-design brain, flow and delivery: 5 cards from Toyota Production System, The Phoenix Project, The Art of Agile Development; 344 cards; recall 15/16 — findings [R-047]
 - [R-048] System-design brain, infrastructure for a small team: 4 cards from Terraform in Action, Docker Deep Dive, Load Balancing with HAProxy; 348 cards — findings [R-048]
 - [R-049] Company brain, leading the first team: 2 cards (trust and conflict; giving control to people and AI agents) from Lencioni and Marquet, with Gallup 2025; 74/74 quotes — findings [R-049]
+- [R-050] System-design brain, infrastructure part 2: Kubernetes liveness vs readiness, requests and limits, CI pinning and least privilege; 351 cards (card opened late, noted) — findings [R-050]

@@ -17,6 +17,12 @@
 
 ## Closed cards
 
+### Card 56 · Infrastructure part 2: Kubernetes probes and resources; CI security (R-050) · 2026-12-04
+
+Opened after the work began (see the process note on R-050). Question: which
+Kubernetes and CI defaults does Claude omit? Result: three cards, all quotes
+found (351 cards); recall supported for the six claims checked.
+
 ### Card 55 · Company brain, leading the first team (R-049) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (13 cards) covers whom to hire first

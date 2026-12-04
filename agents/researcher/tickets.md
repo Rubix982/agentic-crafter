@@ -1363,3 +1363,33 @@ reinstall.
 - agents/shared/findings.md → [R-049]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-050 · System-design brain: infrastructure part 2 (Kubernetes probes and resources; CI security)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Write cards on liveness versus readiness and on requests and limits from
+Kubernetes: Up and Running (2nd ed.), and on pinning, token permissions,
+script injection and self-hosted runners from GitHub Docs' secure-use page
+for Actions; register sources; audit; update SKILL.md, BRANCHES.md, README.
+
+**Process note:** this ticket and its card were opened after the work had
+started (recall frozen and sources read first), which breaks the rule that
+work begins only with a ticket open. Recorded here rather than back-dated.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (kur.liveness-vs-readiness, kur.requests-and-limits, gha.pin-and-least-privilege); sources/gh-secure-use.txt (gitignored); lookup.py; source-urls.tsv; verified.tsv (351); SKILL.md; skill reinstalled
+- experiments/infra-recall/memory-2.md (frozen): KU1, KU2, GH1, GH2, GH3, GH6 found; GH4 (pull_request_target) on a separate page, unchecked; GH5 (OIDC) named on the page; KU3, KU4 not checked
+- agents/shared/findings.md → [R-050]
+
+**Closed:** 2026-12-04

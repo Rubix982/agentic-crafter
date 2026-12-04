@@ -62,3 +62,44 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: By default a server must fail three consecutive checks before it is considered down, to ride out momentary losses of connectivity (ha pdf p. 65).
 - source: Ramirez, "Load Balancing with HAProxy", pdf p. 65 (chapter "Detecting and Reacting to Failure")
 - evidence: "One tactic is to fail fast and recover slow"
+
+### kur.liveness-vs-readiness
+- phase: operate
+- ask: For each service in Kubernetes (or any orchestrator), what tells the platform to restart a container, and what tells it to stop sending traffic, and are those two checks kept separate?
+- drives: A liveness check that tests whether the app works, not just whether the process runs; a readiness check that gates traffic during start-up, deploys and overload; what each endpoint checks (its own state, not every dependency). [inferred: the dependency point is not in the book]
+- branches:
+  - if only the process is checked -> a deadlocked app still looks healthy; add an application-level liveness check, such as an HTTP request to a health path (kur p. 54).
+  - if one check is used for both purposes -> liveness failures restart the container, while readiness failures only remove it from the load balancer; mixing them restarts containers that merely need time, or sends traffic to ones that cannot serve (kur p. 55).
+  - if probes have default timings -> the book's example waits 5 seconds before the first probe, allows 1 second per response, probes every 10 seconds and restarts after three consecutive failures; set these for your app's start-up time (kur p. 55).
+- skip when: [inferred] No orchestrator; a single process supervised by the host.
+- story: The book's kuard demo: clicking "Fail" on the liveness tab makes Kubernetes kill and recreate the container once the probes fail (kur p. 55).
+- source: Burns, Beda & Hightower, "Kubernetes: Up and Running", p. 55 (2nd ed., ch. 5; also p. 54)
+- evidence: "Containers that fail readiness checks are removed from service load balancers."
+
+### kur.requests-and-limits
+- phase: operate
+- ask: For each container, what CPU and memory does it request, what limits does it have, and what happens to it when the machine runs short?
+- drives: Requests (what scheduling reserves) and limits (what the kernel enforces) per container; out-of-memory restarts; CPU throttling; how many replicas fit on a node.
+- branches:
+  - if only requests are set -> a container may use spare CPU beyond its request, shared among pods on the node; but when the node runs out of memory, containers using more than they requested are terminated and restarted (kur pp. 57–58).
+  - if limits are set -> the kernel enforces them even when the machine is idle: a 0.5-core limit only ever gets 0.5 cores, and past a memory limit allocations fail (kur p. 59).
+  - if nothing is set -> [inferred] scheduling cannot plan capacity and one noisy container can starve its neighbours; see saas.noisy-neighbour for the tenant version.
+- skip when: [inferred] A single container per machine with nothing else competing.
+- story: The book's arithmetic: one pod requesting 0.5 CPU alone on a 2-core machine uses all 2 cores; with four such pods each gets the 0.5 it requested (kur p. 58).
+- source: Burns, Beda & Hightower, "Kubernetes: Up and Running", p. 59 (2nd ed., ch. 5; also pp. 57–58)
+- evidence: "A container with a CPU limit of 0.5 cores will only ever get 0.5 cores, even if the CPU is otherwise idle."
+
+### gha.pin-and-least-privilege
+- phase: security
+- ask: Do the CI workflows run third-party actions pinned to exact commits, with the narrowest token permissions, without pasting untrusted text into shell scripts, and without public pull requests reaching your own machines?
+- drives: Action references by full commit SHA; the default GITHUB_TOKEN permissions; how event data (issue titles, branch names, pull request bodies) reaches scripts; where runners run; short-lived cloud credentials via OpenID Connect.
+- branches:
+  - if actions are referenced by tag or branch -> a compromised action repository can change what runs; pin to a full-length commit SHA, and use tags only for creators you trust ("Pin actions to a full-length commit SHA").
+  - if workflow tokens have broad permissions -> anyone with write access can read the repository's secrets; give the GITHUB_TOKEN the minimum permissions each job needs ("Principle of least privilege").
+  - if a run step interpolates event data directly -> it allows script injection; pass the value through an intermediate environment variable ("Good practices for mitigating script injection attacks").
+  - if the repository is public and uses self-hosted runners -> anyone can open a pull request and run code on your machine; self-hosted runners should almost never be used for public repositories ("Self-hosted runners").
+  - if workflows deploy to a cloud -> [inferred from the page's OpenID Connect guidance] exchange a short-lived token instead of storing long-lived keys; see websec.secrets-out-of-code.
+- skip when: [inferred] No CI, or only first-party actions in a private repository with no secrets.
+- story: The page's own reasoning: pinning to a commit SHA means an attacker who backdoors the action's repository would also need a SHA-1 collision for a valid Git object ("Pin actions to a full-length commit SHA").
+- source: GitHub Docs, "Secure use reference" for GitHub Actions, section "Pin actions to a full-length commit SHA" (also "Principle of least privilege", script injection, "Self-hosted runners") [doc gh-secure-use]
+- evidence: "self-hosted runners should almost never be used for public repositories on GitHub"

@@ -40,7 +40,8 @@ BOOKS = {
     "aad": ("Software Project Management/The Art Of Agile Development - James Shore.pdf", 28),  # 1st ed. (2007)
     "tia": ("DevOps/Terraform In Action.pdf", 28),  # Winkler 2021 (R-048)
     "dd": ("DevOps/Docker Deep Dive Zero To Docker In A Single Book May 2020nbsped.pdf", 0),  # no printed page numbers
-    "ha": ("DevOps/Load Balancing With Haproxy By Nick Ramirez (z Lib.org).pdf", 0),  # no printed page numbers  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
+    "ha": ("DevOps/Load Balancing With Haproxy By Nick Ramirez (z Lib.org).pdf", 0),  # no printed page numbers
+    "kur": ("DevOps/Kubernetes Up Running - Dive Into The Future Of Infrastructure, 2E, Brendan Burns.pdf", 20),  # 2nd ed. (2019), R-050  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
 }
 
 
@@ -83,6 +84,7 @@ WEB = {
     "owasp-cs-upload": ("owasp-cs-upload.txt", None),
     "sec-wiz-moltbook": ("sec-wiz-moltbook.txt", None),
     "sec-nvd-lovable": ("sec-nvd-lovable.txt", None),
+    "gh-secure-use": ("gh-secure-use.txt", None),  # GitHub Docs, secure use of Actions (R-050)
     "dora-2024": ("dora-2024.txt", 0),                 # DORA 2024 report, text with page breaks (PDF is 39 MB)
     # Google API Improvement Proposals (markdown from the aip-dev repository)
     "aip-151": ("aip-151.txt", None),
