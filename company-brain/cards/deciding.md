@@ -215,3 +215,24 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
 - evidence:
   - "The Struggle is not failure, but it causes failure." [hard p. 56]
   - "There is always a move." [hard p. 57]
+
+### decide.peacetime-or-wartime
+- dial: peacetime (broaden, empower, build consensus) ↔ wartime (one mission, strict alignment, fast decisions)
+- ask: Is the company in peacetime (a large lead in a growing market, where the job is to expand it) or in wartime (fending off a threat that could end it), and does the way decisions are made, how much deviation is tolerated and what training is for match that situation?
+- schools:
+  - The Hard Thing About Hard Things (pdf pp. 185–186): in peacetime a company has a large advantage in its core market and the market is growing, so it can expand the market and reinforce its strengths (Google's effort to make the internet faster). In wartime it is fending off an imminent existential threat from competition, macroeconomic, market or supply chain change (Andy Grove taking Intel out of memory chips in the mid-1980s under pressure from Japanese manufacturers, leaving a business that employed 80% of its staff). Peacetime and wartime need radically different management styles, and most management books describe only the peacetime one.
+  - The Hard Thing (p. 186): in peacetime leaders encourage broad creativity across many objectives (Google's 20% time); in wartime the company "typically has a single bullet in the chamber" and survival depends on strict alignment to the mission (Steve Jobs returning to an Apple weeks from bankruptcy).
+  - The Hard Thing (pp. 187–188), contrasts: the peacetime CEO follows protocol, the wartime CEO violates it to win; peacetime empowers people to make detailed decisions, wartime cares about every detail that threatens the mission; peacetime strives for broad buy-in, wartime "neither indulges consensus building nor tolerates disagreements"; peacetime tolerates deviations from the plan when they come with effort and creativity, wartime does not; peacetime trains for career development, wartime so people survive the battle. A CEO can learn both, but it is hard: it means knowing the rules of management and when to violate them.
+- 2025–2026 evidence: none checked for this card; it rests on Horowitz's account.
+- then vs now: [inferred] An AI-era startup can move from peace to war in weeks, when a model provider ships the product's core feature or a competitor clones it; the switch Horowitz describes as rare may now be routine for small companies.
+- choose when:
+  - if a competitor, platform or market shift could end the company -> narrow to one mission, decide faster and tolerate less deviation from it (hard pp. 186–187; decide.lead-bullets).
+  - if you lead a growing market -> broaden: empower people on details, invite creativity across objectives (hard p. 186; company.give-control).
+  - if the advice you are following comes from management books -> check whether it was written for peacetime, which is what most of it describes (hard p. 188).
+- niche:
+  - Bill Campbell to Horowitz: there are many good peacetime CEOs and many good wartime ones, but almost none who can do both; Horowitz counts himself a peacetime CEO for three days and a wartime one for eight years (hard p. 185).
+  - Horowitz reads Larry Page's return as Google's CEO as a move to wartime, and judges that "a little wartime was just what the doctor ordered" (hard pp. 185, 188).
+- caution: Several wartime traits Horowitz lists (a public rebuke for lateness, rarely speaking in a normal tone, purposeful profanity) are also what bullying looks like; this card reports them as his account and does not recommend them. The cases are famous successes; companies that went to war and lost are not in the chapter.
+- evidence:
+  - "In wartime, a company is fending off an imminent existential threat." [hard p. 185]
+  - "Peacetime CEO knows that proper protocol leads to winning. Wartime CEO violates protocol in order to win." [hard p. 187]

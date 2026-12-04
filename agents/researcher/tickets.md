@@ -3756,3 +3756,30 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-137 · Company brain: peacetime or wartime
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 145). Freeze recall in
+experiments/company-recall/memory-24.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard),
+"Peacetime CEO/Wartime CEO" (pdf pp. ~185–188). Append
+decide.peacetime-or-wartime to company-brain/cards/deciding.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.peacetime-or-wartime appended); verified.tsv (125 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-24.md (frozen, frozen.sha256): 3 of 5 fully supported, 2 partly
+- agents/shared/findings.md → [R-137]
+
+**Closed:** 2026-12-05
+

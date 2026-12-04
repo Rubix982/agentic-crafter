@@ -2137,3 +2137,14 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - The card carries a caution that it is not medical or mental-health advice.
 Confidence: high for what the book says.
 
+## [R-137] Finding: peacetime or wartime
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 125 quotes). Recall frozen first (experiments/company-recall/memory-24.md): 3 of 5 fully supported, 2 partly.
+- Supported: the definitions; the list of contrasts (protocol, details, recruiting and layoffs, culture, consensus, BHAGs, profanity); most management books describe peacetime, and doing both is possible but hard.
+- Partly: PW2 (Schmidt as peacetime CEO, yes; Grove left memory chips "in the mid-1980s" under Japanese competition, with no year or mention of microprocessors in the text); PW3 (Page's takeover read as a move to wartime, yes; Facebook is not named).
+- Not in recall: Campbell telling Horowitz almost no CEO can do both; "three days" of peacetime against eight years of wartime; Jobs's return to Apple as the classic wartime case; Google's 20% time as peacetime.
+- The card cautions that several listed wartime behaviours are also what bullying looks like and does not recommend them.
+Confidence: high for what the book says.
+

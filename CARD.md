@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 145 · Company brain, peacetime or wartime: which mode the company is in (R-137) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (33 cards) has giving control,
+   trust and conflict, and the struggle, but nothing on how a leader's
+   behaviour should change when the company faces an existential threat
+   versus when it leads its market.
+2. **WHAT WE ARE DOING.** Write one card (decide.peacetime-or-wartime) from
+   The Hard Thing About Hard Things, "Peacetime CEO/Wartime CEO" (pdf pp.
+   ~185–188, user's library); quotes checked by company_audit.py. Recall
+   frozen first (experiments/company-recall/memory-24.md).
+3. **WHY.** Founders apply one management style throughout; it is not known
+   which of Horowitz's contrasts and cases Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   telling the two modes apart; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain's advice on giving control and
+   consensus reads as if it applied in every situation.
+
+   **Result.** Recall 3 of 5 fully supported, 2 partly; the card centres on
+   telling the modes apart and cautions against the harsher wartime
+   behaviours. 34 cards in the company brain.
+
 ### Card 144 · Company brain, the struggle: when the founder wants to quit (R-136) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (32 cards) covers decisions, money

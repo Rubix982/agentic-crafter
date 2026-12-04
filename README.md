@@ -105,6 +105,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company lead bullets 1 | Horowitz, The Hard Thing About Hard Things ("Lead Bullets") |
 | company negotiating 1 | Kaufman, The Personal MBA (Next Best Alternative; Three Universal Currencies; Three Dimensions of Negotiation; Buffer; Reciprocation) |
 | company the struggle 1 | Horowitz, The Hard Thing About Hard Things ("The Struggle") |
+| company peacetime or wartime 1 | Horowitz, The Hard Thing About Hard Things ("Peacetime CEO/Wartime CEO") |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
