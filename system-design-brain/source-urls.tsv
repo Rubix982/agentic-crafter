@@ -138,3 +138,4 @@ twelve-factor	https://12factor.net/ (pages config, backing-services, dev-prod-pa
 cors-mdn	https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
 cors-owasp-html5	https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
 csrf-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+csp-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html

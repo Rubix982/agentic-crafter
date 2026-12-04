@@ -17,6 +17,27 @@
 
 ## Closed cards
 
+### Card 110 · System-design brain, Content Security Policy (R-102) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (398 cards) mentions CSP only in passing (the
+   PCI and XSS cards); nothing on how to write and roll out a policy.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Content Security Policy
+   Cheat Sheet (fetched after this card), quotes checked by audit.py. Recall
+   frozen first (experiments/security-recall/memory-6.md).
+3. **WHY.** Policies copied from examples are often allow-lists that add
+   little; it is not known which of the sheet's current recommendations
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   strict policy and rollout; if lower, it corrects the recommendations.
+6. **CONSEQUENCE OF NOT DOING IT.** The XSS card's second line of defence is
+   named but never described.
+
+   **Result.** Recall 4 of 6 supported, 2 partly; the card centres on a
+   strict nonce or hash policy, header delivery, report-only and
+   frame-ancestors. 399 in the brain.
+
 ### Card 109 · System-design brain, CSRF: requests your users did not mean to send (R-101) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (397 cards) has sessions and CORS but no card

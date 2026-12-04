@@ -2778,3 +2778,29 @@ push, chained with &&.
 - agents/shared/findings.md → [R-101]
 
 **Closed:** 2026-12-04
+
+### R-102 · System-design brain: Content Security Policy
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 110). Fetch OWASP's Content Security Policy Cheat
+Sheet as markdown from the CheatSheetSeries repository into
+agents/researcher/findings/web-sources/csp/. Append one card
+(websec.content-security-policy) to system-design-brain/cards/websec.md;
+WEB entry; URL row; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.content-security-policy, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (399, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-6.md (frozen, hash in frozen.sha256): 4 supported, 2 partly (CP4 unsafe-inline and CP5 rollout order not stated as such in the sections read; the rollout step is marked [inferred] on the card)
+- agents/shared/findings.md → [R-102]
+
+**Closed:** 2026-12-04

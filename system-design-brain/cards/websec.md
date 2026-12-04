@@ -11,6 +11,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc serving-google-content-hosting: Google Online Security Blog, "Content hosting for the modern web" (Michal Zalewski, 29 August 2012; post body extracted from the page's HTML); doc serving-mdn-nosniff, serving-mdn-disposition: MDN header references; doc serving-aws-presigned: AWS S3 User Guide, "Sharing objects with presigned URLs"; fetched 2026-12-04 (added R-086).
 - doc cors-mdn: MDN, "Cross-Origin Resource Sharing (CORS)"; doc cors-owasp-html5: OWASP HTML5 Security Cheat Sheet, CORS subsection under "Communication APIs" (markdown); fetched 2026-12-04 (added R-100).
 - doc csrf-owasp: OWASP Cross-Site Request Forgery Prevention Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-101).
+- doc csp-owasp: OWASP Content Security Policy Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-102).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -225,3 +226,20 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's login-CSRF example: an attacker signs a shopper into the attacker's own account; the shopper then saves their card, and the attacker can buy with it later (csrf-owasp, "Possible CSRF Vulnerabilities in Login Forms").
 - source: OWASP Cross-Site Request Forgery Prevention Cheat Sheet, section "Introduction" (also "Fetch Metadata headers", "Defense In Depth Techniques") [doc csrf-owasp]
 - evidence: "Remember that Cross-Site Scripting (XSS) can defeat all CSRF mitigation techniques!"
+
+### websec.content-security-policy
+- phase: security
+- ask: If an attacker manages to inject script into a page despite escaping, what stops the browser from running it; does the product send a Content Security Policy, and is it a strict one or a list of allowed domains?
+- drives: The Content-Security-Policy header on every response; nonces or hashes for scripts; which third-party scripts the pages load; a report-only phase and a reporting endpoint; frame-ancestors against framing.
+- branches:
+  - if you are relying on escaping alone -> add CSP as a second layer: it does not stop the application containing vulnerabilities but makes them much harder to exploit (csp-owasp, "Context").
+  - if you write a policy -> prefer a strict CSP, script-src with a per-response nonce or script hashes plus 'strict-dynamic', with object-src 'none' and base-uri 'none'; allow-lists of script domains are the older approach and easier to bypass (csp-owasp, "CSP Types (granular/allowlist based or strict)"; "CSP Sample Policies").
+  - if you can set headers -> send the Content-Security-Policy header on all responses, not just the index page; the meta-tag form works for most of the XSS defence but cannot carry framing protection, sandboxing or reporting (csp-owasp, "Policy Delivery").
+  - if you are not sure what the policy will break -> deliver it as Content-Security-Policy-Report-Only, which is not enforced but still reports violations to your endpoint (csp-owasp, "Policy Delivery"). [inferred: then switch to enforcing once the reports are clean]
+  - if other sites might frame your pages (clickjacking) -> use the frame-ancestors directive, which has made X-Frame-Options obsolete (csp-owasp, "Context").
+  - if pages use inline event handlers or inline scripts -> refactor them into scripts that carry a nonce or hash; the sheet has a section on refactoring inline code (csp-owasp, "CSP Sample Policies").
+  - with payment pages -> CSP is the control the PCI card points to for keeping third-party scripts in check (see pay.card-data-scope).
+- skip when: [inferred] An API that serves no HTML.
+- story: The sheet's pointer to Google's research paper "CSP Is Dead, Long Live CSP!", which documented the weaknesses of allow-list policies and led to the strict, nonce-based approach (csp-owasp, "CSP Types (granular/allowlist based or strict)").
+- source: OWASP Content Security Policy Cheat Sheet, section "CSP Types (granular/allowlist based or strict)" (also "Context", "Policy Delivery", "CSP Sample Policies") [doc csp-owasp]
+- evidence: "current leading practice is to create a “Strict” CSP which is much easier to deploy and more secure as it is less likely to be bypassed"

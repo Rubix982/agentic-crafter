@@ -1793,3 +1793,11 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 398 rows). Recall frozen first (experiments/security-recall/memory-5.md): 6 of 6 supported.
 - OWASP: framework built-ins first; tokens on all state-changing requests (synchronizer for stateful, signed double-submit for stateless); Fetch Metadata (Sec-Fetch-Site, all major browsers since March 2023) with mandatory origin-verification fallback; custom headers for JS-only APIs; SameSite is defence in depth and does not replace a CSRF defence; do not scope cookies to the whole domain; no state-changing GET; login CSRF via pre-session tokens; XSS defeats all CSRF defences.
 Confidence: high.
+
+## [R-102] Finding: Content Security Policy
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 399 rows). Recall frozen first (experiments/security-recall/memory-6.md): 4 supported, 2 partly.
+- OWASP: CSP as a second layer (does not remove vulnerabilities, makes them harder to exploit); header on all responses preferred, meta tag lacks framing, sandboxing and reporting; Report-Only header reports without enforcing; strict CSP (nonce or hash with 'strict-dynamic', object-src 'none', base-uri 'none') is current leading practice over allow-lists, citing Google's "CSP Is Dead, Long Live CSP!"; frame-ancestors obsoletes X-Frame-Options.
+Confidence: high.
