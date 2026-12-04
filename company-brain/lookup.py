@@ -4,7 +4,7 @@
   lookup.py index                   one line per card: id | dial | ask
   lookup.py search TEXT...          top 10 cards for a decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
-  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard|goal|koch|tfs|tis|gmm|five|ship PAGE      the cited PDF page, if the book is on this machine
+  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard|goal|koch|tfs|tis|gmm|five|ship|ci|coder PAGE      the cited PDF page, if the book is on this machine
   lookup.py page wiki-lovable|wiki-anysphere|lobster-w26|gtm-polsia|skeptic-polsia   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv and the URL.
@@ -26,7 +26,9 @@ PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick
        "tis": (BOOKS_DIR / "Entrepreunership/Thiking In Systems, A Primer - Donella H. Meadows.pdf", 0),
        "gmm": (BOOKS_DIR / "Entrepreunership/The Great Mental Models, General Thinking Concepts - Farnam Street.pdf", 0),
        "five": (BOOKS_DIR / "Software Project Management/The Five Dysfunctions of a Team.pdf", 12),
-       "ship": (BOOKS_DIR / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0)}
+       "ship": (BOOKS_DIR / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0),
+       "ci": (BOOKS_DIR / "Entrepreunership/Cracked It! How To Solve Big Problems And Sell Solutions Like Top Strategy Consultants - Bernard Garrette, Corey Philips, Olivier Sibony.pdf", 17),
+       "coder": (BOOKS_DIR / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33)}
 TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster-w26", "gtm-polsia", "skeptic-polsia",
                                          "wiki-harvey", "cnbc-harvey", "harvey-2026-09", "businesscloud-lovable",
                                          "fin-facts", "cursor-pricing-2025", "tc-melius", "tc-fde-2026",

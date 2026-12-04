@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 59 · Company brain, structuring problems and three-point estimates (R-053) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain's decide.* branch has three cards
+   (estimate from the outside view, feedback and delays, circle of
+   competence); none on framing a problem before solving it, or on stating an
+   estimate as a range.
+2. **WHAT WE ARE DOING.** Write two decide.* cards from Cracked It! (2018),
+   Problem Solving 101 and The Clean Coder (2011), quotes checked by
+   company_audit.py. Recall frozen first (memory-7.md, d9d10ee8…).
+3. **WHY.** A founder using AI tools can jump to solutions very fast; it is
+   not known which of these books' specific safeguards Claude omits.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, SKILL.md, lookup.py,
+   verified.tsv); company_audit.py.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, the cards centre on less-known
+   mechanisms (TOSCA, the bias risk in hypothesis-driven solving, PERT's
+   sigma); if lower, on the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The judgement branch lacks the two tools
+   a founder uses most often: framing and estimating.
+
+   **Result.** Recall held on every claim checked; two cards on less-known
+   mechanisms (TOSCA; hypothesis-driven solving's exposure to confirmation
+   bias outside consulting firms; "try" as an implied commitment; PERT's
+   spread). No 2025–2026 evidence attached to the first card, said so.
+   79/79 quotes; 17 company cards.
+
 ### Card 58 · System-design brain, networking for app builders (R-052) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (354 cards) has load-balancer

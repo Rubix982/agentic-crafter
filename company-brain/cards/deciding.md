@@ -101,3 +101,47 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
   - "I didn’t write a single line of code for @moltbook." [wiz-moltbook]
   - "today’s AI tools don’t yet reason about security posture or access controls on a developer’s behalf" [wiz-moltbook]
   - "each individual customer of the Lovable platform accepts a responsibility over protecting the data of their application" [nvd-lovable]
+
+### decide.state-the-problem-first
+- dial: start from a hypothesis ↔ start from a stated problem
+- ask: Before choosing a solution, or asking an AI tool to build one, can you write down whose problem it is, what would count as success, the constraints, and who else is involved; and if you start from a hypothesis, what will stop you seeing only the evidence that fits it?
+- schools:
+  - Cracked It! (p. 44): a full problem statement covers five elements, TOSCA: Trouble, Owner, Success criteria, Constraints, Actors. If you cannot write it, you do not yet know enough about the problem; gather data, or use design thinking's empathy techniques with the people who have the problem.
+  - Cracked It! (pp. 37–38): hypothesis-driven problem solving, zeroing in on a likely answer and testing it, is efficient and "addictively powerful", but exposed to confirmation bias: we seek and believe evidence that confirms our hypothesis. Executives who learned the method from consultants often struggle without the safeguards consulting teams have.
+- 2025–2026 evidence: none attached to this card; see decide.trust-your-estimate for METR's measured gap between how fast developers believed AI made them and how fast it did.
+- then vs now: [inferred] An AI tool turns a hypothesis into a working solution within hours, so the step Cracked It! puts first, stating the problem, is now the step most easily skipped; and a working prototype is persuasive evidence for the hypothesis that produced it.
+- choose when:
+  - if you cannot fill in all five TOSCA elements -> find out more before building (ci p. 44).
+  - if you are testing a favourite hypothesis -> state in advance what evidence would count against it, and look for it (ci p. 37). [inferred: the "in advance" step is the card writer's safeguard]
+  - if a team (or a model) proposes a solution in the first meeting -> write the problem statement before discussing the solution. [inferred]
+- niche:
+  - TOSCA as a checklist for a problem statement (ci p. 44).
+  - The method's risk grows outside consulting firms, where its safeguards are missing (ci p. 38).
+- caution: Cracked It! is written from strategy-consulting practice; no measured comparison of the two routes is given here.
+- evidence:
+  - "TOSCA (Trouble, Owner, Success criteria, Constraints, Actors)" [ci p. 44]
+  - "Because of confirmation bias, we are much more likely to seek evidence that confirms our hypotheses" [ci p. 37]
+
+### decide.three-point-estimate
+- dial: one number ↔ a range with odds
+- ask: When someone asks how long it will take, do you give one number, which will be heard as a promise, or an optimistic, a likely and a pessimistic figure; and do you keep estimates separate from commitments?
+- schools:
+  - The Clean Coder (p. 138): an estimate is a distribution, not a number.
+  - The Clean Coder (p. 141): agreeing to "try" is agreeing to succeed; professionals separate estimates from commitments, and do not commit unless they know they will succeed.
+  - The Clean Coder (pp. 141–142): PERT, from the 1957 Polaris submarine project: give an optimistic (O), nominal (N) and pessimistic (P) figure; the expected duration is (O + 4N + P) / 6 and the spread is (P − O) / 6.
+  - The Clean Coder (p. 144): uncertainty compounds across tasks: three tasks whose nominal estimates add to 10 days come out at about 14, possibly 17 or 20; experienced programmers have seen projects take three to five times longer than hoped. Others see what you do not, so estimate with your team (wideband Delphi).
+- 2025–2026 evidence: METR's trial (decide.trust-your-estimate) is a measured example of a single confident estimate (a 24% speed-up) that was wrong in direction.
+- then vs now: [inferred] With AI tools the optimistic figure has fallen most; the pessimistic one (integration, review, the part the tool gets wrong) has not, so the spread, (P − O) / 6, has grown.
+- choose when:
+  - if asked to "try" to hit a date -> say whether you commit; trying is committing (coder p. 141).
+  - if you must give a number -> give three, and report the expected value and spread (coder pp. 141–142).
+  - if a plan is a sum of tasks -> add the uncertainties, not only the nominal figures (coder p. 144).
+  - if you work alone -> ask someone else, or a model, for an independent estimate before comparing (coder p. 144). [inferred: the model part]
+- niche:
+  - "Try" as an implied commitment (coder p. 141).
+  - PERT's origin on the Polaris project, and its σ = (P − O) / 6 (coder pp. 141–142).
+- caution: one practitioner's book; the PERT arithmetic assumes the optimistic and pessimistic figures are genuinely extreme.
+- evidence:
+  - "An estimate is not a number. An estimate is a distribution." [coder p. 138]
+  - "Agreeing to try is agreeing to succeed." [coder p. 141]
+  - "Professionals draw a clear distinction between estimates and commitments." [coder p. 141]

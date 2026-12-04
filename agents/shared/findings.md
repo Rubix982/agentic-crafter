@@ -1335,3 +1335,10 @@ _Date: 2026-12-04_
 
 - Three cards: kurose.round-trips (a new connection costs about two round trips plus transmission per object; persistent connections skip the set-up), kurose.dns-caching (DNS servers keep cached answers until they discard them, "often set to two days"; lower TTLs before a move, inferred), kurose.traffic-intensity ("design your system so that the traffic intensity is no greater than 1"; delay rises steeply near 1 and with bursts). All on page; 357 cards.
 - Recall held on the 4 claims checked.
+
+## [R-053] Finding: stating the problem first; three-point estimates
+
+_Date: 2026-12-04_
+
+- Two decide.* cards for the company brain. decide.state-the-problem-first (Cracked It!): TOSCA (Trouble, Owner, Success criteria, Constraints, Actors) as the problem statement; hypothesis-driven solving is "addictively powerful" but exposed to confirmation bias, especially outside consulting firms. decide.three-point-estimate (The Clean Coder): "An estimate is not a number. An estimate is a distribution."; "Agreeing to try is agreeing to succeed."; PERT's (O + 4N + P) / 6 and (P − O) / 6; three tasks with nominal sum 10 days come out at about 14, possibly 17 or 20.
+- 79 of 79 company-brain quotes checked; 17 cards. No 2025–2026 evidence was found for the problem-statement card, and the card says so.

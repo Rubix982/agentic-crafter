@@ -1446,3 +1446,30 @@ audit; update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-052]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-053 · Company brain: structure the problem; three-point estimates
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 59). Read Cracked It! (TOSCA, issue trees, the
+hypothesis-driven route and confirmation bias), Problem Solving 101 if it adds
+a point, and The Clean Coder (PERT estimates, saying no). Append two decide.*
+cards to company-brain/cards/deciding.md; register sources; verify; update
+SKILL.md; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.state-the-problem-first, decide.three-point-estimate); sources ci, coder in company_audit.py and lookup.py; verified.tsv (79); SKILL.md; skill reinstalled
+- experiments/company-recall/memory-7.md (frozen): TOSCA, confirmation bias in hypothesis-driven solving, "try" as commitment, PERT formula and Delphi found; 4S, MECE, pyramid and Problem Solving 101 claims not checked
+- agents/shared/findings.md → [R-053]
+
+**Closed:** 2026-12-04

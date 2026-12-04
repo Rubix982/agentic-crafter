@@ -21,7 +21,9 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "tis": (BOOKS / "Entrepreunership/Thiking In Systems, A Primer - Donella H. Meadows.pdf", 0),
        "gmm": (BOOKS / "Entrepreunership/The Great Mental Models, General Thinking Concepts - Farnam Street.pdf", 0),
        "five": (BOOKS / "Software Project Management/The Five Dysfunctions of a Team.pdf", 12),
-       "ship": (BOOKS / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0)}
+       "ship": (BOOKS / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0),
+       "ci": (BOOKS / "Entrepreunership/Cracked It! How To Solve Big Problems And Sell Solutions Like Top Strategy Consultants - Bernard Garrette, Corey Philips, Olivier Sibony.pdf", 17),
+       "coder": (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
                                "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
                                "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",
