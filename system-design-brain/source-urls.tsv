@@ -94,3 +94,5 @@ websec-nist-63b	https://pages.nist.gov/800-63-4/sp800-63b.html
 pay-stripe-pci-guide	https://stripe.com/guides/pci-compliance
 pay-pcissc-saqa-2025	https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a
 pay-stripe-security-guide	https://docs.stripe.com/security/guide
+flags-hodgson	https://martinfowler.com/articles/feature-toggles.html
+flags-wiki-knight	https://en.wikipedia.org/wiki/Knight_Capital_Group

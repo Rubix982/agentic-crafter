@@ -1469,3 +1469,12 @@ One card in coding-styles-brain/cards/comments.md; 3 of 3 evidence quotes verifi
 - Refactoring pdf pp. 71–72: comments as deodorant; Extract Method, Rename Method, Introduce Assertion; comments for why and for uncertainty.
 - Knuth 1984: explain to human beings what we want the computer to do; programs as literature, in psychologically correct order.
 Confidence: high.
+
+## [R-068] Finding: feature flags (kinds, lifetimes, removal)
+
+_Date: 2026-12-04_
+
+One card in system-design-brain/cards/flags.md; evidence quote found in the saved copy (verified.tsv, 378 rows). Recall frozen first (experiments/flags-recall/memory.md): Hodgson 4 of 4 supported (four kinds on longevity and dynamism; release toggles a week or two; expiry dates, time bombs, inventory limits; test the expected live configuration, the fallback, and all on).
+- Knight Capital (Wikipedia, citing the SEC order): a reused flag reached the one server of eight still running Power Peg; about 4 million executions in 154 stocks in about 45 minutes; pre-tax loss $440 million. Hodgson's article says $460 million; the card gives both.
+- sec.gov returned 403 to plain curl; per project rules no browser identity was spoofed, so the SEC order's details (code dead since 2003, no second technician, $12 million penalty) stay unverified and off the card.
+Confidence: high for Hodgson; medium for the Knight figures (secondary source).

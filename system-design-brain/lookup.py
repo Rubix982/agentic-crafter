@@ -118,6 +118,8 @@ WEB = {
     "pay-stripe-pci-guide": ("pay-stripe-pci-guide.txt", None),  # Stripe, "A guide to PCI compliance" (R-065)
     "pay-pcissc-saqa-2025": ("pay-pcissc-saqa-2025.txt", None),  # PCI SSC blog, SAQ A updates (30 Jan 2025)
     "pay-stripe-security-guide": ("pay-stripe-security-guide.txt", None),  # Stripe docs, Integration security guide
+    "flags-hodgson": ("flags-hodgson.txt", None),  # Pete Hodgson, Feature Toggles (aka Feature Flags), martinfowler.com 2017 (R-068)
+    "flags-wiki-knight": ("flags-wiki-knight.txt", None),  # Wikipedia, Knight Capital Group (2012 trading loss; cites the SEC order)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

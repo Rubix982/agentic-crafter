@@ -1856,3 +1856,32 @@ BRANCHES.md, README; reinstall; commit and push.
 - agents/shared/findings.md → [R-067]
 
 **Closed:** 2026-12-04
+
+### R-068 · System-design brain: feature flags (kinds, lifetimes, removal)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 74). Fetch Hodgson's "Feature Toggles (aka Feature
+Flags)" (martinfowler.com/articles/feature-toggles.html) and the SEC's order
+In the Matter of Knight Capital Americas LLC (Release No. 34-70694, PDF) into
+agents/researcher/findings/web-sources/flags/, one folder per source, with
+plain curl (if sec.gov refuses plain requests, do not spoof a client; use
+the article alone). Parse with `python3 -I`. Write one card (cards/flags.md);
+copy sources; WEB entries; URL rows; audit; update SKILL.md, BRANCHES.md,
+README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/flags.md (flags.kinds-and-removal); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (378); SKILL.md; BRANCHES.md; README; skill reinstalled
+- sec.gov returned 403 to a plain request; no client was spoofed; Wikipedia's account (citing the SEC order) used instead, labelled as secondary
+- experiments/flags-recall/memory.md (frozen): 5 supported, 1 partly (loss: Wikipedia $440 million pre-tax, Hodgson $460 million), 2 unchecked (dead code since 2003; no second review and the $12 million fine, both in the SEC order)
+- agents/shared/findings.md → [R-068]
+
+**Closed:** 2026-12-04

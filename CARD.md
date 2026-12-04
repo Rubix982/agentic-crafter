@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 74 · System-design brain, feature flags: kinds, lifetimes and removal (R-068) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (377 cards) mentions feature flags only in
+   passing (sre.separate-change-rates); nothing on kinds of flags, their cost
+   or removing them.
+2. **WHAT WE ARE DOING.** Write one card from Pete Hodgson's "Feature
+   Toggles (aka Feature Flags)" (martinfowler.com) and the SEC's 2013 order
+   on Knight Capital (fetched after this card), quotes checked by audit.py.
+   Recall frozen first (experiments/flags-recall/memory.md).
+3. **WHY.** Flags are how small teams ship unfinished work safely, and stale
+   flags are a known cause of a large failure; it is not known which details
+   of either Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/flags.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the lifetime and removal decisions; if lower, it corrects the details.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain recommends flags without the
+   rule that each one must be removed.
+
+   **Result.** Recall on Hodgson 4 of 4; on Knight 1 supported, 1 partly
+   (the two sources give $440 million and $460 million), 2 unchecked because
+   sec.gov refused the request. One card; 378 in the brain.
+
 ### Card 73 · Coding-styles brain, comments or self-explaining code (R-067) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (17 cards) has no card on
