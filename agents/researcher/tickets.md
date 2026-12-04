@@ -3595,3 +3595,30 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-131 · Company brain: positioning (elevator test, whole product)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 139). Freeze recall in
+experiments/company-recall/memory-20.md (sha256 appended to frozen.sha256)
+before reading. Read Moore, Crossing the Chasm (key chasm, PDF pages): the
+elevator test and claim template (~pp. 130–131) and the whole product
+chapter (~pp. 89–93). Append company.positioning to
+company-brain/cards/market.md; audit; SKILL.md body; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/market.md (company.positioning appended); verified.tsv (117 quotes); no description change (positioning already in the "Use when" clause; description at 1,396 characters); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-20.md (frozen, frozen.sha256): 5 of 6 fully supported, 1 partly
+- agents/shared/findings.md → [R-131]
+
+**Closed:** 2026-12-05
+

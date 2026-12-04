@@ -2073,3 +2073,13 @@ One card appended to company-brain/cards/team.md; 2 of 2 evidence quotes verifie
 - Not in recall: "management bankruptcy"; the CFO-to-COO example; experienced CEOs choose the hard answer because they have paid management debt before.
 Confidence: high for what the book says.
 
+## [R-131] Finding: positioning (elevator test, whole product)
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/market.md; 2 of 2 evidence quotes verified (company verified.tsv, 117 quotes). Recall frozen first (experiments/company-recall/memory-20.md): 5 of 6 fully supported, 1 partly (PS4: the whole product as a show-stopper test, yes; Levitt's four-level product model was not on the pages read).
+- Moore (pdf pp. 129–132): the four-part positioning process (claim, evidence, communications, feedback); the elevator test and why failing it hurts word of mouth, marketing, R&D and partners; the two-sentence template with the Silicon Graphics, Intuit and Channelpoint examples; what you give up matters; the statement is not the ad's tag line.
+- Moore (pdf pp. 89–91): one beachhead only; target customer, compelling reason to buy, whole product and competition as show-stoppers; "never attack a fortified hill".
+- No description change: the company description (1,396 characters) already names positioning in its "Use when" clause.
+Confidence: high for what the book says.
+

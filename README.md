@@ -101,6 +101,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company SAFEs 1 | Y Combinator, post-money safe user guide |
 | company letting go 1 | Horowitz, The Hard Thing About Hard Things (layoffs; firing an executive; demoting a loyal friend) |
 | company management debt 1 | Horowitz, The Hard Thing About Hard Things ("Management Debt"; "How to Minimize Politics") |
+| company positioning 1 | Moore, Crossing the Chasm (the claim and the elevator test; the whole product as a beachhead test) |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |

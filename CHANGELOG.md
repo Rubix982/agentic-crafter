@@ -194,3 +194,4 @@
 ## 2026-12-05 · Session (continued after midnight)
 
 - [R-130] Company brain: management debt and politics (Horowitz); 29 cards — findings [R-130]
+- [R-131] Company brain: positioning (Moore, Crossing the Chasm); 30 cards — findings [R-131]

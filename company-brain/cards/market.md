@@ -83,3 +83,26 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "The most common unscalable thing founders have to do at the start is to recruit users manually." [pg-dont-scale-2013]
   - "Each week they would hand her—in person—a prepared packet containing a shopping list and relevant recipes" [lean p. 103]
   - "projects demand for these specialists to surge by 2,100% by the end of the year" [tc-fde-2026]
+
+### company.positioning
+- dial: say everything the product can do ↔ claim one position for one segment
+- ask: Can you say in two sentences who the product is for, what they use today and why it fails them, what category the product belongs to, and what you have built that the obvious alternative has not; and can you deliver the whole product that buyer needs, with partners if necessary?
+- schools:
+  - Crossing the Chasm (pdf pp. 130–131), the elevator test: can you explain the product in the time it takes to ride up in an elevator? If not, the claim cannot spread by word of mouth, marketing materials and R&D both drift "all over the map", and partners and investors cannot tell what you are aiming at.
+  - Crossing the Chasm (pdf pp. 131–132), the claim: "For (target customers, beachhead segment only) who are dissatisfied with (the current market alternative), our product is a (new product category) that provides (key problem-solving capability). Unlike (the product alternative), we have assembled (key whole product features for your specific application)." What matters is what you give up: Silicon Graphics left out everything its workstation could do except film editing. The market alternative and the product alternative let the listener triangulate the new position; positioning "is not about hype". The statement is not the ad's tag line but what keeps the ads on strategy.
+  - Crossing the Chasm (pdf pp. 129–130): customers cannot know what to expect or pay until they can place the product in a comparative context, so pragmatists need a competitive set with a market leader in it; positioning is a process of claim, evidence, communication, and feedback and adjustment, revisited as competitors poke holes.
+  - Crossing the Chasm (pdf pp. 89–91): the whole product is one of four show-stoppers for a beachhead: can you, with partners and allies, field a complete solution to the buyer's compelling reason to buy within about three months? Target one beachhead only; the best scenarios are usually "whole product challenged", and that difficulty becomes your barrier to entry.
+- 2025–2026 evidence: none checked for this card; the AI-era cases elsewhere in the brain (company.compete-or-avoid, company.first-customers) bear on which segment, not on the wording.
+- then vs now: [inferred] Moore assumed salespeople and brochures carried the claim; now it has to survive a landing page, an app-store listing and an AI summary of the page, each of which compresses it further, so the two sentences matter more than when he wrote them.
+- choose when:
+  - if the product does many things -> fill in the template for one beachhead segment and leave the rest out; if you do not choose a single attribute, the market and your competitors will choose one for you (chasm pp. 131–132).
+  - if buyers cannot tell what to compare you with -> name the market alternative and the product alternative explicitly (chasm pp. 129, 132).
+  - if a segment needs integrations, services or partners you lack -> count that against it as a beachhead, unless you can field the whole product within about a quarter (chasm p. 90).
+  - if a competitor already holds the segment -> "never attack a fortified hill" (Dick Hackborn, quoted by Moore); look for an end run (chasm p. 91).
+- niche:
+  - Moore's car shorthand: each brand gets less than one line in a buyer's head (Mercedes "top-of-the-line, conservative", BMW "upscale performance sedan"), so the differentiation statement is "like a telegram with less than one line" (chasm p. 132).
+  - A pragmatist who can live with the problem for another year will, and will keep inviting your salespeople back to learn without buying: "Great presentation!" (chasm p. 90).
+- caution: Moore writes about selling technology to mainstream business buyers; consumer products and AI-era channels may need different evidence than he describes.
+- evidence:
+  - "Can you explain your product in the time it takes to ride up in an elevator?" [chasm p. 130]
+  - "Positioning is not about hype. It is about clear and precise direction." [chasm p. 132]

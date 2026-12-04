@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 139 · Company brain, positioning: the elevator test and the whole product (R-131) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (29 cards) uses Crossing the Chasm
+   once (references for pragmatists, company.first-customers) and has no
+   card on stating what the product is, for whom, against what alternative,
+   or on the "whole product" a buyer needs.
+2. **WHAT WE ARE DOING.** Write one card (company.positioning) from Crossing
+   the Chasm's positioning section (the elevator test and the claim
+   template, pdf pp. ~130–131) and its whole product chapter (pdf pp.
+   ~89–93); quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-20.md).
+3. **WHY.** A founder can now build features faster than they can say what
+   the product is for; it is not known which of Moore's templates and rules
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/market.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the two-sentence claim; if lower, it corrects the template.
+6. **CONSEQUENCE OF NOT DOING IT.** "How do we position this?" gets an
+   answer only about which segment, never about the sentence that sells it.
+
+   **Result.** Recall 5 of 6 fully supported, 1 partly; the card centres on
+   Moore's two-sentence claim and what it forces you to give up. 30 cards in
+   the company brain.
+
 ### Card 138 · Company brain, management debt and politics: the shortcuts in people decisions (R-130) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (28 cards) covers pay, one-on-ones,

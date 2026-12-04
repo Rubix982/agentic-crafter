@@ -14,6 +14,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | raising with SAFEs: ownership per cap, stacking, pro rata, priced round (1 card, US-specific) | built (R-127) | YC post-money safe user guide (2025–2026 data: Carta refused plain fetch) |
 | Company & product | letting people go: layoffs, firing an executive, demoting a loyal friend (1 card) | built (R-129) | The Hard Thing About Hard Things |
 | Company & product | management debt and politics: two in a box, counter-offers, reviews, remit, promotions (1 card) | built (R-130) | The Hard Thing About Hard Things |
+| Company & product | positioning: the two-sentence claim, the elevator test, the whole product (1 card) | built (R-131) | Crossing the Chasm |
 | Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence; state the problem first; three-point estimates (5 cards, R-043 and R-053) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | Company & product | leading the first team: trust and conflict; giving control to people and AI agents (2 cards) | built (R-049) | The Five Dysfunctions of a Team, Turn the Ship Around!; Gallup 2025, Anthropic on agents |
 | Company & product | selling and negotiating; managing managers | proposed | Cracked It!, How to Win Friends, Managing Humans |
