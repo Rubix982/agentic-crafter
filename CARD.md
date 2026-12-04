@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 167 · Company brain, the top risks: identify, judge, plan, monitor (R-159) · 2026-12-05
+
+1. **WHERE WE ARE.** Neither the company brain (45 cards) nor the
+   system-design brain has a card on managing a project's or company's risks
+   as a list: which could sink it, how likely and how bad, and what is done
+   about each.
+2. **WHAT WE ARE DOING.** Write one card (decide.top-risks) from
+   Sommerville, Software Engineering 9E, section 22.1 "Risk management"
+   (pdf pp. ~612–619, user's library); new PDF key sommerville in the
+   company lookup and audit (offset 17); quotes checked by company_audit.py.
+   Recall frozen first (experiments/company-recall/memory-36.md).
+3. **WHY.** A founder usually carries risks in their head; it is not known
+   which of Sommerville's stages, categories and strategies Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the four stages and three strategies; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain helps a founder estimate and
+   decide, but not keep the few things that could end the company in view.
+
+   **Result.** Recall 5 of 6 fully supported, 1 partly; the card centres on
+   a short banded list with a strategy and an indicator per risk. 46 cards
+   in the company brain.
+
 ### Card 166 · System-design brain, checking requirements before building them (R-158) · 2026-12-05
 
 1. **WHERE WE ARE.** The brain (419 cards) has acceptance criteria first

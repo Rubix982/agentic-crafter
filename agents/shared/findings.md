@@ -2352,3 +2352,13 @@ One card appended to system-design-brain/cards/req.md; evidence quote on the cit
 - Not in recall: enduring versus volatile requirements; why change is inevitable (environment, payers versus users, diverse users).
 Confidence: high for what the book says.
 
+## [R-159] Finding: the top risks
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 150 quotes). New PDF key sommerville in the company lookup and audit (offset 17). Recall frozen first (experiments/company-recall/memory-36.md): 5 of 6 fully supported, 1 partly (RM6: monitoring and indicators, yes; "the top 10 risks are typically tracked" is Boehm's recommendation, which Sommerville calls arbitrary).
+- Supported: project, product and business risks; the four stages; probability bands and effect levels; avoidance, minimisation and contingency; the six risk types.
+- Not in recall: the worked tables of example risks and strategies; risk indicators per type (organisational gossip, many change requests, missed schedules).
+- No description change (company description at 1,396 characters); the source is named in "Sources covered".
+Confidence: high for what the book says.
+

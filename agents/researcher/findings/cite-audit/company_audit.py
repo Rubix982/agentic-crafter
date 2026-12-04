@@ -24,6 +24,7 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "ship": (BOOKS / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0),
        "ci": (BOOKS / "Entrepreunership/Cracked It! How To Solve Big Problems And Sell Solutions Like Top Strategy Consultants - Bernard Garrette, Corey Philips, Olivier Sibony.pdf", 17),
        "coder": (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
+       "sommerville": (BOOKS / "Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17),
        "carnegie": (BOOKS / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
        "g2g": (BOOKS / "Philosoph/Good To Great, Jim Collins.pdf", 0),
        "drive": (BOOKS / "Philosoph/Drive, Surprising Truth About What Motivates Us - Daniel H Pink.pdf", 0),

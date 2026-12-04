@@ -4347,3 +4347,31 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-159 · Company brain: the top risks (Sommerville, risk management)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 167). Freeze recall in
+experiments/company-recall/memory-36.md (sha256 appended to frozen.sha256)
+before reading. Read Sommerville, Software Engineering 9E, section 22.1
+"Risk management" (pdf ~pp. 612–619). Register PDF key sommerville (offset
+17) in company-brain/lookup.py and company_audit.py. Append decide.top-risks
+to company-brain/cards/deciding.md; audit; SKILL.md (description has no
+room: body only); BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.top-risks appended; source noted in the file header); lookup.py and company_audit.py PDF key sommerville (offset 17); verified.tsv (150 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-36.md (frozen, frozen.sha256): 5 of 6 fully supported, 1 partly
+- agents/shared/findings.md → [R-159]
+
+**Closed:** 2026-12-05
+

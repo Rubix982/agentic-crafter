@@ -224,3 +224,4 @@
 - [R-156] Coding-styles brain: reviewing generated code (Pearce et al. 2022; Perry et al. 2023); 37 cards — findings [R-156]
 - [R-157] System-design brain: non-functional requirements (Sommerville, Software Engineering 9E ch. 4); 419 cards — findings [R-157]
 - [R-158] System-design brain: checking requirements before building (Sommerville 9E §4.6); 420 cards — findings [R-158]
+- [R-159] Company brain: the top risks (Sommerville §22.1); 46 cards — findings [R-159]
