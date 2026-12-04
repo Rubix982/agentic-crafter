@@ -4931,3 +4931,31 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-179 · Company brain: ramen profitability on the default-alive card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 189). Freeze recall in
+experiments/company-recall/memory-43.md (frozen-43.sha256) before reading.
+Fetch paulgraham.com/ramenprofitable.html with plain curl into its own
+folder under agents/researcher/findings/web-sources/company/batch9/; text
+via python -I to pg-ramen-2009.txt; register the TEXT key in
+company_audit.py and company-brain/lookup.py. Edit company.default-alive:
+school, choose-when line, evidence; audit; SKILL.md; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.default-alive: Graham 2009 school, a choose-when line, one evidence quote; source noted in the file header); lookup.py and company_audit.py TEXT key pg-ramen-2009; verified.tsv (176 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-43.md (frozen, frozen-43.sha256): 4 of 6 fully supported, 2 partly
+- agents/shared/findings.md → [R-179]
+
+**Closed:** 2026-12-05
+

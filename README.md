@@ -122,7 +122,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company flywheel 1 | Collins, Good to Great, chs. 7–8 (technology accelerators; "The Flywheel and the Doom Loop") |
 | company bored people quit 1 | Lopp, Managing Humans, ch. 28 ("Bored People Quit") |
 | company top risks 1 | Sommerville, Software Engineering 9E, §22.1 "Risk management" |
-| company default alive 1 | Graham, "Default Alive or Default Dead?" (2015) and "The Fatal Pinch" (2014); a16z, "Charts of the Week" (18 September 2026, SVB and SimpleClosure data) |
+| company default alive 1 | Graham, "Default Alive or Default Dead?" (2015), "The Fatal Pinch" (2014) and "Ramen Profitable" (2009); a16z, "Charts of the Week" (18 September 2026, SVB and SimpleClosure data) |
 | company running a raise 1 | Graham, "How to Raise Money" (2013); Wilson Sonsini, The Entrepreneurs Report, Q1 2026 |
 | company date, scope or people 1 | Martin, Clean Agile, ch. 1 (pdf pp. 37–61); Brooks, The Mythical Man-Month, ch. 2 (pp. 14–26) |
 | company which entity 1 | Y Combinator FAQ; IRS pages on corporations and LLCs; IRS Instructions for Form 5472 (Rev. December 2024); Delaware Division of Corporations (annual report, franchise tax methods) |

@@ -2555,3 +2555,12 @@ style.dependencies-in gains Clean Architecture ch. 11 (pdf pp. 99–103) as a sc
 - Three recall tests in a row on Clean Architecture's SOLID chapters (R-176's SRP part, R-177, R-178) came back complete: short chapters, each built on a canonical example. Consistent with T-025; no new thread opened.
 Confidence: high for what the books say.
 
+## [R-179] Finding: ramen profitability on the default-alive card
+
+_Date: 2026-12-05_
+
+company.default-alive gains Graham's "Ramen Profitable" (2009): the definition (revenue that pays the founders' living expenses), its point (it buys time), four advantages (better terms, more attractive to investors, morale, no interruption to raise), what it does not mean (bootstrapping; making money the way the company finally will), and the danger of sliding into consulting. One choose-when line and one evidence quote verified (176 quotes). Recall frozen first (experiments/company-recall/memory-43.md): 4 of 6 fully supported, 2 partly.
+- Partly: recall had "charging users early" as the route; the essay says the company need not make money the way it finally will, and names consulting as the main risk. Recall attributed "aim for it before Demo Day" to this essay; it is in "How to Raise Money" (R-162).
+- Not in recall: the four advantages as a list; investors' three worries that ramen profitability answers; Joe Kraus's "business model in beta", which Graham calls too constraining.
+Confidence: high for what the essay says.
+

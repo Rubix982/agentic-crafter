@@ -246,3 +246,4 @@
 - [R-176] Coding-styles brain: how much one class should do (Clean Code ch. 10; Clean Architecture ch. 7; Refactoring smells); 38 cards — findings [R-176]
 - [R-177] Coding-styles brain: Liskov substitution (Clean Architecture ch. 9) on the inheritance card — findings [R-177]
 - [R-178] Coding-styles brain: dependency inversion (Clean Architecture ch. 11) on the dependencies card — findings [R-178]
+- [R-179] Company brain: ramen profitability (Graham 2009) on the default-alive card — findings [R-179]

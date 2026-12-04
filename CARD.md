@@ -15,6 +15,31 @@
 
 ## Closed cards
 
+### Card 189 · Company brain, ramen profitability on the default-alive card (R-179) · 2026-12-05
+
+1. **WHERE WE ARE.** company.default-alive asks whether the company reaches
+   profit on the money it has, from Graham's 2014 and 2015 essays; his 2009
+   essay "Ramen Profitable" names the lowest bar for that and is not cited.
+2. **WHAT WE ARE DOING.** Fetch the essay with plain curl and add it as a
+   school with a choose-when line and an evidence quote checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-43.md).
+3. **WHY.** It is not known whether Claude states the definition and the
+   reasons Graham gives (investors, morale, time) correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the essay defines ramen profitability as
+   covering the founders' living expenses, the card gives that as the first
+   target for a default-dead company; if not, it says what the essay means.
+6. **CONSEQUENCE OF NOT DOING IT.** The card says reach profitability but
+   not the smallest version of it worth aiming at first.
+
+   **Result.** The essay defines it as covering the founders' living
+   expenses, so the card gives that as the first target for a small,
+   default-dead company, with Graham's warning about consulting. Recall 4 of
+   6 fully supported, 2 partly. Still 51 cards.
+
+
 ### Card 188 · Coding-styles brain, dependency inversion on the dependencies card (R-178) · 2026-12-05
 
 1. **WHERE WE ARE.** style.dependencies-in covers passing collaborators in

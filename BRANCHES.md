@@ -30,7 +30,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | flywheel or doom loop: holding direction (disagrees with pivot-or-persevere, stated on both cards) (1 card) | built (R-147) | Good to Great |
 | Company & product | bored people quit: detecting boredom, keeping interesting work in front of people (1 card) | built (R-148) | Managing Humans |
 | Company & product | top risks: identify, band, plan, monitor (1 card) | built (R-159) | Sommerville, Software Engineering 9E |
-| Company & product | default alive or default dead: profit on the money left, plan B, the fatal pinch (1 card) | built (R-161) | Graham 2014, 2015; a16z 2026 (SVB, SimpleClosure data) |
+| Company & product | default alive or default dead: profit on the money left, plan B, the fatal pinch (1 card) | built (R-161, R-179) | Graham 2009, 2014, 2015; a16z 2026 (SVB, SimpleClosure data) |
 | Company & product | running a raise: fundraising mode, investors in parallel by expected value, closing, how much to sell, when to stop (1 card) | built (R-162) | Graham 2013; Wilson Sonsini Q1 2026 |
 | Company & product | date, scope or people: the Iron Cross, Brooks's law, cutting scope when the work does not fit (1 card) | built (R-164) | Clean Agile; The Mythical Man-Month ch. 2; METR 2025; DORA 2025 |
 | Company & product | signal or noise: common- and special-cause variation, tampering, system versus person (1 card) | built (R-165) | Scholtes, The Leader's Handbook; Thinking, Fast and Slow |

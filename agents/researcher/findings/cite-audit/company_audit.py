@@ -58,7 +58,8 @@ TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphe
                                "pg-growth-2012": "batch9/pg-growth-2012.txt",
                                "yc-faq": "batch9/yc-faq.txt", "irs-corporations": "batch9/irs-corporations.txt", "irs-llc": "batch9/irs-llc.txt",
                                "irs-i5472-2024": "batch9/irs-i5472-2024.txt", "de-annual-report": "batch9/de-annual-report.txt",
-                               "de-franchise-methods": "batch9/de-franchise-methods.txt"}.items()}
+                               "de-franchise-methods": "batch9/de-franchise-methods.txt",
+                               "pg-ramen-2009": "batch9/pg-ramen-2009.txt"}.items()}
 TEXT["anthropic-agents"] = ROOT / "system-design-brain/sources/llm-anthropic-agents.txt"
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
