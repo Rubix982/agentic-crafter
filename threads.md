@@ -217,3 +217,11 @@ kept from going stale?
 **Opened:** 2026-12-04
 **Question:** Its SKILL.md also asks for page-cited points; E-016's 35/41 sourced points were never judged blind against an answer written without it.
 **Answer:** —
+
+### T-023 · The system-design brain's description is too long to be read where it matters
+
+**Status:** open
+**Parent:** T-018
+**Opened:** 2026-12-04
+**Question:** The SKILL.md description is 5,843 characters after the R-058 to R-070 additions, and the skill listing shows only its first few hundred, so the sources named at the end (dependencies, HTTP caching, TLS, GDPR, AI Act, app stores) cannot help a model decide to open the brain. Should the description become a short list of topics, with the source list moved into the body, and does that change how often the brain is opened for those topics?
+**Answer:** —
