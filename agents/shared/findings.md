@@ -2341,3 +2341,14 @@ One card appended to system-design-brain/cards/req.md; evidence quote on the cit
 - Not in recall: users can work around a missing function but not a failed non-functional requirement; some goals (maintainability) have no metric, and objective verification can cost more than customers will pay; ambiguous requirements get read in the way that simplifies implementation.
 Confidence: high.
 
+## [R-158] Finding: checking requirements before building them
+
+_Date: 2026-12-05_
+
+One card appended to system-design-brain/cards/req.md; evidence quote on the cited page (verified.tsv, 420 rows). Recall frozen first (experiments/req-recall/memory-4.md): 3 of 5 fully supported, 1 partly, 1 unsupported.
+- Supported: the five checks (validity, consistency, completeness, realism, verifiability); the three techniques (reviews, prototyping, test-case generation); validation never finds everything, so requirements must be managed through change.
+- Partly: RV1 (requirements errors cost more to fix than design or coding errors, yes; the recalled "up to 100 times" is not on the page).
+- Unsupported in the pages read: RV5 (a review checklist of comprehensibility, traceability and adaptability).
+- Not in recall: enduring versus volatile requirements; why change is inevitable (environment, payers versus users, diverse users).
+Confidence: high for what the book says.
+

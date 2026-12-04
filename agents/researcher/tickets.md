@@ -4321,3 +4321,29 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-158 · System-design brain: checking requirements before building them
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 166). Freeze recall in
+experiments/req-recall/memory-4.md (sha256 appended to frozen.sha256)
+before reading. Read Sommerville, Software Engineering 9E (key sommerville,
+offset 17), section 4.6 "Requirements validation" (pdf ~pp. 127–129).
+Append sommerville.requirements-validation to cards/req.md; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/req.md (sommerville.requirements-validation appended); verified.tsv (420 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/req-recall/memory-4.md (frozen, frozen.sha256): 3 of 5 fully supported, 1 partly, 1 unsupported
+- agents/shared/findings.md → [R-158]
+
+**Closed:** 2026-12-05
+

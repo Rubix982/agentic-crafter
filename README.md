@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 419 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 420 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
@@ -59,7 +59,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | pcs 1 | Dotson, *Practical Cloud Security* (2019) |
 | podeswa 1 | Podeswa, *The Agile Guide to Business Analysis and Planning* (2021) |
 | stories 2 | Patton, "The New User Story Backlog is a Map" (2008); Wake, "INVEST in Good Stories, and SMART Tasks" (2003); Humanizing Work, "Guide to Splitting User Stories" |
-| sommerville 1 | Sommerville, *Software Engineering*, 9th ed. (2011), ch. 4 |
+| sommerville 2 | Sommerville, *Software Engineering*, 9th ed. (2011), ch. 4 (non-functional requirements; requirements validation) |
 | pay 2, mail 1 | Stripe Docs (webhooks; idempotent requests); Google, "Email sender guidelines" |
 | webq 2 | web.dev, "Web Vitals"; W3C, "What's New in WCAG 2.2" and Understanding 1.4.3 |
 | deps 3 | Spracklen et al., package hallucinations (arXiv 2406.10279); Cox, "Our Software Dependency Problem"; npm ci and pip secure-installs docs; NVD CVE-2024-3094 |

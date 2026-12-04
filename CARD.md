@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 166 · System-design brain, checking requirements before building them (R-158) · 2026-12-05
+
+1. **WHERE WE ARE.** The brain (419 cards) has acceptance criteria first
+   (podeswa.acceptance-criteria-first) and non-functional requirements
+   (R-157), but no card on checking a set of requirements before the build:
+   whether they are valid, consistent, complete, realistic and verifiable.
+2. **WHAT WE ARE DOING.** Write one card (sommerville.requirements-validation)
+   from Sommerville, Software Engineering 9E, section 4.6 (pdf pp.
+   ~127–129); quotes checked by audit.py. Recall frozen first
+   (experiments/req-recall/memory-4.md).
+3. **WHY.** A PoC brief, or a spec written by an AI tool, is rarely checked
+   as a set; it is not known which of Sommerville's checks and techniques
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/req.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the five checks; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** Errors in requirements reach the build,
+   where Sommerville notes they cost most to fix.
+
+   **Result.** Recall 3 of 5 fully supported, 1 partly, 1 unsupported; the
+   card centres on the five checks and writing the test first. 420 in the
+   brain.
+
 ### Card 165 · System-design brain, non-functional requirements stated so they can be tested (R-157) · 2026-12-05
 
 1. **WHERE WE ARE.** The brain (418 cards) has SLOs and what "working"

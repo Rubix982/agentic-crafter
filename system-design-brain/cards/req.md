@@ -79,3 +79,18 @@ Outside-in acceptance tests are in goos.check-from-outside; what "done" means in
 - story: Sommerville's availability example: the clinic system "shall be available to all clinics during normal working hours (Mon–Fri, 08.30–17.30). Downtime within normal working hours shall not exceed five seconds in any one day." It names no function, only a constraint the designers must meet (p. 89).
 - source: Sommerville, "Software Engineering", p. 87 (ch. 4, "Non-functional requirements"; also pp. 85–90)
 - evidence: "Non-functional requirements are often more critical than individual functional requirements."
+
+### sommerville.requirements-validation
+- phase: what-working-means
+- ask: Before building, has the set of requirements been checked as a whole: does it meet users' real needs, do any requirements contradict each other, is anything missing, can it be built with the technology, budget and time available, and could a test show each one is met?
+- drives: A review of the requirements (or the PoC brief, or an AI-written spec) by the people who will use and build the system; a prototype users can try; tests drafted from each requirement before code; a list of which requirements are likely to change; how changes will be proposed and costed once building starts.
+- branches:
+  - if the requirements have not been reviewed as a set -> run the five checks: validity (the real needs, a compromise across stakeholders), consistency (no contradictory constraints or two descriptions of one function), completeness (all functions and constraints), realism (buildable with today's technology, budget and schedule), verifiability (tests could show each is met) (p. 110).
+  - if a requirements error is found late -> fixing it usually costs much more than a design or coding error, because design and implementation change and everything must be re-tested (p. 110).
+  - if you are unsure whether a requirement is right -> try one of three techniques: a review by a team, a prototype users can experiment with, or writing the test first; if a test is hard to design, the requirement will be hard to implement and should be reconsidered (p. 111; podeswa.acceptance-criteria-first).
+  - if the requirements have been agreed -> expect them to change anyway: users find it hard to picture a system in use, so validation rarely finds every problem; plan how changes will be proposed, costed and traced (pp. 111–112).
+  - if you want to know which requirements will move -> separate enduring ones, tied to the core work of the business, from volatile ones, tied to how the work is currently done (p. 112).
+- skip when: [inferred] A one-person prototype whose only purpose is to learn; the moment someone else pays for or depends on it, run the five checks.
+- story: Sommerville's warning about the limit of the method: it is hard even for skilled professionals, and harder for users, to picture the system in operation and judge whether it fits their work, so requirements problems keep surfacing after the document is agreed (p. 111).
+- source: Sommerville, "Software Engineering", p. 111 (ch. 4.6, "Requirements validation"; also pp. 110, 112)
+- evidence: "If a test is difficult or impossible to design, this usually means that the requirements will be difficult to implement and should be reconsidered."

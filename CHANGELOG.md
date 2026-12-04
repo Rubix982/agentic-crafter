@@ -223,3 +223,4 @@
 - [R-155] Coding-styles brain: DRY (The Pragmatic Programmer) added to the duplication card, inferred branch now sourced; 36 cards — findings [R-155]
 - [R-156] Coding-styles brain: reviewing generated code (Pearce et al. 2022; Perry et al. 2023); 37 cards — findings [R-156]
 - [R-157] System-design brain: non-functional requirements (Sommerville, Software Engineering 9E ch. 4); 419 cards — findings [R-157]
+- [R-158] System-design brain: checking requirements before building (Sommerville 9E §4.6); 420 cards — findings [R-158]
