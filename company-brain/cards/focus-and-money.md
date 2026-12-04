@@ -100,3 +100,27 @@ The warning in core.md applies to every case here: funding is a bet by investors
 - evidence:
   - "The biggest advantage of the post-money safe is that the amount of ownership sold is immediately transparent and calculable for both the founder and the investor." [yc-safe-guide]
   - "while the safes are not diluted by each other, the safes will be diluted by the new money raised in the Equity Financing" [yc-safe-guide]
+
+### company.sell-or-keep-going
+- dial: sell when a good offer comes ↔ stay independent to own a much larger market
+- ask: When an offer arrives for the company, is the market really more than ten times bigger than what has been captured so far, are you likely to be number one in it (and what is the market, really, and who will the competitors be), what kind of acquisition is it, and are personal finances or unspoken promises to the team pushing the decision?
+- schools:
+  - The Hard Thing About Hard Things (p. 212): three kinds of technology acquisition: talent or technology (typically $5 million to $50 million), product, sold through the buyer's own channels ($25 million to $250 million), and business, valued on revenue and earnings and possibly very large. Horowitz's advice applies mostly to business acquisitions.
+  - The Hard Thing (p. 213), the rule of thumb: if you are very early in a very large market and have a good chance of being number one, stay independent, because nobody can give you that much forward credit. Google turned down offers of more than $1 billion because its market was bigger than all its buyers'; Pointcast turned down billion-dollar offers, then flaws in its product architecture made customers switch it off, its market collapsed, and it sold for a relatively tiny amount. Ask whether the market is more than an order of magnitude bigger than exploited so far and whether you will be number one; if either answer is no, consider selling. Defining the market is the hard part (was Google in search or portals?).
+  - The Hard Thing (pp. 214–215), Opsware: with under fifty customers and at least ten thousand targets, nobody would pay the forward credit; later, with BMC set to buy either Opsware or BladeLogic, the market being subsumed into a larger one and virtualisation forcing a new R&D race, Opsware ran a short process, got offers from eleven companies, judged the price a local maximum above what it could reach in three to five years, and sold to Hewlett-Packard for $1.65 billion.
+  - The Hard Thing (pp. 215–216), the emotional part: mute both "stay the course" and "sell the thing"; once the company has a real business and is an attractive target, pay the CEO a market salary so the decision is not driven by personal finances; and when employees ask whether the company is for sale, explain the rule (a very large market with a good chance of being number one means staying independent) rather than saying "not for sale".
+- 2025–2026 evidence: Base44, a six-month-old solo-owned company, sold to Wix for $80 million in cash in June 2025 (tc-base44; see company.raise-or-bootstrap).
+- then vs now: [inferred] Talent-and-technology deals now reach small AI companies within months of founding, so Horowitz's first question matters early: is this offer for the people and code, or for a business in a market much bigger than today's?
+- choose when:
+  - if you are early in a market at least ten times larger than captured so far, with a real chance to lead -> stay independent; buyers cannot pay for that future (hard p. 213).
+  - if either the market or your lead is in doubt -> consider selling, and if you do, run a short process with several buyers to find the price (hard pp. 213–215).
+  - if your own salary is pushing you to sell -> fix the salary first, once the company is a business (hard p. 215).
+  - if employees ask whether you will sell -> give them the rule, not a promise (hard p. 216).
+- niche:
+  - Horowitz notes big companies rarely succeed with small acquisitions, because much of the value is a sales method they cannot absorb (hard p. 214).
+  - Pointcast's own product execution caused its market to shrink (hard p. 213).
+- caution: Two sellers' and one non-seller's stories told after the fact by one of the sellers; the market-size judgement it rests on is exactly the part that is hard to know in advance.
+- evidence:
+  - "nobody will be able to afford to pay what you are worth, because nobody can give you that much forward credit" [hard p. 213]
+  - "I sold the company to Hewlett-Packard for $1.65 billion" [hard p. 215]
+  - "6-month-old, solo-owned vibe coder Base44 sells to Wix for $80M cash" [tc-base44]

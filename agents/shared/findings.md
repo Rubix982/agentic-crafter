@@ -2157,3 +2157,14 @@ One card appended to company-brain/cards/team.md; 2 of 2 evidence quotes verifie
 - The card's caution notes that shock rules that embarrass or fine people can damage trust in a small team.
 Confidence: high for what the book says.
 
+## [R-139] Finding: should you sell the company
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/focus-and-money.md; 3 of 3 evidence quotes verified (company verified.tsv, 130 quotes). Recall frozen first (experiments/company-recall/memory-26.md): 1 of 5 fully supported, 1 partly, 3 unsupported — the lowest score so far, and in line with T-025 (misses in examples and specifics).
+- Supported: SL1 (early in a very large market with a good chance of being number one: stay independent).
+- Partly: SL3 (Opsware sold to HP, for $1.65 billion in this chapter; the reasons were BMC set to buy Opsware or BladeLogic, the market being subsumed into systems and network management, virtualisation, and eleven offers signalling a local maximum, not "the market would not grow fast enough").
+- Unsupported: SL2 (the chapter's examples are Google, which refused offers over $1 billion, and Pointcast, which refused billion-dollar offers and then collapsed; Facebook and Yahoo are not in it); SL4 and SL5 (mission inside the acquirer, team appetite: not in the chapter; its emotional advice is to pay the CEO a market salary and explain the rule to employees).
+- Not in recall: the three acquisition types with typical price ranges; the forward-credit argument.
+Confidence: high for what the book says.
+

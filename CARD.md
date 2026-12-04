@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 147 · Company brain, should you sell the company (R-139) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (35 cards) has Base44's sale to Wix
+   as a case and Opsware's sale of its hosting business in the pivot card,
+   but no card on deciding whether to accept an offer for the whole
+   company.
+2. **WHAT WE ARE DOING.** Write one card (company.sell-or-keep-going) from
+   The Hard Thing About Hard Things, "Should You Sell Your Company?" (pdf
+   pp. ~212–216, user's library); quotes checked by company_audit.py.
+   Recall frozen first (experiments/company-recall/memory-26.md).
+3. **WHY.** Founders of small AI-era companies get early offers; it is not
+   known which of Horowitz's criteria and cases Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the market-size test; if lower, it corrects the criteria.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain covers raising money but not
+   the other end of the same decision.
+
+   **Result.** Recall 1 of 5 fully supported, 1 partly, 3 unsupported: the
+   chapter's cases are Google and Pointcast, not Facebook and Yahoo. The
+   card keeps to the text, centred on the market-size and number-one test.
+   36 cards in the company brain.
+
 ### Card 146 · Company brain, programming the culture of a small company (R-138) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (34 cards) has trust and conflict,

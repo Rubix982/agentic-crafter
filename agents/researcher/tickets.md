@@ -3809,3 +3809,30 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-139 · Company brain: should you sell the company
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 147). Freeze recall in
+experiments/company-recall/memory-26.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard),
+"Should You Sell Your Company?" (pdf pp. ~212–216). Append
+company.sell-or-keep-going to company-brain/cards/focus-and-money.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.sell-or-keep-going appended); verified.tsv (130 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-26.md (frozen, frozen.sha256): 1 of 5 fully supported, 1 partly, 3 unsupported
+- agents/shared/findings.md → [R-139]
+
+**Closed:** 2026-12-05
+
