@@ -2421,3 +2421,32 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-088]
 
 **Closed:** 2026-12-04
+
+### R-089 · System-design brain: children's data and age checks
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 95). Fetch the Federal Register final rule
+2025-05904 (raw text via the Federal Register API) and the relevant sections
+of the UK Online Safety Act 2023 from legislation.gov.uk (Ofcom's pages
+returned 403 to plain curl) into
+agents/researcher/findings/web-sources/children/, parsed with `python3 -I`.
+Append one card (privacy.children-and-age-checks) to
+system-design-brain/cards/privacy.md; copy sources; WEB entries; URL rows;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/privacy.md (privacy.children-and-age-checks, appended); sources (gitignored; the Federal Register full text returned a bot check and Ofcom returned 403, neither worked around; text from govinfo.gov and legislation.gov.uk); lookup.py WEB; source-urls.tsv; verified.tsv (392); SKILL.md body and description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/children-recall/memory.md (frozen): 7 of 7 supported; Ofcom's July 2025 enforcement date not verified, so not on the card
+- agents/shared/findings.md → [R-089]
+
+**Closed:** 2026-12-04

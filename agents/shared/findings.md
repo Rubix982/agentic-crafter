@@ -1658,3 +1658,13 @@ One card appended to company-brain/cards/deciding.md; 3 of 3 evidence quotes ver
 - Good to Great ch. 4 (PDF pages): A&P closed The Golden Key because it "didn't like the answers" (p. 82) while Kroger rebuilt around superstores; charismatic leaders become the de facto reality (p. 86); four practices: questions, dialogue and debate, autopsies without blame, red flag mechanisms (pp. 88–94), "turning information into information that cannot be ignored"; companies rarely fail for lack of information (p. 93); Stockdale: "The optimists" (p. 100).
 - TechCrunch AI graveyard (November 2026): Relay shut down in August 2026 as platforms built similar automation; Ollie's co-founder: "We got close, but ultimately couldn't keep up"; S&P Global figure of about 42% of AI initiatives abandoned.
 Confidence: high for quotes; Good to Great's method (retrospective selection) is noted on the card.
+
+## [R-089] Finding: children's data and age checks (COPPA 2025, UK Online Safety Act)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/privacy.md; evidence quote found in the saved copy (verified.tsv, 392 rows). Recall frozen first (experiments/children-recall/memory.md): 7 of 7 supported.
+- FTC final rule (22 April 2025): effective 23 June 2025, compliance by 22 April 2026 (with stated exceptions); separate verifiable parental consent for third-party disclosures such as ad networks unless integral to the service; written data retention policy and no indefinite retention; written information security programme; personal information now includes government-issued and biometric identifiers; mobile numbers added to online contact information.
+- UK Online Safety Act 2023: s.12(4)/(6) age verification or estimation "highly effective at correctly determining whether or not a particular user is a child" for primary priority content (s.12 in force 10 January 2024); Sch. 13 para 4 penalties up to the greater of £18 million and 10% of qualifying worldwide revenue.
+- Federal Register full text (bot check) and Ofcom (403) were not worked around.
+Confidence: high for the texts; enforcement timing in the UK depends on Ofcom codes not read here.

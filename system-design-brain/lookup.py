@@ -154,6 +154,9 @@ WEB = {
     "serving-mdn-nosniff": ("serving-mdn-nosniff.txt", None),  # MDN, X-Content-Type-Options
     "serving-mdn-disposition": ("serving-mdn-disposition.txt", None),  # MDN, Content-Disposition
     "serving-aws-presigned": ("serving-aws-presigned.txt", None),  # AWS S3 User Guide, Sharing objects with presigned URLs
+    "children-ftc-coppa-2025": ("children-ftc-coppa-2025.txt", None),  # FTC, COPPA Rule final amendments, 90 FR (22 Apr 2025) (R-089)
+    "children-uk-osa-s12": ("children-uk-osa-s12.txt", None),  # UK Online Safety Act 2023, s.12 (safety duties protecting children)
+    "children-uk-osa-sch13": ("children-uk-osa-sch13.txt", None),  # UK Online Safety Act 2023, Sch. 13 (penalties)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 95 · System-design brain, children's data and age checks (COPPA 2025, UK Online Safety Act) (R-089) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (391 cards) has privacy duties for adults
+   (privacy.*) but nothing on users who may be children, where the US rule
+   changed in 2025 and the UK requires age checks for some services.
+2. **WHAT WE ARE DOING.** Write one card from the FTC's final COPPA rule
+   amendments (Federal Register, 22 April 2025) and the UK Online Safety Act
+   2023 (legislation.gov.uk), fetched after this card, quotes checked by
+   audit.py. Recall frozen first (experiments/children-recall/memory.md).
+3. **WHY.** Consumer products, games and chat features reach children
+   whether planned or not; it is not known which 2025 changes and dates
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/privacy.md, WEB,
+   sources, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the design consequences; if lower, it corrects the rules and dates.
+6. **CONSEQUENCE OF NOT DOING IT.** Products designed with the brain collect
+   children's data and share it with advertisers without the separate consent
+   the 2025 rule requires.
+
+   **Result.** Recall 7 of 7; the card centres on the design consequences
+   (separate consent for third-party disclosure, retention limits, security
+   programme, highly effective age checks). 392 in the brain.
+
 ### Card 94 · Company brain, hearing the brutal facts (Good to Great) (R-088) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (19 cards) has when to pivot

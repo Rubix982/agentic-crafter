@@ -66,6 +66,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | cost 1 | Google Cloud Billing docs (budgets, spend caps, disabling billing); AWS Cost Management docs (Budgets, budget actions, AI budgets) |
 | privacy 2 | GDPR (Regulation (EU) 2016/679) Articles 3, 12, 27, 28, 33, 34, 83, as adopted, via legislation.gov.uk |
 | privacy +1 (cookies) | EDPB Cookie Banner Taskforce report (2023); EDPB Guidelines 2/2023 v2.0 (2024); UK Data (Use and Access) Act 2025, Schedule 12 |
+| privacy +1 (children) | FTC, COPPA Rule final amendments (Federal Register, 22 April 2025); UK Online Safety Act 2023, s. 12 and Sch. 13 |
 | aiact 1 | AI Act (Regulation (EU) 2024/1689) Articles 50, 99, 111, 113 as amended, via artificialintelligenceact.eu; European Commission AI Act page |
 | websec +1 | NIST SP 800-63B-4, "Password Verifiers" and related sections |
 | websec +1 (logging) | OWASP Logging Cheat Sheet |

@@ -260,6 +260,7 @@ pay.sending-webhooks	webhooks-standard	section "Specification"	in the cited sect
 privacy.breach-72-hours	privacy-gdpr	section "Article 33"	in the cited section	2026-12-04
 privacy.processors-and-requests	privacy-gdpr	section "Article 28"	in the cited section	2026-12-04
 privacy.cookie-consent	cookies-edpb-taskforce	whole document	in the saved copy	2026-12-04
+privacy.children-and-age-checks	children-ftc-coppa-2025	whole document	in the saved copy	2026-12-04
 releaseit.slow-or-silent-dependency	releaseit	p. 46	on page	2026-12-04
 releaseit.answer-now-or-later	releaseit	p. 143	on page	2026-12-04
 releaseit.business-rules-when-dependency-down	releaseit	p. 117	on page	2026-12-04

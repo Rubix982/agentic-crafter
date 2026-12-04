@@ -7,6 +7,7 @@ Added R-079, fetched 2026-12-04, cited as whole documents:
 - cookies-edpb-taskforce: European Data Protection Board, "Report of the work undertaken by the Cookie Banner Taskforce" (adopted 17 January 2023).
 - cookies-edpb-guidelines: EDPB, "Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive", version 2.0 (adopted 7 October 2024).
 - cookies-uk-sch12: UK Data (Use and Access) Act 2025, section 112 and Schedule 12 (new Schedule A1 to the Privacy and Electronic Communications Regulations), in force 5 February 2026, from legislation.gov.uk. The ICO's guidance pages refused automated requests.
+- children-ftc-coppa-2025: US Federal Trade Commission, "Children's Online Privacy Protection Rule", final rule, Federal Register document 2025-05904 (22 April 2025), text from the GPO PDF on govinfo.gov (the Federal Register's full-text page returned a bot check); children-uk-osa-s12, children-uk-osa-sch13: UK Online Safety Act 2023, section 12 and Schedule 13, from legislation.gov.uk (Ofcom's pages returned 403) (added R-089).
 
 These cards say what the text requires; they are not legal advice. Which personal data to collect and how soon to delete it is in ddia.personal-data; what to log for investigations in bsrs.investigation-logging.
 
@@ -58,3 +59,21 @@ These cards say what the text requires; they are not legal advice. Which persona
 - story: The EDPB taskforce, formed to coordinate the handling of cookie-banner complaints filed by the privacy group NOYB, listed the practices it found: no reject button on the first layer, pre-ticked boxes, reject as a link, deceptive colours and contrast, "legitimate interest" in the banner's deeper layers, essential cookies inaccurately classified, and no way back to withdraw (cookies-edpb-taskforce).
 - source: EDPB, "Report of the work undertaken by the Cookie Banner Taskforce" (17 January 2023) [doc cookies-edpb-taskforce]
 - evidence: "a vast majority of authorities considered that the absence of refuse/reject/not consent options on any layer with a consent button of the cookie consent banner is not in line with the requirements for a valid consent"
+
+### privacy.children-and-age-checks
+- phase: scale-and-stakes
+- ask: Could children use the product (a game, a chat feature, homework help, a social app), and if so, does the design know who is under 13 in the US or a child in the UK, get the right consent before collecting or sharing their data, and keep harmful content away from them?
+- drives: Whether the product is directed to children or will knowingly have child users; age gates and age checks; parental consent flows; which third parties (ad networks, analytics) receive children's data; retention limits; a written security programme; content controls.
+- branches:
+  - if the product is directed to children under 13, or you know you collect personal information from them -> COPPA applies, with notice to parents and verifiable parental consent (children-ftc-coppa-2025).
+  - if children's data would go to third parties such as ad networks -> the 2025 amendments require separate verifiable parental consent for those disclosures; a parent can agree to collection without agreeing to disclosure, except where disclosure is integral to the service (children-ftc-coppa-2025).
+  - if you keep children's data -> publish a written data retention policy and keep it only as long as reasonably necessary; the rule prohibits keeping it indefinitely (children-ftc-coppa-2025).
+  - if you hold children's data at all -> maintain a written information security programme with safeguards suited to the data's sensitivity and the operator's size, and name someone to run it (children-ftc-coppa-2025).
+  - if you collect face, voice or other biometric data, or government identifiers -> they now count as personal information under the rule (children-ftc-coppa-2025).
+  - on timing -> the amended rule took effect on 23 June 2025, and most of it had to be complied with by 22 April 2026 (children-ftc-coppa-2025).
+  - if UK children can reach the most harmful kinds of content on the service -> the Online Safety Act requires age verification or age estimation that is "highly effective at correctly determining whether or not a particular user is a child" (children-uk-osa-s12); fines can reach the greater of £18 million and 10% of qualifying worldwide revenue (children-uk-osa-sch13).
+  - if the product is an AI chat or companion feature -> [inferred] assume children will try it, decide before launch whether it will be age-gated, and keep conversation data out of third-party advertising and training without the consents above.
+- skip when: [inferred] A business-to-business product sold to companies, with no consumer sign-up.
+- story: The FTC's own summary of the change: because operators must now get separate consent for third-party disclosures, parents "will have to provide consent for disclosures to third parties such as ad networks" (children-ftc-coppa-2025).
+- source: FTC, Children's Online Privacy Protection Rule, final rule, 90 Federal Register (22 April 2025) [doc children-ftc-coppa-2025]
+- evidence: "operators must obtain separate verifiable parental consent for disclosures to third parties"
