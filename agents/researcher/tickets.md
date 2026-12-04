@@ -1636,3 +1636,30 @@ reinstall; commit and push.
 - agents/shared/findings.md → [R-059]
 
 **Closed:** 2026-12-04
+
+### R-060 · System-design brain: TLS certificate lifetimes and HTTPS-only
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 66). Fetch the CA/Browser Forum's ballot SC-081
+page, Let's Encrypt's posts on 45-day certificates and on ending expiration
+emails, MDN's Strict-Transport-Security reference and hstspreload.org into
+agents/researcher/findings/web-sources/tls/, one folder per source, parsed
+with `python3 -I`. Write system-design-brain/cards/tls.md (two cards); copy
+sources; WEB entries; URL rows; audit; update SKILL.md, BRANCHES.md, README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/tls.md (tls.automate-certificate-renewal, tls.https-only); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (371); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/tls-recall/memory.md (frozen): 7 of 8 supported, 1 partly (intermediate 200/100-day steps not on the saved ballot page); missed the 64-day step and hstspreload.org's advice against preloading
+- agents/shared/findings.md → [R-060]
+
+**Closed:** 2026-12-04

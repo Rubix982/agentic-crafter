@@ -1389,3 +1389,13 @@ Two cards in system-design-brain/cards/http.md, evidence quotes found in the sav
 - Valve's statement on Steam, 25 December 2015: a caching configuration deployed during a DoS attack cached traffic for authenticated users; between 11:50 and 13:20 PST pages for about 34k users could be served to others.
 - MDN: a cookie alone does not make a response private; there is no way to delete a long-lived response from intermediate caches.
 Confidence: high.
+
+## [R-060] Finding: TLS certificate lifetimes and HTTPS-only
+
+_Date: 2026-12-04_
+
+Two cards in system-design-brain/cards/tls.md, evidence quotes found in the saved copies (verified.tsv, 371 rows). Recall frozen first (experiments/tls-recall/memory.md): 7 of 8 claims supported, 1 partly (TL1: the ballot page confirms 398 → 47 days from March 2026 to March 2029, but not the 200- and 100-day steps I recalled). Two things recall missed entirely, both now on the cards:
+- Let's Encrypt moves its default to 64-day certificates on 10 February 2027 (last 90-day certificates expire 11 May 2027), then 45 days on 16 February 2028; authorization reuse 30 days → 10 days → 7 hours. It advises renewing at about two-thirds of lifetime and grepping for hard-coded 83, 80 or 60.
+- hstspreload.org: "While HSTS is recommended, HSTS preloading is not recommended", because major browsers now upgrade navigations to HTTPS themselves.
+Also: ballot SC-081v3 passed with 25 of 30 certificate issuers voting yes (vote ended 11 April 2025); Let's Encrypt expiry emails ended 4 June 2025.
+Confidence: high for quoted dates; the 200/100-day intermediate steps are unverified here.

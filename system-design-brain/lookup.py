@@ -99,6 +99,12 @@ WEB = {
     "http-rfc9111": ("http-rfc9111.txt", None),  # RFC 9111, HTTP Caching (R-059)
     "http-mdn-caching": ("http-mdn-caching.txt", None),  # MDN, HTTP caching guide
     "http-steam-2015": ("http-steam-2015.txt", None),  # Valve, "Update on Christmas Issues" (Steam, December 2015)
+    "tls-cabf-sc081": ("tls-cabf-sc081.txt", None),  # CA/Browser Forum ballot SC-081v3 (R-060)
+    "tls-le-45": ("tls-le-45.txt", None),  # Let's Encrypt, Decreasing Certificate Lifetimes to 45 Days (2025-12-02)
+    "tls-le-64": ("tls-le-64.txt", None),  # Let's Encrypt, 64-Day Certificate Lifetimes Coming Feb 2027 (2026-10-07)
+    "tls-le-email": ("tls-le-email.txt", None),  # Let's Encrypt, Expiration Notification Service Has Ended (2025-06-26)
+    "tls-mdn-hsts": ("tls-mdn-hsts.txt", None),  # MDN, Strict-Transport-Security
+    "tls-hsts-preload": ("tls-hsts-preload.txt", None),  # hstspreload.org
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

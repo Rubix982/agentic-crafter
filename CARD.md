@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 66 · System-design brain, TLS certificates and HTTPS-only (R-060) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (369 cards) has no card on certificates or
+   on forcing HTTPS, although certificate lifetimes are being cut in stages
+   from March 2026.
+2. **WHAT WE ARE DOING.** Write two cards from the CA/Browser Forum's ballot
+   SC-081, Let's Encrypt's announcements, MDN's Strict-Transport-Security
+   page and hstspreload.org (fetched after this card), quotes checked by
+   audit.py. Recall frozen first (experiments/tls-recall/memory.md).
+3. **WHY.** Expired certificates take whole products offline, and the
+   schedule changed after much of Claude's training data; it is not known
+   which dates Claude gets wrong.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/tls.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall of the dates is at least 90%, the
+   cards centre on automation and monitoring; if lower, they correct dates.
+6. **CONSEQUENCE OF NOT DOING IT.** A design that renews certificates by hand
+   or by email reminder fails on a schedule that is now fixed in advance.
+
+   **Result.** Recall 7 of 8 supported, 1 partly; it missed Let's Encrypt's
+   64-day step (10 February 2027) and that hstspreload.org now advises
+   against preloading. Two cards; 371 in the brain.
+
 ### Card 65 · System-design brain, HTTP caching: personal responses and static assets (R-059) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (367 cards) has CDN cost and placement

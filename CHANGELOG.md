@@ -116,3 +116,4 @@
 - [R-057] System-design brain, web product quality: Core Web Vitals, WCAG 2.2 accessibility baseline; 364 cards — findings [R-057]
 - [R-058] System-design brain: dependencies (packages models invent, inspect before adopting, install what you reviewed); 367 cards — findings [R-058]
 - [R-059] System-design brain: HTTP caching (personal responses never in shared caches, versioned static assets); 369 cards — findings [R-059]
+- [R-060] System-design brain: TLS (automated certificate renewal under shrinking lifetimes, HTTPS-only with HSTS); 371 cards — findings [R-060]

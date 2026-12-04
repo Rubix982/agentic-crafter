@@ -75,3 +75,9 @@ deps-nvd-xz	https://nvd.nist.gov/vuln/detail/CVE-2024-3094
 http-rfc9111	https://www.rfc-editor.org/rfc/rfc9111
 http-mdn-caching	https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
 http-steam-2015	https://store.steampowered.com/news/19852/
+tls-cabf-sc081	https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/
+tls-le-45	https://letsencrypt.org/2025/12/02/from-90-to-45/
+tls-le-64	https://letsencrypt.org/2026/10/07/64-day-certs/
+tls-le-email	https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended/
+tls-mdn-hsts	https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+tls-hsts-preload	https://hstspreload.org/
