@@ -180,11 +180,11 @@ kept from going stale?
 
 ### T-018 · Stemming and synonyms for search across brains
 
-**Status:** open
+**Status:** answered
 **Parent:** T-013
 **Opened:** 2026-12-03
 **Question:** Would light stemming ("retry"/"retries", "isolated"/"isolation") and a small synonym list ("customer's data separate" -> tenant isolation) raise search recall on the system-design brain, measured on fresh questions written before the change (the E-034 questions were used for tuning)?
-**Answer:** —
+**Answer:** Not on this test (E-038): on 20 fresh questions, baseline, stemming and stemming+synonyms each found 23 of 24 expected cards in the top 20 and 20 of 24 in the top 5. The baseline was near its ceiling, likely because the questions were written by the cards' author; a fairer test is T-024.
 
 ### T-019 · Keep acquired companies' cases current
 
@@ -225,3 +225,11 @@ kept from going stale?
 **Opened:** 2026-12-04
 **Question:** The SKILL.md description is 5,843 characters after the R-058 to R-070 additions, and the skill listing shows only its first few hundred, so the sources named at the end (dependencies, HTTP caching, TLS, GDPR, AI Act, app stores) cannot help a model decide to open the brain. Should the description become a short list of topics, with the source list moved into the body, and does that change how often the brain is opened for those topics?
 **Answer:** Yes for the first part: all three descriptions now fit in 1,400 characters with their "Use when" clauses visible (E-037, decisions.md). Whether the brains are opened more often for the new topics is untested; that needs runs.
+
+### T-024 · Does system-design search find the right cards for questions written by someone other than the card author?
+
+**Status:** open
+**Parent:** T-018
+**Opened:** 2026-12-04
+**Question:** E-038's 20 questions were written by the author of most expected cards, and the current search already found 23 of 24 in the top 20. Using questions written by the user or taken verbatim from real conversations (with expected cards fixed before searching), is recall still near the ceiling, and do stemming or synonyms then help?
+**Answer:** —

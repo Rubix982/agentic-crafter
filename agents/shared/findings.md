@@ -1678,3 +1678,14 @@ One card appended to coding-styles-brain/cards/core.md; 3 of 3 evidence quotes v
 - Armstrong 2003: "Let it crash", "Do not program defensively", supervisors recover.
 - The two use "defensive" in opposite senses; both prescribe failing fast.
 Confidence: high.
+
+## [E-038] Finding: stemming and synonyms do not raise system-design search recall on 20 fresh questions
+
+_Date: 2026-12-04_
+
+Variants and a 25-entry synonym list were frozen before any question existed; 20 questions in a founder's words with 24 expected cards were frozen next; search was run only after both.
+- Top 20: 23 of 24 expected cards for the current search, light stemming, and stemming plus synonyms alike. Top 5: 20 of 24 for all three. Individual ranks moved both ways (stemming lifted Q16 from 10th to 4th and Q15 to 1st; synonyms pushed Q7 from 2nd to 17th and Q12 from 4th to 9th).
+- The one miss in every variant: Q3, one company's data seen by another, expected saas.isolation-not-auth (34th baseline, 66th with stemming); the synonym list had no entry for "companies".
+- Interpretation, stated narrowly: on these questions there is nothing for either change to gain, because the baseline is near its ceiling; the questions were written by the author of most expected cards, so this does not show that ordinary users' wording is found as well. E-034's three misses came from a different situation (questions written before the cards' wording was known).
+- Decision: search unchanged (rule: adopt only with at least 3 more top-20 hits). T-018 answered on this test; T-024 opened for questions written by someone else.
+Confidence: high for these numbers; low that they generalise to other people's wording.

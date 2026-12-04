@@ -17,6 +17,34 @@
 
 ## Closed cards
 
+### Card 97 · Does light stemming plus a small synonym list raise system-design search recall? (E-038, T-018) · 2026-12-04
+
+1. **WHERE WE ARE.** E-034 found the system-design search misses cards when
+   the user's words differ in form ("retry"/"retries") or vocabulary
+   ("customer's data separate"/"tenant isolation"); its three questions were
+   then used for tuning, so they cannot test a fix (T-018).
+2. **WHAT WE ARE DOING.** Freeze a stemming rule and a synonym list, then 20
+   fresh plain-language questions with expected cards, then score top-20 and
+   top-5 recall for the current search, stemming alone, and stemming plus
+   synonyms (experiments/search-stem/).
+3. **WHY.** Whether either change finds more of the expected cards on
+   questions it was not tuned on is unknown.
+4. **WHAT IS AFFECTED.** system-design-brain/lookup.py search (and crafter's
+   copy of BM25) if adopted; crafter SKILL.md's advice to rephrase; T-018.
+5. **CONCLUSION IF WE DO IT.** If a variant finds at least 3 more expected
+   cards in the top 20 than the current search and loses at most 1, adopt it
+   in lookup.py and crafter; otherwise keep the current search and record
+   T-018 as answered "no".
+6. **CONSEQUENCE OF NOT DOING IT.** The brain's main entry point keeps
+   missing cards for ordinary wording, and the rephrasing advice stays the
+   only fix.
+
+   **Result.** Second branch: no variant found more expected cards (23 of 24
+   in the top 20 for all three; 20 of 24 in the top 5). The baseline was near
+   its ceiling because the questions' author also wrote the cards, so the
+   test could not have shown a gain of 3; search left unchanged, and a test
+   with questions from someone else is logged as T-024.
+
 ### Card 96 · Coding-styles brain, fail fast or program defensively (R-090) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (22 cards) has how errors are

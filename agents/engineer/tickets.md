@@ -1072,3 +1072,32 @@ the description or body. Reinstall the three skills; run the crafter
 - agents/shared/decisions.md → [E-037]
 
 **Closed:** 2026-12-04
+
+### E-038 · Test light stemming and a synonym list on system-design search (T-018)
+
+**Status:** closed
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 97). In experiments/search-stem/: (1) write
+variants.md with the stemming rule and synonyms.json with at most 25 synonym
+pairs from general product vocabulary, and freeze both (sha256) before any
+question exists; (2) write questions.md: 20 questions in a founder's plain
+words, each with 1–2 expected system-design card IDs chosen without running
+search, and freeze it; (3) write run.py reproducing lookup.py's search (BM25
+over substring counts, top 20) and the two variants; report top-20 and top-5
+hits per variant. Decision rule fixed in advance on the card. No billed runs.
+Time-box: one sitting.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- experiments/search-stem/: variants.md and synonyms.json (frozen first, frozen-variants.sha256), questions.md (frozen second, frozen-questions.sha256), run.py, results.txt
+- result: top-20 hits 23/24 for baseline, stemming and stemming+synonyms alike; top-5 20/24 for all three; decision rule (at least +3) not met, search unchanged
+- agents/shared/findings.md → [E-038]; threads.md T-018 answered, T-024 opened
+
+**Closed:** 2026-12-04

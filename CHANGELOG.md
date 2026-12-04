@@ -148,3 +148,4 @@
 - [R-088] Company brain: hearing the brutal facts (Good to Great, 2026 AI shutdowns); 20 cards — findings [R-088]
 - [R-089] System-design brain: children's data and age checks (COPPA 2025 amendments, UK Online Safety Act); 392 cards — findings [R-089]
 - [R-090] Coding-styles brain: fail fast or program defensively (The Pragmatic Programmer, Armstrong); 23 cards — findings [R-090]
+- [E-038] Search spike: stemming and synonyms gave no top-20 gain on 20 fresh questions (23/24 for all; ceiling effect); search unchanged; T-018 answered, T-024 opened — findings [E-038]
