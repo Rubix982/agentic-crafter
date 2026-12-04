@@ -2,6 +2,7 @@
 
 Source, fetched 2026-12-04:
 - privacy-gdpr: Regulation (EU) 2016/679, the General Data Protection Regulation, Articles 3, 12, 27, 28, 33, 34 and 83 in the original version as adopted by the EU, from legislation.gov.uk (The National Archives); EUR-Lex refused automated requests. Cited by article.
+- privacy-gdpr-transfers: GDPR Articles 44, 45, 46 and 49 as adopted, from legislation.gov.uk, fetched 2026-12-05 (added R-172). privacy-ec-adequacy: European Commission, "Adequacy decisions", https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en, fetched 2026-12-05. Court records on the EU-US Data Privacy Framework challenge could not be fetched (EUR-Lex returned an empty 202; the Court of Justice case page is a script app).
 
 Added R-079, fetched 2026-12-04, cited as whole documents:
 - cookies-edpb-taskforce: European Data Protection Board, "Report of the work undertaken by the Cookie Banner Taskforce" (adopted 17 January 2023).
@@ -77,3 +78,21 @@ These cards say what the text requires; they are not legal advice. Which persona
 - story: The FTC's own summary of the change: because operators must now get separate consent for third-party disclosures, parents "will have to provide consent for disclosures to third parties such as ad networks" (children-ftc-coppa-2025).
 - source: FTC, Children's Online Privacy Protection Rule, final rule, 90 Federal Register (22 April 2025) [doc children-ftc-coppa-2025]
 - evidence: "operators must obtain separate verifiable parental consent for disclosures to third parties"
+
+### privacy.transfers-outside-eu
+- phase: data
+- ask: Where will EU users' personal data be stored or read from (the founders' own country, a cloud region, a model API, a support tool), does each destination have an EU adequacy decision, and if not, which Article 46 safeguard covers the transfer?
+- drives: Hosting region and vendor choice; the transfer basis recorded for each processor (adequacy or standard contractual clauses); where founders and support staff read data from; the privacy notice.
+- branches:
+  - if personal data from the EU goes to a country outside it, including onward transfers from there -> the transfer may take place only if the conditions of Chapter V are met (Art. 44).
+  - if the destination has an adequacy decision -> no specific authorisation is needed (Art. 45(1)). The Commission's list on 5 December 2026: Andorra, Argentina, Brazil, Canada (commercial organisations), Faroe Islands, Guernsey, Israel, Isle of Man, Japan, Jersey, New Zealand, Republic of Korea, Switzerland, the United Kingdom, the United States (commercial organisations participating in the EU-US Data Privacy Framework), Uruguay and the European Patent Organisation (privacy-ec-adequacy).
+  - if a US provider will hold the data -> the US entry covers only organisations participating in the EU-US Data Privacy Framework; confirm the provider participates, or use a safeguard below (privacy-ec-adequacy).
+  - if the destination has no adequacy decision, as for most founders' home countries -> use an Article 46 safeguard; standard data protection clauses adopted by the Commission need no authorisation from a supervisory authority, and the others are binding corporate rules, approved codes of conduct and approved certifications, the last two with binding commitments from the recipient (Art. 46(2)).
+  - if you hope to rely on the person's consent or on contract necessity instead -> Article 49's derogations apply only when there is neither adequacy nor a safeguard; consent must be explicit and given after the person is told the risks, and the last-resort ground covers only transfers that are not repetitive and concern a limited number of people, with the supervisory authority informed (Art. 49(1)).
+  - if the founders or support staff read EU users' data from outside the EU -> [inferred] treat that access as a transfer to their country and cover it like any other.
+  - if a decision you rely on might change -> the Commission reviews adequacy decisions periodically (it published its first review of the US framework on 9 October 2024) (privacy-ec-adequacy); [from secondary sources, court records not fetched] the framework's decision has been challenged in the EU courts, so check its status before relying on it alone.
+- skip when: [inferred] No users in the EU and no personal data from EU customers.
+- story: The list moves: the Commission renewed the UK decisions in December 2025, adopted mutual adequacy decisions with Brazil on 27 January 2026, and announced steps toward a mutual arrangement with Kenya on 16 November 2026 (privacy-ec-adequacy).
+- source: Regulation (EU) 2016/679 (GDPR), section "Article 46" (also Articles 44, 45 and 49) [doc privacy-gdpr-transfers]
+- evidence: "standard data protection clauses adopted by the Commission in accordance with the examination procedure referred to in Article 93(2)"
+

@@ -4723,3 +4723,32 @@ chained with &&. Not legal advice.
 
 **Closed:** 2026-12-05
 
+### R-172 · System-design brain: personal data leaving the EU
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 181). Freeze recall in
+experiments/gdpr-recall/memory-2.md (hash appended to frozen.sha256) before
+reading. Fetch with plain curl: GDPR Articles 44, 45, 46 and 49 (EUR-Lex or
+legislation.gov.uk, as the existing privacy-gdpr source), the European
+Commission's "Adequacy decisions" page, and a primary source for the EU–US
+Data Privacy Framework's status in 2025–2026. Register WEB keys in
+lookup.py and source-urls.tsv. Add privacy.transfers-outside-eu to
+cards/privacy.md; audit; BRANCHES.md; README; SKILL.md count; reinstall;
+commit and push, chained with &&. Not legal advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/privacy.md (privacy.transfers-outside-eu; sources noted in the file header); lookup.py WEB keys privacy-gdpr-transfers, privacy-ec-adequacy; source-urls.tsv; verified.tsv (425 rows, quote in the cited section); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/gdpr-recall/memory-2.md (hash appended to frozen.sha256): 3 of 7 fully supported, 2 partly, 2 not checkable
+- agents/shared/findings.md → [R-172]
+
+**Closed:** 2026-12-05
+

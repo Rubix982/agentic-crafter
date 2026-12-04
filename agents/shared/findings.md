@@ -2491,3 +2491,13 @@ One card added to system-design-brain/cards/pay.md (pay.recurring-consent-and-ca
 - A Federal Register API search on 5 December 2026 (FTC, "negative option", newest first) found no proposed rule after the March 2026 notice; that is a search result, not a statement by the FTC.
 Confidence: high for what the fetched texts say; not legal advice, and state laws other than those named are not covered.
 
+## [R-172] Finding: personal data leaving the EU
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/privacy.md (privacy.transfers-outside-eu), evidence from GDPR Article 46(2)(c), found in the cited section (425 rows). Sources: GDPR Articles 44, 45, 46 and 49 as adopted (legislation.gov.uk, saved with "## Article" headings like the existing GDPR file) and the European Commission's adequacy page. Court records on the EU-US Data Privacy Framework challenge could not be fetched: EUR-Lex returned an empty 202 (a bot check; not worked around) and the Court of Justice's case page is a script app. The card says so and marks the court-challenge point as coming from secondary sources. Recall frozen first (experiments/gdpr-recall/memory-2.md).
+- Supported: Article 44's general principle, including onward transfers; Article 45 needing no specific authorisation; Article 46's safeguards (Commission clauses, binding corporate rules, codes, certification).
+- Partly: the adequacy list was right except that it missed Brazil (mutual decisions adopted 27 January 2026) and was unsure of the European Patent Organisation, which is listed; Article 49's text limits the "not repetitive, limited number" condition to its last-resort ground, while recall applied "occasional" to all derogations.
+- Not checkable here: Schrems II and the Privacy Shield (not on the fetched pages); the framework decision's date and the 2025 General Court judgment (secondary sources only).
+Confidence: high for the article texts and the Commission's list as of the fetch; not legal advice.
+

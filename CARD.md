@@ -15,6 +15,37 @@
 
 ## Closed cards
 
+### Card 181 · System-design brain, personal data leaving the EU (R-172) · 2026-12-05
+
+1. **WHERE WE ARE.** The privacy cards cover the GDPR's reach (Art. 3),
+   the EU representative (Art. 27), processors (Art. 28) and breaches, but
+   not Chapter V: when EU users' personal data may be stored or accessed
+   outside the EU; "adequacy" and "standard contractual clauses" appear
+   nowhere.
+2. **WHAT WE ARE DOING.** Write one card (privacy.transfers-outside-eu) in
+   system-design-brain/cards/privacy.md from GDPR Articles 44–46 and 49 and
+   the European Commission's page on adequacy decisions (with the EU–US Data
+   Privacy Framework's status), fetched with plain curl; evidence checked by
+   audit.py. Recall frozen first (experiments/gdpr-recall/memory-2.md).
+3. **WHY.** It is not known whether Claude states the transfer mechanisms,
+   which countries have adequacy, and the Data Privacy Framework's 2025–2026
+   status correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/privacy.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If the founder's country or chosen cloud
+   region lacks adequacy, the card's branch is standard contractual clauses;
+   if adequacy covers it, the card says what keeps that true (for the US,
+   the provider's certification under the framework).
+6. **CONSEQUENCE OF NOT DOING IT.** A product run from outside the EU moves
+   EU users' data with no lawful transfer basis, which no review asks about.
+
+   **Result.** Most founders' home countries are not on the Commission's
+   list, so the card's main branch is Article 46 standard data protection
+   clauses; for US providers the listing holds only for Data Privacy
+   Framework participants. Recall: 3 of 7 fully supported, 2 partly (it
+   missed Brazil's January 2026 adequacy), 2 not checkable. 425 cards.
+
+
 ### Card 180 · System-design brain, recurring charges and cancelling (R-171) · 2026-12-05
 
 1. **WHERE WE ARE.** The payments cards cover money amounts, card-data

@@ -114,6 +114,8 @@ WEB = {
     "cost-aws-budgets": ("cost-aws-budgets.txt", None),  # AWS Cost Management, managing costs with AWS Budgets
     "cost-aws-actions": ("cost-aws-actions.txt", None),  # AWS Cost Management, configuring budget actions
     "cost-aws-block-bedrock": ("cost-aws-block-bedrock.txt", None),  # AWS Cost Management, blocking Bedrock usage with an AI budget
+    "privacy-gdpr-transfers": ("privacy-gdpr-transfers.txt", None),  # GDPR Arts 44, 45, 46, 49 as adopted, legislation.gov.uk (R-172)
+    "privacy-ec-adequacy": ("privacy-ec-adequacy.txt", None),  # European Commission, Adequacy decisions page (R-172)
     "privacy-gdpr": ("privacy-gdpr.txt", None),  # GDPR Arts 3, 12, 27, 28, 33, 34, 83 as adopted, via legislation.gov.uk (R-062)
     "aiact-text": ("aiact-text.txt", None),  # AI Act Arts 50, 99, 111, 113 as amended, via artificialintelligenceact.eu (R-063)
     "aiact-ec": ("aiact-ec.txt", None),  # European Commission, AI Act policy page (timeline, AI Omnibus)

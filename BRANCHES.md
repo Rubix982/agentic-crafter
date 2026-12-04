@@ -70,7 +70,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | TLS and HTTPS | automated certificate renewal; HTTPS-only with HSTS (2 cards) | built (R-060) | CA/B Forum SC-081; Let's Encrypt posts; MDN; hstspreload.org (free) |
 | Cloud spend | budgets alert, they do not cap; spend caps and budget actions (1 card) | built (R-061) | Google Cloud Billing docs; AWS Cost Management docs (free) |
 | Rate limiting at the edge | covered by sdi.rate-limit-distributed, bl.quota-experience, sre.load-controls-interact, llm.unbounded-consumption, saas.noisy-neighbour | covered (R-061 check) | no new card |
-| Privacy law | GDPR breach clock; processors and data-subject requests (2 cards) | built (R-062) | GDPR text via legislation.gov.uk (free) |
+| Privacy law | GDPR breach clock; processors and data-subject requests; transfers outside the EU (3 cards) | built (R-062, R-172) | GDPR text via legislation.gov.uk; European Commission adequacy list (free) |
 | Cookie consent | trackers, banners, UK 2026 analytics exception (1 card, in privacy.md) | built (R-079) | EDPB report and guidelines; UK DUAA 2025 Sch. 12 via legislation.gov.uk |
 | Children and age checks | COPPA 2025 amendments; UK OSA age assurance (1 card, in privacy.md) | built (R-089) | FTC final rule via govinfo; legislation.gov.uk (free) |
 | AI regulation | EU AI Act transparency duties (1 card); high-risk duties not carded | built (R-063) | AI Act text via artificialintelligenceact.eu; European Commission page (free) |
