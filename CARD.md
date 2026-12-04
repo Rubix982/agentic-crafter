@@ -15,6 +15,37 @@
 
 ## Closed cards
 
+### Card 196 · System-design brain, what a model provider does with your data (R-186) · 2026-12-05
+
+1. **WHERE WE ARE.** The llm and privacy cards cover processors in general
+   and prompt injection, but no card asks how long a model provider keeps
+   prompts and outputs, whether it trains on them, and what changes that;
+   "zero data retention" appears nowhere.
+2. **WHAT WE ARE DOING.** Write one card (llm.provider-data-use) from the
+   providers' own published terms and documentation, fetched with plain
+   curl (Gemini API additional terms; OpenAI's and Anthropic's pages on API
+   data, if they serve a plain fetch); evidence checked by audit.py. Recall
+   frozen first (experiments/agents-recall/memory-5.md).
+3. **WHY.** It is not known whether Claude states current retention and
+   training defaults correctly; they change, and differ between free and
+   paid tiers.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/llm.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If a provider uses free-tier API data for
+   training but not paid-tier data, the card's first branch is the tier;
+   if not, it follows what the terms say.
+6. **CONSEQUENCE OF NOT DOING IT.** A proof of concept sends users'
+   personal data to a free API tier that trains on it, and the privacy
+   notice says otherwise.
+
+   **Result.** Google uses free-tier Gemini API data to improve its products
+   (paid tier not), and requires paid services for users in the EEA,
+   Switzerland and the UK; so the tier is the card's first branch. OpenAI
+   and Anthropic do not train on API data by default and keep it up to 30
+   days. Recall 3 of 5 fully supported, 2 partly (Anthropic's retention
+   recalled as 7 days; the July 2026 page says 30). 429 cards.
+
+
 ### Card 195 · Company brain, the engines of growth on the distribution card (R-185) · 2026-12-05
 
 1. **WHERE WE ARE.** company.distribution cites "The Lean Startup: three

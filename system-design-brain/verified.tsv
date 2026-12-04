@@ -221,6 +221,7 @@ ir.index-terms	ir	p. 34	on page	2026-12-05
 llm.simplest-that-works	llm-anthropic-agents	section "When (and when not) to use agents"	in the cited section	2026-12-05
 llm.tool-permissions	llm-owasp-06	section "Prevention and Mitigation Strategies"	in the saved copy	2026-12-05
 llm.mcp-servers	mcp-owasp	whole document	in the saved copy	2026-12-05
+llm.provider-data-use	pd-gemini	whole document	in the saved copy	2026-12-05
 llm.output-untrusted	llm-owasp-05	section "Description"	in the cited section	2026-12-05
 llm.system-prompt-not-control	llm-owasp-07	section "Description"	in the cited section	2026-12-05
 llm.retrieval-permissions	llm-owasp-08	section "Prevention and Mitigation Strategies"	in the saved copy	2026-12-05

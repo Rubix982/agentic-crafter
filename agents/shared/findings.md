@@ -2613,3 +2613,13 @@ company.distribution carried "The Lean Startup: three engines of growth (sticky,
 - A second unsourced line from the early batches (R-039 to R-042) may exist elsewhere; a sweep for school lines without a page or key would find them (not done here).
 Confidence: high for what the book says.
 
+## [R-186] Finding: what a model provider does with your data
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/llm.md (llm.provider-data-use); evidence from Google's Gemini API Additional Terms, found in the saved copy (429 rows). Sources are the providers' own pages, fetched with plain curl (three redirected; the final URLs are recorded): Google's Gemini API terms; OpenAI's "Data controls in the OpenAI platform"; Anthropic's privacy-centre article on organisation data retention (dated 1 July 2026) and its Commercial Terms (effective 17 June 2025). Recall frozen first (experiments/agents-recall/memory-5.md): 3 of 5 fully supported, 2 partly.
+- Supported: Gemini free-tier data used to improve Google's products, with human review, and paid-tier data not; paid services required for users in the EEA, Switzerland and the UK; OpenAI's no-training default since 1 March 2023, 30-day abuse-monitoring logs, and approval-gated Zero Data Retention.
+- Partly wrong: recall said Anthropic's API retention changed to 7 days in 2025; the July 2026 article says inputs and outputs are deleted within 30 days, with listed exceptions (flagged content up to 2 years, classification scores up to 7 years). Data processing addenda were not checked beyond Google's reference to its own.
+- Not in recall: Google applies the paid-service data terms to all its services for people in the EEA, Switzerland and the UK; Anthropic's exception for features with longer retention under the customer's control, such as the Files API.
+Confidence: high for what the pages say on the fetch date; all three are versioned and change.
+

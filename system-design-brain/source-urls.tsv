@@ -198,3 +198,7 @@ mcp-owasp	https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Shee
 mcp-spec-security	https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
 agent-owasp	https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
 rag-owasp	https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html
+pd-gemini	https://ai.google.dev/gemini-api/terms (redirects to https://aistudio.google.com/docs/terms)
+pd-openai	https://platform.openai.com/docs/guides/your-data (redirects to https://developers.openai.com/api/docs/guides/your-data)
+pd-anthropic	https://privacy.anthropic.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (redirects to privacy.claude.com)
+pd-anthropic-terms	https://www.anthropic.com/legal/commercial-terms

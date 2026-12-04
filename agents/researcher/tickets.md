@@ -5120,3 +5120,32 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-186 · System-design brain: what a model provider does with your data
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 196). Freeze recall in
+experiments/agents-recall/memory-5.md (hash appended to frozen.sha256)
+before reading. Fetch with plain curl, each into its own scratchpad
+folder: Google's Gemini API Additional Terms of Service; OpenAI's API data
+documentation; Anthropic's published terms or privacy-centre pages on API
+data. Do not work around refusals. Register WEB keys in lookup.py and
+source-urls.tsv. Confirm `grep -c "^### llm.provider-data-use"` is 0. Add
+the card to cards/llm.md; audit; BRANCHES.md; README; SKILL.md count;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/llm.md (llm.provider-data-use, before llm.output-untrusted; sources noted in the file header); lookup.py WEB keys pd-gemini, pd-openai, pd-anthropic, pd-anthropic-terms; source-urls.tsv (with redirects noted); verified.tsv (429 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/agents-recall/memory-5.md (hash appended to frozen.sha256): 3 of 5 fully supported, 2 partly
+- agents/shared/findings.md → [R-186]
+
+**Closed:** 2026-12-05
+

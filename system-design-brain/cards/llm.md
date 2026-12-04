@@ -6,6 +6,7 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
 - doc mcp-owasp: OWASP MCP Security Cheat Sheet (fetched 2026-12-05); doc mcp-spec-security: Model Context Protocol documentation, "Security Best Practices", version 2026-07-28 (the specification's "latest" URL redirects there; fetched 2026-12-05). Added R-180.
 - doc agent-owasp: OWASP AI Agent Security Cheat Sheet (fetched 2026-12-05), cited by section. Added R-182.
 - doc rag-owasp: OWASP RAG Security Cheat Sheet (fetched 2026-12-05), cited by section. Added R-183.
+- doc pd-gemini: Google, Gemini API Additional Terms of Service (https://ai.google.dev/gemini-api/terms, which redirected to https://aistudio.google.com/docs/terms); doc pd-openai: OpenAI, "Data controls in the OpenAI platform" (https://platform.openai.com/docs/guides/your-data, redirected to developers.openai.com); doc pd-anthropic: Anthropic Privacy Center, "How long do you store my organization's data?" (dated 1 July 2026); doc pd-anthropic-terms: Anthropic, Commercial Terms of Service (effective 17 June 2025). All fetched 2026-12-05. Added R-186.
 
 ### llm.simplest-that-works
 - phase: scale-and-stakes
@@ -57,6 +58,22 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
 - story: OWASP's cheat sheet cites an advisory (CVE-2026-61788) in which a read-only mode that inspected each query let writes through, and the setting's enforcement at the database never ran; hence enforcing read-only at the data source and checking that writes are really rejected (mcp-owasp).
 - source: OWASP MCP Security Cheat Sheet [doc mcp-owasp]
 - evidence: "Pin reviewed tool definitions using cryptographic hashes and require review when they change."
+
+### llm.provider-data-use
+- phase: data
+- ask: When prompts, files and outputs, often containing users' personal data, go to a model provider, does the provider train on them, how long does it keep them, who may read them, and which tier, region or agreement changes that?
+- drives: Provider and tier (free or paid); whether personal data may be sent at all; the processor list and privacy notice; zero-data-retention or other contract terms; which features store data beyond the default window.
+- branches:
+  - if you use Google's Gemini API or AI Studio free of charge -> Google uses the content and the responses to provide, improve and develop its products, and human reviewers may read them; its terms say not to submit sensitive, confidential or personal information to these unpaid services (pd-gemini).
+  - if your users are in the EEA, Switzerland or the UK -> Google's terms allow only paid services when making API clients available to users there, and apply the paid-service data terms to all its services for people located there (pd-gemini).
+  - if you pay for the Gemini API -> Google does not use prompts or responses to improve its products, processes them under its data processing addendum, and logs them for a limited period only to detect policy violations and for legal or regulatory disclosures (pd-gemini).
+  - if you use the OpenAI API -> since 1 March 2023 data sent to the API is not used to train or improve models unless you opt in; abuse-monitoring logs, which may contain prompts and responses, are kept for up to 30 days by default; Zero Data Retention and Modified Abuse Monitoring need OpenAI's prior approval (pd-openai).
+  - if you use the Anthropic API -> its commercial terms say Anthropic may not train models on customer content from the services; its privacy centre says API inputs and outputs are deleted within 30 days, except for features with longer retention under your control (such as the Files API), a zero-data-retention agreement, usage-policy enforcement (flagged content kept up to 2 years, classification scores up to 7 years) or legal requirements (pd-anthropic-terms; pd-anthropic).
+  - in every case -> list the provider as a processor with its retention and training terms, and check which features you use store data longer than the default (privacy.processors-and-requests); [inferred] re-read the terms before launch, since each page carries a date or version history.
+- skip when: [inferred] Only public, non-personal content ever goes to the model.
+- story: Google's free-tier terms say human reviewers may read, annotate and process API input and output, after disconnecting it from the Google account, API key and Cloud project, and tell developers in bold not to submit sensitive, confidential or personal information (pd-gemini).
+- source: Google, Gemini API Additional Terms of Service [doc pd-gemini]
+- evidence: "Do not submit sensitive, confidential, or personal information to the Unpaid Services."
 
 ### llm.output-untrusted
 - phase: security

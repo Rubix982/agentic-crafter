@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 428 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 429 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
@@ -51,6 +51,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | bl 8, aip 5, dora 3 | AWS Builders' Library; Google API Improvement Proposals; DORA 2024 report |
 | llm +1 (MCP servers) | OWASP MCP Security Cheat Sheet; Model Context Protocol, "Security Best Practices" (version 2026-07-28) |
 | llm (tool-permissions widened) | OWASP AI Agent Security Cheat Sheet ("Tool Authorization Middleware"; "Coding Agents: Pre-Execution Hooks") |
+| llm +1 (provider data use) | Google, Gemini API Additional Terms; OpenAI, "Data controls in the OpenAI platform"; Anthropic Privacy Center (1 July 2026) and Commercial Terms (17 June 2025) |
 | llm (retrieval-permissions widened) | OWASP RAG Security Cheat Sheet ("Access Control Inheritance", "Data Deletion and Retention", "Caching Risks", "Embedding Privacy", "Fail-Closed Design") |
 | llm 7, applied 8, genai 5 | OWASP Top 10 for LLM Applications (2025) and Anthropic's agents article; "What We've Learned From A Year of Building with LLMs" (2024); Huyen, "Building A Generative AI Platform" (2024) |
 | websec 6 | OWASP Cheat Sheet Series (authorization, object references, secrets, passwords and sessions, injection and XSS, file uploads), with Moltbook (2026) and CVE-2025-48757 as failure stories |
