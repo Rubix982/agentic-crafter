@@ -60,3 +60,26 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - "Let the other person do a great deal of the talking." [carnegie p. 149]
   - "Talk in terms of the other person’s interests." [carnegie p. 100]
   - "Value-Based Selling is the process of understanding and reinforcing the Reasons Why your offer is valuable" [pmba p. 130]
+
+### company.negotiating
+- dial: argue over one number ↔ prepare the setup and trade across currencies
+- ask: Before a first customer deal, a contractor agreement or an investor conversation, what is your next best alternative and theirs, what besides money can be traded (time, flexibility), who on their side can actually say yes, and who could negotiate for you so you need not decide on the spot?
+- schools:
+  - The Personal MBA (pdf pp. 133–134), Next Best Alternative: know what you and the other party will do if no agreement is reached; the more options the other party has, the weaker your position, and the power lies with the party able and willing to walk away from a bad deal. Knowing their alternative lets you structure an offer that beats it.
+  - The Personal MBA (pdf pp. 134–135), Three Universal Currencies: resources, time and flexibility; any one can be traded for more or less of the others (a lower rate for more flexibility, more pay for less flexibility), which widens the options you can offer.
+  - The Personal MBA (pdf pp. 135–137), Three Dimensions of Negotiation (after Lax and Sebenius, 3-D Negotiation): setup (who is involved, whether you are talking to the person with the power to say yes, the setting and surrounding events; research gives this phase its power), structure (the proposal, its benefits, their alternative, objections, the trade-offs you will accept, several prepared options) and discussion, which ends in yes, a counteroffer, or no.
+  - The Personal MBA (pdf pp. 138–140): a buffer (agent, attorney, broker) can push hard without risking the relationship, and "I need to discuss this with my attorney" prevents hasty decisions; watch the buffer's incentives (prefer a flat fee to a commission) and never hand over unfettered control of decisions about your money. Reciprocation: people repay favours out of proportion to their size, as in Cialdini's car-sales coffee; giving real value up front makes people receptive when you make an offer.
+- 2025–2026 evidence: none checked for this card; it rests on Kaufman's synthesis.
+- then vs now: [inferred] A founder can now generate a proposal, a contract draft and three pricing options in minutes, so the scarce part of a negotiation is the setup Kaufman describes: knowing the other side's alternative and who can say yes.
+- choose when:
+  - if a first customer pushes on price -> offer a trade in another currency (a longer commitment, a case study, a later start, a smaller scope) rather than only a lower number (pmba pp. 134–135).
+  - if you have one prospect and they know it -> build alternatives before the discussion; your position follows your next best alternative (pmba pp. 133–134).
+  - if the discussion is going to be tense or technical (investor terms, contracts) -> use a buffer with aligned incentives, and keep the final decision yourself (pmba pp. 138–139).
+  - if you are about to talk terms -> check you are negotiating with the person who has the power to give you what you want (pmba p. 136; company.first-sales).
+- niche:
+  - Every round of discussion ends in one of three ways: a deal on these terms, a counteroffer, or a pause to talk to somebody else (pmba p. 137).
+  - Brokers paid per trade can "churn" an account, which is Kaufman's warning about buffers whose pay depends on transactions (pmba p. 139).
+- caution: Kaufman summarises others' work for general readers; investor terms and contracts need a lawyer, which is itself a buffer.
+- evidence:
+  - "In every negotiation, the power lies with the party that is able and willing to walk away from a bad deal." [pmba p. 134]
+  - "In every negotiation, there are Three Universal Currencies: resources, time, and flexibility." [pmba p. 134]

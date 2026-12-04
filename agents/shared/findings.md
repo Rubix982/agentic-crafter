@@ -2104,3 +2104,15 @@ One card appended to system-design-brain/cards/infra.md; evidence quote in the s
 - BRANCHES row "rate limiting at the edge" moved from proposed to built.
 Confidence: high for what the module documentation says.
 
+## [R-134] Finding: negotiating the first deals
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/channels.md; 2 of 2 evidence quotes verified (company verified.tsv, 121 quotes). Recall frozen first (experiments/company-recall/memory-22.md): 4 of 7 fully supported, 2 partly, 1 unsupported.
+- Supported: three universal currencies; next best alternative and walking away (Kaufman's term, not "BATNA"); buffers and "I need to discuss this with my attorney"; reciprocation (Cialdini's car-sales example).
+- Partly: NG2 (Kaufman's three dimensions are setup, structure and discussion, after Lax and Sebenius, not positions versus interests); NG7 (research in the setup phase, yes; "never accept the first offer" not in the text).
+- Unsupported: NG6 (scarcity and artificial deadlines are not in the negotiation pages read).
+- Not in recall: buffer incentives (flat fee over commission; churning); the three possible outcomes of each round.
+- BRANCHES: the "negotiating" part of the company selling row is now built; "managing managers" remains open.
+Confidence: high for what the book says.
+

@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 142 · Company brain, negotiating the first deals (R-134) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (31 cards) has first sales
+   (company.first-sales) and pricing, and BRANCHES lists "negotiating" as
+   needing a source; The Personal MBA's negotiation pages (pdf pp.
+   ~133–141) are in the user's library and not yet cited.
+2. **WHAT WE ARE DOING.** Write one card (company.negotiating) from The
+   Personal MBA's negotiation section; quotes checked by company_audit.py.
+   Recall frozen first (experiments/company-recall/memory-22.md).
+3. **WHY.** A founder closing a first customer, a contractor or an investor
+   negotiates only on price; it is not known which of Kaufman's rules Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/channels.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   what can be traded besides price; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The BRANCHES row stays half-built and
+   first deals get negotiated on one dimension.
+
+   **Result.** Recall 4 of 7 fully supported, 2 partly, 1 unsupported; the
+   card keeps to Kaufman's terms (next best alternative, three currencies,
+   setup-structure-discussion, buffers). 32 cards in the company brain.
+
 ### Card 141 · System-design brain, rate limiting at the edge with NGINX: rate, burst and the status code (R-133) · 2026-12-05
 
 1. **WHERE WE ARE.** The brain (417 cards) has rate-limit algorithms and

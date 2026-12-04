@@ -3676,3 +3676,29 @@ with &&.
 
 **Closed:** 2026-12-05
 
+### R-134 · Company brain: negotiating the first deals
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 142). Freeze recall in
+experiments/company-recall/memory-22.md (sha256 appended to frozen.sha256)
+before reading. Read Kaufman, The Personal MBA (key pmba, PDF pages),
+negotiation section (~pp. 133–141). Append company.negotiating to
+company-brain/cards/channels.md; audit; SKILL.md body; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/channels.md (company.negotiating appended); verified.tsv (121 quotes); BRANCHES.md; README; skill reinstalled (no description change: "first sales" already in the description)
+- experiments/company-recall/memory-22.md (frozen, frozen.sha256): 4 of 7 fully supported, 2 partly, 1 unsupported
+- agents/shared/findings.md → [R-134]
+
+**Closed:** 2026-12-05
+
