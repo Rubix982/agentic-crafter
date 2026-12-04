@@ -16,7 +16,10 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "pmba": (BOOKS / "Entrepreunership/Kaufman J. The Personal MBA - Master the Art of Business.pdf", 0),
        "hard": (BOOKS / "Entrepreunership/The Hard Thing About Hard Things,  Building a Business When There Are No Easy Answers - Ben Hororwitz.pdf", 0),
        "goal": (BOOKS / "Entrepreunership/Theory Of Constraints - Eliyahu M. Goldratt.pdf", 0),
-       "koch": (BOOKS / "Finance & Enterpreunership/The 80⁄20 Principle: The Secret to Achieving More With Less.pdf", 0)}
+       "koch": (BOOKS / "Finance & Enterpreunership/The 80⁄20 Principle: The Secret to Achieving More With Less.pdf", 0),
+       "tfs": (BOOKS / "Entrepreunership/Thinking Fast & Slow - Daniel Kahneman-.pdf", 0),
+       "tis": (BOOKS / "Entrepreunership/Thiking In Systems, A Primer - Donella H. Meadows.pdf", 0),
+       "gmm": (BOOKS / "Entrepreunership/The Great Mental Models, General Thinking Concepts - Farnam Street.pdf", 0)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
                                "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
                                "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",
@@ -24,7 +27,9 @@ TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphe
                                "fin-facts": "batch3/fin-facts.txt", "cursor-pricing-2025": "batch3/cursor-pricing-2025.txt",
                                "tc-melius": "batch3/tc-melius.txt", "tc-fde-2026": "batch3/tc-fde-2026.txt",
                                "tc-ai-graveyard": "batch4/tc-ai-graveyard.txt", "tc-base44": "batch4/tc-base44.txt",
-                               "wix-base44": "batch4/wix-base44.txt", "wiki-thinking-machines": "batch4/wiki-thinking-machines.txt"}.items()}
+                               "wix-base44": "batch4/wix-base44.txt", "wiki-thinking-machines": "batch4/wiki-thinking-machines.txt",
+                               "metr-2025": "batch5/metr-2025.txt", "metr-2026": "batch5/metr-2026.txt", "dora-2025": "batch5/dora-2025.txt",
+                               "wiz-moltbook": "batch5/wiz-moltbook.txt", "nvd-lovable": "batch5/nvd-lovable.txt"}.items()}
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

@@ -4,7 +4,7 @@
   lookup.py index                   one line per card: id | dial | ask
   lookup.py search TEXT...          top 10 cards for a decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
-  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard|goal|koch PAGE      the cited PDF page, if the book is on this machine
+  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard|goal|koch|tfs|tis|gmm PAGE      the cited PDF page, if the book is on this machine
   lookup.py page wiki-lovable|wiki-anysphere|lobster-w26|gtm-polsia|skeptic-polsia   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv and the URL.
@@ -21,11 +21,15 @@ PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick
        "pmba": (BOOKS_DIR / "Entrepreunership/Kaufman J. The Personal MBA - Master the Art of Business.pdf", 0),
        "hard": (BOOKS_DIR / "Entrepreunership/The Hard Thing About Hard Things,  Building a Business When There Are No Easy Answers - Ben Hororwitz.pdf", 0),
        "goal": (BOOKS_DIR / "Entrepreunership/Theory Of Constraints - Eliyahu M. Goldratt.pdf", 0),
-       "koch": (BOOKS_DIR / "Finance & Enterpreunership/The 80⁄20 Principle: The Secret to Achieving More With Less.pdf", 0)}
+       "koch": (BOOKS_DIR / "Finance & Enterpreunership/The 80⁄20 Principle: The Secret to Achieving More With Less.pdf", 0),
+       "tfs": (BOOKS_DIR / "Entrepreunership/Thinking Fast & Slow - Daniel Kahneman-.pdf", 0),
+       "tis": (BOOKS_DIR / "Entrepreunership/Thiking In Systems, A Primer - Donella H. Meadows.pdf", 0),
+       "gmm": (BOOKS_DIR / "Entrepreunership/The Great Mental Models, General Thinking Concepts - Farnam Street.pdf", 0)}
 TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster-w26", "gtm-polsia", "skeptic-polsia",
                                          "wiki-harvey", "cnbc-harvey", "harvey-2026-09", "businesscloud-lovable",
                                          "fin-facts", "cursor-pricing-2025", "tc-melius", "tc-fde-2026",
-                                         "tc-ai-graveyard", "tc-base44", "wix-base44", "wiki-thinking-machines")}
+                                         "tc-ai-graveyard", "tc-base44", "wix-base44", "wiki-thinking-machines",
+                                         "metr-2025", "metr-2026", "dora-2025", "wiz-moltbook", "nvd-lovable")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -39,7 +43,12 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "tc-ai-graveyard": "https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
        "tc-base44": "https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash",
        "wix-base44": "https://www.wix.com/press-room/home/post/wix-further-expands-into-vibe-coding-with-acquisition-of-base44-a-hyper-growth-startup-that-simplif",
-       "wiki-thinking-machines": "https://en.wikipedia.org/wiki/Thinking_Machines_Lab"}
+       "wiki-thinking-machines": "https://en.wikipedia.org/wiki/Thinking_Machines_Lab",
+       "metr-2025": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+       "metr-2026": "https://metr.org/blog/2026-02-24-uplift-update/",
+       "dora-2025": "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+       "wiz-moltbook": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
+       "nvd-lovable": "https://nvd.nist.gov/vuln/detail/CVE-2025-48757"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

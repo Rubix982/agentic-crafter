@@ -1155,3 +1155,36 @@ company_audit.py and lookup.py; verify every quote; update SKILL.md; reinstall.
 - agents/shared/findings.md → [R-042]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-043 · Company brain: deciding under uncertainty
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 47). Recall frozen in
+experiments/company-recall/memory-5.md. Read Thinking, Fast and Slow (planning
+fallacy and outside view, premortem, entrepreneurs' optimism, conditions for
+valid intuition), Thinking in Systems (delays, system traps, leverage points)
+and The Great Mental Models (inversion, second-order thinking, map and
+territory). Find 2025–2026 measured evidence on building with AI (controlled
+studies, large surveys) with dated public sources; save copies locally
+(gitignored). Write cards/deciding.md with two or three decide.* cards; add
+sources to company_audit.py and lookup.py; verify every quote; update
+SKILL.md; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.trust-your-estimate, decide.feedback-and-delays, decide.circle-of-competence)
+- experiments/company-recall/memory-5.md (frozen): 23/23 found, most by topic
+- sources added to company_audit.py and lookup.py (tfs, tis, gmm, metr-2025, metr-2026, dora-2025, wiz-moltbook, nvd-lovable); verified.tsv (68 quotes); SKILL.md, BRANCHES.md, README updated; skill reinstalled
+- agents/shared/findings.md → [R-043]
+
+**Closed:** 2026-12-04

@@ -17,6 +17,40 @@
 
 ## Closed cards
 
+### Card 47 · Company brain, deciding under uncertainty (R-043) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain has 10 cards (49 quotes verified) on
+   what to decide; none on how to judge under uncertainty, though founders
+   estimate, forecast and read feedback in every one of those decisions.
+2. **WHAT WE ARE DOING.** Write two or three cards (ids prefixed decide.) from
+   Thinking, Fast and Slow, Thinking in Systems and The Great Mental Models,
+   each set against 2025–2026 evidence (studies preferred to success
+   stories), with every quote checked by company_audit.py. Recall frozen first
+   (memory-5.md, sha256 90bc9344…).
+3. **WHY.** It is not known whether these books' warnings (inside-view
+   estimates, delayed feedback, quick fixes that weaken the system) show up in
+   measured 2025–2026 evidence on building with AI, or only in anecdotes.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, SKILL.md,
+   lookup.py, verified.tsv); company_audit.py; BRANCHES.md row "deciding
+   under uncertainty" from proposed to built; README; recall tally.
+5. **CONCLUSION IF WE DO IT.** If measured studies match the books' warnings,
+   the cards can say "measured, not just argued" and the brain gains its first
+   cards backed by controlled evidence. If the studies contradict them (for
+   example developers' estimates of AI speed-up prove accurate), the cards say
+   so and the warning is narrowed.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain tells a founder what to decide
+   but not how far to trust their own estimate of it, which is where a solo
+   founder with no one to disagree with is weakest.
+
+   **Result.** First branch: measured evidence matches the books' warnings.
+   METR's trial: developers 19% slower with early-2025 AI tools while
+   believing they were 20% faster (the 2026 follow-up is inconclusive by
+   METR's own account). DORA 2025: throughput up, instability still up.
+   Moltbook and CVE-2025-48757: building outside the circle of competence
+   with no feedback until an outside review. No study contradicted a
+   warning; one narrowed it (base rates for AI work age within a year).
+   Recall 23/23. 68/68 quotes checked.
+
 ### Card 46 · Company brain, batch 4: what not to build, raise or bootstrap (R-042) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain has 8 cards (35 quotes verified). Of

@@ -1202,3 +1202,15 @@ _Date: 2026-12-04_
 - Two cards; 49 of 49 quotes on the company brain checked (14 new). Card 46's branch: both held, so the tally is 2 broken of 10.
 
 Confidence: high for quotes; medium for the inferences, which are marked.
+
+## [R-043] Finding: judgement under uncertainty, the books' warnings show up in measured evidence
+
+_Date: 2026-12-04_
+
+- Trust your estimate: Kahneman's planning fallacy and outside view now have a controlled test on building with AI. In METR's randomised trial (July 2025), experienced developers took 19% longer with AI tools, after expecting a 24% speed-up, and afterwards still believed they had been sped up by 20%. METR's February 2026 update estimates "a speedup of -18%" (interval -38% to +9%) with late-2025 tools, but calls that estimate "likely a bad proxy" because developers refused to work without AI. Base rates for AI-assisted work therefore need dates.
+- Feedback and delays: DORA 2025 (nearly 5,000 respondents) finds AI adoption now raises delivery throughput but "still increases delivery instability", with gains "often lost to downstream chaos". This is consistent with Meadows' car dealer, where acting faster made inventory swing harder, though DORA's results are survey associations.
+- Circle of competence: Moltbook (February 2026; founder: "I didn't write a single line of code") left row-level security off and exposed 1.5M API tokens and 35,000 emails. CVE-2025-48757 records the same class of flaw in Lovable-generated sites, which Lovable disputes as each customer's responsibility. The tool removes the limit on what one person can build, not on what they can judge; Kahneman's conditions (regular environment, practice, feedback) explain why the gap stays hidden.
+- Recall before reading: 23 of 23 frozen claims (memory-5.md) found in the books, most by topic only. Three cards (decide.*), 68 of 68 quotes on the company brain checked (19 new).
+- Informal search check (queries written by Claude, not pre-registered): 2 of 3 put the intended decide.* card in the company brain's top two; "is AI making my team ship faster but break more" did not.
+
+Confidence: high for quotes; medium for the inferences, which are marked; METR's trial is small and DORA is correlational.

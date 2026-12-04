@@ -8,7 +8,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | what not to build; raise or bootstrap (2 cards) | built (R-042) | The Goal (file named Theory of Constraints), 80/20 Principle, Personal MBA, Zero to One, Hard Thing |
 | Company & product | first customers and distribution (2 cards) | built (R-040) | Crossing the Chasm, Zero to One, Innovator's Dilemma |
 | Company & product | pricing; pivot or persevere; first hires (3 cards) | built (R-041) | Personal MBA, Lean Startup, Hard Thing About Hard Things, Zero to One |
-| Company & product | deciding under uncertainty | proposed | Thinking Fast & Slow, Thinking in Systems, Great Mental Models |
+| Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence (3 cards) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | System design | 20+ branches, 327 cards | built | see system-design-brain/ |
 | System design | networking and load balancing | proposed | Computer Networking (Kurose), HAProxy, NGINX |
 | System design | database depth | proposed | High Performance MySQL, SQL Cookbook, Fundamentals of Database Systems |
