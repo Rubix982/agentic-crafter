@@ -1,0 +1,115 @@
+# Coding styles, testing branch: how code-level tests are written
+
+Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.tsv`):
+- cleancode: Robert C. Martin, *Clean Code* (2008), ch. 9 "Unit Tests", printed pages.
+- goos: Steve Freeman & Nat Pryce, *Growing Object-Oriented Software, Guided by Tests* (2009), printed pages.
+- welc: Michael Feathers, *Working Effectively with Legacy Code* (2004), printed pages.
+- quickcheck: Koen Claessen & John Hughes, "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs", ICFP 2000, https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf.
+- fowlermocks: Martin Fowler, "Mocks Aren't Stubs" (2 January 2007), https://martinfowler.com/articles/mocksArentStubs.html.
+
+Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
+
+### style.test-first
+- dial: test first ↔ test after
+- ask: Is each test written before the code it checks, as its specification, or after, to confirm what was built; and when a model writes the code, who writes the tests?
+- schools:
+  - Clean Code (ch. 9, pp. 122–123): the three laws of test-driven development: no production code before a failing unit test; no more test than is enough to fail ("not compiling is failing"); no more production code than is enough to pass. The cycle is about thirty seconds, and the tests grow to rival the production code in size.
+  - Clean Code (pp. 123–124): a team Martin coached let its tests be "quick and dirty". The suite grew too costly to change and was discarded; the defect rate rose, developers stopped cleaning code for fear of breaking it, and the code rotted. Test code must be kept as clean as production code.
+  - Clean Code (p. 130): the dual standard: tests may be inefficient in memory or CPU, but never unclean.
+  - QuickCheck (conclusions): stating properties explicitly pays off at once, in understanding of the program, before any bug is found.
+- tune:
+  - more rigorous -> the three laws, with tests seconds ahead of the code (cleancode p. 122).
+  - simpler -> tests may come after the code, but a change is not done until it is tested, and the tests are kept clean or they will be lost (cleancode p. 123).
+  - with an AI writing the code -> [inferred] the person writes, or at least reads and fixes, the tests before the model writes the implementation; tests the model writes after its own code can encode its own mistake. The change-cost benchmark in this repository (E-032) measures tests this way: run against a correct reference and against seeded bugs.
+- choose when:
+  - if a model writes the implementation -> settle the tests first and treat them as the part of the specification you own. [inferred]
+  - if the tests have become hard to change -> clean them now; the alternative Martin saw was deleting the suite (cleancode p. 123).
+  - if you do not yet know what the code should do -> explore without tests, then write the tests before the real version. [inferred]
+- niche:
+  - The discarded test suite, and what followed: more defects, fear of change, rot (cleancode p. 123).
+  - "Not compiling is failing" is part of the second law (cleancode p. 122).
+  - Tests may be slow or wasteful, never unclear (cleancode p. 130).
+- evidence:
+  - "You may not write production code until you have written a failing unit test." [cleancode p. 122]
+  - "having dirty tests is equivalent to, if not worse than, having no tests" [cleancode p. 123]
+  - "Test code is just as important as production code." [cleancode p. 124]
+
+### style.mocks-or-real
+- dial: mockist (London) ↔ classical (Detroit)
+- ask: In a unit test, are collaborators replaced by mocks that check which calls were made, or are real objects used and the resulting state checked; and what happens with code you do not own?
+- schools:
+  - Fowler (2007): classical TDD uses real objects where it can and a double only for awkward collaborators; mockist TDD mocks every collaborator with interesting behaviour. Mockist tests are coupled to the implementation, so changing the calls between objects breaks them and refactoring gets harder; classical tests let one bug ripple into failures across many tests. Fowler counts himself a classicist.
+  - GOOS (pp. 69–70): only mock types that you own. Mocking a third-party API needs complicated setup, and the mock may not behave like the library, which must be rechecked on every upgrade. Instead, write a thin adapter in your own domain's terms, mock the adapter, and test the adapter against the real library with a few focused integration tests.
+  - Feathers (p. 14): a test that talks to a database, crosses a network, touches the file system or needs special environment setup is not a unit test. Such tests are worth having, but keep them apart so the fast ones can run on every change.
+- tune:
+  - more object-oriented -> mockist, mocking roles your own code defines (goos p. 69).
+  - simpler -> classical: real objects, doubles only where a collaborator is slow or awkward (fowlermocks).
+  - more functional -> [inferred] pure code needs no mocks; keep effects at the edges (style.effects-at-the-edges) and test the core with plain values.
+- choose when:
+  - if the collaborator is a third-party API or a vendor SDK -> do not mock it directly; wrap it in an adapter you own and integration-test the adapter (goos p. 70).
+  - if refactoring keeps breaking tests while behaviour stays the same -> the tests are coupled to calls, not results; check state instead (fowlermocks).
+  - if one bug breaks dozens of tests -> the tests are too coarse; narrow them (fowlermocks).
+  - if the suite is too slow to run on every change -> separate the tests that touch databases, networks or files (welc p. 14).
+- niche:
+  - "Only mock types that you own", and the hidden cost of re-validating mocks on each library upgrade (goos pp. 69–70).
+  - The adapter layer is kept as thin as possible, so little untestable code remains (goos p. 70).
+  - Feathers' four signs that a "unit test" is something else (welc p. 14).
+- evidence:
+  - "Only Mock Types That You Own" [goos p. 69]
+  - "We keep this layer as thin as possible" [goos p. 70]
+  - "Coupling to the implementation also interferes with refactoring" [fowlermocks section "Coupling Tests to Implementations"]
+  - "Personally I've always been a old fashioned classic TDDer" [fowlermocks section "So should I be a classicist or a mockist?"]
+  - "Unit tests run fast. If they don't run fast, they aren't unit tests." [welc p. 14]
+
+### style.changing-untested-code
+- dial: pin the behaviour first ↔ change it and see
+- ask: Before changing code that has no tests, including generated code nobody has read closely, how do you get it under test, and how do you add new behaviour without disturbing the old?
+- schools:
+  - Feathers (preface; p. 16): legacy code is code without tests. The legacy code dilemma: to change code safely you need tests in place, and to put tests in place you often have to change the code.
+  - Feathers (p. 186): characterization tests record what the code actually does, not what it should do. Put the code in a harness, write an assertion you know will fail, let the failure tell you the behaviour, then change the assertion to expect it.
+  - Feathers (p. 31): a seam is a place where behaviour can be changed without editing at that place, which is how dependencies are broken to get code into a test.
+  - Feathers (pp. 59–62): sprout method: write the new behaviour as a new, tested method and call it from the old code. The cost is that the old method stays untested and unimproved for now.
+  - Feathers (p. 13): a unit test that takes a tenth of a second is slow; at 30,000 tests that is close to an hour per run.
+- tune:
+  - safer -> characterization tests around the part you will change, then refactor under them (welc p. 186).
+  - faster -> sprout the new behaviour into new, tested code and leave the old code as it is for now (welc p. 59).
+  - with an AI making the change -> [inferred] have it write characterization tests of the current behaviour first, run them against the unchanged code, and only then let it edit.
+- choose when:
+  - if you must change code that has no tests -> characterize the behaviour you are about to touch first (welc p. 186).
+  - if the new behaviour can be written entirely as new code -> sprout it (welc p. 59).
+  - if a class cannot be created in a test harness -> look for a seam before rewriting it (welc p. 31).
+  - if a characterization test reveals behaviour that looks wrong -> record it as it is, and change it later as a separate, deliberate step. [inferred]
+- niche:
+  - The algorithm of asserting something you know is false and letting the failure report the truth (welc p. 186).
+  - Sprouting is an admitted retreat: it gives up on the old method for now (welc p. 62).
+  - A tenth of a second per test is already too slow (welc p. 13).
+- evidence:
+  - "When we change code, we should have tests in place. To put tests in place, we often have to change code." [welc p. 16]
+  - "A characterization test is a test that characterizes the actual behavior of a piece of code." [welc p. 186]
+  - "A seam is a place where you can alter behavior in your program without editing in that place." [welc p. 31]
+  - "A unit test that takes 1/10th of a second to run is a slow unit test." [welc p. 13]
+
+### style.examples-or-properties
+- dial: example-based tests ↔ property-based tests
+- ask: Do the tests check chosen input-output examples, or properties that must hold for every input, checked against many generated inputs?
+- schools:
+  - QuickCheck (Claessen & Hughes, 2000): properties are written as code and checked on random inputs from generators. The distribution of test data matters: a precondition such as "the list is ordered" skews generated cases towards trivial ones (in their example only 19 of 100 tests used a list longer than one element), so measure what was actually tested. In their unifier case study the tool found no errors in the code but did find errors in the specification.
+  - Clean Code (pp. 130–131): example tests with one concept each, in a given-when-then style. Martin calls "one assert per test" a good guideline, keeps the number of asserts minimal, but prefers several asserts to duplicated setup.
+- tune:
+  - more functional -> properties; pure functions make local, fine-grained properties easy (quickcheck).
+  - simpler -> examples for the cases you know, plus a property for each real invariant (round trip, idempotence, ordering). [inferred]
+  - with an AI writing the code -> [inferred] a property states what must hold for all inputs, which is harder to satisfy by special-casing than a handful of examples.
+- choose when:
+  - if a function has an inverse or an invariant (parse and print, sort, apply twice) -> write it as a property (quickcheck).
+  - if a property has a precondition -> count how many generated cases satisfy it and how many are trivial (quickcheck).
+  - if a property fails -> check the property before the code; specifications are wrong too (quickcheck).
+  - if a test checks several unrelated things -> split it by concept, not necessarily by assert (cleancode p. 131).
+- niche:
+  - Preconditions quietly shrink coverage to trivial cases (quickcheck).
+  - Errors were found in the specification, not the program (quickcheck).
+  - Martin himself prefers multiple asserts over duplicated setup (cleancode p. 130).
+- evidence:
+  - "it is always important to investigate the proportion of trivial cases among those actually tested" [quickcheck section "Monitoring test data"]
+  - "On the other hand, we did find errors in the specification." [quickcheck section "Errors Found"]
+  - "In the end, I prefer the multiple asserts in Listing 9-2." [cleancode p. 130]
+  - "the number of asserts in a test ought to be minimized" [cleancode p. 131]

@@ -1188,3 +1188,34 @@ SKILL.md; reinstall.
 - agents/shared/findings.md → [R-043]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-044 · Coding-styles brain: testing branch
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 50). Read Clean Code ch. 9, GOOS (mocking chapters,
+"listening to the tests"), Working Effectively with Legacy Code (seams,
+characterization tests, sprout and wrap, what a unit test is), Extreme
+Programming Explained (test-first), the QuickCheck paper (Claessen & Hughes,
+ICFP 2000) and Fowler's "Mocks Aren't Stubs" (both fetched free, kept local).
+Write coding-styles-brain/cards/testing.md with four style.* cards in the
+existing format; add sources to style_audit.py and lookup.py; verify quotes;
+update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.test-first, style.mocks-or-real, style.changing-untested-code, style.examples-or-properties)
+- experiments/coding-recall/memory-testing.md (frozen): 23/24 found, 1 correctly flagged as doubtful
+- style_audit.py and lookup.py sources (goos, welc, quickcheck, fowlermocks); verified.tsv (55); SKILL.md updated; skill reinstalled
+- agents/shared/findings.md → [R-044]
+
+**Closed:** 2026-12-04

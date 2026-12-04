@@ -10,12 +10,16 @@ BOOKS = pathlib.Path(os.environ.get("SD_BOOKS_DIR", pathlib.Path.home() / "code/
 FP = ROOT / "agents/researcher/findings/web-sources/fp"
 PDF = {"cleancode": (BOOKS / "Software Engineering/Clean Code - Robert C Martin.pdf", 31),
        "refactoring": (BOOKS / "Software Engineering/Refactoring - Improving The Design Of Existing  Code, Martin Fowler.pdf", 0),
-       "hughes": (FP / "hughes-whyfp.pdf", 0), "tarpit": (FP / "tarpit.pdf", 0)}
+       "hughes": (FP / "hughes-whyfp.pdf", 0), "tarpit": (FP / "tarpit.pdf", 0),
+       "goos": (BOOKS / "Growing Object Oriented Software Guided by Tests.pdf", 25),
+       "welc": (BOOKS / "Software Engineering/Working Effectively With Legacy Code.pdf", 23)}
 TEXT = {k: FP / f for k, f in {"king": "king-parse-dont-validate.txt", "minsky": "minsky-effective-ml.txt",
                                "wlaschin": "wlaschin-against-rop.txt", "seemann": "seemann-impureim.txt"}.items()}
 SIMPLE = ROOT / "agents/researcher/findings/web-sources/simple"
 TEXT.update({k: SIMPLE / f for k, f in {"hickey": "hickey-simple-made-easy.txt", "metz": "metz-wrong-abstraction.txt",
                                         "fowler": "fowler-yagni.txt", "carmack": "carmack-inlined.txt", "tef": "tef-easy-to-delete.txt"}.items()})
+TESTING = ROOT / "agents/researcher/findings/web-sources/testing"
+TEXT.update({"quickcheck": TESTING / "quickcheck/quick.txt", "fowlermocks": TESTING / "fowler-mocks/mocks.txt"})
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

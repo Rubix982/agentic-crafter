@@ -1248,3 +1248,14 @@ _Date: 2026-12-04_
 - Total cost of E-036: $2.69.
 
 Confidence: medium-high for the direction (24 of 24 judgments, two samples, position-controlled); low for the size, since the judge is one model of the same family and could not check recent cases.
+
+## [R-044] Finding: testing branch for the coding-styles brain
+
+_Date: 2026-12-04_
+
+- Four cards (coding-styles-brain/cards/testing.md): test first or after; mocks or real collaborators; changing untested code; example or property tests. 16 new quotes, 55 of 55 in the brain checked.
+- Niche points carded: Martin's own team discarded a dirty test suite and the code rotted (Clean Code p. 123); Martin prefers several asserts to duplicated setup (p. 130); "Only Mock Types That You Own" and re-validating mocks on each library upgrade (GOOS pp. 69–70); Feathers' four signs a test is not a unit test and a tenth of a second as already slow (pp. 13–14); characterization tests by asserting something false and letting the failure report the truth (p. 186); QuickCheck's precondition skew (19 of 100 tests on lists longer than one) and errors found in the specification rather than the code; Fowler counts himself a classicist.
+- For code written by an AI, the cards' [inferred] lines say the person should settle the tests first, have the model characterize current behaviour before editing, and prefer properties where an invariant exists.
+- Recall before reading: 23 of 24 frozen claims found; the 24th (shrinking in the 2000 QuickCheck paper) was flagged as doubtful in the frozen text and is indeed absent.
+
+Confidence: high for quotes; the AI-specific advice is inference, untested.

@@ -14,7 +14,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | System design | database depth | proposed | High Performance MySQL, SQL Cookbook, Fundamentals of Database Systems |
 | System design | cloud infrastructure for a small team | proposed | DevOps folder (AWS VPC, ECS/Fargate, EKS, Secrets Manager, Ansible, ...) |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |
-| Coding styles | testing | proposed | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper (free) |
+| Coding styles | testing: test first; mocks or real; changing untested code; examples or properties (4 cards) | built (R-044) | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper, Fowler's Mocks Aren't Stubs (free) |
 | Coding styles | legacy code and safe change; debugging | proposed | Working Effectively with Legacy Code, Debugging with GDB |
 | Delivery & operations | SRE, Accelerate, Release It!, MMM | built (in system design) | |
 | Delivery & operations | flow and bottlenecks; agile for one | proposed | Phoenix Project, Toyota Production System, Art of Agile Development |

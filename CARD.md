@@ -17,6 +17,35 @@
 
 ## Closed cards
 
+### Card 50 · Coding-styles brain, testing branch (R-044) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain has 13 cards, none on testing;
+   the system-design brain covers testing only at the architecture level
+   (outside-in slices, isolation, misbehaving dependencies).
+2. **WHAT WE ARE DOING.** Write four style.* cards on code-level testing
+   choices where schools differ (test first or after; mocks or real
+   collaborators; changing untested code; examples or properties) from Clean
+   Code ch. 9, GOOS, Working Effectively with Legacy Code, Extreme
+   Programming Explained, the QuickCheck paper and Fowler's "Mocks Aren't
+   Stubs", every quote checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-testing.md, sha256 5b722b3a…).
+3. **WHY.** When an AI writes most of the code, the tests are the part of the
+   specification a person still controls; it is not known which of these
+   schools' less-known points Claude omits unprompted.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, SKILL.md,
+   lookup.py, verified.tsv); style_audit.py; BRANCHES.md row; README.
+5. **CONCLUSION IF WE DO IT.** If recall is near-complete again (≥ 90%), the
+   cards centre on disagreements and niche points; if below, they card the
+   basics too. Either way the branch exists with checked quotes.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain advises how to write code but
+   not how to pin its behaviour down, which is the main safeguard for code a
+   model wrote.
+
+   **Result.** Recall 23/24 (the 24th was flagged doubtful in advance), so
+   the first branch: the cards centre on niche points and disagreements
+   (classical vs mockist, examples vs properties). Four cards, 16 quotes,
+   55/55 checked.
+
 ### Card 49 · Is the brain's advice better, judged blind? (E-036) · 2026-12-04
 
 1. **WHERE WE ARE.** E-035: consulting the company brain raised card-only
