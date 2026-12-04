@@ -1583,3 +1583,13 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 386 rows). Recall frozen first (experiments/logging-recall/memory.md): 4 of 5 supported, 1 partly.
 - OWASP Logging Cheat Sheet: always log validation failures, authentication successes and failures, authorisation failures, session failures, errors and higher-risk functions; record when, where, who and what; exclude or mask session IDs, tokens, passwords, connection strings, keys, card and bank data, sensitive personal data, URL userinfo and sensitive query values, and session-replay form fields; prefer structured formats (JSON) against CR/LF log injection and cap logged input length; avoid checklist "alarm fog".
 Confidence: high.
+
+## [R-081] Finding: static or dynamic types
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/functional.md; 3 of 3 evidence quotes verified (coding verified.tsv, 67 quotes). Recall frozen first (experiments/coding-recall/memory-types.md): 6 of 6 supported.
+- Cardelli (2004): the fundamental purpose of a type system is to prevent execution errors; trapped vs untrapped errors; static checks where possible, otherwise dynamic; comments and conventions are not enforceable declarations.
+- Gao, Bird & Barr (ICSE 2017): 400 sampled fixed public JavaScript bugs; Flow 0.30 and TypeScript 2.0 each detect 15%, a conservative figure; among undetected bugs, specification errors (186) were 55%.
+- Hickey (2017 talk, community transcript): situated programs, misconceptions as the costliest problems, "a proliferation of non-composable types" around information.
+Confidence: high for the paper's numbers; the Hickey quotes come from a third-party transcript.

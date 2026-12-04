@@ -2191,3 +2191,32 @@ body; BRANCHES.md; README; reinstall; commit and push.
 - agents/shared/findings.md → [R-080]
 
 **Closed:** 2026-12-04
+
+### R-081 · Coding-styles brain: static or dynamic types
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 87). Fetch Cardelli's "Type Systems" (PDF,
+lucacardelli.name), Gao, Bird & Barr's ICSE 2017 paper (PDF, earlbarr.com)
+and the "Effective Programs" transcript (raw markdown, matthiasn/
+talk-transcripts on GitHub) into agents/researcher/findings/web-sources/
+coding/{cardelli,gao,hickeyep}/, parsed with `python3 -I` or pdftotext.
+Append one card (style.static-or-dynamic-types) to
+coding-styles-brain/cards/functional.md; register text keys; audit; update
+SKILL.md (asserted description edit within 1,400), BRANCHES.md, README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/functional.md (style.static-or-dynamic-types appended; sources added to the file header); sources (gitignored); lookup.py TEXT and URL; style_audit.py TEXT; verified.tsv (67 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-types.md (frozen, frozen-types.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-081]
+
+**Closed:** 2026-12-04

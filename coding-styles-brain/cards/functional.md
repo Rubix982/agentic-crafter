@@ -3,6 +3,7 @@
 Sources (kept locally, not in this repository; quotes are checked by `agents/researcher/findings/cite-audit/style_audit.py`, results in `verified.tsv`). Fetched 2026-11-28:
 - hughes: John Hughes, "Why Functional Programming Matters", The Computer Journal 32(2), 1989 (author's 1990 version), https://www.cse.chalmers.se/~rjmh/Papers/whyfp.pdf. Cited by PDF page.
 - tarpit: Ben Moseley & Peter Marks, "Out of the Tar Pit" (2006), https://curtclifton.net/papers/MoseleyMarks06a.pdf. Cited by PDF page.
+- Added R-078/R-081, fetched 2026-12-04, cited as whole documents: cardelli: Luca Cardelli, "Type Systems", CRC Handbook of Computer Science and Engineering, 2nd ed., ch. 97 (2004), http://lucacardelli.name/papers/typesystems.pdf; gao: Zheng Gao, Christian Bird & Earl T. Barr, "To Type or Not to Type: Quantifying Detectable Bugs in JavaScript", ICSE 2017, https://earlbarr.com/publications/typestudy.pdf; hickeyep: Rich Hickey, "Effective Programs: 10 Years of Clojure" (Clojure/conj 2017), community transcript at github.com/matthiasn/talk-transcripts (a transcript of a talk, not a text by the speaker).
 - king: Alexis King, "Parse, don't validate" (2019), https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/. Cited by section.
 - minsky: Yaron Minsky, "Effective ML Revisited" (Jane Street blog, 2011), https://blog.janestreet.com/effective-ml-revisited/. Cited by section.
 - wlaschin: Scott Wlaschin, "Against Railway-Oriented Programming" (fsharpforfunandprofit.com, 2019), https://fsharpforfunandprofit.com/posts/against-railway-oriented-programming/. Whole article.
@@ -109,3 +110,30 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
   - "Lazy evaluation is perhaps the most powerful tool for modularisation in the functional programmer's repertoire." [hughes p. 9]
   - "concentrate on the “signals” that flow from one stage in the process to the next" [sicp §2.2.3]
   - "Classes should be open for extension but closed for modification." [cleancode p. 149]
+
+### style.static-or-dynamic-types
+- dial: static types ↔ dynamic types
+- ask: Should this code carry static type annotations checked before it runs, or rely on run-time checks and tests; and if typed, how much of the program's information should be fixed into types?
+- schools:
+  - Cardelli (introduction): "The fundamental purpose of a type system is to prevent the occurrence of execution errors during the running of a program." He separates trapped errors, which stop the computation at once, from untrapped ones, which go unnoticed and later cause arbitrary behaviour; checks are static where possible and otherwise dynamic, and comments and conventions do not count as type declarations.
+  - Gao, Bird & Barr (ICSE 2017): they sampled 400 fixed bugs from public JavaScript projects, added annotations to the code just before each fix, and found that Flow 0.30 and TypeScript 2.0 each detected 15%; they call this conservative, since public bugs had already survived testing and review.
+  - Gao, Bird & Barr: the largest group of undetected bugs, 55%, were specification errors (186 bugs): the code did not do what the specification required, a kind of fault their type checkers could not detect.
+  - Hickey, "Effective Programs" (2017, talk): "situated" programs run for years, handle open, irregular information from the world, and the costliest problems are misconceptions about the domain, not type errors; with types around information "you're going to have a proliferation of non-composable types", each a little parochialism around a piece of data.
+  - King and Minsky (style.parse-at-the-boundary): types are most useful where untrusted data enters and where they make illegal states unrepresentable.
+- tune:
+  - more static -> annotate the boundaries first (public functions, API payloads, database rows) and let inference fill in the rest; parse input into precise types once (see style.parse-at-the-boundary).
+  - more dynamic -> keep data as plain maps with names, check shapes at the edges with run-time validation, and rely on tests; suits exploratory work and open-ended information (hickeyep).
+  - middle -> gradual typing: add annotations where bugs recur or where many people touch the code; Gao et al.'s 15% came from adding annotations only around the buggy lines (gao).
+  - with AI-generated code -> [inferred] a type checker is a cheap, automatic reviewer of generated code; it catches the 15% kind of bug, not the 55% kind, so tests that state the specification are still needed (see style.test-first).
+- choose when:
+  - if the code is shared by many people or long-lived -> types pay off as checked documentation and catch a measurable share of bugs before release (gao; cardelli).
+  - if the program mostly moves open-ended records between systems -> keep the information generic and validate at the boundaries rather than mirroring every shape in a type (hickeyep).
+  - if the bugs you see are wrong behaviour rather than wrong values -> types will not help much; write the specification as tests (gao).
+- niche:
+  - 15% is a floor: the study counted only bugs that had already escaped testing and review (gao).
+  - Cardelli: "Program comments and conventions do not have these properties", meaning checked, enforceable declarations (cardelli).
+  - Hickey's complaint is about types for information (records, entities), not about types as such (hickeyep).
+- evidence:
+  - "The fundamental purpose of a type system is to prevent the occurrence of execution errors during the running of a program." [cardelli]
+  - "both Flow 0.30 and TypeScript 2.0 successfully detect 15%" [gao]
+  - "you're going to have a proliferation of non-composable types" [hickeyep]

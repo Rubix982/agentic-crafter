@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 87 · Coding-styles brain, static or dynamic types (R-081) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (20 cards) has parsing at the
+   boundary and illegal states (King, Minsky) but no card on whether to add
+   static types at all, one of the commonest style requests.
+2. **WHAT WE ARE DOING.** Write one card from Cardelli's "Type Systems",
+   Gao, Bird & Barr's "To Type or Not to Type" (ICSE 2017) and a transcript
+   of Hickey's "Effective Programs" (2017), fetched after this card, quotes
+   checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-types.md).
+3. **WHY.** "Add types" and "this is over-typed" pull in opposite directions;
+   the one measured number (how many bugs types catch) is often misquoted;
+   it is not known whether Claude states it correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/functional.md,
+   lookup.py, style_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning; if lower, it corrects the numbers and attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** Typing requests get an opinion instead of
+   the schools and the one measurement.
+
+   **Result.** Recall 6 of 6; the card centres on tuning, with the study's
+   other number (55% of undetected bugs were specification errors) beside
+   the 15%. 21 cards in the coding-styles brain.
+
 ### Card 86 · System-design brain, application logging: what to record and what never to log (R-080) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (385 cards) covers where security logs live

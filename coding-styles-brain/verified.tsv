@@ -40,6 +40,9 @@ style.effects-at-the-edges	cleancode	p. 155	on page	2026-12-04
 style.modularity-glue	hughes	p. 9	on page	2026-12-04
 style.modularity-glue	sicp	§2.2.3	in the cited section	2026-12-04
 style.modularity-glue	cleancode	p. 149	on page	2026-12-04
+style.static-or-dynamic-types	cardelli	whole article	in the article	2026-12-04
+style.static-or-dynamic-types	gao	whole article	in the article	2026-12-04
+style.static-or-dynamic-types	hickeyep	whole article	in the article	2026-12-04
 style.duplication-or-abstraction	metz	whole article	in the article	2026-12-04
 style.duplication-or-abstraction	tef	whole article	in the article	2026-12-04
 style.duplication-or-abstraction	cleancode	p. 48	on page	2026-12-04
