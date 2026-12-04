@@ -4,6 +4,7 @@ Sources, from the user's library:
 - tia: Scott Winkler, *Terraform in Action* (Manning, 2021); cited by printed page.
 - dd: Nigel Poulton, *Docker Deep Dive* (May 2020 ed.); the PDF has no printed page numbers, cited by PDF page.
 - ha: Nick Ramirez, *Load Balancing with HAProxy* (2016); the PDF has no printed page numbers, cited by PDF page.
+- doc cron-k8s-cronjob: Kubernetes documentation, "CronJob" (concept page), and doc cron-gha-schedule: GitHub Docs, "Events that trigger workflows" (schedule), both fetched 2026-12-04, cited as whole documents (added R-074).
 
 The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts as font-shifted text that cannot be quote-checked, so it is not used. Secrets handling is in websec.secrets-out-of-code; timeouts in general are in the releaseit.* cards; rollbacks in bl.* cards.
 
@@ -118,3 +119,20 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: Dotson's banking example: reading a balance may be low-impact, but transferring money is high-impact and should require two factors (pcs p. 29).
 - source: Dotson, "Practical Cloud Security", p. 29 (ch. 4, "Multi-Factor Authentication"; also p. 30)
 - evidence: "2FA should really be the default for most access"
+
+### cron.scheduled-jobs
+- phase: operate
+- ask: For each job that runs on a schedule (nightly billing, reports, cleanups, syncs), what happens if the scheduler starts it twice, skips it, starts it late, or starts the next run while the last is still going; and who finds out when it did not run?
+- drives: Idempotent jobs keyed by the scheduled time; a no-overlap policy or a lock; a deadline after which a late run is skipped; the time zone of the schedule; an alert when an expected run does not happen ("dead man's switch"); not scheduling on the hour.
+- branches:
+  - in every case -> make the job idempotent: Kubernetes creates a job approximately once per scheduled time, and in some circumstances two jobs or none (cron-k8s-cronjob).
+  - if a run can take longer than the interval -> choose the overlap policy: Allow (the default) runs them concurrently, Forbid skips the new run, Replace stops the running one and starts the new (cron-k8s-cronjob).
+  - if a run starts late -> set a deadline for how late it may still start; after it, that run is skipped. With more than 100 missed schedules, Kubernetes starts only the most recent and never the earlier ones (cron-k8s-cronjob).
+  - if the job runs on GitHub Actions -> scheduled runs can be delayed at times of high load, especially at the start of every hour, and some may be dropped; schedule at another minute, and remember the minimum interval is every 5 minutes (cron-gha-schedule).
+  - if the repository is public and quiet -> scheduled workflows are disabled automatically after 60 days without repository activity (cron-gha-schedule).
+  - if the schedule is in a time zone with daylight saving -> on GitHub a run in the skipped spring-forward hour moves to the next valid time (2:30 AM becomes 3:00 AM); Kubernetes uses the controller's local time zone unless one is set (cron-gha-schedule; cron-k8s-cronjob). [inferred] Prefer UTC for anything that must run exactly once a day.
+  - if a missed run would cost money or data (billing, backups, certificate renewal) -> [inferred] alert on the absence of a success signal, not only on failure; a job that never starts never fails.
+- skip when: [inferred] Jobs whose occasional double or missed run is harmless, such as cache warming.
+- story: GitHub's own note: during high load "some queued jobs may be dropped", so a schedule written for the top of the hour is the one most likely to be late or not run at all (cron-gha-schedule).
+- source: Kubernetes documentation, "CronJob", section "Job creation" [doc cron-k8s-cronjob]
+- evidence: "there are certain circumstances where two Jobs might be created, or no Job might be created"

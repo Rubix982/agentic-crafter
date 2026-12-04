@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 80 · System-design brain, scheduled jobs: overlapping, missed and delayed runs (R-074) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (380 cards) has queues and background work
+   but nothing on jobs that run on a schedule, which every small product has
+   (nightly reports, cleanups, billing runs).
+2. **WHAT WE ARE DOING.** Write one card from the Kubernetes CronJob
+   documentation and GitHub Actions' documentation of the schedule trigger
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/cron-recall/memory.md).
+3. **WHY.** It is not known whether Claude states correctly that schedulers
+   can run a job twice, skip it or delay it, which decides whether each job
+   must be idempotent and monitored.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the design rules (idempotent, no overlap, alert on a missed run); if
+   lower, it corrects the platform facts.
+6. **CONSEQUENCE OF NOT DOING IT.** A nightly billing job that runs twice or
+   not at all stays outside every card.
+
+   **Result.** Recall 6 of 7, one detail wrong (the 100-missed-schedules
+   rule); GitHub schedules now take a time zone and move runs in the
+   spring-forward gap. One card; 381 in the brain.
+
 ### Card 79 · Company brain, the first sales conversations (R-073) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (18 cards) covers which customers to

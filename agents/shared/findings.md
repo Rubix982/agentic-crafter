@@ -1517,3 +1517,12 @@ One card appended to company-brain/cards/channels.md; 3 of 3 evidence quotes ver
 - The Personal MBA (PDF pages): value-based selling (p. 130), education-based selling (p. 131), next best alternative (p. 133), five barriers to purchase (p. 143), risk reversal and the decision maker (pp. 144–145).
 - TechCrunch 2026 (Christian & Timbers): companies planning to hire forward-deployed engineers rose from 5–10% to 70% in the first half of 2026.
 Confidence: high for the book claims; medium for the 2026 figures (one search firm's study).
+
+## [R-074] Finding: scheduled jobs (double, missed, late and dropped runs)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote found in the saved copy (verified.tsv, 381 rows). Recall frozen first (experiments/cron-recall/memory.md): 6 of 7 supported; CJ3 was wrong in detail.
+- Kubernetes CronJob: approximately once per schedule, sometimes two jobs or none, so jobs should be idempotent; concurrencyPolicy Allow (default) / Forbid / Replace; startingDeadlineSeconds skips late runs; past 100 missed schedules it records TooManyMissedTimes and starts only the most recent; time zone defaults to the controller's local zone (timeZone stable since v1.27).
+- GitHub Actions schedule: UTC by default, optional IANA time zone, DST spring-forward runs move to the next valid time; minimum every 5 minutes; delays at high load, especially at the start of the hour, and some queued jobs may be dropped; public repositories' schedules disabled after 60 days without activity.
+Confidence: high.

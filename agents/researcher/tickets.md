@@ -1997,3 +1997,30 @@ BRANCHES.md, README; reinstall; commit and push.
 - agents/shared/findings.md → [R-073]
 
 **Closed:** 2026-12-04
+
+### R-074 · System-design brain: scheduled jobs (overlapping, missed, delayed runs)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 80). Fetch kubernetes.io's "CronJob" concept page
+and GitHub Docs' "Events that trigger workflows" (schedule section) into
+agents/researcher/findings/web-sources/cron/, one folder per source, parsed
+with `python3 -I`. Append one card (cron.scheduled-jobs) to
+system-design-brain/cards/infra.md; copy sources; WEB entries; URL rows;
+audit; add sources to SKILL.md's "Sources covered"; BRANCHES.md; README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (cron.scheduled-jobs, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (381); SKILL.md body and description (within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/cron-recall/memory.md (frozen): 6 supported, 1 wrong in detail (CJ3: past 100 missed schedules Kubernetes still starts the most recent run, it does not stop)
+- agents/shared/findings.md → [R-074]
+
+**Closed:** 2026-12-04

@@ -130,3 +130,4 @@
 - [E-037] Skill descriptions trimmed to fit the listing (system design 5,843 → 1,400 chars; company 2,158 → 1,309; coding 1,614 → 1,183), "Use when" now visible; T-023 answered — decisions [E-037]
 - [R-072] System-design brain: changing stored data in steps (expand, migrate, contract; Stripe four-step migration); 380 cards — findings [R-072]
 - [R-073] Company brain: the first sales conversations (Carnegie, The Personal MBA, forward-deployed engineers 2026); 19 cards — findings [R-073]
+- [R-074] System-design brain: scheduled jobs (double, missed, late and dropped runs; Kubernetes, GitHub Actions); 381 cards — findings [R-074]

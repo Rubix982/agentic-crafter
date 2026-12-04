@@ -124,6 +124,8 @@ WEB = {
     "appstore-gplay-deletion": ("appstore-gplay-deletion.txt", None),  # Google Play Console Help, app account deletion requirements
     "migrate-sato": ("migrate-sato.txt", None),  # Danilo Sato, Parallel Change, martinfowler.com bliki 2014 (R-072)
     "migrate-stripe": ("migrate-stripe.txt", None),  # Stripe engineering blog, Online migrations at scale (Jacqueline Xu, 2017)
+    "cron-k8s-cronjob": ("cron-k8s-cronjob.txt", None),  # Kubernetes docs, CronJob concept page (R-074)
+    "cron-gha-schedule": ("cron-gha-schedule.txt", None),  # GitHub Docs, Events that trigger workflows (schedule)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2
