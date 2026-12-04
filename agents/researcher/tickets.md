@@ -5094,3 +5094,29 @@ audit; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-185 · Company brain: the engines of growth on the distribution card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 195). Freeze recall in
+experiments/company-recall/memory-44.md (frozen-44.sha256) before reading.
+Read The Lean Startup's chapter on engines of growth (key lean, PDF pages).
+Replace the unsourced line on company.distribution with a cited school, a
+choose-when line and an evidence quote; audit; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/market.md (company.distribution: the unsourced engines line replaced with a cited school, three choose-when lines, one evidence quote); verified.tsv (179 quotes); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-44.md (frozen, frozen-44.sha256): 5 of 5 checked items supported, 1 not checked
+- agents/shared/findings.md → [R-185]
+
+**Closed:** 2026-12-05
+

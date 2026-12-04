@@ -39,7 +39,7 @@ The warning in core.md applies to every case here: funding is a bet by investors
 - schools:
   - Zero to One (pdf p. 107): "poor sales rather than bad product is the most common cause of failure"; adding virality "as an afterthought" does not work; "if you can get just one distribution channel to work, you have a great business".
   - Zero to One (pdf p. 18, PayPal): paying users $10 to join and $10 per referral bought the first critical mass, after advertising proved too ineffective for the cost.
-  - The Lean Startup: three engines of growth (sticky, viral, paid); choose one and measure it.
+  - The Lean Startup (pdf pp. 203–214): engines of growth give a startup a small set of numbers to focus on. Sticky: growth depends on keeping customers; track the churn rate, the share of customers in a period who stop engaging, since the rate of compounding is the natural growth rate minus the churn rate (one startup gaining 39% new customers a period but keeping only 61% compounded at almost zero, so its fix was retention, not more marketing). Viral: growth as a side effect of normal use, like Hotmail's "P.S. Get your free e-mail at Hotmail" (12 million subscribers within eighteen months); its speed is the viral coefficient, the new customers each new customer brings, and above 1.0 growth is exponential while at 0.1 it fizzles. Paid: lifetime value must exceed the cost of acquiring a customer, and the margin sets the speed; competitors bid acquisition costs up, so lasting paid growth needs an unusual ability to make money from some group of customers. Successful startups usually focus on one engine at a time, and every engine eventually runs out of gas.
 - 2026 cases:
   - Lovable: its co-founder wrote that "the growth of Lovable hinged on word of mouth"; people "had a way to act on their creative ideas, and they told other people about it" (businesscloud-lovable). The product makes shareable things (60 million projects drawing 900 million monthly visitors at the time of the August 2026 round, wiki-lovable), so its viral channel is built into what users make. [inferred]
   - Harvey: enterprise selling through former Big Law attorneys (wiki-harvey), and in 2026 consumer-style brand marketing: a partnership with the actor who played Harvey Specter in Suits (February 2026) and sports sponsorships (May 2026) (wiki-harvey).
@@ -49,6 +49,9 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - if what users make with the product is seen by others -> design the shared output as the channel; measure how many new users each shared item brings. [inferred]
   - if the buyer is a cautious professional -> sell through people from their profession (see company.first-customers).
   - if no channel works yet -> make one work before adding a second (zero p. 107).
+  - if growth has stalled while new customers keep arriving -> model it as the sticky engine and work on keeping customers before buying more acquisition (lean pp. 204–205).
+  - if the product is meant to spread through use -> measure the viral coefficient; Ries treats 0.9 or more as on the verge of success (lean pp. 207, 213).
+  - if growth is bought (ads, a sales team, foot traffic) -> know lifetime value and the full cost of acquiring a customer; growth lasts only while the margin between them stays positive (lean pp. 210–211).
 - niche:
   - "Just one" channel is enough, and spreading effort across several is how companies fail (zero p. 107).
   - PayPal bought its first users directly, $10 at a time, when advertising failed (zero p. 18).
@@ -56,6 +59,7 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "poor sales rather than bad product is the most common cause of failure" [zero p. 107]
   - "The growth of Lovable hinged on word of mouth." [businesscloud-lovable]
   - "Why distribution isn’t an afterthought anymore" [gtm-polsia]
+  - "if the rate of new customer acquisition exceeds the churn rate, the product will grow" [lean p. 204]
 
 ### company.do-things-that-dont-scale
 - dial: build the scalable system and wait ↔ get and serve the first users by hand

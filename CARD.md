@@ -15,6 +15,33 @@
 
 ## Closed cards
 
+### Card 195 · Company brain, the engines of growth on the distribution card (R-185) · 2026-12-05
+
+1. **WHERE WE ARE.** company.distribution cites "The Lean Startup: three
+   engines of growth (sticky, viral, paid); choose one and measure it" with
+   no page and no definitions.
+2. **WHAT WE ARE DOING.** Read the Lean Startup chapter on engines of growth
+   (key lean, PDF pages) and replace the line with a school stating each
+   engine's rule, a choose-when line and an evidence quote checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-44.md).
+3. **WHY.** It is not known whether Claude states the three rules (the
+   compounding rate, the viral coefficient, the margin between lifetime
+   value and acquisition cost) as Ries does.
+4. **WHAT IS AFFECTED.** company-brain (cards/market.md, verified.tsv);
+   BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If Ries gives a measurable rule per engine,
+   the card gives the number to watch for each; if not, it says what he
+   gives instead.
+6. **CONSEQUENCE OF NOT DOING IT.** The card names the engines without
+   saying how to tell which one is running.
+
+   **Result.** Ries gives a measurable rule per engine (rate of compounding,
+   viral coefficient, lifetime value against acquisition cost), so the card
+   now names the number to watch for each, with page citations. Recall 5 of
+   5 checked items supported. Still 52 cards.
+
+
 ### Card 194 · Company brain, a free plan, a free trial or paid from the start (R-184) · 2026-12-05
 
 1. **WHERE WE ARE.** company.pricing covers the unit and level of a price;

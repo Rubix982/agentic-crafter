@@ -2605,3 +2605,11 @@ One card added to company-brain/cards/money-and-people.md (company.free-or-paid)
 - The sources disagree about charging early; the card records Kraus, Graham and Ries side by side and keeps RevenueCat's own caveat that its patterns are not proof of causation.
 Confidence: high for what the sources say.
 
+## [R-185] Finding: the engines of growth on the distribution card
+
+_Date: 2026-12-05_
+
+company.distribution carried "The Lean Startup: three engines of growth (sticky, viral, paid); choose one and measure it" with no page since R-039. It now cites pdf pp. 203–214 and gives each engine's number: the rate of compounding (natural growth rate minus churn rate; a startup at 39% acquisition and 61% retention compounded at almost zero), the viral coefficient (above 1.0 exponential; 0.9 or more "on the verge of success"), and lifetime value against cost per acquisition (with acquisition costs bid up by competition). Three choose-when lines and one evidence quote verified (179 quotes). Recall frozen first (experiments/company-recall/memory-44.md): 5 of 5 checked items supported; the opening definition of sustainable growth was not read.
+- A second unsourced line from the early batches (R-039 to R-042) may exist elsewhere; a sweep for school lines without a page or key would find them (not done here).
+Confidence: high for what the book says.
+
