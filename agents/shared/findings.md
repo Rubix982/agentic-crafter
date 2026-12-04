@@ -1699,3 +1699,11 @@ One card appended to company-brain/cards/team.md; 3 of 3 evidence quotes verifie
 - Kuvaas & Ding (JOOP 98(3), e70055, 2025; preprint quoted): three field studies (952, 819, 256); performance pay perceived as controlling went with lower autonomous motivation, more anxiety and turnover intention; perceived as informational, with higher autonomous motivation and lower turnover intention.
 - One standard web search was used to find the 2025 study.
 Confidence: high for quotes; the 2025 results are correlational.
+
+## [R-092] Finding: normalise or denormalise the schema
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/db.md; evidence quote found on the cited page (verified.tsv, 393 rows). Recall frozen first (experiments/db-recall/memory-4.md): 4 supported, 1 unchecked.
+- Elmasri & Navathe, 7th ed. (printed pages, PDF offset 31): Guideline 1, one entity per relation, mixed ones as views only (pp. 464–465); EMP_DEPT insertion, deletion and modification anomalies (pp. 466–467); Guideline 2, if anomalies are kept, note them and make the update programs correct (p. 467); Guideline 3, frequent NULLs (p. 468); Guideline 4, joins only on key pairs to avoid spurious tuples (p. 470); nonadditive join "at any cost", dependency preservation sometimes sacrificed; industry normalises to 3NF, BCNF or at most 4NF; denormalisation defined (p. 476).
+Confidence: high.

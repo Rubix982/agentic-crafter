@@ -2507,3 +2507,30 @@ README; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-091]
 
 **Closed:** 2026-12-04
+
+### R-092 · System-design brain: normalise or denormalise the schema
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 99). After freezing recall, read Fundamentals of
+Database Systems 7E chapter 14 (Databases folder; new BOOKS key fds with the
+PDF-to-printed offset found from the pages) on the informal design
+guidelines, anomalies, normal forms and denormalisation. Append one card
+(fds.normalise-or-denormalise) to system-design-brain/cards/db.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained with
+&&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/db.md (fds.normalise-or-denormalise, appended); BOOKS key fds (offset 31) in lookup.py; verified.tsv (393; the first evidence quote failed the audit on a footnote marker and was shortened); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/db-recall/memory-4.md (frozen, hash appended to frozen.sha256): 4 supported, 1 unchecked (NF3, normal-form definitions not read)
+- agents/shared/findings.md → [R-092]
+
+**Closed:** 2026-12-04

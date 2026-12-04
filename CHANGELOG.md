@@ -150,3 +150,4 @@
 - [R-090] Coding-styles brain: fail fast or program defensively (The Pragmatic Programmer, Armstrong); 23 cards — findings [R-090]
 - [E-038] Search spike: stemming and synonyms gave no top-20 gain on 20 fresh questions (23/24 for all; ceiling effect); search unchanged; T-018 answered, T-024 opened — findings [E-038]
 - [R-091] Company brain: paying and motivating the first people (Drive; Kuvaas & Ding 2025); 21 cards — findings [R-091]
+- [R-092] System-design brain: normalise or denormalise the schema (Elmasri & Navathe); 393 cards — findings [R-092]

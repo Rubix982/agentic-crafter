@@ -3,6 +3,7 @@
 Sources, from the user's library, cited by printed page:
 - hpm: Baron Schwartz, Peter Zaitsev & Vadim Tkachenko, *High Performance MySQL*, 3rd ed. (2012). Written for MySQL 5.5 and InnoDB; later versions changed some details (noted where it matters, marked [inferred]).
 - sqlc: Anthony Molinaro & Robert de Graaf, *SQL Cookbook*, 2nd ed. (2020).
+- fds: Ramez Elmasri & Shamkant B. Navathe, *Fundamentals of Database Systems*, 7th ed. (2016), chapter 14 (added R-092).
 
 Web sources, fetched 2026-12-04, cited as whole documents (added R-072):
 - doc migrate-sato: Danilo Sato, "Parallel Change", martinfowler.com bliki (13 May 2014).
@@ -145,3 +146,20 @@ Index design in general is in ddia.index-design; restoring after data loss in bs
 - story: PostgreSQL's own documentation opens its full-text chapter by listing why the ordinary text operators fail a real search box: no linguistic support "even for English", no ranking, and no index support (search-pg-textsearch-intro).
 - source: PostgreSQL documentation, "Full Text Search: Introduction" [doc search-pg-textsearch-intro]
 - evidence: "They tend to be slow because there is no index support, so they must process all documents for every search."
+
+### fds.normalise-or-denormalise
+- phase: data
+- ask: Does each table describe one kind of thing, or does it repeat facts about other things on every row; and where data is copied on purpose to make reads faster, who keeps the copies consistent?
+- drives: Table boundaries; which facts are stored once and referenced by key; columns that are mostly empty; join keys; deliberate copies (denormalised tables, cached totals, JSON blobs) and the code that updates them.
+- branches:
+  - if one table mixes attributes of several things (employees and their department, orders and the customer's address) -> split it: Guideline 1 says a relation should describe one entity or relationship type; mixed tables may serve as views but cause problems as base tables (fds pp. 464–465).
+  - if a fact is repeated on many rows -> expect update anomalies: you cannot record a department with no employees yet, deleting the last employee loses the department, and changing its manager means updating every employee row, or the database becomes inconsistent (fds pp. 466–467).
+  - if a column is NULL for most rows -> move it to a separate table; Guideline 3 says NULLs should apply only in exceptional cases (fds p. 468).
+  - if tables are joined on columns that are not a primary key and foreign key pair -> the join can produce spurious rows; Guideline 4 (fds p. 470).
+  - if you split tables -> the split must keep the lossless (nonadditive) join property "at any cost"; dependency preservation is desirable but sometimes sacrificed (fds p. 476).
+  - if reads need the joined shape for speed -> denormalising, storing the join of normalised tables as a base table, is a legitimate choice, but you take on the anomalies; note them clearly and make sure the programs that update the data handle them (fds pp. 467, 476).
+  - in practice -> industry normalises "only up to 3NF, BCNF, or at most 4NF"; higher forms rest on rare constraints that are hard to detect (fds p. 476).
+- skip when: [inferred] Append-only logs and analytics copies that are rebuilt from the source of truth rather than updated in place.
+- story: The book's EMP_DEPT table, which repeats each department's name and manager on every employee's row: change department 5's manager in some rows but not others and the database shows the same department with two managers (fds p. 467).
+- source: Elmasri & Navathe, "Fundamentals of Database Systems", p. 467 (7th ed., ch. 14; also pp. 464–470, 476)
+- evidence: "note them clearly and make sure that the programs that update the database will operate correctly"

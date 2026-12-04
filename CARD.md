@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 99 · System-design brain, normalise or denormalise the schema (R-092) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (392 cards) has indexes, schema changes and
+   scaling one database, but nothing on table design itself: when repeating
+   data causes update anomalies and when copying data for reads is worth it.
+2. **WHAT WE ARE DOING.** Write one card from Elmasri & Navathe's
+   Fundamentals of Database Systems (7th ed., user's library), chapter 14 on
+   design guidelines and normal forms, quotes checked by audit.py. Recall
+   frozen first (experiments/db-recall/memory-4.md).
+3. **WHY.** Generated schemas often put everything in one wide table or copy
+   fields across tables; it is not known which of the book's guidelines
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, BOOKS, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the design decision; if lower, it corrects the definitions.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain advises on indexes for a schema
+   whose shape it never questions.
+
+   **Result.** Recall 4 of 5 supported, 1 unchecked; the card centres on the
+   four guidelines and on denormalising deliberately, with the anomalies
+   written down. 393 in the brain.
+
 ### Card 98 · Company brain, paying and motivating the first people (Drive) (R-091) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (20 cards) covers who to hire and how

@@ -85,6 +85,7 @@ sqlc.not-in-with-nulls	sqlc	p. 36	on page	2026-12-04
 migrate.expand-contract	migrate-sato	whole document	in the saved copy	2026-12-04
 time.instants-and-zones	time-skeet	whole document	in the saved copy	2026-12-04
 search.keyword-search-in-product	search-pg-textsearch-intro	whole document	in the saved copy	2026-12-04
+fds.normalise-or-denormalise	fds	p. 467	on page	2026-12-04
 ddd.smart-ui-or-domain-layer	ddd	p. 79	on page	2026-12-04
 ddd.core-domain	ddd	p. 351	on page	2026-12-04
 ddd.one-meaning-per-term	ddd	p. 299	on page	2026-12-04
