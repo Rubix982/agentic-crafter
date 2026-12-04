@@ -54,6 +54,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | hpm 5, sqlc 1 | Schwartz et al., *High Performance MySQL* (3rd ed., 2012); Molinaro & de Graaf, *SQL Cookbook* (2nd ed., 2020) |
 | tps 2, phoenix 2, aad 1 | Ohno, *Toyota Production System* (1988); Kim, Behr & Spafford, *The Phoenix Project* (2013); Shore & chromatic, *The Art of Agile Development* (2007) |
 | tia 2, dd 1, ha 1, kur 2, gha 1 | Winkler, *Terraform in Action* (2021); Poulton, *Docker Deep Dive* (2020); Ramirez, *Load Balancing with HAProxy* (2016); Burns, Beda & Hightower, *Kubernetes: Up and Running* (2nd ed., 2019); GitHub Docs on secure use of Actions |
+| geron 3 | Géron, *Hands-On Machine Learning*, 2nd ed. (2019) |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |
 | gpu 12 | Mooncake (Kimi's serving system), DeepSeek's V3/R1 inference overview, Orca, vLLM, and two model providers' docs on rate limits, prompt caching and batch processing |

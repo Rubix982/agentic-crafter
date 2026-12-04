@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 57 · System-design brain, ML project hygiene (R-051) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (351 cards) evaluates LLM
+   features and search ranking, but has nothing on classical ML pitfalls
+   (data snooping, skewed classes, data mismatch, model decay).
+2. **WHAT WE ARE DOING.** Write three geron.* cards from Hands-On Machine
+   Learning, 2nd ed. (Géron, 2019), page-cited, quotes checked by audit.py.
+   Recall frozen first (experiments/ml-recall/memory.md, d3dbc04e…).
+3. **WHY.** A founder adding a prediction feature (churn, fraud, scoring)
+   meets these traps first; it is not known which Claude omits unprompted.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/ml.md, BOOKS, verified,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, cards centre on the book's
+   specific numbers and mechanisms; if lower, on the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain cannot catch a model that
+   looks accurate in testing and fails in production.
+
+   **Result.** Recall held on every claim checked (6), so the first branch:
+   cards centre on the book's mechanisms (train-dev set to separate
+   overfitting from data mismatch; the 90%-accurate never-5 classifier;
+   monitoring for slow decay). Three cards, all on page; 354 cards.
+
 ### Card 56 · Infrastructure part 2: Kubernetes probes and resources; CI security (R-050) · 2026-12-04
 
 Opened after the work began (see the process note on R-050). Question: which

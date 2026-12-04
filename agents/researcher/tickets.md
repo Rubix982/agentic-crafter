@@ -1393,3 +1393,30 @@ work begins only with a ticket open. Recorded here rather than back-dated.
 - agents/shared/findings.md → [R-050]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-051 · System-design brain: ML project hygiene (Géron)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 57). Read Hands-On Machine Learning 2nd ed. on the
+test set and data snooping, stratified sampling, skewed classes and accuracy,
+data mismatch and the train-dev set, and monitoring for decay. Write
+system-design-brain/cards/ml.md; register the book; run audit.py; update
+SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/ml.md (geron.test-set-before-looking, geron.accuracy-on-skewed-classes, geron.models-rot); lookup.py BOOKS (geron); verified.tsv (354); SKILL.md; skill reinstalled
+- experiments/ml-recall/memory.md (frozen): 6 checked claims found (snooping, stratified, skew, rot, mismatch, edition); 3 unchecked
+- agents/shared/findings.md → [R-051]
+
+**Closed:** 2026-12-04

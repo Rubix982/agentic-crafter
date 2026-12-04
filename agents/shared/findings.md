@@ -1321,3 +1321,10 @@ _Date: 2026-12-04_
 
 - Three cards: kur.liveness-vs-readiness (liveness failures restart a container, readiness failures only take it out of the load balancer; a process check misses a deadlock), kur.requests-and-limits (requests schedule, limits are enforced even on an idle machine; containers above their memory request are terminated when the node runs short), gha.pin-and-least-privilege (pin actions to a full commit SHA; minimum GITHUB_TOKEN permissions; pass untrusted event data through an environment variable; self-hosted runners "should almost never be used for public repositories").
 - All quotes found; the brain has 351 cards. Process lapse: the batch's card and ticket were opened after the work started (noted on R-050).
+
+## [R-051] Finding: ML project hygiene (Géron)
+
+_Date: 2026-12-04_
+
+- Three cards from Hands-On Machine Learning, 2nd ed.: geron.test-set-before-looking (data snooping bias; a train-dev set separates overfitting from data mismatch, as in the flower app with millions of web photos and about 10,000 real ones), geron.accuracy-on-skewed-classes (the never-5 classifier is over 90% accurate on MNIST), geron.models-rot (monitor prediction quality, not just uptime; models rot as data evolves; human evaluation pipeline). All on page; 354 cards.
+- Recall held on all six claims checked.
