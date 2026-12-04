@@ -5042,3 +5042,29 @@ push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-183 · System-design brain: OWASP RAG Security on the retrieval-permissions card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 193). Freeze recall in
+experiments/agents-recall/memory-4.md (hash appended to frozen.sha256)
+before reading. Fetch OWASP's RAG Security Cheat Sheet with plain curl;
+text into system-design-brain/sources/rag-owasp.txt; register the WEB key
+in lookup.py and source-urls.tsv. Add branches to llm.retrieval-permissions;
+audit; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/llm.md (llm.retrieval-permissions: five branches citing rag-owasp sections; source noted in the file header); lookup.py WEB key rag-owasp; source-urls.tsv; verified.tsv (428 rows; evidence unchanged); BRANCHES.md; README; skill reinstalled
+- experiments/agents-recall/memory-4.md (hash appended to frozen.sha256): 7 of 7 supported at heading level
+- agents/shared/findings.md → [R-183]
+
+**Closed:** 2026-12-05
+

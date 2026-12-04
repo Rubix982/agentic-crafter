@@ -15,6 +15,29 @@
 
 ## Closed cards
 
+### Card 193 · System-design brain, OWASP RAG Security on the retrieval-permissions card (R-183) · 2026-12-05
+
+1. **WHERE WE ARE.** llm.retrieval-permissions rests on the OWASP Top 10 for
+   LLM Applications; OWASP's RAG Security Cheat Sheet is not cited.
+2. **WHAT WE ARE DOING.** Fetch the sheet with plain curl and add what it
+   says beyond the card as branches cited by section. Recall frozen first
+   (experiments/agents-recall/memory-4.md).
+3. **WHY.** It is not known what OWASP now recommends for permission-aware
+   retrieval, ingestion and vector stores, or whether Claude would say it.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/llm.md, lookup.py,
+   source-urls.tsv); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the sheet requires filtering by the
+   user's permissions at query time in the vector store, the card states it
+   with OWASP's wording; if it says something else, the card follows it.
+6. **CONSEQUENCE OF NOT DOING IT.** The card's retrieval advice lags
+   OWASP's dedicated guidance.
+
+   **Result.** The sheet requires access-control metadata on every chunk,
+   checked at retrieval time, and adds deletion, caching, embedding privacy
+   and fail-closed rules; the card gains five branches. Recall 7 of 7 at the
+   level of headings (flagged as guesses).
+
+
 ### Card 192 · System-design brain, OWASP AI Agent Security on the tool-permissions card (R-182) · 2026-12-05
 
 1. **WHERE WE ARE.** llm.tool-permissions rests on the OWASP Top 10 for LLM

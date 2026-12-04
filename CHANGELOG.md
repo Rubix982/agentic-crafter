@@ -250,3 +250,4 @@
 - [R-180] System-design brain: connecting tools through MCP servers (OWASP; MCP security best practices 2026-07-28); 428 cards — findings [R-180]
 - [R-181] Coding-styles brain: OWASP Secure Coding with AI on the reviewing-generated-code card — findings [R-181]
 - [R-182] System-design brain: approvals bound to the exact tool call (OWASP AI Agent Security) on the tool-permissions card — findings [R-182]
+- [R-183] System-design brain: OWASP RAG Security on the retrieval-permissions card — findings [R-183]

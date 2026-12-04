@@ -5,6 +5,7 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
 - doc llm-anthropic-agents: Anthropic, "Building effective agents" (Erik S. and Barry Zhang, published 2024-12-19, page since updated), https://www.anthropic.com/engineering/building-effective-agents
 - doc mcp-owasp: OWASP MCP Security Cheat Sheet (fetched 2026-12-05); doc mcp-spec-security: Model Context Protocol documentation, "Security Best Practices", version 2026-07-28 (the specification's "latest" URL redirects there; fetched 2026-12-05). Added R-180.
 - doc agent-owasp: OWASP AI Agent Security Cheat Sheet (fetched 2026-12-05), cited by section. Added R-182.
+- doc rag-owasp: OWASP RAG Security Cheat Sheet (fetched 2026-12-05), cited by section. Added R-183.
 
 ### llm.simplest-that-works
 - phase: scale-and-stakes
@@ -89,6 +90,11 @@ Sources, fetched 2026-11-28, saved in the skill's sources/ folder; cited by entr
   - if all documents sit in one shared index -> partition it strictly and make retrieval permission-aware, so one class of users or one group cannot pull another's content into an answer (LLM08 mitigation 1; see saas.isolation-not-auth).
   - if content comes from many sources -> accept data only from trusted, verified sources, audit the knowledge base for hidden instructions and poisoning, and tag and classify data to control access (LLM08 mitigations 2–3).
   - limit what data the model can reach at all, on least privilege, and keep sensitive data out of what it may repeat (LLM02, "Access Controls", "Sanitization").
+  - if documents carry permissions -> store access-control metadata (classification, owner, permitted roles and tenants) on every chunk, not only on the document, and check it at retrieval time, since permissions may have changed since ingestion; OWASP calls missing chunk-level controls the most common compliance failure in enterprise RAG deployments (rag-owasp, "Access Control Inheritance").
+  - if a source document is deleted, loses permissions or expires -> remove its chunks, embeddings and cached answers as well; deletion has to be propagated explicitly (rag-owasp, "Data Deletion and Retention").
+  - if answers are cached -> scope the cache by user, tenant and permission level, and invalidate entries when sources or permissions change (rag-owasp, "Caching Risks").
+  - if embeddings are stored -> protect them like the source documents; they are not anonymised, and text has been reconstructed from them (rag-owasp, "Embedding Privacy").
+  - if any step fails -> fail closed: when an access-control check fails, return nothing rather than a filtered subset; when retrieval fails, say the knowledge base is unavailable rather than answer from the model's memory (rag-owasp, "Fail-Closed Design").
   - keep immutable logs of what was retrieved for whom (LLM08 mitigation 4).
 - skip when: [inferred] Retrieval only over public documents.
 - source: OWASP Top 10 for LLM Applications 2025, LLM08 "Vector and Embedding Weaknesses", section "Prevention and Mitigation Strategies" (also LLM02 "Sensitive Information Disclosure") [doc llm-owasp-08]

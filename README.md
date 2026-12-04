@@ -51,6 +51,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | bl 8, aip 5, dora 3 | AWS Builders' Library; Google API Improvement Proposals; DORA 2024 report |
 | llm +1 (MCP servers) | OWASP MCP Security Cheat Sheet; Model Context Protocol, "Security Best Practices" (version 2026-07-28) |
 | llm (tool-permissions widened) | OWASP AI Agent Security Cheat Sheet ("Tool Authorization Middleware"; "Coding Agents: Pre-Execution Hooks") |
+| llm (retrieval-permissions widened) | OWASP RAG Security Cheat Sheet ("Access Control Inheritance", "Data Deletion and Retention", "Caching Risks", "Embedding Privacy", "Fail-Closed Design") |
 | llm 7, applied 8, genai 5 | OWASP Top 10 for LLM Applications (2025) and Anthropic's agents article; "What We've Learned From A Year of Building with LLMs" (2024); Huyen, "Building A Generative AI Platform" (2024) |
 | websec 6 | OWASP Cheat Sheet Series (authorization, object references, secrets, passwords and sessions, injection and XSS, file uploads), with Moltbook (2026) and CVE-2025-48757 as failure stories |
 | hpm 6, sqlc 1 | Schwartz et al., *High Performance MySQL* (3rd ed., 2012); Molinaro & de Graaf, *SQL Cookbook* (2nd ed., 2020) |
