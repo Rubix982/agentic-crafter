@@ -51,6 +51,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | bl 8, aip 5, dora 3 | AWS Builders' Library; Google API Improvement Proposals; DORA 2024 report |
 | llm 7, applied 8, genai 5 | OWASP Top 10 for LLM Applications (2025) and Anthropic's agents article; "What We've Learned From A Year of Building with LLMs" (2024); Huyen, "Building A Generative AI Platform" (2024) |
 | websec 6 | OWASP Cheat Sheet Series (authorization, object references, secrets, passwords and sessions, injection and XSS, file uploads), with Moltbook (2026) and CVE-2025-48757 as failure stories |
+| hpm 5, sqlc 1 | Schwartz et al., *High Performance MySQL* (3rd ed., 2012); Molinaro & de Graaf, *SQL Cookbook* (2nd ed., 2020) |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |
 | gpu 12 | Mooncake (Kimi's serving system), DeepSeek's V3/R1 inference overview, Orca, vLLM, and two model providers' docs on rate limits, prompt caching and batch processing |

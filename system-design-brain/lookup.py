@@ -32,7 +32,9 @@ BOOKS = {
     "accelerate": ("Software Engineering/The Science Of Lean Software And DevOps, Accelerate - Building And Scaling High Performing Technology Organizations.pdf", 0),
     "mmm": ("Software Project Management/The Mythical Man Month - Essays on Software Engineering, Anniversary Edition 2E, Brooks 1974.pdf", 14),
     "microservices": ("System Design/Advanced Microservices - A Hands-on Approach to Microservice Infrastructure & Tooling.pdf", [(1, 15), (13, 14), (90, 13), (158, 12)]),  # offset steps down: blank pages missing from the PDF (E-018 era, R-018)
-    "ir": ("Information Retrieval/Introduction To Information Retrieval.pdf", 37),  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
+    "ir": ("Information Retrieval/Introduction To Information Retrieval.pdf", 37),
+    "hpm": ("Databases/High Performance MySQL: Optimization, Backups, and Replication.pdf", 30),  # 3rd ed. (2012), R-046
+    "sqlc": ("Databases/SQL Cookbook: Query Solutions and Techniques for Database Developers 2E.pdf", 23),  # 2nd ed. (2020), R-046  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
 }
 
 

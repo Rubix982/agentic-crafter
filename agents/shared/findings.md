@@ -1270,3 +1270,14 @@ _Date: 2026-12-04_
 - Not done: OWASP ASVS levels, payments, dependency risk (BRANCHES.md row added).
 
 Confidence: high for quotes; the cards' "skip when" lines are inferences.
+
+## [R-046] Finding: database depth for the system-design brain
+
+_Date: 2026-12-04_
+
+- Six cards from High Performance MySQL (3rd ed.) and SQL Cookbook (2nd ed.): measure response time before optimising; composite index column order; random primary keys; blocking schema changes; deep OFFSET pagination; NOT IN with NULLs. All six quotes on their cited pages; the brain has 339 cards.
+- The defaults an AI-written backend tends to choose are the ones these cards warn about. Numbers carded: 3 million InnoDB inserts took 4,525 s with a UUID key against 1,233 s with an integer key, with 65% larger indexes (p. 175); LIMIT 10000, 20 generates 10,020 rows to return 20 (p. 246); the old "most selective column first" rule matters less than avoiding sorts and random I/O (p. 165); `NOT IN (10, 50, NULL)` returns no rows (SQL Cookbook pp. 38–39).
+- Version caution: the book targets MySQL 5.5; instant DDL and UUID v7 postdate it and are marked [inferred] in the cards.
+- Recall before reading: of 12 claims checked, 11 found and 1 partly (gh-ost, named as an online schema change tool, postdates the 2012 edition); 4 claims about books not read this batch (Mere Mortals, Fundamentals) were left unchecked.
+
+Confidence: high for quotes and numbers; the PostgreSQL and UUID v7 notes are inference.

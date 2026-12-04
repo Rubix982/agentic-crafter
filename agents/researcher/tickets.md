@@ -1249,3 +1249,31 @@ entries and source-urls.tsv rows, run audit.py, update SKILL.md, reinstall.
 - agents/shared/findings.md → [R-045]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-046 · System-design brain: database depth
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 52). Read High Performance MySQL 3rd ed. (profiling,
+indexing, InnoDB primary keys, schema types, ALTER TABLE, LIMIT/OFFSET, backups),
+SQL Cookbook 2nd ed. and SQL Queries for Mere Mortals 3rd ed. (NULL behaviour).
+Write system-design-brain/cards/db.md in the brain's format with page-cited
+sources; register the books in lookup.py (BOOKS with page offsets); run
+audit.py; update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/db.md (hpm.measure-response-time, hpm.composite-index-order, hpm.random-primary-keys, hpm.blocking-schema-changes, hpm.deep-offset-pagination, sqlc.not-in-with-nulls); lookup.py BOOKS (hpm, sqlc); verified.tsv (339); SKILL.md; skill reinstalled
+- experiments/db-recall/memory.md (frozen): 11/12 checked found, 1 partly, 4 unchecked
+- agents/shared/findings.md → [R-046]
+
+**Closed:** 2026-12-04

@@ -17,6 +17,34 @@
 
 ## Closed cards
 
+### Card 52 · System-design brain, database depth (R-046) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (333 cards) covers index design,
+   replication and restoring from loss at the level of DDIA and BSRS, but
+   nothing from engine-level books on how queries, keys and schema changes
+   behave in a running database.
+2. **WHAT WE ARE DOING.** Write five to seven db.* cards from High
+   Performance MySQL (3rd ed.), SQL Cookbook (2nd ed.) and SQL Queries for
+   Mere Mortals (3rd ed.) on measuring before optimising, composite index
+   order, primary-key choice, online schema changes, deep pagination and NULL
+   traps, each with a book page and failure story, quotes checked by
+   audit.py. Recall frozen first (experiments/db-recall/memory.md, 417f2caa…).
+3. **WHY.** These are the database decisions an AI-written backend makes by
+   default (random UUID keys, OFFSET pagination, NOT IN subqueries, blocking
+   ALTERs) and it is not known which of the books' specific warnings Claude
+   omits unprompted.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, lookup.py BOOKS,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, the cards centre on the
+   books' numbers and less-known rules; if lower, they card the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain designs data models but cannot
+   warn about the defaults that make them slow or unsafe to change in
+   production.
+
+   **Result.** Recall 11/12 checked (1 partly; 4 unchecked), so the first
+   branch: cards centre on the books' numbers and less-known rules. Six
+   cards, all on page; 339 cards in the brain.
+
 ### Card 51 · System-design brain, web-app security checklist (R-045) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain's security cards come from

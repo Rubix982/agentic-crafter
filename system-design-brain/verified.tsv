@@ -73,6 +73,12 @@ cleanarch.test-entry-point	cleanarch	p. 235	on page	2026-12-04
 cleanarch.data-shapes-across-boundaries	cleanarch	p. 256	on page	2026-12-04
 cleanarch.slice-by-use-case	cleanarch	p. 157	on page	2026-12-04
 cleanarch.structure-enforcement	cleanarch	p. 284	on page	2026-12-04
+hpm.measure-response-time	hpm	p. 70	on page	2026-12-04
+hpm.composite-index-order	hpm	p. 165	on page	2026-12-04
+hpm.random-primary-keys	hpm	p. 174	on page	2026-12-04
+hpm.blocking-schema-changes	hpm	p. 141	on page	2026-12-04
+hpm.deep-offset-pagination	hpm	p. 246	on page	2026-12-04
+sqlc.not-in-with-nulls	sqlc	p. 36	on page	2026-12-04
 ddd.smart-ui-or-domain-layer	ddd	p. 79	on page	2026-12-04
 ddd.core-domain	ddd	p. 351	on page	2026-12-04
 ddd.one-meaning-per-term	ddd	p. 299	on page	2026-12-04

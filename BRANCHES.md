@@ -11,7 +11,8 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence (3 cards) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | System design | 20+ branches, 327 cards | built | see system-design-brain/ |
 | System design | networking and load balancing | proposed | Computer Networking (Kurose), HAProxy, NGINX |
-| System design | database depth | proposed | High Performance MySQL, SQL Cookbook, Fundamentals of Database Systems |
+| System design | database depth: measure response time; index column order; random primary keys; blocking schema changes; deep OFFSET; NOT IN with NULLs (6 cards) | built (R-046) | High Performance MySQL 3rd ed., SQL Cookbook 2nd ed. |
+| System design | database depth, part 2: replication and backups in practice; isolation levels; normal forms | proposed | High Performance MySQL, Fundamentals of Database Systems |
 | System design | cloud infrastructure for a small team | proposed | DevOps folder (AWS VPC, ECS/Fargate, EKS, Secrets Manager, Ansible, ...) |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |
 | Coding styles | testing: test first; mocks or real; changing untested code; examples or properties (4 cards) | built (R-044) | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper, Fowler's Mocks Aren't Stubs (free) |

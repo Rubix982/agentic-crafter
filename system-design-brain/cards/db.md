@@ -1,0 +1,92 @@
+# Database depth cards (engine-level books)
+
+Sources, from the user's library, cited by printed page:
+- hpm: Baron Schwartz, Peter Zaitsev & Vadim Tkachenko, *High Performance MySQL*, 3rd ed. (2012). Written for MySQL 5.5 and InnoDB; later versions changed some details (noted where it matters, marked [inferred]).
+- sqlc: Anthony Molinaro & Robert de Graaf, *SQL Cookbook*, 2nd ed. (2020).
+
+Index design in general is in ddia.index-design; restoring after data loss in bsrs.restore-from-loss; API pagination tokens in the aip cards.
+
+### hpm.measure-response-time
+- phase: operate
+- ask: When the database feels slow, will you measure where each query's time goes before changing anything, or start by tuning settings, adding indexes or buying a bigger server?
+- drives: A slow query log or query statistics view turned on from day one; response time per query as the measure, not CPU or queries per second; a profile ranked by total time before any change.
+- branches:
+  - if the plan is to reduce CPU or memory use -> that is resource reduction, not performance; resources are there to be used, and faster can mean busier (hpm p. 69).
+  - if a change is judged by queries per second -> that is throughput, a side effect; judge it by response time per query (hpm p. 70).
+  - if you do not yet know where the time goes -> measure first; the first job is finding where time is spent (hpm p. 70).
+  - if an upgrade raised CPU use -> not necessarily bad; check query response time, which also catches a regression such as a lost index (hpm p. 69).
+- skip when: [inferred] The dataset fits comfortably in memory and no query is slow enough for a user to notice.
+- story: The authors watched upgrades of InnoDB raise CPU use sharply while the server did more useful work, and other upgrades hide a bug such as an unused index that also showed up as higher CPU; only response time told the two apart (hpm p. 69).
+- source: Schwartz et al., High Performance MySQL, ch. 3 "Profiling Server Performance", p. 70
+- evidence: "you cannot reliably optimize what you cannot measure"
+
+### hpm.composite-index-order
+- phase: data
+- ask: For an index on several columns, in what order should the columns go, and is it chosen from the queries' filters, sorts and groupings or from a rule of thumb?
+- drives: Column order in each multi-column index; which queries can use the index for WHERE, ORDER BY and GROUP BY; whether the index covers the query.
+- branches:
+  - if a query filters and also sorts or groups -> order columns so the index can return rows already sorted; avoiding sorts and random I/O usually matters more than selectivity (hpm p. 165).
+  - if the index only serves WHERE lookups with no sorting or grouping -> putting the most selective column first can help (hpm p. 165).
+  - if you are grading an index for a query -> Lahdenmaki and Leach's three stars: one for keeping the relevant rows together, one for sorting them as the query needs, one for containing every column the query reads (hpm p. 158).
+  - if you have no sample queries to check against -> fall back on the old selectivity rule, knowing it is a fallback (hpm p. 166).
+- skip when: [inferred] Single-column indexes on small tables.
+- story: The authors call column order "one of the most common causes of confusion" they see, and show the selectivity rule pointing one way while the query's sorting needs point another (hpm p. 165).
+- source: Schwartz et al., High Performance MySQL, ch. 5 "Indexing for High Performance", p. 165 (also p. 158)
+- evidence: "it’s usually much less important than avoiding random I/O and sorting"
+
+### hpm.random-primary-keys
+- phase: data
+- ask: What will the primary keys of the large tables be: a sequential integer, a random UUID, or a time-ordered identifier; and does the storage engine keep rows in primary-key order?
+- drives: Insert speed and index size as tables outgrow memory; page splits and fragmentation; whether IDs can be exposed publicly (see websec.object-ids-not-access); the identifier type the ORM or backend generates by default.
+- branches:
+  - if the engine clusters rows by primary key (InnoDB) and keys are random -> every insert lands in a random place in the clustered index, the worst case; avoid random clustered keys, especially for I/O-bound workloads (hpm p. 174).
+  - if you need IDs that are not guessable or can be made on many machines -> [inferred] keep a sequential internal key and a separate random public ID, or use a time-ordered identifier (such as UUID version 7, which postdates the book) so inserts stay roughly in order.
+  - if the engine does not cluster by primary key (PostgreSQL heap tables) -> [inferred] the table is spared, but the primary-key index itself still takes random inserts; the effect is smaller than in InnoDB but not zero.
+  - if tables will stay small enough to fit in memory -> the difference is modest; it grows once indexes exceed memory (hpm p. 175).
+- skip when: [inferred] Small tables, or engines and workloads where insert order does not matter.
+- story: The authors' benchmark on a real InnoDB table: 3 million inserts took 1,233 seconds with an auto-increment integer key and 4,525 seconds with a UUID key, and the indexes grew to 1,036 MB against 1,707 MB, from the larger key and from page splits and fragmentation (hpm p. 175).
+- source: Schwartz et al., High Performance MySQL, ch. 5 "Indexing for High Performance", p. 174 (benchmark p. 175)
+- evidence: "using UUID values is a poor choice from a performance standpoint"
+
+### hpm.blocking-schema-changes
+- phase: operate
+- ask: How will columns and indexes be added to large tables once the product has users: will the change lock or rebuild the table while traffic waits?
+- drives: Which schema changes run directly and which need an online or shadow-copy method; migration tooling; how migrations are scheduled; testing a migration on a copy of production-sized data.
+- branches:
+  - if a migration alters a large table directly -> in MySQL most ALTER TABLE operations interrupt service, because the server copies the whole table into a new one (hpm p. 141).
+  - if the change must not interrupt traffic -> run it on servers out of service and swap them, or use a shadow copy: build the new table beside the old one and swap by rename, as online schema change tools do (hpm p. 141).
+  - if you only change a column's default -> some forms are fast and some rebuild the table; MODIFY COLUMN rebuilds, ALTER COLUMN changes only the stored default (hpm pp. 141–142).
+  - if you run a newer MySQL or PostgreSQL -> [inferred] check which changes are now instant or online in your version; the book predates several such improvements, but large rebuilds still exist.
+  - in every case -> time the migration on production-sized data before running it on production. [inferred]
+- skip when: [inferred] Tables small enough that a full copy takes seconds.
+- story: "Many people have experience with ALTER TABLE operations that have taken hours or days to complete" (hpm p. 141).
+- source: Schwartz et al., High Performance MySQL, ch. 4 "Optimizing Schema and Data Types", p. 141
+- evidence: "In general, most ALTER TABLE operations will cause interruption of service in MySQL."
+
+### hpm.deep-offset-pagination
+- phase: data
+- ask: How will long lists be paged: LIMIT with a growing OFFSET, or a bookmark that starts each page where the last one ended?
+- drives: Page queries; API page tokens (see the aip pagination card); whether deep pages are allowed at all; the index that supports the sort order.
+- branches:
+  - if pages use LIMIT with a large OFFSET -> the server generates every skipped row and throws it away; with pages visited evenly, such queries scan half the table on average (hpm p. 246).
+  - if users rarely go deep -> cap how many pages the interface offers (hpm p. 246).
+  - if deep offsets are needed -> do the offset on a covering index and join back to fetch the other columns (a "deferred join") (hpm pp. 246–247).
+  - if rows are read in a stable order -> remember the last key seen and fetch the next page from it, with no OFFSET at all (hpm p. 247).
+  - in every case -> index the sort order, or each page also pays for a sort (hpm p. 246).
+- skip when: [inferred] Lists that never grow beyond a few pages.
+- story: The book's example: LIMIT 10000, 20 generates 10,020 rows to return 20 (hpm p. 246).
+- source: Schwartz et al., High Performance MySQL, ch. 6 "Query Performance Optimization", p. 246
+- evidence: "it is generating 10,020 rows and throwing away the first 10,000 of them"
+
+### sqlc.not-in-with-nulls
+- phase: data
+- ask: Where a query asks for rows that do not appear in another table, can the other side contain NULL, and does the query use NOT IN, NOT EXISTS or an outer join?
+- drives: How anti-joins are written; NOT NULL constraints on columns used in such subqueries; review of generated SQL.
+- branches:
+  - if a NOT IN subquery can return a NULL -> the whole query can return no rows: NOT IN expands to a chain of comparisons joined by OR, and a comparison with NULL is unknown, so the negation is never true (sqlc pp. 38–39).
+  - if you need "rows with no match" -> use NOT EXISTS with a correlated subquery, or an outer join filtered on NULL; neither is affected by NULL rows (sqlc p. 39).
+  - if the column can never be NULL -> declare it NOT NULL, so the risk cannot appear later. [inferred]
+- skip when: [inferred] The subquery's column is declared NOT NULL.
+- story: The book's demonstration: `where deptno not in (10, 50, null)` returns no rows at all, worked through truth table by truth table (sqlc pp. 38–39).
+- source: Molinaro & de Graaf, SQL Cookbook, ch. 3 "Working with Multiple Tables", p. 36 (worked example pp. 38–39)
+- evidence: "Be mindful of NULLs when using NOT IN."
