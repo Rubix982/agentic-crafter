@@ -132,6 +132,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding formatting 1 | Effective Go, "Formatting"; Google code review guide ("The Standard of Code Review", "Style"); Clean Code, ch. 5 |
 | coding rewrite or refactor 1 | Spolsky, "Things You Should Never Do, Part I" (2000); Fowler, Refactoring (when to and when not to refactor) |
 | coding third-party boundaries 1 | Clean Code, ch. 8 "Boundaries" |
+| coding code smells 1 | Beck and Fowler, Refactoring, ch. 3 "Bad Smells in Code" |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |

@@ -262,3 +262,29 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - "It's harder to read code than to write it." [spolsky]
   - "Remember, code has to work mostly correctly before you refactor." [refactoring p. 56]
   - "The third time you do something similar, you refactor." [refactoring p. 49]
+
+### style.code-smells
+- dial: judge code by taste or by whether it works ↔ name the structures that make the next change hard
+- ask: Reading a change (yours, a colleague's or an AI's), which named structures suggest the next change will be hard: duplicated code, long methods, large classes, long parameter lists, one class changed for many reasons, one change spread over many classes, a method more interested in another object's data, hooks for needs that do not exist?
+- schools:
+  - Refactoring, ch. 3 by Kent Beck and Martin Fowler (pdf p. 63): smells describe when to refactor, as opposed to how; no precise criteria are given, because "no set of metrics rivals informed human intuition", only indications of trouble that a refactoring can solve.
+  - Refactoring (pp. 63–66): "Number one in the stink parade is duplicated code." Long methods (the object programs that live longest have short methods); large classes, which show as too many instance variables and breed duplication; long parameter lists (pass the object, or introduce a parameter object, unless you deliberately want no dependency on it).
+  - Refactoring (pp. 66–67): divergent change, one class changed in different ways for different reasons ("I will have to change these three methods every time I get a new database"), and its opposite, shotgun surgery, one change needing many small edits across many classes; aim for a one-to-one link between common changes and classes. Feature envy: a method more interested in another class's data than its own; "put things together that change together". Data clumps: the same three or four items together in many places should become an object.
+  - Refactoring (pp. 67–72): primitive obsession; repeated switch statements on a type code (consider polymorphism, unless the cases are few and stable); speculative generality ("Oh, I think we need the ability to this kind of thing someday"), spotted when only tests use a method or class; temporary fields; message chains; middle man; inappropriate intimacy; data classes; refused bequest; and comments used to cover bad code.
+- tune:
+  - simpler -> remove speculative generality and middle men first; they are the cheapest smells to fix (refactoring pp. 68–70).
+  - more object-oriented -> move behaviour to the data it envies and replace repeated type switches with polymorphism (refactoring pp. 67–68).
+  - more functional or data-oriented -> [inferred] treat "data class" as Fowler's OO view: the functional and simplicity writers prefer plain data with functions over it (style.data-or-objects); keep his other smells.
+  - with AI-generated code -> [inferred] generated code often shows duplicated code (the same block produced in several places), speculative generality (options and hooks nobody asked for) and long parameter lists; name the smell in review instead of rewriting by taste.
+- choose when:
+  - if every new database, provider or product type means editing the same class in several places -> split it (divergent change) (refactoring p. 66).
+  - if one feature change touches many files -> gather what changes together (shotgun surgery) (refactoring pp. 66–67).
+  - if a method or class is used only by tests -> delete both, unless the helper supports a legitimate test (refactoring p. 69).
+- books differ: Fowler and Beck list "data class" (fields and accessors, no behaviour) as a smell to fix by moving behaviour in; the data-oriented and functional schools in this brain treat plain data as the better default (style.data-or-objects). The card does not settle it.
+- niche:
+  - The chapter's motto, from "Grandma Beck, discussing child-rearing philosophy": "If it stinks, change it." (refactoring p. 63).
+  - Speculative generality was named by Brian Foote (refactoring p. 68).
+- evidence:
+  - "In our experience no set of metrics rivals informed human intuition." [refactoring p. 63]
+  - "Number one in the stink parade is duplicated code." [refactoring p. 63]
+  - "The fundamental rule of thumb is to put things together that change together." [refactoring p. 67]

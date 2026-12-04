@@ -2265,3 +2265,13 @@ One card appended to coding-styles-brain/cards/core.md; 2 of 2 evidence quotes v
 - Coding description: "wrapping third-party code" added; "measuring before optimising" shortened to "measuring first" and "more object-oriented" to "more OO" to stay within 1,400 characters.
 Confidence: high.
 
+## [R-150] Finding: code smells
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quotes verified (coding verified.tsv, 100 quotes) after one page correction ("stink parade" is on pdf p. 63, not 64). Recall frozen first (experiments/coding-recall/memory-smells.md): 6 of 7 fully supported, 1 partly (SM1: "no set of metrics rivals informed human intuition", yes; the count of 22 smells not checked).
+- Supported: duplicated code first; long method, large class, long parameter list; divergent change and shotgun surgery; feature envy, data clumps, primitive obsession; switch statements, speculative generality (Brian Foote's name), lazy class; temporary field, message chains, middle man, inappropriate intimacy, data class, refused bequest, comments.
+- The card states a disagreement: "data class" is a smell in Beck and Fowler's OO view, while the brain's data-oriented and functional writers prefer plain data (style.data-or-objects); left open.
+- Coding description: "code smells" added; Knuth moved to the body only (a first attempt failed the 1,400-character assert at 1,404 and wrote nothing).
+Confidence: high.
+

@@ -4101,3 +4101,30 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-150 · Coding-styles brain: code smells
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 158). Freeze recall in
+experiments/coding-recall/memory-smells.md (frozen-smells.sha256) before
+reading. Read Fowler, Refactoring (key refactoring, PDF pages), ch. 3 "Bad
+Smells in Code" (~pp. 63–72). Append style.code-smells to
+coding-styles-brain/cards/testing.md; audit; SKILL.md (asserted description
+edit within 1,400); BRANCHES.md; README; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.code-smells appended); verified.tsv (100 quotes); SKILL.md description (asserted, within 1,400; Knuth now body-only) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-smells.md (frozen, frozen-smells.sha256): 6 of 7 fully supported, 1 partly
+- agents/shared/findings.md → [R-150]
+
+**Closed:** 2026-12-05
+

@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 158 · Coding-styles brain, code smells: what to look for when reviewing (R-150) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (31 cards) cites Refactoring's
+   chapter 3 only for comments and refused bequest; the smells catalogue
+   itself (pdf pp. ~63–72), which tells a reviewer what to look for, is not
+   a card.
+2. **WHAT WE ARE DOING.** Write one card (style.code-smells) from Refactoring
+   ch. 3 "Bad Smells in Code" (Beck and Fowler, user's library); quotes
+   checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-smells.md).
+3. **WHY.** Reviewing AI-written code needs a vocabulary for "this will be
+   hard to change"; it is not known which smells, and which cures, Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the smells most common in generated code; if lower, it corrects the
+   definitions.
+6. **CONSEQUENCE OF NOT DOING IT.** Code review in the brain stays at "does
+   it improve code health" without saying what unhealthy looks like.
+
+   **Result.** Recall 6 of 7 fully supported, 1 partly; the card names the
+   smells most useful in reviewing generated code and states the data-class
+   disagreement. 32 cards in the coding-styles brain.
+
 ### Card 157 · Coding-styles brain, third-party code: use it directly or wrap it at the boundary (R-149) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (30 cards) has parsing input at
