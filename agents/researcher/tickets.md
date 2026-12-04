@@ -3425,3 +3425,32 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-125 · System-design brain: money amounts (minor units, decimals, currencies)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 133). Freeze recall in
+experiments/db-recall/memory-5.md (sha256 appended to the frozen file)
+before fetching. Fetch with plain curl: Stripe Docs, "Supported currencies"
+(zero-decimal and special-case currencies); PostgreSQL documentation,
+"Numeric Types" and "Monetary Types"; Python documentation, "decimal".
+Save to system-design-brain/sources/ (gitignored), WEB keys money-*,
+source-urls.tsv rows. Append pay.money-amounts to cards/pay.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.money-amounts appended; sources in the file header); lookup.py WEB keys money-stripe-currencies, money-pg-numeric, money-pg-money, money-py-decimal; source-urls.tsv rows; sources/ (gitignored); verified.tsv (415 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/db-recall/memory-5.md (frozen, frozen.sha256): 4 of 8 fully supported, 3 partly, 1 unsupported
+- agents/shared/findings.md → [R-125]
+
+**Closed:** 2026-12-04
+

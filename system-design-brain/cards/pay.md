@@ -4,6 +4,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc stripe-webhooks: Stripe Docs, "Receive Stripe events in your webhook endpoint", https://docs.stripe.com/webhooks
 - doc stripe-idempotency: Stripe API reference, "Idempotent requests", https://docs.stripe.com/api/idempotent_requests
 - doc webhooks-github-bp, webhooks-github-validate, webhooks-github-failed: GitHub Docs, "Best practices for using webhooks", "Validating webhook deliveries" and "Handling failed webhook deliveries", fetched 2026-12-04 (added R-120).
+- doc money-stripe-currencies: Stripe Docs, "Supported currencies" (Markdown); doc money-pg-numeric, money-pg-money: PostgreSQL documentation, "Numeric Types" and "Monetary Types" (current version); doc money-py-decimal: Python documentation, "decimal — Decimal fixed-point and floating-point arithmetic"; fetched 2026-12-04 (added R-125).
 - doc google-senders: Google Workspace Admin Help, "Email sender guidelines", https://support.google.com/a/answer/81126
 - doc pay-stripe-pci-guide: Stripe, "A guide to PCI compliance", https://stripe.com/guides/pci-compliance (added R-065)
 - doc pay-stripe-security-guide: Stripe Docs, "Integration security guide", https://docs.stripe.com/security/guide
@@ -93,3 +94,20 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - story: The specification's own warning: webhook systems are especially exposed to server-side request forgery because customers choose the URLs, so an attacker can make your server read cloud metadata such as credentials or post to internal services not meant to be reachable (webhooks-standard, "Specification").
 - source: Standard Webhooks specification, section "Specification" (Server side request forgery) [doc webhooks-standard]
 - evidence: "Webhooks implementations are especially vulnerable to SSRF as they let their consumers (customers) add any URLs they want"
+
+### pay.money-amounts
+- phase: data
+- ask: How are amounts of money stored, computed and sent: as integers in each currency's smallest unit, as exact decimals, or as floating-point numbers; is the currency stored next to every amount; and which currencies break the "two decimal places" assumption?
+- drives: Column types for prices, balances and totals; the currency code stored with each amount; conversion between display amounts and API amounts per currency; rounding rules and where rounding happens; minimum charge amounts; tests with zero-decimal currencies.
+- branches:
+  - if amounts are floats (float, double, real) -> they are inexact: in binary floating point 1.1 + 2.2 displays as 3.3000000000000003, and small differences accumulate and break equality checks; use exact types (money-py-decimal; money-pg-numeric).
+  - if amounts live in PostgreSQL -> use numeric, which the documentation especially recommends for monetary amounts and other quantities where exactness is required (it is slower than integers or floats), or integers counted in minor units; avoid the money type, whose fractional precision comes from the database's lc_monetary setting, so loading its data into a database with a different setting might not work (money-pg-numeric; money-pg-money).
+  - if amounts are computed in code -> use a decimal type and round explicitly to the currency's places: Python's decimal keeps significance (1.30 + 1.20 is 2.50), offers named rounding modes and quantize() for rounding to a fixed number of places (money-py-decimal).
+  - if amounts go to Stripe -> send integers in the currency's minor unit: 1000 charges 10 USD, but 10 charges 10 JPY, because zero-decimal currencies have no minor unit (money-stripe-currencies).
+  - if the product handles ISK or UGX -> they became zero-decimal, but for backward compatibility Stripe still wants them as two-decimal values ending in 00 (500 charges 5 ISK); HUF and TWD payouts must be divisible by 100 (money-stripe-currencies).
+  - if prices can be small -> charges below a minimum (0.50 USD, with a minimum per currency) are refused so the fee does not exceed the charge; subscriptions may still charge zero for coupons and trials (money-stripe-currencies).
+  - if one table holds several currencies -> [inferred] store the ISO currency code beside every amount and never add amounts of different currencies; convert at a recorded rate.
+- skip when: [inferred] The product never handles money directly (prices live only in the payment provider's hosted checkout).
+- story: The Python documentation's own illustration: in binary floating point, 0.1 + 0.1 + 0.1 - 0.3 comes out as 5.5511151231257827e-017 rather than zero, which is why decimal is preferred in accounting applications with strict equality invariants (money-py-decimal).
+- source: Stripe Docs, "Supported currencies" [doc money-stripe-currencies]
+- evidence: "For the following zero-decimal currencies, the charge and the amount are the same, without requiring multiplication."

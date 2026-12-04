@@ -177,6 +177,10 @@ WEB = {
     "webhooks-github-failed": ("webhooks-github-failed.txt", None),  # GitHub Docs, Handling failed webhook deliveries (R-120)
     "oauth-rfc9700": ("oauth-rfc9700.txt", None),  # IETF RFC 9700, Best Current Practice for OAuth 2.0 Security (BCP 240, January 2025) (R-121)
     "reset-owasp": ("reset-owasp.txt", None),  # OWASP Forgot Password Cheat Sheet (markdown) (R-123)
+    "money-stripe-currencies": ("money-stripe-currencies.txt", None),  # Stripe Docs, Supported currencies (markdown) (R-125)
+    "money-pg-numeric": ("money-pg-numeric.txt", None),  # PostgreSQL docs, 8.1 Numeric Types (R-125)
+    "money-pg-money": ("money-pg-money.txt", None),  # PostgreSQL docs, 8.2 Monetary Types (R-125)
+    "money-py-decimal": ("money-py-decimal.txt", None),  # Python docs, decimal module (R-125)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

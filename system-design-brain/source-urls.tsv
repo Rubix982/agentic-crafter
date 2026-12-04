@@ -166,3 +166,7 @@ webhooks-github-validate	https://docs.github.com/en/webhooks/using-webhooks/vali
 webhooks-github-failed	https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries
 oauth-rfc9700	https://www.rfc-editor.org/rfc/rfc9700
 reset-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
+money-stripe-currencies	https://docs.stripe.com/currencies
+money-pg-numeric	https://www.postgresql.org/docs/current/datatype-numeric.html
+money-pg-money	https://www.postgresql.org/docs/current/datatype-money.html
+money-py-decimal	https://docs.python.org/3/library/decimal.html

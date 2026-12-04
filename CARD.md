@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 133 · System-design brain, money amounts: minor units, decimals and currencies (R-125) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (414 cards) has payment scope, webhooks and
+   idempotency, but no card on how amounts of money are stored, computed
+   and sent ("currency", "decimal", "cents" match nothing about money).
+2. **WHAT WE ARE DOING.** Write one card (pay.money-amounts) from Stripe's
+   documentation on currencies and amounts, PostgreSQL's documentation of
+   numeric and money types, and Python's decimal module documentation,
+   fetched with plain curl after this card; quotes checked by audit.py.
+   Recall frozen first (experiments/db-recall/memory-5.md).
+3. **WHY.** Generated code stores prices as floats and assumes two decimal
+   places for every currency; it is not known which of these sources' rules
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the representation choice; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Rounding errors and 100-fold
+   overcharges in yen stay possible in designs made with the brain.
+
+   **Result.** Recall 4 of 8 fully supported, 3 partly, 1 unsupported
+   (three-decimal currencies are not on Stripe's page). The card keeps to
+   the sources and adds Stripe's special cases (ISK, UGX, HUF, TWD). 415 in
+   the brain.
+
 ### Card 132 · Coding-styles brain, formatting: argue about it or let a tool decide (R-124) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (28 cards) has names, comments

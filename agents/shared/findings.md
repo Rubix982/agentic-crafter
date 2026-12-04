@@ -2014,3 +2014,14 @@ One card appended to coding-styles-brain/cards/comments.md; 3 of 3 evidence quot
 - Coding-styles description: "formatting" added; "Gao et al." moved to the body only to stay within 1,400 characters.
 Confidence: high.
 
+## [R-125] Finding: money amounts (minor units, decimals, currencies)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/pay.md; evidence quote in the saved copy (verified.tsv, 415 rows). Recall frozen first (experiments/db-recall/memory-5.md): 4 of 8 fully supported, 3 partly, 1 unsupported; well below 90%, so the card keeps to what the sources say.
+- Supported: MN1 minor units (1000 = 10 USD); MN2 zero-decimal (10 = 10 JPY); MN5 numeric recommended for money in PostgreSQL, floats inexact; MN7 Python's 0.1 + 0.1 + 0.1 - 0.3 example and "decimal is preferred in accounting applications".
+- Partly: MN4 (the 0.50 USD minimum, yes; maximums not checked); MN6 (lc_monetary and locale-dependent loading, yes; "does not store the currency" not stated); MN8 (rounding modes and quantize(), yes; ROUND_HALF_EVEN as the default not checked).
+- Unsupported: MN3, three-decimal currencies (BHD, KWD and others) are not on Stripe's "Supported currencies" page as fetched.
+- Not in recall: ISK and UGX became zero-decimal but Stripe still requires two-decimal amounts ending in 00; HUF and TWD payouts must be divisible by 100; zero-amount subscription charges allowed for coupons and trials.
+Confidence: high for what the card states.
+

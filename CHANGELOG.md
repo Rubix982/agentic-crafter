@@ -184,3 +184,4 @@
 - [R-122] Company brain: do things that don't scale (Graham 2013; Lean Startup concierge MVP; TechCrunch 2026); 26 cards — findings [R-122]
 - [R-123] System-design brain: password reset and email sign-in links (OWASP Forgot Password Cheat Sheet); 414 cards — findings [R-123]
 - [R-124] Coding-styles brain: formatting (Effective Go; Google review guide; Clean Code ch. 5); 29 cards — findings [R-124]
+- [R-125] System-design brain: money amounts (Stripe currencies; PostgreSQL numeric and money; Python decimal); 415 cards — findings [R-125]
