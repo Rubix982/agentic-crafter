@@ -15,6 +15,31 @@
 
 ## Closed cards
 
+### Card 174 · System-design brain, many small queries or one (R-166) · 2026-12-05
+
+1. **WHERE WE ARE.** No card in any brain covers the N+1 query pattern (one
+   query per row, often hidden by an ORM's lazy loading) or when splitting a
+   query into several is better; High Performance MySQL, already a source
+   (db.md, key hpm), discusses both (pdf pp. ~238–239, 447).
+2. **WHAT WE ARE DOING.** Read those pages and write one card
+   (hpm.many-queries-or-one) in system-design-brain/cards/db.md, evidence
+   checked by audit.py. Recall frozen first (experiments/db-recall/memory-6.md).
+3. **WHY.** It is not known whether Claude states HPM's position (join
+   decomposition can be better; many tiny queries can be worse) correctly,
+   and the pattern is common in generated ORM code.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, verified record);
+   BRANCHES.md; README; SKILL.md body if the topic list changes.
+5. **CONCLUSION IF WE DO IT.** If the book argues both directions, the card
+   carries both as branches; if only one, the card says which.
+6. **CONSEQUENCE OF NOT DOING IT.** A design review never asks how many
+   queries one page load makes, the commonest cause of a slow ORM page.
+
+   **Result.** Recall 5 of 6 fully supported, 1 partly; the book argues both
+   directions (too many queries, often from ORMs; and join decomposition or
+   batching where several queries beat one), so the card carries both as
+   branches. 421 cards in the system-design brain.
+
+
 ### Card 173 · Company brain, signal or noise: variation in the numbers (R-165) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (49 cards) tells a founder which

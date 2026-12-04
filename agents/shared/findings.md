@@ -2426,3 +2426,13 @@ One card appended to company-brain/cards/deciding.md (decide.signal-or-noise); 4
 - No description change (company description at 1,396 characters).
 Confidence: high for what the book says; low for how well it transfers to small samples, which the card flags.
 
+## [R-166] Finding: many small queries or one
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/db.md (hpm.many-queries-or-one), from High Performance MySQL 3rd ed., pp. 207–209 ("Complex Queries Versus Many Queries", "Chopping Up a Query", "Join Decomposition") and p. 606 (application-level checks). Evidence quote found on the cited page (p. 208) after the source line was reordered so the evidence page comes first; the first run reported it "only on neighbour" because the line began with p. 207. Recall frozen first (experiments/db-recall/memory-6.md): 5 of 6 fully supported, 1 partly.
+- Supported: the traditional few-queries advice and why it applies less to MySQL (over 100,000 simple queries per second; over 2,000 per second from one client on a gigabit network); too many queries as a common mistake; chopping large DELETEs into 10,000-row chunks with pauses; join decomposition, its tag/tag_post/post example and its advantages.
+- Partly wrong: the book has no "N+1" passage and does not say "eager loading" (the N+1 hit on pdf p. 447 is a RAID table). Its ORM advice is on p. 606: ORM query interfaces are often to blame for too many queries; remove the nested loops and write a join. It then lists "too few queries" as a problem too.
+- No 2025–2026 source; ORM documentation (Rails eager loading, Django select_related and prefetch_related, SQLAlchemy loading strategies) would give the framework-specific fixes and is not on the card.
+Confidence: high for what the book says; the book is written for MySQL 5.5 (2012).
+

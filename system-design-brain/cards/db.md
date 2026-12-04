@@ -85,6 +85,22 @@ Index design in general is in ddia.index-design; restoring after data loss in bs
 - source: Schwartz et al., High Performance MySQL, ch. 6 "Query Performance Optimization", p. 246
 - evidence: "it is generating 10,020 rows and throwing away the first 10,000 of them"
 
+### hpm.many-queries-or-one
+- phase: data
+- ask: How many queries does one page or one request make, and is any of them run once per row in a loop (often hidden by an ORM loading related objects one at a time); and where several simple queries would beat one complex join, or a large change should run in batches, has that been chosen on purpose?
+- drives: Data-access code and ORM loading settings; which joins stay in the database and which are done in the application; how purge and backfill jobs are batched; caching of per-table objects.
+- branches:
+  - if a loop issues one query per row or per item -> replace it with one query; using too many queries is "a common mistake", such as ten single-row queries where one ten-row query would do, or fetching each column separately (hpm p. 208).
+  - if an ORM produces the queries -> check how many it sends; ORM query interfaces are "often to blame" for too many queries, and the fix is to remove the nested loops in the code and write a join (hpm p. 606).
+  - if one complex query is slow -> a few simple queries can be cheaper: MySQL connects and answers small queries quickly, at well over 100,000 simple queries per second on commodity hardware, so weigh the costs and choose whichever causes less work (hpm pp. 207–208).
+  - if objects that map to tables are cached, tables live on different servers, or a join reads the same table several times -> join decomposition (one single-table query per table, joined in the application, with an IN() list for the last step) can cache better, lock less, scale across servers and avoid reading rows repeatedly (hpm p. 209).
+  - if a job deletes or updates many rows -> run it in chunks, for example 10,000 rows at a time, with a pause between them, so it does not hold locks long, fill the transaction logs, block small queries or delay replicas (hpm p. 208).
+  - if the application fetches rows only to count them, or fetches 1,000 to show 10 -> let the database count, and fetch what is shown, unless the rest is cached on purpose (hpm p. 606).
+- skip when: [inferred] Pages that show a handful of rows from one table; the count of queries per request still costs one log line to check.
+- story: The authors have seen applications that retrieve each column individually, "querying each row many times" (hpm p. 208).
+- source: Schwartz et al., High Performance MySQL, ch. 6 "Query Performance Optimization", p. 208 (also pp. 207, 209; ch. 14 "Application-Level Optimization", p. 606)
+- evidence: "using too many queries is a common mistake in application design"
+
 ### sqlc.not-in-with-nulls
 - phase: data
 - ask: Where a query asks for rows that do not appear in another table, can the other side contain NULL, and does the query use NOT IN, NOT EXISTS or an outer join?

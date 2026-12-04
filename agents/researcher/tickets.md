@@ -4540,3 +4540,30 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-166 · System-design brain: many small queries or one
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 174). Freeze recall in
+experiments/db-recall/memory-6.md (hash appended to frozen.sha256) before
+reading. Read High Performance MySQL 3rd ed. (key hpm, offset 30), "Complex
+Queries Versus Many Queries", "Chopping Up a Query", "Join Decomposition"
+(pdf pp. ~238–239) and the N+1 passage (pdf p. ~447). Append
+hpm.many-queries-or-one to system-design-brain/cards/db.md; run audit.py;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/db.md (hpm.many-queries-or-one, before sqlc.not-in-with-nulls); verified.tsv (421 rows, quote on page); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/db-recall/memory-6.md (hash appended to frozen.sha256): 5 of 6 fully supported, 1 partly
+- agents/shared/findings.md → [R-166]
+
+**Closed:** 2026-12-05
+
