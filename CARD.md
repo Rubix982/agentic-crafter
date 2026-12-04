@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 98 · Company brain, paying and motivating the first people (Drive) (R-091) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (20 cards) covers who to hire and how
+   to lead them, but not how to pay and motivate them: bonuses for targets,
+   or fair base pay plus autonomy.
+2. **WHAT WE ARE DOING.** Write one card from Daniel Pink's Drive (user's
+   library) and Kuvaas & Ding's 2025 preprint on pay for performance and
+   autonomous motivation (found by one web search, fetched after this card),
+   quotes checked by company_audit.py. Recall of Drive frozen first
+   (experiments/company-recall/memory-11.md); the preprint's search snippet
+   was seen before freezing, so it is not part of the recall test.
+3. **WHY.** Early teams and contractors are often paid with target bonuses
+   copied from sales; it is not known which of Drive's specific claims Claude
+   recalls correctly or whether 2025 evidence still supports them.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, lookup.py,
+   company_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the preprint supports Pink's claim, the card
+   says so with its limits; if it contradicts it, the card says that instead.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain has no answer to "should I give
+   my first engineer a bonus for shipping features on time?"
+
+   **Result.** The 2025 studies neither simply support nor contradict Pink:
+   performance pay went with worse outcomes when read as control and better
+   ones when read as information. The card says that. 21 cards in the
+   company brain.
+
 ### Card 97 · Does light stemming plus a small synonym list raise system-design search recall? (E-038, T-018) · 2026-12-04
 
 1. **WHERE WE ARE.** E-034 found the system-design search misses cards when

@@ -2478,3 +2478,32 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-090]
 
 **Closed:** 2026-12-04
+
+### R-091 · Company brain: paying and motivating the first people (Drive)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 98). After freezing recall, read Drive (Philosoph
+folder; new key drive, PDF pages) on if-then rewards, the seven deadly flaws,
+baseline rewards and autonomy; fetch Kuvaas & Ding's 2025 preprint from
+selfdeterminationtheory.org into agents/researcher/findings/web-sources/
+company/batch8/ (plain curl, pdftotext). Append one card
+(company.pay-and-motivation) to company-brain/cards/team.md; register keys;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.pay-and-motivation appended); drive key (PDF pages) and kuvaas-2025 text key in company-brain/lookup.py and company_audit.py; sources batch8 and company-brain/sources (gitignored); verified.tsv (91 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-11.md (frozen, hash in frozen.sha256): 5 supported, 1 partly (DR5: Atlassian's FedEx Days and 20 percent time confirmed; the "four Ts" and Google's 20 percent not checked)
+- one WebSearch (standard) used to find 2025 evidence; the preprint's search snippet was seen before recall was frozen and is excluded from the test
+- agents/shared/findings.md → [R-091]
+
+**Closed:** 2026-12-04

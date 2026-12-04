@@ -25,7 +25,8 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "ci": (BOOKS / "Entrepreunership/Cracked It! How To Solve Big Problems And Sell Solutions Like Top Strategy Consultants - Bernard Garrette, Corey Philips, Olivier Sibony.pdf", 17),
        "coder": (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
        "carnegie": (BOOKS / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
-       "g2g": (BOOKS / "Philosoph/Good To Great, Jim Collins.pdf", 0)}
+       "g2g": (BOOKS / "Philosoph/Good To Great, Jim Collins.pdf", 0),
+       "drive": (BOOKS / "Philosoph/Drive, Surprising Truth About What Motivates Us - Daniel H Pink.pdf", 0)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
                                "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
                                "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",
@@ -38,7 +39,8 @@ TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphe
                                "wiz-moltbook": "batch5/wiz-moltbook.txt", "nvd-lovable": "batch5/nvd-lovable.txt",
                                "gallup-2025": "batch6/gallup-2025.txt",
                                "pew-ai-summaries-2025": "batch7/pew-ai-summaries-2025.txt", "google-ai-clicks-2025": "batch7/google-ai-clicks-2025.txt",
-                               "gsc-ai-features": "batch7/gsc-ai-features.txt"}.items()}
+                               "gsc-ai-features": "batch7/gsc-ai-features.txt",
+                               "kuvaas-2025": "batch8/kuvaas-2025.txt"}.items()}
 TEXT["anthropic-agents"] = ROOT / "system-design-brain/sources/llm-anthropic-agents.txt"
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 

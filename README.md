@@ -77,6 +77,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |
 | company sales 1 | The Personal MBA ("Sales"); Carnegie, How to Win Friends and Influence People; TechCrunch on forward-deployed engineers (2026) |
 | company brutal facts 1 | Collins, Good to Great, ch. 4; TechCrunch, "The AI graveyard" (November 2026) |
+| company pay 1 | Pink, Drive; Kuvaas & Ding, Journal of Occupational and Organizational Psychology 98(3), 2025 (preprint) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
 | coding concurrency 1 | SICP §3.4; Effective Go ("Share by communicating"); Armstrong, Erlang thesis (2003) |

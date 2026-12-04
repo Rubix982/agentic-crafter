@@ -5,6 +5,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - Evidence, fetched 2026-12-04, cited as whole documents:
   - gallup-2025: Gallup, "Global Engagement Falls for the Second Time Since 2009" (22 April 2025), from the State of the Global Workplace 2025 report, https://www.gallup.com/workplace/659279/global-engagement-falls-second-time-2009.aspx.
   - anthropic-agents: Anthropic, "Building effective agents" (December 2024, since updated), https://www.anthropic.com/engineering/building-effective-agents.
+- Added R-091: drive: Daniel H. Pink, *Drive* (2009), from the user's library, cited by PDF page; kuvaas-2025: Bård Kuvaas & Haien Ding, "Pay for performance and employee outcomes: The mediating roles of controlling and informational perceptions of pay", *Journal of Occupational and Organizational Psychology* 98(3), e70055 (2025), quoted from the authors' preprint, fetched 2026-12-04.
 
 ### company.team-trust-and-conflict
 - dial: keep the peace ↔ argue openly, then commit
@@ -54,3 +55,29 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - "it profoundly shifted ownership of the plan to the officers" [ship p. 93]
   - "Control without competence is chaos." [ship p. 131]
   - "Agents can then pause for human feedback at checkpoints or when encountering blockers." [anthropic-agents]
+
+### company.pay-and-motivation
+- dial: pay for targets (if-then bonuses) ↔ fair base pay plus autonomy
+- ask: How will the first employees and contractors be paid: a bonus tied to targets (features shipped, deals closed, hours), or fair, adequate pay with freedom over how the work is done; and how will people read the pay: as control or as information about how well they are doing?
+- schools:
+  - Drive (pdf p. 33): the starting point is that baseline rewards (wages, salaries, benefits) are adequate and fair; without a healthy baseline, motivation of any sort is difficult and often impossible. Fair pay "takes the issue of money off the table" so people can focus on the work itself (pdf p. 42).
+  - Drive (pdf p. 25): in Glucksberg's candle problem, which needs a new way of seeing rather than a set procedure, people offered cash for speed took longer than people with no reward (pdf p. 33).
+  - Drive (pdf p. 32): the "seven deadly flaws" of carrots and sticks: they can extinguish intrinsic motivation, diminish performance, crush creativity, crowd out good behaviour, encourage cheating, shortcuts and unethical behaviour, become addictive, and foster short-term thinking.
+  - Drive (pdf p. 36): where "if-then" rewards are a mistake, use "now that" rewards, given unexpectedly after the work is done, which are less likely to be felt as the reason for the work.
+  - Drive (pdf p. 48): Atlassian's 24-hour "FedEx Days" grew into letting developers spend 20 percent of their time on projects of their choice for six months, as a bet on autonomy.
+- 2025–2026 evidence:
+  - Kuvaas & Ding (2025), three field studies (952, 819 and 256 participants): performance pay was associated with both favourable and unfavourable outcomes. When people perceived the pay as controlling, it went with lower autonomous motivation, more job anxiety and more intention to quit; when they perceived it as information about their performance, it went with higher autonomous motivation and less intention to quit. Among 256 estate agents on a high-powered pay plan, the controlling perception went with more anxiety and turnover intention (kuvaas-2025).
+- then vs now: [inferred] Pink's case is mostly against contingent rewards for creative work. The 2025 studies make it conditional: what matters is whether pay is read as control or as feedback. For a small team building with AI tools, where output counts (lines, tickets, features) are easier than ever to inflate, a bonus on output is the kind most likely to be read as control and to invite the shortcuts Pink lists.
+- choose when:
+  - if base pay is below what people need or below market -> fix that first; nothing else works without it (drive p. 33).
+  - if the work is creative or needs judgement (product, design, architecture) -> avoid if-then bonuses on targets; give autonomy and, if you reward, do it after the fact (drive pp. 32, 36).
+  - if you do use performance pay -> make it informative (tell people what it says about their competence and progress) rather than a lever, and watch for anxiety and turnover (kuvaas-2025).
+  - if the work is routine and follows a prescribed set of rules -> if-then rewards can be an option there; Glucksberg's reward group solved faster once the task was made routine (drive pp. 33–34).
+- niche:
+  - Pink's list says contingent rewards "can become addictive" and "foster short-term thinking", not only that they fail to motivate (drive p. 32).
+  - The 2025 paper finds performance pay can raise autonomous motivation, through the informational route; it is not simply harmful (kuvaas-2025).
+- caution: Drive popularises laboratory studies, many with students; Kuvaas & Ding are field surveys of employees, which show associations, not causes, and the card quotes their preprint rather than the published version.
+- evidence:
+  - "it takes the issue of money off the table" [drive p. 42]
+  - "They can foster short-term thinking." [drive p. 32]
+  - "our research suggests that PFP has both favourable and unfavourable perceptions" [kuvaas-2025]

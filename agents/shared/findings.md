@@ -1689,3 +1689,13 @@ Variants and a 25-entry synonym list were frozen before any question existed; 20
 - Interpretation, stated narrowly: on these questions there is nothing for either change to gain, because the baseline is near its ceiling; the questions were written by the author of most expected cards, so this does not show that ordinary users' wording is found as well. E-034's three misses came from a different situation (questions written before the cards' wording was known).
 - Decision: search unchanged (rule: adopt only with at least 3 more top-20 hits). T-018 answered on this test; T-024 opened for questions written by someone else.
 Confidence: high for these numbers; low that they generalise to other people's wording.
+
+## [R-091] Finding: paying and motivating the first people (Drive; Kuvaas & Ding 2025)
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/team.md; 3 of 3 evidence quotes verified (company verified.tsv, 91 quotes). Recall of Drive frozen first (experiments/company-recall/memory-11.md): 5 supported, 1 partly.
+- Drive (PDF pages): baseline pay adequate and fair first (p. 33), "takes the issue of money off the table" (p. 42); candle problem (pp. 25, 33), with rewards helping once the task was made routine (pp. 33–34); seven deadly flaws (p. 32); "now that" rewards (p. 36); Atlassian FedEx Days and 20 percent time (p. 48).
+- Kuvaas & Ding (JOOP 98(3), e70055, 2025; preprint quoted): three field studies (952, 819, 256); performance pay perceived as controlling went with lower autonomous motivation, more anxiety and turnover intention; perceived as informational, with higher autonomous motivation and lower turnover intention.
+- One standard web search was used to find the 2025 study.
+Confidence: high for quotes; the 2025 results are correlational.
