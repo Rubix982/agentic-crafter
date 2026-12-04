@@ -9,6 +9,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | first customers and distribution (2 cards) | built (R-040) | Crossing the Chasm, Zero to One, Innovator's Dilemma |
 | Company & product | pricing; pivot or persevere; first hires (3 cards) | built (R-041) | Personal MBA, Lean Startup, Hard Thing About Hard Things, Zero to One |
 | Company & product | is it working: cohorts, vanity metrics, product-market fit survey (1 card) | built (R-118) | Lean Startup; Andreessen 2007; Vohra (Superhuman); RevenueCat 2026 |
+| Company & product | founder foundations: ownership, possession, control; board size; 83(b) (1 card, US-specific) | built (R-119) | Zero to One; IRS Form 15620; 26 U.S.C. 83 |
 | Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence; state the problem first; three-point estimates (5 cards, R-043 and R-053) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | Company & product | leading the first team: trust and conflict; giving control to people and AI agents (2 cards) | built (R-049) | The Five Dysfunctions of a Team, Turn the Ship Around!; Gallup 2025, Anthropic on agents |
 | Company & product | selling and negotiating; managing managers | proposed | Cracked It!, How to Win Friends, Managing Humans |

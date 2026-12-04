@@ -17,6 +17,35 @@
 
 ## Closed cards
 
+### Card 127 · Company brain, founder foundations: who owns, who runs, who controls, and the 83(b) deadline (R-119) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (24 cards) uses Zero to One's
+   "Foundations" chapter for co-founder history and salaries
+   (company.first-hires) but has nothing on how founder equity, vesting and
+   control are set up.
+2. **WHAT WE ARE DOING.** Write one card (company.foundations) from Zero to
+   One (pdf pp. ~87–91; ownership, possession, control; board size;
+   vesting) and official US sources fetched with plain curl after this card
+   (the 83(b) statute; the IRS page on Form 15620), quotes checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-15.md).
+3. **WHY.** Two founders starting a proof of concept often split equity
+   with no vesting and miss the 30-day 83(b) window; it is not known which
+   of these rules Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/money-and-people.md,
+   lookup.py, verified.tsv, SKILL.md); company_audit.py keys; BRANCHES.md;
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the questions to settle at founding; if lower, it corrects them. Either
+   way the card says it is US-specific and not legal advice.
+6. **CONSEQUENCE OF NOT DOING IT.** A co-founder split, the most common
+   early-company failure Thiel names, stays outside the brain.
+
+   **Result.** Recall 7 of 11 fully supported, 2 partly, 2 unsupported
+   (four-year vesting is not in Zero to One; the 2016 rule change is not in
+   the sources). The card keeps to the sources and is marked US-specific.
+   25 cards in the company brain.
+
 ### Card 126 · Company brain, is it working: retention cohorts, vanity metrics and the product-market fit test (R-118) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (23 cards) has testing demand before

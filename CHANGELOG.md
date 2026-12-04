@@ -178,3 +178,4 @@
 - [R-116] Coding-styles brain: pairing with a person or an AI, or review afterwards (Clean Coder; Cockburn & Williams; Peng et al.; METR); 28 cards — findings [R-116]
 - [R-117] System-design brain: load-balancing algorithm and sticky sessions (Ramirez, HAProxy); 412 cards — findings [R-117]
 - [R-118] Company brain: is it working (Lean Startup cohorts; Andreessen; Vohra/Ellis survey; RevenueCat 2026); 24 cards — findings [R-118]
+- [R-119] Company brain: founder foundations (Zero to One; IRS Form 15620; 26 U.S.C. 83); 25 cards — findings [R-119]

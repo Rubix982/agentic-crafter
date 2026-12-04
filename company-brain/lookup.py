@@ -42,7 +42,8 @@ TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster
                                          "gallup-2025", "anthropic-agents",
                                          "pew-ai-summaries-2025", "google-ai-clicks-2025", "gsc-ai-features",
                                          "kuvaas-2025", "lex-pichai-2025",
-                                         "pmarca-pmf-2007", "vohra-superhuman-2018", "revenuecat-ai-retention-2026")}
+                                         "pmarca-pmf-2007", "vohra-superhuman-2018", "revenuecat-ai-retention-2026",
+                                         "usc-83", "irs-f15620-2025")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -71,6 +72,8 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "pmarca-pmf-2007": "https://pmarchive.com/guide_to_startups_part4.html",
        "vohra-superhuman-2018": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
        "revenuecat-ai-retention-2026": "https://www.revenuecat.com/blog/growth/ai-app-retention-study",
+       "usc-83": "https://www.law.cornell.edu/uscode/text/26/83 (26 U.S.C. 83, Cornell LII)",
+       "irs-f15620-2025": "https://www.irs.gov/pub/irs-pdf/f15620.pdf (Form 15620, Rev. April 2025)",
        "anthropic-agents": "https://www.anthropic.com/engineering/building-effective-agents"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 

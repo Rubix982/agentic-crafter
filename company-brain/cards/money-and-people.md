@@ -10,6 +10,8 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 
 Added R-118, fetched 2026-12-04, cited as whole articles: pmarca-pmf-2007: Marc Andreessen, "The Pmarca Guide to Startups, part 4: The only thing that matters" (25 June 2007), https://pmarchive.com/guide_to_startups_part4.html; vohra-superhuman-2018: Rahul Vohra, "How Superhuman Built an Engine to Find Product/Market Fit" (First Round Review), https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/; revenuecat-ai-retention-2026: RevenueCat, "We studied 3,500+ AI-powered apps to see why some retain users better than others" (Margarita Loktionova, 18 August 2026), https://www.revenuecat.com/blog/growth/ai-app-retention-study. RevenueCat sells subscription infrastructure; the data are its customers' apps.
 
+Added R-119, fetched 2026-12-04: usc-83: 26 U.S.C. § 83, "Property transferred in connection with performance of services" (text from Cornell Law School's Legal Information Institute), https://www.law.cornell.edu/uscode/text/26/83; irs-f15620-2025: IRS Form 15620, "Section 83(b) Election", with its instructions (Rev. April 2025), https://www.irs.gov/pub/irs-pdf/f15620.pdf. The IRS "About Form 15620" page returned 404, so the form PDF is used.
+
 Added R-096: ctci: Gayle Laakmann McDowell, *Cracking the Coding Interview*, 6th ed. (2015), from the user's library, cited by PDF page; lex-pichai-2025: transcript of Lex Fridman Podcast #471 with Sundar Pichai, CEO of Google (5 June 2025), https://lexfridman.com/sundar-pichai-transcript/, fetched 2026-12-04.
 
 The warning in core.md applies to every case here: funding is a bet by investors, not evidence that the approach works, and most figures are self-reported.
@@ -154,3 +156,32 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "Product/market fit means being in a good market with a product that can satisfy that market." [pmarca-pmf-2007]
   - "Ellis found that the magic number was 40%" [vohra-superhuman-2018]
   - "AI apps churn at 30% higher rates than traditional subscription apps." [revenuecat-ai-retention-2026]
+
+### company.foundations
+- dial: settle it later, on trust ↔ write it down at the founding
+- ask: Before the code or the first customer: who owns how much, who runs the company day to day, who governs it and how large the board is, what happens to a founder's shares if that founder leaves, and has each founder who received shares that can still be forfeited decided on an 83(b) election within 30 days?
+- schools:
+  - Zero to One (pdf p. 85): "Thiel's law": a startup messed up at its foundation cannot be fixed; bad early decisions, such as choosing the wrong partners, are very hard to correct, and it may take a crisis on the order of bankruptcy before anyone tries.
+  - Zero to One (pdf p. 86): choosing a co-founder is like getting married, and founder conflict is as ugly as divorce. Luke Nosek's first startup, with a co-founder he had met at a networking event, blew up, and Thiel lost his investment.
+  - Zero to One (pdf pp. 87–88): separate ownership (who legally owns the equity), possession (who runs the company day to day) and control (who formally governs it: the board). In a startup the founders usually have ownership and possession, so most conflicts are between ownership and control, founders against investors on the board. A board of three is ideal, and it should never exceed five unless the company is public.
+  - Zero to One (pdf p. 91): equal shares are usually a mistake, but unequal shares set up front also seem unfair; no formula avoids resentment, so keep individual stakes private. Equity's illiquidity is what makes it a commitment device.
+- 2025–2026 evidence:
+  - IRS Form 15620, "Section 83(b) Election" (Rev. April 2025): when shares that can still be forfeited ("substantially nonvested property") are transferred for services, the recipient may elect to be taxed now on their value minus the price paid, rather than when they vest. The election must be filed no later than 30 days after the transfer, by mail to the IRS, with a copy to the company; a written statement meeting Treas. Reg. § 1.83-2 also works. The form's example restriction is shares forfeited if the holder stops providing services before a set date (irs-f15620-2025).
+  - The statute itself, 26 U.S.C. § 83(b): the election cannot be revoked except with the Secretary's consent, and if the shares are later forfeited, no deduction is allowed (usc-83).
+- then vs now: [inferred] Thiel wrote when building anything took a team months. Now two people can build a proof of concept in a weekend before agreeing on anything, so the foundation often gets laid after the product exists, when one founder has already done more of the work and the split is harder to agree. Settle ownership, leaving terms and decision rights before the build.
+- choose when:
+  - if you are about to start with someone -> start with someone you share a history with, and agree on ownership, roles and who decides before building (zero pp. 86–87).
+  - if founders receive shares that are forfeited when a founder leaves -> each founder decides on the 83(b) election within 30 days of the transfer; the deadline is set by statute (irs-f15620-2025; usc-83).
+  - if an investor asks for a board seat -> keep the board small, three if possible, and choose each member carefully, since even one problem director can jeopardise the company (zero p. 88).
+  - if you are tempted to split equally to avoid an argument -> Thiel calls equal shares usually a mistake; either way, expect the split to feel unfair to someone and settle it early (zero p. 91).
+  - if the company is outside the US -> [inferred] the 83(b) rule is US federal tax law; other countries treat founder shares differently, so ask a local lawyer.
+- niche:
+  - If shares covered by the election are later forfeited, no deduction is allowed for the loss (usc-83).
+  - Thiel on publishing stakes: a company-wide email listing everyone's ownership "would be like dropping a nuclear bomb on your office" (zero p. 91).
+  - If the 30th day falls on a weekend or legal holiday, a postmark on the next working day counts as on time (irs-f15620-2025).
+- caution: US-specific and not legal or tax advice: whether the election is worth making depends on the shares' value and price, so have a lawyer or accountant check it. Thiel writes as a venture investor about venture-backed companies.
+- evidence:
+  - "a startup messed up at its foundation cannot be fixed" [zero p. 85]
+  - "A board of three is ideal." [zero p. 88]
+  - "An 83(b) election must be filed no later than 30 days after the date the property was transferred." [irs-f15620-2025]
+  - "Such election may not be revoked except with the consent of the Secretary." [usc-83]

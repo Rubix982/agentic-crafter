@@ -1955,3 +1955,13 @@ One card appended to company-brain/cards/money-and-people.md; 5 of 5 evidence qu
 - 2025–2026: RevenueCat (18 August 2026; vendor data from its own customers): AI apps 41% more first-year revenue per payer but 30% higher churn; across 3,519 AI apps, 13.9% against 1.4% of paid subscriptions kept after a year, the gap opening at the first renewal; the "one-and-done problem". Found through one standard web search.
 Confidence: high for the quotes; medium for the 40% line as a general rule (one practitioner's benchmark), stated on the card.
 
+## [R-119] Finding: founder foundations (ownership, possession, control; board size; 83(b))
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/money-and-people.md; 4 of 4 evidence quotes verified (company verified.tsv, 105 quotes). Recall frozen first (experiments/company-recall/memory-15.md): 7 of 11 fully supported, 2 partly, 2 unsupported; below 90%, so the card corrects them.
+- Zero to One (pdf pp. 85–91): FD1–FD6 supported (Thiel's law; co-founder as marriage; ownership/possession/control; board of three, never over five unless public; full-time, low CEO pay; equity as commitment). FD7 unsupported: the chapter says nothing about four-year vesting; recall had attributed it to Thiel.
+- IRS Form 15620 (Rev. April 2025) and 26 U.S.C. § 83(b): LW1 supported; LW2 partly (30 days, yes; "cannot be extended" is not stated, but the statute makes the election irrevocable without consent and allows no deduction on later forfeiture); LW3 partly (a written statement still works, yes; "created late 2024" not checked, the form shown is the April 2025 revision); LW4 unsupported (the 2016 change to attaching the election to the return is not in these sources).
+- The IRS "About Form 15620" page returned 404; the form PDF was used.
+Confidence: high for the quotes; the card is marked US-specific and not legal or tax advice.
+

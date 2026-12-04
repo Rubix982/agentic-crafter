@@ -3254,3 +3254,32 @@ push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-119 · Company brain: founder foundations (ownership, possession, control; vesting; 83(b))
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 127). Freeze recall in
+experiments/company-recall/memory-15.md (sha256 appended to frozen.sha256)
+before reading. Read Zero to One "Foundations" (key zero, PDF pages ~86–92).
+Fetch with plain curl, if served: 26 U.S.C. 83 (uscode.house.gov or Cornell
+LII); IRS "About Form 15620, Section 83(b) Election". Save texts in
+web-sources/company/batch9 and company-brain/sources (gitignored); keys in
+lookup.py and company_audit.py. Append company.foundations; audit;
+SKILL.md (asserted description edit within 1,400); BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.foundations appended; sources in the file header); lookup.py and company_audit.py TEXT keys usc-83, irs-f15620-2025; texts in web-sources/company/batch9 and company-brain/sources (gitignored); verified.tsv (105 quotes); SKILL.md description (asserted, within 1,400) and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-15.md (frozen, frozen.sha256): 7 of 11 fully supported, 2 partly, 2 unsupported
+- agents/shared/findings.md → [R-119]
+
+**Closed:** 2026-12-04
+
