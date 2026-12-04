@@ -213,3 +213,4 @@
 - [R-146] Company brain: first who, then what (Collins, Good to Great ch. 3); 43 cards — findings [R-146]
 - [R-147] Company brain: the flywheel and the doom loop (Collins), disagreement with pivot-or-persevere stated on both cards; 44 cards — findings [R-147]
 - [R-148] Company brain: bored people quit (Lopp); 45 cards — findings [R-148]
+- [R-149] Coding-styles brain: third-party code at the boundary (Clean Code ch. 8); 31 cards — findings [R-149]

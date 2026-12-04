@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 157 · Coding-styles brain, third-party code: use it directly or wrap it at the boundary (R-149) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (30 cards) has parsing input at
+   the boundary and mocks, but no card on code you do not own (libraries,
+   SDKs, outside APIs): whether to call it directly across the codebase or
+   behind your own interface.
+2. **WHAT WE ARE DOING.** Write one card (style.third-party-boundaries) from
+   Clean Code ch. 8 "Boundaries" (pdf pp. ~145–151, user's library);
+   quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-boundaries.md).
+3. **WHY.** Generated code calls provider SDKs (payments, models, storage)
+   from everywhere, so every SDK change touches the whole codebase; it is
+   not known which of the chapter's rules Claude states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   wrapping and learning tests; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The coding brain has nothing to say
+   about the code most churn comes from.
+
+   **Result.** Recall 5 of 6 fully supported, 1 partly; the card centres on
+   wrapping each outside dependency and on learning tests. 31 cards in the
+   coding-styles brain.
+
 ### Card 156 · Company brain, bored people quit: noticing before the first people leave (R-148) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (44 cards) uses Managing Humans for

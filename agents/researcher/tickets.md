@@ -4074,3 +4074,30 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-149 · Coding-styles brain: third-party code at the boundary
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 157). Freeze recall in
+experiments/coding-recall/memory-boundaries.md (frozen-boundaries.sha256)
+before reading. Read Martin, Clean Code (key cleancode, printed pages via
+offset 31), ch. 8 "Boundaries" (pdf ~pp. 145–151). Append
+style.third-party-boundaries to coding-styles-brain/cards/core.md; audit;
+SKILL.md (asserted description edit within 1,400); BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.third-party-boundaries appended); verified.tsv (97 quotes); SKILL.md description (asserted, within 1,400) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-boundaries.md (frozen, frozen-boundaries.sha256): 5 of 6 fully supported, 1 partly
+- agents/shared/findings.md → [R-149]
+
+**Closed:** 2026-12-05
+

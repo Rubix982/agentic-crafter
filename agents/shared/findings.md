@@ -2256,3 +2256,12 @@ One card appended to company-brain/cards/team.md; 2 of 2 evidence quotes verifie
 - Not in recall: "Boredom is easier to fix than an absence of belief"; people who silently "take one for the team"; protecting promised experiment time; "My job isn't just building product; I also build people"; managers who stop coding forget how engineers become bored.
 Confidence: high for what the book says.
 
+## [R-149] Finding: third-party code at the boundary
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/core.md; 2 of 2 evidence quotes verified (coding verified.tsv, 97 quotes). Recall frozen first (experiments/coding-recall/memory-boundaries.md): 5 of 6 fully supported, 1 partly (BD3: the cost of passing a Map liberally around the system, yes; the exact advice about public APIs runs past the passage read). The chapter's author (recall said James Grenning) was not checked.
+- Supported: provider versus user tension; the Map/Sensors example; learning tests (Newkirk; log4j), "better than free", and boundary tests for each release; the interface you wish you had and an adapter (Transmitter); "depend on something you control".
+- Coding description: "wrapping third-party code" added; "measuring before optimising" shortened to "measuring first" and "more object-oriented" to "more OO" to stay within 1,400 characters.
+Confidence: high.
+

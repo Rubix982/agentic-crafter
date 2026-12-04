@@ -38,6 +38,8 @@ style.inheritance-or-composition	go	whole article	in the article	2026-12-05
 style.fail-fast	pragprog	p. 121	on page	2026-12-05
 style.fail-fast	pragprog	p. 122	on page	2026-12-05
 style.fail-fast	armstrong	whole article	in the article	2026-12-05
+style.third-party-boundaries	cleancode	p. 120	on page	2026-12-05
+style.third-party-boundaries	cleancode	p. 118	on page	2026-12-05
 style.errors	wlaschin	whole article	in the article	2026-12-05
 style.errors	cleancode	p. 110	on page	2026-12-05
 style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-12-05

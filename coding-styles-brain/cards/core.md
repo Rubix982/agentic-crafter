@@ -237,3 +237,27 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - "A dead program normally does a lot less damage than a crippled one." [pragprog p. 121]
   - "If It Can’t Happen, Use Assertions to Ensure That It Won’t" [pragprog p. 122]
   - "Do not program defensively." [armstrong]
+
+### style.third-party-boundaries
+- dial: call the library or SDK directly everywhere ↔ wrap it at one boundary you control
+- ask: How many places in the code know about each library, SDK or outside API (its types, its quirks, its version), are its types passed around or returned from your own interfaces, and what will tell you when a new release changes its behaviour?
+- schools:
+  - Clean Code, ch. 8 (pp. 114–115): providers of third-party code aim for broad applicability, users want an interface focused on their needs. Passing a java.util.Map around the system gives every caller the power to clear it or put anything in it, and means many places to fix if its interface changes (it did, when Java 5 added generics); a small Sensors class that holds the Map and exposes only what the application needs hides the boundary, can enforce business rules, and is "easier to understand and harder to misuse".
+  - Clean Code (pp. 116–118): learning tests (Jim Newkirk's term): call the third-party API in tests the way you intend to use it, as controlled experiments, instead of learning it inside production code; the log4j example finds the unconfigured-appender trap this way. "The learning tests end up costing nothing", and on each new release they show whether behaviour changed; a clean boundary needs outbound tests that exercise the interface as production code does, or you will stay on old versions too long.
+  - Clean Code (pp. 118–119): when the other side does not exist yet, write the interface you wish you had (the Transmitter example) and later an adapter to the real API; the adapter is the single place to change when the API evolves, and the interface gives a seam for a fake in tests.
+  - Clean Code (p. 120): "We manage third-party boundaries by having very few places in the code that refer to them", by wrapping or by an adapter.
+- tune:
+  - more decoupled -> one wrapper or adapter per outside dependency, exposing only what the application uses (cleancode pp. 115, 120).
+  - safer upgrades -> learning or boundary tests that run on every new version (cleancode p. 118).
+  - simpler -> [inferred] do not wrap stable, ubiquitous types (a standard library map used inside one function); the chapter itself says not every use needs encapsulating.
+  - with AI SDKs -> [inferred] model and provider SDKs change often; keep calls to them behind one interface so switching model, provider or SDK version touches one file, and keep a few boundary tests against the real API.
+- choose when:
+  - if a third-party type appears in your own function signatures across the codebase -> pull it behind your own type (cleancode p. 115).
+  - if you are learning a new library -> write learning tests before production code (cleancode pp. 116–118).
+  - if the API you need is not designed yet -> define the interface you wish you had and adapt later (cleancode p. 119; style.dependencies-in for passing it in).
+- niche:
+  - The log4j learning tests found that the default ConsoleAppender constructor was "unconfigured", which looked like a bug in the library (cleancode p. 117).
+  - Mocking such a boundary: GOOS's rule to mock only types you own fits here (style.mocks-or-real).
+- evidence:
+  - "It's better to depend on something you control than on something you don't control, lest it end up controlling you." [cleancode p. 120]
+  - "The learning tests end up costing nothing." [cleancode p. 118]
