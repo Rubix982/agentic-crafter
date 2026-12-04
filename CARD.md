@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 62 · System-design brain, payments webhooks and email deliverability (R-056) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (359 cards) has idempotency in
+   general (ddia, aip) but nothing specific to receiving payment events, and
+   nothing on getting email delivered.
+2. **WHAT WE ARE DOING.** Write two or three cards from Stripe's docs
+   (webhooks; idempotent requests) and Google's email sender guidelines,
+   quotes checked by audit.py. Process note: the sources were fetched, and
+   the Stripe page keyword-scanned, before this card and its recall file
+   were written; recall SW1–SW3 are marked as not clean.
+3. **WHY.** Lost or doubled payment events and email landing in spam are
+   early, costly failures for a small product.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, WEB, sources,
+   source-urls.tsv, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** Cards with the providers' own rules; recall
+   reported only for the clean claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain cannot check the two
+   integrations almost every product has.
+
+   **Result.** Three cards with the providers' own rules (verify signatures on
+   the raw body; dedupe by event ID and object ID; no ordering; keys reused
+   per operation and compared on parameters; Gmail's SPF/DKIM/DMARC, 0.3%
+   spam ceiling, one-click unsubscribe above 5,000 a day). Clean recall 4/5
+   and 1 partly. 362 cards. Process lapse recorded on the card.
+
 ### Card 61 · System-design brain, requirements as specification (R-055) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (358 cards) has outside-in

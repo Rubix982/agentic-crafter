@@ -89,6 +89,9 @@ WEB = {
     "sec-wiz-moltbook": ("sec-wiz-moltbook.txt", None),
     "sec-nvd-lovable": ("sec-nvd-lovable.txt", None),
     "gh-secure-use": ("gh-secure-use.txt", None),  # GitHub Docs, secure use of Actions (R-050)
+    "stripe-webhooks": ("stripe-webhooks.txt", None),  # Stripe Docs (R-056)
+    "stripe-idempotency": ("stripe-idempotency.txt", None),
+    "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "dora-2024": ("dora-2024.txt", 0),                 # DORA 2024 report, text with page breaks (PDF is 39 MB)
     # Google API Improvement Proposals (markdown from the aip-dev repository)
     "aip-151": ("aip-151.txt", None),

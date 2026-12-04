@@ -30,7 +30,8 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Delivery & operations | flow: overproduction; stop and ask why; unplanned work; queues at busy people; done done (5 cards, in system design) | built (R-047) | Toyota Production System, The Phoenix Project, The Art of Agile Development 1st ed. |
 | Security & trust | BSRS, OWASP LLM | built (in system design) | |
 | Security & trust | web-app checklist: authorize every request; object IDs; secrets; passwords and sessions; injection; uploads (6 websec.* cards, in system design) | built (R-045) | OWASP Cheat Sheets (free); Moltbook and CVE-2025-48757 as stories |
-| Security & trust | payments; ASVS levels; dependency risk | proposed | OWASP ASVS (free), PCI guidance (free) |
+| Integrations | payment webhooks; idempotency keys; email sender requirements (3 cards) | built (R-056) | Stripe Docs; Google email sender guidelines (free) |
+| Security & trust | ASVS levels; dependency risk; PCI scope | proposed | OWASP ASVS (free), PCI guidance (free) |
 | AI applications | LLM, evals, platform, GPU serving, search ranking | built (in system design) | |
 | AI applications | ML project hygiene: test set before looking; accuracy on skewed classes; models rot (3 cards) | built (R-051) | Géron, Hands-On Machine Learning 2nd ed. |
 | Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |

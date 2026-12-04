@@ -61,3 +61,6 @@ owasp-cs-upload	https://github.com/OWASP/CheatSheetSeries/blob/master/cheatsheet
 sec-wiz-moltbook	https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys
 sec-nvd-lovable	https://nvd.nist.gov/vuln/detail/CVE-2025-48757
 gh-secure-use	https://docs.github.com/en/actions/reference/security/secure-use
+stripe-webhooks	https://docs.stripe.com/webhooks
+stripe-idempotency	https://docs.stripe.com/api/idempotent_requests
+google-senders	https://support.google.com/a/answer/81126

@@ -1527,3 +1527,32 @@ update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-055]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-056 · System-design brain: payment webhooks, idempotency keys, email sender rules
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 62). Read Stripe's "Receive events in your webhook
+endpoint" and "Idempotent requests" pages and Google's "Email sender
+guidelines" (saved in agents/researcher/findings/web-sources/payments-email/).
+Write system-design-brain/cards/pay.md; copy sources; add WEB entries and URL
+rows; audit; update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Process note:** sources fetched before this ticket was opened; see Card 62.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.webhook-events, pay.idempotency-keys, mail.sender-requirements); sources/stripe-*.txt, google-senders.txt (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (362); SKILL.md; skill reinstalled
+- experiments/payments-recall/memory.md (frozen with a contamination note): clean claims SW4, SI1, SI2, GS2 found; GS1 partly ("ideally below 0.1%" not on the page); SW1–SW3 not counted (seen before writing)
+- agents/shared/findings.md → [R-056]
+
+**Closed:** 2026-12-04

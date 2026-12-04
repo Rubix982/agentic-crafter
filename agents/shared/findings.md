@@ -1356,3 +1356,10 @@ _Date: 2026-12-04_
 
 - One card, podeswa.acceptance-criteria-first: criteria specified before implementation by business, testers and developers together ("the Triad"), as Given-When-Then examples that "serve as requirements, guiding the work of developers through specific examples", kept executable; when an estimate is high, ask which requirement drives it and look for a cheaper workaround. 359 cards.
 - The local copy has only the early chapters; story splitting and story maps are logged as a branch needing a source.
+
+## [R-056] Finding: payment webhooks, idempotency keys, email sender requirements
+
+_Date: 2026-12-04_
+
+- Three cards from provider documentation: pay.webhook-events (verify the signature on the raw body; return 2xx quickly; "Webhook endpoints might occasionally receive the same event more than once", and two Event objects can describe one change; no ordering guarantee, and created timestamps can collide; live-mode retries for up to three days), pay.idempotency-keys (one key per operation, reused across retries; v1 replays the first response including 500 errors; differing parameters are rejected; keys may be pruned after 24 hours), mail.sender-requirements (all Gmail senders: SPF or DKIM, spam rate below 0.3%, valid forward and reverse DNS, TLS; above 5,000 a day since 1 February 2024: DMARC, From alignment, one-click unsubscribe). 362 cards.
+- Process: sources were fetched, and the Stripe page keyword-scanned, before the card, ticket and recall file; the affected recall claims are excluded from the tally.
