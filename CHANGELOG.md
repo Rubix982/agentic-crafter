@@ -108,3 +108,4 @@
 - [R-049] Company brain, leading the first team: 2 cards (trust and conflict; giving control to people and AI agents) from Lencioni and Marquet, with Gallup 2025; 74/74 quotes — findings [R-049]
 - [R-050] System-design brain, infrastructure part 2: Kubernetes liveness vs readiness, requests and limits, CI pinning and least privilege; 351 cards (card opened late, noted) — findings [R-050]
 - [R-051] System-design brain, ML project hygiene: 3 cards from Géron's Hands-On Machine Learning (2nd ed.); 354 cards — findings [R-051]
+- [R-052] System-design brain, networking for app builders: 3 cards from Kurose & Ross 7th ed.; 357 cards — findings [R-052]

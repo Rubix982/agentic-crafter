@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 58 · System-design brain, networking for app builders (R-052) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (354 cards) has load-balancer
+   health checks but nothing on round trips, DNS caching or queueing at the
+   network level.
+2. **WHAT WE ARE DOING.** Write two or three kurose.* cards from Computer
+   Networking: A Top-Down Approach, 7th ed., page-cited, quotes checked by
+   audit.py. Recall frozen first (experiments/net-recall/memory.md, b1ef4138…).
+3. **WHY.** Latency from round trips and stale DNS during a migration are
+   common surprises for a small team; it is not known which of the book's
+   specific points Claude omits unprompted.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/net.md, BOOKS, verified,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, cards centre on the book's
+   numbers; if lower, on the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain cannot explain why a page is
+   slow for distant users or why a DNS change "didn't take".
+
+   **Result.** Recall held on the 4 claims checked; three cards on the
+   book's numbers (two RTTs per new connection; caches often keep DNS answers
+   two days; traffic intensity at most 1). All on page; 357 cards.
+
 ### Card 57 · System-design brain, ML project hygiene (R-051) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (351 cards) evaluates LLM

@@ -1328,3 +1328,10 @@ _Date: 2026-12-04_
 
 - Three cards from Hands-On Machine Learning, 2nd ed.: geron.test-set-before-looking (data snooping bias; a train-dev set separates overfitting from data mismatch, as in the flower app with millions of web photos and about 10,000 real ones), geron.accuracy-on-skewed-classes (the never-5 classifier is over 90% accurate on MNIST), geron.models-rot (monitor prediction quality, not just uptime; models rot as data evolves; human evaluation pipeline). All on page; 354 cards.
 - Recall held on all six claims checked.
+
+## [R-052] Finding: networking for app builders (Kurose & Ross)
+
+_Date: 2026-12-04_
+
+- Three cards: kurose.round-trips (a new connection costs about two round trips plus transmission per object; persistent connections skip the set-up), kurose.dns-caching (DNS servers keep cached answers until they discard them, "often set to two days"; lower TTLs before a move, inferred), kurose.traffic-intensity ("design your system so that the traffic intensity is no greater than 1"; delay rises steeply near 1 and with bursts). All on page; 357 cards.
+- Recall held on the 4 claims checked.

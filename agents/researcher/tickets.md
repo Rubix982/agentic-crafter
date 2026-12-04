@@ -1420,3 +1420,29 @@ SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-051]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-052 · System-design brain: networking for app builders (Kurose & Ross)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 58). Read Kurose & Ross 7th ed. on non-persistent
+versus persistent HTTP round trips, DNS caching and TTL, and traffic intensity
+and queueing delay. Write system-design-brain/cards/net.md; register the book;
+audit; update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/net.md (kurose.round-trips, kurose.dns-caching, kurose.traffic-intensity); lookup.py BOOKS (kurose); verified.tsv (357); SKILL.md; skill reinstalled
+- experiments/net-recall/memory.md (frozen): 4 checked claims found; 3 unchecked
+- agents/shared/findings.md → [R-052]
+
+**Closed:** 2026-12-04

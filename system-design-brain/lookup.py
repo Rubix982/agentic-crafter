@@ -43,6 +43,7 @@ BOOKS = {
     "ha": ("DevOps/Load Balancing With Haproxy By Nick Ramirez (z Lib.org).pdf", 0),  # no printed page numbers
     "kur": ("DevOps/Kubernetes Up Running - Dive Into The Future Of Infrastructure, 2E, Brendan Burns.pdf", 20),  # 2nd ed. (2019), R-050
     "geron": ("Artificial Intelligence/Aurélien Géron - Hands-On Machine Learning with Scikit-Learn, Keras, and Tensorflow_ Concepts, Tools, and Techniques to Build Intelligent Systems-(2019).pdf", 26),  # 2nd ed. (2019), R-051  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
+    "kurose": ("Computer Networking/Computer Networking - A Top Down Approach, 7E.pdf", 0),  # 7th ed. (2017); no printed page numbers (R-052)
 }
 
 
