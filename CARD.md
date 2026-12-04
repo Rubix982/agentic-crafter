@@ -17,6 +17,34 @@
 
 ## Closed cards
 
+### Card 124 · Coding-styles brain, pair with a person, pair with an AI, or work alone and review (R-116) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (27 cards) has code review
+   (style.code-review) but nothing on pairing, and the AI-productivity
+   evidence (METR 2025) sits only in the company brain.
+2. **WHAT WE ARE DOING.** Write one card (style.pairing) from Extreme
+   Programming Explained (2nd ed., local excerpt) and The Clean Coder
+   (local), with measured evidence: Cockburn & Williams on the costs and
+   benefits of pair programming (2000) and Peng et al. on GitHub Copilot
+   (2023) if served by plain curl, and METR's 2025 trial (already saved).
+   Quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-pairing.md).
+3. **WHY.** Founders now "pair" with an AI by default; it is not known
+   whether Claude states the classic claims and the measured AI results
+   correctly, or keeps the two kinds of evidence apart.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md or core.md,
+   lookup.py, verified.tsv, SKILL.md); style_audit.py keys; BRANCHES.md;
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   when each mode pays; if lower, it corrects the numbers.
+6. **CONSEQUENCE OF NOT DOING IT.** The coding brain says nothing about the
+   most common way code is now written: alongside a model.
+
+   **Result.** Recall 5 of 8 checkable claims fully supported and 3 partly
+   (Beck's four not checkable: the XP PDF is an excerpt). Below 90%, so the
+   card keeps only what the sources say, with the student sample and the
+   METR caveats stated. 28 cards in the coding-styles brain.
+
 ### Card 123 · System-design brain, what the internet can reach: network layout and exposed databases (R-115) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (410 cards) has no card on network exposure:

@@ -8,6 +8,10 @@ Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.
 - fowlermocks: Martin Fowler, "Mocks Aren't Stubs" (2 January 2007), https://martinfowler.com/articles/mocksArentStubs.html.
 - pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999), "Debugging", printed pages.
 - pressman: Roger S. Pressman & Bruce R. Maxim, *Software Engineering: A Practitioner's Approach*, 8th ed. (2014), section 22.9 "The Art of Debugging", printed pages.
+- coder: Robert C. Martin, *The Clean Coder* (2011), printed pages.
+- cockburn: Alistair Cockburn & Laurie Williams, "The Costs and Benefits of Pair Programming" (XP2000), saved from the Internet Archive because the original NCSU host no longer resolves.
+- peng: Sida Peng, Eirini Kalliamvakou, Peter Cihon & Mert Demirer, "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot" (arXiv 2302.06590, 2023).
+- metr, metrupdate: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025) and its update (24 February 2026), the same texts the company brain cites.
 
 Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
 
@@ -201,3 +205,34 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - "Resist the urge to fix just the symptoms you see" [pragprog p. 91]
   - "Backtracking is a fairly common debugging approach that can be used successfully in small programs." [pressman p. 491]
   - "Is the cause of the bug reproduced in another part of the program?" [pressman p. 492]
+
+### style.pairing
+- dial: work alone, then review ↔ write it together (with a person or a model)
+- ask: For this piece of work, who is the second pair of eyes and when do they look (a partner as it is written, a reviewer afterwards, or a model suggesting the code), and how will you know whether that choice made the work faster or slower?
+- schools:
+  - Martin, The Clean Coder (p. 164): professionals pair, not for a set share of the time, but because for some problems it is the most efficient way to solve them, because it is the best way to share knowledge so no one becomes a silo, and because it is the best way to review code; no system should consist of code no other programmer has reviewed.
+  - Martin (pp. 62, 64–65): pairing keeps you out of "the Zone", where you write code faster but lose the big picture and later reverse decisions; a partner holds the context through an interruption; sitting down with a partner usually breaks writer's block, though sometimes exhaustion follows.
+  - Cockburn and Williams (XP2000): in a 1999 University of Utah course experiment, after the first "jelling" assignment the pairs spent about 15% more programmer time than individuals, and their code had about 15% fewer defects and was shorter; pairs enjoyed the work more and were more confident, at statistically significant levels. The subjects were students.
+  - Peng, Kalliamvakou, Cihon and Demirer (2023): 95 freelance developers recruited on Upwork were asked to write an HTTP server in JavaScript; the group given GitHub Copilot finished 55.8% faster (95% confidence interval 21–89%), and less experienced developers, older developers and those who code more hours a day gained most.
+  - METR (July 2025): 16 experienced developers working on 246 real issues in large open-source repositories they knew well took 19% longer when allowed AI tools (mainly Cursor Pro with Claude 3.5/3.7 Sonnet); they had expected a 24% speed-up and afterwards still believed they had been sped up by 20%.
+- tune:
+  - more reviewed -> pair on code that matters, or have every change reviewed by someone else (coder p. 164; style.code-review).
+  - fewer reversals -> step out of long solo flow: walk away for a few minutes, or find a partner (coder p. 62).
+  - faster on a fresh, contained task -> an AI assistant gave its largest measured gain on a new, self-contained task, and to less experienced developers (peng).
+  - honest about speed -> time real tasks instead of asking how it felt; METR's developers believed they were 20% faster while measuring 19% slower (metr).
+  - with a model as the partner -> [inferred] treat the model as the driver and yourself as the navigator who reads every line; the reviewing half of pairing does not happen on its own.
+- choose when:
+  - if the code is hard or risky, or only one person knows the area -> pair (coder p. 164; cockburn).
+  - if the task is new, contained and in a common stack -> an AI assistant is likely to speed it up (peng).
+  - if you are an expert in a large codebase you know well -> do not assume the assistant makes you faster; time it (metr). METR's February 2026 update thinks early-2026 tools likely speed developers up more than in early 2025, but its new estimate is biased because more developers refused to work without AI (metrupdate).
+  - if you work alone -> [inferred] the model can suggest code but not replace a second human reviewer for the riskiest changes; see style.code-review.
+- niche:
+  - Martin's advice is to "avoid the Zone"; when he feels himself slipping into it, he walks away or finds a pair partner (coder p. 62).
+  - In Peng et al., both groups estimated the gain at 35%, less than the 55.8% measured (peng).
+  - Martin: most programmers pair in emergencies, so if it is the most efficient way then, why not at other times (coder p. 164).
+- evidence:
+  - "The most efficient and effective way to review code is to collaborate in writing it." [coder p. 164]
+  - "together the pairs only spent about 15% more time on the program than the individuals" [cockburn]
+  - "the treated group completed the task 55.8% faster" [peng]
+  - "When developers are allowed to use AI tools, they take 19% longer to complete issues" [metr]
+  - "we believe it is likely that developers are more sped up from AI tools now" [metrupdate]

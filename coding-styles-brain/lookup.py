@@ -20,7 +20,8 @@ PDF = {"cleancode": (BOOKS_DIR / "Software Engineering/Clean Code - Robert C Mar
        "goos": (BOOKS_DIR / "Growing Object Oriented Software Guided by Tests.pdf", 25),
        "welc": (BOOKS_DIR / "Software Engineering/Working Effectively With Legacy Code.pdf", 23),
        "pragprog": (BOOKS_DIR / "Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25),
-       "pressman": (BOOKS_DIR / "Software Engineering/Roger S. Pressman_ Bruce R. Maxin - Software Engineering_ A Practitioner’s Approach-McGraw-Hill Education (2014).pdf", 31)}
+       "pressman": (BOOKS_DIR / "Software Engineering/Roger S. Pressman_ Bruce R. Maxin - Software Engineering_ A Practitioner’s Approach-McGraw-Hill Education (2014).pdf", 31),
+       "coder": (BOOKS_DIR / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33)}
 TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-effective-ml.txt",
         "wlaschin": SRC / "wlaschin-against-rop.txt", "seemann": SRC / "seemann-impureim.txt",
         "hickey": SRC / "hickey-simple-made-easy.txt", "metz": SRC / "metz-wrong-abstraction.txt", "fowler": SRC / "fowler-yagni.txt",
@@ -29,7 +30,9 @@ TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-ef
         "knuth": SRC / "knuth-literate.txt", "pike": SRC / "pike-notes-c.txt",
         "go": SRC / "effective-go.txt", "armstrong": SRC / "armstrong-thesis.txt",
         "cardelli": SRC / "cardelli-typesystems.txt", "gao": SRC / "gao-typestudy.txt", "hickeyep": SRC / "hickey-effective-programs.txt",
-        "review": SRC / "google-code-review.txt"}
+        "review": SRC / "google-code-review.txt",
+        "cockburn": SRC / "cockburn-williams-2000.txt", "peng": SRC / "peng-copilot-2023.txt",
+        "metr": SRC / "metr-2025.txt", "metrupdate": SRC / "metr-2026.txt"}
 URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "hughes": "https://www.cse.chalmers.se/~rjmh/Papers/whyfp.pdf", "tarpit": "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
        "king": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/", "minsky": "https://blog.janestreet.com/effective-ml-revisited/",
@@ -43,7 +46,10 @@ URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "go": "https://go.dev/doc/effective_go", "armstrong": "https://erlang.org/download/armstrong_thesis_2003.pdf",
        "cardelli": "http://lucacardelli.name/papers/typesystems.pdf", "gao": "https://earlbarr.com/publications/typestudy.pdf",
        "hickeyep": "https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/EffectivePrograms.md",
-       "review": "https://google.github.io/eng-practices/review/"}
+       "review": "https://google.github.io/eng-practices/review/",
+       "cockburn": "https://web.archive.org/web/20171201180542/https://collaboration.csc.ncsu.edu/laurie/Papers/XPSardinia.PDF (archived; original host no longer resolves)",
+       "peng": "https://arxiv.org/abs/2302.06590", "metr": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+       "metrupdate": "https://metr.org/blog/2026-02-24-uplift-update/"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

@@ -15,6 +15,7 @@ PDF = {"cleancode": (BOOKS / "Software Engineering/Clean Code - Robert C Martin.
        "welc": (BOOKS / "Software Engineering/Working Effectively With Legacy Code.pdf", 23)}
 PDF["pragprog"] = (BOOKS / "Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25)
 PDF["pressman"] = (BOOKS / "Software Engineering/Roger S. Pressman_ Bruce R. Maxin - Software Engineering_ A Practitioner’s Approach-McGraw-Hill Education (2014).pdf", 31)
+PDF["coder"] = (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33)
 TEXT = {k: FP / f for k, f in {"king": "king-parse-dont-validate.txt", "minsky": "minsky-effective-ml.txt",
                                "wlaschin": "wlaschin-against-rop.txt", "seemann": "seemann-impureim.txt"}.items()}
 SIMPLE = ROOT / "agents/researcher/findings/web-sources/simple"
@@ -27,6 +28,7 @@ TEXT.update({"pike": ROOT / "agents/researcher/findings/web-sources/coding/pike/
 TEXT.update({"go": ROOT / "agents/researcher/findings/web-sources/coding/go/page.txt", "armstrong": ROOT / "agents/researcher/findings/web-sources/coding/armstrong/thesis.txt"})
 TEXT.update({"cardelli": ROOT / "agents/researcher/findings/web-sources/coding/cardelli/ts.txt", "gao": ROOT / "agents/researcher/findings/web-sources/coding/gao/ts.txt", "hickeyep": ROOT / "agents/researcher/findings/web-sources/coding/hickeyep/ep.md"})
 TEXT.update({"review": ROOT / "agents/researcher/findings/web-sources/coding/review/review.txt"})
+TEXT.update({k: ROOT / "agents/researcher/findings/web-sources/coding" / f for k, f in {"cockburn": "cockburn/paper.txt", "peng": "peng/paper.txt", "metr": "metr/metr-2025.txt", "metrupdate": "metr/metr-2026.txt"}.items()})
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

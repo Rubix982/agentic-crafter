@@ -1923,3 +1923,15 @@ One card appended to system-design-brain/cards/infra.md; evidence quote found in
 - The local Practical Cloud Security copy (91-page excerpt) lacks its network chapter. The media.defense.gov PDF of the advisory refused plain curl (403); the cisa.gov HTML was used instead.
 Confidence: high.
 
+## [R-116] Finding: pair with a person, pair with an AI, or work alone and review
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/testing.md; 5 of 5 evidence quotes verified (coding verified.tsv, 89 quotes). Recall frozen first (experiments/coding-recall/memory-pairing.md). Beck's four claims (PP1–PP4) could not be checked: the local Extreme Programming Explained PDF is a 47-page excerpt (front matter and index) without the Pair Programming section (pp. 42–44), so XP is not cited. Of the 8 checkable claims, 5 are fully supported and 3 partly; none contradicted:
+- CC1 supported (p. 164); CC2 partly (pairing as the best code review, yes; "loners are a problem", not in the text).
+- CW1 partly (about 15% more time after the jelling assignment, yes; "about 60% at first" not in the text); CW2 supported (about 15% fewer defects; shorter programs); CW3 partly (more enjoyment and confidence, statistically significant, yes; "over 90%" not checked against the figure).
+- AI1, AI2 supported (Peng et al.: 55.8% faster, CI 21–89%, HTTP server in JavaScript; 95 Upwork developers; less experienced, older, heavier-coding developers gained most). AI3 supported (METR: 16 developers, 246 issues, 19% slower, expected 24%, believed 20%).
+- Not in recall: Martin's "avoid the Zone" and pairing through interruptions and writer's block (pp. 62–65); both Peng groups estimated 35%; METR's 2026 update (likely more speed-up with early-2026 tools; estimate biased by refusals to work without AI).
+- Cockburn & Williams fetched from the Internet Archive because the NCSU host no longer resolves; the subjects were students, which the card states.
+Confidence: high for the quotes; medium for transferring 1999 student results to professionals, stated on the card.
+

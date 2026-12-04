@@ -3162,3 +3162,35 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-116 · Coding-styles brain: pair with a person, pair with an AI, or work alone and review
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 124). Freeze recall in
+experiments/coding-recall/memory-pairing.md (frozen-pairing.sha256) before
+reading. Read the pairing pages of Extreme Programming Explained (2nd ed.;
+local PDF is a 47-page excerpt; new PDF key xp, offset measured) and The
+Clean Coder (key coder, offset 33, as in the company brain). Fetch with
+plain curl, if served: Cockburn & Williams, "The Costs and Benefits of Pair
+Programming" (2000); Peng et al., arXiv 2302.06590 (2023). Reuse METR's
+2025 text. Register keys in coding lookup.py and style_audit.py. Append
+style.pairing; audit; SKILL.md (asserted description edit within 1,400);
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Scope note:** Extreme Programming Explained dropped as a source: the local PDF is an excerpt without the Pair Programming section.
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.pairing appended; sources in the file header); lookup.py PDF key coder (offset 33) and TEXT keys cockburn, peng, metr, metrupdate; style_audit.py the same; texts in coding-styles-brain/sources/ and agents/researcher/findings/web-sources/coding/ (both gitignored); verified.tsv (89 quotes); SKILL.md description (asserted, within 1,400), card count, "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-pairing.md (frozen, frozen-pairing.sha256): 5 of 8 checkable claims fully supported, 3 partly, 4 (Beck) not checkable
+- agents/shared/findings.md → [R-116]
+
+**Closed:** 2026-12-04
+

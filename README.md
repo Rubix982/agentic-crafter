@@ -102,6 +102,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding review 1 | Google Engineering Practices, code review guide |
 | coding measure first 1 | Pike, "Notes on Programming in C" (Complexity); The Pragmatic Programmer, "Algorithm Speed" |
 | coding debugging 1 | The Pragmatic Programmer, "Debugging" (pp. 91–98); Pressman & Maxim, section 22.9 "The Art of Debugging" (pp. 488–493) |
+| coding pairing 1 | The Clean Coder (pp. 62–65, 164); Cockburn & Williams (XP2000); Peng et al., arXiv 2302.06590 (2023); METR (July 2025, February 2026) |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |
