@@ -92,6 +92,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |
 | infra +1 | Kubernetes, "CronJob"; GitHub Docs, "Events that trigger workflows" (schedule) |
+| infra +1 (twelve-factor) | The Twelve-Factor App: Config, Backing services, Dev/prod parity, Disposability, Logs |
 | db +1 (time) | W3C, "Working with Time and Timezones" (2026 draft); Skeet, "Storing UTC is not a silver bullet" (2019) |
 | db +1 (search) | PostgreSQL documentation, chapter 12 "Full Text Search" and "pg_trgm" |
 | db +1 (normalisation) | Elmasri & Navathe, Fundamentals of Database Systems, 7th ed., ch. 14 |

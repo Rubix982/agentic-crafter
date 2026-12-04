@@ -5,6 +5,7 @@ Sources, from the user's library:
 - dd: Nigel Poulton, *Docker Deep Dive* (May 2020 ed.); the PDF has no printed page numbers, cited by PDF page.
 - ha: Nick Ramirez, *Load Balancing with HAProxy* (2016); the PDF has no printed page numbers, cited by PDF page.
 - doc cron-k8s-cronjob: Kubernetes documentation, "CronJob" (concept page), and doc cron-gha-schedule: GitHub Docs, "Events that trigger workflows" (schedule), both fetched 2026-12-04, cited as whole documents (added R-074).
+- doc twelve-factor: The Twelve-Factor App (12factor.net), factors III Config, IV Backing services, IX Disposability, X Dev/prod parity, XI Logs, fetched 2026-12-04, cited by "## " section (added R-099).
 
 The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts as font-shifted text that cannot be quote-checked, so it is not used. Secrets handling is in websec.secrets-out-of-code; timeouts in general are in the releaseit.* cards; rollbacks in bl.* cards.
 
@@ -136,3 +137,20 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: GitHub's own note: during high load "some queued jobs may be dropped", so a schedule written for the top of the hour is the one most likely to be late or not run at all (cron-gha-schedule).
 - source: Kubernetes documentation, "CronJob", section "Job creation" [doc cron-k8s-cronjob]
 - evidence: "there are certain circumstances where two Jobs might be created, or no Job might be created"
+
+### twelve.parity-and-disposability
+- phase: operate
+- ask: Does the app run on the same kinds of backing services in development as in production, can any process be stopped at any moment without losing work, and does everything that varies between deploys live outside the code?
+- drives: Local services matching production (the same database engine, queue and cache); config in environment variables; how web and worker processes handle SIGTERM; whether jobs are idempotent and return to the queue; logs written to stdout and routed by the platform.
+- branches:
+  - if development uses a different database or cache than production (SQLite locally, PostgreSQL in production) -> resist it, even behind an adapter: tiny incompatibilities make code that passed tests fail in production (twelve-factor, "Dev/prod parity").
+  - if code reaches production days or weeks after it is written, or someone else deploys it -> shrink the time and personnel gaps: deploy within hours, and have the author watch the deploy (twelve-factor, "Dev/prod parity").
+  - if config lives in code -> move everything that varies between deploys (resource handles, credentials, hostnames) into environment variables; the test is whether the code could be made public at any moment without exposing credentials (twelve-factor, "Config"; secrets in websec.secrets-out-of-code).
+  - if a process is stopped for a deploy or scale-down -> on SIGTERM a web process stops accepting requests and finishes current ones; a worker returns its current job to the queue; this assumes jobs are reentrant, through a transaction or idempotency (twelve-factor, "Disposability"; see ddia.retry-twice).
+  - if the machine dies without warning -> use a queue that returns jobs when a worker disconnects or times out, and design for unexpected termination (twelve-factor, "Disposability").
+  - if the app writes its own log files -> write unbuffered to stdout and let the environment collect and route the stream (twelve-factor, "Logs"; what to log in websec.logging-what-and-what-not).
+  - if you want to swap a local database for a managed one -> treat each backing service as an attached resource, changed by config, not code (twelve-factor, "Backing services").
+- skip when: [inferred] A prototype that runs only on the developer's machine and is never deployed.
+- story: The methodology's own example of the tools gap: developers on Nginx, SQLite and OS X while production runs Apache, MySQL and Linux (twelve-factor, "Dev/prod parity").
+- source: The Twelve-Factor App, section "Dev/prod parity" (also "Config", "Backing services", "Disposability", "Logs") [doc twelve-factor]
+- evidence: "The twelve-factor developer resists the urge to use different backing services between development and production"

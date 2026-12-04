@@ -2699,3 +2699,30 @@ with &&.
 - agents/shared/findings.md → [R-098]
 
 **Closed:** 2026-12-04
+
+### R-099 · System-design brain: dev/prod parity and disposable processes (Twelve-Factor App)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 107). Fetch 12factor.net pages config,
+backing-services, dev-prod-parity, disposability and logs into
+agents/researcher/findings/web-sources/twelve/, parsed with `python3 -I`, and
+combine into one text with "## " sections. Append one card
+(twelve.parity-and-disposability) to system-design-brain/cards/infra.md;
+WEB entry; URL row; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (twelve.parity-and-disposability, appended); sources/twelve-factor.txt (gitignored, "## " sections); lookup.py WEB; source-urls.tsv; verified.tsv (396, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/infra-recall/memory-4.md (frozen, hash in frozen.sha256): 5 of 5 supported
+- agents/shared/findings.md → [R-099]
+
+**Closed:** 2026-12-04

@@ -158,3 +158,4 @@
 - [E-039] Company brain description: four book titles plus "and others"; full sources moved to the body (1,371 → 1,174 characters) — decisions [E-039]
 - [R-097] Coding-styles brain: pass dependencies in or reach for them (Clean Code, GOOS, WELC); 24 cards — findings [R-097]
 - [R-098] Coding-styles brain: code review (Google Engineering Practices); 25 cards — findings [R-098]
+- [R-099] System-design brain: dev/prod parity and disposable processes (Twelve-Factor App); 396 cards — findings [R-099]

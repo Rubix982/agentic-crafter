@@ -1764,3 +1764,15 @@ One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quote
 - Speed: one business day maximum to respond; slow reviews reduce team velocity and lead to protests about strictness.
 - What to look for: design first; complexity and over-engineering; every line of human-written code, while generated code and data files may be scanned (the card marks why this should not extend to model-written code).
 Confidence: high.
+
+## [R-099] Finding: dev/prod parity and disposable processes (Twelve-Factor App)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote found in the cited section (verified.tsv, 396 rows). Recall frozen first (experiments/infra-recall/memory-4.md): 5 of 5 supported.
+- Config in environment variables; litmus test of open-sourcing the code without exposing credentials; named environment groups do not scale.
+- Backing services as attached resources swappable by config.
+- Dev/prod parity: time, personnel and tools gaps; resist different backing services between development and production, even with adapters.
+- Disposability: graceful SIGTERM for web and worker processes; reentrant (transactional or idempotent) jobs; robust against sudden death via queues that return jobs.
+- Logs as unbuffered event streams to stdout.
+Confidence: high.

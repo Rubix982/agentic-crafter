@@ -72,6 +72,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |
 | Scheduled jobs | double, missed, late, dropped runs (1 card, in infra.md) | built (R-074) | Kubernetes CronJob docs; GitHub Docs (free) |
+| Twelve-Factor | dev/prod parity, disposability, config, logs (1 card, in infra.md) | built (R-099) | 12factor.net (free) |
 | Storing times | instants, future local times, floating dates (1 card, in db.md) | built (R-075) | W3C Group Note Draft 2026; Skeet 2019 (free) |
 | In-product search | LIKE, full text, trigram, dedicated engine (1 card, in db.md) | built (R-082) | PostgreSQL docs (free) |
 | Index terms | tokens, stop words, case, stemming (1 card, in ir.md) | built (R-094) | Introduction to Information Retrieval ch. 2 (library) |

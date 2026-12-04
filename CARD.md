@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 107 · System-design brain, dev/prod parity and disposable processes (Twelve-Factor App) (R-099) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (395 cards) has secrets out of code and
+   uniformity of environments (sre.uniformity), but not the Twelve-Factor
+   rules on keeping development like production, processes that start fast
+   and stop cleanly, and logs as streams.
+2. **WHAT WE ARE DOING.** Write one card from The Twelve-Factor App
+   (12factor.net: config, backing services, dev/prod parity, disposability,
+   logs), fetched after this card, quotes checked by audit.py. Recall frozen
+   first (experiments/infra-recall/memory-4.md).
+3. **WHY.** Small products run SQLite locally and Postgres in production and
+   lose work when a container is stopped mid-job; it is not known which of
+   the methodology's specific rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the decisions; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** "Works on my machine" gaps and lost jobs
+   on deploy stay outside the brain.
+
+   **Result.** Recall 5 of 5; the card centres on the decisions (same
+   backing services everywhere, graceful SIGTERM, reentrant jobs, config in
+   the environment, logs to stdout). 396 in the brain.
+
 ### Card 106 · Coding-styles brain, code review: when to approve, how big, how fast (R-098) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (24 cards) has testing but no
