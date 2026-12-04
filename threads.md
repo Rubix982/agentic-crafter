@@ -237,7 +237,7 @@ kept from going stale?
 ### T-025 · Is Claude's recall of a source weaker on attributions, exact terms and figures than on its general rules?
 
 **Status:** open
-**Parent:** T-001
+**Parent:** none (root; arises from the frozen recall tests run before every card since R-058)
 **Opened:** 2026-12-05
 **Question:** In the frozen recall tests of R-111 to R-134, the general rules came back correct almost every time, while the misses clustered in who said what (the "lead bullets" line is Bill Turpin's, not Horowitz's; four-year vesting is not in Zero to One), the source's own terms (Kaufman's "Next Best Alternative", not BATNA; setup-structure-discussion, not positions and interests) and specific figures (three-decimal currencies; 16,000 zone states only on 32-bit). If each recall claim were tagged rule / attribution / term / figure before scoring, would the attribution, term and figure classes score clearly lower, and should cards then quote attributions and figures from the page rather than restating them?
 **Answer:** —
