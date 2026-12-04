@@ -4021,3 +4021,30 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-147 · Company brain: the flywheel and the doom loop
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 155). Freeze recall in
+experiments/company-recall/memory-34.md (sha256 appended to frozen.sha256)
+before reading. Read Collins, Good to Great (key g2g, PDF pages), ch. 8
+"The Flywheel and the Doom Loop" (~pp. 183–211). Append
+decide.flywheel-or-doom-loop to company-brain/cards/money-and-people.md
+(after company.pivot-or-persevere's file); audit; SKILL.md body;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (decide.flywheel-or-doom-loop appended with a "books differ" field; the pivot card points to it); verified.tsv (146 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-34.md (frozen, frozen.sha256): 5 of 6 fully supported, 1 partly
+- agents/shared/findings.md → [R-147]
+
+**Closed:** 2026-12-05
+

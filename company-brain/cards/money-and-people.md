@@ -63,6 +63,7 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - if you are about to pivot -> have the next direction already investigated through customer conversations (lean pp. 163–164).
   - if the code is cheap to rebuild -> do not let the existing code be the reason to persevere. [inferred; the general rule is in decide.sunk-costs]
   - if the business is failing but something you built works -> consider selling the business and keeping the asset (hard p. 36).
+  - if you are tempted to change direction often -> read decide.flywheel-or-doom-loop, where Collins argues the opposite risk; the books differ on how long a flat stretch to tolerate.
 - niche:
   - Indiscriminate cost cuts can extend the runway in months while shortening it in pivots (lean p. 158).
   - "Launch it and see what happens" always succeeds at seeing what happens, which is why vague hypotheses delay pivots (lean p. 158).
@@ -210,3 +211,27 @@ The warning in core.md applies to every case here: funding is a bet by investors
 - evidence:
   - "No company can grow revenues consistently faster than its ability to get enough of the right people to implement that growth and still become a great company." [g2g p. 66]
   - "The moment you feel the need to tightly manage someone, you've made a hiring mistake." [g2g p. 68]
+
+### decide.flywheel-or-doom-loop
+- dial: lurch to a new program when results disappoint ↔ keep pushing one consistent direction until momentum builds
+- ask: Is the current strategy a flywheel that is turning slowly (each push builds on the last, in one direction, on a plan born of the brutal facts), or a dead end; and is the urge to change direction coming from evidence, or from impatience, a new leader's need to make a mark, or fear of being left behind?
+- schools:
+  - Good to Great (pdf pp. 188–189): picture pushing a huge flywheel; after many turns in a consistent direction, momentum builds and it breaks through. Asked what one push made it go so fast, you could not answer: "It was all of them added together in an overall accumulation of effort applied in a consistent direction."
+  - Good to Great (p. 190): from outside a transformation looks like an overnight success, because the media notices once the flywheel is spinning; Circuit City's first national profile in Forbes (1984) came after more than a decade of rebuilding the team, confronting the facts and testing the warehouse-showroom format from 1974.
+  - Good to Great (p. 202): Nucor kept pushing for over two decades to become the most profitable steel company; when the flywheel does the talking, people extrapolate the goal themselves, and the right people want to be part of something that "just flat-out works".
+  - Good to Great (pp. 203–204), the doom loop: comparison companies launched programs with fanfare, sought "the single defining action", pushed the flywheel one way, stopped and threw it another way. Warner-Lambert switched between consumer goods and taking on Merck several times from 1979, each CEO undoing his predecessor's program; it went through three major restructurings, cut 20,000 people, and was swallowed by Pfizer. Misguided acquisitions and leaders who undo the previous generation's work were the most common patterns.
+  - Good to Great (p. 184): no technology can by itself ignite a shift from good to great; the good-to-great companies responded to the late-1990s technology bubble with "calm equanimity", the mediocre ones with "fearful, frantic reaction".
+- 2025–2026 evidence: none checked for this card; it rests on Collins's study.
+- then vs now: [inferred] Each new model release is an invitation to lurch, and cheap building makes the new direction easy to start; Collins's test is whether the change continues the same push or throws the flywheel the other way.
+- books differ: The Lean Startup counts runway in pivots and says to change direction when results stay flat (company.pivot-or-persevere); Collins finds that frequent changes of direction, each launched with fanfare, are what kept comparison companies from ever building momentum. Both agree the decision should come from confronting the facts; they differ on how long a flat stretch to tolerate. This card does not resolve it.
+- choose when:
+  - if each push is building on the last and the facts support the plan -> keep pushing; breakthrough comes from accumulation (g2g p. 189).
+  - if the new direction is mainly a response to someone else's success or a new technology -> treat it as a doom-loop warning (g2g pp. 184, 203).
+  - if a new leader or adviser wants to restart with their own program -> ask what momentum it would undo (g2g p. 204).
+- niche:
+  - Warner-Lambert, while aiming to beat Merck, spent three times as much on consumer-goods advertising as on R&D (g2g p. 203).
+  - Ken Iverson in 1975: "if we just keep doing what we're doing, there's no reason why we can't become number one" (g2g p. 202).
+- caution: Collins's sample is chosen by past returns and his flywheel is reconstructed after the fact; a flywheel and a dead end can look the same from inside for years.
+- evidence:
+  - "It was all of them added together in an overall accumulation of effort applied in a consistent direction." [g2g p. 189]
+  - "They sought the single defining action, the grand program, the one killer innovation, the miracle moment" [g2g p. 203]

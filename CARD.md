@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 155 · Company brain, the flywheel and the doom loop: build momentum or lurch between programs (R-147) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (43 cards) has pivot-or-persevere
+   (Ries) but not Good to Great's chapter 8 on the flywheel and the doom
+   loop (pdf pp. ~183–211), which argues the other side: breakthroughs come
+   from many consistent pushes, and lurching between new programs is how
+   comparison companies failed.
+2. **WHAT WE ARE DOING.** Write one card (decide.flywheel-or-doom-loop) from
+   that chapter (user's library); quotes checked by company_audit.py.
+   Recall frozen first (experiments/company-recall/memory-34.md).
+3. **WHY.** Founders reading pivot advice can change direction too often; it
+   is not known which of Collins's claims and examples Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/money-and-people.md,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   telling a slow flywheel from a dead end; if lower, it corrects the
+   claims. Either way it states its tension with the pivot card.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain argues only for changing
+   direction, never for holding it.
+
+   **Result.** Recall 5 of 6 fully supported, 1 partly (Warner-Lambert not
+   recalled); the card states its disagreement with the pivot card on both
+   sides and leaves it open. 44 cards in the company brain.
+
 ### Card 154 · Company brain, first who, then what: the right people before the plan (R-146) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (42 cards) has first hires (Thiel,

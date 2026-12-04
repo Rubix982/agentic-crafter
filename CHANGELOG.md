@@ -211,3 +211,4 @@
 - [R-144] Company brain: leverage points (Meadows); 41 cards — findings [R-144]
 - [R-145] Company brain: the hedgehog concept (Collins, Good to Great ch. 5); 42 cards — findings [R-145]
 - [R-146] Company brain: first who, then what (Collins, Good to Great ch. 3); 43 cards — findings [R-146]
+- [R-147] Company brain: the flywheel and the doom loop (Collins), disagreement with pivot-or-persevere stated on both cards; 44 cards — findings [R-147]

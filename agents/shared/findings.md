@@ -2236,3 +2236,12 @@ One card appended to company-brain/cards/money-and-people.md; 2 of 2 evidence qu
 - First draft cited [g2g] without pages; g2g is a PDF key, so each claim was located (pp. 52, 57, 60, 65, 66, 68, 70) before the audit.
 Confidence: high for what the book says.
 
+## [R-147] Finding: the flywheel and the doom loop
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/money-and-people.md; 2 of 2 evidence quotes verified (company verified.tsv, 146 quotes). Recall frozen first (experiments/company-recall/memory-34.md): 5 of 6 fully supported, 1 partly (FL5: Nucor and Circuit City, yes; the chapter's doom-loop case, Warner-Lambert, was not recalled, and Kimberly-Clark was not on the pages read).
+- Supported: the flywheel image and accumulation; outside "overnight success" against inside build-up (Circuit City's first Forbes profile in 1984 after a decade); letting the flywheel set the goal (Nucor, Iverson 1975); the doom loop (programs with fanfare, lurching, acquisitions, leaders undoing predecessors); technology accelerates but cannot ignite (ch. 7).
+- The card carries a "books differ" field against company.pivot-or-persevere (Ries's pivots versus Collins's doom loop), and the pivot card now points back to it; neither side is resolved, per the protocol's rule to state disagreements and leave the choice to the user.
+Confidence: high for what the book says.
+
