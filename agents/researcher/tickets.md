@@ -3890,3 +3890,30 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-142 · Company brain: sunk costs
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 150). Freeze recall in
+experiments/company-recall/memory-29.md (sha256 appended to frozen.sha256)
+before reading. Read Kahneman, Thinking, Fast and Slow (key tfs, PDF pages)
+~246–247 (irrational perseverance) and ~337 (the sunk-cost fallacy and
+escalation of commitment). Append decide.sunk-costs to
+company-brain/cards/deciding.md; audit; SKILL.md body; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.sunk-costs appended); money-and-people.md (pivot card's inferred branch now points to it); verified.tsv (136 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-29.md (frozen, frozen.sha256): 4 of 5 fully supported, 1 partly
+- agents/shared/findings.md → [R-142]
+
+**Closed:** 2026-12-05
+

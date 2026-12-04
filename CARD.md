@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 150 · Company brain, sunk costs: keep going because of what is already spent (R-142) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (38 cards) cites Thinking, Fast and
+   Slow on the planning fallacy and the outside view, and the pivot card
+   says, only as an inference, not to persevere because of existing code;
+   Kahneman's pages on the sunk-cost fallacy are not cited.
+2. **WHAT WE ARE DOING.** Write one card (decide.sunk-costs) from Thinking,
+   Fast and Slow (pdf pp. ~246–247 and ~337, user's library); quotes checked
+   by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-29.md).
+3. **WHY.** Founders persist with a product, a feature or a hire because of
+   what it has already cost; it is not known which of Kahneman's claims and
+   examples Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   deciding on future costs only; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The pivot card's warning about sunk code
+   stays an unsourced inference.
+
+   **Result.** Recall 4 of 5 fully supported, 1 partly; the card centres on
+   deciding on future costs and on bringing in someone without the mental
+   accounts. 39 cards in the company brain.
+
 ### Card 149 · Company brain, running a customer interview with a prototype (R-141) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (37 cards) says to test a facade with

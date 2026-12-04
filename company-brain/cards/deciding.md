@@ -236,3 +236,25 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
 - evidence:
   - "In wartime, a company is fending off an imminent existential threat." [hard p. 185]
   - "Peacetime CEO knows that proper protocol leads to winning. Wartime CEO violates protocol in order to win." [hard p. 187]
+
+### decide.sunk-costs
+- dial: keep going because of what has been spent ↔ decide only on what happens next
+- ask: When a product, feature, hire or approach is going badly, would you start it today knowing what you know now, and is the reason to continue the future it offers, or the time, money and reputation already put into it?
+- schools:
+  - Thinking, Fast and Slow (pdf p. 337): a rational decision maker cares only about the future consequences of current investments; putting more into a losing account when better options exist is the sunk-cost fallacy, "observed in decisions large and small". A company that has spent $50 million on a late project needing $60 million more, with a better new project available, "all too often" drives into the blizzard, throwing good money after bad rather than accept the humiliation of closing the account.
+  - Thinking, Fast and Slow (p. 337): escalation of commitment is a mistake for the firm but not necessarily for the executive who owns the project, whose record suffers if it is cancelled; boards often replace a CEO encumbered by prior decisions, not because the new one is more competent but because she "does not carry the same mental accounts". The fallacy keeps people too long in poor jobs, unhappy marriages and unpromising research projects.
+  - Thinking, Fast and Slow (p. 336): the disposition effect, investors' strong preference for selling winners rather than losers, is the same mental accounting: each purchase is an account they want to close as a gain.
+  - Thinking, Fast and Slow (pp. 246–247): Kahneman's own curriculum team carried on after the outside view said it was doomed, "an instance of the sunk-cost fallacy"; giving up would have been embarrassing, and the outside view was easier to ignore than bad news would have been (decide.trust-your-estimate tells the full case).
+- 2025–2026 evidence: none checked for this card; it rests on Kahneman's account.
+- then vs now: [inferred] When code can be rebuilt in days, the money and time sunk into a product are smaller than before, but the parts Kahneman describes (embarrassment, the founder owning the project) are unchanged; with less real cost to abandon, the sunk-cost reasons to continue are more clearly irrational.
+- choose when:
+  - if the main argument for continuing is what has been spent -> ask whether you would fund it today against the best alternative (tfs p. 337).
+  - if you are the one who started the project -> have someone without your "mental accounts" (an adviser, a board member, a co-founder) review whether to continue (tfs p. 337).
+  - if the doubt comes from outside data rather than a crisis -> treat it as seriously as a crisis; Kahneman's team let it slide because it was "only some new facts" (tfs p. 246).
+- niche:
+  - Investors sell more losing stocks in December, when tax is on their minds, though the tax advantage exists all year (tfs p. 336).
+  - Kahneman's phrasing for a meeting: "We are making an additional investment because we do not want to admit failure. This is an instance of the sunk-cost fallacy." (tfs pp. 246–247).
+- caution: Kahneman's examples are about money and projects in large organisations; for a founder the hardest sunk cost is often identity, which the book discusses only through regret.
+- evidence:
+  - "A rational decision maker is interested only in the future consequences of current investments." [tfs p. 337]
+  - "Driving into the blizzard because one paid for tickets is a sunk-cost error." [tfs p. 337]

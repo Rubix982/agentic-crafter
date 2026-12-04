@@ -2187,3 +2187,13 @@ One card appended to company-brain/cards/core.md; 2 of 2 evidence quotes verifie
 - Not in recall: Airbnb's interviews when revenue was about $200 a week, with revenue doubling after each round of fixes; the one-page NDA, recording and invention-assignment form.
 Confidence: high for what the book says.
 
+## [R-142] Finding: sunk costs
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 136 quotes). Recall frozen first (experiments/company-recall/memory-29.md): 4 of 5 fully supported, 1 partly (SC5: the curriculum team carrying on as an instance of the sunk-cost fallacy, yes; its figures are on pages not reread here and are already cited by decide.trust-your-estimate).
+- Supported: only future consequences matter to a rational decision maker; the blizzard tickets; escalation of commitment and boards replacing a CEO who carries the mental accounts; mental accounting and the disposition effect.
+- Not in recall: the $50 million project needing $60 million more against a better new project; investors selling losers mostly in December; the meeting phrasing "We are making an additional investment because we do not want to admit failure".
+- company.pivot-or-persevere's inferred branch about existing code now points to this card.
+Confidence: high for what the book says.
+

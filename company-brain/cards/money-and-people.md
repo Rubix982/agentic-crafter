@@ -59,7 +59,7 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - if results are ambiguous after several cycles -> hold the scheduled meeting and compare the whole history with what you expected, not just the last period (lean p. 161).
   - if cash is short -> cut what does not slow the learning loop, and count runway in pivots (lean p. 158).
   - if you are about to pivot -> have the next direction already investigated through customer conversations (lean pp. 163–164).
-  - if the code is cheap to rebuild -> do not let the existing code be the reason to persevere. [inferred]
+  - if the code is cheap to rebuild -> do not let the existing code be the reason to persevere. [inferred; the general rule is in decide.sunk-costs]
   - if the business is failing but something you built works -> consider selling the business and keeping the asset (hard p. 36).
 - niche:
   - Indiscriminate cost cuts can extend the runway in months while shortening it in pivots (lean p. 158).
