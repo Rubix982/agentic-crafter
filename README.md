@@ -93,6 +93,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | db +1 (search) | PostgreSQL documentation, chapter 12 "Full Text Search" and "pg_trgm" |
 | db +1 (normalisation) | Elmasri & Navathe, Fundamentals of Database Systems, 7th ed., ch. 14 |
 | ir +1 | Manning, Raghavan & Schütze, Introduction to Information Retrieval, ch. 2 |
+| agents 1 | Russell & Norvig, AIMA 3rd ed., §2.2; METR, "Recent Frontier Models Are Reward Hacking" (June 2025) |
 | pay +1 (webhooks) | Standard Webhooks specification; OWASP SSRF Prevention Cheat Sheet |
 | webq +1 | Google Search Central, "Introduction to robots.txt" and "Block Search indexing with noindex"; "Overview of the Google-Extended token" |
 | webq +1 (i18n) | W3C, "Choosing & applying a character encoding" and "Personal names around the world"; Unicode CLDR, "Plural Rules" |

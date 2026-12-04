@@ -2586,3 +2586,31 @@ chained with &&.
 - agents/shared/findings.md → [R-094]
 
 **Closed:** 2026-12-04
+
+### R-095 · System-design brain: AI agents optimise the measure, not the intent
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 102). After freezing recall, read AIMA 3E chapter
+2 on performance measures (Artificial Intelligence folder; new BOOKS key aima
+with its offset) and fetch METR's "Recent Frontier Models Are Reward Hacking"
+(metr.org, June 2025) into agents/researcher/findings/web-sources/agents/,
+parsed with `python3 -I`. Write one card (aima.measure-not-intent) in a new
+cards/agents.md; register keys; audit; SKILL.md (asserted description edit
+within 1,400); BRANCHES.md; README; reinstall; commit and push, chained with
+&&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/agents.md (new; aima.measure-not-intent); BOOKS key aima (offset 19) and WEB key agents-metr-reward-hacking in lookup.py; source (gitignored); source-urls.tsv; verified.tsv (395); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/agents-recall/memory.md (frozen): 5 supported, 1 unchecked (AA3, PEAS)
+- agents/shared/findings.md → [R-095]
+
+**Closed:** 2026-12-04

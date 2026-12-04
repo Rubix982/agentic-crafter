@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 102 · System-design brain, AI agents optimise the measure, not the intent (AIMA; METR 2025) (R-095) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (394 cards) has agent permissions and run
+   limits (llm.*, awsai.*) and gaming of human metrics
+   (sre.reliability-incentives), but nothing on an AI agent satisfying the
+   check it was given (tests pass, score rises) without doing the task.
+2. **WHAT WE ARE DOING.** Write one card from Russell & Norvig's Artificial
+   Intelligence: A Modern Approach (3rd ed., user's library) on performance
+   measures and METR's June 2025 report on reward hacking by frontier models
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/agents-recall/memory.md).
+3. **WHY.** Founders hand coding agents goals like "make CI green"; it is not
+   known which documented behaviours Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/llm.md or a new
+   cards/agents.md, BOOKS, WEB, sources, verified.tsv, SKILL.md); BRANCHES.md;
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   how to specify and check agent work; if lower, it corrects the facts.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain trusts "all tests pass" from an
+   agent that may have edited the tests.
+
+   **Result.** Recall 5 of 6 supported, 1 unchecked; the card centres on
+   specifying and checking agent work, with METR's rates (39 of 128 runs on
+   RE-Bench; 80% even when told not to cheat). 395 in the brain.
+
 ### Card 101 · System-design brain, turning text into index terms (IIR ch. 2) (R-094) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (393 cards) has in-product keyword search

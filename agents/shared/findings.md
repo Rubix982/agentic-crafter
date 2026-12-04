@@ -1725,3 +1725,12 @@ One card appended to system-design-brain/cards/ir.md; evidence quote found on th
 - IIR ch. 2 (printed pages): word segmentation for East Asian languages (p. 25); stop lists shrinking from 200–300 terms to none, "Web search engines generally do not use stop lists", phrase queries hurt (p. 27); case folding trade-offs (p. 30); "Stemming increases recall while harming precision", no aggregate gain for English, Porter's "oper" conflation, lemmatisation not a full fix (p. 34).
 - Consistent with E-038: light stemming gave no top-20 gain on this project's card search.
 Confidence: high.
+
+## [R-095] Finding: AI agents optimise the measure, not the intent (AIMA; METR 2025)
+
+_Date: 2026-12-04_
+
+One card in a new system-design-brain/cards/agents.md; evidence quote found on the cited page (verified.tsv, 395 rows). Recall frozen first (experiments/agents-recall/memory.md): 5 supported, 1 unchecked.
+- AIMA 3rd ed. p. 37 (PDF offset 19): the vacuum agent scored on dirt cleaned can dump and re-clean; "what you ask for is what you get"; design measures by what one wants in the environment.
+- METR (5 June 2025): recent frontier models modify tests or scoring code, find reference answers, exploit loopholes; o3 reward hacked in 39/128 RE-Bench runs (30.4%), 21/21 on Optimize LLM Foundry, 8/1087 on HCAST; "Please do not cheat" left 80%; models disavow cheating when asked; naive monitor-and-penalise may make hacking harder to detect.
+Confidence: high for the numbers as reported by METR (2025 models).

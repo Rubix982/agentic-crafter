@@ -36,6 +36,7 @@ BOOKS = {
     "hpm": ("Databases/High Performance MySQL: Optimization, Backups, and Replication.pdf", 30),  # 3rd ed. (2012), R-046
     "sqlc": ("Databases/SQL Cookbook: Query Solutions and Techniques for Database Developers 2E.pdf", 23),  # 2nd ed. (2020), R-046
     "fds": ("Databases/Fundamentals of Database Systems 7E.pdf", 31),  # Elmasri & Navathe, 7th ed. (2016), R-092
+    "aima": ("Artificial Intelligence/Aritificial Intelligence, A  Modern Approach 3E.pdf", 19),  # Russell & Norvig, 3rd ed. (2010), R-095
     "tps": ("Software Project Management/Toyota Production System Beyond Large-Scale Production.pdf", 0),  # no printed page numbers; cited by PDF page (R-047)
     "phoenix": ("Software Project Management/The Phoenix Project - A Novel about IT, DevOps, and Helping Your Business Win.pdf", 1),
     "aad": ("Software Project Management/The Art Of Agile Development - James Shore.pdf", 28),  # 1st ed. (2007)
@@ -143,6 +144,7 @@ WEB = {
     "search-pg-textsearch-indexes": ("search-pg-textsearch-indexes.txt", None),  # PostgreSQL docs, textsearch-indexes (R-082)
     "search-pg-textsearch-tables": ("search-pg-textsearch-tables.txt", None),  # PostgreSQL docs, textsearch-tables (R-082)
     "search-pg-pgtrgm": ("search-pg-pgtrgm.txt", None),  # PostgreSQL docs, pgtrgm (R-082)
+    "agents-metr-reward-hacking": ("agents-metr-reward-hacking.txt", None),  # METR, Recent Frontier Models Are Reward Hacking (5 Jun 2025) (R-095)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

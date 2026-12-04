@@ -1,6 +1,7 @@
 # Written by agents/researcher/findings/cite-audit/audit.py on 2026-12-04: for each card, where its evidence quote
 # was found when checked against the cited source. Books and web copies are not shipped; this record is.
 card	source	cited	result	checked
+aima.measure-not-intent	aima	p. 37	on page	2026-12-04
 aiact.tell-users-and-mark-outputs	aiact-text	section "Article 50"	in the cited section	2026-12-04
 aip.long-running-operations	aip-151	whole document	in the saved copy	2026-12-04
 aip.etag-freshness	aip-154	whole document	in the saved copy	2026-12-04
