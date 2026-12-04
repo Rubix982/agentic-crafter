@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 151 · Company brain, first principles: separate what must be true from what is assumed (R-143) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (39 cards) uses The Great Mental
+   Models for inversion, second-order thinking and the circle of
+   competence, but not its chapter on first principles thinking (pdf pp.
+   ~92–100).
+2. **WHAT WE ARE DOING.** Write one card (decide.first-principles) from that
+   chapter (user's library); quotes checked by company_audit.py. Recall
+   frozen first (experiments/company-recall/memory-30.md).
+3. **WHY.** Founders copy how existing products are built and priced; it is
+   not known which of the chapter's techniques and examples Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the two techniques; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** "State the problem first" has a card,
+   but questioning the assumptions inside the problem does not.
+
+   **Result.** Recall 3 of 6 fully supported, 2 partly, 1 unsupported (Musk
+   is not in the chapter); the card centres on principles versus copied
+   tactics (Grandin's chute). 40 cards in the company brain.
+
 ### Card 150 · Company brain, sunk costs: keep going because of what is already spent (R-142) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (38 cards) cites Thinking, Fast and

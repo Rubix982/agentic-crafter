@@ -111,6 +111,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company good enough and cheaper 1 | Christensen, The Innovator's Dilemma, ch. 9 (performance oversupply) |
 | company customer interviews 1 | Knapp, Zeratsky & Kowitz, Sprint (five is the magic number; the Five-Act Interview; interviewer tips) |
 | company sunk costs 1 | Kahneman, Thinking, Fast and Slow (the sunk-cost fallacy; escalation of commitment; the disposition effect) |
+| company first principles 1 | Parrish, The Great Mental Models, vol. 1 ("First Principles Thinking") |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |

@@ -2197,3 +2197,14 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - company.pivot-or-persevere's inferred branch about existing code now points to this card.
 Confidence: high for what the book says.
 
+## [R-143] Finding: first principles
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 138 quotes). Recall frozen first (experiments/company-recall/memory-30.md): 3 of 6 fully supported, 2 partly, 1 unsupported.
+- Supported: Socratic questioning's six steps and the Five Whys; lab-grown meat (first principles of meat, Maillard reaction); incremental innovation and paradigm shifts.
+- Partly: FP1 (separating facts from assumptions, yes; the Aristotle definition is not in the chapter); FP3 (Warren and Marshall, H. pylori, Nobel 2005, yes; Marshall drinking the bacteria is not in these pages).
+- Unsupported: FP4 (Musk's rocket-cost reasoning is not in this chapter).
+- Not in recall: Temple Grandin's curved chute as a tactic for the principle of reducing stress ("You can change the tactics if you know the principles"); "everything that is not a law of nature is just a shared belief"; first principles depend on context.
+Confidence: high for what the book says.
+

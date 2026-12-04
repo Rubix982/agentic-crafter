@@ -3917,3 +3917,29 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-143 · Company brain: first principles
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 151). Freeze recall in
+experiments/company-recall/memory-30.md (sha256 appended to frozen.sha256)
+before reading. Read Parrish, The Great Mental Models vol. 1 (key gmm, PDF
+pages), "First Principles Thinking" (~pp. 92–100). Append
+decide.first-principles to company-brain/cards/deciding.md; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.first-principles appended); verified.tsv (138 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-30.md (frozen, frozen.sha256): 3 of 6 fully supported, 2 partly, 1 unsupported
+- agents/shared/findings.md → [R-143]
+
+**Closed:** 2026-12-05
+

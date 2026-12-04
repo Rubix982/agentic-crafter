@@ -258,3 +258,25 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
 - evidence:
   - "A rational decision maker is interested only in the future consequences of current investments." [tfs p. 337]
   - "Driving into the blizzard because one paid for tickets is a sunk-cost error." [tfs p. 337]
+
+### decide.first-principles
+- dial: copy how it is usually done ↔ rebuild from what must be true
+- ask: For the product, the price or the way you plan to build it, which parts are facts that cannot be reduced further in this situation, and which are conventions or other companies' tactics that you are copying without knowing why they worked?
+- schools:
+  - The Great Mental Models (pdf pp. 92–93): first principles thinking separates the underlying ideas or facts from the assumptions based on them; first principles are what is non-reducible in a given situation, not absolute truths, and they differ by context (thermodynamics for an appliance maker, something deeper for a physicist). Everything that is not a law of nature is a shared belief; if we never take things apart, we stay "trapped in the way things have always been done".
+  - The Great Mental Models (pp. 93–94), two techniques: Socratic questioning (clarify your thinking; challenge assumptions; look for evidence; consider other perspectives; examine consequences; question the original question) and the Five Whys, which should end in a "what" or "how": a falsifiable fact is a first principle, while "because I said so" or "it just is" marks an assumption. Both slow you down in the short term.
+  - The Great Mental Models (pp. 95–96): the "sterile stomach" was treated as a first principle until Robin Warren and Barry Marshall found bacteria in patients' stomachs and showed H. pylori causes most ulcers; they won the Nobel Prize in 2005, though many rejected the finding for decades.
+  - The Great Mental Models (pp. 96–99): copying tactics without the principle behind them breaks when conditions change. Temple Grandin's curved cattle chute was a tactic for the principle she identified (reduce the animals' stress); a straight chute can work too if the whole system reduces stress: "You can change the tactics if you know the principles." Lab-grown meat came from asking what the first principles of meat are (taste, texture, smell, use in cooking), not having been part of an animal.
+- 2025–2026 evidence: none checked for this card; it rests on the book's examples.
+- then vs now: [inferred] AI tools reproduce the conventional way of building almost anything instantly, which makes copying a competitor's structure the default; asking which parts are principles and which are someone else's tactics is the step the tools do not take for you.
+- choose when:
+  - if the plan is "do what the leading product does" -> name the principle each feature serves; keep the principle and choose your own tactic (gmm p. 97).
+  - if a "why" chain ends in "that's how it's done" -> you have found an assumption you can test (gmm p. 94).
+  - if you only need a small improvement -> you may not need this; the book reserves it for when you want to question what already exists (gmm pp. 96–97).
+- niche:
+  - Harrington Emerson, quoted in the chapter: "As to methods, there may be a million and then some, but principles are few." (gmm p. 99).
+  - Kevin Ashton notes H. pylori appears in medical literature dating back to 1875 (gmm p. 96).
+- caution: The book's examples are success stories chosen to illustrate the method; first principles are context-dependent, so two people can reach different "first principles" for the same problem.
+- evidence:
+  - "You can change the tactics if you know the principles." [gmm p. 97]
+  - "everything that is not a law of nature is just a shared belief" [gmm p. 93]
