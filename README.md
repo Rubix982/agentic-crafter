@@ -86,6 +86,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | db +1 (search) | PostgreSQL documentation, chapter 12 "Full Text Search" and "pg_trgm" |
 | pay +1 (webhooks) | Standard Webhooks specification; OWASP SSRF Prevention Cheat Sheet |
 | webq +1 | Google Search Central, "Introduction to robots.txt" and "Block Search indexing with noindex"; "Overview of the Google-Extended token" |
+| webq +1 (i18n) | W3C, "Choosing & applying a character encoding" and "Personal names around the world"; Unicode CLDR, "Plural Rules" |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |
 | gpu 12 | Mooncake (Kimi's serving system), DeepSeek's V3/R1 inference overview, Orca, vLLM, and two model providers' docs on rate limits, prompt caching and batch processing |

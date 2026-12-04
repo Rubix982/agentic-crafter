@@ -380,6 +380,7 @@ tls.https-only	tls-hsts-preload	whole document	in the saved copy	2026-12-04
 webq.core-web-vitals	webdev-vitals	section "Core Web Vitals"	in the saved copy	2026-12-04
 webq.accessibility-baseline	w3c-wcag22-new	section "Changes from WCAG 2.1 to WCAG 2.2"	in the saved copy	2026-12-04
 webq.indexing-control	robots-intro	whole document	in the saved copy	2026-12-04
+webq.text-for-many-languages	i18n-w3c-names	whole document	in the saved copy	2026-12-04
 websec.authorize-every-request	owasp-cs-authorization	section "Thoroughly Review the Authorization Logic of Chosen Tools and Technologies, Implementing Custom Logic if Necessary"	in the saved copy	2026-12-04
 websec.object-ids-not-access	owasp-cs-authorization	section "Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With"	in the saved copy	2026-12-04
 websec.secrets-out-of-code	owasp-cs-secrets	section "3 Continuous Integration (CI) and Continuous Deployment (CD)"	in the cited section	2026-12-04

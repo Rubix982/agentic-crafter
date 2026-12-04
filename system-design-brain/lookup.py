@@ -147,6 +147,9 @@ WEB = {
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)
     "sms-twilio-preventing-fraud": ("sms-twilio-preventing-fraud.txt", None),  # Twilio Verify docs, Preventing toll fraud (R-084)
     "sms-twilio-pumping-glossary": ("sms-twilio-pumping-glossary.txt", None),  # Twilio glossary, What is SMS pumping fraud
+    "i18n-w3c-encoding": ("i18n-w3c-encoding.txt", None),  # W3C i18n, Choosing & applying a character encoding (R-085)
+    "i18n-w3c-names": ("i18n-w3c-names.txt", None),  # W3C i18n, Personal names around the world
+    "i18n-cldr-plurals": ("i18n-cldr-plurals.txt", None),  # Unicode CLDR, Plural Rules
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

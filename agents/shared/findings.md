@@ -1620,3 +1620,13 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the saved copy (verified.tsv, 389 rows). Recall frozen first (experiments/sms-recall/memory.md): 2 of 3 supported, 1 partly.
 - Twilio: fraudsters use phone-number fields to send SMS to number ranges of an operator that shares revenue (complicit or itself deceived); signs are spikes to adjacent numbers and unfinished verifications; controls are geographic permissions, exponential retry delays, rate limits by user/IP/device, bot detection, line-type lookup, OTP conversion monitoring with alerts, and usage triggers.
 Confidence: medium-high (a vendor's own guidance, consistent across its two pages).
+
+## [R-085] Finding: text for many languages (encoding, names, plurals)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/webq.md; evidence quote found in the saved copy (verified.tsv, 390 rows). Recall frozen first (experiments/i18n-recall/memory.md): 3 supported, 1 partly, 1 unchecked.
+- W3C encoding: choose UTF-8 for all content; declaring an encoding does not change the bytes.
+- W3C names: question whether separate given/family fields are needed; full-name field; avoid "first/last" labels in non-localised forms; ask "What should we call you?"; long fields; a four-character Japanese name needs about 12 bytes in UTF-8; Icelandic patronymics, Spanish double family names, family-name-first orders.
+- CLDR: categories zero, one, two, few, many, other, defined by minimal pairs; some languages need a separate category for fractions.
+Confidence: high for what the pages say; per-language plural counts were not verified.

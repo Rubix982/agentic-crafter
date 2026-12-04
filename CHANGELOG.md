@@ -142,3 +142,4 @@
 - [R-082] System-design brain: keyword search inside the product (PostgreSQL full text, pg_trgm); tested backups marked covered; 387 cards — findings [R-082]
 - [R-083] System-design brain: issuing API keys to customers (token format, secret scanning, OWASP API2); 388 cards — findings [R-083]
 - [R-084] System-design brain: SMS verification abuse (SMS pumping); 389 cards — findings [R-084]
+- [R-085] System-design brain: text for many languages (UTF-8, personal names, CLDR plurals); 390 cards — findings [R-085]

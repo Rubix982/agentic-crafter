@@ -65,4 +65,5 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Tested backups | covered by bsrs.restore-from-loss and bsrs.disaster-readiness | covered (R-082 check) | no new card |
 | Sending webhooks | signing, retries, SSRF (1 card, in pay.md) | built (R-076) | Standard Webhooks spec; OWASP SSRF cheat sheet (free) |
 | Search indexing control | robots.txt, noindex, Google-Extended (1 card, in webq.md) | built (R-077) | Google Search Central and crawling docs (free) |
+| Internationalisation | encoding, names, plurals (1 card, in webq.md) | built (R-085) | W3C i18n articles; Unicode CLDR (free) |
 | Incident communication | covered by sre.incident-roles, sre.incident-communication, sre.declare-incidents-early, sre.incident-drills, sre.share-postmortems | covered (R-076 check) | no new card |

@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 91 · System-design brain, text for many languages: encoding, names, plurals (R-085) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (389 cards) has time zones but nothing on
+   internationalisation, where forms and messages built around English break
+   for most of the world's users.
+2. **WHAT WE ARE DOING.** Write one card from W3C's articles on choosing a
+   character encoding and on personal names around the world, and Unicode
+   CLDR's plural rules (fetched after this card), quotes checked by audit.py.
+   Recall frozen first (experiments/i18n-recall/memory.md).
+3. **WHY.** Generated forms ask for first and last name and build messages
+   with "1 item(s)"; it is not known which rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/webq.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the design choices; if lower, it corrects the facts.
+6. **CONSEQUENCE OF NOT DOING IT.** Products designed with the brain reject
+   real names and print wrong plurals as soon as they leave English.
+
+   **Result.** Recall 3 of 5 supported, 1 partly, 1 unchecked; the card
+   keeps to what the pages say (UTF-8 everywhere, full-name field plus "what
+   should we call you", bytes not characters, six plural categories). 390.
+
 ### Card 90 · System-design brain, SMS verification abuse (SMS pumping) (R-084) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (388 cards) restricts text-message codes as

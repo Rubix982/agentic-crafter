@@ -123,3 +123,6 @@ apikeys-github-partner	https://docs.github.com/en/code-security/secret-scanning/
 apikeys-owasp-api2	https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/
 sms-twilio-preventing-fraud	https://www.twilio.com/docs/verify/preventing-toll-fraud
 sms-twilio-pumping-glossary	https://www.twilio.com/docs/glossary/what-is-sms-pumping-fraud
+i18n-w3c-encoding	https://www.w3.org/International/questions/qa-choosing-encodings
+i18n-w3c-names	https://www.w3.org/International/questions/qa-personal-names
+i18n-cldr-plurals	https://cldr.unicode.org/index/cldr-spec/plural-rules

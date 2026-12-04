@@ -2306,3 +2306,30 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-084]
 
 **Closed:** 2026-12-04
+
+### R-085 · System-design brain: text for many languages (encoding, names, plurals)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 91). Fetch W3C's "Choosing & applying a character
+encoding" and "Personal names around the world" and Unicode CLDR's plural
+rules page into agents/researcher/findings/web-sources/i18n/, one folder per
+source, parsed with `python3 -I`. Append one card (webq.text-for-many-languages)
+to system-design-brain/cards/webq.md; copy sources; WEB entries; URL rows;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/webq.md (webq.text-for-many-languages, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (390); SKILL.md body and description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/i18n-recall/memory.md (frozen): 3 supported, 1 partly (IN4: six categories confirmed, per-language counts not on the page), 1 unchecked (IN5, MessageFormat not mentioned; the card marks that advice [inferred])
+- agents/shared/findings.md → [R-085]
+
+**Closed:** 2026-12-04

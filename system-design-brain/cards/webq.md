@@ -5,6 +5,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc w3c-wcag22-new: W3C WAI, "What's New in WCAG 2.2" (updated 5 October 2023), https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
 - doc w3c-contrast: W3C, "Understanding Success Criterion 1.4.3: Contrast (Minimum)", https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 - doc robots-intro, robots-noindex: Google Search Central, "Introduction to robots.txt" and "Block Search indexing with noindex"; doc robots-google-extended: Google crawling documentation, "Overview of the Google-Extended token" (added R-077)
+- doc i18n-w3c-encoding, i18n-w3c-names: W3C Internationalization articles "Choosing & applying a character encoding" and "Personal names around the world"; doc i18n-cldr-plurals: Unicode CLDR, "Plural Rules"; fetched 2026-12-04 (added R-085)
 
 Server-side latency is in hpm.measure-response-time and the sre.* cards; round trips in kurose.round-trips.
 
@@ -53,3 +54,19 @@ Server-side latency is in hpm.measure-response-time and the sre.* cards; round t
 - story: Google's own warning that a page disallowed in robots.txt can still be indexed when other sites link to it, (robots-intro); [inferred example] a "hidden" staging URL shared once in a public issue or chat can surface in results with no content but its address.
 - source: Google Search Central, "Introduction to robots.txt" [doc robots-intro]
 - evidence: "it is not a mechanism for keeping a web page out of Google"
+
+### webq.text-for-many-languages
+- phase: data
+- ask: Will the product store and show text in any language, accept people's names as they actually write them, and phrase counts correctly in languages with more than two plural forms; or is it built around English and adjusted later?
+- drives: The character encoding everywhere (database, files, APIs, pages); name fields and their lengths; how messages with numbers are written and translated; column sizes in bytes versus characters.
+- branches:
+  - in every case -> "Choose UTF-8 for all content" and convert legacy encodings to it; declaring an encoding does not change the bytes, so the text must actually be saved in it, and every part of the system must agree (i18n-w3c-encoding).
+  - if the form asks for first and last name -> ask first whether you need separate fields at all; a single full-name field is simpler and fits more people (i18n-w3c-names).
+  - if you must split names -> avoid the labels "first name" and "last name" in forms that are not localised; use "family name" and "other/given names", since many people write the family name first (Chinese, for example), Spanish speakers commonly have two family names, and Icelanders have patronymics instead of family names (i18n-w3c-names).
+  - if you want to address the person -> ask separately what they would like to be called, rather than guessing from a name part; not everyone welcomes a stranger using their given name (i18n-w3c-names).
+  - if you size fields -> make them long, avoid limiting name length in the database, and count bytes: a four-character Japanese name needs about 12 bytes in UTF-8, not 4 (i18n-w3c-names).
+  - if messages contain counts ("1 file", "5 files") -> do not assume one/other; CLDR defines the categories zero, one, two, few, many and other, decided by how a sentence must change as the number changes, and some languages need separate forms for fractions (i18n-cldr-plurals). [inferred] Use a message-formatting library that reads CLDR plural rules instead of "file(s)" or concatenated fragments.
+- skip when: [inferred] A product deliberately limited to one language and market; even then, store UTF-8 and use a full-name field, because users' names come from everywhere.
+- story: W3C's example of a name that breaks first/last forms: in Björk Guðmundsdóttir, Guðmundsdóttir means "daughter of Guðmundur"; Icelanders are called by their given name, and Iceland's telephone directories are sorted by given name (i18n-w3c-names).
+- source: W3C Internationalization, "Personal names around the world" [doc i18n-w3c-names]
+- evidence: "do not assume that a four-character Japanese name in UTF-8 will fit in four bytes"
