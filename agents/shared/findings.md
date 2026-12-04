@@ -1554,3 +1554,13 @@ One card appended to system-design-brain/cards/webq.md; evidence quote found in 
 - robots.txt controls crawling, "not a mechanism for keeping a web page out of Google"; a disallowed URL can still be indexed from links; noindex works only if the page is crawlable; noindex in robots.txt is not supported.
 - Google-Extended controls use for training and grounding in Google's generative AI products outside Search; it is not a Search ranking signal and does not affect inclusion; grounding in AI Overviews and AI Mode is governed by the Search Console generative AI control (consistent with [R-066]).
 Confidence: high.
+
+## [R-078] Finding: concurrency, shared memory with locks or messages
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/core.md; 3 of 3 evidence quotes verified (coding verified.tsv, 64 quotes). Recall frozen first (experiments/coding-recall/memory-concurrency.md): 8 of 8 supported.
+- SICP §3.4: Peter and Paul's joint account; serializers; deadlock avoided by acquiring the lowest-numbered account first.
+- Effective Go: one goroutine has access to a value at a time, so data races cannot occur by design; the slogan "can be taken too far" (a mutex for a reference count).
+- Armstrong 2003: isolated processes share no data and communicate only by messages; "Let it crash", "Do not program defensively"; workers and supervisors. The PDF's text renders "software" as "sodware", so no quote containing that word was used.
+Confidence: high.

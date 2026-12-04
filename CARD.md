@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 84 · Coding-styles brain, concurrency: shared memory with locks or messages (R-078) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (19 cards) has where state
+   lives (style.where-state-lives) but nothing on code that runs at the same
+   time, where the schools differ most sharply.
+2. **WHAT WE ARE DOING.** Write one card from SICP §3.4, Effective Go's
+   section on sharing and Joe Armstrong's 2003 thesis on Erlang (fetched
+   after this card), quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-concurrency.md).
+3. **WHY.** Generated concurrent code reaches for locks and shared maps by
+   default; it is not known which of the schools' rules Claude attributes
+   correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, lookup.py,
+   style_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** "Make this concurrent" or "fix this race"
+   gets one school's answer as the only one.
+
+   **Result.** Recall 8 of 8; the card centres on tuning, with Go's own
+   caveat that channels can be overkill. 20 cards in the coding-styles brain.
+
 ### Card 83 · System-design brain, controlling what search engines index (R-077) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (383 cards) has nothing on robots.txt,

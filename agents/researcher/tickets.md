@@ -2109,3 +2109,31 @@ README; reinstall; commit and push.
 - agents/shared/findings.md → [R-077]
 
 **Closed:** 2026-12-04
+
+### R-078 · Coding-styles brain: concurrency, shared memory with locks or messages
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 84). Read SICP §3.4 from coding-styles-brain's
+local sicp source; fetch Effective Go (go.dev/doc/effective_go) and
+Armstrong's 2003 thesis (erlang.org PDF) into
+agents/researcher/findings/web-sources/coding/{go,armstrong}/, parsed with
+`python3 -I`. Append one card (style.concurrency) to
+coding-styles-brain/cards/core.md; register text keys go and armstrong in
+lookup.py and style_audit.py; audit; update SKILL.md (description with an
+asserted edit within 1,400), BRANCHES.md, README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.concurrency appended; go and armstrong added to the file's sources); sources/effective-go.txt and armstrong-thesis.txt (gitignored; the first thesis download was truncated and was resumed); lookup.py TEXT and URL; style_audit.py TEXT; verified.tsv (64 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-concurrency.md (frozen, frozen-concurrency.sha256): 8 of 8 supported
+- agents/shared/findings.md → [R-078]
+
+**Closed:** 2026-12-04

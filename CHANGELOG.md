@@ -135,3 +135,4 @@
 - [R-076] System-design brain: sending webhooks to customers (signing, retries, SSRF); incident communication marked covered; 383 cards — findings [R-076]
 - [R-074/R-075 correction] The system-design description never received "scheduled jobs" and "time zones" (a length guard skipped the first edit silently, so the second had nothing to match); added now, with assertions on every description edit
 - [R-077] System-design brain: controlling what search engines index (robots.txt, noindex, Google-Extended); 384 cards — findings [R-077]
+- [R-078] Coding-styles brain: concurrency, shared memory with locks or messages (SICP, Effective Go, Armstrong); 20 cards — findings [R-078]

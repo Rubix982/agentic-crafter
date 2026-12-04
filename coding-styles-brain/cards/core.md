@@ -4,6 +4,7 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
 - sicp: Abelson & Sussman, *Structure and Interpretation of Computer Programs*, 2nd ed. (1996); free under CC BY-SA 4.0, https://github.com/sarabander/sicp-pdf. Cited by section.
 - cleancode: Robert C. Martin, *Clean Code* (2008). Cited by printed page.
 - refactoring: Martin Fowler, *Refactoring: Improving the Design of Existing Code*, 1st ed. (1999). Cited by printed page.
+- go: Effective Go, section "Concurrency", https://go.dev/doc/effective_go; armstrong: Joe Armstrong, "Making reliable distributed systems in the presence of software errors" (PhD thesis, Royal Institute of Technology, Stockholm, 2003), https://erlang.org/download/armstrong_thesis_2003.pdf. Cited as whole documents (added R-078, for style.concurrency).
 
 Each card: the decision, what each school says, how to tune the code in each direction, when each choice fits, the less-known points ("niche": not among the 36 claims Claude recalled unprompted in experiments/coding-recall/memory.md), and one checked quote per school.
 
@@ -153,3 +154,32 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - "special iteration constructs are useful only as syntactic sugar." [sicp §1.2.1]
   - "the occasional multiple return, break, or continue statement does no harm" [cleancode p. 49]
   - "I don't follow the rule about one exit point from a method." [refactoring p. 192]
+
+### style.concurrency
+- dial: shared memory with locks ↔ isolated processes passing messages
+- ask: When parts of the program run at the same time, do they share data and coordinate with locks, or does each piece of data have one owner and the others send it messages; and what happens to the rest of the program when one part fails?
+- schools:
+  - SICP (§3.4.1): assignment brings time into programs, and with concurrency the order of events is no longer fixed: Peter and Paul withdrawing from one joint account can leave a balance that depends on how their steps interleave.
+  - SICP (§3.4.2): serializers let processes run concurrently while only one procedure in each serialized set runs at a time; with several shared resources comes deadlock, which can be avoided here by always taking the lowest-numbered account first.
+  - Effective Go ("Share by communicating"): pass values on channels so only one goroutine has access to a value at a time, and data races cannot occur by design: "Do not communicate by sharing memory; instead, share memory by communicating." It adds that the approach can be taken too far: a reference count may be best done with a mutex around an integer.
+  - Armstrong (thesis, ch. 2): each independent activity runs in a completely isolated process; processes share no data and communicate only by messages, so an error in one cannot corrupt a resource another depends on.
+  - Armstrong (thesis, §4.3–4.4): "Let some other process do the error recovery", "If you can't do what you want to do, die", "Let it crash", "Do not program defensively": workers do the work and supervisors restart them.
+- tune:
+  - simpler -> avoid concurrency where one thread is fast enough; where it is needed, give each piece of data one owner (go).
+  - more functional -> share only immutable values, so nothing needs a lock (see style.where-state-lives). [inferred]
+  - more conventional (shared memory) -> keep each lock around the smallest piece of state, take several locks always in the same order (sicp §3.4.2), and reserve plain mutexes for small things such as counters (go).
+  - more fault-tolerant -> isolate work in processes or workers that can fail alone, and put restart logic in a supervisor rather than in every function (armstrong).
+  - with AI-generated code -> [inferred] generated concurrent code tends to share a map or list under a lock; ask who owns each piece of state and whether a queue or channel would remove the lock.
+- choose when:
+  - if two activities update the same record -> serialize access to it, or give it one owner that receives the changes as messages (sicp §3.4.2; go).
+  - if a failure in one task must not take down the others -> isolate tasks and supervise them (armstrong).
+  - if the shared thing is a tiny counter -> a mutex is fine; channels can be overkill (go).
+  - if the code must take several locks -> fix the order, or redesign so it needs only one (sicp §3.4.2).
+- niche:
+  - Go's own documentation warns its slogan "can be taken too far" (go).
+  - Armstrong distinguishes exceptions (the run-time system does not know what to do) from errors (the programmer does not know what to do), and lets the process crash in the second case (armstrong, §4.4).
+  - SICP's deadlock fix, numbering accounts and locking the lowest first, works for that problem but not for all (sicp §3.4.2).
+- evidence:
+  - "Deadlock is always a danger in systems that provide concurrent access to multiple shared resources." [sicp §3.4.2]
+  - "Do not communicate by sharing memory; instead, share memory by communicating." [go]
+  - "Such processes should share no data, and only communicate by message passing." [armstrong]

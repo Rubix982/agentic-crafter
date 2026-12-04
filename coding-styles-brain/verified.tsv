@@ -26,6 +26,9 @@ style.function-size	carmack	whole article	in the article	2026-12-04
 style.repetition-and-exits	sicp	§1.2.1	in the cited section	2026-12-04
 style.repetition-and-exits	cleancode	p. 49	on page	2026-12-04
 style.repetition-and-exits	refactoring	p. 192	on page	2026-12-04
+style.concurrency	sicp	§3.4.2	in the cited section	2026-12-04
+style.concurrency	go	whole article	in the article	2026-12-04
+style.concurrency	armstrong	whole article	in the article	2026-12-04
 style.errors	wlaschin	whole article	in the article	2026-12-04
 style.errors	cleancode	p. 110	on page	2026-12-04
 style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-12-04
