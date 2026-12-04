@@ -3702,3 +3702,31 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-135 · Coding-styles brain: rewrite from scratch or refactor in place
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 143). Freeze recall in
+experiments/coding-recall/memory-rewrite.md (frozen-rewrite.sha256) before
+reading. Read Spolsky, "Things You Should Never Do, Part I" (fetched; new
+TEXT key spolsky in coding lookup.py and style_audit.py) and Fowler,
+Refactoring (key refactoring, PDF pages) on when to refactor and when not
+to. Append style.rewrite-or-refactor to coding-styles-brain/cards/testing.md;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.rewrite-or-refactor appended; sources in the file header); lookup.py and style_audit.py TEXT key spolsky; texts in coding-styles-brain/sources and web-sources/coding/spolsky (gitignored); verified.tsv (95 quotes); SKILL.md description (asserted, within 1,400), card count, "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-rewrite.md (frozen, frozen-rewrite.sha256): 7 of 9 fully supported, 2 partly
+- agents/shared/findings.md → [R-135]
+
+**Closed:** 2026-12-05
+

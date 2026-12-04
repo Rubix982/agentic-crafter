@@ -199,3 +199,4 @@
 - [E-041] README card count and BRANCHES proposed rows brought up to date — ticket E-041
 - [R-133] System-design brain: rate limiting at the edge with NGINX limit_req (nginx.org); 418 cards — findings [R-133]
 - [R-134] Company brain: negotiating the first deals (The Personal MBA); 32 cards — findings [R-134]
+- [R-135] Coding-styles brain: rewrite or refactor (Spolsky 2000; Fowler); 30 cards — findings [R-135]

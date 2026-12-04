@@ -1,95 +1,98 @@
-# Written by agents/researcher/findings/cite-audit/style_audit.py on 2026-12-04: where each card's evidence quote
+# Written by agents/researcher/findings/cite-audit/style_audit.py on 2026-12-05: where each card's evidence quote
 # was found when checked against the cited source. The sources are not shipped; this record is.
 card	source	cited	result	checked
-style.comments	cleancode	p. 54	on page	2026-12-04
-style.comments	refactoring	p. 71	on page	2026-12-04
-style.comments	knuth	whole article	in the article	2026-12-04
-style.naming	cleancode	p. 22	on page	2026-12-04
-style.naming	cleancode	p. 18	on page	2026-12-04
-style.naming	pike	whole article	in the article	2026-12-04
-style.formatting	go	whole article	in the article	2026-12-04
-style.formatting	review	section "The Standard of Code Review"	in the cited section	2026-12-04
-style.formatting	cleancode	p. 90	on page	2026-12-04
-style.types-vs-operations	sicp	§2.4.3	in the cited section	2026-12-04
-style.types-vs-operations	cleancode	p. 97	on page	2026-12-04
-style.types-vs-operations	refactoring	p. 68	on page	2026-12-04
-style.where-state-lives	sicp	§3.1.3	in the cited section	2026-12-04
-style.where-state-lives	cleancode	p. 45	on page	2026-12-04
-style.where-state-lives	refactoring	p. 105	on page	2026-12-04
-style.data-or-objects	sicp	§2.1.1	in the cited section	2026-12-04
-style.data-or-objects	cleancode	p. 98	on page	2026-12-04
-style.data-or-objects	refactoring	p. 71	on page	2026-12-04
-style.layers	sicp	§2.2.4	in the cited section	2026-12-04
-style.layers	cleancode	p. 169	on page	2026-12-04
-style.layers	refactoring	p. 52	on page	2026-12-04
-style.function-size	sicp	§1.1.8	in the cited section	2026-12-04
-style.function-size	cleancode	p. 35	on page	2026-12-04
-style.function-size	refactoring	p. 64	on page	2026-12-04
-style.function-size	carmack	whole article	in the article	2026-12-04
-style.repetition-and-exits	sicp	§1.2.1	in the cited section	2026-12-04
-style.repetition-and-exits	cleancode	p. 49	on page	2026-12-04
-style.repetition-and-exits	refactoring	p. 192	on page	2026-12-04
-style.concurrency	sicp	§3.4.2	in the cited section	2026-12-04
-style.concurrency	go	whole article	in the article	2026-12-04
-style.concurrency	armstrong	whole article	in the article	2026-12-04
-style.inheritance-or-composition	refactoring	p. 287	on page	2026-12-04
-style.inheritance-or-composition	refactoring	p. 290	on page	2026-12-04
-style.inheritance-or-composition	go	whole article	in the article	2026-12-04
-style.fail-fast	pragprog	p. 121	on page	2026-12-04
-style.fail-fast	pragprog	p. 122	on page	2026-12-04
-style.fail-fast	armstrong	whole article	in the article	2026-12-04
-style.errors	wlaschin	whole article	in the article	2026-12-04
-style.errors	cleancode	p. 110	on page	2026-12-04
-style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-12-04
-style.parse-at-the-boundary	minsky	section "Make illegal states unrepresentable"	in the cited section	2026-12-04
-style.parse-at-the-boundary	refactoring	p. 216	on page	2026-12-04
-style.effects-at-the-edges	seemann	whole article	in the article	2026-12-04
-style.effects-at-the-edges	tarpit	p. 12	on page	2026-12-04
-style.effects-at-the-edges	cleancode	p. 155	on page	2026-12-04
-style.modularity-glue	hughes	p. 9	on page	2026-12-04
-style.modularity-glue	sicp	§2.2.3	in the cited section	2026-12-04
-style.modularity-glue	cleancode	p. 149	on page	2026-12-04
-style.static-or-dynamic-types	cardelli	whole article	in the article	2026-12-04
-style.static-or-dynamic-types	gao	whole article	in the article	2026-12-04
-style.static-or-dynamic-types	hickeyep	whole article	in the article	2026-12-04
-style.duplication-or-abstraction	metz	whole article	in the article	2026-12-04
-style.duplication-or-abstraction	tef	whole article	in the article	2026-12-04
-style.duplication-or-abstraction	cleancode	p. 48	on page	2026-12-04
-style.duplication-or-abstraction	carmack	whole article	in the article	2026-12-04
-style.simple-not-easy	hickey	whole article	in the article	2026-12-04
-style.simple-not-easy	cleancode	p. 172	on page	2026-12-04
-style.build-for-now	fowler	whole article	in the article	2026-12-04
-style.build-for-now	tef	whole article	in the article	2026-12-04
-style.build-for-now	cleancode	p. 149	on page	2026-12-04
-style.measure-first	pike	whole article	in the article	2026-12-04
-style.measure-first	pragprog	p. 182	on page	2026-12-04
-style.test-first	cleancode	p. 122	on page	2026-12-04
-style.test-first	cleancode	p. 123	on page	2026-12-04
-style.test-first	cleancode	p. 124	on page	2026-12-04
-style.mocks-or-real	goos	p. 69	on page	2026-12-04
-style.mocks-or-real	goos	p. 70	on page	2026-12-04
-style.mocks-or-real	fowlermocks	section "Coupling Tests to Implementations"	in the article	2026-12-04
-style.mocks-or-real	fowlermocks	section "So should I be a classicist or a mockist?"	in the article	2026-12-04
-style.mocks-or-real	welc	p. 14	on page	2026-12-04
-style.changing-untested-code	welc	p. 16	on page	2026-12-04
-style.changing-untested-code	welc	p. 186	on page	2026-12-04
-style.changing-untested-code	welc	p. 31	on page	2026-12-04
-style.changing-untested-code	welc	p. 13	on page	2026-12-04
-style.examples-or-properties	quickcheck	section "Monitoring test data"	in the article	2026-12-04
-style.examples-or-properties	quickcheck	section "Errors Found"	in the article	2026-12-04
-style.examples-or-properties	cleancode	p. 130	on page	2026-12-04
-style.examples-or-properties	cleancode	p. 131	on page	2026-12-04
-style.dependencies-in	cleancode	p. 157	on page	2026-12-04
-style.dependencies-in	goos	p. 54	on page	2026-12-04
-style.dependencies-in	welc	p. 120	on page	2026-12-04
-style.code-review	review	section "The Standard of Code Review"	in the cited section	2026-12-04
-style.code-review	review	section "Small CLs"	in the cited section	2026-12-04
-style.code-review	review	section "Speed of Code Reviews"	in the cited section	2026-12-04
-style.debugging	pragprog	p. 91	on page	2026-12-04
-style.debugging	pressman	p. 491	on page	2026-12-04
-style.debugging	pressman	p. 492	on page	2026-12-04
-style.pairing	coder	p. 164	on page	2026-12-04
-style.pairing	cockburn	whole article	in the article	2026-12-04
-style.pairing	peng	whole article	in the article	2026-12-04
-style.pairing	metr	whole article	in the article	2026-12-04
-style.pairing	metrupdate	whole article	in the article	2026-12-04
+style.comments	cleancode	p. 54	on page	2026-12-05
+style.comments	refactoring	p. 71	on page	2026-12-05
+style.comments	knuth	whole article	in the article	2026-12-05
+style.naming	cleancode	p. 22	on page	2026-12-05
+style.naming	cleancode	p. 18	on page	2026-12-05
+style.naming	pike	whole article	in the article	2026-12-05
+style.formatting	go	whole article	in the article	2026-12-05
+style.formatting	review	section "The Standard of Code Review"	in the cited section	2026-12-05
+style.formatting	cleancode	p. 90	on page	2026-12-05
+style.types-vs-operations	sicp	§2.4.3	in the cited section	2026-12-05
+style.types-vs-operations	cleancode	p. 97	on page	2026-12-05
+style.types-vs-operations	refactoring	p. 68	on page	2026-12-05
+style.where-state-lives	sicp	§3.1.3	in the cited section	2026-12-05
+style.where-state-lives	cleancode	p. 45	on page	2026-12-05
+style.where-state-lives	refactoring	p. 105	on page	2026-12-05
+style.data-or-objects	sicp	§2.1.1	in the cited section	2026-12-05
+style.data-or-objects	cleancode	p. 98	on page	2026-12-05
+style.data-or-objects	refactoring	p. 71	on page	2026-12-05
+style.layers	sicp	§2.2.4	in the cited section	2026-12-05
+style.layers	cleancode	p. 169	on page	2026-12-05
+style.layers	refactoring	p. 52	on page	2026-12-05
+style.function-size	sicp	§1.1.8	in the cited section	2026-12-05
+style.function-size	cleancode	p. 35	on page	2026-12-05
+style.function-size	refactoring	p. 64	on page	2026-12-05
+style.function-size	carmack	whole article	in the article	2026-12-05
+style.repetition-and-exits	sicp	§1.2.1	in the cited section	2026-12-05
+style.repetition-and-exits	cleancode	p. 49	on page	2026-12-05
+style.repetition-and-exits	refactoring	p. 192	on page	2026-12-05
+style.concurrency	sicp	§3.4.2	in the cited section	2026-12-05
+style.concurrency	go	whole article	in the article	2026-12-05
+style.concurrency	armstrong	whole article	in the article	2026-12-05
+style.inheritance-or-composition	refactoring	p. 287	on page	2026-12-05
+style.inheritance-or-composition	refactoring	p. 290	on page	2026-12-05
+style.inheritance-or-composition	go	whole article	in the article	2026-12-05
+style.fail-fast	pragprog	p. 121	on page	2026-12-05
+style.fail-fast	pragprog	p. 122	on page	2026-12-05
+style.fail-fast	armstrong	whole article	in the article	2026-12-05
+style.errors	wlaschin	whole article	in the article	2026-12-05
+style.errors	cleancode	p. 110	on page	2026-12-05
+style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-12-05
+style.parse-at-the-boundary	minsky	section "Make illegal states unrepresentable"	in the cited section	2026-12-05
+style.parse-at-the-boundary	refactoring	p. 216	on page	2026-12-05
+style.effects-at-the-edges	seemann	whole article	in the article	2026-12-05
+style.effects-at-the-edges	tarpit	p. 12	on page	2026-12-05
+style.effects-at-the-edges	cleancode	p. 155	on page	2026-12-05
+style.modularity-glue	hughes	p. 9	on page	2026-12-05
+style.modularity-glue	sicp	§2.2.3	in the cited section	2026-12-05
+style.modularity-glue	cleancode	p. 149	on page	2026-12-05
+style.static-or-dynamic-types	cardelli	whole article	in the article	2026-12-05
+style.static-or-dynamic-types	gao	whole article	in the article	2026-12-05
+style.static-or-dynamic-types	hickeyep	whole article	in the article	2026-12-05
+style.duplication-or-abstraction	metz	whole article	in the article	2026-12-05
+style.duplication-or-abstraction	tef	whole article	in the article	2026-12-05
+style.duplication-or-abstraction	cleancode	p. 48	on page	2026-12-05
+style.duplication-or-abstraction	carmack	whole article	in the article	2026-12-05
+style.simple-not-easy	hickey	whole article	in the article	2026-12-05
+style.simple-not-easy	cleancode	p. 172	on page	2026-12-05
+style.build-for-now	fowler	whole article	in the article	2026-12-05
+style.build-for-now	tef	whole article	in the article	2026-12-05
+style.build-for-now	cleancode	p. 149	on page	2026-12-05
+style.measure-first	pike	whole article	in the article	2026-12-05
+style.measure-first	pragprog	p. 182	on page	2026-12-05
+style.test-first	cleancode	p. 122	on page	2026-12-05
+style.test-first	cleancode	p. 123	on page	2026-12-05
+style.test-first	cleancode	p. 124	on page	2026-12-05
+style.mocks-or-real	goos	p. 69	on page	2026-12-05
+style.mocks-or-real	goos	p. 70	on page	2026-12-05
+style.mocks-or-real	fowlermocks	section "Coupling Tests to Implementations"	in the article	2026-12-05
+style.mocks-or-real	fowlermocks	section "So should I be a classicist or a mockist?"	in the article	2026-12-05
+style.mocks-or-real	welc	p. 14	on page	2026-12-05
+style.changing-untested-code	welc	p. 16	on page	2026-12-05
+style.changing-untested-code	welc	p. 186	on page	2026-12-05
+style.changing-untested-code	welc	p. 31	on page	2026-12-05
+style.changing-untested-code	welc	p. 13	on page	2026-12-05
+style.examples-or-properties	quickcheck	section "Monitoring test data"	in the article	2026-12-05
+style.examples-or-properties	quickcheck	section "Errors Found"	in the article	2026-12-05
+style.examples-or-properties	cleancode	p. 130	on page	2026-12-05
+style.examples-or-properties	cleancode	p. 131	on page	2026-12-05
+style.dependencies-in	cleancode	p. 157	on page	2026-12-05
+style.dependencies-in	goos	p. 54	on page	2026-12-05
+style.dependencies-in	welc	p. 120	on page	2026-12-05
+style.code-review	review	section "The Standard of Code Review"	in the cited section	2026-12-05
+style.code-review	review	section "Small CLs"	in the cited section	2026-12-05
+style.code-review	review	section "Speed of Code Reviews"	in the cited section	2026-12-05
+style.debugging	pragprog	p. 91	on page	2026-12-05
+style.debugging	pressman	p. 491	on page	2026-12-05
+style.debugging	pressman	p. 492	on page	2026-12-05
+style.pairing	coder	p. 164	on page	2026-12-05
+style.pairing	cockburn	whole article	in the article	2026-12-05
+style.pairing	peng	whole article	in the article	2026-12-05
+style.pairing	metr	whole article	in the article	2026-12-05
+style.pairing	metrupdate	whole article	in the article	2026-12-05
+style.rewrite-or-refactor	spolsky	whole article	in the article	2026-12-05
+style.rewrite-or-refactor	refactoring	p. 56	on page	2026-12-05
+style.rewrite-or-refactor	refactoring	p. 49	on page	2026-12-05

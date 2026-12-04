@@ -12,6 +12,7 @@ Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.
 - cockburn: Alistair Cockburn & Laurie Williams, "The Costs and Benefits of Pair Programming" (XP2000), saved from the Internet Archive because the original NCSU host no longer resolves.
 - peng: Sida Peng, Eirini Kalliamvakou, Peter Cihon & Mert Demirer, "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot" (arXiv 2302.06590, 2023).
 - metr, metrupdate: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025) and its update (24 February 2026), the same texts the company brain cites.
+- spolsky: Joel Spolsky, "Things You Should Never Do, Part I" (Joel on Software, 6 April 2000), https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/; refactoring: Fowler, *Refactoring* (1st ed., 1999), cited by PDF page (added R-135).
 
 Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
 
@@ -236,3 +237,28 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
   - "the treated group completed the task 55.8% faster" [peng]
   - "When developers are allowed to use AI tools, they take 19% longer to complete issues" [metr]
   - "we believe it is likely that developers are more sped up from AI tools now" [metrupdate]
+
+### style.rewrite-or-refactor
+- dial: throw it away and start again ↔ improve the working code in place
+- ask: When code feels like a mess, is it actually broken, or just hard to read, slow in one place, or ugly; which of those can be fixed piece by piece; and what knowledge (bug fixes, edge cases) would a rewrite, by hand or by an AI, throw away?
+- schools:
+  - Spolsky, "Things You Should Never Do, Part I" (2000): Netscape's decision to rewrite the code from scratch was "the single worst strategic mistake that any software company can make"; there was no version 5.0, about three years passed after 4.0, and its market share plummeted. Borland made the same mistake with dBase for Windows and Quattro Pro; Microsoft's Word rewrite (Pyramid) was shut down, and only the untouched old code base saved it.
+  - Spolsky: programmers think old code is a mess because it is harder to read code than to write it. The odd lines in an old function are bug fixes, each found after weeks of real use; throwing the code away throws away that knowledge and hands competitors two or three years. The three things wrong with "messy" code have piecemeal fixes: architecture (move code, refactor, change interfaces), inefficiency (optimise or rewrite the slow part only) and ugliness (fixable with an editor macro). Rewriting a function you wrote last week, or refactoring a class, is fine; throwing away the whole program is not.
+  - Fowler, Refactoring (pp. 49, 56): refactor all the time in little bursts, when you add a function and by the rule of three (the third time you do something similar), rather than in scheduled refactoring weeks. Do not refactor when you should rewrite: a clear sign is code that does not work and cannot be stabilised, because "code has to work mostly correctly before you refactor". A compromise is to split a large system into well-encapsulated components and decide refactor or rebuild one component at a time. Also avoid refactoring right before a deadline, but otherwise not having time is usually a sign you need to refactor.
+- tune:
+  - safer -> refactor in small steps with tests around the code first (refactoring p. 49; style.changing-untested-code).
+  - faster on a slow hot spot -> rewrite only that part (spolsky).
+  - with AI tools -> [inferred] regenerating a module is cheap to type but carries Spolsky's cost: the regenerated code has none of the old bug fixes; ask for the change as a series of refactorings of the existing code, with its tests kept passing.
+- choose when:
+  - if the code works but is hard to read -> refactor it; reading difficulty is the usual reason it looks like a mess (spolsky; refactoring p. 49).
+  - if the code does not work and cannot be stabilised -> a rewrite is justified (refactoring p. 56).
+  - if the system is large -> split it into encapsulated components and decide per component (refactoring p. 56).
+  - if it is code you wrote last week -> rewriting it with a better idea is fine (spolsky).
+- niche:
+  - Philippe Kahn bragged that Quattro Pro was written from scratch: "As if source code rusted" (spolsky).
+  - Spolsky's team re-architected Juno for several months by moving and cleaning code within the existing code base, without introducing new bugs (spolsky).
+  - Fowler credits Don Roberts with the rule of three and Ward Cunningham with the debt metaphor for unfinished refactoring (refactoring pp. 49, 56).
+- evidence:
+  - "It's harder to read code than to write it." [spolsky]
+  - "Remember, code has to work mostly correctly before you refactor." [refactoring p. 56]
+  - "The third time you do something similar, you refactor." [refactoring p. 49]

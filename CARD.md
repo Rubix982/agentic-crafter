@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 143 · Coding-styles brain, rewrite from scratch or refactor in place (R-135) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (29 cards) has changing
+   untested code (Feathers) and duplication, and the system-design brain
+   has replacing a legacy system (ddd.legacy-replacement), but no card on
+   the code-level choice between rewriting a module and refactoring it.
+2. **WHAT WE ARE DOING.** Write one card (style.rewrite-or-refactor) from Joel
+   Spolsky's "Things You Should Never Do, Part I" (2000, fetched) and
+   Fowler's Refactoring (1st ed., local) on when to refactor and when not
+   to; quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-rewrite.md).
+3. **WHY.** With AI tools, "regenerate the whole thing" is one prompt away;
+   it is not known which of Spolsky's and Fowler's points Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, lookup.py,
+   verified.tsv, SKILL.md); style_audit.py keys; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   when a rewrite is justified; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The coding brain says how to change
+   code safely but not when to stop changing it and start over.
+
+   **Result.** Recall 7 of 9 fully supported, 2 partly; the card centres on
+   when a rewrite is justified (code that does not work) and on fixing the
+   three kinds of "mess" piece by piece. 30 cards in the coding-styles
+   brain.
+
 ### Card 142 · Company brain, negotiating the first deals (R-134) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (31 cards) has first sales

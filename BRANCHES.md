@@ -97,6 +97,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: debugging | reproduce, strategies (brute force, backtracking, cause elimination), checks after the fix (1 card) | built (R-112) | The Pragmatic Programmer; Pressman & Maxim |
 | Coding: pairing | pair, review afterwards, or an AI assistant; measured costs and speed (1 card) | built (R-116) | The Clean Coder; Cockburn & Williams 2000; Peng et al. 2023; METR 2025–2026 |
 | Coding: formatting | formatter versus style arguments; style guide as authority; reformatting in its own change (1 card) | built (R-124) | Effective Go; Google review guide; Clean Code ch. 5 |
+| Coding: rewrite or refactor | when a rewrite is justified; refactor in bursts; per-component decisions (1 card) | built (R-135) | Spolsky 2000; Fowler, Refactoring |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |

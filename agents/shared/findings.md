@@ -2116,3 +2116,13 @@ One card appended to company-brain/cards/channels.md; 2 of 2 evidence quotes ver
 - BRANCHES: the "negotiating" part of the company selling row is now built; "managing managers" remains open.
 Confidence: high for what the book says.
 
+## [R-135] Finding: rewrite from scratch or refactor in place
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quotes verified (coding verified.tsv, 95 quotes). Recall frozen first (experiments/coding-recall/memory-rewrite.md; the essay was fetched before recall was written, to check the site serves it, but not read): 7 of 9 fully supported, 2 partly.
+- Partly: RW1 (Netscape, no 5.0, about three years, market share plummeted, yes; Internet Explorer is not named in the essay); RW7 (the rule of three and refactoring when adding function, yes; the bug-fix and code-review triggers are on pages not read).
+- Supported: "harder to read code than to write it"; old code's ugly lines are bug fixes; a rewrite throws away that knowledge and gives competitors two or three years; three kinds of "mess" with piecemeal fixes; Borland (dBase for Windows, Quattro Pro) and Microsoft's Pyramid; Fowler's "code has to work mostly correctly before you refactor", per-component refactor-or-rebuild, and not right before a deadline.
+- Coding description: "rewrite or refactor" added; Armstrong and Cardelli moved to the body only, to stay within 1,400 characters.
+Confidence: high.
+
