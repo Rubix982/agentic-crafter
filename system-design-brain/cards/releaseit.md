@@ -166,7 +166,7 @@ Read: Part I (ch. 2–6, Stability) in full; Part II ch. 7–8 in full and ch. 9
 - skip when: The server keeps nothing about a visitor between requests; the old process-per-request web model needed no session at all (p. 76).
 - story: A retailer's rebuilt site had 10,000 sessions five minutes after launch and 250,000 by 9:30 a.m., when it crashed. Search engines sent visitors to old URLs that each opened a session just to show a "not found" page, one search spider opened up to ten sessions a second, and nearly a dozen price scrapers did the same (p. 148, pp. 155–156).
 - source: Nygard, Release It!, ch. 7 "Case Study: Trampled by Your Own Customers", p. 155
-- evidence: "Sessions are the Achilles heel of every application server."
+- evidence: "With session replication enabled (it was), each session gets serialized and transmitted to a session backup server after each page request."
 
 ### releaseit.cap-every-list
 - phase: data

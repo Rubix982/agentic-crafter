@@ -1124,3 +1124,29 @@ reinstall; commit and push.
 - company-brain/SKILL.md: description 1,371 → 1,174 characters (book list cut from thirteen titles to four plus "and others"; topics and "Use when" asserted present); new body section "## Sources covered" listing all 21 books and the 2025–2026 evidence sources; skill reinstalled
 
 **Closed:** 2026-12-04
+
+### E-040 · Fix the one evidence quote the system-design audit could not find
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+audit.py has reported "not found: 1" for releaseit.per-visitor-server-state
+(Release It!, p. 155) since the card was written. Open the cited page with
+`lookup.py page releaseit 155`, find why the quote does not match, and
+either correct the citation or replace the quote with another sentence from
+the same passage that supports the card. Re-run the audit; it must report no
+"not found".
+
+**Blockers:** none
+
+**Artifacts:**
+
+- Cause: the quoted sentence is also set as a margin pull-quote, and the PDF text interleaves the pull-quote's lines with the body's ("It was the number of sessions Sessions are the Achilles that killed the site..."), so no contiguous match exists.
+- Fix: system-design-brain/cards/releaseit.md, evidence replaced with the next sentence of the same paragraph ("With session replication enabled (it was), each session gets serialized and transmitted to a session backup server after each page request."); audit now 413 on page, 2 runs onto next, 0 not found; verified.tsv updated; skill reinstalled.
+
+**Closed:** 2026-12-04
+
