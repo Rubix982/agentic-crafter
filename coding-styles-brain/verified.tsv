@@ -42,6 +42,9 @@ style.third-party-boundaries	cleancode	p. 120	on page	2026-12-05
 style.third-party-boundaries	cleancode	p. 118	on page	2026-12-05
 style.function-arguments	cleancode	p. 41	on page	2026-12-05
 style.function-arguments	cleancode	p. 45	on page	2026-12-05
+style.class-responsibility	cleancode	p. 136	on page	2026-12-05
+style.class-responsibility	cleanarch	p. 76	on page	2026-12-05
+style.class-responsibility	refactoring	p. 66	on page	2026-12-05
 style.errors	wlaschin	whole article	in the article	2026-12-05
 style.errors	cleancode	p. 110	on page	2026-12-05
 style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-12-05

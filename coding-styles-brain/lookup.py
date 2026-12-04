@@ -5,7 +5,7 @@
   lookup.py search TEXT...          top 10 cards for a coding decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
   lookup.py page sicp SECTION       SICP section text (e.g. 2.4.3), if the local copy exists
-  lookup.py page cleancode|refactoring|hughes|tarpit|goos|welc|pragprog|pressman|coder|sommerville PAGE   the cited page, if the PDF exists
+  lookup.py page cleancode|refactoring|hughes|tarpit|goos|welc|pragprog|pressman|coder|sommerville|cleanarch PAGE   the cited page, if the PDF exists
   lookup.py page king|minsky|wlaschin|seemann|hickey|metz|fowler|carmack|tef|quickcheck|fowlermocks|knuth|pike|go|armstrong|cardelli|gao|hickeyep|review [WORDS]   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv.
@@ -22,7 +22,8 @@ PDF = {"cleancode": (BOOKS_DIR / "Software Engineering/Clean Code - Robert C Mar
        "pragprog": (BOOKS_DIR / "Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25),
        "pressman": (BOOKS_DIR / "Software Engineering/Roger S. Pressman_ Bruce R. Maxin - Software Engineering_ A Practitioner’s Approach-McGraw-Hill Education (2014).pdf", 31),
        "coder": (BOOKS_DIR / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
-       "sommerville": (BOOKS_DIR / "Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17)}
+       "sommerville": (BOOKS_DIR / "Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17),
+       "cleanarch": (BOOKS_DIR / "Software Engineering/Clean Architecture - Robert C Martin.pdf", 0)}
 TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-effective-ml.txt",
         "wlaschin": SRC / "wlaschin-against-rop.txt", "seemann": SRC / "seemann-impureim.txt",
         "hickey": SRC / "hickey-simple-made-easy.txt", "metz": SRC / "metz-wrong-abstraction.txt", "fowler": SRC / "fowler-yagni.txt",

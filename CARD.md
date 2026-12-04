@@ -15,6 +15,35 @@
 
 ## Closed cards
 
+### Card 186 · Coding-styles brain, how much one class should do (R-176) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding brain (37 cards) covers function size and
+   arguments, inheritance or composition, and data or objects, but no card
+   asks how much one class or module should do; "single responsibility" and
+   "cohesion" appear nowhere in it.
+2. **WHAT WE ARE DOING.** Write one card (style.class-responsibility) from
+   Clean Code ch. 10 "Classes", Clean Architecture's chapter on the Single
+   Responsibility Principle, and Refactoring's smells Large Class, Divergent
+   Change and Shotgun Surgery; new PDF key cleanarch in the coding lookup and
+   audit; quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-classes.md).
+3. **WHY.** It is not known whether Claude states Martin's two definitions
+   of the principle and Fowler's opposing smells correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, lookup.py,
+   verified.tsv, SKILL.md body); style_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If Fowler's two smells pull in opposite
+   directions, the card's dial is bounded on both sides; if not, it follows
+   Clean Code's "small classes" alone.
+6. **CONSEQUENCE OF NOT DOING IT.** "Make this cleaner" requests about a
+   large class get function-level advice only.
+
+   **Result.** Fowler's Divergent Change and Shotgun Surgery pull in
+   opposite directions, so the card's dial is bounded on both sides, and the
+   books differ on what "one responsibility" means (one reason to change,
+   or one actor). Recall 7 of 7 checked items supported (Clean Code's
+   Open-Closed pages not read). 38 cards in the coding brain.
+
+
 ### Card 185 · System-design brain, the European Accessibility Act (R-175) · 2026-12-05
 
 1. **WHERE WE ARE.** webq.accessibility-baseline covers WCAG 2.2 AA but

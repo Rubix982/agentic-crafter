@@ -4850,3 +4850,32 @@ advice.
 
 **Closed:** 2026-12-05
 
+### R-176 · Coding-styles brain: how much one class should do
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 186). Freeze recall in
+experiments/coding-recall/memory-classes.md (frozen-classes.sha256) before
+reading. Read Clean Code ch. 10 "Classes" (key cleancode, offset 31),
+Clean Architecture ch. 7 "SRP" (new coding key cleanarch, path and offset as
+in the system-design lookup), and Refactoring ch. 3 smells "Large Class",
+"Divergent Change", "Shotgun Surgery" (key refactoring). Confirm
+`grep -c "^### style.class-responsibility"` is 0. Add the card to
+cards/core.md; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.class-responsibility appended; cleanarch noted in the file header); lookup.py and style_audit.py PDF key cleanarch (offset 0); verified.tsv (117 quotes); SKILL.md description (1,390 characters: "function and class size", GOOS moved to the body list) and body list; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-classes.md (frozen, frozen-classes.sha256): 7 of 7 checked items supported, 1 not checked
+- agents/shared/findings.md → [R-176]
+
+**Closed:** 2026-12-05
+

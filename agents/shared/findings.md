@@ -2530,3 +2530,13 @@ One card added to system-design-brain/cards/webq.md (webq.eu-accessibility-act);
 - Not in recall: the Act's definition of e-commerce services, which reaches any website or app where a consumer concludes a contract at a distance; Ireland's exclusion of some content published before 28 June 2025 (pre-recorded media, office files).
 Confidence: high for what Ireland's regulations and the Commission's page say; not legal advice.
 
+## [R-176] Finding: how much one class should do
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/core.md (style.class-responsibility); 3 of 3 evidence quotes verified (coding verified.tsv, 117 quotes). Sources: Clean Code ch. 10 (pp. 136–141), Clean Architecture ch. 7 (pdf pp. 73–78; new coding key cleanarch), Refactoring's Large Class, Divergent Change and Shotgun Surgery (pp. 65–66). Recall frozen first (experiments/coding-recall/memory-classes.md): 7 of 7 checked items supported, 1 not checked (Clean Code's Open-Closed and Dependency Inversion examples, on pages not read).
+- The card carries a real disagreement: Clean Code's SRP is "one reason to change" with "many small classes"; Clean Architecture says the name misleads and restates it as one actor; Refactoring bounds size from both sides (Divergent Change against Shotgun Surgery).
+- Clean Architecture's Employee example links to style.duplication-or-abstraction: a helper shared by two actors is how one team's change breaks another's numbers.
+- The coding description now says "function and class size"; GOOS moved from the description to the body list, where it was already named (1,390 characters).
+Confidence: high for what the books say.
+

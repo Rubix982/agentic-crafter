@@ -17,6 +17,7 @@ PDF["pragprog"] = (BOOKS / "Software Engineering/The Pragmatic Programmer - Andr
 PDF["pressman"] = (BOOKS / "Software Engineering/Roger S. Pressman_ Bruce R. Maxin - Software Engineering_ A Practitioner’s Approach-McGraw-Hill Education (2014).pdf", 31)
 PDF["coder"] = (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33)
 PDF["sommerville"] = (BOOKS / "Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17)
+PDF["cleanarch"] = (BOOKS / "Software Engineering/Clean Architecture - Robert C Martin.pdf", 0)
 TEXT = {k: FP / f for k, f in {"king": "king-parse-dont-validate.txt", "minsky": "minsky-effective-ml.txt",
                                "wlaschin": "wlaschin-against-rop.txt", "seemann": "seemann-impureim.txt"}.items()}
 SIMPLE = ROOT / "agents/researcher/findings/web-sources/simple"

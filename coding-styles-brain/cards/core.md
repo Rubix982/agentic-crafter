@@ -6,6 +6,7 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
 - refactoring: Martin Fowler, *Refactoring: Improving the Design of Existing Code*, 1st ed. (1999). Cited by printed page.
 - go: Effective Go, section "Concurrency", https://go.dev/doc/effective_go; armstrong: Joe Armstrong, "Making reliable distributed systems in the presence of software errors" (PhD thesis, Royal Institute of Technology, Stockholm, 2003), https://erlang.org/download/armstrong_thesis_2003.pdf. Cited as whole documents (added R-078, for style.concurrency).
 - pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999), from the user's library, cited by printed page (added R-090).
+- cleanarch: Robert C. Martin, *Clean Architecture* (2017), from the user's library, cited by PDF page, as in the system-design brain (added R-176).
 
 Each card: the decision, what each school says, how to tune the code in each direction, when each choice fits, the less-known points ("niche": not among the 36 claims Claude recalled unprompted in experiments/coding-recall/memory.md), and one checked quote per school.
 
@@ -283,3 +284,30 @@ Each card: the decision, what each school says, how to tune the code in each dir
 - evidence:
   - "Flag arguments are ugly." [cleancode p. 41]
   - "Functions should either do something or answer something, but not both." [cleancode p. 45]
+
+### style.class-responsibility
+- dial: few large multipurpose classes ↔ many small classes, each answering to one source of change
+- ask: How much should one class or module do: is its size judged by lines, by how many things it does, or by how many different groups of people ask for changes to it; and when it grows, is it split, or are the scattered pieces of one change gathered into it?
+- schools:
+  - Clean Code (pp. 136–139): "The first rule of classes is that they should be small. The second rule of classes is that they should be smaller than that." Size is counted in responsibilities, not lines: a SuperDashboard cut to five methods still has two (tracking version numbers, and managing Swing components). Naming is the first test: if no concise name fits, or it needs weasel words such as Processor, Manager or Super, the class does too much; you should be able to describe it in about 25 words without "if", "and", "or" or "but". The Single Responsibility Principle: a class or module should have one, and only one, reason to change; the version methods move into a Version class.
+  - Clean Code (pp. 139–141): many developers fear that many small classes hide the bigger picture, but a system of many small classes has no more moving parts than one of a few large classes, and "We want our systems to be composed of many small classes, not a few large ones." Cohesion: few instance variables, each method using one or more of them; when splitting functions turns locals into instance variables shared by only a few methods, another class is trying to get out: "When classes lose cohesion, split them!"
+  - Clean Architecture (pdf pp. 75–78): the SRP is the least well understood SOLID principle because its name suggests "do one thing", which is a rule for functions, not the SRP. Its final version is that a module should be responsible to one actor, an actor being a group of people who require a change. An Employee class with calculatePay (accounting, under the CFO), reportHours (HR, under the COO) and save (the DBAs, under the CTO) couples three actors: a shared regularHours function, changed for accounting, silently corrupts HR's reports. Frequent merges in a file that serves several actors are the second symptom.
+  - Refactoring (pp. 65–66): a Large Class shows as too many instance variables, and duplicated code is not far behind; use Extract Class or Extract Subclass. Divergent Change is one class changed in different ways for different reasons (these methods for every new database, those for every new financial instrument): split it with Extract Class. Shotgun Surgery is the opposite, one kind of change forcing many small edits in many classes: gather them with Move Method and Move Field, or Inline Class. The aim is a one-to-one link between common changes and classes.
+- tune:
+  - toward smaller classes -> name each class and describe it in about 25 words; split where the description needs "and", or where a group of methods uses its own subset of the variables (cleancode pp. 138, 140–141).
+  - toward fewer classes -> when one kind of change touches many small classes, fold them together with Move Method, Move Field or Inline Class (refactoring p. 66).
+  - with AI-generated code -> [inferred] generated changes tend to add methods to whichever class is already open; check each new method against who asks for changes to that class.
+- choose when:
+  - if a class is changed for different reasons, or at the request of different groups -> split it along those reasons or groups (refactoring p. 66; cleanarch pp. 76–78).
+  - if one kind of change keeps touching many classes -> bring the changing pieces together, even if one class grows (refactoring p. 66).
+  - if two parts of a class share a helper but answer to different groups -> separate the code each group depends on; the shared helper is how one team's change breaks another's reports (cleanarch pp. 77–78; style.duplication-or-abstraction).
+  - if a class name needs Manager, Processor or Super -> treat it as a sign of too many responsibilities (cleancode p. 138).
+- books differ: Clean Code states the principle as one reason to change and pairs it with "many small classes"; Clean Architecture says the name misleads and restates it as one actor, which can leave a class larger when a single group owns all of it; Refactoring bounds size from both sides, since splitting too far produces Shotgun Surgery.
+- niche:
+  - The SuperDashboard shown first exposes about 70 public methods, what some developers call a "God class" (cleancode p. 136).
+  - Clean Architecture's summary calls the SRP an "active corollary to Conway's law" (cleanarch p. 73).
+- evidence:
+  - "The first rule of classes is that they should be small." [cleancode p. 136]
+  - "A module should be responsible to one, and only one, actor." [cleanarch p. 76]
+  - "Divergent change is one class that suffers many kinds of changes, and shotgun surgery is one change that alters many classes." [refactoring p. 66]
+
