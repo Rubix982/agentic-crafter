@@ -1419,3 +1419,13 @@ Two cards in system-design-brain/cards/privacy.md; both evidence quotes found in
 - Not in recall, added: Art. 27 requires a non-EU controller covered by Art. 3(2) to designate an EU representative in writing, unless processing is occasional and low-risk; Art. 34(3)(a) exempts telling people when the data was unintelligible, such as by encryption.
 - Source note: EUR-Lex returned HTTP 202 with an empty body (a bot check) and was not worked around; the text is The National Archives' copy of the regulation as adopted.
 Confidence: high for what the text says; how regulators apply it is outside these cards.
+
+## [R-063] Finding: EU AI Act transparency duties (Article 50, as amended)
+
+_Date: 2026-12-04_
+
+One card in system-design-brain/cards/aiact.md; evidence quote found in the cited article section (verified.tsv, 375 rows). Recall frozen first (experiments/aiact-recall/memory.md): 7 of 9 supported, 2 partly, below the card's 90% line, so the card leads with the corrected dates.
+- Art. 50(1) disclosure, 50(2) machine-readable marking, 50(4) deep fakes and public-interest text, 50(5) at the first interaction and accessible; Art. 99(4)(g) up to €15 million or 3%, and for SMEs and start-ups whichever is lower (99(6)).
+- Corrections: the AI Omnibus was adopted (proposal 19 November 2025, political agreement 7 May 2026, in force 27 July 2026), not only proposed; Annex III high-risk rules now from 2 December 2027 and Annex I from 2 August 2028; new Art. 111(4) gave generators on the market before 2 August 2026 until 2 December 2026 to comply with 50(2); a new prohibited practice (AI "nudification") applies from 2 December 2026 per the Commission page.
+- Source note: EUR-Lex refused automated requests; the article text is the AI Act Explorer's reproduction, the timeline is the Commission's own page.
+Confidence: high for the text as reproduced; medium that the reproduction matches the Official Journal word for word.

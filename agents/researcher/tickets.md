@@ -1719,3 +1719,31 @@ BRANCHES.md, README; reinstall; commit and push.
 - agents/shared/findings.md → [R-062]
 
 **Closed:** 2026-12-04
+
+### R-063 · System-design brain: EU AI Act transparency duties
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 69). Fetch the European Commission's AI Act policy
+page and, since EUR-Lex refuses automated requests, the text of Articles 50,
+99 and 113 from a public reproduction (artificialintelligenceact.eu), into
+agents/researcher/findings/web-sources/aiact/, one folder per source, parsed
+with `python3 -I`. Check the Commission page for the status of any amending
+proposal. Write one card (cards/aiact.md); save sources with "## Article N"
+sections; WEB entries; URL rows; audit; update SKILL.md, BRANCHES.md,
+README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/aiact.md (aiact.tell-users-and-mark-outputs); sources/aiact-text.txt ("## Article N" sections) and aiact-ec.txt (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (375, "in the cited section"); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/aiact-recall/memory.md (frozen): 7 of 9 supported, 2 partly (the Omnibus was adopted, not only proposed; Annex I high-risk moved from 2027 to 2028)
+- agents/shared/findings.md → [R-063]
+
+**Closed:** 2026-12-04

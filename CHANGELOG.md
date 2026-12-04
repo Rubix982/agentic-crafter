@@ -119,3 +119,4 @@
 - [R-060] System-design brain: TLS (automated certificate renewal under shrinking lifetimes, HTTPS-only with HSTS); 371 cards — findings [R-060]
 - [R-061] System-design brain: cloud spend (budgets alert, they do not cap; spend caps, budget actions); rate limiting at the edge marked covered; 372 cards — findings [R-061]
 - [R-062] System-design brain: GDPR duties (72-hour breach notice; processors and one-month requests; EU representative); 374 cards — findings [R-062]
+- [R-063] System-design brain: EU AI Act transparency duties (Article 50 as amended by the AI Omnibus); 375 cards — findings [R-063]

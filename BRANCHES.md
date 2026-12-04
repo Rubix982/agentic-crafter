@@ -43,3 +43,4 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Cloud spend | budgets alert, they do not cap; spend caps and budget actions (1 card) | built (R-061) | Google Cloud Billing docs; AWS Cost Management docs (free) |
 | Rate limiting at the edge | covered by sdi.rate-limit-distributed, bl.quota-experience, sre.load-controls-interact, llm.unbounded-consumption, saas.noisy-neighbour | covered (R-061 check) | no new card |
 | Privacy law | GDPR breach clock; processors and data-subject requests (2 cards) | built (R-062) | GDPR text via legislation.gov.uk (free) |
+| AI regulation | EU AI Act transparency duties (1 card); high-risk duties not carded | built (R-063) | AI Act text via artificialintelligenceact.eu; European Commission page (free) |

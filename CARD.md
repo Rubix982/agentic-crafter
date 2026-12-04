@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 69 · System-design brain, EU AI Act transparency duties for AI products (R-063) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (374 cards) has many cards on building with
+   language models but none on the legal duty to tell users they are dealing
+   with an AI or to mark generated content.
+2. **WHAT WE ARE DOING.** Write one card from the AI Act's Article 50, its
+   application dates and penalties, and the European Commission's AI Act
+   pages (fetched after this card), quotes checked by audit.py. Recall frozen
+   first (experiments/aiact-recall/memory.md).
+3. **WHY.** Article 50 applies from August 2026 to chatbots and generators
+   offered in the EU, and later amendments were proposed; it is not known
+   which dates or duties Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/privacy.md or a new
+   cards/aiact.md, WEB, sources, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   product features (disclosure, marking); if lower, it corrects the duties.
+6. **CONSEQUENCE OF NOT DOING IT.** An AI product designed with the brain
+   ships to EU users without disclosure or output marking.
+
+   **Result.** Recall 7 of 9 supported, 2 partly (under 90%): the AI Omnibus
+   is law since 27 July 2026, high-risk dates moved to December 2027 and
+   August 2028, and generators already on the market had until 2 December
+   2026 to mark outputs (Art. 111(4)). One card; 375 in the brain.
+
 ### Card 68 · System-design brain, GDPR duties for a small product: breach clock, processors, requests (R-062) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (372 cards) has data minimisation and
