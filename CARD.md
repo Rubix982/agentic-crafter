@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 130 · Company brain, do things that don't scale: first users by hand (R-122) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (25 cards) has which segment comes
+   first (company.first-customers) and how to sell
+   (company.first-sales), and Sprint's concierge test, but nothing on
+   recruiting and serving the first users by hand once something exists.
+2. **WHAT WE ARE DOING.** Write one card (company.do-things-that-dont-scale)
+   from Paul Graham's "Do Things that Don't Scale" (2013), fetched after this
+   card, and The Lean Startup's concierge MVP (local), with the 2026
+   forward-deployed engineer report the brain already holds as the
+   present-day case; quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-16.md).
+3. **WHY.** A solo founder who can build fast tends to wait for users to
+   arrive; it is not known which of Graham's and Ries's specifics Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards, lookup.py, verified.tsv,
+   SKILL.md); company_audit.py keys; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   when manual work is the right call; if lower, it corrects the stories.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain tells a founder whom to sell
+   to but not to go and get the first users one at a time.
+
+   **Result.** Recall 8 of 9 fully supported, 1 partly (just under 90%);
+   the card keeps to the essay and the book, centred on when manual work is
+   the right call. 26 cards in the company brain.
+
 ### Card 129 · System-design brain, sign-in with Google, GitHub and others: OAuth done safely (RFC 9700) (R-121) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (412 cards) covers passwords, sessions,

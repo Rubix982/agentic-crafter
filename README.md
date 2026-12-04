@@ -94,6 +94,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company one-on-ones 1 | Lopp, Managing Humans, ch. 6; Gallup (April 2025) |
 | company is it working 1 | The Lean Startup (measurement); Andreessen (2007); Vohra, First Round Review (Superhuman); RevenueCat (August 2026) |
 | company foundations 1 | Zero to One, "Foundations"; IRS Form 15620 (Rev. April 2025); 26 U.S.C. § 83 |
+| company don't scale 1 | Graham, "Do Things that Don't Scale" (2013); The Lean Startup (concierge MVP); TechCrunch on forward-deployed engineers (2026) |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |

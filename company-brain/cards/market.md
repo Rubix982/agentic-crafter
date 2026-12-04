@@ -8,6 +8,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - harvey-2026-09: Harvey, "Harvey Raises $550M at a $15.5B Valuation" (9 September 2026), https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence.
   - businesscloud-lovable: BusinessCloud, "Lovable: The $13bn power of word of mouth" (opinion, 2026), https://businesscloud.co.uk/opinion/lovable-the-13bn-power-of-word-of-mouth/.
   - gtm-polsia, wiki-lovable: as in core.md.
+- Added R-122, fetched 2026-12-04: pg-dont-scale-2013: Paul Graham, "Do Things that Don't Scale" (July 2013), https://paulgraham.com/ds.html; tc-fde-2026: as in money-and-people.md.
 
 The warning in core.md applies to every case here: funding is a bet by investors, not evidence that the approach works.
 
@@ -55,3 +56,30 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "poor sales rather than bad product is the most common cause of failure" [zero p. 107]
   - "The growth of Lovable hinged on word of mouth." [businesscloud-lovable]
   - "Why distribution isn’t an afterthought anymore" [gtm-polsia]
+
+### company.do-things-that-dont-scale
+- dial: build the scalable system and wait ↔ get and serve the first users by hand
+- ask: Who will go and get the first users one at a time, set them up in person, make them unusually happy, and do by hand the parts the software does not do yet; and at what point does the manual work become the bottleneck that tells you what to automate?
+- schools:
+  - Graham, "Do Things that Don't Scale" (2013): the most common unscalable thing founders must do is recruit users manually; nearly all startups have to, and you cannot wait for users to come. Stripe's "Collison installation": when someone agreed to try it, the founders said "Right then, give me your laptop" and set them up on the spot. Airbnb went door to door in New York recruiting hosts and helping existing ones improve their listings.
+  - Graham: almost all startups are fragile at first; Airbnb's early survival came down to about 30 days of going out and engaging with users in person. Founders underestimate compound growth: measure weekly growth, and 100 users growing 10% a week becomes large. Make the first users insanely happy: Wufoo sent each new user a hand-written thank-you note for as long as it could.
+  - Graham: for business software, pick a single user and act as their consultant, tweaking until you fit their needs; or be the software, doing by hand what you will automate later (Stripe's "instant" merchant accounts were set up manually behind the scenes), then automate the bottlenecks. Start in a deliberately narrow market (Facebook began as Harvard-only). Hardware founders can "pull a Meraki": Pebble assembled its first several hundred watches. A big launch or a big partner is no substitute for the effort.
+  - The Lean Startup (pdf pp. 101–104): the concierge MVP. Food on the Table's CEO and head of product served one customer in person each week, choosing recipes and building her shopping list by hand, and collected a $9.95 check; they added customers one at a time and automated only when they were too busy to take more. The personal service is a learning activity to test the growth model, not the product.
+- 2025–2026 evidence:
+  - TechCrunch (30 July 2026), reporting a Christian & Timbers study: forward-deployed engineers, who work inside client organisations to build and deploy software or AI models, a role Palantir invented, number roughly 17,000 in the US, and demand for them is projected to surge by 2,100% by the end of 2026 (tc-fde-2026).
+- then vs now: [inferred] Graham's manual work was partly forced by slow building; now the product can be built in days, so the unscalable part moves almost entirely to recruiting, onboarding and understanding users, and AI companies selling to enterprises have made it a job title (the forward-deployed engineer). A solo founder who can build fast is the person most tempted to skip it.
+- choose when:
+  - if the product is built and users are not arriving -> go and get them one by one, and set them up yourself in the first conversation (pg-dont-scale-2013).
+  - if it is business software -> build for a single user as if you were their consultant until it fits, then look for others like them (pg-dont-scale-2013).
+  - if a part of the product would take weeks to automate -> do it by hand for the first customers and automate only the bottleneck once you are too busy to take more (pg-dont-scale-2013; lean p. 103).
+  - if the numbers look too small to matter -> track weekly growth rate rather than totals; 10% a week compounds (pg-dont-scale-2013; company.is-it-working for cohorts).
+  - if the plan is a launch or a partnership -> treat it as suspect unless the founders also do the laborious recruiting (pg-dont-scale-2013).
+- niche:
+  - Graham: Viaweb's founders built online stores for merchants who would not build them, and learned how the software felt to use (pg-dont-scale-2013).
+  - Ries: a concierge MVP often disproves the growth model even when it is profitable, which is how companies avoid settling for a small business when a pivot would grow (lean p. 104).
+  - Pebble's founder said one thing he learned from assembling watches was "how valuable it was to source good screws" (pg-dont-scale-2013).
+- caution: Graham's examples are Y Combinator companies he funded and describes himself; Food on the Table is told by Ries; the forward-deployed engineer figures come from a search firm's study reported by TechCrunch, not from audited data.
+- evidence:
+  - "The most common unscalable thing founders have to do at the start is to recruit users manually." [pg-dont-scale-2013]
+  - "Each week they would hand her—in person—a prepared packet containing a shopping list and relevant recipes" [lean p. 103]
+  - "projects demand for these specialists to surge by 2,100% by the end of the year" [tc-fde-2026]

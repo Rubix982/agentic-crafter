@@ -1983,3 +1983,13 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - RFC 9700 (BCP 240, January 2025): exact redirect URI matching (2.1, 4.1); PKCE MUST for public clients, RECOMMENDED for confidential ones, S256, unique per transaction (2.1.1); no implicit grant (2.1.2); CSRF by PKCE, nonce or one-time state (2.1); mix-up defence via iss (2.1); password grant MUST NOT be used (2.4); least privilege and audience restriction (2.3); refresh tokens for public clients sender-constrained or rotated (2.2.2); Referer leakage countermeasures (4.2.4). Story: the wildcard redirect pattern that also matched an attacker's domain (4.1.1).
 Confidence: high.
 
+## [R-122] Finding: do things that don't scale (first users by hand)
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/market.md; 3 of 3 evidence quotes verified (company verified.tsv, 108 quotes). Recall frozen first (experiments/company-recall/memory-16.md): 8 of 9 fully supported, 1 partly (DS3: Airbnb helped hosts improve their listings, but the essay does not mention taking photos); just under 90%, so the card keeps to the text.
+- Graham (July 2013): recruit users manually; the Collison installation; Airbnb door to door and about 30 days of in-person work deciding survival; fragility and weekly compound growth; insanely great attention (Wufoo's hand-written notes); consult for a single user; be the software (Stripe's manual merchant accounts); narrow market (Facebook at Harvard); pull a Meraki (Pebble's first several hundred watches); big launches and partners are suspect.
+- The Lean Startup (pdf pp. 101–104): Food on the Table's concierge MVP, one customer, weekly in-person packets, $9.95 checks, automation only when too busy; the concierge MVP as a test of the growth model.
+- 2026: TechCrunch (30 July 2026), Christian & Timbers study: about 17,000 US forward-deployed engineers, demand projected to rise 2,100% by end of 2026 (the third card citing this article).
+Confidence: high for the quotes; the cases are founders' and investors' own accounts, stated on the card.
+

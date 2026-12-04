@@ -3342,3 +3342,32 @@ with &&.
 
 **Closed:** 2026-12-04
 
+### R-122 · Company brain: do things that don't scale (first users by hand)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 130). Freeze recall in
+experiments/company-recall/memory-16.md (sha256 appended to frozen.sha256)
+before reading. Fetch Paul Graham, "Do Things that Don't Scale" (July 2013,
+paulgraham.com/ds.html) with plain curl; read The Lean Startup's concierge
+MVP pages (key lean); reuse tc-fde-2026. Save the essay in
+web-sources/company/batch9 and company-brain/sources (gitignored); keys in
+lookup.py and company_audit.py. Append company.do-things-that-dont-scale;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/market.md (company.do-things-that-dont-scale appended; sources in the file header); lookup.py and company_audit.py TEXT key pg-dont-scale-2013; texts in web-sources/company/batch9 and company-brain/sources (gitignored); verified.tsv (108 quotes); SKILL.md description (asserted, within 1,400) and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-16.md (frozen, frozen.sha256): 8 of 9 fully supported, 1 partly
+- agents/shared/findings.md → [R-122]
+
+**Closed:** 2026-12-04
+
