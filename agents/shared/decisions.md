@@ -277,3 +277,12 @@ _Date: 2026-12-04_
 **Rationale:** The skill listing shows about 1,535 characters. The system-design description had grown to 5,843 characters through per-batch source additions, putting its trigger clause at character 5,174, and the company one had it at 1,693; a model choosing whether to open a brain never saw either.
 **Alternatives rejected:** Keeping per-source text in the description (invisible past the cut); dropping the source line entirely (loses the cue that sources are checked).
 **Revisit if:** The listing's visible length changes, or a test shows topic words in the description do not affect whether a brain is opened.
+
+## [E-039] Decision: the company description names four books, the body lists all
+
+_Date: 2026-12-04_
+
+**Decision:** company-brain's description keeps four book titles plus "and others"; a "## Sources covered" section in the body lists every book and evidence source.
+**Rationale:** At 1,371 of 1,400 characters, three commits in one evening were stopped by the E-037 length check, each needing unrelated phrases cut. Topics, not titles, are what the listing needs to route requests.
+**Alternatives rejected:** grouping topics into broader phrases (loses the specific triggers); raising the 1,400 limit (the listing shows about 1,535).
+**Revisit if:** requests that name a specific book stop reaching the company brain.

@@ -17,6 +17,25 @@
 
 ## Closed cards
 
+### Card 104 · Make room in the company brain's description (E-039) · 2026-12-04
+
+1. **WHERE WE ARE.** The company description is at 1,371 of 1,400
+   characters; three of tonight's commits were stopped by the length check.
+2. **WHAT WE ARE DOING.** Replace the description's list of thirteen book
+   titles with four plus "and others", and add a full list of books and
+   evidence sources to the body of company-brain/SKILL.md.
+3. **WHY.** It is not known whether the description can keep every topic and
+   its trigger clause with room for future cards once the book list is short.
+4. **WHAT IS AFFECTED.** company-brain/SKILL.md; installed copy.
+5. **CONCLUSION IF WE DO IT.** If the description drops below about 1,250
+   characters with every topic and the "Use when" clause intact, the change
+   stays; if not, topics must be grouped instead.
+6. **CONSEQUENCE OF NOT DOING IT.** Every new company card needs ad hoc
+   trimming of unrelated phrases.
+
+   **Result.** First branch: 1,174 characters with every topic and the
+   trigger clause kept; the full source list is in the body.
+
 ### Card 103 · Company brain, interviewing engineers when candidates have AI (R-096) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (22 cards) covers who to hire first

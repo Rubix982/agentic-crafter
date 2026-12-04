@@ -1101,3 +1101,26 @@ Time-box: one sitting.
 - agents/shared/findings.md → [E-038]; threads.md T-018 answered, T-024 opened
 
 **Closed:** 2026-12-04
+
+### E-039 · Make room in the company brain's description
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 104). In company-brain/SKILL.md, shorten the
+description's book list to four titles plus "and others"; add a "## Sources
+covered" section to the body listing every book and evidence source the
+cards cite; assert that every topic phrase and the "Use when" clause remain;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/SKILL.md: description 1,371 → 1,174 characters (book list cut from thirteen titles to four plus "and others"; topics and "Use when" asserted present); new body section "## Sources covered" listing all 21 books and the 2025–2026 evidence sources; skill reinstalled
+
+**Closed:** 2026-12-04

@@ -155,3 +155,4 @@
 - [R-094] System-design brain: turning text into index terms (Introduction to Information Retrieval ch. 2); 394 cards — findings [R-094]
 - [R-095] System-design brain: AI agents optimise the measure, not the intent (AIMA; METR 2025); 395 cards — findings [R-095]
 - [R-096] Company brain: interviewing engineers when candidates have AI (Cracking the Coding Interview; Pichai 2025); 23 cards — findings [R-096]
+- [E-039] Company brain description: four book titles plus "and others"; full sources moved to the body (1,371 → 1,174 characters) — decisions [E-039]
