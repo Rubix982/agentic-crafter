@@ -21,5 +21,5 @@ Tool: `python3 <this skill's folder>/lookup.py`
 
 ## Limits
 
-- Three brains as of 2026-12-05: system design (429 cards), coding styles (38), company (52); `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
+- Three brains as of 2026-12-05: system design (430 cards), coding styles (38), company (52); `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
 - Search is word-based; it does not know synonyms or word forms (thread T-018).

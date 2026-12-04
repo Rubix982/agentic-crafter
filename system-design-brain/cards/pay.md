@@ -12,6 +12,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc webhooks-standard: Standard Webhooks specification (standard-webhooks/standard-webhooks on GitHub, spec/standard-webhooks.md); doc webhooks-owasp-ssrf: OWASP Server-Side Request Forgery Prevention Cheat Sheet; both fetched 2026-12-04 as markdown, cited by "## " section (added R-076)
 - Added R-171, fetched 2026-12-05, cited as whole documents: doc sub-rosca: 15 U.S.C. 8403 (Restore Online Shoppers' Confidence Act), Cornell LII; doc sub-ca8-negopt: Custom Communications, Inc. v. FTC, No. 24-3137 (8th Cir., filed 8 July 2025), from the court's ECF host (its media host's TLS certificate did not match and was not bypassed); doc sub-ftc-recodify-2026: FTC final rule restoring the pre-2024 Negative Option Rule text, 91 FR (12 February 2026), FR Doc. 2026-02866, from govinfo.gov; doc sub-ftc-anprm-2026: FTC advance notice of proposed rulemaking on the Negative Option Rule (13 March 2026), FR Doc. 2026-04952, from govinfo.gov; doc sub-bgb-312k: Bürgerliches Gesetzbuch § 312k (German original, gesetze-im-internet.de; the official English translation predates the section). California's Automatic Renewal Law (leginfo.legislature.ca.gov) refused a plain fetch (403) and is not used.
 - Added R-173, fetched 2026-12-05, cited as whole documents: doc vat-oss-register and vat-oss-declare: European Commission, VAT One Stop Shop portal, "Register" and "Declare and pay" pages, https://vat-one-stop-shop.ec.europa.eu/; doc vat-hmrc-digital: HMRC, "The VAT rules if you supply digital services to private consumers" (gov.uk; last updated 28 March 2022).
+- Added R-187, fetched 2026-12-05, cited as whole documents: doc mail-canspam: 15 U.S.C. 7704 (CAN-SPAM Act requirements), Cornell LII; doc mail-cfr316: 16 CFR 316.3 ("Primary purpose"), Cornell LII; doc mail-pecr22: UK Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 22, legislation.gov.uk. The FTC's CAN-SPAM compliance guide refused a plain fetch (403) and is not used.
 
 General idempotency and retries are in the ddia.* and aip.* cards; secrets in websec.secrets-out-of-code.
 
@@ -62,6 +63,22 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - story: Gmail's announced enforcement: from February 2024, senders above 5,000 messages a day that do not meet the requirements may see their delivery affected ("Requirements for sending 5,000 or more messages per day").
 - source: Google Workspace Admin Help, "Email sender guidelines", section "Requirements for sending 5,000 or more messages per day" [doc google-senders]
 - evidence: "Keep spam rates reported in Postmaster Tools below 0.3%."
+
+### mail.marketing-consent
+- phase: integrations
+- ask: Before the product sends marketing email (launch news, offers, newsletters), does it have the consent the recipients' country requires, does every message identify itself, carry an opt-out and the sender's postal address, and is each opt-out honoured within the deadline?
+- drives: Consent capture at sign-up (a separate, unticked choice where consent is required); a suppression list checked before every send; footers with an opt-out link and a postal address; separating receipts and account notices from marketing.
+- branches:
+  - if recipients are individuals in the UK -> do not send marketing email unless they have previously consented, except under the soft opt-in: you got their address while selling, or negotiating to sell, them a product or service; you market only your own similar products and services; and you offered a simple, free way to refuse when collecting the address and in every message since (mail-pecr22).
+  - if recipients are in the US -> CAN-SPAM does not require prior consent, but every commercial message must identify itself as an advertisement (unless the recipient gave prior affirmative consent), say how to opt out, and include a valid physical postal address (mail-canspam, 7704(a)(5)).
+  - if someone opts out in the US -> the opt-out address or mechanism must keep working for at least 30 days after the message is sent, and no commercial email covered by the request may be sent more than 10 business days after receiving it (mail-canspam, 7704(a)(3)–(4)).
+  - if a message mixes a receipt or account notice with promotion -> under the FTC's rule it counts as commercial if a reader of the subject line would likely conclude it advertises, among other tests; headers must not be materially false or misleading even in purely transactional messages (mail-cfr316; mail-canspam, 7704(a)(1)).
+  - if you send through an email service or agency -> [inferred] the duties stay with you; check that its suppression list, footers and consent records meet the rules above.
+  - for deliverability (authentication, Gmail's one-click unsubscribe) -> see mail.sender-requirements.
+- skip when: [inferred] The product sends only receipts, password resets and account notices, with no promotional content.
+- story: The UK rule's soft opt-in is narrow: the address must have come from a sale or negotiation for a sale, and the marketing must be for your own similar products, so a sign-up list for a free waitlist does not clearly qualify (mail-pecr22). [inferred: the waitlist example]
+- source: 15 U.S.C. 7704 (CAN-SPAM Act), Cornell LII [doc mail-canspam]
+- evidence: "remains capable of receiving such messages or communications for no less than 30 days after the transmission of the original message"
 
 ### pay.card-data-scope
 - phase: security

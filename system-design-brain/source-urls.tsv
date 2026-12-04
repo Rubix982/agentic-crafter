@@ -202,3 +202,6 @@ pd-gemini	https://ai.google.dev/gemini-api/terms (redirects to https://aistudio.
 pd-openai	https://platform.openai.com/docs/guides/your-data (redirects to https://developers.openai.com/api/docs/guides/your-data)
 pd-anthropic	https://privacy.anthropic.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (redirects to privacy.claude.com)
 pd-anthropic-terms	https://www.anthropic.com/legal/commercial-terms
+mail-canspam	https://www.law.cornell.edu/uscode/text/15/7704
+mail-cfr316	https://www.law.cornell.edu/cfr/text/16/316.3
+mail-pecr22	https://www.legislation.gov.uk/uksi/2003/2426/regulation/22

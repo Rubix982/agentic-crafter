@@ -15,6 +15,36 @@
 
 ## Closed cards
 
+### Card 197 · System-design brain, consent and opt-out for marketing email (R-187) · 2026-12-05
+
+1. **WHERE WE ARE.** mail.sender-requirements covers deliverability
+   (SPF, DKIM, DMARC, Google's one-click unsubscribe) but no card says what
+   the law requires before and after sending marketing email; "CAN-SPAM"
+   and "soft opt-in" appear nowhere.
+2. **WHAT WE ARE DOING.** Write one card (mail.marketing-consent) in
+   system-design-brain/cards/pay.md from the FTC's CAN-SPAM compliance guide
+   and the UK's PECR regulation 22 (legislation.gov.uk), fetched with plain
+   curl; evidence checked by audit.py. Recall frozen first
+   (experiments/payments-recall/memory-4.md).
+3. **WHY.** It is not known whether Claude states the opt-out deadlines,
+   the transactional exemption and the soft opt-in conditions correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If US law allows sending until people opt
+   out while UK law needs prior consent (with a soft opt-in for existing
+   customers), the card's first branch is where recipients are; if not, it
+   follows the texts.
+6. **CONSEQUENCE OF NOT DOING IT.** A product mails its whole user list
+   about a launch, legally in one country and not in another.
+
+   **Result.** US law is opt-out (identify, opt-out link, postal address,
+   honour within 10 business days) and UK law needs prior consent for
+   individuals, with a narrow soft opt-in; the card's first branches split
+   on where recipients are. The FTC's guide refused a plain fetch; the
+   statute and rule texts were used. Recall 4 fully supported, 1 partly, 1
+   not checkable. 430 cards.
+
+
 ### Card 196 · System-design brain, what a model provider does with your data (R-186) · 2026-12-05
 
 1. **WHERE WE ARE.** The llm and privacy cards cover processors in general

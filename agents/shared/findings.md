@@ -2623,3 +2623,11 @@ One card added to system-design-brain/cards/llm.md (llm.provider-data-use); evid
 - Not in recall: Google applies the paid-service data terms to all its services for people in the EEA, Switzerland and the UK; Anthropic's exception for features with longer retention under the customer's control, such as the Files API.
 Confidence: high for what the pages say on the fetch date; all three are versioned and change.
 
+## [R-187] Finding: consent and opt-out for marketing email
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/pay.md (mail.marketing-consent); evidence from 15 U.S.C. 7704, found in the saved copy (430 rows). The FTC's CAN-SPAM compliance guide refused a plain fetch (403, not worked around); the statute (Cornell LII), the FTC's primary-purpose rule (16 CFR 316.3, Cornell LII) and UK PECR regulation 22 (legislation.gov.uk) were used. Recall frozen first (experiments/payments-recall/memory-4.md): 4 fully supported (opt-out regime; the identifier, opt-out and postal-address requirements, 10 business days and 30 days; the primary-purpose test and header rule for transactional mail; PECR's consent rule and soft opt-in), 1 partly (PECR applies to "individual subscribers"; the treatment of sole traders was not checked), 1 not checkable (the per-email penalty amount).
+- The card's story uses a free waitlist as an example of an address that does not clearly come from a sale or negotiation for a sale; that application is marked [inferred].
+Confidence: high for what the texts say; not legal advice, and EU member states' rules are not covered.
+

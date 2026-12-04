@@ -269,6 +269,7 @@ microservices.patches-welcome	microservices	p. 169	on page	2026-12-05
 pay.webhook-events	stripe-webhooks	section "Handle duplicate events"	in the saved copy	2026-12-05
 pay.idempotency-keys	stripe-idempotency	whole document	in the saved copy	2026-12-05
 mail.sender-requirements	google-senders	section "Requirements for sending 5,000 or more messages per day"	in the saved copy	2026-12-05
+mail.marketing-consent	mail-canspam	whole document	in the saved copy	2026-12-05
 pay.card-data-scope	pay-stripe-pci-guide	whole document	in the saved copy	2026-12-05
 pay.sending-webhooks	webhooks-standard	section "Specification"	in the cited section	2026-12-05
 pay.money-amounts	money-stripe-currencies	whole document	in the saved copy	2026-12-05

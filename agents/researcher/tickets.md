@@ -5149,3 +5149,33 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-187 · System-design brain: consent and opt-out for marketing email
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 197). Freeze recall in
+experiments/payments-recall/memory-4.md (hash appended to frozen.sha256)
+before reading. Fetch with plain curl: FTC, "CAN-SPAM Act: A Compliance
+Guide for Business"; UK Privacy and Electronic Communications (EC
+Directive) Regulations 2003, regulation 22, on legislation.gov.uk. Do not
+work around refusals. Register WEB keys in lookup.py and source-urls.tsv.
+Confirm `grep -c "^### mail.marketing-consent"` is 0. Add the card after
+mail.sender-requirements in cards/pay.md; audit; BRANCHES.md; README;
+SKILL.md count; reinstall; commit and push, chained with &&. Not legal
+advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (mail.marketing-consent, after mail.sender-requirements; sources noted in the file header); lookup.py WEB keys mail-canspam, mail-cfr316, mail-pecr22; source-urls.tsv; verified.tsv (430 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/payments-recall/memory-4.md (hash appended to frozen.sha256): 4 fully supported, 1 partly, 1 not checkable
+- agents/shared/findings.md → [R-187]
+
+**Closed:** 2026-12-05
+

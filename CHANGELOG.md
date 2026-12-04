@@ -255,3 +255,4 @@
 - [R-185] Company brain: the engines of growth, with Ries's numbers and pages, on the distribution card — findings [R-185]
 - [R-186] System-design brain: what a model provider does with your data (Gemini, OpenAI, Anthropic terms); 429 cards — findings [R-186]
 - [E-045] Crafter: card counts brought up to date — ticket E-045
+- [R-187] System-design brain: consent and opt-out for marketing email (CAN-SPAM; 16 CFR 316.3; UK PECR reg. 22); 430 cards — findings [R-187]
