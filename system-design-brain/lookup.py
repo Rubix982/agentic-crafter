@@ -122,6 +122,8 @@ WEB = {
     "flags-wiki-knight": ("flags-wiki-knight.txt", None),  # Wikipedia, Knight Capital Group (2012 trading loss; cites the SEC order)
     "appstore-apple-guidelines": ("appstore-apple-guidelines.txt", None),  # Apple, App Store Review Guidelines (last updated 16 Oct 2026) (R-070)
     "appstore-gplay-deletion": ("appstore-gplay-deletion.txt", None),  # Google Play Console Help, app account deletion requirements
+    "migrate-sato": ("migrate-sato.txt", None),  # Danilo Sato, Parallel Change, martinfowler.com bliki 2014 (R-072)
+    "migrate-stripe": ("migrate-stripe.txt", None),  # Stripe engineering blog, Online migrations at scale (Jacqueline Xu, 2017)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

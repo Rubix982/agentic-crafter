@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 78 · System-design brain, changing a schema in steps: expand, migrate, contract (R-072) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (379 cards) covers table locks during schema
+   changes (hpm.blocking-schema-changes) and old and new code running at once
+   (ddia.compatibility-both-ways), but not the sequence of deploys that moves
+   data from one shape to another with no downtime.
+2. **WHAT WE ARE DOING.** Write one card from Danilo Sato's "Parallel
+   Change" (martinfowler.com bliki) and Stripe's "Online migrations at scale"
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/migrate-recall/memory.md).
+3. **WHY.** AI tools write a migration that renames a column and the code
+   that uses it in one change, which breaks every server still running the
+   old code; it is not known which steps of the known patterns Claude omits.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the deploy sequence; if lower, it corrects the steps.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain warns about locks and version
+   skew but never gives the order of operations that avoids both.
+
+   **Result.** Recall 7 of 7; the card centres on the deploy sequence, plus
+   two steps recall did not list (compare reads before switching was listed;
+   failing loudly on leftover use of the old shape was not). 380 cards.
+
 ### Card 77 · Make each brain's "Use when" visible in the skill listing (R-071) · 2026-12-04
 
 1. **WHERE WE ARE.** The skill listing shows about 1,535 characters of each

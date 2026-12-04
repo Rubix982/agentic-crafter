@@ -4,6 +4,10 @@ Sources, from the user's library, cited by printed page:
 - hpm: Baron Schwartz, Peter Zaitsev & Vadim Tkachenko, *High Performance MySQL*, 3rd ed. (2012). Written for MySQL 5.5 and InnoDB; later versions changed some details (noted where it matters, marked [inferred]).
 - sqlc: Anthony Molinaro & Robert de Graaf, *SQL Cookbook*, 2nd ed. (2020).
 
+Web sources, fetched 2026-12-04, cited as whole documents (added R-072):
+- doc migrate-sato: Danilo Sato, "Parallel Change", martinfowler.com bliki (13 May 2014).
+- doc migrate-stripe: Jacqueline Xu, "Online migrations at scale", Stripe engineering blog (2 February 2017).
+
 Index design in general is in ddia.index-design; restoring after data loss in bsrs.restore-from-loss; API pagination tokens in the aip cards.
 
 ### hpm.measure-response-time
@@ -90,3 +94,19 @@ Index design in general is in ddia.index-design; restoring after data loss in bs
 - story: The book's demonstration: `where deptno not in (10, 50, null)` returns no rows at all, worked through truth table by truth table (sqlc pp. 38–39).
 - source: Molinaro & de Graaf, SQL Cookbook, ch. 3 "Working with Multiple Tables", p. 36 (worked example pp. 38–39)
 - evidence: "Be mindful of NULLs when using NOT IN."
+
+### migrate.expand-contract
+- phase: operate
+- ask: When the shape of stored data has to change (a column renamed, a field moved to its own table, a type changed), in what order will the schema, the code that writes, the code that reads and the old data change, so that every version of the code running during the deploy still works?
+- drives: Splitting one change into several deploys; writing to old and new places at once for a period; a backfill job for existing rows; comparing old and new reads before switching; a guard that makes leftover use of the old shape fail loudly; when the old column or table is finally dropped.
+- branches:
+  - if a change would break the code that uses the data -> split it into three phases: expand (add the new shape beside the old), migrate (move every user of the data to the new shape), contract (remove the old shape once nothing uses it) (migrate-sato).
+  - if the migrate phase means moving data -> follow the four steps Stripe used: write to both old and new stores and backfill existing records; switch all reads to the new store; switch all writes to only the new store; then remove the old data (migrate-stripe).
+  - if there are many existing rows -> backfill offline or in batches, not in one transaction; at one second per object, 100 million objects would take over three years sequentially (migrate-stripe).
+  - before switching reads -> run old and new reads side by side and compare, alerting on differences; Stripe used GitHub's Scientist library for this (migrate-stripe).
+  - before removing the old shape -> make any remaining use of it raise an error, so forgotten callers show up before the data is gone (migrate-stripe).
+  - if a model writes the migration -> [inferred] reject a single change that renames a column and updates its users together; servers still running the old code will break mid-deploy (see ddia.compatibility-both-ways and hpm.blocking-schema-changes).
+- skip when: [inferred] Nothing is in production yet, or a short maintenance window is acceptable to the users.
+- story: Stripe moved hundreds of millions of subscription objects out of its customer records into a table of their own while the service stayed online, in four stages, finishing by removing the code that wrote to the old store (migrate-stripe).
+- source: Sato, "Parallel Change", martinfowler.com bliki (2014) [doc migrate-sato]
+- evidence: "breaking the change into three distinct phases: expand, migrate, and contract"

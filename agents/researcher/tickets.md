@@ -1941,3 +1941,31 @@ reinstall; commit and push.
 - agents/shared/findings.md → [R-070]
 
 **Closed:** 2026-12-04
+
+### R-072 · System-design brain: expand, migrate, contract
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 78). Fetch Sato's "Parallel Change"
+(martinfowler.com/bliki/ParallelChange.html) and Stripe's "Online migrations
+at scale" (stripe.com/blog/online-migrations) into
+agents/researcher/findings/web-sources/migrate/, one folder per source,
+parsed with `python3 -I`. Append one card (migrate.expand-contract) to
+system-design-brain/cards/db.md; copy sources; WEB entries; URL rows; audit;
+add the sources to SKILL.md's "Sources covered" (not the description, per
+E-037); BRANCHES.md; README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/db.md (migrate.expand-contract, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (380); SKILL.md body "Sources covered" (description unchanged, per E-037); BRANCHES.md; README; skill reinstalled
+- experiments/migrate-recall/memory.md (frozen): 7 of 7 supported
+- agents/shared/findings.md → [R-072]
+
+**Closed:** 2026-12-04

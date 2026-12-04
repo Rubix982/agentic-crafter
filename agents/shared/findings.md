@@ -1498,3 +1498,12 @@ One card in system-design-brain/cards/appstore.md; evidence quote found in the s
 - Not in recall: 5.1.2(i) requires disclosing, and getting explicit permission for, sharing personal data with third-party AI.
 - Google Play: in-app deletion path plus a web link for deletion requests; associated data deleted except what security, fraud prevention or regulation requires; Data safety deletion questions due 7 December 2023, extensions to 31 May 2024.
 Confidence: high for the quoted rules as of the fetch date.
+
+## [R-072] Finding: changing stored data in steps (expand, migrate, contract)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/db.md; evidence quote found in the saved copy (verified.tsv, 380 rows). Recall frozen first (experiments/migrate-recall/memory.md): 7 of 7 supported.
+- Sato (13 May 2014): expand, migrate, contract; most database refactorings follow it; canary and blue-green deployments are applications of it.
+- Xu, Stripe (2 February 2017): dual write and backfill; switch reads (compared with Scientist); switch writes; remove old data. Backfill ran offline on database snapshots with MapReduce; one second per object would mean over three years for 100 million objects; leftover access to the old field was made to raise an error before removal.
+Confidence: high.
