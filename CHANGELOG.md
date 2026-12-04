@@ -257,3 +257,4 @@
 - [E-045] Crafter: card counts brought up to date — ticket E-045
 - [R-187] System-design brain: consent and opt-out for marketing email (CAN-SPAM; 16 CFR 316.3; UK PECR reg. 22); 430 cards — findings [R-187]
 - [R-188] Company brain: who owns what the AI generated (US Copyright Office 2025; Thaler v. Perlmutter); 53 cards — findings [R-188]
+- [R-189] System-design brain: session cookie flags and no tokens in web storage, on the session card — findings [R-189]

@@ -5208,3 +5208,28 @@ with &&. US-specific; not legal advice.
 
 **Closed:** 2026-12-05
 
+### R-189 · System-design brain: session cookie flags and token storage
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 199). Add two branches to websec.session-lifetime
+from the saved OWASP Session Management Cheat Sheet (owasp-cs-session),
+sections "Cookies" and "The localStorage API": the Secure, HttpOnly and
+SameSite flags, and no credentials in web storage. No recall test (the
+sections were read while checking coverage). Audit; BRANCHES.md; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.session-lifetime: two branches citing owasp-cs-session sections); verified.tsv unchanged (evidence unchanged); BRANCHES.md; skill reinstalled
+- agents/shared/findings.md → [R-189]
+
+**Closed:** 2026-12-05
+

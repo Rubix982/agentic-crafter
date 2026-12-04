@@ -15,6 +15,29 @@
 
 ## Closed cards
 
+### Card 199 · System-design brain, session cookie flags and token storage (R-189) · 2026-12-05
+
+1. **WHERE WE ARE.** websec.session-lifetime covers expiry, renewal and
+   logout from the OWASP Session Management Cheat Sheet, but no card names
+   the Secure, HttpOnly and SameSite cookie flags ("HttpOnly" appears
+   nowhere) or says where a browser app may keep its tokens.
+2. **WHAT WE ARE DOING.** Add two branches to websec.session-lifetime from
+   the same saved sheet's "Cookies" and "The localStorage API" sections. No
+   recall test: the sections were read while checking coverage.
+3. **WHY.** Generated front ends often keep tokens in localStorage; it is
+   not stated on any card what the sheet says about that.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md); BRANCHES.md.
+5. **CONCLUSION IF WE DO IT.** If the sheet forbids credentials in web
+   storage, the card says so with the alternative it names.
+6. **CONSEQUENCE OF NOT DOING IT.** A review passes a front end that keeps
+   a refresh token in localStorage.
+
+   **Result.** The sheet forbids credentials in localStorage and
+   sessionStorage and names HttpOnly, Secure, SameSite=Strict cookies or a
+   backend-for-frontend instead; the card says so, with the three cookie
+   flags. Still 430 cards.
+
+
 ### Card 198 · Company brain, who owns what the AI generated (R-188) · 2026-12-05
 
 1. **WHERE WE ARE.** No card asks whether a company or its users can own

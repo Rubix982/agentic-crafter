@@ -2639,3 +2639,10 @@ One card appended to company-brain/cards/core.md (company.owning-ai-output); 2 e
 - Not in recall: the court left open whether the Constitution itself requires human authorship, and did not reach Thaler's claim to be the author himself because it was waived before the agency.
 Confidence: high for what the two documents say; US only; not legal advice.
 
+## [R-189] Finding: session cookie flags and token storage
+
+_Date: 2026-12-05_
+
+websec.session-lifetime gains two branches from its own saved source, the OWASP Session Management Cheat Sheet: the Secure and HttpOnly flags (which the sheet calls mandatory) and an explicit SameSite of Strict or Lax, never None without Secure; and no authentication tokens, session IDs, JWTs, refresh tokens or other credentials in localStorage or sessionStorage, using HttpOnly, Secure, SameSite=Strict cookies or a backend-for-frontend instead. The quoted phrases were checked against the saved copy; the card's audited evidence is unchanged. No recall test (the sections were read while checking coverage). "HttpOnly" had appeared nowhere in the brain.
+Confidence: high for what the sheet says.
+
