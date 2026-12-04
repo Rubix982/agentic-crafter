@@ -1799,3 +1799,32 @@ rows; audit; update SKILL.md, BRANCHES.md, README; reinstall; commit and push.
 - agents/shared/findings.md → [R-065]
 
 **Closed:** 2026-12-04
+
+### R-066 · Company brain: search as a channel when AI summaries take the click
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 72). Fetch Pew Research Center's short read of
+22 July 2025 on AI summaries and clicks, Google's August 2025 blog post on
+clicks from AI in Search, and Google Search Central's "AI features and your
+website" into agents/researcher/findings/web-sources/company/batch7/, one
+folder per source, parsed with `python3 -I`; find the "Permission" pages in
+The Personal MBA (key pmba). Write one card (company.search-and-ai-answers)
+in company-brain/cards/channels.md; add TEXT keys to company-brain/lookup.py
+and company_audit.py; audit; update SKILL.md, BRANCHES.md, README; reinstall;
+commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/channels.md (company.search-and-ai-answers); sources batch7 and company-brain/sources (gitignored); company-brain/lookup.py TEXT and URL; company_audit.py TEXT; verified.tsv (82 quotes); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-8.md (frozen, hash appended to frozen.sha256): 5 supported, 2 partly (SE6: Search Console inclusion is now an extra requirement; SE8: the Godin credit is not on the page), 1 unchecked (SE7, Google-Extended)
+- agents/shared/findings.md → [R-066]
+
+**Closed:** 2026-12-04

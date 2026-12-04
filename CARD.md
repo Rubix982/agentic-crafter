@@ -17,6 +17,33 @@
 
 ## Closed cards
 
+### Card 72 · Company brain, search as a channel when AI summaries take the click (R-066) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (17 cards) has distribution in
+   general (company.distribution) but nothing on search, the default channel
+   for a product people look for, now that answers appear above the links.
+2. **WHAT WE ARE DOING.** Write one card from Pew Research Center's 2025
+   browsing study, Google's own statement and Search Central documentation
+   on AI features, and The Personal MBA on permission (fetched after this
+   card), quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-8.md).
+3. **WHY.** Founders still plan launches around search traffic; it is not
+   known whether Claude states the measured drop in clicks correctly or
+   knows Google disputes it.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md or a new
+   cards/channels.md, lookup.py TEXT, verified.tsv, SKILL.md); BRANCHES.md;
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the decision (rely on search, or build an owned audience); if lower, it
+   corrects the numbers.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain advises "one channel" without
+   saying that the most common one now delivers fewer visits.
+
+   **Result.** Recall 5 of 7 checkable claims fully supported, 2 partly; the
+   Pew numbers were right (8% against 15%, 1%, 26% against 16%, 18%). The
+   card sets Pew against Google's own aggregate figures and Kaufman's
+   permission asset. 18 cards in the company brain.
+
 ### Card 71 · System-design brain, card-payment scope (PCI DSS) for a small product (R-065) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (376 cards) has payment webhooks and

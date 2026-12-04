@@ -34,7 +34,9 @@ TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphe
                                "wix-base44": "batch4/wix-base44.txt", "wiki-thinking-machines": "batch4/wiki-thinking-machines.txt",
                                "metr-2025": "batch5/metr-2025.txt", "metr-2026": "batch5/metr-2026.txt", "dora-2025": "batch5/dora-2025.txt",
                                "wiz-moltbook": "batch5/wiz-moltbook.txt", "nvd-lovable": "batch5/nvd-lovable.txt",
-                               "gallup-2025": "batch6/gallup-2025.txt"}.items()}
+                               "gallup-2025": "batch6/gallup-2025.txt",
+                               "pew-ai-summaries-2025": "batch7/pew-ai-summaries-2025.txt", "google-ai-clicks-2025": "batch7/google-ai-clicks-2025.txt",
+                               "gsc-ai-features": "batch7/gsc-ai-features.txt"}.items()}
 TEXT["anthropic-agents"] = ROOT / "system-design-brain/sources/llm-anthropic-agents.txt"
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 

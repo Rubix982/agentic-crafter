@@ -1448,3 +1448,14 @@ One card appended to system-design-brain/cards/pay.md; evidence quote found in t
 - PCI SSC (30 January 2025): SAQ A drops 6.4.3, 11.6.1 and 12.3.1 from 31 March 2025 and adds an eligibility criterion that the site is not susceptible to script attacks; the underlying requirements stay.
 - Source note: docs.stripe.com/security/guide no longer carries the SAQ table; Stripe's "A guide to PCI compliance" does.
 Confidence: high.
+
+## [R-066] Finding: search as a channel when AI summaries answer first
+
+_Date: 2026-12-04_
+
+One card in company-brain/cards/channels.md; 3 of 3 evidence quotes verified (company verified.tsv, 82 quotes). Recall frozen first (experiments/company-recall/memory-8.md): 5 supported, 2 partly, 1 unchecked.
+- Pew (22 July 2025; 900 US adults, March 2025): clicks on a traditional result in 8% of visits with an AI summary against 15% without; 1% clicked a link inside the summary; sessions ended on 26% of summary pages against 16%; 18% of searches produced a summary.
+- Google (6 August 2025): aggregate organic clicks "relatively stable year-over-year", quality clicks slightly up; calls steep-decline reports methodologically flawed. The card notes the two measure different quantities.
+- Search Central now requires inclusion in "Search generative AI features" in Search Console (not in recall) and advises non-commodity content.
+- The Personal MBA pdf p. 114 (permission as an asset) and p. 147 (reactivation every three to six months).
+Confidence: medium; the two main sources disagree and neither measures a small product.

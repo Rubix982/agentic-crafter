@@ -122,3 +122,4 @@
 - [R-063] System-design brain: EU AI Act transparency duties (Article 50 as amended by the AI Omnibus); 375 cards — findings [R-063]
 - [R-064] System-design brain: password rules and passkeys (NIST SP 800-63B-4); 376 cards — findings [R-064]
 - [R-065] System-design brain: card-payment scope (PCI DSS SAQ by integration; 2025 SAQ A change); 377 cards — findings [R-065]
+- [R-066] Company brain: search as a channel when AI summaries answer first (Pew 2025 vs Google; The Personal MBA on permission); 18 cards — findings [R-066]

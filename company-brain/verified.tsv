@@ -1,6 +1,9 @@
 # Written by agents/researcher/findings/cite-audit/company_audit.py on 2026-12-04: where each card's evidence quote
 # was found when checked against the cited source. The sources are not shipped; this record is.
 card	source	cited	result	checked
+company.search-and-ai-answers	pew-ai-summaries-2025	whole article	in the article	2026-12-04
+company.search-and-ai-answers	google-ai-clicks-2025	whole article	in the article	2026-12-04
+company.search-and-ai-answers	pmba	p. 114	on page	2026-12-04
 company.test-demand-first	lean	p. 109	on page	2026-12-04
 company.test-demand-first	sprint	p. 63	on page	2026-12-04
 company.test-demand-first	lobster-w26	whole article	in the article	2026-12-04
