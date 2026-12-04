@@ -2054,3 +2054,12 @@ One card appended to system-design-brain/cards/infra.md; evidence quote in the s
 - Not in recall: FCM is moving from registration tokens to Firebase Installation IDs; refreshing more often than weekly brings no benefit; resubscribe to topics when the ID changes.
 Confidence: high.
 
+## [R-129] Finding: letting people go (layoffs, firing an executive, demoting a loyal friend)
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/team.md; 3 of 3 evidence quotes verified (company verified.tsv, 113 quotes). Recall frozen first (experiments/company-recall/memory-18.md): 10 of 10 supported (six layoff steps; root cause, board, conversation and company communication for an executive; demoting a friend).
+- Not in recall: Doug Leone's view that consecutive layoffs break a company's culture (Opsware survived three, 400 people); Campbell's "The message is for the people who are staying"; executive packages are larger because an executive takes about ten times longer to find a job; the order of telling (direct reports, staff, company) on the same day; the CEO acting in the open role; "life in the big city" when a company quadruples.
+- No 2025–2026 source checked; the card says so.
+Confidence: high for what the book says.
+

@@ -189,3 +189,4 @@
 - [R-126] System-design brain: adding two-factor sign-in for users (OWASP Multifactor Authentication Cheat Sheet); 416 cards — findings [R-126]
 - [R-127] Company brain: raising a first round with SAFEs (YC post-money safe user guide; Carta refused plain fetch); 27 cards — findings [R-127]
 - [R-128] System-design brain: push notification device tokens (Firebase registration management guide); 417 cards — findings [R-128]
+- [R-129] Company brain: letting people go (Horowitz); 28 cards — findings [R-129]

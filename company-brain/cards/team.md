@@ -2,6 +2,7 @@
 
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, from the user's library: five: Patrick Lencioni, *The Five Dysfunctions of a Team* (2002), cited by printed page; ship: L. David Marquet, *Turn the Ship Around!* (2012), whose PDF has no printed page numbers, cited by PDF page.
+- Added R-129: hard: Ben Horowitz, *The Hard Thing About Hard Things* (2014), as in core.md, cited by PDF page.
 - Evidence, fetched 2026-12-04, cited as whole documents:
   - gallup-2025: Gallup, "Global Engagement Falls for the Second Time Since 2009" (22 April 2025), from the State of the Global Workplace 2025 report, https://www.gallup.com/workplace/659279/global-engagement-falls-second-time-2009.aspx.
   - anthropic-agents: Anthropic, "Building effective agents" (December 2024, since updated), https://www.anthropic.com/engineering/building-effective-agents.
@@ -107,3 +108,27 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - "each time you bail on a one-on-one, the person you’re managing hears, “You don’t matter.”" [lopp p. 39]
   - "A one-on-one is not a project meeting." [lopp p. 40]
   - "The best organizations Gallup has studied put manager training and development at the center of their strategy." [gallup-2025]
+
+### company.letting-people-go
+- dial: delay, delegate and soften ↔ decide, own it and do it properly
+- ask: When the company must lay people off, or an executive or early friend is no longer right for the job, who decides, how fast does it happen, who tells each person, what is said to everyone who stays, and what did the hiring process get wrong?
+- schools:
+  - The Hard Thing About Hard Things (pdf pp. 61–64), the right way to lay people off: get your head right and focus on the future; do not delay, because word leaks and managers end up lying or looking uninformed; be clear that the reason is that the company failed to hit its plan, not a performance clean-up; train managers, who must lay off their own people, explain that it is a company failure, say the decision is not negotiable and have every detail of benefits ready; the CEO addresses the whole company first ("The message is for the people who are staying", Bill Campbell), without apologising too much; then be visible and present.
+  - The Hard Thing (pdf pp. 65–71), firing an executive: first find the root cause in your own hiring (a poorly defined role, hiring for lack of weakness rather than for strengths, hiring for scale too soon, hiring for the generic position, failing to integrate); inform the board one by one and agree the package; script the conversation, give clear reasons, use decisive language ("I have decided"), have the package ready, and let the executive decide how it is announced; tell direct reports, then the staff, then the company, all on the same day, without trashing the executive.
+  - The Hard Thing (pdf pp. 72–73), demoting a loyal friend: if you are asking whether you need to, you probably already know; consider the other employees first; expect embarrassment and betrayal, go in with the decision made, accept that the friend may leave, and decide in advance what role to offer.
+- 2025–2026 evidence: none checked for this card; it rests on Horowitz's accounts.
+- then vs now: [inferred] With smaller teams and AI tools doing more of the work, a founder may lay off or replace one or two people rather than hundreds; Horowitz's steps scale down: decide quickly, tell the person yourself, be clear it is the company's failure or your hiring mistake, and tell the rest of the team the same day.
+- choose when:
+  - if you have decided on a layoff -> act as soon as you can and have the manager of each person tell them directly (hard pp. 62–63).
+  - if an executive has to go -> fix the hiring process that produced the mismatch before hiring the replacement (hard p. 65).
+  - if a company has quadrupled in size -> expect early leaders to need to requalify for what are now new jobs; this is "life in the big city", not a failure (hard p. 68).
+  - if an early friend no longer fits the role -> decide before the conversation and offer a role you have thought about (hard p. 73).
+- niche:
+  - Bill Campbell to Horowitz: "you cannot let him keep his job, but you absolutely can let him keep his respect" (hard p. 70).
+  - Executive severance is larger because it takes about ten times longer for an executive to find a new job than for an individual contributor (hard p. 69).
+  - While the role is open, the CEO should act in it for real: staff meetings, one-on-ones, objectives (hard p. 70).
+- caution: Horowitz's experience is a venture-backed company of hundreds of people in the 2000s; employment law (notice periods, consultation) differs by country and is not covered here.
+- evidence:
+  - "Managers must lay off their own people." [hard p. 63]
+  - "You are laying people off because the company failed to hit its plan." [hard p. 62]
+  - "you cannot let him keep his job, but you absolutely can let him keep his respect" [hard p. 70]

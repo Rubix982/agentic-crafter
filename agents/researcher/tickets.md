@@ -3540,3 +3540,31 @@ with &&.
 
 **Closed:** 2026-12-04
 
+### R-129 · Company brain: letting people go (layoffs, firing an executive)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 137). Freeze recall in
+experiments/company-recall/memory-18.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard,
+PDF pages): "The Right Way to Lay People Off" and "Preparing to Fire an
+Executive" (and "Demoting a Loyal Friend" if short). Append
+company.letting-people-go to company-brain/cards/team.md; audit; SKILL.md
+(asserted description edit within 1,400); BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.letting-people-go appended; source in the file header); verified.tsv (113 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-18.md (frozen, frozen.sha256): 10 of 10 supported
+- agents/shared/findings.md → [R-129]
+
+**Closed:** 2026-12-04
+

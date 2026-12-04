@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 137 · Company brain, letting people go: layoffs and firing an executive (R-129) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (27 cards) covers hiring, pay,
+   one-on-ones and trust, but nothing on letting people go, which every
+   founder who hires eventually faces.
+2. **WHAT WE ARE DOING.** Write one card (company.letting-people-go) from The
+   Hard Thing About Hard Things, the chapters "The Right Way to Lay People
+   Off" and "Preparing to Fire an Executive" (pdf pp. ~61–72, user's
+   library); quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-18.md).
+3. **WHY.** Founders delay, delegate or soften these conversations; it is not
+   known which of Horowitz's steps Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the steps; if lower, it corrects them. If no dated 2025–2026 source is
+   fetched, the card says so.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain helps a founder hire but goes
+   silent on the hardest conversation in running a team.
+
+   **Result.** Recall 10 of 10; the card centres on Horowitz's steps, with
+   no dated 2025–2026 source (said on the card). 28 cards in the company
+   brain.
+
 ### Card 136 · System-design brain, push notification device tokens: storing, refreshing and pruning them (R-128) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (416 cards) has the notification pipeline
