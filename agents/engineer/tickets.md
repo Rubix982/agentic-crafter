@@ -1175,3 +1175,28 @@ it or say what is still missing. Leave the dated test result on README line
 
 **Closed:** 2026-12-05
 
+### E-042 · Make room in the coding-styles brain's description
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+The coding-styles SKILL.md description reached 1,395 of the 1,400
+characters that stay visible in the skill listing (E-037), leaving no room
+for new topics. Shorten the source list in the description to the five
+best-known sources plus "other books and writers listed in the body",
+checking that every dropped name is in the body's "Sources covered"
+section, and assert the new length stays within 1,400 with the "Use when"
+clause intact.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/SKILL.md description: 1,395 → about 1,350 characters; Feathers, QuickCheck, Pike, Pressman and Effective Go now named only in "Sources covered" (checked by assert); skill reinstalled
+
+**Closed:** 2026-12-05
+
