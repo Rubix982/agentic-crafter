@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 85 · System-design brain, cookie and tracker consent (EU and UK) (R-079) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (384 cards) has GDPR duties (privacy.*) but
+   nothing on consent for cookies, pixels and similar trackers, which every
+   product with analytics meets on day one.
+2. **WHAT WE ARE DOING.** Write one card from the EDPB's cookie banner
+   taskforce report (2023), its Guidelines 2/2023 on the technical scope of
+   ePrivacy Article 5(3), and the UK ICO's guidance (fetched after this
+   card), quotes checked by audit.py. Recall frozen first
+   (experiments/cookies-recall/memory.md).
+3. **WHY.** AI-built sites add analytics and a banner with only "Accept";
+   it is not known which current rules (EU banner design, UK 2025 changes)
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/privacy.md, WEB,
+   sources, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   which trackers need consent and how the banner must work; if lower, it
+   corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs ship analytics that fire before
+   consent behind a banner that regulators have said is not valid.
+
+   **Result.** Recall 4 of 6 fully supported, 1 partly, 1 unchecked; the UK
+   statistics exception (in force 5 February 2026) is now on the card with
+   its conditions. One card; 385 in the brain.
+
 ### Card 84 · Coding-styles brain, concurrency: shared memory with locks or messages (R-078) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (19 cards) has where state

@@ -1564,3 +1564,14 @@ One card appended to coding-styles-brain/cards/core.md; 3 of 3 evidence quotes v
 - Effective Go: one goroutine has access to a value at a time, so data races cannot occur by design; the slogan "can be taken too far" (a mutex for a reference count).
 - Armstrong 2003: isolated processes share no data and communicate only by messages; "Let it crash", "Do not program defensively"; workers and supervisors. The PDF's text renders "software" as "sodware", so no quote containing that word was used.
 Confidence: high.
+
+## [R-079] Finding: cookie and tracker consent (EU and UK)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/privacy.md; evidence quote found in the saved copy (verified.tsv, 385 rows). Recall frozen first (experiments/cookies-recall/memory.md): 4 supported, 1 partly, 1 unchecked.
+- EDPB taskforce (17 January 2023, coordinating NOYB complaints): a vast majority of authorities treat a banner with a consent button but no reject option on that layer as an infringement; pre-ticked boxes are not consent; colour and contrast judged case by case; inaccurately classified "essential" cookies; withdrawal should be easy, for example a permanent icon.
+- EDPB Guidelines 2/2023 v2.0 (7 October 2024): Art. 5(3) applied to URL and pixel tracking, local processing, IP-only tracking, IoT reporting and unique identifiers.
+- UK DUAA 2025 s.112 and Sch. 12, in force 5 February 2026: new PECR Schedule A1 exceptions, including statistics to improve one's own service or website, with clear information, a simple free way to object, and sharing only with those assisting improvements.
+- ICO pages returned 403 to plain requests and were not used.
+Confidence: high for the documents' text; how each EU authority enforces varies.

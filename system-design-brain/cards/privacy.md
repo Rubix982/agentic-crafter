@@ -3,6 +3,11 @@
 Source, fetched 2026-12-04:
 - privacy-gdpr: Regulation (EU) 2016/679, the General Data Protection Regulation, Articles 3, 12, 27, 28, 33, 34 and 83 in the original version as adopted by the EU, from legislation.gov.uk (The National Archives); EUR-Lex refused automated requests. Cited by article.
 
+Added R-079, fetched 2026-12-04, cited as whole documents:
+- cookies-edpb-taskforce: European Data Protection Board, "Report of the work undertaken by the Cookie Banner Taskforce" (adopted 17 January 2023).
+- cookies-edpb-guidelines: EDPB, "Guidelines 2/2023 on Technical Scope of Art. 5(3) of ePrivacy Directive", version 2.0 (adopted 7 October 2024).
+- cookies-uk-sch12: UK Data (Use and Access) Act 2025, section 112 and Schedule 12 (new Schedule A1 to the Privacy and Electronic Communications Regulations), in force 5 February 2026, from legislation.gov.uk. The ICO's guidance pages refused automated requests.
+
 These cards say what the text requires; they are not legal advice. Which personal data to collect and how soon to delete it is in ddia.personal-data; what to log for investigations in bsrs.investigation-logging.
 
 ### privacy.breach-72-hours
@@ -36,3 +41,20 @@ These cards say what the text requires; they are not legal advice. Which persona
 - story: Article 12's clock runs from receipt of the request, and even an extension has to be announced, with reasons, inside the first month (Art. 12(3)).
 - source: Regulation (EU) 2016/679 (GDPR), section "Article 28" (also Articles 3, 12, 27 and 83) [doc privacy-gdpr]
 - evidence: "the controller shall use only processors providing sufficient guarantees"
+
+### privacy.cookie-consent
+- phase: data
+- ask: Which cookies, pixels, local storage or other trackers does the product place or read on users' devices, which of them run before the user has chosen, and does the banner make refusing as easy as accepting?
+- drives: An inventory of every tracker, including third-party scripts and tracking pixels; which are strictly necessary; whether analytics and advertising load only after consent (EU) or after notice with a way to object (UK, own-service statistics only); the banner's buttons and colours; a permanent way to change the choice later.
+- branches:
+  - if a tracker is strictly necessary for the service the user asked for (login session, cart, remembered settings) -> no consent is needed, in the UK expressly so (cookies-uk-sch12, Schedule A1 para 4); the EDPB found some sites labelling cookies "essential" inaccurately (cookies-edpb-taskforce).
+  - if it is not cookies but pixels, links with tracking parameters, local storage, or identifiers read from the device -> the same rule applies; the EDPB's guidelines cover URL and pixel tracking, local processing, IP-based tracking and unique identifiers (cookies-edpb-guidelines).
+  - if users in the EU see a banner with an accept button but no reject option on that layer -> a vast majority of EU authorities consider it an infringement; pre-ticked boxes are not consent either (cookies-edpb-taskforce).
+  - if the reject option is a faint link while "accept all" is a bright button -> colours and contrast are judged case by case, and a design that is obviously misleading makes the consent invalid (cookies-edpb-taskforce).
+  - if users want to change their mind -> give an easily reached way to withdraw at any time, such as a small permanent icon (cookies-edpb-taskforce).
+  - if the users are in the UK and the tracker only collects statistics about how your service or website is used to improve it -> since 5 February 2026 consent is not required, provided users get clear and comprehensive information, a simple free way to object, and the data is shared only with those helping you make the improvements (cookies-uk-sch12, Schedule A1 para 5).
+  - if analytics are third-party products that also use the data for their own purposes -> [inferred] the UK statistics exception does not fit, and EU consent rules apply in any case; load them only after consent.
+- skip when: [inferred] The product sets only strictly necessary cookies and loads no third-party scripts.
+- story: The EDPB taskforce, formed to coordinate the handling of cookie-banner complaints filed by the privacy group NOYB, listed the practices it found: no reject button on the first layer, pre-ticked boxes, reject as a link, deceptive colours and contrast, "legitimate interest" in the banner's deeper layers, essential cookies inaccurately classified, and no way back to withdraw (cookies-edpb-taskforce).
+- source: EDPB, "Report of the work undertaken by the Cookie Banner Taskforce" (17 January 2023) [doc cookies-edpb-taskforce]
+- evidence: "a vast majority of authorities considered that the absence of refuse/reject/not consent options on any layer with a consent button of the cookie consent banner is not in line with the requirements for a valid consent"

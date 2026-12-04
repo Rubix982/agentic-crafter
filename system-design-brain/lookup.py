@@ -133,6 +133,9 @@ WEB = {
     "robots-intro": ("robots-intro.txt", None),  # Google Search Central, Introduction to robots.txt (R-077)
     "robots-noindex": ("robots-noindex.txt", None),  # Google Search Central, Block Search indexing with noindex
     "robots-google-extended": ("robots-google-extended.txt", None),  # Google crawling docs, Overview of the Google-Extended token
+    "cookies-edpb-taskforce": ("cookies-edpb-taskforce.txt", None),  # EDPB, Report of the Cookie Banner Taskforce (17 Jan 2023) (R-079)
+    "cookies-edpb-guidelines": ("cookies-edpb-guidelines.txt", None),  # EDPB Guidelines 2/2023 on technical scope of Art. 5(3) ePrivacy, v2.0 (7 Oct 2024)
+    "cookies-uk-sch12": ("cookies-uk-sch12.txt", None),  # UK Data (Use and Access) Act 2025, Schedule 12 (PECR Schedule A1), in force 5 Feb 2026
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

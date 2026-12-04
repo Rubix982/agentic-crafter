@@ -2137,3 +2137,31 @@ asserted edit within 1,400), BRANCHES.md, README; reinstall; commit and push.
 - agents/shared/findings.md → [R-078]
 
 **Closed:** 2026-12-04
+
+### R-079 · System-design brain: cookie and tracker consent (EU and UK)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 85). Fetch the EDPB cookie banner taskforce
+report (January 2023, PDF), EDPB Guidelines 2/2023 on the technical scope of
+Art. 5(3) ePrivacy (final version, PDF) and the UK ICO's guidance on cookies
+and the 2025 changes into agents/researcher/findings/web-sources/cookies/,
+one folder per source, plain curl, parsed with `python3 -I`. Append one card
+(privacy.cookie-consent) to system-design-brain/cards/privacy.md; copy
+sources; WEB entries; URL rows; audit; SKILL.md (asserted description edit
+within 1,400); BRANCHES.md; README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/privacy.md (privacy.cookie-consent, appended); sources (gitignored; ICO pages returned 403 to plain curl and were not used; the UK rule is cited from the Act itself); lookup.py WEB; source-urls.tsv; verified.tsv (385); SKILL.md body and description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/cookies-recall/memory.md (frozen): 4 supported, 1 partly (CK2: pre-ticked boxes confirmed via GDPR recital 32 in the report, Planet49 not checked), 1 unchecked (CK5, CNIL exemption)
+- agents/shared/findings.md → [R-079]
+
+**Closed:** 2026-12-04

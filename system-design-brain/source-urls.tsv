@@ -109,3 +109,6 @@ webhooks-owasp-ssrf	https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_R
 robots-intro	https://developers.google.com/search/docs/crawling-indexing/robots/intro
 robots-noindex	https://developers.google.com/search/docs/crawling-indexing/block-indexing
 robots-google-extended	https://developers.google.com/crawling/docs/google-extended
+cookies-edpb-taskforce	https://www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf
+cookies-edpb-guidelines	https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf
+cookies-uk-sch12	https://www.legislation.gov.uk/ukpga/2025/18/schedule/12
