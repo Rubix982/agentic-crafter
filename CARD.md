@@ -15,6 +15,39 @@
 
 ## Closed cards
 
+### Card 179 · Company brain, which entity and where (R-170) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain covers founder equity, the 83(b)
+   election and SAFEs, all of which assume a US corporation, but no card
+   asks what entity to form and where; "Delaware", "LLC" and "C corp"
+   appear nowhere.
+2. **WHAT WE ARE DOING.** Write one card (company.which-entity) from primary
+   sources fetched with plain curl: YC's FAQ (incorporating), the IRS pages
+   on business structures, corporations and LLCs (and Form 5472 for
+   foreign-owned LLCs if reachable), and Delaware's Division of Corporations
+   (annual report, franchise tax and its calculation methods); quotes
+   checked by company_audit.py. Recall frozen for the unread parts only
+   (experiments/company-recall/memory-42.md): YC's FAQ and Delaware's annual
+   report page were read before the freeze and are not scored.
+3. **WHY.** It is not known whether Claude states the tax treatment, the
+   Delaware franchise-tax trap and the foreign-owner filing correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the sources show the authorized-shares
+   method can produce a large bill for a typical startup share count, the
+   card leads with the method choice; if not, it says the minimum is small.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder outside the US forms the wrong
+   entity, misses a filing with a large penalty, or pays a franchise tax bill
+   computed by the wrong method.
+
+   **Result.** Delaware's published rates give $85,165 for 10,000,000
+   authorized shares under the Authorized Shares method, against a $400
+   minimum under the other method (for stock with a par value), so the card
+   leads its branches with the method choice, then the Form 5472 filing for
+   foreign owners ($25,000 penalty). Recall on the unread parts: 4 fully
+   supported, 1 partly, 1 not checkable. 51 cards in the company brain.
+
+
 ### Card 178 · System-design brain, what a dependency's licence obliges (R-169) · 2026-12-05
 
 1. **WHERE WE ARE.** deps.inspect-before-adopting says a package with no

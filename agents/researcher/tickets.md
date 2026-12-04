@@ -4660,3 +4660,36 @@ commit and push, chained with &&. Not legal advice; the card says so.
 
 **Closed:** 2026-12-05
 
+### R-170 · Company brain: which entity and where
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 179). Process note: YC's FAQ and Delaware's
+"Annual Report and Tax Information" page were read while checking that
+primary sources were reachable, before recall was frozen; the recall file
+covers only what had not been read (experiments/company-recall/memory-42.md,
+frozen-42.sha256). Fetch with plain curl into
+agents/researcher/findings/web-sources/company/batch9/ (raw files in their
+own folders, text via python -I): YC FAQ, IRS "Business structures",
+"Corporations", "Limited liability company (LLC)", Form 5472 guidance for
+foreign-owned disregarded entities if reachable, Delaware franchise tax
+page and its calculation-methods page. Register TEXT keys in
+company_audit.py and company-brain/lookup.py. Append company.which-entity to
+cards/focus-and-money.md; audit; SKILL.md; BRANCHES.md; README; reinstall;
+commit and push, chained with &&. US-specific; not legal or tax advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.which-entity appended; sources noted in the file header); lookup.py and company_audit.py TEXT keys yc-faq, irs-corporations, irs-llc, irs-i5472-2024, de-annual-report, de-franchise-methods (batch9; raw files in batch9/raw-entity/); verified.tsv (175 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-42.md (frozen, frozen-42.sha256): unread parts only; 4 fully supported, 1 partly, 1 not checkable
+- agents/shared/findings.md → [R-170]
+
+**Closed:** 2026-12-05
+

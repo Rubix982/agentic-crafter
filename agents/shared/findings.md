@@ -2468,3 +2468,14 @@ One card added to system-design-brain/cards/deps.md (deps.licence-obligations), 
 - The card's branch on whether embedding or linking a library counts as "modifying" or "conveying" is marked [inferred] and sends the question to a lawyer: the texts define the terms but do not settle every combination.
 Confidence: high for what the licence texts say; not legal advice.
 
+## [R-170] Finding: which entity and where
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/focus-and-money.md (company.which-entity); 4 of 4 evidence quotes verified (company verified.tsv, 175 quotes). Primary sources fetched with plain curl: YC's FAQ, IRS pages on corporations and LLCs, IRS Instructions for Form 5472 (December 2024; the IRS web page on foreign-owned disregarded entities returned 404), and Delaware's annual-report and franchise-tax-method pages.
+- Process note: YC's FAQ and Delaware's annual-report page were read while checking that the sources were reachable, before recall was frozen. The recall file (experiments/company-recall/memory-42.md) covers only the unread parts and says so.
+- Recall on those parts: 4 fully supported (the Authorized Shares rates and the $85,000-scale bill for 10 million shares; the Assumed Par Value Capital method's $400 minimum; LLC default classification and Form 8832; Form 5472 with a pro forma 1120 and a $25,000 penalty), 1 partly (C corporation double tax supported; S corporation restrictions not fetched), 1 not checkable (VC preference for C corporations and QSBS; no source fetched, so not on the card).
+- Not in recall: Delaware's note that for stock with no par value the Authorized Shares method always gives the lesser tax, which limits the card's main branch to stock with a par value; a 25%-foreign-owned US corporation is also a Form 5472 reporting corporation; the additional $25,000 per 30 days after 90 days.
+- The $85,165 figure is arithmetic from Delaware's rate table ($250 plus 999 × $85), marked as such on the card.
+Confidence: high for what the published rules say on the fetch date; not legal or tax advice, and home-country law for founders outside the US is not covered.
+
