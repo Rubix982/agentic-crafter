@@ -268,3 +268,12 @@ _Date: 2026-11-28_
 **Rationale:** Recall tests showed Claude already knows the books' headlines, so the open question is whether the cards change the code. Change cost is where design quality shows; the placebo separates the cards from a more deliberate prompt.
 **Alternatives rejected:** sub-agents as generators (they see the user's CLAUDE.md and memory, per [E-006]); grading code by reading it (subjective, and the grader would be the card author).
 **Revisit if:** the pilot shows the model ignores the brain instruction, or one trajectory costs more than the user will fund for the full run.
+
+## [E-037] Decision: skill descriptions must fit the listing (at most 1,400 characters, "Use when" included)
+
+_Date: 2026-12-04_
+
+**Decision:** Each brain's SKILL.md `description:` stays at or under 1,400 characters, ordered as topics, a short source line, then the "Use when" clause. Per-source detail goes into the body (system-design: "## Sources covered").
+**Rationale:** The skill listing shows about 1,535 characters. The system-design description had grown to 5,843 characters through per-batch source additions, putting its trigger clause at character 5,174, and the company one had it at 1,693; a model choosing whether to open a brain never saw either.
+**Alternatives rejected:** Keeping per-source text in the description (invisible past the cut); dropping the source line entirely (loses the cue that sources are checked).
+**Revisit if:** The listing's visible length changes, or a test shows topic words in the description do not affect whether a brain is opened.

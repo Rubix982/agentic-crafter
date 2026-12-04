@@ -127,3 +127,4 @@
 - [R-068] System-design brain: feature flags (kinds, lifetimes, removal; Knight Capital 2012); 378 cards — findings [R-068]
 - [R-069] Coding-styles brain: naming, descriptive or concise (Clean Code ch. 2, Pike 1989); 19 cards — findings [R-069]
 - [R-070] System-design brain: app store rules that shape a mobile product (deletion, in-app purchase, login, third-party AI consent); 379 cards — findings [R-070]
+- [E-037] Skill descriptions trimmed to fit the listing (system design 5,843 → 1,400 chars; company 2,158 → 1,309; coding 1,614 → 1,183), "Use when" now visible; T-023 answered — decisions [E-037]

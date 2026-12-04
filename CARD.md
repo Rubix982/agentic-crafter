@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 77 · Make each brain's "Use when" visible in the skill listing (R-071) · 2026-12-04
+
+1. **WHERE WE ARE.** The skill listing shows about 1,535 characters of each
+   description. The system-design description is 5,843 characters with its
+   "Use when" clause at character 5,174; the company one is 2,158 with it at
+   1,693; coding styles is 1,614. Two of three brains show no trigger
+   clause where a model decides whether to open them (T-023).
+2. **WHAT WE ARE DOING.** Rewrite the three descriptions to at most 1,400
+   characters each, topics first and the existing "Use when" clause intact,
+   and move the source lists into the body of each SKILL.md.
+3. **WHY.** It is not known whether every topic and the trigger clause can fit
+   in the visible length without losing a topic.
+4. **WHAT IS AFFECTED.** system-design-brain, company-brain and
+   coding-styles-brain SKILL.md; installed copies; README if it quotes them.
+5. **CONCLUSION IF WE DO IT.** If all three fit with the clause and every
+   topic, the listing carries the routing information; if a topic cannot fit,
+   it is named in the body only and listed here as dropped from the listing.
+6. **CONSEQUENCE OF NOT DOING IT.** Cards added for dependencies, caching,
+   TLS, privacy law, AI law and app stores stay invisible to the decision to
+   open the brain.
+
+   **Result.** All three fit with every topic and the trigger clause: 1,400,
+   1,309 and 1,183 characters, "Use when" at 827, 942 and 807. No topic was
+   dropped from the listing; the per-source detail now lives in the body.
+
 ### Card 76 · System-design brain, app store rules that shape a mobile product (R-070) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (378 cards) has nothing on publishing a

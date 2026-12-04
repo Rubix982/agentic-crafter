@@ -220,8 +220,8 @@ kept from going stale?
 
 ### T-023 · The system-design brain's description is too long to be read where it matters
 
-**Status:** open
+**Status:** answered
 **Parent:** T-018
 **Opened:** 2026-12-04
 **Question:** The SKILL.md description is 5,843 characters after the R-058 to R-070 additions, and the skill listing shows only its first few hundred, so the sources named at the end (dependencies, HTTP caching, TLS, GDPR, AI Act, app stores) cannot help a model decide to open the brain. Should the description become a short list of topics, with the source list moved into the body, and does that change how often the brain is opened for those topics?
-**Answer:** —
+**Answer:** Yes for the first part: all three descriptions now fit in 1,400 characters with their "Use when" clauses visible (E-037, decisions.md). Whether the brains are opened more often for the new topics is untested; that needs runs.

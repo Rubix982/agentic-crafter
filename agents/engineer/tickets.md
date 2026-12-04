@@ -1039,3 +1039,36 @@ option 1 ("about $2" for the second sample) plus about $2 of judging.
 - agents/shared/findings.md → [E-036]
 
 **Closed:** 2026-12-04
+
+### E-037 · Make each brain's "Use when" visible in the skill listing (T-023)
+
+**Status:** closed
+**Type:** implement
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 77). The skill listing truncates descriptions at
+about 1,535 characters. Rewrite the `description:` of
+system-design-brain, company-brain and coding-styles-brain SKILL.md to at
+most 1,400 characters: topics first, sources named briefly, and the existing
+"Use when" clause kept (it may be shortened only by removing words, not
+triggers). Move the full source enumeration of the system-design description
+into a "## Sources covered" section of its body and fix the body sentence
+that says "the books above". Check with a script: length, position of
+"Use when", and that each topic word from the card files' headings appears in
+the description or body. Reinstall the three skills; run the crafter
+`brains` and one `search`; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/SKILL.md: description 5,843 → 1,400 characters, "Use when" at 827, all trigger phrases kept; the old source enumeration moved to a "## Sources covered" section; body sentence "the books above" fixed
+- company-brain/SKILL.md: 2,158 → 1,309, "Use when" at 942 (was 1,693, past the cut)
+- coding-styles-brain/SKILL.md: 1,614 → 1,183, "Use when" at 807; adds "fewer comments", "better names" as examples
+- check: the harness's own skill listing in this session showed all three descriptions in full after reinstall; crafter `brains` and a comments search return the expected cards
+- agents/shared/decisions.md → [E-037]
+
+**Closed:** 2026-12-04
