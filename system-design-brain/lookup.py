@@ -11,7 +11,7 @@
 BOOK is the id prefix: ddia ddd cleanarch releaseit sre bsrs sdi goos pragprog
 accelerate mmm microservices ir. PAGE is the page number exactly as the card cites it.
 DOC is aws-isolation, aws-fundamentals, local-first, dora-2024, aws-genai-lens, ir-joachims-2005, ir-thomas-2024, gpu-mooncake, gpu-orca or gpu-vllm (give PAGE), or azure-tenancy-models,
-azure-tenant-lifecycle, azure-updates, azure-noisy-neighbor, bl-<article>, llm-owasp-NN, llm-anthropic-agents, aip-NNN, applied-llms, genai-platform, azure-ai-*, gpu-deepseek, prov-openai-*, prov-anthropic-* (give words from the
+azure-tenant-lifecycle, azure-updates, azure-noisy-neighbor, bl-<article>, llm-owasp-NN, llm-anthropic-agents, owasp-cs-<sheet>, sec-wiz-moltbook, sec-nvd-lovable, aip-NNN, applied-llms, genai-platform, azure-ai-*, gpu-deepseek, prov-openai-*, prov-anthropic-* (give words from the
 section heading, or nothing for the whole page). Web copies fetched 2026-11-27/28.
 """
 import os, pathlib, re, subprocess, sys
@@ -63,6 +63,18 @@ WEB = {
     "llm-owasp-08": ("llm-owasp-08.txt", None),
     "llm-owasp-10": ("llm-owasp-10.txt", None),
     "llm-anthropic-agents": ("llm-anthropic-agents.txt", None),
+    # OWASP Cheat Sheet Series (markdown), Wiz on Moltbook (Feb 2026), NVD CVE-2025-48757: web-app security checklist (R-045)
+    "owasp-cs-authorization": ("owasp-cs-authorization.txt", None),
+    "owasp-cs-idor": ("owasp-cs-idor.txt", None),
+    "owasp-cs-secrets": ("owasp-cs-secrets.txt", None),
+    "owasp-cs-passwords": ("owasp-cs-passwords.txt", None),
+    "owasp-cs-authentication": ("owasp-cs-authentication.txt", None),
+    "owasp-cs-session": ("owasp-cs-session.txt", None),
+    "owasp-cs-sqli": ("owasp-cs-sqli.txt", None),
+    "owasp-cs-xss": ("owasp-cs-xss.txt", None),
+    "owasp-cs-upload": ("owasp-cs-upload.txt", None),
+    "sec-wiz-moltbook": ("sec-wiz-moltbook.txt", None),
+    "sec-nvd-lovable": ("sec-nvd-lovable.txt", None),
     "dora-2024": ("dora-2024.txt", 0),                 # DORA 2024 report, text with page breaks (PDF is 39 MB)
     # Google API Improvement Proposals (markdown from the aip-dev repository)
     "aip-151": ("aip-151.txt", None),

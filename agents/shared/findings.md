@@ -1259,3 +1259,14 @@ _Date: 2026-12-04_
 - Recall before reading: 23 of 24 frozen claims found; the 24th (shrinking in the 2000 QuickCheck paper) was flagged as doubtful in the frozen text and is indeed absent.
 
 Confidence: high for quotes; the AI-specific advice is inference, untested.
+
+## [R-045] Finding: web-app security checklist for the system-design brain
+
+_Date: 2026-12-04_
+
+- Six websec.* cards from the OWASP Cheat Sheet Series: authorize every request; object IDs are not access control; secrets out of code and client; passwords and sessions; injection and framework escape hatches; file uploads. All six evidence quotes found in the saved sheets; the brain now has 333 cards.
+- Points carded for AI-built products: "Do not rely on default configurations" and decide authorization requirements before looking at what a platform offers (Authorization sheet), tied to CVE-2025-48757; a public backend key is harmless only with server-side rules on (Moltbook, 2026); the running service should fetch its own secrets so CI never sees them; React's `dangerouslySetInnerHTML` and Angular's `bypassSecurityTrustAs*` as the places framework escaping stops; "an application that protects 99 places and misses one is still vulnerable".
+- Recall before fetching: 20 of 21 frozen claims supported, 1 partly (salts: the algorithms take a caller-supplied salt, though common libraries generate it).
+- Not done: OWASP ASVS levels, payments, dependency risk (BRANCHES.md row added).
+
+Confidence: high for quotes; the cards' "skip when" lines are inferences.

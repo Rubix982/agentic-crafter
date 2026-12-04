@@ -1219,3 +1219,33 @@ update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-044]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-045 · System-design brain: web-app security checklist (OWASP Cheat Sheets)
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 51). Read the OWASP Cheat Sheets fetched to
+agents/researcher/findings/web-sources/owasp-cs/ (Authorization, IDOR,
+Secrets Management, Password Storage, Session Management, Authentication, SQL
+Injection, XSS, File Upload, Logging). Write system-design-brain/cards/websec.md
+in the brain's card format (phase security; ask, drives, branches with
+section references, skip when, sourced story, source with [doc key] and
+section, one evidence quote). Copy sources to the skill's sources/, add WEB
+entries and source-urls.tsv rows, run audit.py, update SKILL.md, reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (6 cards); sources/owasp-cs-*.txt, sec-wiz-moltbook.txt, sec-nvd-lovable.txt (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (333 rows); SKILL.md; skill reinstalled
+- experiments/security-recall/memory.md (frozen): 20/21, 1 partly
+- agents/shared/findings.md → [R-045]
+
+**Closed:** 2026-12-04

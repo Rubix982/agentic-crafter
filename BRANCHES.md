@@ -19,7 +19,8 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Delivery & operations | SRE, Accelerate, Release It!, MMM | built (in system design) | |
 | Delivery & operations | flow and bottlenecks; agile for one | proposed | Phoenix Project, Toyota Production System, Art of Agile Development |
 | Security & trust | BSRS, OWASP LLM | built (in system design) | |
-| Security & trust | web app checklist; auth, payments, secrets | proposed | OWASP ASVS and Cheat Sheets (free) |
+| Security & trust | web-app checklist: authorize every request; object IDs; secrets; passwords and sessions; injection; uploads (6 websec.* cards, in system design) | built (R-045) | OWASP Cheat Sheets (free); Moltbook and CVE-2025-48757 as stories |
+| Security & trust | payments; ASVS levels; dependency risk | proposed | OWASP ASVS (free), PCI guidance (free) |
 | AI applications | LLM, evals, platform, GPU serving, search ranking | built (in system design) | |
 | Access | router across brains (crafter/) | built (E-034); search needs the brain's vocabulary (T-018) | — |
 | Access | company decision profile (T-015); MCP server | proposed | — |

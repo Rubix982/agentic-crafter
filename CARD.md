@@ -17,6 +17,33 @@
 
 ## Closed cards
 
+### Card 51 · System-design brain, web-app security checklist (R-045) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain's security cards come from
+   BSRS, multi-tenant SaaS guidance and the OWASP LLM Top 10; none covers
+   the everyday web checklist (authorization per request, object references,
+   secrets, passwords and sessions, injection, uploads). The company brain
+   records two 2025–2026 failures of exactly this kind (Moltbook, CVE-2025-48757).
+2. **WHAT WE ARE DOING.** Write five to seven websec.* cards from the OWASP
+   Cheat Sheet Series (ten sheets fetched 2026-12-04), each with a sourced
+   failure story, every quote checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory.md, sha256 282ffab3…).
+3. **WHY.** It is not known which of the cheat sheets' specific rules Claude
+   omits unprompted; for a solo founder building with AI these are the
+   checks a model does not run on their behalf (Wiz, 2026).
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, lookup.py WEB,
+   sources/, source-urls.tsv, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is ≥ 90%, the cards centre on the
+   sheets' less-known rules and on the build-or-buy point (use a provider);
+   if lower, they card the basics. Either way the checklist exists.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain can design a multi-tenant
+   system but not catch the common holes that leaked real AI-built apps.
+
+   **Result.** Recall 20/21 (1 partly), so the first branch: the cards
+   centre on the sheets' less-known rules (do not rely on defaults; secrets
+   fetched by the running service; framework escape hatches) and tie them to
+   the two 2025–2026 failures. Six cards, all quotes found; 333 cards.
+
 ### Card 50 · Coding-styles brain, testing branch (R-044) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain has 13 cards, none on testing;

@@ -101,3 +101,4 @@
 ## 2026-12-04 · Session (continued, independent run)
 
 - [R-044] Coding-styles brain, testing branch: 4 cards (test first, mocks or real, changing untested code, examples or properties); 55/55 quotes; recall 23/24 — findings [R-044]
+- [R-045] System-design brain, web-app security checklist: 6 websec.* cards from the OWASP Cheat Sheets, Moltbook and CVE-2025-48757 as stories; 333 cards; recall 20/21 — findings [R-045]
