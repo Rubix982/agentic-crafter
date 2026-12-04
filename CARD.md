@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 112 · System-design brain, session lifetime: timeouts, renewal and logout (R-104) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (400 cards) has session-ID entropy and cookie
+   settings (websec.passwords-and-sessions) but not a session's lifetime:
+   when it expires, when its ID changes, and what logout must do.
+2. **WHAT WE ARE DOING.** Write one card from the OWASP Session Management
+   Cheat Sheet already saved (doc owasp-cs-session, read this morning for a
+   different section), quotes checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory-8.md); it may be partly contaminated
+   by this morning's reading.
+3. **WHY.** Generated apps often keep sessions alive forever and keep the
+   same ID across login; it is not known which of the sheet's numbers Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the lifecycle decisions; if lower, it corrects the numbers.
+6. **CONSEQUENCE OF NOT DOING IT.** Stolen or fixed session IDs stay valid
+   indefinitely in designs made with the brain.
+
+   **Result.** Recall 5 of 5 (possibly helped by this morning's reading);
+   the card centres on the lifecycle decisions. 401 in the brain.
+
 ### Card 111 · System-design brain, mass assignment: which fields a request may set (R-103) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (399 cards) has authorisation per request and

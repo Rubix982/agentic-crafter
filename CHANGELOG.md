@@ -163,3 +163,4 @@
 - [R-101] System-design brain: CSRF defences (OWASP); 398 cards — findings [R-101]
 - [R-102] System-design brain: Content Security Policy (OWASP); 399 cards — findings [R-102]
 - [R-103] System-design brain: mass assignment and property-level authorisation (OWASP); 400 cards — findings [R-103]
+- [R-104] System-design brain: session lifetime (timeouts, renewal, logout; OWASP); 401 cards — findings [R-104]

@@ -1810,3 +1810,11 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - OWASP Mass Assignment: names by framework (mass assignment, autobinding, object injection); GitHub 2012 public-key case; prefer DTOs or explicit allow-lists; a block-list alone leaves new or overlooked fields bindable.
 - OWASP API3:2023: merges 2019's excessive data exposure and mass assignment; avoid generic to_json(), cherry-pick returned properties, avoid automatic binding, allow changes only to intended properties, schema-based response validation, minimal responses.
 Confidence: high.
+
+## [R-104] Finding: session lifetime (timeouts, renewal, logout)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md, from the OWASP Session Management Cheat Sheet saved for R-044; evidence quote found in the cited section (verified.tsv, 401 rows). Recall frozen first (experiments/security-recall/memory-8.md): 5 of 5, possibly helped by earlier reading.
+- Regenerate the session ID after privilege changes, above all at login; idle timeouts 2–5 minutes (high value) or 15–30 (low risk); absolute timeout, e.g. 4–8 hours for an office-day app; expiry "must be enforced server-side"; logout invalidates on the server and is reachable from every page; reauthenticate after risk events (password or email change, new device, account recovery).
+Confidence: high.

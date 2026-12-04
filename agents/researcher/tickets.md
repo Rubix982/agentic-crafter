@@ -2830,3 +2830,29 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-103]
 
 **Closed:** 2026-12-04
+
+### R-104 · System-design brain: session lifetime (timeouts, renewal, logout)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 112). After freezing recall, re-read the saved
+OWASP Session Management Cheat Sheet (system-design-brain/sources/
+owasp-cs-session.txt) sections on session ID renewal and expiration. Append
+one card (websec.session-lifetime) to system-design-brain/cards/websec.md;
+audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.session-lifetime, appended; source already registered as owasp-cs-session); verified.tsv (401, "in the cited section"); SKILL.md body count; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-8.md (frozen, hash in frozen.sha256): 5 of 5 supported, possibly helped by reading the sheet's other sections this morning
+- agents/shared/findings.md → [R-104]
+
+**Closed:** 2026-12-04

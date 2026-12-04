@@ -259,3 +259,20 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: GitHub, 2012: through mass assignment, a user was able to upload his public key to any organisation and so make changes in its repositories (massassign-owasp, "Introduction").
 - source: OWASP Mass Assignment Cheat Sheet, section "Introduction" (also OWASP API3:2023, "How To Prevent") [doc massassign-owasp]
 - evidence: "Prefer dedicated input objects, such as Data Transfer Objects (DTOs), containing only fields the caller may edit"
+
+### websec.session-lifetime
+- phase: security
+- ask: Once a user is signed in, how long does the session last when idle and at most, does its ID change when the user's privileges change, what does logout actually invalidate, and which actions demand signing in again?
+- drives: Idle and absolute timeouts enforced on the server; session ID regeneration at login and other privilege changes; server-side invalidation on logout and expiry; a logout control on every page; re-authentication before sensitive changes.
+- branches:
+  - if the session ID stays the same across login -> regenerate it after any privilege change, above all when an anonymous visitor signs in, or an attacker who planted an ID beforehand (session fixation) inherits the signed-in session (owasp-cs-session, "Session ID Life Cycle").
+  - if sessions never expire -> set an idle timeout; the sheet's common ranges are 2–5 minutes for high-value applications and 15–30 minutes for low-risk ones (owasp-cs-session, "Session Expiration").
+  - if an attacker keeps a stolen session busy -> the idle timeout will not stop them; also set an absolute timeout counted from when the session was created, for example 4 to 8 hours for an application used through an office day (owasp-cs-session, "Session Expiration").
+  - if the timeout is tracked in the client (a timestamp in the token or a script) -> an attacker can extend it; enforce expiry on the server (owasp-cs-session, "Session Expiration").
+  - if logout only deletes the cookie -> invalidate the session on the server too, and provide a visible logout control reachable from every page (owasp-cs-session, "Session Expiration").
+  - before critical changes (password, email address, account recovery) or after sign-ins from a new device or suspicious address -> require the user to authenticate again (owasp-cs-session, "Reauthentication After Risk Events").
+  - if the product uses long-lived tokens instead of server sessions -> [inferred] the same questions apply to token lifetime and revocation; a token that cannot be revoked outlives a logout.
+- skip when: [inferred] The product has no signed-in users.
+- story: The sheet's reason for the absolute timeout: once a session is hijacked, the attacker can generate activity periodically to keep it alive, so only a hard limit from creation ends it (owasp-cs-session, "Session Expiration").
+- source: OWASP Session Management Cheat Sheet, section "Session Expiration" (also "Session ID Life Cycle", "Reauthentication After Risk Events") [doc owasp-cs-session]
+- evidence: "Session timeout management and expiration must be enforced server-side."
