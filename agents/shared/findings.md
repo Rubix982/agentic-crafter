@@ -1214,3 +1214,13 @@ _Date: 2026-12-04_
 - Informal search check (queries written by Claude, not pre-registered): 2 of 3 put the intended decide.* card in the company brain's top two; "is AI making my team ship faster but break more" did not.
 
 Confidence: high for quotes; medium for the inferences, which are marked; METR's trial is small and DORA is correlational.
+
+## [E-035] Finding (part 1): the company brain's search finds a relevant card for every test brief
+
+_Date: 2026-12-04_
+
+- Six founder briefs written for the test (experiments/company-test/briefs.json, hashed). The brain's `search` on each brief's full text put a gold card in the top 3 for 6 of 6 briefs, meeting the prediction in Card 48 (at least 5 of 6). 10 of 13 gold links were in the top 5.
+- Misses: company.pricing ranked 8th for the pricing brief (company.first-customers ranked 1st), company.first-customers 7th for the clinic brief, and company.compete-or-avoid outside the top 10 for the "beat Zapier" brief.
+- Part 2, whether consulting the brain changes answers, is prepared (run.py, score.py validated on hand-written answers, dry runs complete) and waits for the user's approval of 18 billed calls (at most $27).
+
+Confidence: high for the counts; six briefs is a small set, written by the author of the cards.

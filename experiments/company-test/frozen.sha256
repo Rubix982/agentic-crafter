@@ -1,0 +1,6 @@
+f92285fff6cb6ee9292433465b3013df64fabb21dabc78ba5a820baafb6211e5  briefs.json
+dadb6c1adcdf5c8750b15fe23888611eb8564019163d52cdd07362e0756dc492  design.md
+e1ed243a5592aba17a6ecea46d9696182b57661f78b3552a5fcecf420c08abdc  score.py
+ea489df28c3ddbc66b0583d20fa25d7e19c559754117ab459eb25a374e5b0345  run.py
+c79c9deb92482e7abeb0b4ddcd1efe77bc265faf9021bd60df09717623dc282e  retrieval.py
+# design.md amended once before any billed run: the recall tally was corrected from 79/80 to 77/80 fully supported.

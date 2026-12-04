@@ -1,0 +1,1 @@
+Focus on a narrow segment first: pick one practice area, such as small real-estate firms, and win it. Price on the value to the firm, the billable hours saved, not on your costs. Get two or three reference customers and a case study before widening. Drop the free tier for lawyers; offer a paid pilot instead.

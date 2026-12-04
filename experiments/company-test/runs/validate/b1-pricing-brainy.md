@@ -1,0 +1,1 @@
+Unlimited drafting at a flat $20 is risky: model costs vary a lot between users, and heavy users can cost more than they pay, which is why Cursor moved to a usage allowance in 2025 and then faced a backlash for announcing it badly. Consider a usage allowance or pricing per contract drafted. And if doubling the price would lose fewer than half your customers, the price is too low.

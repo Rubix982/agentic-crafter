@@ -978,3 +978,31 @@ three questions and expected cards fixed in Card 44 before running.
 - agents/shared/findings.md → [E-034]; threads.md → T-018
 
 **Closed:** 2026-12-03
+
+---
+
+### E-035 · Company brain usefulness test: briefs, rubric, retrieval, billed harness
+
+**Status:** blocked
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 48). In experiments/company-test/: briefs.json
+(six founder briefs, gold cards, rubric of classic and brain-specific points
+as regexes), design.md (conditions, measures, predictions, limits),
+retrieval.py (company-brain search on each brief, gold ranks), run.py
+(claude -p --bare per brief and condition A/P/B, 400-word cap, --dry-run,
+--budget), score.py (regex scoring). Freeze briefs.json, design.md and
+score.py by sha256 before any run. Validate score.py on hand-written answers.
+Run retrieval.py. Do not run billed calls without the user's approval.
+
+**Blockers:**
+
+- The user's approval for the billed part: 18 `claude -p` calls capped at $1.50 each, at most $27 (experiments/company-test/design.md, Part 2). Part 1 (retrieval) is done.
+
+**Artifacts:** —
+
+**Closed:** —

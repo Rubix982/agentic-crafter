@@ -11,7 +11,30 @@
 
 ---
 
-## Live card · none open
+## Live card · Card 48 · Does the company brain change founder advice? (E-035) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain has 13 cards (68 quotes verified) and
+   no test of whether consulting it changes an answer. Recall checks showed
+   Claude already knows the books' main claims (77 of 80 frozen claims fully
+   supported, 3 partly, across four checks), so the brain can only add niche points and
+   dated 2025–2026 evidence.
+2. **WHAT WE ARE DOING.** Write six founder briefs with gold cards and a
+   scoring rubric (classic points and brain-specific points, each a regex),
+   freeze them by hash, run the free retrieval part now, and prepare the
+   billed part (plain A, placebo P, brain B; one answer each per brief) for
+   the user's approval.
+3. **WHY.** It is not known whether the brain's niche points and recent
+   cases reach the answer, or whether Claude already brings them unaided.
+4. **WHAT IS AFFECTED.** experiments/company-test/ (new); README's claim
+   about the company brain; T-018 if retrieval misses.
+5. **CONCLUSION IF WE DO IT.** Retrieval: if a gold card is in the top 3 for
+   at least 5 of 6 briefs, search is adequate for this brain; if not, T-018
+   applies here too. Usefulness (after approval): if B beats both A and P by
+   at least 1 brain-specific point per brief on average, with classic points
+   no more than 0.5 lower than A, the brain adds something; otherwise "no
+   effect detected at this size", and the cards are reference material only.
+6. **CONSEQUENCE OF NOT DOING IT.** Thirteen cards whose value to an answer
+   is assumed; more batches would add to an untested asset.
 
 ---
 
