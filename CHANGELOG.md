@@ -186,3 +186,4 @@
 - [R-124] Coding-styles brain: formatting (Effective Go; Google review guide; Clean Code ch. 5); 29 cards — findings [R-124]
 - [R-125] System-design brain: money amounts (Stripe currencies; PostgreSQL numeric and money; Python decimal); 415 cards — findings [R-125]
 - [E-040] System-design brain: last unverified quote fixed (Release It! p. 155, pull-quote interleaving); audit 0 not found — ticket E-040
+- [R-126] System-design brain: adding two-factor sign-in for users (OWASP Multifactor Authentication Cheat Sheet); 416 cards — findings [R-126]

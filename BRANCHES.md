@@ -68,6 +68,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Receiving webhooks | Stripe and GitHub receiver rules (existing card pay.webhook-events widened, no new card) | built (R-120) | Stripe Docs; GitHub Docs (free) |
 | OAuth sign-in | code flow with PKCE, exact redirect URIs, CSRF, mix-up, no password grant, narrow scopes (1 card, in websec.md) | built (R-121) | IETF RFC 9700 (free) |
 | Reset and sign-in links | token life cycle, trusted base URL, enumeration, sessions after reset, recovery after compromise (1 card, in websec.md) | built (R-123) | OWASP cheat sheet (free) |
+| Two-factor sign-in for users | factors, every login path, step-up, OTP and TOTP seed handling, recovery, factor changes (1 card, in websec.md) | built (R-126) | OWASP cheat sheet (free) |
 | Money amounts | minor units, exact decimals, zero-decimal and special-case currencies, minimum charges (1 card, in pay.md) | built (R-125) | Stripe, PostgreSQL, Python docs (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |

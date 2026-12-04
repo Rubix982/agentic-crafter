@@ -21,6 +21,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc asvs-front, asvs-what, asvs-cert, asvs-v4: OWASP Application Security Verification Standard 5.0.0 (May 2025): frontispiece; "What is the ASVS?"; "Assessment and Certification"; "Changes Compared to v4.x"; markdown from the OWASP/ASVS repository, fetched 2026-12-04, cited by "## " section (added R-113).
 - doc oauth-rfc9700: IETF RFC 9700, "Best Current Practice for OAuth 2.0 Security" (BCP 240, January 2025), plain text with section numbers turned into "## " headings for the audit (added R-121).
 - doc reset-owasp: OWASP Forgot Password Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-123).
+- doc mfa-owasp: OWASP Multifactor Authentication Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-126).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -422,3 +423,22 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's warning about recovery after a compromise: an attacker may still hold an active session or may already have changed the recovery address or MFA method, so resetting the password alone may not give the account back (reset-owasp, "Forgot Password Service").
 - source: OWASP Forgot Password Cheat Sheet, section "Methods" (also "Introduction", "Forgot Password Service", "Account Lockout") [doc reset-owasp]
 - evidence: "The URL should either be hard-coded, or validated against a list of trusted domains."
+
+### websec.adding-mfa
+- phase: security
+- ask: If users can turn on a second factor, which factors are offered, does every way of signing in (web, API, mobile app) require it, when is it asked for again, how are one-time codes and authenticator seeds stored, and how does someone who loses the factor get back in without giving attackers a way around it?
+- drives: The factors offered (authenticator app codes, passkeys, SMS as a restricted fallback); the sign-in paths that must check them; actions that require the factor again; code lifetime, attempt limits and storage; TOTP seed encryption and the replay check; recovery codes and the support process; notifications when a factor fails or changes; whether to buy MFA as a service.
+- branches:
+  - if you are choosing what to offer -> require some form of MFA for all users where you can, offer authenticator-app codes (TOTP), require MFA for administrators, have a secure way to reset it, and consider MFA as a service; two instances of the same factor (a password and a PIN) are not MFA (mfa-owasp, "Quick Recommendations"; "Introduction").
+  - if the product has an API or a mobile app as well as the website -> every way of signing in must require MFA or have other protection; separate API logins and mobile apps are the commonly missed path (mfa-owasp, "Implementing MFA").
+  - if a user changes the password or email, disables MFA, or becomes an administrator for the session -> ask for the second factor again (mfa-owasp, "Implementing MFA").
+  - if the server sends one-time codes -> give them a short lifetime, make them single-use, limit attempts, invalidate on success, never log them, store them hashed only for short-term protection (a 6-digit code has about a million values), consider 8 digits, and replace the old code on resend (mfa-owasp, "Implementing MFA").
+  - if you use authenticator apps -> the server keeps a long-lived seed that cannot be hashed: encrypt it (ideally with a KMS or HSM key), never send it back after enrolment, accept the current time step and at most one previous step, reject a code already accepted for that user, and make the user enrol a new seed after a breach, since a password change does not invalidate it (mfa-owasp, "Implementing MFA").
+  - if a correct password is followed by a failed second factor -> offer another factor or MFA reset, and notify the user with time, browser and location, since the password may be compromised (mfa-owasp, "Implementing MFA").
+  - if someone loses their factor -> give single-use recovery codes at setup, or several factors, or a rigorous support process to verify identity; whatever you choose must not become a way to bypass MFA (mfa-owasp, "Implementing MFA").
+  - if a factor is being replaced (new phone, new app) -> require an existing enrolled factor first, do not rely on the session alone, apply risk checks, and notify the user by email or push (mfa-owasp, "Implementing MFA").
+  - if passkeys serve as the second factor -> require user verification and check the user-verification flag on the server; a touch confirming presence is not a second factor (mfa-owasp, "Implementing MFA").
+- skip when: [inferred] Sign-in is delegated entirely to an identity provider that enforces MFA; check its settings against this list instead.
+- story: The sheet's case for MFA: weak, re-used or stolen passwords are the most common way accounts are compromised, and Microsoft's analysis suggests MFA would have stopped 99.9% of account compromises (mfa-owasp, "Advantages").
+- source: OWASP Multifactor Authentication Cheat Sheet, section "Implementing MFA" (also "Introduction", "Advantages", "Quick Recommendations") [doc mfa-owasp]
+- evidence: "Require reauthentication with an existing enrolled factor before allowing changes."

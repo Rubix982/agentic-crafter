@@ -177,6 +177,7 @@ WEB = {
     "webhooks-github-failed": ("webhooks-github-failed.txt", None),  # GitHub Docs, Handling failed webhook deliveries (R-120)
     "oauth-rfc9700": ("oauth-rfc9700.txt", None),  # IETF RFC 9700, Best Current Practice for OAuth 2.0 Security (BCP 240, January 2025) (R-121)
     "reset-owasp": ("reset-owasp.txt", None),  # OWASP Forgot Password Cheat Sheet (markdown) (R-123)
+    "mfa-owasp": ("mfa-owasp.txt", None),  # OWASP Multifactor Authentication Cheat Sheet (markdown) (R-126)
     "money-stripe-currencies": ("money-stripe-currencies.txt", None),  # Stripe Docs, Supported currencies (markdown) (R-125)
     "money-pg-numeric": ("money-pg-numeric.txt", None),  # PostgreSQL docs, 8.1 Numeric Types (R-125)
     "money-pg-money": ("money-pg-money.txt", None),  # PostgreSQL docs, 8.2 Monetary Types (R-125)

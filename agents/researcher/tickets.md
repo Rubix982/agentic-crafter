@@ -3454,3 +3454,31 @@ with &&.
 
 **Closed:** 2026-12-04
 
+### R-126 · System-design brain: adding two-factor sign-in for users
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 134). Freeze recall in
+experiments/security-recall/memory-18.md (sha256 appended to frozen.sha256)
+before fetching. Fetch OWASP Multifactor Authentication Cheat Sheet
+(markdown from the OWASP/CheatSheetSeries repository) into
+system-design-brain/sources/ (gitignored), WEB key mfa-owasp,
+source-urls.tsv row. Append websec.adding-mfa to cards/websec.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.adding-mfa appended; source in the file header); lookup.py WEB key mfa-owasp; source-urls.tsv; sources/ (gitignored); verified.tsv (416 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-18.md (frozen, frozen.sha256): 5 of 8 fully supported, 3 partly
+- agents/shared/findings.md → [R-126]
+
+**Closed:** 2026-12-04
+

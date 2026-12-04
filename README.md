@@ -87,6 +87,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | websec +1 (ASVS level) | OWASP Application Security Verification Standard 5.0.0: "What is the ASVS?", "Assessment and Certification", "Changes Compared to v4.x" |
 | websec +1 (OAuth sign-in) | IETF RFC 9700, Best Current Practice for OAuth 2.0 Security (January 2025) |
 | websec +1 (reset links) | OWASP Forgot Password Cheat Sheet |
+| websec +1 (MFA) | OWASP Multifactor Authentication Cheat Sheet |
 | pay +1 (money amounts) | Stripe Docs, "Supported currencies"; PostgreSQL "Numeric Types" and "Monetary Types"; Python "decimal" |
 | pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |

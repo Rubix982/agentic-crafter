@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 134 · System-design brain, adding two-factor sign-in for users: factors, recovery and changes (R-126) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (415 cards) says when to offer a second
+   factor and that one option should be phishing-resistant
+   (websec.password-rules-and-passkeys, NIST), but nothing on running it:
+   which factors, recovery codes, when to ask for it again, and how a user
+   changes or loses a factor.
+2. **WHAT WE ARE DOING.** Write one card (websec.adding-mfa) from OWASP's
+   Multifactor Authentication Cheat Sheet (markdown, fetched after this
+   card), quotes checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory-18.md).
+3. **WHY.** Business customers ask "do you support 2FA?" early, and generated
+   2FA code often has no recovery path or lets an attacker remove the
+   factor without re-checking it; it is not known which of the sheet's
+   rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the factor's life cycle; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs made with the brain add a second
+   factor that can be bypassed through recovery or settings.
+
+   **Result.** Recall 5 of 8 fully supported, 3 partly; the card keeps to
+   the sheet, centred on the factor's life cycle (every login path, step-up,
+   code and seed handling, recovery, changes). 416 in the brain.
+
 ### Card 133 · System-design brain, money amounts: minor units, decimals and currencies (R-125) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (414 cards) has payment scope, webhooks and

@@ -2025,3 +2025,12 @@ One card appended to system-design-brain/cards/pay.md; evidence quote in the sav
 - Not in recall: ISK and UGX became zero-decimal but Stripe still requires two-decimal amounts ending in 00; HUF and TWD payouts must be divisible by 100; zero-amount subscription charges allowed for coupons and trials.
 Confidence: high for what the card states.
 
+## [R-126] Finding: adding two-factor sign-in for users
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote in the cited section (verified.tsv, 416 rows; 0 not found since E-040). Recall frozen first (experiments/security-recall/memory-18.md): 5 of 8 fully supported, 3 partly, none contradicted; below 90%, so the card keeps to the sheet.
+- Partly: MF5 (recovery codes and a rigorous support process, yes; "stored hashed" not stated for recovery codes); MF7 (the sheet's point is that every login path, including a separate API and mobile apps, must require MFA, not "check before issuing the session"); MF8 (risk-based prompts, yes; "remember this device" not in the sheet).
+- Not in recall: OTP handling (short TTL, single use, attempt limits, never logged, hashing only for short-term protection, 8 digits, overwrite on resend); TOTP seeds encrypted with KMS/HSM keys and never returned, a window of the current and one previous step, replay rejection, re-enrolment after a breach; passkeys as MFA need the user-verification flag checked on the server; factor changes need an existing factor and out-of-band notification.
+Confidence: high.
+
