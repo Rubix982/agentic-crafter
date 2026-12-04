@@ -8,6 +8,7 @@ Sources, from the user's library:
 - doc twelve-factor: The Twelve-Factor App (12factor.net), factors III Config, IV Backing services, IX Disposability, X Dev/prod parity, XI Logs, fetched 2026-12-04, cited by "## " section (added R-099).
 - doc docker-owasp: OWASP Docker Security Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-107).
 - doc net-cisa-aa23-278a: NSA and CISA joint advisory AA23-278A, "NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations" (5 October 2023; the media.defense.gov PDF refused plain curl with 403, so the cisa.gov HTML is used); doc net-aws-vpc-practices, net-aws-private-nat: AWS VPC User Guide pages; doc net-aws-rds-scenarios, net-aws-rds-vpc: AWS RDS User Guide pages; fetched 2026-12-04 (added R-115).
+- doc push-fcm-tokens: Firebase documentation, "Best practices for FCM registration management" (fetched 2026-12-04; FCM is moving from registration tokens to Firebase Installation IDs, and the guide covers both) (added R-128).
 
 The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts as font-shifted text that cannot be quote-checked, so it is not used. Secrets handling is in websec.secrets-out-of-code; timeouts in general are in the releaseit.* cards; rollbacks in bl.* cards.
 
@@ -209,3 +210,20 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: Ramirez's warning on sticky cookies: without the `nocache` option, an intermediary proxy may cache the response that sets the cookie, and "all users may have gotten the same, cached cookie", putting everyone on one server; `nocache` sends Cache-Control: private (ha pdf p. 80; compare http.personal-responses-not-shared).
 - source: Ramirez, "Load Balancing with HAProxy", pdf p. 47 (chapter "Load Balancing Algorithms"; also pp. 48–52, 80–86)
 - evidence: "The roundrobin algorithm doesn't check how much load is on a server before sending the next request."
+
+### push.device-tokens
+- phase: operate
+- ask: For each app install that can receive push notifications, does the server store its registration (token or installation ID) with a last-seen timestamp, refresh it regularly, delete it when the push service says it is invalid, and stop sending to (and unsubscribe from topics) installs that have gone stale?
+- drives: A registrations table keyed by user and install, with a timestamp updated on every upload; a scheduled refresh from the app (monthly is typical; never more often than weekly); a staleness window checked before sending and by a daily clean-up job; handling of invalid-registration errors; topic resubscription when the ID changes and unsubscription when stale.
+- branches:
+  - if the app uploads its registration once -> upload it on start-up and whenever it changes, and store it with a timestamp updated on every upload, so the server knows when the install last synchronised (push-fcm-tokens).
+  - if registrations are never refreshed -> have the app re-send its current registration on a schedule and update the timestamp even if it did not change; a monthly refresh is the example, and there is no benefit to refreshing more often than weekly (push-fcm-tokens).
+  - if old registrations stay in the table -> pick a staleness window (FCM's default view is one month without connecting), check it before sending, and delete stale ones in a daily job; on Android, FCM expires a registration after 270 days of inactivity and rejects sends to it, while iOS relies on APNs, which has no such expiry (push-fcm-tokens).
+  - if a send returns UNREGISTERED (404), or INVALID_ARGUMENT (400) when the payload is certainly valid -> delete that registration; it will never be valid again (push-fcm-tokens).
+  - if the product uses topics -> resubscribe whenever the installation ID changes, and unsubscribe installs idle beyond the staleness window (push-fcm-tokens).
+  - if delivery rates suddenly look terrible -> check for stale registrations first: sending to them shows up as a dramatic but not valid drop in delivery rates in the console and BigQuery exports (push-fcm-tokens).
+  - if FCM's identifiers are changing under you -> FCM is moving from registration tokens to Firebase Installation IDs; both are supported during the transition, and the same practices apply to both (push-fcm-tokens).
+- skip when: [inferred] The product has no mobile app or web push; email and SMS have their own address-hygiene rules (mail.sender-requirements, websec.sms-pumping).
+- story: The guide's own warning: a device can be lost, destroyed or put into storage and forgotten, and sends and topic fan-outs to its stale registration are unlikely ever to be delivered, while still counting against your delivery figures (push-fcm-tokens).
+- source: Firebase documentation, "Best practices for FCM registration management" [doc push-fcm-tokens]
+- evidence: "There is no benefit to doing the refresh more frequently than weekly."

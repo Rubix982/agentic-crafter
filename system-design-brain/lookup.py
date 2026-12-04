@@ -182,6 +182,7 @@ WEB = {
     "money-pg-numeric": ("money-pg-numeric.txt", None),  # PostgreSQL docs, 8.1 Numeric Types (R-125)
     "money-pg-money": ("money-pg-money.txt", None),  # PostgreSQL docs, 8.2 Monetary Types (R-125)
     "money-py-decimal": ("money-py-decimal.txt", None),  # Python docs, decimal module (R-125)
+    "push-fcm-tokens": ("push-fcm-tokens.txt", None),  # Firebase docs, Best practices for FCM registration management (R-128)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

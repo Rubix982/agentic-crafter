@@ -71,6 +71,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Reset and sign-in links | token life cycle, trusted base URL, enumeration, sessions after reset, recovery after compromise (1 card, in websec.md) | built (R-123) | OWASP cheat sheet (free) |
 | Two-factor sign-in for users | factors, every login path, step-up, OTP and TOTP seed handling, recovery, factor changes (1 card, in websec.md) | built (R-126) | OWASP cheat sheet (free) |
 | Money amounts | minor units, exact decimals, zero-decimal and special-case currencies, minimum charges (1 card, in pay.md) | built (R-125) | Stripe, PostgreSQL, Python docs (free) |
+| Push device tokens | timestamps, refresh, staleness window, invalid-token errors, topics (1 card, in infra.md) | built (R-128) | Firebase docs (free; Apple docs need JavaScript) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |

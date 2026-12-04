@@ -3512,3 +3512,31 @@ cards/focus-and-money.md; audit; SKILL.md (asserted description edit within
 
 **Closed:** 2026-12-04
 
+### R-128 · System-design brain: push notification device tokens
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 136). Freeze recall in
+experiments/infra-recall/memory-8.md (sha256 appended to frozen.sha256)
+before reading. Use Firebase docs, "Best practices for FCM registration
+token management" (fetched with plain curl). Save to
+system-design-brain/sources/ (gitignored), WEB key push-fcm-tokens,
+source-urls.tsv row. Append push.device-tokens to cards/infra.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (push.device-tokens appended; source in the file header); lookup.py WEB key push-fcm-tokens; source-urls.tsv; sources/ (gitignored); verified.tsv (417 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/infra-recall/memory-8.md (frozen, frozen.sha256): 4 of 6 fully supported, 2 partly
+- agents/shared/findings.md → [R-128]
+
+**Closed:** 2026-12-04
+

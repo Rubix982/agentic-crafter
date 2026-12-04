@@ -2044,3 +2044,13 @@ One card appended to company-brain/cards/focus-and-money.md; 2 of 2 evidence quo
 - 2025–2026: one standard web search found Carta's pre-seed reports (e.g. "State of Pre-Seed: 2025 in review"); carta.com returned 403 to plain curl, so per the no-workaround rule no Carta figure is on the card, and the card says so.
 Confidence: high for the arithmetic, which is YC's own worked example.
 
+## [R-128] Finding: push notification device tokens
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote in the saved copy (verified.tsv, 417 rows). The page was fetched once before recall was written, to check that the site serves it, and not read until after (recorded on the recall file). Recall (experiments/infra-recall/memory-8.md): 4 of 6 fully supported, 2 partly; below 90%, the card keeps to the guide.
+- Supported: timestamp on every upload; one-month staleness default and Android's 270-day expiry (APNs has none); UNREGISTERED and INVALID_ARGUMENT mean delete (the latter only with a valid payload); stale registrations distort delivery metrics and topic fan-outs.
+- Partly: PT2 (registrations change and a callback uploads them, yes; the specific causes in recall not checked); PT6 (per-user storage in the Firestore example, yes; several devices per user not stated).
+- Not in recall: FCM is moving from registration tokens to Firebase Installation IDs; refreshing more often than weekly brings no benefit; resubscribe to topics when the ID changes.
+Confidence: high.
+

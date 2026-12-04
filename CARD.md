@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 136 · System-design brain, push notification device tokens: storing, refreshing and pruning them (R-128) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (416 cards) has the notification pipeline
+   (sdi.notification-pipeline: queues, log, opt-in, limits) but nothing on
+   the device tokens push depends on, which change and go stale.
+2. **WHAT WE ARE DOING.** Write one card (push.device-tokens) from Firebase's
+   documentation "Best practices for FCM registration token management",
+   fetched after this card; quotes checked by audit.py. Recall frozen first
+   (experiments/infra-recall/memory-8.md).
+3. **WHY.** Generated push code saves the token once and never refreshes or
+   deletes it; it is not known which of the guide's rules Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the token's life cycle; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Mobile products designed with the brain
+   send to dead tokens and miss users whose tokens changed.
+
+   **Result.** Recall 4 of 6 fully supported, 2 partly; the card keeps to
+   Firebase's guide, centred on the registration's life cycle. 417 in the
+   brain.
+
 ### Card 135 · Company brain, raising a first round with SAFEs: what each one costs in ownership (R-127) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (26 cards) has whether to raise

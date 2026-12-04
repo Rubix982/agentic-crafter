@@ -171,3 +171,4 @@ money-pg-numeric	https://www.postgresql.org/docs/current/datatype-numeric.html
 money-pg-money	https://www.postgresql.org/docs/current/datatype-money.html
 money-py-decimal	https://docs.python.org/3/library/decimal.html
 mfa-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
+push-fcm-tokens	https://firebase.google.com/docs/cloud-messaging/manage-tokens
