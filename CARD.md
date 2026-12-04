@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 132 · Coding-styles brain, formatting: argue about it or let a tool decide (R-124) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (28 cards) has names, comments
+   and code review but nothing on formatting, line length or linters.
+2. **WHAT WE ARE DOING.** Write one card (style.formatting) from Effective
+   Go's "Formatting" section and Google's code review guide (both saved),
+   and Clean Code chapter 5, "Formatting" (local); quotes checked by
+   style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-formatting.md).
+3. **WHY.** AI tools write code in whatever style their training favours and
+   reviews fill with style comments; it is not known which of these
+   sources' rules Claude states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/comments.md,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   handing formatting to a tool; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** Style arguments in review, human or AI,
+   have no card to settle them.
+
+   **Result.** Recall 7 of 8 fully supported, 1 partly; the card centres on
+   handing layout to one tool and treating unlisted style points as nits.
+   29 cards in the coding-styles brain.
+
 ### Card 131 · System-design brain, password reset and email sign-in links (R-123) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (413 cards) says reset responses must not

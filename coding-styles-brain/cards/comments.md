@@ -5,6 +5,7 @@ Sources (local only; quotes checked by `style_audit.py`, results in `verified.ts
 - knuth: Donald E. Knuth, "Literate Programming", *The Computer Journal* 27(2), 1984; PDF from literateprogramming.com, cited as a whole document.
 - sicp: Abelson & Sussman, *Structure and Interpretation of Computer Programs*, preface to the first edition (local copy, as in core.md).
 - pike: Rob Pike, "Notes on Programming in C" (1989), from doc.cat-v.org, cited as a whole document (added R-069).
+- go: Effective Go (go.dev), section "Formatting"; review: Google Engineering Practices, code review guide (as in testing.md); cleancode ch. 5 "Formatting" (added R-124).
 
 ### style.comments
 - dial: code explains itself ↔ prose explains the code
@@ -63,3 +64,27 @@ Sources (local only; quotes checked by `style_audit.py`, results in `verified.ts
   - "The length of a name should correspond to the size of its scope" [cleancode p. 22]
   - "If a name requires a comment, then the name does not reveal its intent." [cleancode p. 18]
   - "Length is not a virtue in a name; clarity of expression is." [pike]
+
+### style.formatting
+- dial: argue about layout by hand ↔ let one tool and one style decide
+- ask: Who decides how the code is laid out (indentation, line length, braces, blank lines): a formatter run on every change, a written style guide, or each person and each AI tool as it goes; and do style comments in review block a change or only suggest?
+- schools:
+  - Effective Go ("Formatting"): formatting issues are "the most contentious but the least consequential"; rather than a long style guide, Go lets the machine decide: gofmt rewrites code into the standard layout, and if its answer looks wrong you rearrange the program (or file a bug), you do not work around it. Tabs for indentation; no line length limit, wrap a line that feels too long.
+  - Google's code review guide: on matters of style, the style guide is the absolute authority; any purely style point not in it is personal preference, so follow the existing code, and if there is none accept the author's. Mark such comments "Nit:" and never block a change on personal style. Reformatting goes in its own change, separate from functional changes, because mixing them hides what changed and complicates merges and rollbacks.
+  - Clean Code (pp. 77–79, 85–86, 90): a source file should read like a newspaper article, high-level ideas at the top and detail increasing downward; blank lines separate concepts and related lines stay together. Significant systems (FitNesse, about 50,000 lines) were built from files typically under 200 lines, none over 500. Programmers prefer short lines; Martin sets his limit at 120 characters. "The team rules": the FitNesse team agreed a style in about 10 minutes, encoded it in the IDE's formatter, and Martin followed it although the rules were not his preference.
+- tune:
+  - less arguing -> adopt the language's standard formatter (or one agreed config), run it on save and in CI, and stop discussing what it decides (go; cleancode p. 90).
+  - easier review -> reformatting in its own change, functional changes in another (review section "The Standard of Code Review").
+  - more readable files -> order each file top-down like a newspaper and keep files small (cleancode pp. 77–78).
+  - with AI-generated code -> [inferred] run the same formatter and linter over generated code before review, so the review is about what the code does, not how the tool happened to lay it out.
+- choose when:
+  - if the language has a standard formatter (gofmt, and comparable tools elsewhere) -> use it unchanged (go).
+  - if a style point is not in the guide -> it is a preference: mark it "Nit:" and do not block (review section "The Standard of Code Review").
+  - if the existing code is formatted differently from what you prefer -> follow the existing code (review section "The Standard of Code Review"; cleancode p. 90).
+- niche:
+  - Go needs fewer parentheses than C or Java, and its shorter precedence hierarchy makes x<<8 + y<<16 mean what the spacing suggests (go).
+  - Martin on line width: across seven Java projects lines cluster around 45 characters, and he calls going beyond 120 "probably just careless" (cleancode pp. 85–86).
+- evidence:
+  - "Formatting issues are the most contentious but the least consequential." [go]
+  - "On matters of style, the style guide is the absolute authority." [review section "The Standard of Code Review"]
+  - "A team of developers should agree upon a single formatting style, and then every member of that team should use that style." [cleancode p. 90]

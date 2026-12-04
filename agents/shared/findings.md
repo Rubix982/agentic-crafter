@@ -2003,3 +2003,14 @@ One card appended to system-design-brain/cards/websec.md; evidence quote in the 
 - The first evidence quote failed because the raw markdown embeds link URLs inside the sentence; replaced with the next, link-free sentence (same lesson as the backslash quotes in R-102).
 Confidence: high.
 
+## [R-124] Finding: formatting, argue about it or let a tool decide
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/comments.md; 3 of 3 evidence quotes verified (coding verified.tsv, 92 quotes). Recall frozen first (experiments/coding-recall/memory-formatting.md): 7 of 8 fully supported, 1 partly (FM7: vertical openness and density read on pp. 78–79; "vertical distance" on p. 80 not read).
+- Effective Go: "most contentious but the least consequential"; gofmt decides, rearrange rather than work around; tabs; no line length limit.
+- Google review guide: the style guide is the absolute authority; unlisted style points are preference ("Nit:", never blocking); follow existing style, else accept the author's; reformatting in a separate CL.
+- Clean Code ch. 5: newspaper metaphor; openness and density; FitNesse files typically under 200 lines, none over 500; Martin's 120-character limit; "the team rules" encoded in the IDE formatter in about 10 minutes.
+- Coding-styles description: "formatting" added; "Gao et al." moved to the body only to stay within 1,400 characters.
+Confidence: high.
+

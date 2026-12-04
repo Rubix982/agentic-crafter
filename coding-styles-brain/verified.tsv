@@ -7,6 +7,9 @@ style.comments	knuth	whole article	in the article	2026-12-04
 style.naming	cleancode	p. 22	on page	2026-12-04
 style.naming	cleancode	p. 18	on page	2026-12-04
 style.naming	pike	whole article	in the article	2026-12-04
+style.formatting	go	whole article	in the article	2026-12-04
+style.formatting	review	section "The Standard of Code Review"	in the cited section	2026-12-04
+style.formatting	cleancode	p. 90	on page	2026-12-04
 style.types-vs-operations	sicp	§2.4.3	in the cited section	2026-12-04
 style.types-vs-operations	cleancode	p. 97	on page	2026-12-04
 style.types-vs-operations	refactoring	p. 68	on page	2026-12-04

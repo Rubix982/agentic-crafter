@@ -3398,3 +3398,30 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-124 · Coding-styles brain: formatting, argue about it or let a tool decide
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 132). Freeze recall in
+experiments/coding-recall/memory-formatting.md (frozen-formatting.sha256)
+before reading. Read Effective Go "Formatting" (key go), Google's code review
+guide on style (key review), and Clean Code ch. 5 (key cleancode, printed
+pages). Append style.formatting to coding-styles-brain/cards/comments.md;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/comments.md (style.formatting appended; sources noted in the file header); verified.tsv (92 quotes); SKILL.md description (asserted, within 1,400; "Gao et al." now body-only) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-formatting.md (frozen, frozen-formatting.sha256): 7 of 8 fully supported, 1 partly
+- agents/shared/findings.md → [R-124]
+
+**Closed:** 2026-12-04
+
