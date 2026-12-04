@@ -17,6 +17,34 @@
 
 ## Closed cards
 
+### Card 128 · System-design brain, receiving webhooks from Stripe, GitHub and others (R-120) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (412 cards) has the sender's side of
+   webhooks (pay.sending-webhooks, Standard Webhooks) but no card for the
+   receiving endpoint a product writes for its payment or code-hosting
+   provider.
+2. **WHAT WE ARE DOING.** Write one card (webhooks.receiving) from Stripe's
+   and GitHub's documentation on handling webhook events, fetched with plain
+   curl after this card; quotes checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory-15.md).
+3. **WHY.** Generated webhook handlers often parse JSON before verifying the
+   signature, process synchronously and assume each event arrives once and
+   in order; it is not known which of the providers' rules Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the handler's checklist; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Payment state in products designed with
+   the brain can be forged, doubled or lost at the one endpoint that
+   receives it.
+
+   **Result.** Field 1 was wrong: pay.webhook-events already covered the
+   Stripe receiver; I had not opened pay.md before writing the card.
+   Recall 11 of 12. No new card; the existing one was widened with GitHub's
+   rules (no automatic redelivery, 10 seconds, event type and action,
+   constant-time comparison). Still 412 in the brain.
+
 ### Card 127 · Company brain, founder foundations: who owns, who runs, who controls, and the 83(b) deadline (R-119) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (24 cards) uses Zero to One's

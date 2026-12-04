@@ -112,6 +112,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | infra +1 (twelve-factor) | The Twelve-Factor App: Config, Backing services, Dev/prod parity, Disposability, Logs |
 | infra +1 (containers) | OWASP Docker Security Cheat Sheet |
 | infra +1 (network exposure) | NSA and CISA advisory AA23-278A (2023); AWS VPC User Guide and RDS User Guide pages |
+| pay (webhook-events widened) | GitHub Docs: best practices for webhooks; validating deliveries; handling failed deliveries |
 | db +1 (time) | W3C, "Working with Time and Timezones" (2026 draft); Skeet, "Storing UTC is not a silver bullet" (2019) |
 | db +1 (search) | PostgreSQL documentation, chapter 12 "Full Text Search" and "pg_trgm" |
 | db +1 (normalisation) | Elmasri & Navathe, Fundamentals of Database Systems, 7th ed., ch. 14 |

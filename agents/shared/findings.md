@@ -1965,3 +1965,13 @@ One card appended to company-brain/cards/money-and-people.md; 4 of 4 evidence qu
 - The IRS "About Form 15620" page returned 404; the form PDF was used.
 Confidence: high for the quotes; the card is marked US-specific and not legal or tax advice.
 
+## [R-120] Finding: receiving webhooks — already covered; existing card widened to GitHub
+
+_Date: 2026-12-04_
+
+The receiving side for Stripe was already a card (pay.webhook-events, R-056). The gap check before opening Card 128 searched for "receiv.*webhook|webhook.*signature" and matched only pay.md's sender card in my reading of the count; I did not open pay.md before opening the card. No new card: pay.webhook-events was widened with four branches from GitHub's and Stripe's documentation, its evidence quote unchanged (verified.tsv still 412 rows, quote in the saved copy).
+- Recall frozen first (experiments/security-recall/memory-15.md): 11 of 12 fully supported, 1 partly (WH6: Stripe's page has three days of retries but only weakly says to subscribe to the needed events; GitHub's says it plainly).
+- New on the card: constant-time signature comparison (GitHub); Stripe's 5-minute default tolerance and that 0 disables it; queueing for spikes such as start-of-month renewals (Stripe); GitHub's 10-second limit, no automatic redelivery (so a scheduled redelivery job), event type and action checks, and X-GitHub-Delivery staying the same on redelivery.
+- The saved Stripe copy from R-056 lacks the constant-time sentence that today's Markdown version has; the card cites GitHub for it.
+Confidence: high.
+

@@ -179,3 +179,4 @@
 - [R-117] System-design brain: load-balancing algorithm and sticky sessions (Ramirez, HAProxy); 412 cards — findings [R-117]
 - [R-118] Company brain: is it working (Lean Startup cohorts; Andreessen; Vohra/Ellis survey; RevenueCat 2026); 24 cards — findings [R-118]
 - [R-119] Company brain: founder foundations (Zero to One; IRS Form 15620; 26 U.S.C. 83); 25 cards — findings [R-119]
+- [R-120] System-design brain: pay.webhook-events widened to GitHub (no new card; the receiver was already covered); 412 cards — findings [R-120]

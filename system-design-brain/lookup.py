@@ -172,6 +172,9 @@ WEB = {
     "net-aws-private-nat": ("net-aws-private-nat.txt", None),  # AWS VPC User Guide, Example: VPC with servers in private subnets and NAT (R-115)
     "net-aws-rds-scenarios": ("net-aws-rds-scenarios.txt", None),  # AWS RDS User Guide, Scenarios for accessing a DB instance in a VPC (R-115)
     "net-aws-rds-vpc": ("net-aws-rds-vpc.txt", None),  # AWS RDS User Guide, Working with a DB instance in a VPC (R-115)
+    "webhooks-github-bp": ("webhooks-github-bp.txt", None),  # GitHub Docs, Best practices for using webhooks (R-120)
+    "webhooks-github-validate": ("webhooks-github-validate.txt", None),  # GitHub Docs, Validating webhook deliveries (R-120)
+    "webhooks-github-failed": ("webhooks-github-failed.txt", None),  # GitHub Docs, Handling failed webhook deliveries (R-120)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

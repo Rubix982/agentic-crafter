@@ -161,3 +161,6 @@ net-aws-vpc-practices	https://docs.aws.amazon.com/vpc/latest/userguide/vpc-secur
 net-aws-private-nat	https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-private-subnets-nat.html
 net-aws-rds-scenarios	https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.Scenarios.html
 net-aws-rds-vpc	https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html
+webhooks-github-bp	https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
+webhooks-github-validate	https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
+webhooks-github-failed	https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries

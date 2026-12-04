@@ -3283,3 +3283,34 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-120 · System-design brain: receiving webhooks (Stripe, GitHub)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 128). Freeze recall in
+experiments/security-recall/memory-15.md (sha256 appended to frozen.sha256)
+before fetching. Fetch with plain curl: Stripe Docs, "Receive Stripe events
+in your webhook endpoint" (and its signature-verification section); GitHub
+Docs, "Best practices for using webhooks" and "Validating webhook
+deliveries". Save to system-design-brain/sources/ (gitignored), WEB keys
+webhooks-stripe-*, webhooks-github-*, source-urls.tsv rows. Append
+webhooks.receiving to cards/pay.md; audit; SKILL.md body; BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Scope note:** no new card. pay.webhook-events (R-056) already covers the Stripe receiver; it was widened instead of duplicated. The gap check missed it because pay.md was not opened before the card was.
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.webhook-events: ask, drives and four branches widened; GitHub sources in the file header); lookup.py WEB keys webhooks-github-bp, webhooks-github-validate, webhooks-github-failed; source-urls.tsv rows; sources/ (gitignored); verified.tsv (412 rows, unchanged quote); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-15.md (frozen, frozen.sha256): 11 of 12 fully supported, 1 partly
+- agents/shared/findings.md → [R-120]
+
+**Closed:** 2026-12-04
+

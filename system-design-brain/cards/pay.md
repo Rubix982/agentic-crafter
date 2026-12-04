@@ -3,6 +3,7 @@
 Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page and section, no page numbers:
 - doc stripe-webhooks: Stripe Docs, "Receive Stripe events in your webhook endpoint", https://docs.stripe.com/webhooks
 - doc stripe-idempotency: Stripe API reference, "Idempotent requests", https://docs.stripe.com/api/idempotent_requests
+- doc webhooks-github-bp, webhooks-github-validate, webhooks-github-failed: GitHub Docs, "Best practices for using webhooks", "Validating webhook deliveries" and "Handling failed webhook deliveries", fetched 2026-12-04 (added R-120).
 - doc google-senders: Google Workspace Admin Help, "Email sender guidelines", https://support.google.com/a/answer/81126
 - doc pay-stripe-pci-guide: Stripe, "A guide to PCI compliance", https://stripe.com/guides/pci-compliance (added R-065)
 - doc pay-stripe-security-guide: Stripe Docs, "Integration security guide", https://docs.stripe.com/security/guide
@@ -13,8 +14,8 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 
 ### pay.webhook-events
 - phase: integrations
-- ask: When the payment provider calls your webhook, do you verify that the call is genuine, answer quickly, and stay correct if the same event arrives twice or events arrive out of order?
-- drives: Signature verification on the raw request body; a fast 2xx response with the real work done afterwards; a table of processed event IDs; handlers that do not depend on event order; reconciliation for missed events.
+- ask: When the payment provider (or GitHub, or any other service) calls your webhook, do you verify that the call is genuine, answer quickly, stay correct if the same event arrives twice or out of order, and recover the deliveries you missed?
+- drives: Signature verification on the raw request body; a fast 2xx response with the real work done afterwards; a table of processed event IDs; handlers that do not depend on event order; reconciliation for missed events, and a redelivery job where the provider does not retry.
 - branches:
   - if events are trusted without checking the signature -> an attacker can send fake events that fulfil orders, grant access or change records; verify the Stripe-Signature header against the endpoint's signing secret before trusting any field ("Verify webhook signatures").
   - if a framework parses or reformats the body -> signature checks fail; verification needs the raw body ("Verify webhook signatures").
@@ -22,6 +23,10 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
   - if the same event can arrive twice -> record processed event IDs and skip ones already handled; occasionally two separate Event objects describe the same change, so also key on the object ID and event type ("Handle duplicate events").
   - if the code assumes events arrive in the order they happened -> Stripe does not guarantee order; do not depend on it, and do not use the created timestamp to order events ("Event ordering").
   - if the endpoint is down -> in live mode Stripe retries delivery for up to three days with exponential backoff; make sure handlers are safe to replay. ("Retry behavior")
+  - if signatures are compared in your own code -> use a constant-time comparison, never a plain == (webhooks-github-validate), and reject timestamps outside a tolerance: Stripe's libraries default to 5 minutes, and a tolerance of 0 switches the check off ("Verify webhook signatures").
+  - if deliveries can spike (Stripe's example: the start of the month, when all subscriptions renew) -> put events on a queue and process them at a rate the system can bear ("Handle events asynchronously").
+  - if the provider is GitHub -> reply with a 2XX within 10 seconds or the delivery counts as failed, and GitHub does not redeliver failed deliveries automatically: run a scheduled job that finds failed deliveries and redelivers them through the API (webhooks-github-bp; webhooks-github-failed).
+  - if the provider adds event types or actions over time -> check both the event type and the action before processing; GitHub's X-GitHub-Delivery ID stays the same on redelivery, so it serves as the duplicate and replay check (webhooks-github-bp).
 - skip when: [inferred] Never, once real payments flow.
 - story: The page's own warning: without verification, fake webhook events could trigger fulfilling orders or granting account access ("Verify webhook signatures").
 - source: Stripe Docs, "Receive Stripe events in your webhook endpoint", section "Handle duplicate events" (also "Event ordering", "Verify webhook signatures") [doc stripe-webhooks]
