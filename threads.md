@@ -233,3 +233,12 @@ kept from going stale?
 **Opened:** 2026-12-04
 **Question:** E-038's 20 questions were written by the author of most expected cards, and the current search already found 23 of 24 in the top 20. Using questions written by the user or taken verbatim from real conversations (with expected cards fixed before searching), is recall still near the ceiling, and do stemming or synonyms then help?
 **Answer:** —
+
+### T-025 · Is Claude's recall of a source weaker on attributions, exact terms and figures than on its general rules?
+
+**Status:** open
+**Parent:** T-001
+**Opened:** 2026-12-05
+**Question:** In the frozen recall tests of R-111 to R-134, the general rules came back correct almost every time, while the misses clustered in who said what (the "lead bullets" line is Bill Turpin's, not Horowitz's; four-year vesting is not in Zero to One), the source's own terms (Kaufman's "Next Best Alternative", not BATNA; setup-structure-discussion, not positions and interests) and specific figures (three-decimal currencies; 16,000 zone states only on 32-bit). If each recall claim were tagged rule / attribution / term / figure before scoring, would the attribution, term and figure classes score clearly lower, and should cards then quote attributions and figures from the page rather than restating them?
+**Answer:** —
+
