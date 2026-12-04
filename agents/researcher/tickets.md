@@ -4236,3 +4236,31 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-155 · Coding-styles brain: DRY (The Pragmatic Programmer) on the duplication card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 163). Freeze recall in
+experiments/coding-recall/memory-dry.md (frozen-dry.sha256) before reading.
+Read Hunt and Thomas, The Pragmatic Programmer (key pragprog, offset 25),
+"The Evils of Duplication" (pdf ~pp. 50–57). Edit
+style.duplication-or-abstraction in coding-styles-brain/cards/simplicity.md:
+add a school line, replace the [inferred] "copies must change together"
+branch with the sourced rule if supported, add an evidence quote; audit;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/simplicity.md (style.duplication-or-abstraction: school, sourced branch, books-differ sentence and evidence quote added; source noted in the file header); verified.tsv (109 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/coding-recall/memory-dry.md (frozen, frozen-dry.sha256): 5 of 5 supported
+- agents/shared/findings.md → [R-155]
+
+**Closed:** 2026-12-05
+

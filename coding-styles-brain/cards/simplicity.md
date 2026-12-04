@@ -7,6 +7,7 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
 - carmack: John Carmack on inlined code (2007 email, published with a 2014 preface by Jonathan Blow), http://number-none.com/blow/john_carmack_on_inlined_code.html.
 - tef: tef, "Write code that is easy to delete, not easy to extend" (2016), https://programmingisterrible.com/post/139222674273/write-code-that-is-easy-to-delete-not-easy-to (saved from the Internet Archive; the site refuses automated fetches).
 - cleancode, sicp: as in core.md.
+- pragprog: Hunt & Thomas, *The Pragmatic Programmer* (1999), "The Evils of Duplication", printed pages (added R-155).
 
 "Niche" here means not among the claims Claude wrote from memory before reading these sources (experiments/coding-recall/memory-simple.md).
 
@@ -22,6 +23,7 @@ Added R-110: pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1
   - tef (2016): copy-paste first, because reusable code is easier to build in hindsight from a couple of real uses; pull code up into a function once it has been pasted "enough times", starting with stateless utilities.
   - Metz (2016): duplication is far cheaper than the wrong abstraction. Shared code that has grown parameters and conditionals for different callers is the wrong abstraction; inline it back into every caller, delete what each caller does not use, then look again.
   - Carmack (2007): even so, "code duplication is a greater evil" than the second-order problems of sharing; his remedy is to arrange the work to happen in one place, perhaps with flags, and inline it there.
+  - The Pragmatic Programmer (pp. 26–33), the original DRY: "Every piece of knowledge must have a single, unambiguous, authoritative representation within a system" (tip 11). It is about knowledge, in specifications, processes and programs, not only code: with the same thing in two places, "It isn't a question of whether you'll remember: it's a question of when you'll forget." Four sources: imposed (the environment seems to require it; generate one representation from the other), inadvertent (design mistakes such as a Line storing a length derivable from its ends), impatient (copying under time pressure; Y2K) and interdeveloper (a US state audit found over 10,000 programs, each with its own Social Security number validation); tip 12, "Make It Easy to Reuse".
 - tune:
   - simpler -> leave the second copy; extract when a third use shows what is really common (tef). [inferred: "third"; tef says "a couple of examples"]
   - more abstraction -> extract on the first repetition and name the pattern (cleancode p. 48; sicp §1.3).
@@ -29,8 +31,8 @@ Added R-110: pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1
 - choose when:
   - if callers pass flags or options that make the shared code behave differently for each -> it is the wrong abstraction (metz).
   - if the duplicated code is a stateless utility ("open a config file and give me a hash table") -> extract it (tef, step 2).
-  - if the copies must change together (a rule that must never diverge, such as a tax rate) -> extract now; duplication that must stay in step is the expensive kind. [inferred]
-- books differ: Clean Code and Carmack treat duplication as the greater evil; Metz and tef treat a premature or wrong abstraction as the greater evil. They agree on the tool (one place for one idea) and disagree on timing.
+  - if the copies represent the same piece of knowledge, so they must change together (a rule that must never diverge, such as a tax rate) -> give it one authoritative representation now; this is what DRY forbids (pragprog p. 27). [inferred: that two blocks of similar code encoding different knowledge fall outside DRY, which would reconcile it with Metz and tef]
+- books differ: Clean Code and Carmack treat duplication as the greater evil; Metz and tef treat a premature or wrong abstraction as the greater evil. They agree on the tool (one place for one idea) and disagree on timing. The Pragmatic Programmer frames DRY as duplicated knowledge rather than duplicated text, which narrows the dispute without settling it.
 - niche:
   - The sunk-cost trap: the more complicated a wrong abstraction has become, the more its presence seems to argue that it must be important, so people keep extending it (metz).
   - After inlining a wrong abstraction, the callers often turn out to have been running fairly different code all along (metz).
@@ -40,6 +42,7 @@ Added R-110: pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1
   - "If you find yourself passing parameters and adding conditional paths through shared code, the abstraction is incorrect." [metz]
   - "easier to do in hindsight with a couple of examples of use in the code base" [tef]
   - "Duplication may be the root of all evil in software." [cleancode p. 48]
+  - "It isn’t a question of whether you’ll remember: it’s a question of when you’ll forget." [pragprog p. 27]
   - "In almost all cases, code duplication is a greater evil than whatever second order problems arise" [carmack]
 
 ### style.simple-not-easy

@@ -2313,3 +2313,12 @@ One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quote
 - The link from saboteurs to mutation-testing tools is marked [inferred] on the card.
 Confidence: high.
 
+## [R-155] Finding: DRY as knowledge, added to the duplication card
+
+_Date: 2026-12-05_
+
+No new card; style.duplication-or-abstraction gained a school, a sourced branch and an evidence quote (coding verified.tsv, 109 quotes). Recall frozen first (experiments/coding-recall/memory-dry.md): 5 of 5 supported (the DRY definition; knowledge, not only code; the four kinds of duplication; generators, high-level comments, the Line example, a project librarian; tip 12).
+- The card's [inferred] branch "copies that must change together should be extracted now" is now sourced to DRY (p. 27); a remaining inference is marked: that similar code encoding different knowledge falls outside DRY, which would reconcile it with Metz and tef.
+- Not in recall: "It isn't a question of whether you'll remember: it's a question of when you'll forget."; the telex test specification generated from the document; the US state audit with over 10,000 Social Security number validations; localising a cached violation inside the class.
+Confidence: high.
+

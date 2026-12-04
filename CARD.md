@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 163 · Coding-styles brain, DRY as knowledge, not text: adding The Pragmatic Programmer to the duplication card (R-155) · 2026-12-05
+
+1. **WHERE WE ARE.** style.duplication-or-abstraction (Clean Code, SICP,
+   tef, Metz, Carmack) has an [inferred] branch: copies that must change
+   together should be extracted now. The Pragmatic Programmer's "The Evils
+   of Duplication" (pdf pp. ~50–57), the original DRY, is not cited.
+2. **WHAT WE ARE DOING.** Read that section and add it to the existing card
+   as a school (no new card), replacing the inference if the text supports
+   it; quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-dry.md).
+3. **WHY.** DRY is usually quoted as "never repeat code", which the card's
+   other schools dispute; it is not known whether Claude states the
+   original (knowledge, not text) correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/simplicity.md,
+   verified.tsv); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the text defines DRY as knowledge, the
+   inferred branch becomes sourced and the card's disagreement narrows; if
+   not, the card says what DRY does claim.
+6. **CONSEQUENCE OF NOT DOING IT.** The card's key distinction between
+   harmless and harmful duplication stays unsourced.
+
+   **Result.** Recall 5 of 5; the text defines DRY as knowledge, so the
+   inferred branch is now sourced and the card's disagreement narrows (still
+   open). Still 36 cards in the coding-styles brain.
+
 ### Card 162 · Coding-styles brain, testing the tests: saboteurs and state coverage (R-154) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (35 cards) has test first,
