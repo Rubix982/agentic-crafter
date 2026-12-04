@@ -1663,3 +1663,32 @@ reinstall; commit and push.
 - agents/shared/findings.md → [R-060]
 
 **Closed:** 2026-12-04
+
+### R-061 · System-design brain: cloud budgets alert, they do not stop spending
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 67). Fetch Google Cloud's "Create, edit, or delete
+budgets and budget alerts" and "Disable billing usage with notifications"
+pages and AWS's Budgets overview and budget actions pages into
+agents/researcher/findings/web-sources/cost/, one folder per source, parsed
+with `python3 -I`. Write system-design-brain/cards/cost.md (one or two
+cards); copy sources; WEB entries; URL rows; audit; update SKILL.md,
+BRANCHES.md (rate limiting at the edge: covered by sdi.rate-limit-distributed,
+bl.quota-experience, sre.load-controls-interact, llm.unbounded-consumption),
+README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/cost.md (cost.budget-is-not-a-cap); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (372); SKILL.md; BRANCHES.md (rate limiting at the edge marked covered); README; skill reinstalled
+- experiments/cost-recall/memory.md (frozen): 4 of 5 supported, 1 partly; missed Google's spend cap budgets and AWS AI budgets that block Bedrock
+- agents/shared/findings.md → [R-061]
+
+**Closed:** 2026-12-04

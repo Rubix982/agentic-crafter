@@ -105,6 +105,12 @@ WEB = {
     "tls-le-email": ("tls-le-email.txt", None),  # Let's Encrypt, Expiration Notification Service Has Ended (2025-06-26)
     "tls-mdn-hsts": ("tls-mdn-hsts.txt", None),  # MDN, Strict-Transport-Security
     "tls-hsts-preload": ("tls-hsts-preload.txt", None),  # hstspreload.org
+    "cost-gcp-budgets": ("cost-gcp-budgets.txt", None),  # Google Cloud Billing, budgets and budget alerts (R-061)
+    "cost-gcp-disable": ("cost-gcp-disable.txt", None),  # Google Cloud Billing, disable billing with notifications
+    "cost-gcp-spendcap": ("cost-gcp-spendcap.txt", None),  # Google Cloud Billing, manage a spend cap budget
+    "cost-aws-budgets": ("cost-aws-budgets.txt", None),  # AWS Cost Management, managing costs with AWS Budgets
+    "cost-aws-actions": ("cost-aws-actions.txt", None),  # AWS Cost Management, configuring budget actions
+    "cost-aws-block-bedrock": ("cost-aws-block-bedrock.txt", None),  # AWS Cost Management, blocking Bedrock usage with an AI budget
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

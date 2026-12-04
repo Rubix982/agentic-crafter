@@ -40,3 +40,5 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Dependencies | packages models invent; inspect before adopting; install what you reviewed (3 cards) | built (R-058) | arXiv 2406.10279; Cox 2019; npm, pip docs; NVD CVE-2024-3094 (free) |
 | HTTP caching | personal responses never in shared caches; versioned static assets (2 cards) | built (R-059) | RFC 9111; MDN; Valve statement 2015 (free) |
 | TLS and HTTPS | automated certificate renewal; HTTPS-only with HSTS (2 cards) | built (R-060) | CA/B Forum SC-081; Let's Encrypt posts; MDN; hstspreload.org (free) |
+| Cloud spend | budgets alert, they do not cap; spend caps and budget actions (1 card) | built (R-061) | Google Cloud Billing docs; AWS Cost Management docs (free) |
+| Rate limiting at the edge | covered by sdi.rate-limit-distributed, bl.quota-experience, sre.load-controls-interact, llm.unbounded-consumption, saas.noisy-neighbour | covered (R-061 check) | no new card |

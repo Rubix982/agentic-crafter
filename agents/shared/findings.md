@@ -1399,3 +1399,14 @@ Two cards in system-design-brain/cards/tls.md, evidence quotes found in the save
 - hstspreload.org: "While HSTS is recommended, HSTS preloading is not recommended", because major browsers now upgrade navigations to HTTPS themselves.
 Also: ballot SC-081v3 passed with 25 of 30 certificate issuers voting yes (vote ended 11 April 2025); Let's Encrypt expiry emails ended 4 June 2025.
 Confidence: high for quoted dates; the 200/100-day intermediate steps are unverified here.
+
+## [R-061] Finding: cloud budgets alert, they do not stop spending (with two new exceptions)
+
+_Date: 2026-12-04_
+
+One card in system-design-brain/cards/cost.md, evidence quote found in the saved copy (verified.tsv, 372 rows). Recall frozen first (experiments/cost-recall/memory.md): 4 of 5 supported, 1 partly (CB1, "budgets do not cap", now holds only for alerts-only budgets).
+- Google: default alerts at 50/90/100% of actual spend; actual costs typically within a day, sometimes over 24 hours; disabling billing ends all services and resources might be irretrievably deleted.
+- New since training: Google "spend cap budgets" pause a service for the rest of the month at 100% of gross estimated cost; limited to one project and one eligible service (Gemini API, Gemini Enterprise Agent Platform, Cloud Run, Cloud Run functions), monthly, not instant, overages billed. AWS AI budgets can block new Bedrock requests at 100% via SCPs from the management account; AI cost budgets update within minutes.
+- AWS Budgets update up to three times a day, 8–12 hours apart; budget actions apply IAM policies or SCPs or stop EC2/RDS instances, automatically or after approval.
+- Rate limiting at the edge: no new card; five existing cards cover it (BRANCHES.md).
+Confidence: high; vendor pages change often, so the card names the fetch date.

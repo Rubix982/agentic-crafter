@@ -81,3 +81,9 @@ tls-le-64	https://letsencrypt.org/2026/10/07/64-day-certs/
 tls-le-email	https://letsencrypt.org/2025/06/26/expiration-notification-service-has-ended/
 tls-mdn-hsts	https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
 tls-hsts-preload	https://hstspreload.org/
+cost-gcp-budgets	https://cloud.google.com/billing/docs/how-to/budgets
+cost-gcp-disable	https://cloud.google.com/billing/docs/how-to/disable-billing-with-notifications
+cost-gcp-spendcap	https://cloud.google.com/billing/docs/how-to/budgets-spend-caps
+cost-aws-budgets	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+cost-aws-actions	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html
+cost-aws-block-bedrock	https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-block-bedrock.html

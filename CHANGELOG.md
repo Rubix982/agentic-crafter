@@ -117,3 +117,4 @@
 - [R-058] System-design brain: dependencies (packages models invent, inspect before adopting, install what you reviewed); 367 cards — findings [R-058]
 - [R-059] System-design brain: HTTP caching (personal responses never in shared caches, versioned static assets); 369 cards — findings [R-059]
 - [R-060] System-design brain: TLS (automated certificate renewal under shrinking lifetimes, HTTPS-only with HSTS); 371 cards — findings [R-060]
+- [R-061] System-design brain: cloud spend (budgets alert, they do not cap; spend caps, budget actions); rate limiting at the edge marked covered; 372 cards — findings [R-061]

@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 67 · System-design brain, cloud spend: budgets alert, they do not stop (R-061) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (371 cards) covers model-cost runaway
+   (llm.unbounded-consumption) and per-customer quotas, but not what stops
+   the cloud bill itself when something loops or is abused.
+2. **WHAT WE ARE DOING.** Write one or two cards from Google Cloud's budget
+   and disable-billing pages and AWS's Budgets pages (fetched after this
+   card), quotes checked by audit.py. Recall frozen first
+   (experiments/cost-recall/memory.md).
+3. **WHY.** A solo founder's worst cloud week is a surprise bill; it is not
+   known whether Claude states correctly that budgets alert but do not cap,
+   or how late billing data arrives.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/cost.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md (also marks rate limiting at the edge
+   as covered by existing cards); README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres
+   on the design choice (alert, act, or cap); if lower, it corrects facts.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs keep a budget alert as if it
+   were a spending limit.
+
+   **Result.** Recall 4 of 5 supported, 1 partly: "budgets do not cap" is
+   now true only of alerts-only budgets. Google added spend cap budgets
+   (one project, one eligible service, monthly, not instant) and AWS added AI
+   budgets that block Bedrock requests. One card; 372 in the brain.
+
 ### Card 66 · System-design brain, TLS certificates and HTTPS-only (R-060) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (369 cards) has no card on certificates or

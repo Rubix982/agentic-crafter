@@ -63,6 +63,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | deps 3 | Spracklen et al., package hallucinations (arXiv 2406.10279); Cox, "Our Software Dependency Problem"; npm ci and pip secure-installs docs; NVD CVE-2024-3094 |
 | http 2 | RFC 9111 "HTTP Caching"; MDN "HTTP caching"; Valve, "Update on Christmas Issues" (2015) |
 | tls 2 | CA/Browser Forum ballot SC-081v3; Let's Encrypt posts (2025-06, 2025-12, 2026-10); MDN Strict-Transport-Security; hstspreload.org |
+| cost 1 | Google Cloud Billing docs (budgets, spend caps, disabling billing); AWS Cost Management docs (Budgets, budget actions, AI budgets) |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |
 | gpu 12 | Mooncake (Kimi's serving system), DeepSeek's V3/R1 inference overview, Orca, vLLM, and two model providers' docs on rate limits, prompt caching and batch processing |
