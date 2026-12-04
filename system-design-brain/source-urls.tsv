@@ -102,3 +102,5 @@ migrate-sato	https://martinfowler.com/bliki/ParallelChange.html
 migrate-stripe	https://stripe.com/blog/online-migrations
 cron-k8s-cronjob	https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/
 cron-gha-schedule	https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+time-w3c	https://www.w3.org/TR/timezone/
+time-skeet	https://codeblog.jonskeet.uk/2019/03/27/storing-utc-is-not-a-silver-bullet/

@@ -1526,3 +1526,12 @@ One card appended to system-design-brain/cards/infra.md; evidence quote found in
 - Kubernetes CronJob: approximately once per schedule, sometimes two jobs or none, so jobs should be idempotent; concurrencyPolicy Allow (default) / Forbid / Replace; startingDeadlineSeconds skips late runs; past 100 missed schedules it records TooManyMissedTimes and starts only the most recent; time zone defaults to the controller's local zone (timeZone stable since v1.27).
 - GitHub Actions schedule: UTC by default, optional IANA time zone, DST spring-forward runs move to the next valid time; minimum every 5 minutes; delays at high load, especially at the start of the hour, and some queued jobs may be dropped; public repositories' schedules disabled after 60 days without activity.
 Confidence: high.
+
+## [R-075] Finding: storing times (instants, future local times, floating dates)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/db.md; evidence quote found in the saved copy (verified.tsv, 382 rows). Recall frozen first (experiments/time-recall/memory.md): 6 of 6 supported.
+- W3C "Working with Time and Timezones" (Group Note Draft, 20 November 2026): incremental vs field-based vs floating time; for past and future events use the time zone, not only the offset; stored instants for future events need refreshing after time-zone database updates; recurring events stored as rules expressing intent.
+- Skeet (27 March 2019): converting all local times to UTC discards information; store local time and zone for future events; machine timestamps as UTC are fine; recent-past conversions can use stale rules because changes sometimes arrive with almost no notice.
+Confidence: high.

@@ -2024,3 +2024,31 @@ reinstall; commit and push.
 - agents/shared/findings.md → [R-074]
 
 **Closed:** 2026-12-04
+
+### R-075 · System-design brain: storing times (instants, wall times, zones)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 81). Fetch W3C's "Working with Time and Time
+Zones" (www.w3.org/TR/timezone/) and Jon Skeet's "Storing UTC is not a
+silver bullet" (codeblog.jonskeet.uk, 2019) into
+agents/researcher/findings/web-sources/time/, one folder per source, parsed
+with `python3 -I`. Append one card (time.instants-and-zones) to
+system-design-brain/cards/db.md; copy sources; WEB entries; URL rows; audit;
+add sources to SKILL.md's "Sources covered"; BRANCHES.md; README; reinstall;
+commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/db.md (time.instants-and-zones, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (382); SKILL.md body and description (within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/time-recall/memory.md (frozen): 6 of 6 supported (TZ3 by Skeet rather than W3C)
+- agents/shared/findings.md → [R-075]
+
+**Closed:** 2026-12-04

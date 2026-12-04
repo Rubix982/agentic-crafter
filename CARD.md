@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 81 · System-design brain, storing times: instants, wall times and zones (R-075) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (381 cards) has clocks in distributed
+   systems (ddia) but nothing on storing the times users enter, which every
+   booking, reminder or calendar feature needs.
+2. **WHAT WE ARE DOING.** Write one card from W3C's note "Working with Time
+   and Time Zones" and Jon Skeet's "Storing UTC is not a silver bullet"
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/time-recall/memory.md).
+3. **WHY.** "Store everything in UTC" is the default advice and is wrong for
+   future local-time events; it is not known whether Claude states the
+   exception and its reason correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   which kind of time each field holds; if lower, it corrects the rule.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs convert future appointments to
+   UTC and move them by an hour when a government changes its clocks.
+
+   **Result.** Recall 6 of 6; the card centres on which kind of time each
+   field holds, with Skeet's caveat for the recent past. 382 in the brain.
+
 ### Card 80 · System-design brain, scheduled jobs: overlapping, missed and delayed runs (R-074) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (380 cards) has queues and background work

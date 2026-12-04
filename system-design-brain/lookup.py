@@ -126,6 +126,8 @@ WEB = {
     "migrate-stripe": ("migrate-stripe.txt", None),  # Stripe engineering blog, Online migrations at scale (Jacqueline Xu, 2017)
     "cron-k8s-cronjob": ("cron-k8s-cronjob.txt", None),  # Kubernetes docs, CronJob concept page (R-074)
     "cron-gha-schedule": ("cron-gha-schedule.txt", None),  # GitHub Docs, Events that trigger workflows (schedule)
+    "time-w3c": ("time-w3c.txt", None),  # W3C, Working with Time and Timezones (Group Note Draft, 20 Nov 2026) (R-075)
+    "time-skeet": ("time-skeet.txt", None),  # Jon Skeet, Storing UTC is not a silver bullet (2019)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

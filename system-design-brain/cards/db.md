@@ -7,6 +7,7 @@ Sources, from the user's library, cited by printed page:
 Web sources, fetched 2026-12-04, cited as whole documents (added R-072):
 - doc migrate-sato: Danilo Sato, "Parallel Change", martinfowler.com bliki (13 May 2014).
 - doc migrate-stripe: Jacqueline Xu, "Online migrations at scale", Stripe engineering blog (2 February 2017).
+- doc time-w3c: W3C, "Working with Time and Timezones", Group Note Draft (20 November 2026); doc time-skeet: Jon Skeet, "Storing UTC is not a silver bullet" (27 March 2019) (added R-075).
 
 Index design in general is in ddia.index-design; restoring after data loss in bsrs.restore-from-loss; API pagination tokens in the aip cards.
 
@@ -110,3 +111,19 @@ Index design in general is in ddia.index-design; restoring after data loss in bs
 - story: Stripe moved hundreds of millions of subscription objects out of its customer records into a table of their own while the service stayed online, in four stages, finishing by removing the code that wrote to the old store (migrate-stripe).
 - source: Sato, "Parallel Change", martinfowler.com bliki (2014) [doc migrate-sato]
 - evidence: "breaking the change into three distinct phases: expand, migrate, and contract"
+
+### time.instants-and-zones
+- phase: data
+- ask: For each date or time the product stores, is it an instant that happened (a timestamp), a future local time a person chose (a meeting at 9:00 in Amsterdam), or a floating date that must read the same everywhere (a birthday, a holiday); and is each stored in the form that keeps its meaning when time-zone rules change?
+- drives: Column types per kind of time; storing the IANA zone ID (Europe/Amsterdam), not only an offset; whether a UTC instant kept for queries is recomputed when the time-zone database is updated; how recurring events are stored; which zone a scheduled notification fires in.
+- branches:
+  - if it is a machine timestamp (created, paid, logged in) -> store the UTC instant; it records when something happened, and nothing is lost (time-skeet).
+  - if it is a future event entered in local time (appointments, bookings, meetings) -> store the local date and time with the time zone, not merely the offset; the event's wall time depends on rules such as summer time that can change before it happens (time-w3c, "Past and Future Events"; time-skeet).
+  - if you also keep a UTC instant for sorting or notifications -> recompute it when the time-zone database is updated, or the 9:00 meeting will start at 8:00 or 10:00 (time-w3c).
+  - if it must show the same everywhere (a birthday, a national holiday, a date of birth) -> store a floating date with no zone; deserialising it into an instant ties it to UTC and shifts it for some viewers (time-w3c).
+  - if it recurs (a weekly meeting) -> store the rule and the zone that express the user's intent, not a list of computed instants (time-w3c, "Recurring Events").
+  - if it happened very recently -> even past local times can be converted with out-of-date rules, because governments sometimes change rules with almost no notice and updates take time to reach applications (time-skeet).
+- skip when: [inferred] Only machine timestamps are stored; there is nothing a person entered in local time.
+- story: Skeet's example: a conference registered in 2019 to start at 9:00 in Amsterdam on 10 July 2022, stored as UTC using the rules then known; if the Netherlands later stops observing summer time, the stored instant points to the wrong local hour, though the organiser still means 9:00 (time-skeet).
+- source: Skeet, "Storing UTC is not a silver bullet" (2019), conclusion [doc time-skeet]
+- evidence: "Defaulting to “convert to UTC” is a default to discarding information"

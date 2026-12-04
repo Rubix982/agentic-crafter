@@ -131,3 +131,4 @@
 - [R-072] System-design brain: changing stored data in steps (expand, migrate, contract; Stripe four-step migration); 380 cards — findings [R-072]
 - [R-073] Company brain: the first sales conversations (Carnegie, The Personal MBA, forward-deployed engineers 2026); 19 cards — findings [R-073]
 - [R-074] System-design brain: scheduled jobs (double, missed, late and dropped runs; Kubernetes, GitHub Actions); 381 cards — findings [R-074]
+- [R-075] System-design brain: storing times (instants, future local times, floating dates; W3C, Skeet); 382 cards — findings [R-075]
