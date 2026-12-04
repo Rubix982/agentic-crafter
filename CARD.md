@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 140 · Company brain, lead bullets: when the competitor's product is better (R-132) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (30 cards) has competing or avoiding
+   an incumbent (company.compete-or-avoid) and hearing the brutal facts, but
+   nothing on what to do once a competitor's product is plainly better.
+2. **WHAT WE ARE DOING.** Write one card (decide.lead-bullets) from The Hard
+   Thing About Hard Things, "Lead Bullets" (pdf pp. ~78–79, user's
+   library); quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-21.md).
+3. **WHY.** Founders losing on product reach for a partnership, a
+   repositioning or a marketing push; it is not known which of Horowitz's
+   details Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the decision to fix the product; if lower, it corrects the story.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain tells a founder to face bad
+   news but not what the usual bad news (a better competitor) calls for.
+
+   **Result.** Recall 2 of 5 fully supported, 3 partly: the "lead bullets"
+   line is Bill Turpin's at Netscape, not Horowitz's at Opsware. The card
+   tells both cases from the text. 31 cards in the company brain.
+
 ### Card 139 · Company brain, positioning: the elevator test and the whole product (R-131) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (29 cards) uses Crossing the Chasm

@@ -2083,3 +2083,13 @@ One card appended to company-brain/cards/market.md; 2 of 2 evidence quotes verif
 - No description change: the company description (1,396 characters) already names positioning in its "Use when" clause.
 Confidence: high for what the book says.
 
+## [R-132] Finding: lead bullets (when the competitor's product is better)
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 119 quotes). Recall frozen first (experiments/company-recall/memory-21.md): 2 of 5 fully supported, 3 partly; an attribution error corrected.
+- Supported: LB1 (BladeLogic consistently beat Opsware in large deals); LB4 (nine months to regain the product lead; $1.6 billion).
+- Partly: LB2 (the Opsware proposals were a lightweight down-market version, buying a simpler architecture and focusing on service providers, not repositioning or marketing); LB3 (the "lead bullets" line is Bill Turpin's, at Netscape, about Microsoft's free web server that was five times faster; Horowitz repeated it at Opsware); LB5 (the stated lesson is that customers were buying, just not Opsware's product, so it was not a market problem; "signalling you don't believe in your capability" is not in the text).
+- Not in recall at all: the Netscape case ($400 million server business after fixing performance) and the pitch dialogue about a competitor with five times the revenue.
+Confidence: high for what the book says.
+

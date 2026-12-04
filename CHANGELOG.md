@@ -195,3 +195,4 @@
 
 - [R-130] Company brain: management debt and politics (Horowitz); 29 cards — findings [R-130]
 - [R-131] Company brain: positioning (Moore, Crossing the Chasm); 30 cards — findings [R-131]
+- [R-132] Company brain: lead bullets (Horowitz; recall misattributed the line, corrected); 31 cards — findings [R-132]

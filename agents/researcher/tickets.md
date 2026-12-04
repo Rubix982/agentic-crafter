@@ -3622,3 +3622,29 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-132 · Company brain: lead bullets (when the competitor's product is better)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 140). Freeze recall in
+experiments/company-recall/memory-21.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard),
+"Lead Bullets" (pdf pp. ~78–79). Append decide.lead-bullets to
+company-brain/cards/deciding.md; audit; SKILL.md body; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.lead-bullets appended; source noted in the file header); verified.tsv (119 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-21.md (frozen, frozen.sha256): 2 of 5 fully supported, 3 partly
+- agents/shared/findings.md → [R-132]
+
+**Closed:** 2026-12-05
+

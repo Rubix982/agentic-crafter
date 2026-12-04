@@ -2,6 +2,7 @@
 
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, cited by PDF page, from the user's library: tfs: Daniel Kahneman, *Thinking, Fast and Slow* (2011); tis: Donella H. Meadows, *Thinking in Systems: A Primer* (2008); gmm: Shane Parrish (Farnam Street), *The Great Mental Models*, vol. 1 (2018).
+- Added R-132: hard: Ben Horowitz, *The Hard Thing About Hard Things* (2014), as in core.md, cited by PDF page.
 - g2g: Jim Collins, *Good to Great* (2001), chapter 4 "Confront the Brutal Facts (Yet Never Lose Faith)", from the user's library; the PDF shows no printed page numbers, cited by PDF page (added R-088). tc-ai-graveyard as in focus-and-money.md.
 - Evidence, fetched 2026-12-04, cited as whole documents:
   - metr-2025: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025), a randomised controlled trial, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/.
@@ -171,3 +172,24 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
   - "They didn’t like the answers that it gave, so they closed it." [g2g p. 82]
   - "The optimists." [g2g p. 100]
   - "We got close, but ultimately couldn’t keep up" [tc-ai-graveyard]
+
+### decide.lead-bullets
+- dial: look for a way around the better product ↔ make your product better
+- ask: When customers are buying, but buying a competitor's product, is the plan to fix the product, or to find a way around the fight (a lighter version, an acquisition, a new segment, partners, a pivot); and does the evidence say the market is the problem, or your product?
+- schools:
+  - The Hard Thing About Hard Things (pdf p. 78), Netscape: Microsoft's new web server had every feature Netscape's had, was five times faster and was free. Horowitz worked on partnerships and acquisitions to surround the server with functionality; his engineering counterpart Bill Turpin said "There is no silver bullet that's going to fix that. No, we are going to have to use a lot of lead bullets." The team fixed performance first, beat Microsoft's, and grew the server line into a $400 million business.
+  - The Hard Thing (pdf pp. 78–79), Opsware: when BladeLogic began consistently winning large deals, Horowitz's smartest people proposed a lightweight version for the low end, buying a company with a simpler architecture, or focusing on service providers. He read these as evidence that it was not a market problem: "The customers were buying; they just weren't buying our product." After nine months of hard work Opsware regained the product lead, and was later worth $1.6 billion; without the lead bullets, he suspects about a tenth of that.
+  - The Hard Thing (p. 79): in pitches, a founder who claims the best product while a competitor has five times the revenue, and who explains it with partners and OEMs, is looking for a silver bullet; "If our company isn't good enough to win, then do we need to exist at all?"
+- 2025–2026 evidence: none checked for this card; it rests on Horowitz's two cases.
+- then vs now: [inferred] With AI tools, a competitor can match features in weeks, so "they are better" arrives sooner and more often; the cheap response (a new segment, a wrapper around someone else's product) is also cheaper than ever, which makes it more tempting, not less.
+- choose when:
+  - if customers are buying in your category but choosing a competitor -> treat it as a product problem and put engineering on the gap first, with other work in the background (hard pp. 78–79).
+  - if the proposals on the table all avoid the head-on fight -> ask whether any of them closes the gap the customers care about (hard p. 78).
+  - if customers are not buying anyone's product -> that is a market problem, where a pivot may be right (company.pivot-or-persevere) (hard p. 79).
+- niche:
+  - The phrase is Bill Turpin's, a veteran of fighting Microsoft at Borland, said to Horowitz at Netscape; Horowitz repeated it at Opsware (hard p. 78).
+  - The next chapter, "Nobody Cares": Al Davis to Bill Parcells, worried about injuries, "Bill, nobody cares, just coach your team" (hard p. 80).
+- caution: Two cases told by the CEO who won them; companies that fought head-on and lost do not write the book. Whether the product gap can be closed in time is a judgement this card cannot make.
+- evidence:
+  - "There is no silver bullet that's going to fix that. No, we are going to have to use a lot of lead bullets." [hard p. 78]
+  - "The customers were buying; they just weren't buying our product." [hard p. 79]
