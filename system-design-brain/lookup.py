@@ -164,6 +164,9 @@ WEB = {
     "asvs-what": ("asvs-what.txt", None),  # OWASP ASVS 5.0.0, "What is the ASVS?" (R-113)
     "asvs-cert": ("asvs-cert.txt", None),  # OWASP ASVS 5.0.0, "Assessment and Certification" (R-113)
     "asvs-v4": ("asvs-v4.txt", None),  # OWASP ASVS 5.0.0, "Changes Compared to v4.x" (R-113)
+    "stories-patton": ("stories-patton.txt", None),  # Jeff Patton, "The New User Story Backlog is a Map" (8 October 2008) (R-114)
+    "stories-wake": ("stories-wake.txt", None),  # Bill Wake, "INVEST in Good Stories, and SMART Tasks" (17 August 2003) (R-114)
+    "stories-lawrence": ("stories-lawrence.txt", None),  # Humanizing Work (Lawrence, Green), "Guide to Splitting User Stories" (R-114)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

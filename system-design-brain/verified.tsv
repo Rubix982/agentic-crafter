@@ -282,6 +282,8 @@ releaseit.cap-every-list	releaseit	p. 108	on page	2026-12-04
 releaseit.test-against-misbehaving-systems	releaseit	p. 136	on page	2026-12-04
 releaseit.run-without-hands	releaseit	p. 240	on page	2026-12-04
 podeswa.acceptance-criteria-first	podeswa	p. 89	on page	2026-12-04
+stories.map-the-first-release	stories-patton	whole document	in the saved copy	2026-12-04
+stories.split-thin-vertical	stories-lawrence	whole document	in the saved copy	2026-12-04
 saas.silo-pool-bridge	aws-isolation	p. 12	on page	2026-12-04
 saas.isolation-not-auth	aws-isolation	p. 2	on page	2026-12-04
 saas.noisy-neighbour	azure-noisy-neighbor	section "Considerations"	in the cited section	2026-12-04

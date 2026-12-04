@@ -3101,3 +3101,35 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-114 · System-design brain: story maps and splitting work into thin slices
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 122). Freeze recall in
+experiments/req-recall/memory-2.md (frozen sha256 file alongside) before
+reading. Read Podeswa's story-map pages (key podeswa, cited by PDF page);
+fetch with plain curl, if served: Jeff Patton, "The New User Story Backlog
+is a Map" (2008); Bill Wake, "INVEST in Good Stories, and SMART Tasks"
+(2003); Richard Lawrence / Humanizing Work, story splitting patterns. Save
+fetched texts to system-design-brain/sources/ (gitignored), WEB keys
+stories-*, source-urls.tsv rows. Append one card to cards/req.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&. If the sources are too thin, close with that finding instead.
+
+**Blockers:** none
+
+**Scope note:** two cards instead of one, because the sources answer two separate questions (what goes in the first release; how to split a story that is too big).
+
+**Artifacts:**
+
+- system-design-brain/cards/req.md (stories.map-the-first-release and stories.split-thin-vertical appended; web sources in the file header); lookup.py WEB keys stories-patton, stories-wake, stories-lawrence; source-urls.tsv rows; sources/ (gitignored); verified.tsv (410 rows); SKILL.md index count and "Sources covered" (no description change, no room at 1,395 characters); BRANCHES.md; README; skill reinstalled
+- experiments/req-recall/memory-2.md (frozen, frozen.sha256): 11 of 11 supported
+- agents/shared/findings.md → [R-114]
+
+**Closed:** 2026-12-04
+

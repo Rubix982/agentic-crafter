@@ -173,3 +173,4 @@
 - [R-111] System-design brain: GraphQL query limits and field-level access (OWASP; graphql.org); 407 cards — findings [R-111]
 - [R-112] Coding-styles brain: debugging (The Pragmatic Programmer; Pressman & Maxim); stale card count in SKILL.md corrected; 27 cards — findings [R-112]
 - [R-113] System-design brain: OWASP ASVS 5.0, choosing a verification level; 408 cards — findings [R-113]
+- [R-114] System-design brain: story maps for the first release and splitting stories into thin vertical slices (Patton; Wake; Lawrence); 410 cards — findings [R-114]

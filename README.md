@@ -58,6 +58,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | kurose 3 | Kurose & Ross, *Computer Networking: A Top-Down Approach*, 7th ed. (2017) |
 | pcs 1 | Dotson, *Practical Cloud Security* (2019) |
 | podeswa 1 | Podeswa, *The Agile Guide to Business Analysis and Planning* (2021) |
+| stories 2 | Patton, "The New User Story Backlog is a Map" (2008); Wake, "INVEST in Good Stories, and SMART Tasks" (2003); Humanizing Work, "Guide to Splitting User Stories" |
 | pay 2, mail 1 | Stripe Docs (webhooks; idempotent requests); Google, "Email sender guidelines" |
 | webq 2 | web.dev, "Web Vitals"; W3C, "What's New in WCAG 2.2" and Understanding 1.4.3 |
 | deps 3 | Spracklen et al., package hallucinations (arXiv 2406.10279); Cox, "Our Software Dependency Problem"; npm ci and pip secure-installs docs; NVD CVE-2024-3094 |

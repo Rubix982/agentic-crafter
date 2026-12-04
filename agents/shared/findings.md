@@ -1902,3 +1902,14 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - No description change: the system-design description is at 1,395 characters; ASVS is named in the body's "Sources covered".
 Confidence: high.
 
+## [R-114] Finding: story maps for the first release; splitting stories into thin vertical slices
+
+_Date: 2026-12-04_
+
+Two cards appended to system-design-brain/cards/req.md (stories.map-the-first-release, stories.split-thin-vertical); both evidence quotes found in the saved copies (verified.tsv, 410 rows). Recall frozen first (experiments/req-recall/memory-2.md): 11 of 11 supported (Patton 4, Wake 3, Lawrence 3, Podeswa 1).
+- Patton (8 October 2008): a flat backlog is "a bag of context-free mulch"; backbone of activities in narrative order, stories ranked by height; stories placed highest form the walking skeleton (Cockburn); build all major features a little at a time ("never release a car without brakes"); keep big stories as context; small maps per feature for existing products. Story: Mimi, about four million messages a month by 2008.
+- Wake (17 August 2003): INVEST; the layered cake, slice vertically; small = at most a few person-weeks, some teams a few person-days.
+- Lawrence and Green (Humanizing Work): check INVEST except Small first; nine patterns (workflow, operations, business rules, data variations, interface, major effort, simple/complex, defer performance, spike last); meta-pattern: find the core complexity and reduce variations to one; pick the split that lets you throw away low-value work, then the one with equal sizes; 6 to 10 stories per sprint.
+- Podeswa's local chapters mention story maps only in overview (pdf pp. 87, 110), confirming the earlier note that the detail is in chapters not in the local copy.
+Confidence: high.
+

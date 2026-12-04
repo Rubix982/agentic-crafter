@@ -17,6 +17,36 @@
 
 ## Closed cards
 
+### Card 122 · System-design brain, story maps and splitting work into thin slices (R-114) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (408 cards) has one requirements card
+   (podeswa.acceptance-criteria-first) and the thinnest end-to-end slice
+   (goos.thinnest-end-to-end-slice), but nothing on how to cut a product
+   idea into a first release and stories small enough to finish.
+2. **WHAT WE ARE DOING.** Write one card on story maps and story splitting,
+   from Podeswa's story-map pages (local copy, early chapters) plus the
+   free originals if fetchable: Jeff Patton on story maps, Bill Wake's
+   INVEST, and Richard Lawrence's splitting patterns. Quotes checked by
+   audit.py. Recall frozen first (experiments/req-recall/memory-2.md).
+3. **WHY.** Asked to build a proof of concept, Claude plans by layer or by
+   component rather than by thin end-to-end slices; it is not known which of
+   these writers' rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/req.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md (row "requirements, part 2");
+   README.
+5. **CONCLUSION IF WE DO IT.** If the sources support a card and recall is
+   at least 90%, the card centres on choosing the first slice; if recall is
+   lower, it corrects the attributions; if the sources are thin or refuse
+   fetching, the row stays proposed with the reason recorded.
+6. **CONSEQUENCE OF NOT DOING IT.** "What do we build first" for a product
+   gets an answer from the company brain (demand) but none at the level of
+   features and stories.
+
+   **Result.** Recall 11 of 11; the free originals were served, Podeswa's
+   local chapters only mention story maps. Two cards (first release by map;
+   splitting by pattern), not one, because the sources answer two
+   questions. 410 in the brain.
+
 ### Card 121 · System-design brain, OWASP ASVS: which verification level, and using it as the checklist (R-113) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (407 cards) has twenty OWASP-based websec
