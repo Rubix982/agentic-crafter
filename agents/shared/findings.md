@@ -2275,3 +2275,12 @@ One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quote
 - Coding description: "code smells" added; Knuth moved to the body only (a first attempt failed the 1,400-character assert at 1,404 and wrote nothing).
 Confidence: high.
 
+## [R-151] Finding: function arguments
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/core.md; 2 of 2 evidence quotes verified (coding verified.tsv, 102 quotes). Recall frozen first (experiments/coding-recall/memory-arguments.md): 8 of 8 supported (niladic to polyadic; testing combinations; flag arguments and render(true); argument objects; output arguments; command query separation; no side effects and temporal coupling; keyword names).
+- The card states a disagreement: Martin moves an argument into an instance variable to shorten the list; the functional writers prefer explicit inputs (style.where-state-lives).
+- Coding description: "function size and arguments"; the writers' names in parentheses moved to the body, where they were already listed.
+Confidence: high.
+

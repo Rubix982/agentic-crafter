@@ -4128,3 +4128,31 @@ chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-151 · Coding-styles brain: function arguments
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 159). Freeze recall in
+experiments/coding-recall/memory-arguments.md (frozen-arguments.sha256)
+before reading. Read Martin, Clean Code (key cleancode, printed pages via
+offset 31), ch. 3 sections "Function Arguments" through "Command Query
+Separation" (pdf ~pp. 71–76). Append style.function-arguments to
+coding-styles-brain/cards/core.md; audit; SKILL.md (asserted description
+edit within 1,400); BRANCHES.md; README; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.function-arguments appended); verified.tsv (102 quotes); SKILL.md description (asserted, within 1,400; writers' names body-only) and card count; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-arguments.md (frozen, frozen-arguments.sha256): 8 of 8 supported
+- agents/shared/findings.md → [R-151]
+
+**Closed:** 2026-12-05
+

@@ -261,3 +261,25 @@ Each card: the decision, what each school says, how to tune the code in each dir
 - evidence:
   - "It's better to depend on something you control than on something you don't control, lest it end up controlling you." [cleancode p. 120]
   - "The learning tests end up costing nothing." [cleancode p. 118]
+
+### style.function-arguments
+- dial: many parameters and boolean flags ↔ few arguments, no flags, commands separate from queries
+- ask: How many arguments does each function take, does any take a boolean that makes it do two things, are several arguments really one concept that deserves a name, does any argument carry output back to the caller, and does the function both change something and return an answer?
+- schools:
+  - Clean Code, ch. 3 (pp. 40–41): the ideal number of arguments is zero, then one, then two; three should be avoided where possible; more than three "requires very special justification—and then shouldn't be used anyway". Arguments take conceptual power, and testing every combination of values gets daunting beyond two. A single argument should either ask a question about it or transform it and return the result; output arguments cause a double-take.
+  - Clean Code (pp. 41–42): "Flag arguments are ugly": a boolean loudly proclaims that the function does more than one thing, so render(true) should have been renderForSuite() and renderForSingleTest(). Dyads like assertEquals(expected, actual) invite mixing up the order; where possible convert them into monads (a method on the object, a member variable, a new class).
+  - Clean Code (p. 43): argument objects: when a function seems to need more than two or three arguments, some likely belong in a class of their own (makeCircle(Point center, double radius)); name the function so it encodes argument order (assertExpectedEqualsActual).
+  - Clean Code (pp. 44–45): have no side effects: checkPassword that also initialises the session creates a hidden temporal coupling; command query separation: a function should either do something or answer something, not both (if (set("username", "unclebob")) reads ambiguously).
+  - Refactoring (p. 66): the cure for a long parameter list is to pass the object or introduce a parameter object, except when you deliberately do not want the called code to depend on the larger object; then unpacking it into parameters is reasonable.
+- tune:
+  - simpler call sites -> drop boolean flags by splitting the function; group arguments that travel together into one named type (cleancode pp. 41, 43).
+  - more functional -> [inferred] keep inputs explicit rather than moving them into instance state to shorten the list; a pure function with three clear arguments can be simpler than a method reading hidden fields (see style.where-state-lives, style.dependencies-in).
+  - with AI-generated code -> [inferred] generated functions accumulate optional flags (verbose=False, dry_run=False, mode="x"); ask whether each flag is really a second function.
+- choose when:
+  - if a function takes a boolean that switches its behaviour -> split it into two well-named functions (cleancode p. 41).
+  - if a function both changes state and returns a success flag -> separate the command from the query, or raise an error on failure (cleancode p. 45; style.errors).
+  - if the same group of values is passed together everywhere -> make it a type (cleancode p. 43; refactoring p. 67, data clumps).
+- books differ: Martin shortens argument lists by turning an argument into an instance variable (p. 40, the StringBuffer); the functional writers in this brain prefer explicit inputs over state held in objects (style.where-state-lives). Both aim at readability; they disagree on whether hidden state or a longer signature costs more.
+- evidence:
+  - "Flag arguments are ugly." [cleancode p. 41]
+  - "Functions should either do something or answer something, but not both." [cleancode p. 45]

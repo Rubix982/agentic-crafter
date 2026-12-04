@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 159 · Coding-styles brain, function arguments: how many, flags, and commands versus queries (R-151) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain (32 cards) has function size,
+   output arguments under where state lives, and long parameter lists under
+   code smells, but no card on a function's arguments as such.
+2. **WHAT WE ARE DOING.** Write one card (style.function-arguments) from
+   Clean Code ch. 3 (pdf pp. ~71–76: function arguments, flag arguments,
+   argument objects, command query separation), with Refactoring's long
+   parameter list exception; quotes checked by style_audit.py. Recall frozen
+   first (experiments/coding-recall/memory-arguments.md).
+3. **WHY.** Generated functions grow boolean flags and long parameter lists;
+   it is not known which of the chapter's rules Claude states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the argument rules and their counterweights; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain says how long a function
+   should be but not what its signature should look like.
+
+   **Result.** Recall 8 of 8; the card centres on the argument rules and
+   states the hidden-state versus explicit-input disagreement. 33 cards in
+   the coding-styles brain.
+
 ### Card 158 · Coding-styles brain, code smells: what to look for when reviewing (R-150) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (31 cards) cites Refactoring's
