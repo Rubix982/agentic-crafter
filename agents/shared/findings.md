@@ -2373,3 +2373,14 @@ style.broken-windows (coding brain) gains a second school: Lehman's laws of prog
 - No description change (coding description at 1,400 characters); Sommerville added to the body's list of books.
 Confidence: high for what the book says; [inferred] for how far the laws apply to small codebases.
 
+## [R-161] Finding: default alive or default dead
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/focus-and-money.md (company.default-alive); 4 of 4 evidence quotes verified (company verified.tsv, 154 quotes). Sources: Graham, "Default Alive or Default Dead?" (2015; the URL is aord.html, not aa.html, which returns 404) and "The Fatal Pinch" (2014); a16z's Charts of the Week (18 September 2026) for SVB and SimpleClosure data. CB Insights' shutdown-reasons page refused a plain fetch (403) and was not used. Recall frozen first (experiments/company-recall/memory-37.md): 6 of 8 fully supported, 2 partly.
+- Supported: the test itself; half of founders not knowing; Blackwell's calculator; investors' interest following growth; hiring too fast as the main cause; the fatal pinch as founders expecting to raise.
+- Partly wrong: the fix in the 2015 essay is to stop hiring too fast and find growth by doing things that don't scale or redesigning the product, not a general "cut expenses or switch to growth"; "The Fatal Pinch" offers shut down, earn more or spend less, and does not mention ramen profitability.
+- Not in recall: plan A and a written plan B with a switch date; little connection between spending and growth; VCs pushing overhiring because of the portfolio effect; the three forces against a second raise; YC's "act as if it's the last money"; consultingish work; Airbnb waiting 4 months to hire.
+- No description change (company description at 1,396 characters); the essays and the a16z post are named in "Sources covered".
+Confidence: high for what the essays say; medium for the 2026 evidence, which is a venture firm's reading of others' data, with the counts in chart images.
+

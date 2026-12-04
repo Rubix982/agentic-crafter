@@ -119,6 +119,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company flywheel 1 | Collins, Good to Great, chs. 7–8 (technology accelerators; "The Flywheel and the Doom Loop") |
 | company bored people quit 1 | Lopp, Managing Humans, ch. 28 ("Bored People Quit") |
 | company top risks 1 | Sommerville, Software Engineering 9E, §22.1 "Risk management" |
+| company default alive 1 | Graham, "Default Alive or Default Dead?" (2015) and "The Fatal Pinch" (2014); a16z, "Charts of the Week" (18 September 2026, SVB and SimpleClosure data) |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |

@@ -15,6 +15,33 @@
 
 ## Closed cards
 
+### Card 169 · Company brain, default alive or default dead (R-161) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (46 cards) counts runway in pivots
+   (Lean Startup) and covers raising and SAFEs, but has no card asking
+   whether, at current growth and spending, the company reaches profit
+   before the money runs out.
+2. **WHAT WE ARE DOING.** Write one card (company.default-alive) from Paul
+   Graham's "Default Alive or Default Dead?" (2015) and "The Fatal Pinch"
+   (2014), fetched with plain curl, plus 2025–2026 evidence on why startups
+   shut down if a fetchable primary source exists; quotes checked by
+   company_audit.py. Recall frozen first (experiments/company-recall/memory-37.md).
+3. **WHY.** It is not known whether Claude states Graham's test and its
+   reasons (fundraising is not a plan; overhiring) correctly, or what recent
+   data says about running out of money.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the test as recalled; if lower, it keeps strictly to the essays.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder can plan a raise and a pivot
+   without ever asking whether the company survives if the raise fails.
+
+   **Result.** Recall 6 of 8 fully supported, 2 partly; the card keeps
+   strictly to the two essays, with 2026 evidence from a16z's reading of
+   SVB and SimpleClosure data (CB Insights refused a plain fetch). 47
+   cards in the company brain.
+
+
 ### Card 168 · Coding-styles brain, Lehman's laws on the broken-windows card (R-160) · 2026-12-05
 
 1. **WHERE WE ARE.** style.broken-windows rests on The Pragmatic Programmer's

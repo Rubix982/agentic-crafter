@@ -4402,3 +4402,32 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-161 · Company brain: default alive or default dead
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 169). Freeze recall in
+experiments/company-recall/memory-37.md (frozen-37.sha256) before reading.
+Fetch with plain curl into its own folder under
+agents/researcher/findings/web-sources/company/batch9/: paulgraham.com/aa.html
+and paulgraham.com/pinch.html; look for a fetchable 2025–2026 primary
+source on startup shutdowns. Register TEXT keys in company_audit.py and
+company-brain/lookup.py. Append company.default-alive to
+cards/focus-and-money.md; audit; SKILL.md; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.default-alive appended; sources noted in the file header); lookup.py and company_audit.py TEXT keys pg-aord-2015, pg-pinch-2014, a16z-charts-2026-09 (batch9); verified.tsv (154 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-37.md (frozen, frozen-37.sha256): 6 of 8 fully supported, 2 partly
+- agents/shared/findings.md → [R-161]
+
+**Closed:** 2026-12-05
+
