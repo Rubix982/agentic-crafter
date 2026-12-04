@@ -195,6 +195,7 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - Refactoring (p. 290): the reverse also holds: if you forward every method of the delegate and are tired of it, make the class a subclass again, but only if you use the whole interface, because "a subclass should always follow the interface of the superclass", and not if the delegate is mutable and shared with other objects.
   - Refactoring (p. 71, "Refused Bequest"): subclasses that ignore inherited methods are usually only a faint smell; Fowler subclasses "to reuse a bit of behavior all the time" and objects only when a subclass refuses the superclass's interface.
   - Effective Go ("Embedding"): Go has no subclassing; a struct can embed another type to "borrow" its implementation, and the embedded type's methods become the outer type's, but when they run their receiver is the inner value, not the outer one.
+  - Clean Architecture (pdf pp. 89–94): Liskov's 1988 substitution property: S is a subtype of T if every program written in terms of T behaves the same when an S is used in place of a T. A License with PersonalLicense and BusinessLicense conforms, because Billing's behaviour does not depend on which one it gets. Square is not a proper subtype of Rectangle: a user that sets width 5 and height 2 expects an area of 10, and the only defence is an if statement that checks whether the Rectangle is really a Square, so the types are not substitutable. The principle grew to cover any interface with several implementations (Java interfaces, Ruby classes with the same method signatures, services behind one REST interface): one taxi company whose dispatch API says "dest" instead of "destination" forces first a special case and then a configuration mechanism into the aggregator that calls them all.
 - tune:
   - more object-oriented (classic) -> subclass when the new class truly is a kind of the old one and supports its whole interface (refactoring p. 290).
   - more composed -> hold collaborators in fields and forward; give each class only the interface it means (refactoring pp. 287–288).
@@ -204,6 +205,7 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - if the subclass would leave some inherited methods meaningless -> delegate (refactoring p. 287).
   - if you would forward every method and the delegate is not shared mutable state -> inherit (refactoring p. 290).
   - if the language has no subclassing (Go) -> embed for convenience, remembering that embedded methods act on the inner value (go).
+  - if callers would have to check which subtype or which implementation they hold (an if on the type, a company name in the code) -> the types are not substitutable; change the subtype or stop inheriting, and for outside services keep the differences in one configured place (cleanarch pp. 91–94).
 - niche:
   - Fowler's own example: a stack written as a subclass of Vector, converted to hold a Vector and forward push, pop, size and isEmpty (refactoring p. 289).
   - "Refused bequest" is usually too faint to clean: "Nine times out of ten this smell is too faint to be worth cleaning" (refactoring p. 71).
@@ -211,6 +213,7 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - "Inheritance is a wonderful thing, but sometimes it isn't what you want." [refactoring p. 287]
   - "a subclass should always follow the interface of the superclass" [refactoring p. 290]
   - "Go does not provide the typical, type-driven notion of subclassing" [go]
+  - "The LSP can, and should, be extended to the level of architecture." [cleanarch p. 94]
 
 ### style.fail-fast
 - dial: carry on safely ↔ fail fast

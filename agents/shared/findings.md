@@ -2540,3 +2540,10 @@ One card appended to coding-styles-brain/cards/core.md (style.class-responsibili
 - The coding description now says "function and class size"; GOOS moved from the description to the body list, where it was already named (1,390 characters).
 Confidence: high for what the books say.
 
+## [R-177] Finding: Liskov substitution on the inheritance card
+
+_Date: 2026-12-05_
+
+style.inheritance-or-composition gains Clean Architecture ch. 9 (pdf pp. 89–94) as a school: Liskov's 1988 definition, License as a conforming example, Square and Rectangle as the canonical violation, and the extension to interfaces and services (a taxi company's REST API that says "dest" instead of "destination"). One choose-when line: a caller that must check the type, or a company name in the code, means the types are not substitutable. One evidence quote verified (118 quotes). Recall frozen first (experiments/coding-recall/memory-lsp.md): 6 of 6 supported, the second recall test in this run with nothing missed; like R-164, the text is short, widely quoted and built around one canonical example (T-025).
+Confidence: high for what the book says.
+

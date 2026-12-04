@@ -4879,3 +4879,29 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-177 · Coding-styles brain: Liskov substitution on the inheritance card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 187). Freeze recall in
+experiments/coding-recall/memory-lsp.md (frozen-lsp.sha256) before reading.
+Read Clean Architecture ch. 9 "LSP: The Liskov Substitution Principle" (pdf
+pp. ~89–92, key cleanarch). Edit style.inheritance-or-composition in
+cards/core.md: a school, a choose-when line and an evidence quote; audit;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.inheritance-or-composition: Clean Architecture school, a choose-when line, one evidence quote); verified.tsv (118 quotes); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-lsp.md (frozen, frozen-lsp.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-177]
+
+**Closed:** 2026-12-05
+

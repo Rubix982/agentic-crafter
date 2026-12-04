@@ -133,7 +133,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding concurrency 1 | SICP §3.4; Effective Go ("Share by communicating"); Armstrong, Erlang thesis (2003) |
 | coding types 1 | Cardelli, "Type Systems" (2004); Gao, Bird & Barr, "To Type or Not to Type" (ICSE 2017); Hickey, "Effective Programs" (2017, transcript) |
 | coding class responsibility 1 | Clean Code ch. 10 "Classes"; Clean Architecture ch. 7 "SRP"; Refactoring (Large Class, Divergent Change, Shotgun Surgery) |
-| coding inheritance 1 | Refactoring (Refused Bequest; Replace Inheritance with Delegation and back); Effective Go ("Embedding") |
+| coding inheritance 1 | Refactoring (Refused Bequest; Replace Inheritance with Delegation and back); Effective Go ("Embedding"); Clean Architecture ch. 9 "LSP" |
 | coding fail fast 1 | The Pragmatic Programmer ("Dead Programs Tell No Lies", "Assertive Programming", "Design by Contract"); Armstrong (2003) |
 | coding dependencies 1 | Clean Code ch. 11 "Systems"; Growing Object-Oriented Software (context independence); Working Effectively with Legacy Code (singletons) |
 | coding review 1 | Google Engineering Practices, code review guide |

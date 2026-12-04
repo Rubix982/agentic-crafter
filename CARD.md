@@ -15,6 +15,30 @@
 
 ## Closed cards
 
+### Card 187 · Coding-styles brain, Liskov substitution on the inheritance card (R-177) · 2026-12-05
+
+1. **WHERE WE ARE.** style.inheritance-or-composition asks whether a
+   subclass accepts its parent's whole interface (Refactoring, Effective Go),
+   but "Liskov" appears nowhere in the coding brain.
+2. **WHAT WE ARE DOING.** Read Clean Architecture ch. 9 "LSP" (pdf pp.
+   ~89–92, key cleanarch) and add it as a school, with a choose-when line and
+   an evidence quote checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-lsp.md).
+3. **WHY.** It is not known whether Claude states Martin's definition, the
+   square/rectangle problem and the architectural version correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, verified.tsv);
+   BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the chapter applies LSP beyond classes
+   (interfaces, services), the card says so; if not, it stays a subclass
+   rule.
+6. **CONSEQUENCE OF NOT DOING IT.** The card names the symptom (refused
+   bequest) without the principle that decides it.
+
+   **Result.** The chapter extends LSP to interfaces and services (the taxi
+   dispatch example), so the card says so; recall 6 of 6 supported. Still 38
+   cards.
+
+
 ### Card 186 · Coding-styles brain, how much one class should do (R-176) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding brain (37 cards) covers function size and
