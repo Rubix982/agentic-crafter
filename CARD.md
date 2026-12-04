@@ -13,9 +13,36 @@
 
 ## Live card · none open
 
+## Closed cards
+
+### Card 168 · Coding-styles brain, Lehman's laws on the broken-windows card (R-160) · 2026-12-05
+
+1. **WHERE WE ARE.** style.broken-windows rests on The Pragmatic Programmer's
+   software-entropy analogy; Lehman's laws of program evolution, the
+   empirical statement that structure degrades unless work is spent on it,
+   appear in Sommerville ch. 9 (pdf pp. ~257–259) and are not on the card.
+2. **WHAT WE ARE DOING.** Read those pages and add Lehman's laws as a school
+   on the existing card (no new card), with an evidence quote checked by
+   style_audit.py (new PDF key sommerville in the coding lookup and audit,
+   offset 17). Recall frozen first (experiments/coding-recall/memory-lehman.md).
+3. **WHY.** The card currently leans on an analogy whose criminology is
+   contested; it is not known whether Claude states Lehman's laws and their
+   evidence correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, lookup.py,
+   verified.tsv); style_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the text supports the increasing-complexity
+   law, the card gains an empirical school next to the analogy; if not, the
+   card says what Lehman's laws do claim.
+6. **CONSEQUENCE OF NOT DOING IT.** The card's central claim stays resting
+   on a metaphor.
+
 ---
 
-## Closed cards
+   **Result.** Recall 6 of 7 supported (two of them only in part); the
+   text supports the increasing-complexity law, so the card gains Lehman's
+   laws as an empirical school next to the analogy, with a books-differ
+   line on cause and cure. Still 37 cards in the coding brain.
+
 
 ### Card 167 · Company brain, the top risks: identify, judge, plan, monitor (R-159) · 2026-12-05
 

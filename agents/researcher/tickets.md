@@ -4375,3 +4375,30 @@ with &&.
 
 **Closed:** 2026-12-05
 
+### R-160 · Coding-styles brain: Lehman's laws on the broken-windows card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 168). Freeze recall in
+experiments/coding-recall/memory-lehman.md (frozen-lehman.sha256) before
+reading. Read Sommerville, Software Engineering 9E, section 9.2 "Program
+evolution dynamics" (pdf ~pp. 257–259). Register PDF key sommerville in
+coding-styles-brain/lookup.py and style_audit.py (offset 17). Edit
+style.broken-windows: add a school and an evidence quote; audit;
+BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.broken-windows: Lehman school, books differ, a tune line, a choose-when line, a niche line, caution widened, 3 evidence quotes); lookup.py and style_audit.py PDF key sommerville (offset 17); verified.tsv (114 quotes); SKILL.md "Books and papers cited"; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-lehman.md (frozen, frozen-lehman.sha256): 6 of 7 supported, 2 of them in part
+- agents/shared/findings.md → [R-160]
+
+**Closed:** 2026-12-05
+

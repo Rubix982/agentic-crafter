@@ -117,7 +117,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: code smells | the named smells for reviewing, with the data-class disagreement stated (1 card) | built (R-150) | Refactoring ch. 3 |
 | Coding: function arguments | number of arguments, flags, argument objects, command-query separation (1 card) | built (R-151) | Clean Code ch. 3; Refactoring |
 | Coding: know why it works | programming by coincidence; accidents of implementation and context (1 card) | built (R-152) | The Pragmatic Programmer |
-| Coding: broken windows | fix or board up small rot as soon as it is seen (1 card) | built (R-153) | The Pragmatic Programmer |
+| Coding: broken windows | fix or board up small rot as soon as it is seen; Lehman's laws on why structure degrades with change (1 card) | built (R-153, R-160) | The Pragmatic Programmer; Sommerville (Lehman's laws) |
 | Coding: test the tests | saboteurs, state coverage, find bugs once (1 card) | built (R-154) | The Pragmatic Programmer |
 | Coding: DRY on the duplication card | knowledge, not text; four kinds of duplication (no new card) | built (R-155) | The Pragmatic Programmer |
 | Coding: reviewing generated code | measured security of AI-written code and reviewer overconfidence (1 card) | built (R-156) | Pearce et al. 2022; Perry et al. 2023 (free) |

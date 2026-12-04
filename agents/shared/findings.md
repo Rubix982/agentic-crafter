@@ -2362,3 +2362,14 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - No description change (company description at 1,396 characters); the source is named in "Sources covered".
 Confidence: high for what the book says.
 
+## [R-160] Finding: Lehman's laws on the broken-windows card
+
+_Date: 2026-12-05_
+
+style.broken-windows (coding brain) gains a second school: Lehman's laws of program evolution as Sommerville presents them (Software Engineering 9E §9.2, pp. 240–242), with a books-differ line (Pragmatic Programmer: neglect is the cause, fix each lapse; Lehman: change itself degrades structure, budget for structure work and keep changes small). 3 new evidence quotes verified (coding verified.tsv, 114 quotes). New PDF key sommerville in the coding lookup and audit (offset 17). Recall frozen first (experiments/coding-recall/memory-lehman.md): 6 of 7 supported, 2 in part.
+- Supported: the first five laws, nearly word for word; continuing growth and declining quality; the laws claimed for large organizational (E-type) systems.
+- Partly wrong: the feedback law is "multiagent, multiloop", not "multi-loop, multi-level"; recall named IBM OS/360 and a caveat that the laws may not apply to small or COTS-based systems, and neither is on these pages of the 9th edition.
+- Not in recall: Sommerville's reasons for the third law (structure adapted to a purpose it was not built for; organisational decision speed), calling it "the most contentious", and the fifth law's advice to follow a large release with a fault-repair release.
+- No description change (coding description at 1,400 characters); Sommerville added to the body's list of books.
+Confidence: high for what the book says; [inferred] for how far the laws apply to small codebases.
+

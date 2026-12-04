@@ -137,7 +137,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding code smells 1 | Beck and Fowler, Refactoring, ch. 3 "Bad Smells in Code" |
 | coding function arguments 1 | Clean Code, ch. 3 (function arguments; command query separation); Refactoring (long parameter list) |
 | coding know why it works 1 | The Pragmatic Programmer, "Programming by Coincidence" (and the "Evil Wizards" warning) |
-| coding broken windows 1 | The Pragmatic Programmer, "Software Entropy" |
+| coding broken windows 1 | The Pragmatic Programmer, "Software Entropy"; Sommerville, Software Engineering 9E, §9.2 "Program evolution dynamics" (pp. 240–242) |
 | coding test the tests 1 | The Pragmatic Programmer, "Ruthless Testing" |
 | coding duplication (DRY added) | The Pragmatic Programmer, "The Evils of Duplication" (on the existing duplication card) |
 | coding reviewing generated code 1 | Pearce et al., IEEE S&P 2022 (arXiv 2108.09293); Perry et al., ACM CCS 2023 (arXiv 2211.03622) |

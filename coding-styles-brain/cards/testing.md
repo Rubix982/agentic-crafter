@@ -320,21 +320,29 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
 - schools:
   - The Pragmatic Programmer (p. 5): one broken window left unrepaired instils a sense of abandonment; another gets broken, litter and graffiti follow, and the building decays past the owner's desire to fix it. Tip 4, "Don't Live with Broken Windows": fix each bad design, wrong decision or piece of poor code as soon as it is discovered; if there is not time to fix it properly, board it up (comment out the offending code, show "Not Implemented", substitute dummy data) to prevent further damage and show you are on top of it. Neglect accelerates software rot "faster than any other factor".
   - The Pragmatic Programmer (p. 6): once a project has a few broken windows, it is easy to think "All the rest of this code is crap, I'll just follow suit"; in clean code people take care not to be the first to make a mess, like the firefighters who rolled out a mat before dragging their hoses through a burning house so as not to ruin the carpet. In the experiment behind the theory, an abandoned car sat untouched for a week, then was stripped within hours of one window being broken.
+  - Lehman's laws, as Sommerville presents them (Software Engineering 9E, pp. 240–242): from empirical studies of system change in the 1970s and 1980s, Lehman and Belady proposed laws they claim hold for large organizational ("E-type") systems. The second, increasing complexity: as a program changes, its structure tends to become more complex, and extra resources must be spent preserving and simplifying it; the only way to avoid the degradation is to invest in preventative maintenance. Under the third law, structure degrades because a structure built for one purpose is adapted to another; small changes degrade it less, and large changes are likely to introduce faults that inhibit further change. The fifth: a release with a large increment of functionality brings new faults and must be followed by a release that mostly repairs them.
+- books differ: on the cause, and so on the cure. The Pragmatic Programmer blames neglect, which signals that nobody cares and invites more of it, so the cure is to fix or board up each lapse as soon as it is seen (pragprog pp. 5–6). Sommerville's account of Lehman says structure degrades through change itself, even when every change is made with care, so the cure is a standing budget for structure work and keeping changes small (sommerville pp. 240–241).
 - tune:
   - cleaner over time -> fix the small thing in the same change that noticed it, or board it up with a visible marker (pragprog p. 5).
   - safer with AI tools -> [inferred] generated code adds small lapses quickly (a skipped test to make CI pass, a duplicated helper, a broad except); treat each as a broken window in review rather than a cosmetic note.
   - pragmatic under deadline -> board it up rather than leave it; the point is that the damage stops spreading and is visible (pragprog p. 5).
+  - planning work on a long-lived system -> budget time for simplifying structure as a standing cost, not only when it hurts; after a release with a large increment of functionality, plan a release that mainly repairs faults (sommerville pp. 240, 242).
 - choose when:
   - if the codebase is clean -> keep it so; the first mess is the expensive one (pragprog p. 6).
   - if the codebase already has many broken windows -> fix the ones in the area you are changing, so that part stops signalling neglect (pragprog p. 6; style.changing-untested-code).
   - if a lapse came from someone else's decision -> raise it; the book's challenge asks what you can do about a window broken by a management edict (pragprog p. 6).
+  - if a change is large -> split it into small ones where possible; small changes degrade structure less, and large ones are likely to bring faults that make the next change harder (sommerville p. 241).
 - niche:
   - The section's opening image of decline: "In a relatively short space of time, the building becomes damaged beyond the owner's desire to fix it" (pragprog p. 5).
   - The next section, "Stone Soup and Boiled Frogs", warns about the slow decline nobody notices (pragprog p. 7).
-- caution: The book presents the broken-window theory of crime as proven ("It works"); [inferred] its policing evidence is contested, so the card rests on the software analogy, not the criminology.
+  - Sommerville calls the third law, that large systems have a dynamic of their own set early in development, "the most contentious" of Lehman's laws, and says the eighth, on feedback, is not yet clearly applicable in practice (sommerville pp. 241–242).
+- caution: The Pragmatic Programmer presents the broken-window theory of crime as proven ("It works"); [inferred] its policing evidence is contested, so that school rests on the software analogy, not the criminology. Lehman's laws come from studies of large systems built by large organizations; [inferred] for a small or short-lived codebase they are a guide, not a measurement.
 - evidence:
   - "Don't leave “broken windows” (bad designs, wrong decisions, or poor code) unrepaired." [pragprog p. 5]
   - "neglect accelerates the rot faster than any other factor" [pragprog p. 5]
+  - "As an evolving program changes, its structure tends to become more complex. Extra resources must be devoted to preserving and simplifying the structure." [sommerville p. 241]
+  - "The only way to avoid this happening is to invest in preventative maintenance." [sommerville p. 240]
+  - "Making small changes reduces the extent of structural degradation" [sommerville p. 241]
 
 ### style.test-the-tests
 - dial: trust the suite because it passes and covers the lines ↔ check the tests can fail and cover the states that matter
