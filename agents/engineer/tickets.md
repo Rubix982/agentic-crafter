@@ -1150,3 +1150,28 @@ the same passage that supports the card. Re-run the audit; it must report no
 
 **Closed:** 2026-12-04
 
+### E-041 · Bring README's card count and BRANCHES' proposed rows up to date
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+README line 3 still says the system-design brain holds 327 cards (it holds
+417), and three BRANCHES rows marked "proposed" are partly or wholly covered
+by cards written since. Correct the count with a date and the command that
+gives the current figure; for each proposed row, name the cards that cover
+it or say what is still missing. Leave the dated test result on README line
+157 ("At 327 cards ...") as it is, since it reports a measurement.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- README.md line 3 (417 cards as of 5 December 2026, with the command)
+- BRANCHES.md rows: company selling/negotiating/managing managers (partly built); database depth part 2 (covered, cards named); rate limiting at the edge (still proposed, source named); Access row unchanged (needs the user)
+
+**Closed:** 2026-12-05
+

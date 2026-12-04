@@ -18,17 +18,17 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | lead bullets: when a competitor's product is better (1 card) | built (R-132) | The Hard Thing About Hard Things |
 | Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence; state the problem first; three-point estimates (5 cards, R-043 and R-053) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | Company & product | leading the first team: trust and conflict; giving control to people and AI agents (2 cards) | built (R-049) | The Five Dysfunctions of a Team, Turn the Ship Around!; Gallup 2025, Anthropic on agents |
-| Company & product | selling and negotiating; managing managers | proposed | Cracked It!, How to Win Friends, Managing Humans |
+| Company & product | selling (built: company.first-sales); negotiating (no source in the library); managing managers (not built) | partly built | How to Win Friends, The Personal MBA; a negotiation source is still needed |
 | System design | 20+ branches, 327 cards | built | see system-design-brain/ |
 | System design | networking and load balancing | built (kurose 3 cards; ha.health-checks; ha.algorithm-and-stickiness, R-117) | Computer Networking (Kurose), HAProxy |
 | System design | database depth: measure response time; index column order; random primary keys; blocking schema changes; deep OFFSET; NOT IN with NULLs (6 cards) | built (R-046) | High Performance MySQL 3rd ed., SQL Cookbook 2nd ed. |
-| System design | database depth, part 2: replication and backups in practice; isolation levels; normal forms | proposed | High Performance MySQL, Fundamentals of Database Systems |
+| System design | database depth, part 2: isolation levels (ddia.isolation-level), normal forms (fds.normalise-or-denormalise), restoring from loss (bsrs.restore-from-loss), replica failures (sdi.replica-conflicts-and-failures) | covered (checked E-041) | DDIA, Fundamentals of Database Systems, BSRS, System Design Interview |
 | System design | infrastructure for a small team: remote state; refactor without destroy; small images; health checks (4 cards) | built (R-048) | Terraform in Action, Docker Deep Dive, Load Balancing with HAProxy |
 | System design | infrastructure, part 2: liveness vs readiness; requests and limits; CI pinning and least privilege (3 cards) | built (R-050) | Kubernetes: Up and Running 2nd ed.; GitHub Docs, secure use of Actions (free) |
 | System design | networking for app builders: round trips; DNS caching; traffic intensity (3 cards) | built (R-052) | Kurose & Ross, Computer Networking 7th ed. |
 | System design | networking, part 2: VPC layout (built, R-115), TLS (built, tls.md), CDNs (sdi.cdn-cost, http.md) | built | NSA/CISA AA23-278A; AWS docs (free) |
 | Security & trust | privileged-account 2FA (1 card) | built (R-054) | Practical Cloud Security (local 90-page excerpt) |
-| System design | rate limiting at the edge | proposed | needs a source: the two local NGINX books only name the module |
+| System design | rate limiting at the edge | proposed | the local NGINX books only name the module; nginx.org's limit_req documentation (free) is not yet used; algorithms are in sdi.rate-limit-* |
 | System design | requirements: acceptance criteria first (1 card) | built (R-055) | Podeswa (partial local copy) |
 | System design | requirements, part 2: story splitting, story maps | built (R-114, 2 cards in req.md) | Patton 2008 blog, Wake 2003, Humanizing Work guide (free); Podeswa's local chapters only mention story maps |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |

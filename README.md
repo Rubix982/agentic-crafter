@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 327 cards. Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 417 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
