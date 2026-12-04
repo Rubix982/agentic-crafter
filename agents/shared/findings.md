@@ -1545,3 +1545,12 @@ One card appended to system-design-brain/cards/pay.md; evidence quote found in t
 - OWASP SSRF: webhooks are the case where allowlists are impossible; validate resolved addresses as public, bind the connection to the checked address (DNS rebinding), disable redirects; IMDSv2 on AWS.
 - Incident communication checked: already covered by five sre.incident-* cards.
 Confidence: high.
+
+## [R-077] Finding: controlling what search engines index
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/webq.md; evidence quote found in the saved copy (verified.tsv, 384 rows). Recall frozen first (experiments/robots-recall/memory.md): 4 of 5 supported, 1 partly.
+- robots.txt controls crawling, "not a mechanism for keeping a web page out of Google"; a disallowed URL can still be indexed from links; noindex works only if the page is crawlable; noindex in robots.txt is not supported.
+- Google-Extended controls use for training and grounding in Google's generative AI products outside Search; it is not a Search ranking signal and does not affect inclusion; grounding in AI Overviews and AI Mode is governed by the Search Console generative AI control (consistent with [R-066]).
+Confidence: high.

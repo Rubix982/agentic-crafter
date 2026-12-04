@@ -56,4 +56,5 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Scheduled jobs | double, missed, late, dropped runs (1 card, in infra.md) | built (R-074) | Kubernetes CronJob docs; GitHub Docs (free) |
 | Storing times | instants, future local times, floating dates (1 card, in db.md) | built (R-075) | W3C Group Note Draft 2026; Skeet 2019 (free) |
 | Sending webhooks | signing, retries, SSRF (1 card, in pay.md) | built (R-076) | Standard Webhooks spec; OWASP SSRF cheat sheet (free) |
+| Search indexing control | robots.txt, noindex, Google-Extended (1 card, in webq.md) | built (R-077) | Google Search Central and crawling docs (free) |
 | Incident communication | covered by sre.incident-roles, sre.incident-communication, sre.declare-incidents-early, sre.incident-drills, sre.share-postmortems | covered (R-076 check) | no new card |

@@ -4,6 +4,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc webdev-vitals: web.dev, "Web Vitals", https://web.dev/articles/vitals
 - doc w3c-wcag22-new: W3C WAI, "What's New in WCAG 2.2" (updated 5 October 2023), https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
 - doc w3c-contrast: W3C, "Understanding Success Criterion 1.4.3: Contrast (Minimum)", https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- doc robots-intro, robots-noindex: Google Search Central, "Introduction to robots.txt" and "Block Search indexing with noindex"; doc robots-google-extended: Google crawling documentation, "Overview of the Google-Extended token" (added R-077)
 
 Server-side latency is in hpm.measure-response-time and the sre.* cards; round trips in kurose.round-trips.
 
@@ -36,3 +37,19 @@ Server-side latency is in hpm.measure-response-time and the sre.* cards; round t
 - story: WCAG 2.2 became a W3C Recommendation on 5 October 2023 and the page lists nine new success criteria, including target size and accessible authentication (w3c-wcag22-new).
 - source: W3C WAI, "What's New in WCAG 2.2", section "Changes from WCAG 2.1 to WCAG 2.2" (also Understanding 1.4.3) [doc w3c-wcag22-new]
 - evidence: "The size of the target for pointer inputs is at least 24 by 24 CSS pixels"
+
+### webq.indexing-control
+- phase: operate
+- ask: For each kind of page (staging and preview sites, logged-in pages, private share links, public marketing and docs), what keeps it out of search results or in them, and has anyone checked that the mechanism chosen actually does that?
+- drives: Authentication on staging and preview environments; noindex meta tags or X-Robots-Tag headers on pages that are public but should not be listed; what robots.txt is used for (crawl load, not secrecy); whether the product's content may be used to train or ground AI models.
+- branches:
+  - if a page must stay out of Google -> use noindex or put it behind a password; robots.txt "is not a mechanism for keeping a web page out of Google" (robots-intro).
+  - if a URL is disallowed in robots.txt but linked from elsewhere -> it can still be indexed, shown with its address and anchor text, without being crawled (robots-intro).
+  - if you add noindex -> the page must not also be blocked by robots.txt and must be reachable by the crawler; otherwise the crawler never sees the rule and the page can still appear (robots-noindex).
+  - if you planned to put noindex in robots.txt -> Google does not support it; use the meta tag or the HTTP header (robots-noindex).
+  - if content is private (customer data, share links, staging) -> [inferred] require authentication; indexing rules are requests to well-behaved crawlers, not access control, and robots.txt is itself public.
+  - if you want to keep content out of Google's AI model training and grounding -> the Google-Extended token in robots.txt does that for Google's generative AI products outside Search; it does not affect inclusion or ranking in Google Search, and grounding in AI Overviews and AI Mode is controlled in Search Console instead (robots-google-extended).
+- skip when: [inferred] An internal tool on a private network with no public URLs.
+- story: Google's own warning that a page disallowed in robots.txt can still be indexed when other sites link to it, (robots-intro); [inferred example] a "hidden" staging URL shared once in a public issue or chat can surface in results with no content but its address.
+- source: Google Search Central, "Introduction to robots.txt" [doc robots-intro]
+- evidence: "it is not a mechanism for keeping a web page out of Google"

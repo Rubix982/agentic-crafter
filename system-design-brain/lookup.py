@@ -130,6 +130,9 @@ WEB = {
     "time-skeet": ("time-skeet.txt", None),  # Jon Skeet, Storing UTC is not a silver bullet (2019)
     "webhooks-standard": ("webhooks-standard.txt", None),  # Standard Webhooks specification (markdown, GitHub) (R-076)
     "webhooks-owasp-ssrf": ("webhooks-owasp-ssrf.txt", None),  # OWASP Server-Side Request Forgery Prevention Cheat Sheet (markdown)
+    "robots-intro": ("robots-intro.txt", None),  # Google Search Central, Introduction to robots.txt (R-077)
+    "robots-noindex": ("robots-noindex.txt", None),  # Google Search Central, Block Search indexing with noindex
+    "robots-google-extended": ("robots-google-extended.txt", None),  # Google crawling docs, Overview of the Google-Extended token
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

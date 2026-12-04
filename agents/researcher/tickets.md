@@ -2081,3 +2081,31 @@ sre.incident-*); README; reinstall; commit and push.
 - agents/shared/findings.md → [R-076]
 
 **Closed:** 2026-12-04
+
+### R-077 · System-design brain: controlling what search engines index
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 83). Fetch Google Search Central's "Introduction
+to robots.txt", "Block Search indexing with noindex" and "Google's common
+crawlers" pages into agents/researcher/findings/web-sources/robots/, one
+folder per source, parsed with `python3 -I`. Append one card
+(webq.indexing-control) to system-design-brain/cards/webq.md; copy sources;
+WEB entries; URL rows; audit; SKILL.md body (and description only with an
+assertion that the edit applied and stays within 1,400); BRANCHES.md;
+README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/webq.md (webq.indexing-control, appended); sources (gitignored; the common-crawlers page no longer describes Google-Extended, so its own page was fetched instead); lookup.py WEB; source-urls.tsv; verified.tsv (384); SKILL.md body and description (asserted, 1,400 or under); BRANCHES.md; README; skill reinstalled
+- experiments/robots-recall/memory.md (frozen): 4 supported, 1 partly (RB4: "not supported" confirmed, the 2019 date is not on the page)
+- agents/shared/findings.md → [R-077]
+
+**Closed:** 2026-12-04

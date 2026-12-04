@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 83 · System-design brain, controlling what search engines index (R-077) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (383 cards) has nothing on robots.txt,
+   noindex or AI crawler controls, which decide whether staging sites,
+   private pages or a product's content end up in search results.
+2. **WHAT WE ARE DOING.** Write one card from Google Search Central's
+   robots.txt introduction, its noindex page and its list of common crawlers
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/robots-recall/memory.md).
+3. **WHY.** "Block it in robots.txt" is the common answer and does not keep a
+   page out of the index; it is not known whether Claude states the rule and
+   the AI-crawler controls correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/webq.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the choice per kind of page; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Staging and private URLs leak into search
+   behind a robots.txt that does not do what the design assumed.
+
+   **Result.** Recall 4 of 5 supported, 1 partly; the card centres on the
+   mechanism per kind of page, and adds that Google-Extended does not reach
+   AI Overviews (a Search Console control does). 384 in the brain.
+
 ### Card 82 · System-design brain, sending webhooks to customers (R-076) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (382 cards) covers receiving a provider's
