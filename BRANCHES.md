@@ -56,6 +56,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Content Security Policy | strict CSP, delivery, report-only, framing (1 card, in websec.md) | built (R-102) | OWASP cheat sheet (free) |
 | Mass assignment | which fields a request may set or see (1 card, in websec.md) | built (R-103) | OWASP cheat sheet; OWASP API3:2023 (free) |
 | Session lifetime | timeouts, ID renewal, logout, reauthentication (1 card, in websec.md) | built (R-104) | OWASP Session Management cheat sheet (already saved) |
+| Open redirects | where ?next= may send users (1 card, in websec.md) | built (R-105) | OWASP cheat sheet (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |

@@ -2856,3 +2856,29 @@ chained with &&.
 - agents/shared/findings.md → [R-104]
 
 **Closed:** 2026-12-04
+
+### R-105 · System-design brain: open redirects (where ?next= may send users)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 113). Fetch OWASP's Unvalidated Redirects and
+Forwards Cheat Sheet as markdown into
+agents/researcher/findings/web-sources/redirect/. Append one card
+(websec.open-redirects) to system-design-brain/cards/websec.md; WEB entry;
+URL row; audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and
+push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.open-redirects, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (402, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-9.md (frozen, hash in frozen.sha256): 3 supported, 1 partly (OR4: the sheet prescribes parser-based validation and rejecting userinfo, not the specific tricks recalled)
+- agents/shared/findings.md → [R-105]
+
+**Closed:** 2026-12-04

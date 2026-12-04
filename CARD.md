@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 113 · System-design brain, open redirects: where ?next= may send users (R-105) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (401 cards) has no card on redirect targets
+   taken from requests, which login flows ("return to where you were") add
+   almost by default.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Unvalidated Redirects
+   and Forwards Cheat Sheet (fetched after this card), quotes checked by
+   audit.py. Recall frozen first (experiments/security-recall/memory-9.md).
+3. **WHY.** A redirect that trusts ?next= lets phishing links start on your
+   real domain; it is not known which of the sheet's defences Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the redirect policy; if lower, it corrects the defences.
+6. **CONSEQUENCE OF NOT DOING IT.** Login flows designed with the brain can
+   be used to make phishing links look trustworthy.
+
+   **Result.** Recall 3 of 4 supported, 1 partly; the card centres on the
+   redirect policy (server-side map, local-only returns, parser-based
+   allow-list). 402 in the brain.
+
 ### Card 112 · System-design brain, session lifetime: timeouts, renewal and logout (R-104) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (400 cards) has session-ID entropy and cookie

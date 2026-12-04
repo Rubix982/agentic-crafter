@@ -164,3 +164,4 @@
 - [R-102] System-design brain: Content Security Policy (OWASP); 399 cards — findings [R-102]
 - [R-103] System-design brain: mass assignment and property-level authorisation (OWASP); 400 cards — findings [R-103]
 - [R-104] System-design brain: session lifetime (timeouts, renewal, logout; OWASP); 401 cards — findings [R-104]
+- [R-105] System-design brain: open redirects (OWASP); 402 cards — findings [R-105]

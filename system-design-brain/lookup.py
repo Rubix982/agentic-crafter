@@ -152,6 +152,7 @@ WEB = {
     "csp-owasp": ("csp-owasp.txt", None),  # OWASP Content Security Policy Cheat Sheet (markdown) (R-102)
     "massassign-owasp": ("massassign-owasp.txt", None),  # OWASP Mass Assignment Cheat Sheet (markdown) (R-103)
     "massassign-owasp-api3": ("massassign-owasp-api3.txt", None),  # OWASP API Security Top 10 2023, API3 (markdown)
+    "redirect-owasp": ("redirect-owasp.txt", None),  # OWASP Unvalidated Redirects and Forwards Cheat Sheet (markdown) (R-105)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

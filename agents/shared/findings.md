@@ -1818,3 +1818,11 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md, from the OWASP Session Management Cheat Sheet saved for R-044; evidence quote found in the cited section (verified.tsv, 401 rows). Recall frozen first (experiments/security-recall/memory-8.md): 5 of 5, possibly helped by earlier reading.
 - Regenerate the session ID after privilege changes, above all at login; idle timeouts 2–5 minutes (high value) or 15–30 (low risk); absolute timeout, e.g. 4–8 hours for an office-day app; expiry "must be enforced server-side"; logout invalidates on the server and is reachable from every page; reauthenticate after risk events (password or email change, new device, account recovery).
 Confidence: high.
+
+## [R-105] Finding: open redirects
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 402 rows). Recall frozen first (experiments/security-recall/memory-9.md): 3 of 4 supported, 1 partly.
+- OWASP: redirect targets from input enable phishing on your own domain and forwards that bypass access control; avoid user-supplied destinations; map IDs server-side (strongest; beware enumeration); local-only helpers for return URLs; parser-based allow-list of scheme, host and port, reject userinfo, no prefix or suffix matching; interstitial confirmation page for external links.
+Confidence: high.

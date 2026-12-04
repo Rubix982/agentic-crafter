@@ -141,3 +141,4 @@ csrf-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_For
 csp-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
 massassign-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
 massassign-owasp-api3	https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
+redirect-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html

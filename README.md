@@ -78,6 +78,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | websec +1 (CSP) | OWASP Content Security Policy Cheat Sheet |
 | websec +1 (mass assignment) | OWASP Mass Assignment Cheat Sheet; OWASP API Security Top 10 2023, API3 |
 | websec +1 (session lifetime) | OWASP Session Management Cheat Sheet, sections on life cycle, expiration and reauthentication |
+| websec +1 (open redirects) | OWASP Unvalidated Redirects and Forwards Cheat Sheet |
 | pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |
 | company sales 1 | The Personal MBA ("Sales"); Carnegie, How to Win Friends and Influence People; TechCrunch on forward-deployed engineers (2026) |

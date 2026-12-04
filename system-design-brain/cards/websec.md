@@ -13,6 +13,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc csrf-owasp: OWASP Cross-Site Request Forgery Prevention Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-101).
 - doc csp-owasp: OWASP Content Security Policy Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-102).
 - doc massassign-owasp: OWASP Mass Assignment Cheat Sheet; doc massassign-owasp-api3: OWASP API Security Top 10 2023, "API3:2023 Broken Object Property Level Authorization"; both markdown, fetched 2026-12-04, cited by "## " section (added R-103).
+- doc redirect-owasp: OWASP Unvalidated Redirects and Forwards Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-105).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -276,3 +277,19 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's reason for the absolute timeout: once a session is hijacked, the attacker can generate activity periodically to keep it alive, so only a hard limit from creation ends it (owasp-cs-session, "Session Expiration").
 - source: OWASP Session Management Cheat Sheet, section "Session Expiration" (also "Session ID Life Cycle", "Reauthentication After Risk Events") [doc owasp-cs-session]
 - evidence: "Session timeout management and expiration must be enforced server-side."
+
+### websec.open-redirects
+- phase: security
+- ask: Wherever the product redirects or forwards to a destination taken from the request (?next=, ?returnUrl=, a "continue" link after login), what limits where it can send the user?
+- drives: Which redirects take a destination from input; a server-side map of allowed destinations; local-only checks for return URLs; an allow-list checked with a real URL parser; an interstitial page for external links; authorisation on server-side forwards.
+- branches:
+  - if a redirect target comes from a parameter -> an attacker can send links on your real domain that land on a phishing site, which look more trustworthy because the server name is yours (redirect-owasp, "Introduction").
+  - if you can avoid user-supplied destinations -> do; otherwise have the user pass a short name, ID or token that the server maps to the full URL, which gives the strongest protection (watch that the IDs cannot be enumerated) (redirect-owasp, "Preventing Unvalidated Redirects and Forwards").
+  - if it is a return URL after login -> accept only local destinations, using the framework's helper for local URLs where one exists (redirect-owasp, "Preventing Unvalidated Redirects and Forwards").
+  - if external destinations are needed -> parse the URL with a maintained parser, compare scheme, host and port against an explicit allow-list, reject embedded user info and ambiguous input, and never use prefix or suffix string matching, which misleading host names bypass (redirect-owasp, "Preventing Unvalidated Redirects and Forwards").
+  - if a server-side forward routes to another handler -> it can pass an access-control check and then reach privileged functions; check authorisation for the destination too (redirect-owasp, "Introduction").
+  - for extra safety -> send external redirects through a page that shows the destination and asks the user to click to continue (redirect-owasp, "Preventing Unvalidated Redirects and Forwards").
+- skip when: [inferred] The product never redirects to a destination derived from a request.
+- story: The sheet's opening scenario: a modified link on the real site's domain redirects to a malicious one, so a phishing page inherits the credibility of a URL that starts with your name (redirect-owasp, "Introduction").
+- source: OWASP Unvalidated Redirects and Forwards Cheat Sheet, section "Preventing Unvalidated Redirects and Forwards" (also "Introduction") [doc redirect-owasp]
+- evidence: "have the user provide short name, ID or token which is mapped server-side to a full target URL"
