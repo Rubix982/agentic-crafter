@@ -10,6 +10,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc sms-twilio-preventing-fraud: Twilio Verify documentation, "Preventing toll fraud"; doc sms-twilio-pumping-glossary: Twilio glossary, "What is SMS pumping fraud?"; fetched 2026-12-04; a vendor's guidance, cited because it is the most specific public account (added R-084).
 - doc serving-google-content-hosting: Google Online Security Blog, "Content hosting for the modern web" (Michal Zalewski, 29 August 2012; post body extracted from the page's HTML); doc serving-mdn-nosniff, serving-mdn-disposition: MDN header references; doc serving-aws-presigned: AWS S3 User Guide, "Sharing objects with presigned URLs"; fetched 2026-12-04 (added R-086).
 - doc cors-mdn: MDN, "Cross-Origin Resource Sharing (CORS)"; doc cors-owasp-html5: OWASP HTML5 Security Cheat Sheet, CORS subsection under "Communication APIs" (markdown); fetched 2026-12-04 (added R-100).
+- doc csrf-owasp: OWASP Cross-Site Request Forgery Prevention Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-101).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -206,3 +207,21 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: MDN's explanation of why simple requests skip the preflight: HTML forms could already submit them to any origin before fetch existed, so servers were assumed to protect against CSRF already (cors-mdn).
 - source: OWASP HTML5 Security Cheat Sheet, section "Communication APIs" (Cross Origin Resource Sharing) [doc cors-owasp-html5]
 - evidence: "do not use `*` wildcard nor blindly return the `Origin` header content without any checks"
+
+### websec.csrf-defences
+- phase: security
+- ask: If the product signs users in with cookies, what stops another site, email or message from making a user's browser send a state-changing request (change email, transfer, delete) that your server accepts as theirs?
+- drives: Whether the framework's built-in CSRF protection is on; tokens on every state-changing request; Fetch Metadata checks; SameSite and scope of the session cookie; which requests use GET; protection on the login form.
+- branches:
+  - if the app uses cookies for authentication -> browsers attach them to requests that other sites trigger, so the server cannot tell those requests from real ones without a defence (csrf-owasp, "Introduction").
+  - first -> check whether the framework has built-in CSRF protection and use it; if not, add CSRF tokens to all state-changing requests and validate them on the server: the synchronizer token pattern for stateful apps, a signed double-submit cookie for stateless ones (csrf-owasp, "Introduction"; "Token-Based Mitigation").
+  - if you target modern browsers -> reject cross-site state-changing requests using the Sec-Fetch-Site header, supported in all major browsers since March 2023, with origin verification as a mandatory fallback for browsers that do not send it (csrf-owasp, "Fetch Metadata headers").
+  - if the API is called only by your own JavaScript -> require a custom request header, which a plain cross-site form cannot add (csrf-owasp, "Disallowing simple requests").
+  - if you rely on SameSite cookies -> Lax or Strict help, but the sheet calls SameSite defence in depth that "does not replace a proper CSRF defense in most deployments"; and do not scope the session cookie to the whole domain, or every subdomain shares it (csrf-owasp, "Introduction"; "Defense In Depth Techniques").
+  - if any GET request changes state -> stop it; GET must not change state (csrf-owasp, "Introduction").
+  - if the login form has no token -> login CSRF can sign a victim into the attacker's account, where they may then enter card details; protect it with a pre-session token, and replace the session after login (csrf-owasp, "Possible CSRF Vulnerabilities in Login Forms").
+  - in every case -> an XSS flaw defeats every CSRF defence; see websec.injection-and-escape-hatches (csrf-owasp, "Introduction").
+- skip when: [inferred] The API uses bearer tokens sent explicitly in a header rather than cookies, and nothing authenticates by cookie.
+- story: The sheet's login-CSRF example: an attacker signs a shopper into the attacker's own account; the shopper then saves their card, and the attacker can buy with it later (csrf-owasp, "Possible CSRF Vulnerabilities in Login Forms").
+- source: OWASP Cross-Site Request Forgery Prevention Cheat Sheet, section "Introduction" (also "Fetch Metadata headers", "Defense In Depth Techniques") [doc csrf-owasp]
+- evidence: "Remember that Cross-Site Scripting (XSS) can defeat all CSRF mitigation techniques!"

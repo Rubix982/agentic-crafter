@@ -2752,3 +2752,29 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-100]
 
 **Closed:** 2026-12-04
+
+### R-101 · System-design brain: CSRF (requests your users did not mean to send)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 109). Fetch OWASP's CSRF Prevention Cheat Sheet
+as markdown from the CheatSheetSeries repository into
+agents/researcher/findings/web-sources/csrf/. Append one card
+(websec.csrf-defences) to system-design-brain/cards/websec.md; WEB entry;
+URL row; audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and
+push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.csrf-defences, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (398, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-5.md (frozen, hash in frozen.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-101]
+
+**Closed:** 2026-12-04

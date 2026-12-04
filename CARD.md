@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 109 · System-design brain, CSRF: requests your users did not mean to send (R-101) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (397 cards) has sessions and CORS but no card
+   on cross-site request forgery, which the CORS card says CORS does not
+   prevent.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Cross-Site Request
+   Forgery Prevention Cheat Sheet (fetched after this card), quotes checked
+   by audit.py. Recall frozen first (experiments/security-recall/memory-5.md).
+3. **WHY.** Cookie-based apps generated quickly often have no CSRF defence
+   or rely on SameSite alone; it is not known which of the sheet's current
+   recommendations Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the choice of defence; if lower, it corrects the recommendations.
+6. **CONSEQUENCE OF NOT DOING IT.** The CORS card points to a defence the
+   brain never describes.
+
+   **Result.** Recall 6 of 6; the card centres on the order of defences
+   (framework first, tokens, Fetch Metadata with fallback, SameSite only as
+   depth) and login CSRF. 398 in the brain.
+
 ### Card 108 · System-design brain, CORS: which other sites may call your API from a browser (R-100) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (396 cards) has no card on cross-origin

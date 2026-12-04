@@ -398,3 +398,4 @@ websec.issuing-api-keys	apikeys-github-format	whole document	in the saved copy	2
 websec.sms-pumping	sms-twilio-pumping-glossary	whole document	in the saved copy	2026-12-04
 websec.serving-user-files	serving-google-content-hosting	whole document	in the saved copy	2026-12-04
 websec.cors-allow-list	cors-owasp-html5	section "Communication APIs"	in the cited section	2026-12-04
+websec.csrf-defences	csrf-owasp	section "Introduction"	in the cited section	2026-12-04

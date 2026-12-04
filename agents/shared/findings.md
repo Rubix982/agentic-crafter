@@ -1785,3 +1785,11 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - OWASP HTML5 cheat sheet: allow only selected trusted domains; no `*` and no blindly reflected Origin; `*` only for non-sensitive URLs; CORS does not replace CSRF prevention; do not rely only on the Origin header.
 - MDN: credentialed requests need Access-Control-Allow-Credentials: true and a named origin, never the wildcard; simple requests skip the preflight because forms could already send them; preflight with OPTIONS otherwise.
 Confidence: high.
+
+## [R-101] Finding: CSRF defences
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 398 rows). Recall frozen first (experiments/security-recall/memory-5.md): 6 of 6 supported.
+- OWASP: framework built-ins first; tokens on all state-changing requests (synchronizer for stateful, signed double-submit for stateless); Fetch Metadata (Sec-Fetch-Site, all major browsers since March 2023) with mandatory origin-verification fallback; custom headers for JS-only APIs; SameSite is defence in depth and does not replace a CSRF defence; do not scope cookies to the whole domain; no state-changing GET; login CSRF via pre-session tokens; XSS defeats all CSRF defences.
+Confidence: high.
