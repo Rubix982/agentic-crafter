@@ -79,6 +79,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
 | coding concurrency 1 | SICP §3.4; Effective Go ("Share by communicating"); Armstrong, Erlang thesis (2003) |
 | coding types 1 | Cardelli, "Type Systems" (2004); Gao, Bird & Barr, "To Type or Not to Type" (ICSE 2017); Hickey, "Effective Programs" (2017, transcript) |
+| coding inheritance 1 | Refactoring (Refused Bequest; Replace Inheritance with Delegation and back); Effective Go ("Embedding") |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |

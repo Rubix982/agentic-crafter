@@ -57,6 +57,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: naming | descriptive or concise names (1 card, coding-styles brain) | built (R-069) | Clean Code ch. 2; Pike 1989 |
 | Coding: concurrency | shared memory with locks or messages (1 card) | built (R-078) | SICP §3.4; Effective Go; Armstrong 2003 |
 | Coding: types | static or dynamic types (1 card) | built (R-081) | Cardelli 2004; Gao, Bird & Barr ICSE 2017; Hickey 2017 talk transcript |
+| Coding: inheritance | inheritance or composition (1 card) | built (R-087) | Refactoring; Effective Go |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |

@@ -2361,3 +2361,35 @@ chained with &&.
 - agents/shared/findings.md → [R-086]
 
 **Closed:** 2026-12-04
+
+### R-087 · Coding-styles brain: inheritance or composition
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 93). From Refactoring (key refactoring, PDF pages
+equal printed: Refused Bequest p. 71, Replace Inheritance with Delegation
+pp. 287–289, Replace Delegation with Inheritance p. 290) and Effective Go's
+"Embedding" section (key go), append one card (style.inheritance-or-composition)
+to coding-styles-brain/cards/core.md; audit; SKILL.md (asserted description
+edit within 1,400); BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Process note:** opened after Refactoring pp. 287–290 and the Effective Go
+embedding section had already been read; no ticket or card existed at that
+point, and no recall file was frozen first, so this card has no recall
+measurement. Recorded rather than back-dated (as with R-050 and R-056).
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.inheritance-or-composition appended); verified.tsv (70 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- no recall file (see process note)
+- agents/shared/findings.md → [R-087]
+
+**Closed:** 2026-12-04

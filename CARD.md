@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 93 · Coding-styles brain, inheritance or composition (R-087) · 2026-12-04
+
+Opened after the sources were read (process lapse, recorded on R-087); no
+recall measurement for this card.
+
+1. **WHERE WE ARE.** The coding-styles brain (21 cards) covers types versus
+   operations and data versus objects but not whether to reuse behaviour by
+   subclassing or by holding and delegating to another object.
+2. **WHAT WE ARE DOING.** Write one card from Refactoring (Refused Bequest,
+   Replace Inheritance with Delegation, Replace Delegation with Inheritance)
+   and Effective Go's section on embedding, quotes checked by style_audit.py.
+3. **WHY.** "Favour composition" is repeated as a rule; Fowler's book argues
+   both directions with conditions; it is not on any card which conditions.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, verified.tsv,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the sources give conditions for each
+   direction, the card states them; if they only give a slogan, the card is
+   not written.
+6. **CONSEQUENCE OF NOT DOING IT.** "Use composition" requests get the slogan
+   without the conditions under which Fowler moves the other way.
+
+   **Result.** The sources give conditions in both directions (delegate when
+   a subclass would refuse part of the interface; inherit again when every
+   method is forwarded and the delegate is not shared mutable state). One
+   card; 22 in the coding-styles brain. No recall measurement.
+
 ### Card 92 · System-design brain, serving user-uploaded files safely (R-086) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (390 cards) checks and stores uploads

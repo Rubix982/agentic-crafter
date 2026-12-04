@@ -183,3 +183,29 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - "Deadlock is always a danger in systems that provide concurrent access to multiple shared resources." [sicp §3.4.2]
   - "Do not communicate by sharing memory; instead, share memory by communicating." [go]
   - "Such processes should share no data, and only communicate by message passing." [armstrong]
+
+### style.inheritance-or-composition
+- dial: inherit (subclass) ↔ compose (hold and delegate)
+- ask: When one class needs another's behaviour, should it become a subclass and inherit everything, or hold an instance and forward only the calls it needs; and does the subclass really accept the whole interface it inherits?
+- schools:
+  - Refactoring (p. 287): "Inheritance is a wonderful thing, but sometimes it isn't what you want": when a subclass uses only part of the superclass's interface, or inherits data and protected methods that make no sense for it, replace inheritance with delegation: hold the former superclass in a field and forward the calls you need.
+  - Refactoring (p. 288): delegation makes partial use explicit, and you choose which parts of the interface to take; the cost is extra forwarding methods "that are boring to write but are too simple to go wrong".
+  - Refactoring (p. 290): the reverse also holds: if you forward every method of the delegate and are tired of it, make the class a subclass again, but only if you use the whole interface, because "a subclass should always follow the interface of the superclass", and not if the delegate is mutable and shared with other objects.
+  - Refactoring (p. 71, "Refused Bequest"): subclasses that ignore inherited methods are usually only a faint smell; Fowler subclasses "to reuse a bit of behavior all the time" and objects only when a subclass refuses the superclass's interface.
+  - Effective Go ("Embedding"): Go has no subclassing; a struct can embed another type to "borrow" its implementation, and the embedded type's methods become the outer type's, but when they run their receiver is the inner value, not the outer one.
+- tune:
+  - more object-oriented (classic) -> subclass when the new class truly is a kind of the old one and supports its whole interface (refactoring p. 290).
+  - more composed -> hold collaborators in fields and forward; give each class only the interface it means (refactoring pp. 287–288).
+  - simpler -> if forwarding everything is pure noise, either let clients call the delegate directly or inherit again (refactoring p. 290).
+  - with AI-generated code -> [inferred] check every generated subclass against its parent's full interface: methods that throw "not supported" or are left empty are the refused bequest that calls for delegation.
+- choose when:
+  - if the subclass would leave some inherited methods meaningless -> delegate (refactoring p. 287).
+  - if you would forward every method and the delegate is not shared mutable state -> inherit (refactoring p. 290).
+  - if the language has no subclassing (Go) -> embed for convenience, remembering that embedded methods act on the inner value (go).
+- niche:
+  - Fowler's own example: a stack written as a subclass of Vector, converted to hold a Vector and forward push, pop, size and isEmpty (refactoring p. 289).
+  - "Refused bequest" is usually too faint to clean: "Nine times out of ten this smell is too faint to be worth cleaning" (refactoring p. 71).
+- evidence:
+  - "Inheritance is a wonderful thing, but sometimes it isn't what you want." [refactoring p. 287]
+  - "a subclass should always follow the interface of the superclass" [refactoring p. 290]
+  - "Go does not provide the typical, type-driven notion of subclassing" [go]

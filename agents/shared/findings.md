@@ -1640,3 +1640,12 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - MDN: nosniff blocks mismatched script/style and disables sniffing for other responses; Content-Disposition inline vs attachment.
 - AWS: presigned URLs grant time-limited access with the signer's credentials; 7 days maximum via the CLI, 12 hours via the console.
 Confidence: high.
+
+## [R-087] Finding: inheritance or composition
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/core.md; 3 of 3 evidence quotes verified (coding verified.tsv, 70 quotes). No recall measurement: the sources were read before the card, ticket and recall file existed (process lapse, recorded on the ticket).
+- Refactoring: Replace Inheritance with Delegation when a subclass uses only part of the superclass interface or inherits unsuitable data (pp. 287–288; forwarding methods "boring to write but too simple to go wrong"); Replace Delegation with Inheritance when every method is forwarded, but never if only part of the interface is used or the delegate is shared mutable state (p. 290); Refused Bequest usually too faint to clean (p. 71).
+- Effective Go: no subclassing; embedding borrows implementation, with the inner value as receiver.
+Confidence: high for what the sources say.
