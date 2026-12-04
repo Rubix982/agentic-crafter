@@ -1459,3 +1459,13 @@ One card in company-brain/cards/channels.md; 3 of 3 evidence quotes verified (co
 - Search Central now requires inclusion in "Search generative AI features" in Search Console (not in recall) and advises non-commodity content.
 - The Personal MBA pdf p. 114 (permission as an asset) and p. 147 (reactivation every three to six months).
 Confidence: medium; the two main sources disagree and neither measures a small product.
+
+## [R-067] Finding: comments or self-explaining code
+
+_Date: 2026-12-04_
+
+One card in coding-styles-brain/cards/comments.md; 3 of 3 evidence quotes verified (coding verified.tsv, 58 quotes). Recall frozen first (experiments/coding-recall/memory-comments.md): 10 of 10 supported.
+- Clean Code ch. 4: comments "at best, a necessary evil" (p. 53), compensate for failure (p. 54), explain yourself in code (p. 55), keep legal/informative/intent/clarification/warning/TODO/public-API comments (pp. 56–59), delete redundant/misleading/mandated/journal/noise/commented-out (pp. 60–70).
+- Refactoring pdf pp. 71–72: comments as deodorant; Extract Method, Rename Method, Introduce Assertion; comments for why and for uncertainty.
+- Knuth 1984: explain to human beings what we want the computer to do; programs as literature, in psychologically correct order.
+Confidence: high.

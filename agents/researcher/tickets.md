@@ -1828,3 +1828,31 @@ commit and push.
 - agents/shared/findings.md → [R-066]
 
 **Closed:** 2026-12-04
+
+### R-067 · Coding-styles brain: comments or self-explaining code
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 73). Read Clean Code ch. 4 (key cleancode,
+printed pages) and Refactoring's "Comments" smell (key refactoring, PDF
+pages) from the user's library; SICP's preface (existing sicp source); fetch
+Knuth's "Literate Programming" (1984, literateprogramming.com PDF) into
+agents/researcher/findings/web-sources/coding/knuth/. Write one card
+(style.comments) in coding-styles-brain/cards/comments.md; register the
+Knuth text key in lookup.py and style_audit.py; audit; update SKILL.md,
+BRANCHES.md, README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/comments.md (style.comments); sources/knuth-literate.txt (gitignored; the first download was truncated, the second complete); lookup.py TEXT and URL; style_audit.py TEXT; verified.tsv (58 quotes); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-comments.md (frozen, frozen-comments.sha256): 10 of 10 supported
+- agents/shared/findings.md → [R-067]
+
+**Closed:** 2026-12-04

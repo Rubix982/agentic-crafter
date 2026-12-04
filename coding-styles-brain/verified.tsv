@@ -1,6 +1,9 @@
 # Written by agents/researcher/findings/cite-audit/style_audit.py on 2026-12-04: where each card's evidence quote
 # was found when checked against the cited source. The sources are not shipped; this record is.
 card	source	cited	result	checked
+style.comments	cleancode	p. 54	on page	2026-12-04
+style.comments	refactoring	p. 71	on page	2026-12-04
+style.comments	knuth	whole article	in the article	2026-12-04
 style.types-vs-operations	sicp	§2.4.3	in the cited section	2026-12-04
 style.types-vs-operations	cleancode	p. 97	on page	2026-12-04
 style.types-vs-operations	refactoring	p. 68	on page	2026-12-04

@@ -20,6 +20,7 @@ TEXT.update({k: SIMPLE / f for k, f in {"hickey": "hickey-simple-made-easy.txt",
                                         "fowler": "fowler-yagni.txt", "carmack": "carmack-inlined.txt", "tef": "tef-easy-to-delete.txt"}.items()})
 TESTING = ROOT / "agents/researcher/findings/web-sources/testing"
 TEXT.update({"quickcheck": TESTING / "quickcheck/quick.txt", "fowlermocks": TESTING / "fowler-mocks/mocks.txt"})
+TEXT.update({"knuth": ROOT / "agents/researcher/findings/web-sources/coding/knuth/knuth-raw.txt"})
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

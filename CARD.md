@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 73 · Coding-styles brain, comments or self-explaining code (R-067) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (17 cards) has no card on
+   comments, although generated code tends to narrate what each line does.
+2. **WHAT WE ARE DOING.** Write one card from Clean Code (ch. 4), Refactoring
+   (the "Comments" smell), SICP's preface and Knuth's "Literate Programming"
+   (1984), quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-comments.md).
+3. **WHY.** Asking a model to "add comments" or "remove comments" pulls in
+   opposite directions with no rule for which comments earn their place; it is
+   not known which specific rules Claude misattributes.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md or a new
+   cards/comments.md, lookup.py, style_audit.py, verified.tsv, SKILL.md);
+   BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning (which comments to keep, delete or move into names); if lower, it
+   corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain cannot answer the most common
+   style request on AI-written code, "too many comments" or "too few".
+
+   **Result.** Recall 10 of 10; the card centres on tuning (delete
+   narration, keep why, literate for readers-first code). 18 cards in the
+   coding-styles brain.
+
 ### Card 72 · Company brain, search as a channel when AI summaries take the click (R-066) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (17 cards) has distribution in
