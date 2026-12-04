@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 165 · System-design brain, non-functional requirements stated so they can be tested (R-157) · 2026-12-05
+
+1. **WHERE WE ARE.** The brain (418 cards) has SLOs and what "working"
+   means (sre.*, sdi.must-work-actions) but no card names non-functional
+   requirements or how to state them measurably; "non-functional" appears
+   on no card.
+2. **WHAT WE ARE DOING.** Write one card (sommerville.nonfunctional-requirements)
+   from Sommerville, Software Engineering, 9th ed., ch. 4 (pdf pp.
+   ~101–108, user's library); new BOOKS key sommerville with its offset
+   measured; quotes checked by audit.py. Recall frozen first
+   (experiments/req-recall/memory-3.md).
+3. **WHY.** "It should be fast and secure" is the usual form of these
+   requirements in a PoC brief; it is not known which of Sommerville's
+   classifications and metrics Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/req.md, lookup.py BOOKS,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   turning vague goals into testable numbers; if lower, it corrects the
+   classification.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs made with the brain carry
+   unverifiable quality goals into the build.
+
+   **Result.** Recall 6 of 6; the card centres on rewriting vague quality
+   goals as measures. 419 in the brain.
+
 ### Card 164 · Coding-styles brain, reviewing generated code: what measured studies found (R-156) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain has about 49 [inferred]

@@ -3,6 +3,8 @@
 Source, from the user's library:
 - podeswa: Howard Podeswa, *The Agile Guide to Business Analysis and Planning* (2021). The local copy covers the early chapters only (263 pages) and has no printed page numbers; cited by PDF page.
 
+- sommerville: Ian Sommerville, *Software Engineering*, 9th ed. (2011), from the user's library, cited by printed page (added R-157).
+
 Web sources, fetched 2026-12-04, cited as whole documents (added R-114):
 - doc stories-patton: Jeff Patton, "The New User Story Backlog is a Map" (8 October 2008), https://jpattonassociates.com/the-new-backlog/.
 - doc stories-wake: Bill Wake, "INVEST in Good Stories, and SMART Tasks" (17 August 2003), https://xp123.com/invest-in-good-stories-and-smart-tasks/.
@@ -61,3 +63,19 @@ Outside-in acceptance tests are in goos.check-from-outside; what "done" means in
 - story: For a search of transport providers by trip origin and destination, full geographic modelling could have used up the whole budget; Lawrence's team started with counties, then added cities, towns and neighbourhoods, and separate origin and destination areas, as new provider data showed they were needed (stories-lawrence).
 - source: Humanizing Work (Richard Lawrence and Peter Green), "The Humanizing Work Guide to Splitting User Stories" [doc stories-lawrence]
 - evidence: "Either way, the most obvious split—one step at a time from beginning to end—is the wrong way to go."
+
+### sommerville.nonfunctional-requirements
+- phase: what-working-means
+- ask: Beyond what the system does, what must be true of it (speed, availability, reliability, security, usability, size, the standards and laws it must meet), is each stated as a number or a check that a test could fail, and which of them conflict?
+- drives: A short list of non-functional requirements with a measure for each (response time, availability window, mean time to failure, time to restart, training time); where each comes from (the product, the organisation, outside rules); the tests or monitors that will check them; the conflicts to decide early (security against usability, mobile access against a card reader).
+- branches:
+  - if a requirement is a goal ("easy to use", "recovers quickly", "fast") -> rewrite it with a measure: speed as transactions per second or response time, reliability as mean time to failure or availability, robustness as time to restart or probability of data corruption on failure, ease of use as training time (pp. 89–90).
+  - if a non-functional requirement fails -> the whole system can be unusable, while users can usually work around a missing function: an aircraft system that misses its reliability requirement is not certified (p. 87).
+  - if you list them -> sort by origin: product requirements (performance, space, dependability, security, usability), organisational ones (operational process, development process, environment) and external ones (regulatory, ethical, legislative, including privacy and safety) (p. 88).
+  - if a security or other non-functional requirement is written down -> expect it to generate functional ones (limiting access to authorised users means building authentication) and to conflict with others (card-reader sign-in against mobile access from laptops) (pp. 85, 90).
+  - if no metric fits (maintainability) or the customer cannot relate to a number -> say so explicitly rather than leave a vague goal; measuring some requirements can cost more than the customer will pay for (p. 90).
+  - if functional requirements are ambiguous -> developers tend to read them in the way that simplifies implementation, which is often not what the customer meant; that is a main source of rework (p. 86).
+- skip when: [inferred] A throwaway prototype whose only requirement is to show the idea; once real users or data arrive, write at least availability, response time and the privacy rules down.
+- story: Sommerville's availability example: the clinic system "shall be available to all clinics during normal working hours (Mon–Fri, 08.30–17.30). Downtime within normal working hours shall not exceed five seconds in any one day." It names no function, only a constraint the designers must meet (p. 89).
+- source: Sommerville, "Software Engineering", p. 87 (ch. 4, "Non-functional requirements"; also pp. 85–90)
+- evidence: "Non-functional requirements are often more critical than individual functional requirements."

@@ -36,6 +36,7 @@ BOOKS = {
     "hpm": ("Databases/High Performance MySQL: Optimization, Backups, and Replication.pdf", 30),  # 3rd ed. (2012), R-046
     "sqlc": ("Databases/SQL Cookbook: Query Solutions and Techniques for Database Developers 2E.pdf", 23),  # 2nd ed. (2020), R-046
     "fds": ("Databases/Fundamentals of Database Systems 7E.pdf", 31),  # Elmasri & Navathe, 7th ed. (2016), R-092
+    "sommerville": ("Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17),  # 9th ed. (2011); printed p. 87 = pdf p. 104 (R-157)
     "aima": ("Artificial Intelligence/Aritificial Intelligence, A  Modern Approach 3E.pdf", 19),  # Russell & Norvig, 3rd ed. (2010), R-095
     "tps": ("Software Project Management/Toyota Production System Beyond Large-Scale Production.pdf", 0),  # no printed page numbers; cited by PDF page (R-047)
     "phoenix": ("Software Project Management/The Phoenix Project - A Novel about IT, DevOps, and Helping Your Business Win.pdf", 1),

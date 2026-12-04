@@ -4293,3 +4293,31 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-157 · System-design brain: non-functional requirements stated so they can be tested
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 165). Freeze recall in
+experiments/req-recall/memory-3.md (sha256 appended to frozen.sha256)
+before reading. Read Sommerville, Software Engineering, 9th ed., ch. 4,
+section on functional and non-functional requirements (pdf ~pp. 101–108).
+Register BOOKS key sommerville in system-design-brain/lookup.py with the
+printed-page offset measured from a page. Append
+sommerville.nonfunctional-requirements to cards/req.md; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/req.md (sommerville.nonfunctional-requirements appended; source in the file header); lookup.py BOOKS key sommerville (offset 17); verified.tsv (419 rows); SKILL.md index count and "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/req-recall/memory-3.md (frozen, frozen.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-157]
+
+**Closed:** 2026-12-05
+

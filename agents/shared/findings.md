@@ -2333,3 +2333,11 @@ One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quote
 - This is the first card in the coding brain built on measured studies of AI-written code; the brain's other "with AI-generated code" branches remain [inferred].
 Confidence: high for what the papers report; the rates belong to 2021–2022 models.
 
+## [R-157] Finding: non-functional requirements stated so they can be tested
+
+_Date: 2026-12-05_
+
+One card appended to system-design-brain/cards/req.md; evidence quote on the cited page (verified.tsv, 419 rows). New BOOKS key sommerville (offset 17: printed p. 87 = pdf p. 104). Recall frozen first (experiments/req-recall/memory-3.md): 6 of 6 supported (definitions; more critical than functional; product, organisational and external classes; vague goals versus measurable requirements; the metrics table; conflicts and generated functional requirements).
+- Not in recall: users can work around a missing function but not a failed non-functional requirement; some goals (maintainability) have no metric, and objective verification can cost more than customers will pay; ambiguous requirements get read in the way that simplifies implementation.
+Confidence: high.
+
