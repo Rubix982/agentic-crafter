@@ -1747,3 +1747,29 @@ README; reinstall; commit and push.
 - agents/shared/findings.md → [R-063]
 
 **Closed:** 2026-12-04
+
+### R-064 · System-design brain: password rules and passkeys (NIST SP 800-63B-4)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 70). Fetch NIST SP 800-63B-4 (HTML, pages.nist.gov)
+into agents/researcher/findings/web-sources/nist/, parsed with `python3 -I`.
+Write one card (websec.password-rules-and-passkeys) appended to
+system-design-brain/cards/websec.md; save the source with "## " section
+headings; WEB entry; URL row; audit; update SKILL.md, BRANCHES.md, README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.password-rules-and-passkeys, appended); sources/websec-nist-63b.txt (gitignored, "## " sections); lookup.py WEB; source-urls.tsv; verified.tsv (376, "in the cited section"); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/nist-recall/memory.md (frozen): 8 of 9 supported, 1 partly (passkeys at AAL2 not stated in the sections read)
+- agents/shared/findings.md → [R-064]
+
+**Closed:** 2026-12-04

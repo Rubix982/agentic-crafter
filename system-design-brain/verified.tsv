@@ -376,3 +376,4 @@ websec.secrets-out-of-code	owasp-cs-secrets	section "3 Continuous Integration (C
 websec.passwords-and-sessions	owasp-cs-authentication	section "Protect Against Automated Attacks"	in the saved copy	2026-12-04
 websec.injection-and-escape-hatches	owasp-cs-xss	section "XSS Defense Philosophy"	in the cited section	2026-12-04
 websec.file-uploads	owasp-cs-upload	section "Introduction"	in the cited section	2026-12-04
+websec.password-rules-and-passkeys	websec-nist-63b	section "Password Verifiers"	in the cited section	2026-12-04

@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 70 · System-design brain, password rules and passkeys (NIST SP 800-63B-4) (R-064) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (375 cards) has password hashing and
+   sessions (websec.passwords-and-sessions, from OWASP) but no rules for
+   which passwords to accept, when to force changes, or syncable passkeys.
+2. **WHAT WE ARE DOING.** Write one card from NIST SP 800-63B-4 (fetched
+   after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/nist-recall/memory.md).
+3. **WHY.** AI-generated sign-up forms still enforce composition rules and
+   expiry that the standard now forbids; it is not known which revision-4
+   numbers Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the sign-up and reset flows; if lower, it corrects the numbers.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs keep password rules that make
+   accounts weaker and users angrier.
+
+   **Result.** Recall 8 of 9 supported, 1 partly (89%, just under the line);
+   the numbers were right (15 and 8 characters, at least 64 allowed, no
+   composition rules or expiry, blocklist, paste). One card; 376 in the brain.
+
 ### Card 69 · System-design brain, EU AI Act transparency duties for AI products (R-063) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (374 cards) has many cards on building with

@@ -114,6 +114,7 @@ WEB = {
     "privacy-gdpr": ("privacy-gdpr.txt", None),  # GDPR Arts 3, 12, 27, 28, 33, 34, 83 as adopted, via legislation.gov.uk (R-062)
     "aiact-text": ("aiact-text.txt", None),  # AI Act Arts 50, 99, 111, 113 as amended, via artificialintelligenceact.eu (R-063)
     "aiact-ec": ("aiact-ec.txt", None),  # European Commission, AI Act policy page (timeline, AI Omnibus)
+    "websec-nist-63b": ("websec-nist-63b.txt", None),  # NIST SP 800-63B-4, authentication and authenticator management (R-064)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

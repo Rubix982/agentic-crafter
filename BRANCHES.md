@@ -44,3 +44,4 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Rate limiting at the edge | covered by sdi.rate-limit-distributed, bl.quota-experience, sre.load-controls-interact, llm.unbounded-consumption, saas.noisy-neighbour | covered (R-061 check) | no new card |
 | Privacy law | GDPR breach clock; processors and data-subject requests (2 cards) | built (R-062) | GDPR text via legislation.gov.uk (free) |
 | AI regulation | EU AI Act transparency duties (1 card); high-risk duties not carded | built (R-063) | AI Act text via artificialintelligenceact.eu; European Commission page (free) |
+| Sign-in rules | password rules and passkeys (1 card, in websec.md) | built (R-064) | NIST SP 800-63B-4 (free) |

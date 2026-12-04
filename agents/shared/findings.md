@@ -1429,3 +1429,12 @@ One card in system-design-brain/cards/aiact.md; evidence quote found in the cite
 - Corrections: the AI Omnibus was adopted (proposal 19 November 2025, political agreement 7 May 2026, in force 27 July 2026), not only proposed; Annex III high-risk rules now from 2 December 2027 and Annex I from 2 August 2028; new Art. 111(4) gave generators on the market before 2 August 2026 until 2 December 2026 to comply with 50(2); a new prohibited practice (AI "nudification") applies from 2 December 2026 per the Commission page.
 - Source note: EUR-Lex refused automated requests; the article text is the AI Act Explorer's reproduction, the timeline is the Commission's own page.
 Confidence: high for the text as reproduced; medium that the reproduction matches the Official Journal word for word.
+
+## [R-064] Finding: password rules and passkeys (NIST SP 800-63B-4)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section "Password Verifiers" (verified.tsv, 376 rows). Recall frozen first (experiments/nist-recall/memory.md): 8 of 9 supported, 1 partly (NB9: AAL2 verifiers SHALL offer a phishing-resistant option is confirmed; that syncable authenticators qualify at AAL2 was not found in the sections read).
+- Password-only sign-in: at least 15 characters; with another factor: at least 8; allow at least 64; no composition rules; no periodic changes; full-password blocklist check with a stated reason; no hints or security questions; password managers and autofill SHALL be allowed, paste SHOULD be.
+- The telephone network for one-time codes is restricted; verifiers must offer alternatives and should watch for SIM change and number porting.
+Confidence: high.
