@@ -138,6 +138,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | coding broken windows 1 | The Pragmatic Programmer, "Software Entropy" |
 | coding test the tests 1 | The Pragmatic Programmer, "Ruthless Testing" |
 | coding duplication (DRY added) | The Pragmatic Programmer, "The Evils of Duplication" (on the existing duplication card) |
+| coding reviewing generated code 1 | Pearce et al., IEEE S&P 2022 (arXiv 2108.09293); Perry et al., ACM CCS 2023 (arXiv 2211.03622) |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | appstore 1 | Apple, "App Store Review Guidelines" (16 October 2026); Google Play Console Help, account deletion requirements |
 | db +1 | Sato, "Parallel Change" (2014); Xu, "Online migrations at scale" (Stripe, 2017) |

@@ -4264,3 +4264,32 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-156 · Coding-styles brain: reviewing generated code (Pearce et al. 2022; Perry et al. 2023)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 164). Freeze recall in
+experiments/coding-recall/memory-aicode.md (frozen-aicode.sha256) before
+fetching. Fetch with plain curl from arXiv: 2108.09293 (Pearce et al.) and
+2211.03622 (Perry et al.); extract text with pdftotext into
+agents/researcher/findings/web-sources/coding/ and coding-styles-brain/sources
+(gitignored); TEXT keys pearce and perry in lookup.py and style_audit.py.
+Append style.reviewing-generated-code to coding-styles-brain/cards/testing.md;
+audit; SKILL.md (asserted description edit within 1,400); BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.reviewing-generated-code appended; sources in the file header); lookup.py and style_audit.py TEXT keys pearce, perry; texts in coding-styles-brain/sources and web-sources/coding (gitignored); verified.tsv (111 quotes); SKILL.md description (asserted, within 1,400), card count, "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-aicode.md (frozen, frozen-aicode.sha256): 7 of 8 fully supported, 1 partly
+- agents/shared/findings.md → [R-156]
+
+**Closed:** 2026-12-05
+

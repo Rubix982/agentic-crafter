@@ -2322,3 +2322,14 @@ No new card; style.duplication-or-abstraction gained a school, a sourced branch 
 - Not in recall: "It isn't a question of whether you'll remember: it's a question of when you'll forget."; the telex test specification generated from the document; the US state audit with over 10,000 Social Security number validations; localising a cached violation inside the class.
 Confidence: high.
 
+## [R-156] Finding: reviewing generated code (Pearce et al. 2022; Perry et al. 2023)
+
+_Date: 2026-12-05_
+
+One card appended to coding-styles-brain/cards/testing.md; 2 of 2 evidence quotes verified (coding verified.tsv, 111 quotes). Recall frozen first (experiments/coding-recall/memory-aicode.md): 7 of 8 fully supported, 1 partly (AK4: output varies with the prompt and reflects training data, yes; the specific metadata effect was not checked).
+- Pearce et al.: 89 CWE scenarios, 1,689 programs, approximately 40% vulnerable; three axes (weakness, prompt, domain including Verilog); "remain vigilant".
+- Perry et al.: 47 participants analysed (54 recruited: students at two US universities and professionals from four companies), five tasks in three languages, codex-davinci-002; insecure solutions more often on four of five tasks; more confidence in insecure code; less trust and more prompt effort went with secure solutions.
+- The caution was corrected before commit: "mostly students" was not in the text; the card now states the recruitment as written.
+- This is the first card in the coding brain built on measured studies of AI-written code; the brain's other "with AI-generated code" branches remain [inferred].
+Confidence: high for what the papers report; the rates belong to 2021–2022 models.
+

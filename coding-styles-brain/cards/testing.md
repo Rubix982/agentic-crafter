@@ -13,6 +13,7 @@ Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.
 - peng: Sida Peng, Eirini Kalliamvakou, Peter Cihon & Mert Demirer, "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot" (arXiv 2302.06590, 2023).
 - metr, metrupdate: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025) and its update (24 February 2026), the same texts the company brain cites.
 - spolsky: Joel Spolsky, "Things You Should Never Do, Part I" (Joel on Software, 6 April 2000), https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/; refactoring: Fowler, *Refactoring* (1st ed., 1999), cited by PDF page (added R-135).
+- pearce: Hammond Pearce, Baleegh Ahmad, Benjamin Tan, Brendan Dolan-Gavitt & Ramesh Karri, "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions" (IEEE S&P 2022; arXiv 2108.09293); perry: Neil Perry, Megha Srivastava, Deepak Kumar & Dan Boneh, "Do Users Write More Insecure Code with AI Assistants?" (ACM CCS 2023; arXiv 2211.03622) (added R-156).
 
 Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
 
@@ -357,3 +358,25 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
 - evidence:
   - "After you have written a test to detect a particular bug, cause the bug deliberately and make sure the test complains." [pragprog p. 244]
   - "What is important is the number of states that your program may have." [pragprog p. 245]
+
+### style.reviewing-generated-code
+- dial: accept generated code like a trusted colleague's ↔ review it as untrusted input
+- ask: When an AI assistant writes code, especially code touching security (crypto, auth, paths, SQL, input handling), who reviews it as if it were untrusted, with which checks, and how do you guard against feeling more sure of it than the evidence allows?
+- schools:
+  - Pearce et al. (IEEE S&P 2022): prompting GitHub Copilot with 89 scenarios built around high-risk weaknesses from MITRE's "Top 25" CWE list produced 1,689 programs, of which "approximately 40 % " were vulnerable. The model generates the most likely completion for the prompt given its training data, which includes public code with insecure patterns, not necessarily the best code; the authors conclude developers "should remain vigilant ('awake')" and pair the tool with security-aware tooling.
+  - Perry et al. (ACM CCS 2023): in a user study, 47 participants did five security-related programming tasks in Python, JavaScript and C, some with an AI assistant (codex-davinci-002). Those with the assistant wrote insecure solutions more often on four of the five tasks, and were more likely to believe they had written secure code. Participants with secure solutions trusted the assistant less; those who invested more in their prompts (helper functions, adjusting parameters, rephrasing) were more likely to end with secure code.
+- tune:
+  - safer -> treat generated security-relevant code as untrusted: run security linters and tests, and have someone who did not prompt it review it (pearce; perry).
+  - better prompts -> give context and helper functions and keep rephrasing rather than accepting the first answer (perry).
+  - more honest -> discount your own feeling that it is secure; in Perry et al. that feeling was strongest where the code was worst (perry).
+- choose when:
+  - if generated code handles secrets, authentication, file paths or queries -> review it against the specific weakness classes (CWE) rather than by reading for plausibility (pearce).
+  - if you reuse earlier AI output as the next prompt -> check it first; problems can be replicated or magnified (perry).
+  - if the reviewer is the person who prompted it -> expect overconfidence; add tools or a second reviewer (perry; style.code-review).
+- niche:
+  - Pearce et al. also generated hardware (Verilog) code and studied how small changes in prompts change the output (pearce).
+  - Perry et al. released their study interface and all user prompts and interactions for further research (perry).
+- caution: Both studies used 2021–2022 models (Copilot's original Codex, codex-davinci-002); newer models may differ in rates, and Perry et al.'s participants were university students plus several professional programmers from four companies. The direction (more vulnerabilities, more confidence) is the finding; the rates are of their time.
+- evidence:
+  - "we found approximately 40 % to be vulnerable" [pearce]
+  - "participants that were provided access to an AI assistant were more likely to believe that they wrote secure code" [perry]

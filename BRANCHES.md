@@ -118,6 +118,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: broken windows | fix or board up small rot as soon as it is seen (1 card) | built (R-153) | The Pragmatic Programmer |
 | Coding: test the tests | saboteurs, state coverage, find bugs once (1 card) | built (R-154) | The Pragmatic Programmer |
 | Coding: DRY on the duplication card | knowledge, not text; four kinds of duplication (no new card) | built (R-155) | The Pragmatic Programmer |
+| Coding: reviewing generated code | measured security of AI-written code and reviewer overconfidence (1 card) | built (R-156) | Pearce et al. 2022; Perry et al. 2023 (free) |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |

@@ -221,3 +221,4 @@
 - [E-042] Coding-styles description: shorter source list, room for new topics — ticket E-042
 - [R-154] Coding-styles brain: testing the tests (The Pragmatic Programmer); 36 cards — findings [R-154]
 - [R-155] Coding-styles brain: DRY (The Pragmatic Programmer) added to the duplication card, inferred branch now sourced; 36 cards — findings [R-155]
+- [R-156] Coding-styles brain: reviewing generated code (Pearce et al. 2022; Perry et al. 2023); 37 cards — findings [R-156]

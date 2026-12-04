@@ -17,6 +17,35 @@
 
 ## Closed cards
 
+### Card 164 · Coding-styles brain, reviewing generated code: what measured studies found (R-156) · 2026-12-05
+
+1. **WHERE WE ARE.** The coding-styles brain has about 49 [inferred]
+   claims, many of the form "with AI-generated code -> ...", and no card that
+   cites measured studies of what AI-written code is like or how people
+   review it.
+2. **WHAT WE ARE DOING.** Write one card (style.reviewing-generated-code)
+   from two peer-reviewed studies fetched from arXiv after this card: Pearce
+   et al., "Asleep at the Keyboard? Assessing the Security of GitHub
+   Copilot's Code Contributions" (IEEE S&P 2022), and Perry et al., "Do
+   Users Write More Insecure Code with AI Assistants?" (ACM CCS 2023);
+   quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-aicode.md).
+3. **WHY.** The brain's AI-era advice is mostly inference; it is not known
+   whether Claude states these studies' numbers and limits correctly, and
+   they are the obvious evidence for or against those inferences.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, lookup.py
+   TEXT keys, verified.tsv, SKILL.md); style_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the review stance the studies support; if lower, it corrects the
+   numbers. Either way it states that the studies used 2021–2022 models.
+6. **CONSEQUENCE OF NOT DOING IT.** Every AI-era branch in the coding brain
+   stays an unsupported assertion.
+
+   **Result.** Recall 7 of 8 fully supported, 1 partly; the card centres on
+   reviewing generated security-relevant code as untrusted and on reviewer
+   overconfidence, with the studies' model years stated. 37 cards in the
+   coding-styles brain.
+
 ### Card 163 · Coding-styles brain, DRY as knowledge, not text: adding The Pragmatic Programmer to the duplication card (R-155) · 2026-12-05
 
 1. **WHERE WE ARE.** style.duplication-or-abstraction (Clean Code, SICP,
