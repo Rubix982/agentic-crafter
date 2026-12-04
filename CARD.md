@@ -17,6 +17,35 @@
 
 ## Closed cards
 
+### Card 118 · Coding-styles brain, optimise up front or measure first (R-110) · 2026-12-04
+
+Process note: Pike's five rules were displayed while checking the source
+existed, before this card and its ticket were opened (lapse, recorded on
+R-110); recall is measured only for The Pragmatic Programmer's pages.
+
+1. **WHERE WE ARE.** The coding-styles brain (25 cards) has nothing on when
+   to optimise code for speed; the system-design brain has measuring database
+   response time (hpm.measure-response-time).
+2. **WHAT WE ARE DOING.** Write one card from Rob Pike's rules in "Notes on
+   Programming in C" (saved) and The Pragmatic Programmer's "Algorithm Speed"
+   (user's library), quotes checked by style_audit.py. Recall of the
+   Pragmatic Programmer part frozen first (experiments/coding-recall/
+   memory-speed.md).
+3. **WHY.** "Make this faster" requests get clever rewrites before anyone
+   measures; it is not known which of the books' rules Claude attributes
+   correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/simplicity.md,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** Optimisation advice in the brain stops at
+   the database.
+
+   **Result.** Recall 4 of 4 on The Pragmatic Programmer's part (Pike's not
+   tested, lapse recorded); the card centres on measuring before tuning and
+   preferring simple algorithms at small n. 26 cards in the coding-styles
+   brain.
+
 ### Card 117 · System-design brain, JSON Web Tokens: what a verifier must check (RFC 8725) (R-109) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (405 cards) mentions unsigned JWTs once

@@ -169,3 +169,4 @@
 - [R-107] System-design brain: running containers with least privilege (OWASP Docker cheat sheet); 404 cards — findings [R-107]
 - [R-108] System-design brain: third-party scripts on your pages (OWASP); 405 cards — findings [R-108]
 - [R-109] System-design brain: JWT verification (IETF RFC 8725); 406 cards — findings [R-109]
+- [R-110] Coding-styles brain: optimise up front or measure first (Pike; The Pragmatic Programmer); process lapse recorded; description writers list shortened; 26 cards — findings [R-110]

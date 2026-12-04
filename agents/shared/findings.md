@@ -1858,3 +1858,13 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 406 rows). Recall frozen first (experiments/security-recall/memory-12.md): 6 of 6 supported.
 - RFC 8725 (BCP 225): "none" and RS256→HS256 attacks (CVE-2015-9235); libraries must let callers fix allowed algorithms, one algorithm per key; weak HMAC keys and no human-memorable passwords; validate issuer and audience; explicit typing and mutually exclusive rules per JWT kind; kid can carry injection, jku/x5u can cause SSRF.
 Confidence: high.
+
+## [R-110] Finding: optimise up front or measure first
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/simplicity.md; 2 of 2 evidence quotes verified (coding verified.tsv, 81 quotes). Recall: 4 of 4 for The Pragmatic Programmer's "Algorithm Speed"; Pike's five rules were seen before the card existed (process lapse, recorded on R-110) and were not tested.
+- Pike: you can't tell where time goes; measure; fancy algorithms are slow at small n and buggier; data dominates; array, linked list, hash table, binary tree suffice for almost all programs.
+- The Pragmatic Programmer: tip 45 estimate the order (p. 181); tip 46 test your estimates in production with real data, profilers (p. 182); best isn't always best; "be wary of premature optimization" (p. 182).
+- Coding-styles description shortened (writers list) to stay under 1,400 characters; full list moved to the body.
+Confidence: high.

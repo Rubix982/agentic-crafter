@@ -77,6 +77,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Coding: fail fast | fail fast or program defensively (1 card) | built (R-090) | The Pragmatic Programmer; Armstrong 2003 |
 | Coding: dependencies | pass them in or reach for them (1 card) | built (R-097) | Clean Code ch. 11; GOOS; WELC |
 | Coding: code review | when to approve, how big, how fast (1 card) | built (R-098) | Google Engineering Practices (free) |
+| Coding: measure first | optimise up front or measure first (1 card) | built (R-110) | Pike 1989; The Pragmatic Programmer |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
 | Mobile app stores | store rules that shape design (1 card) | built (R-070) | Apple App Store Review Guidelines; Google Play Console Help (free) |
 | Schema change in steps | expand, migrate, contract (1 card, in db.md) | built (R-072) | Sato on martinfowler.com; Stripe engineering blog (free) |

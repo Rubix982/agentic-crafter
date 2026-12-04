@@ -10,6 +10,9 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
 
 "Niche" here means not among the claims Claude wrote from memory before reading these sources (experiments/coding-recall/memory-simple.md).
 
+
+Added R-110: pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999), "Algorithm Speed", printed pages; pike: Rob Pike, "Notes on Programming in C" (1989), section "Complexity".
+
 ### style.duplication-or-abstraction
 - dial: simple (tolerate duplication) ↔ abstract (extract shared code)
 - ask: When the same code appears twice, extract it now, wait until more uses show its real shape, or, if an existing shared function keeps growing parameters and special cases, take it apart again?
@@ -87,3 +90,26 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
   - "Yagni is only a viable strategy if the code is easy to change" [fowler]
   - "when we delete lines of code, we are lowering the cost of maintenance" [tef]
   - "Classes should be open for extension but closed for modification." [cleancode p. 149]
+
+### style.measure-first
+- dial: optimise up front ↔ measure first, then optimise
+- ask: Before making code faster, has anyone measured where the time goes, estimated how the cost grows with input size, and checked whether a simpler algorithm is fast enough at the sizes this code will actually see?
+- schools:
+  - Pike, "Notes on Programming in C" (section "Complexity"): Rule 1, "You can't tell where a program is going to spend its time"; Rule 2, measure, and don't tune for speed until you have, "and even then don't unless one part of the code overwhelms the rest"; Rule 3, fancy algorithms are slow when n is small, and n is usually small; Rule 4, fancy algorithms are buggier; Rule 5, data dominates: choose the right data structures and the algorithms become self-evident.
+  - The Pragmatic Programmer (p. 181): tip 45, "Estimate the Order of Your Algorithms": a loop inside a loop is quadratic; if the counts depend on outside factors (records in a nightly batch, names in a list), consider what large values do to time and memory.
+  - The Pragmatic Programmer (p. 182): tip 46, "Test Your Estimates": the only timing that counts is your code in production with real data; use profilers and plot counts against input size. "Best Isn't Always Best": for small inputs an insertion sort does as well as quicksort and is quicker to write and debug; beware high setup costs; "be wary of premature optimization".
+- tune:
+  - simpler -> keep the straightforward algorithm and data structure until a measurement shows this code dominates (pike; pragprog p. 182).
+  - faster -> profile first; then attack the one part that overwhelms the rest, and re-measure (pike).
+  - more robust at scale -> estimate the big-O of every loop whose count comes from outside data, and test with large and with already-sorted inputs (pragprog pp. 181–182).
+  - with AI-generated code -> [inferred] generated "optimisations" (caches, custom data structures, parallelism) add code paths and bugs; ask for the measurement that justifies each one, and keep the simple version when there is none.
+- choose when:
+  - if n is small and bounded -> the simple algorithm wins; don't get fancy (pike, Rule 3; pragprog p. 182).
+  - if n grows with users or data -> estimate the order now, so a quadratic loop is not discovered in production (pragprog p. 181).
+  - if code feels slow -> measure where the time goes before changing anything (pike, Rules 1–2; hpm.measure-response-time for databases).
+- niche:
+  - Pike's list of data structures that suffice for almost all practical programs: array, linked list, hash table, binary tree (pike).
+  - Random test inputs can hide the case where a sort meets already-ordered data (pragprog p. 182).
+- evidence:
+  - "Rule 2. Measure. Don't tune for speed until you've measured" [pike]
+  - "Also be wary of premature optimization." [pragprog p. 182]

@@ -2983,3 +2983,33 @@ and push, chained with &&.
 - agents/shared/findings.md → [R-109]
 
 **Closed:** 2026-12-04
+
+### R-110 · Coding-styles brain: optimise up front or measure first
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 118). Read The Pragmatic Programmer "Algorithm
+Speed" (key pragprog, printed pp. ~177–182) after freezing recall; use Pike's
+rules from the saved notes (key pike). Append one card (style.measure-first)
+to coding-styles-brain/cards/simplicity.md; audit; SKILL.md (asserted
+description edit within 1,400); BRANCHES.md; README; reinstall; commit and
+push, chained with &&.
+
+**Process note:** Pike's five rules were displayed while checking that the
+saved text contained them, before this ticket and card existed; the recall
+test therefore covers only The Pragmatic Programmer's section.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/simplicity.md (style.measure-first appended; sources noted in the file header); verified.tsv (81 quotes); SKILL.md description (asserted, within 1,400; the writers list shortened as in E-039, with a full "## Sources covered" section added to the body); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-speed.md (frozen, frozen-speed.sha256): 4 of 4 supported for The Pragmatic Programmer; Pike's rules not tested (see process note)
+- agents/shared/findings.md → [R-110]
+
+**Closed:** 2026-12-04
