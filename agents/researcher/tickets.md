@@ -1885,3 +1885,32 @@ README; reinstall; commit and push.
 - agents/shared/findings.md → [R-068]
 
 **Closed:** 2026-12-04
+
+### R-069 · Coding-styles brain: naming, descriptive or concise
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 75). Read Clean Code ch. 2 (key cleancode,
+printed pages) from the user's library; fetch Rob Pike's "Notes on
+Programming in C" (doc.cat-v.org/bell_labs/pikestyle) into
+agents/researcher/findings/web-sources/coding/pike/, parsed with
+`python3 -I`. Write one card (style.naming) appended to
+coding-styles-brain/cards/comments.md (retitle the file's heading to cover
+names and comments); register the Pike text key in lookup.py and
+style_audit.py; audit; update SKILL.md, BRANCHES.md, README; reinstall;
+commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/comments.md (style.naming appended; file retitled "Names, comments and self-explaining code"); sources/pike-notes-c.txt (gitignored); lookup.py TEXT and URL; style_audit.py TEXT; verified.tsv (61 quotes); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-naming.md (frozen, frozen-naming.sha256): 9 of 9 supported
+- agents/shared/findings.md → [R-069]
+
+**Closed:** 2026-12-04

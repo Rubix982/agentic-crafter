@@ -70,6 +70,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
+| coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
 | flags 1 | Hodgson, "Feature Toggles (aka Feature Flags)" (2017); Wikipedia, "Knight Capital Group" |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |

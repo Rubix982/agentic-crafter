@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 75 · Coding-styles brain, naming: descriptive or concise (R-069) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (18 cards) has no card on
+   names, which carry most of what style.comments asks code to say.
+2. **WHAT WE ARE DOING.** Write one card from Clean Code ch. 2 "Meaningful
+   Names" and Rob Pike's "Notes on Programming in C" (1989; fetched after
+   this card), quotes checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-naming.md).
+3. **WHY.** Models write long descriptive names everywhere; "shorter" and
+   "clearer names" requests need a rule for when length helps; it is not
+   known which rules Claude attributes to the wrong author.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/comments.md, lookup.py,
+   style_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning by scope; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** Naming requests get one school's answer
+   presented as the only one.
+
+   **Result.** Recall 9 of 9; the card centres on tuning by scope, where the
+   two schools agree on the rule and differ on the default. 19 cards in the
+   coding-styles brain.
+
 ### Card 74 · System-design brain, feature flags: kinds, lifetimes and removal (R-068) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (377 cards) mentions feature flags only in

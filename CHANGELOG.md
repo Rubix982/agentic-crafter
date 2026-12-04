@@ -125,3 +125,4 @@
 - [R-066] Company brain: search as a channel when AI summaries answer first (Pew 2025 vs Google; The Personal MBA on permission); 18 cards — findings [R-066]
 - [R-067] Coding-styles brain: comments or self-explaining code (Clean Code, Refactoring, Knuth, SICP); 18 cards — findings [R-067]
 - [R-068] System-design brain: feature flags (kinds, lifetimes, removal; Knight Capital 2012); 378 cards — findings [R-068]
+- [R-069] Coding-styles brain: naming, descriptive or concise (Clean Code ch. 2, Pike 1989); 19 cards — findings [R-069]

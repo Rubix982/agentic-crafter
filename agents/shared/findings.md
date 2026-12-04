@@ -1478,3 +1478,13 @@ One card in system-design-brain/cards/flags.md; evidence quote found in the save
 - Knight Capital (Wikipedia, citing the SEC order): a reused flag reached the one server of eight still running Power Peg; about 4 million executions in 154 stocks in about 45 minutes; pre-tax loss $440 million. Hodgson's article says $460 million; the card gives both.
 - sec.gov returned 403 to plain curl; per project rules no browser identity was spoofed, so the SEC order's details (code dead since 2003, no second technician, $12 million penalty) stay unverified and off the card.
 Confidence: high for Hodgson; medium for the Knight figures (secondary source).
+
+## [R-069] Finding: naming, descriptive or concise
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/comments.md; 3 of 3 evidence quotes verified (coding verified.tsv, 61 quotes). Recall frozen first (experiments/coding-recall/memory-naming.md): 9 of 9 supported.
+- Clean Code ch. 2: intention-revealing names (p. 18), noise words (p. 21), single letters only as locals in short methods and length by scope (p. 22), no encodings or m_ (pp. 23–24), nouns and verbs, no Manager/Processor/Data/Info (p. 25), one word per concept and no puns (p. 26).
+- Pike (21 February 1989): length is not a virtue; maxphysaddr for a rare global, i for an index; minimum-length, maximum-information names; consistency; function names say what they return.
+- The two agree on scope as the rule and differ on the default length.
+Confidence: high.

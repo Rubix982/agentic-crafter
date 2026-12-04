@@ -48,4 +48,5 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |
 | Company: search channel | search traffic when AI summaries answer first (1 card, company brain) | built (R-066) | Pew 2025; Google blog and Search Central; The Personal MBA |
 | Coding: comments | comments or self-explaining code (1 card, coding-styles brain) | built (R-067) | Clean Code ch. 4; Refactoring; Knuth 1984; SICP preface |
+| Coding: naming | descriptive or concise names (1 card, coding-styles brain) | built (R-069) | Clean Code ch. 2; Pike 1989 |
 | Feature flags | kinds, lifetimes, removal, test combinations (1 card) | built (R-068) | Hodgson on martinfowler.com; Wikipedia on Knight Capital (SEC order refused automated requests) |
