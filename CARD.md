@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 149 · Company brain, running a customer interview with a prototype (R-141) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (37 cards) says to test a facade with
+   five customers (company.test-demand-first, Sprint pp. 63, 182) but not how
+   to run the interview itself.
+2. **WHAT WE ARE DOING.** Write one card (company.customer-interviews) from
+   Sprint's interview chapter (pdf pp. ~202–219, user's library: why five,
+   the five-act interview, avoiding leading questions); quotes checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-28.md).
+3. **WHY.** Founders ask "would you use this?" and hear yes; it is not known
+   which of Sprint's interview rules Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/core.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the interview script; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain tells a founder to test with
+   five customers but leaves the test itself to guesswork.
+
+   **Result.** Recall 4 of 7 fully supported, 2 partly, 1 unsupported; the
+   card centres on the five-act script and open questions, with Airbnb's
+   interview rounds as the case. 38 cards in the company brain.
+
 ### Card 148 · Company brain, performance oversupply: when good enough and cheaper wins (R-140) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (36 cards) uses The Innovator's

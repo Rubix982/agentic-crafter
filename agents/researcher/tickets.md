@@ -3863,3 +3863,30 @@ with &&.
 
 **Closed:** 2026-12-05
 
+### R-141 · Company brain: running a customer interview with a prototype
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 149). Freeze recall in
+experiments/company-recall/memory-28.md (sha256 appended to frozen.sha256)
+before reading. Read Knapp, Zeratsky and Kowitz, Sprint (key sprint, PDF
+pages): why five customers (~p. 202), the five-act interview (~pp. 205–210)
+and interview tips (~pp. 217–219). Append company.customer-interviews to
+company-brain/cards/core.md; audit; SKILL.md body; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/core.md (company.customer-interviews appended); verified.tsv (134 quotes); BRANCHES.md; README; skill reinstalled (no description change: testing demand already in the description)
+- experiments/company-recall/memory-28.md (frozen, frozen.sha256): 4 of 7 fully supported, 2 partly, 1 unsupported
+- agents/shared/findings.md → [R-141]
+
+**Closed:** 2026-12-05
+

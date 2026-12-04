@@ -113,3 +113,24 @@ Cases, fetched 2026-12-03, cited as whole articles:
 - evidence:
   - "differentiation loses its meaning when the features and functionality have exceeded what the market demands" [innov p. 148]
   - "Novo's convenient pens easily sustained a 30 percent price premium per unit of insulin" [innov p. 153]
+
+### company.customer-interviews
+- dial: ask people whether they would use it ↔ watch them use a prototype and ask open questions
+- ask: When you put a prototype in front of target customers, how many do you see, who runs the interview and who watches, what structure keeps each session comparable, and are your questions open enough that people tell you what they think rather than what you hoped?
+- schools:
+  - Sprint (pdf pp. 202–203), five is the magic number: Jakob Nielsen analysed 83 of his own studies and found 85% of the problems were observed after five people; beyond that, "ROI drops like a stone". When two or three of five have the same strong reaction, pay attention. Five one-hour interviews fit in a day, so the whole team can watch and debrief together, and one-on-one interviews reveal why things work or do not, which large-scale data rarely does.
+  - Sprint (pp. 205–209), the Five-Act Interview (Michael Margolis, GV): a friendly welcome; general, open-ended context questions about the customer; introduce the prototype; detailed tasks that get the customer reacting to it; a quick debrief. One person interviews, side by side with the customer; the team watches over live video from another room, with the customer's permission. Tell the customer you are testing the product, not them.
+  - Sprint (pp. 217–219), interviewer tips: be a good host; avoid leading questions, including multiple-choice and yes/no questions ("Would you...?", "Do you...?"), and ask who, what, where, when, why and how; ask "broken questions" that trail off so the customer fills in without being steered; stay quiet and let them think aloud; keep a curiosity mindset and always ask why.
+- 2025–2026 evidence: none checked for this card; it rests on Sprint's method and cases.
+- then vs now: [inferred] A working prototype can now be generated in hours, so the prototype is rarely the bottleneck; the interview is, and a founder can now test something close to the real product with five people in the same week the idea appears.
+- choose when:
+  - if you are about to ask "would you use this?" -> replace it with a task on the prototype and "what are you thinking?" (sprint pp. 217–218).
+  - if you want more certainty than five interviews give -> fix what the five showed and test again, rather than adding interviews (sprint p. 202).
+  - if the founder is too invested to stay neutral -> let someone else interview while the founder watches (sprint pp. 206–208).
+- niche:
+  - Airbnb (from Sprint): in 2008 the founders' site made about $200 a week; they stopped engineering, watched a handful of customers use it, found even picking a date confused people, fixed the worst problems in a week, and revenue doubled to $400, then kept doubling with each round (sprint p. 215).
+  - Margolis's interviews include a one-page form for non-disclosure, permission to record and invention assignment (sprint p. 209).
+- caution: Nielsen's 85% concerns usability problems in one study; five interviews show what confuses people, not how many will buy.
+- evidence:
+  - "85 percent of the problems were observed after just five people" [sprint p. 202]
+  - "DON'T ask multiple choice or “yes/no” questions." [sprint p. 218]

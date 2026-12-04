@@ -2176,3 +2176,14 @@ One card appended to company-brain/cards/core.md; 2 of 2 evidence quotes verifie
 - Not in recall: the disk-drive shadow prices (smaller drives at about 20% more per megabyte, then a premium near zero; MTBF approaching a million hours); HP's Kittyhawk and Apple's Newton as over-featured first disruptive products; QuickBooks at 70% share within two years; Seagate taking 3.5-inch drives to IBM.
 Confidence: high for what the book says.
 
+## [R-141] Finding: running a customer interview with a prototype
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/core.md; 2 of 2 evidence quotes verified (company verified.tsv, 134 quotes). Recall frozen first (experiments/company-recall/memory-28.md): 4 of 7 fully supported, 2 partly, 1 unsupported in the pages read.
+- Supported: Nielsen's five (85%, 83 studies); the Five-Act Interview; open questions, no leading, multiple-choice or yes/no questions; thinking aloud.
+- Partly: CI3 (one interviewer, team watching on video, yes; the note-taking grid is on pages not read, and the text's pattern signal is "two or three people out of five"); CI7 (recruiting is on pp. 119–123, referenced but not read).
+- Unsupported in the pages read: CI5 ("play dumb" by turning questions back); the book's own device for this is the "broken question".
+- Not in recall: Airbnb's interviews when revenue was about $200 a week, with revenue doubling after each round of fixes; the one-page NDA, recording and invention-assignment form.
+Confidence: high for what the book says.
+
