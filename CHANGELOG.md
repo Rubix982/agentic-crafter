@@ -204,3 +204,4 @@
 - [R-137] Company brain: peacetime or wartime (Horowitz); 34 cards — findings [R-137]
 - [R-138] Company brain: programming the culture of a small company (Horowitz); 35 cards — findings [R-138]
 - [R-139] Company brain: should you sell the company (Horowitz; Base44 2025); recall 1 of 5; 36 cards — findings [R-139]
+- [R-140] Company brain: performance oversupply (Christensen, The Innovator's Dilemma ch. 9); 37 cards — findings [R-140]

@@ -3836,3 +3836,30 @@ with &&.
 
 **Closed:** 2026-12-05
 
+### R-140 · Company brain: performance oversupply (when good enough and cheaper wins)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 148). Freeze recall in
+experiments/company-recall/memory-27.md (sha256 appended to frozen.sha256)
+before reading. Read Christensen, The Innovator's Dilemma (key innov, PDF
+pages), the performance oversupply chapter (~pp. 144–155). Append
+company.good-enough-and-cheaper to company-brain/cards/core.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/core.md (company.good-enough-and-cheaper appended); verified.tsv (132 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-27.md (frozen, frozen.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-140]
+
+**Closed:** 2026-12-05
+

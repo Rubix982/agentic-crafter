@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 148 · Company brain, performance oversupply: when good enough and cheaper wins (R-140) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (36 cards) uses The Innovator's
+   Dilemma for markets that cannot be analysed (p. 117) and matching
+   organisation size to market size (p. 102), but not its account of how
+   customers' basis of choice changes once products overshoot what they
+   need.
+2. **WHAT WE ARE DOING.** Write one card (company.good-enough-and-cheaper)
+   from The Innovator's Dilemma's chapter on performance oversupply and the
+   product life cycle (pdf pp. ~144–155, user's library); quotes checked by
+   company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-27.md).
+3. **WHY.** Founders building against an incumbent compete on features; it
+   is not known which of Christensen's mechanisms and examples Claude
+   states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/core.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   spotting oversupply; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain says when to avoid an
+   incumbent but not how a simpler, cheaper product can beat one.
+
+   **Result.** Recall 6 of 6; the card centres on spotting oversupply and
+   competing on the next criterion of the buying hierarchy. 37 cards in the
+   company brain.
+
 ### Card 147 · Company brain, should you sell the company (R-139) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (35 cards) has Base44's sale to Wix

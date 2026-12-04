@@ -2168,3 +2168,11 @@ One card appended to company-brain/cards/focus-and-money.md; 3 of 3 evidence quo
 - Not in recall: the three acquisition types with typical price ranges; the forward-credit argument.
 Confidence: high for what the book says.
 
+## [R-140] Finding: performance oversupply (when good enough and cheaper wins)
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/core.md; 2 of 2 evidence quotes verified (company verified.tsv, 132 quotes). Recall frozen first (experiments/company-recall/memory-27.md): 6 of 6 supported (oversupply; the Windermere buying hierarchy; simpler, cheaper, more convenient disruptors; QuickBooks; Lilly's Humulin against Novo's pens; incumbents moving upmarket).
+- Not in recall: the disk-drive shadow prices (smaller drives at about 20% more per megabyte, then a premium near zero; MTBF approaching a million hours); HP's Kittyhawk and Apple's Newton as over-featured first disruptive products; QuickBooks at 70% share within two years; Seagate taking 3.5-inch drives to IBM.
+Confidence: high for what the book says.
+

@@ -91,3 +91,25 @@ Cases, fetched 2026-12-03, cited as whole articles:
   - "Match the Size of the Organization to the Size of the Market" [innov p. 102]
   - "with founding team resources and 3 months of focus" [lobster-w26]
   - "the AI ran most of the fundraise itself" [gtm-polsia]
+
+### company.good-enough-and-cheaper
+- dial: out-feature the incumbent ↔ be simpler and more convenient where the incumbent overshoots
+- ask: Have the existing products already overshot what most customers in the segment need on the dimension everyone competes on, and if so, what do those customers now choose on (reliability, convenience, price), and can a simpler product win there?
+- schools:
+  - The Innovator's Dilemma (pdf pp. 144–146): technologists often improve products faster than the market needs or can absorb; when this performance oversupply happens, the basis of competition changes and an opening appears for a disruptive product to enter from below. In disk drives, once capacity was enough, desktop makers paid about 20% more per megabyte for smaller 3.5-inch drives, until smallness was enough too.
+  - The Innovator's Dilemma (pp. 148–149): the buying hierarchy (Windermere Associates): competition moves from functionality to reliability, then convenience, then price, each time two or more products satisfy the current criterion; "differentiation loses its meaning when the features and functionality have exceeded what the market demands".
+  - The Innovator's Dilemma (pp. 150–152): the weaknesses of disruptive products are their strengths in new markets; successful disrupters found the market that valued the product's attributes as they were. Intuit judged that small-business accounting software had overshot what owners needed and made QuickBooks simpler and more convenient; it took 70% of its market within two years, while established makers moved upmarket. Incumbents overload their first simple products with features (HP's Kittyhawk drive, Apple's Newton).
+  - The Innovator's Dilemma (pp. 152–153): Eli Lilly drove insulin impurities from 50,000 ppm in 1925 to 10 ppm in 1980 and then struggled to charge a premium for perfectly pure Humulin, while Novo's insulin pens, which cut an injection from one or two minutes to under ten seconds, sustained a 30% price premium.
+- 2025–2026 evidence: none checked for this card; it rests on Christensen's cases.
+- then vs now: [inferred] Model capability may be the current oversupplied dimension for many tasks: when several models answer well enough, buyers choose on reliability, convenience and price, which is where a small company can compete, and where a "better model" alone stops earning a premium.
+- choose when:
+  - if customers say the incumbent does far more than they need -> compete on simplicity and convenience for them, not on more features (innov pp. 151–152).
+  - if buyers treat your better product like a commodity -> check whether the dimension you lead on is already oversupplied (innov p. 148).
+  - if you are building the first simple version -> resist loading it with features to compete upmarket (innov p. 151).
+- niche:
+  - Disk-drive buyers moved from capacity to size to reliability to price; once reliability neared a million hours MTBF, an extra hundred hours was worth almost nothing (innov pp. 146–147).
+  - Seagate took its first 3.5-inch drives to IBM rather than asking where a smaller, lower-capacity drive would be valued (innov p. 150).
+- caution: The cases are from 1950s–1990s industries described by the theory's author; spotting oversupply in advance is a judgement, not a measurement.
+- evidence:
+  - "differentiation loses its meaning when the features and functionality have exceeded what the market demands" [innov p. 148]
+  - "Novo's convenient pens easily sustained a 30 percent price premium per unit of insulin" [innov p. 153]

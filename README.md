@@ -108,6 +108,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company peacetime or wartime 1 | Horowitz, The Hard Thing About Hard Things ("Peacetime CEO/Wartime CEO") |
 | company culture 1 | Horowitz, The Hard Thing About Hard Things ("Programming Your Culture") |
 | company sell or keep going 1 | Horowitz, The Hard Thing About Hard Things ("Should You Sell Your Company?"); TechCrunch on Base44 (June 2025) |
+| company good enough and cheaper 1 | Christensen, The Innovator's Dilemma, ch. 9 (performance oversupply) |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
