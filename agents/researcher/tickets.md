@@ -3969,3 +3969,29 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-145 · Company brain: the hedgehog concept
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 153). Freeze recall in
+experiments/company-recall/memory-32.md (sha256 appended to frozen.sha256)
+before reading. Read Collins, Good to Great (key g2g, PDF pages), ch. 5 "The
+Hedgehog Concept" (~pp. 105–126). Append company.hedgehog-concept to
+company-brain/cards/focus-and-money.md; audit; SKILL.md body; BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/focus-and-money.md (company.hedgehog-concept appended; g2g noted in the file header); verified.tsv (142 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-32.md (frozen, frozen.sha256): 6 of 6 supported
+- agents/shared/findings.md → [R-145]
+
+**Closed:** 2026-12-05
+

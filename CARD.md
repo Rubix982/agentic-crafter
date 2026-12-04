@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 153 · Company brain, the hedgehog concept: what to be best at and how the money works (R-145) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (41 cards) uses Good to Great only for
+   confronting the brutal facts (ch. 4); its Hedgehog Concept (ch. 5, pdf
+   pp. ~105–126) is not cited.
+2. **WHAT WE ARE DOING.** Write one card (company.hedgehog-concept) from that
+   chapter (user's library); quotes checked by company_audit.py. Recall
+   frozen first (experiments/company-recall/memory-32.md).
+3. **WHY.** Founders choose what to focus on from passion or opportunity
+   alone; it is not known which of Collins's three circles, the economic
+   denominator and his examples Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/focus-and-money.md,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the three questions; if lower, it corrects the claims.
+6. **CONSEQUENCE OF NOT DOING IT.** "What not to build" has a card, but
+   "what to be best at, and per what unit you make money" does not.
+
+   **Result.** Recall 6 of 6; the card centres on the three circles and the
+   economic denominator, with Walgreens against Eckerd. 42 cards in the
+   company brain.
+
 ### Card 152 · Company brain, leverage points: where to intervene in a system (R-144) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (40 cards) cites Thinking in Systems

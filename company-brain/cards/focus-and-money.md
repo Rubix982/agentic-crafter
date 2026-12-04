@@ -2,6 +2,7 @@
 
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, cited by PDF page: zero, pmba, hard (as in core.md and money-and-people.md); goal: Eliyahu M. Goldratt, *The Goal* (3rd revised edition; the user's file is named "Theory Of Constraints"); koch: Richard Koch, *The 80/20 Principle*.
+- Added R-145: g2g: Jim Collins, *Good to Great* (2001), from the user's library, cited by PDF page (as in deciding.md).
 - Added R-127, fetched 2026-12-04: yc-safe-guide: Y Combinator, "Post-Money Safe User Guide" (PDF linked from https://www.ycombinator.com/documents), cited as a whole document.
 - Cases, fetched 2026-12-04, cited as whole articles:
   - tc-ai-graveyard: TechCrunch, "The AI graveyard: a running list of projects and startups that didn't make it" (14 November 2026), https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/.
@@ -124,3 +125,25 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "nobody will be able to afford to pay what you are worth, because nobody can give you that much forward credit" [hard p. 213]
   - "I sold the company to Hewlett-Packard for $1.65 billion" [hard p. 215]
   - "6-month-old, solo-owned vibe coder Base44 sells to Wix for $80M cash" [tc-base44]
+
+### company.hedgehog-concept
+- dial: chase every opportunity for growth ↔ one simple concept at the intersection of three circles
+- ask: What can this company be the best in the world at (and, as important, what can it not be the best at), what single "profit per X" drives its economics, and what are the people in it deeply passionate about; and is there one simple concept at the intersection that every decision can be checked against?
+- schools:
+  - Good to Great (pdf pp. 105–107): Isaiah Berlin's foxes pursue many ends at once; hedgehogs simplify a complex world into one organising idea. The leaders of the good-to-great companies were hedgehogs; the comparison companies' leaders tended to be foxes, "scattered, diffused, and inconsistent".
+  - Good to Great (pp. 107–110), Walgreens and Eckerd: Walgreens' concept was "the best, most convenient drugstores, with high profit per customer visit"; it closed good stores to open great corner ones and clustered nine stores within a mile in downtown San Francisco. Eckerd bought clumps of stores with no unifying theme and a home video business that lost $31 million; from identical revenues of $1.7 billion that year, Walgreens grew to over twice Eckerd's revenue in ten years, and Eckerd later ceased to exist as an independent company.
+  - Good to Great (pp. 111–112), the three circles: what you can be the best in the world at, a standard well beyond core competence; what drives your economic engine, in particular the single denominator, profit per X (cash flow per X in the social sector); and what you are deeply passionate about, to be discovered rather than stimulated. Wells Fargo chose profit per employee once deregulation made banking a commodity; Nucor, profit per ton of finished steel.
+  - Good to Great (p. 131): it took the good-to-great companies about four years on average to clarify their Hedgehog Concepts; it is an iterative process, best run through "the Council", a group of the right people debating vital decisions guided by the three circles and the brutal facts.
+- 2025–2026 evidence: none checked for this card; it rests on Collins's study.
+- then vs now: [inferred] Cheap building makes the fox's strategy (many products, many markets) cheap to start and expensive to sustain; the first circle (best in the world at, not merely competent at) is the one an AI-equipped founder is most tempted to skip.
+- choose when:
+  - if a new opportunity does not fit the concept -> leave it, as Walgreens pruned what did not fit (g2g pp. 108–109; company.what-not-to-build).
+  - if you cannot name your profit per X -> work it out before choosing the next feature; it says which growth actually helps (g2g p. 112).
+  - if you are only competent at your core business -> it cannot be the basis of the concept; look for what you can be best at (g2g p. 111).
+- niche:
+  - Cork Walgreen's summary of the strategy: "Look, it just wasn't that complicated! Once we understood the concept, we just moved straight ahead." (g2g p. 107).
+  - Collins's team found both groups had strategies and spent similar effort on planning; the difference was a simple concept from deep understanding (g2g pp. 110–111).
+- caution: Collins's companies were chosen by past stock returns, and the three circles are a framework drawn from a retrospective study, not a tested prediction; [inferred] some of the companies declined after the book was published, which a retrospective study cannot show.
+- evidence:
+  - "the best, most convenient drugstores, with high profit per customer visit" [g2g p. 107]
+  - "It took about four years on average for the good-to-great companies to clarify their Hedgehog Concepts." [g2g p. 131]

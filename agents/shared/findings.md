@@ -2217,3 +2217,12 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - Unlike the narrative chapters (T-025), a ranked list was recalled almost exactly.
 Confidence: high for what the book says.
 
+## [R-145] Finding: the hedgehog concept
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/focus-and-money.md; 2 of 2 evidence quotes verified (company verified.tsv, 142 quotes). Recall frozen first (experiments/company-recall/memory-32.md): 6 of 6 supported once the later pages were read (Wells Fargo per employee and Nucor per ton on pp. 112–125; four years and "the Council" on p. 131). One detail unconfirmed: the text calls the parable "ancient Greek" without naming Archilochus.
+- Not in recall: Walgreens closing good stores for great corner ones and clustering nine stores within a mile; Eckerd's $31 million home-video loss and identical $1.7 billion revenues in the year of the acquisition; both groups had strategies, the difference was a simple concept from deep understanding.
+- The card's caution about the companies' later decline is marked [inferred]; it is not in the book.
+Confidence: high for what the book says.
+
