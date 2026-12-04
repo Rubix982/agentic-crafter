@@ -172,3 +172,5 @@ money-pg-money	https://www.postgresql.org/docs/current/datatype-money.html
 money-py-decimal	https://docs.python.org/3/library/decimal.html
 mfa-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
 push-fcm-tokens	https://firebase.google.com/docs/cloud-messaging/manage-tokens
+edge-nginx-limit-req	https://nginx.org/en/docs/http/ngx_http_limit_req_module.html
+edge-nginx-blog-2017	https://blog.nginx.org/blog/rate-limiting-nginx

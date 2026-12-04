@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 141 · System-design brain, rate limiting at the edge with NGINX: rate, burst and the status code (R-133) · 2026-12-05
+
+1. **WHERE WE ARE.** The brain (417 cards) has rate-limit algorithms and
+   distributed counters (sdi.rate-limit-*), but BRANCHES has listed "rate
+   limiting at the edge" as proposed because the local NGINX books only name
+   the module.
+2. **WHAT WE ARE DOING.** Write one card (edge.nginx-limit-req) from nginx.org's
+   documentation of ngx_http_limit_req_module, fetched after this card;
+   quotes checked by audit.py. Recall frozen first
+   (experiments/infra-recall/memory-9.md).
+3. **WHY.** Generated NGINX configs set a rate with no burst, or a burst
+   without nodelay, and leave rejections at the default status; it is not
+   known which of the module's rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md (row moves to built); README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   choosing rate, burst and delay; if lower, it corrects the directives.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain explains rate-limit
+   algorithms but not the configuration most small products actually use.
+
+   **Result.** Recall 7 of 9 fully supported, 2 partly; the card keeps to
+   the module documentation for bursts and delays (the 2017 blog post is
+   flagged inaccurate by its own editor). 418 in the brain.
+
 ### Card 140 · Company brain, lead bullets: when the competitor's product is better (R-132) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (30 cards) has competing or avoiding

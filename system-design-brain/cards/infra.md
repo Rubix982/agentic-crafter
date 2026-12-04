@@ -9,6 +9,7 @@ Sources, from the user's library:
 - doc docker-owasp: OWASP Docker Security Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-107).
 - doc net-cisa-aa23-278a: NSA and CISA joint advisory AA23-278A, "NSA and CISA Red and Blue Teams Share Top Ten Cybersecurity Misconfigurations" (5 October 2023; the media.defense.gov PDF refused plain curl with 403, so the cisa.gov HTML is used); doc net-aws-vpc-practices, net-aws-private-nat: AWS VPC User Guide pages; doc net-aws-rds-scenarios, net-aws-rds-vpc: AWS RDS User Guide pages; fetched 2026-12-04 (added R-115).
 - doc push-fcm-tokens: Firebase documentation, "Best practices for FCM registration management" (fetched 2026-12-04; FCM is moving from registration tokens to Firebase Installation IDs, and the guide covers both) (added R-128).
+- doc edge-nginx-limit-req: nginx.org, "Module ngx_http_limit_req_module"; doc edge-nginx-blog-2017: NGINX Community Blog, "Rate Limiting with NGINX" (Amir Rawdat, 12 June 2017), whose editor's note says its description of bursts and two-stage limiting is inaccurate, so only its section on multiple limits is used; fetched 2026-12-05 (added R-133).
 
 The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts as font-shifted text that cannot be quote-checked, so it is not used. Secrets handling is in websec.secrets-out-of-code; timeouts in general are in the releaseit.* cards; rollbacks in bl.* cards.
 
@@ -227,3 +228,21 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: The guide's own warning: a device can be lost, destroyed or put into storage and forgotten, and sends and topic fan-outs to its stale registration are unlikely ever to be delivered, while still counting against your delivery figures (push-fcm-tokens).
 - source: Firebase documentation, "Best practices for FCM registration management" [doc push-fcm-tokens]
 - evidence: "There is no benefit to doing the refresh more frequently than weekly."
+
+### edge.nginx-limit-req
+- phase: security
+- ask: If NGINX (or a similar proxy) limits request rates in front of the app, what key does it count by, what rate and burst does each location allow, are excess requests delayed or rejected, what status do rejected clients see, and was the limit tried in dry-run mode before it was switched on?
+- drives: The limit_req_zone key ($binary_remote_addr, a user or API-key variable, $server_name) and zone size; rate per location (r/s, or r/m below one a second); burst, nodelay or delay; limit_req_status; several limits stacked (per address and per server); dry-run and log level; which paths are limited (login, search, expensive APIs).
+- branches:
+  - if a limit is set with no burst -> the maximum burst defaults to zero, so any request faster than the rate is terminated with an error at once; set a burst sized to legitimate spikes (edge-nginx-limit-req).
+  - if a burst is set without nodelay -> excess requests up to the burst are delayed so they are processed at the configured rate, and only beyond the burst are they rejected; add nodelay if delaying them is not wanted, or delay=N (since 1.15.7) to let the first N excess requests through and delay the rest (edge-nginx-limit-req).
+  - if clients should be told to slow down -> rejected requests get 503 by default; set limit_req_status (since 1.3.15) to the code you want, typically 429 (edge-nginx-limit-req; sdi.rate-limit-distributed).
+  - if limits are needed per client and overall -> use several limit_req directives, for example one keyed by client address and one by server name; all matching limits apply, so the most restrictive wins and the longest delay is used (edge-nginx-limit-req; edge-nginx-blog-2017).
+  - if the key is the client address -> use $binary_remote_addr (4 bytes for IPv4, 16 for IPv6) rather than $remote_addr; one megabyte of zone holds about 16 thousand states on 32-bit platforms or 8 thousand on 64-bit; when full, the least recently used state is dropped, and if that is not enough the request fails (edge-nginx-limit-req).
+  - if the key is empty for a request -> that request is not counted at all, which matters when the key is a variable such as an API key that some requests lack (edge-nginx-limit-req).
+  - if you are about to switch a limit on -> run it with limit_req_dry_run on (since 1.17.1), which counts excess requests without limiting, and watch $limit_req_status and the logs first (edge-nginx-limit-req).
+  - if you read tutorials on bursts -> check them against the module documentation; NGINX's own 2017 blog post now carries an editor's note that its description of bursts and two-stage limiting is inaccurate, because burst and delay work at a sliding millisecond rate (edge-nginx-blog-2017).
+- skip when: [inferred] The product sits behind a platform or CDN whose rate limiting you use instead; the same questions (key, rate, burst, status, dry run) apply to its settings.
+- story: NGINX's own explanation of rate limiting, introduced as "one of the most useful, but often misunderstood and misconfigured, features of NGINX", was itself found to describe bursts inaccurately, and an editor's note now sends readers to the module documentation (edge-nginx-blog-2017).
+- source: nginx.org, "Module ngx_http_limit_req_module" [doc edge-nginx-limit-req]
+- evidence: "Excessive requests are delayed until their number exceeds the maximum burst size in which case the request is terminated with an error."

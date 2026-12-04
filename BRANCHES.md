@@ -28,7 +28,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | System design | networking for app builders: round trips; DNS caching; traffic intensity (3 cards) | built (R-052) | Kurose & Ross, Computer Networking 7th ed. |
 | System design | networking, part 2: VPC layout (built, R-115), TLS (built, tls.md), CDNs (sdi.cdn-cost, http.md) | built | NSA/CISA AA23-278A; AWS docs (free) |
 | Security & trust | privileged-account 2FA (1 card) | built (R-054) | Practical Cloud Security (local 90-page excerpt) |
-| System design | rate limiting at the edge | proposed | the local NGINX books only name the module; nginx.org's limit_req documentation (free) is not yet used; algorithms are in sdi.rate-limit-* |
+| System design | rate limiting at the edge (edge.nginx-limit-req) | built (R-133) | nginx.org limit_req documentation (free); algorithms in sdi.rate-limit-* |
 | System design | requirements: acceptance criteria first (1 card) | built (R-055) | Podeswa (partial local copy) |
 | System design | requirements, part 2: story splitting, story maps | built (R-114, 2 cards in req.md) | Patton 2008 blog, Wake 2003, Humanizing Work guide (free); Podeswa's local chapters only mention story maps |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |

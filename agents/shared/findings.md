@@ -2093,3 +2093,14 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - Not in recall at all: the Netscape case ($400 million server business after fixing performance) and the pitch dialogue about a competitor with five times the revenue.
 Confidence: high for what the book says.
 
+## [R-133] Finding: rate limiting at the edge with NGINX limit_req
+
+_Date: 2026-12-05_
+
+One card appended to system-design-brain/cards/infra.md; evidence quote in the saved copy (verified.tsv, 418 rows). Recall frozen first (experiments/infra-recall/memory-9.md): 7 of 9 fully supported, 2 partly.
+- Partly: NX1 (leaky bucket and $binary_remote_addr, yes; "1 MB holds about 16,000 states" is true only on 32-bit platforms, about 8,000 on 64-bit); NX3 (the documentation says only that nodelay avoids delaying; the blog's fuller account sits in the section its editor's note calls inaccurate).
+- Supported: burst defaults to zero; excess delayed until the burst is exceeded, then rejected; delay=N since 1.15.7; 503 default and limit_req_status since 1.3.15; several limits, the most restrictive wins (blog, unflagged section); dry run since 1.17.1; r/m below one a second; LRU eviction then failure.
+- Not in recall: requests with an empty key are not counted; the blog's editor's note that its burst and two-stage descriptions are inaccurate (sliding millisecond rate).
+- BRANCHES row "rate limiting at the edge" moved from proposed to built.
+Confidence: high for what the module documentation says.
+

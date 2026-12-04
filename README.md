@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 417 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 418 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
@@ -124,6 +124,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | infra +1 (containers) | OWASP Docker Security Cheat Sheet |
 | infra +1 (network exposure) | NSA and CISA advisory AA23-278A (2023); AWS VPC User Guide and RDS User Guide pages |
 | infra +1 (push tokens) | Firebase, "Best practices for FCM registration management" |
+| infra +1 (edge rate limits) | nginx.org, "Module ngx_http_limit_req_module"; NGINX Community Blog (2017, multiple limits only) |
 | pay (webhook-events widened) | GitHub Docs: best practices for webhooks; validating deliveries; handling failed deliveries |
 | db +1 (time) | W3C, "Working with Time and Timezones" (2026 draft); Skeet, "Storing UTC is not a silver bullet" (2019) |
 | db +1 (search) | PostgreSQL documentation, chapter 12 "Full Text Search" and "pg_trgm" |

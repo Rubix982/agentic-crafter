@@ -183,6 +183,8 @@ WEB = {
     "money-pg-money": ("money-pg-money.txt", None),  # PostgreSQL docs, 8.2 Monetary Types (R-125)
     "money-py-decimal": ("money-py-decimal.txt", None),  # Python docs, decimal module (R-125)
     "push-fcm-tokens": ("push-fcm-tokens.txt", None),  # Firebase docs, Best practices for FCM registration management (R-128)
+    "edge-nginx-limit-req": ("edge-nginx-limit-req.txt", None),  # nginx.org, Module ngx_http_limit_req_module (R-133)
+    "edge-nginx-blog-2017": ("edge-nginx-blog-2017.txt", None),  # NGINX Community Blog, Rate Limiting with NGINX (12 June 2017, with editor's note) (R-133)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)

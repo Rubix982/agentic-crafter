@@ -3648,3 +3648,31 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-133 · System-design brain: rate limiting at the edge with NGINX (limit_req)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 141). Freeze recall in
+experiments/infra-recall/memory-9.md (sha256 appended to frozen.sha256)
+before fetching. Fetch nginx.org, "Module ngx_http_limit_req_module" (and
+the NGINX blog post "Rate Limiting with NGINX" if served) with plain curl.
+Save to system-design-brain/sources/ (gitignored), WEB key(s) edge-nginx-*,
+source-urls.tsv rows. Append edge.nginx-limit-req to cards/infra.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (edge.nginx-limit-req appended; sources in the file header); lookup.py WEB keys edge-nginx-limit-req, edge-nginx-blog-2017; source-urls.tsv rows; sources/ (gitignored); verified.tsv (418 rows); SKILL.md index count and "Sources covered"; BRANCHES.md (row built); README (count and row); skill reinstalled
+- experiments/infra-recall/memory-9.md (frozen, frozen.sha256): 7 of 9 fully supported, 2 partly
+- agents/shared/findings.md → [R-133]
+
+**Closed:** 2026-12-05
+
