@@ -65,6 +65,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | GraphQL APIs | depth, list sizes, aliases and batching, cost budgets, trusted documents, field-level access (1 card, in websec.md) | built (R-111) | OWASP cheat sheet; graphql.org (free) |
 | Security requirement level | OWASP ASVS 5.0 levels, trimming chapters, documented decisions, scanners vs tests, certification claims (1 card, in websec.md) | built (R-113) | OWASP ASVS 5.0.0 (free) |
 | Receiving webhooks | Stripe and GitHub receiver rules (existing card pay.webhook-events widened, no new card) | built (R-120) | Stripe Docs; GitHub Docs (free) |
+| OAuth sign-in | code flow with PKCE, exact redirect URIs, CSRF, mix-up, no password grant, narrow scopes (1 card, in websec.md) | built (R-121) | IETF RFC 9700 (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |

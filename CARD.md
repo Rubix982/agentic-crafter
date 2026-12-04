@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 129 · System-design brain, sign-in with Google, GitHub and others: OAuth done safely (RFC 9700) (R-121) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (412 cards) covers passwords, sessions,
+   passkeys and JWT verification (websec.*), but no card covers OAuth or
+   OpenID Connect, the protocol behind "Sign in with Google/GitHub/Apple" and
+   behind letting the product act on a user's account elsewhere.
+2. **WHAT WE ARE DOING.** Write one card (websec.oauth-sign-in) from IETF RFC
+   9700, "Best Current Practice for OAuth 2.0 Security" (January 2025),
+   fetched after this card, quotes checked by audit.py. Recall frozen first
+   (experiments/security-recall/memory-16.md).
+3. **WHY.** Generated OAuth code still uses the implicit flow, skips PKCE or
+   matches redirect URIs by prefix; it is not known which of the RFC's rules
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the client's checklist; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The most common sign-in method for a new
+   product has no card, and account takeover through a misconfigured
+   redirect stays possible in designs made with the brain.
+
+   **Result.** Recall 9 of 10 fully supported, 1 partly; the card centres
+   on the client's checklist (code flow with PKCE, exact redirect URIs,
+   CSRF, mix-up, no password grant). 413 in the brain.
+
 ### Card 128 · System-design brain, receiving webhooks from Stripe, GitHub and others (R-120) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (412 cards) has the sender's side of

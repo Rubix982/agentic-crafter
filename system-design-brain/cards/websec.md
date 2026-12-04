@@ -19,6 +19,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc jwt-rfc8725: IETF RFC 8725, "JSON Web Token Best Current Practices" (BCP 225, February 2020), plain text with section numbers turned into "## " headings for the audit (added R-109).
 - doc graphql-owasp: OWASP GraphQL Cheat Sheet (markdown, cited by "## " section); doc graphql-org: graphql.org, "Learn: Security" (MDX source from the graphql.github.io repository); doc graphql-detectify: Jon Bottarini, "GraphQL abuse: Bypass account level permissions through parameter smuggling", Detectify Labs (14 March 2018); fetched 2026-12-04 (added R-111).
 - doc asvs-front, asvs-what, asvs-cert, asvs-v4: OWASP Application Security Verification Standard 5.0.0 (May 2025): frontispiece; "What is the ASVS?"; "Assessment and Certification"; "Changes Compared to v4.x"; markdown from the OWASP/ASVS repository, fetched 2026-12-04, cited by "## " section (added R-113).
+- doc oauth-rfc9700: IETF RFC 9700, "Best Current Practice for OAuth 2.0 Security" (BCP 240, January 2025), plain text with section numbers turned into "## " headings for the audit (added R-121).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -383,3 +384,22 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: ASVS 4.0.3 put 128 of its 278 requirements (46%) at Level 1, a "minimum" described as not good enough for most applications; feedback said this discouraged adoption, so 5.0.0 rebuilt Level 1 around first-layer defences, 70 of 345 requirements (20%) (asvs-v4).
 - source: OWASP ASVS 5.0.0, "What is the ASVS?", section "Application Security Verification Levels" [doc asvs-what]
 - evidence: "Most applications should be striving to achieve this level of security."
+
+### websec.oauth-sign-in
+- phase: security
+- ask: Where the product uses OAuth or OpenID Connect ("Sign in with Google/GitHub/Apple", or acting on a user's account at another service), does it use the authorization code flow with PKCE, register exact redirect URIs, protect the redirect against forged requests, keep access tokens to the narrowest scope, and never ask users for their password at the other service?
+- drives: The flow (authorization code with PKCE, S256); the exact redirect URIs registered with each provider; state or nonce handling; which scopes are requested; where tokens are stored and whether refresh tokens rotate; the page that receives the authorization response (no third-party scripts or links, Referrer-Policy); handling several providers at once; which library is used.
+- branches:
+  - if redirect URIs are matched by pattern or prefix -> register and compare exact strings (the only exception is the port of a localhost redirect for native apps); pattern matching has been broken in the wild and lets an attacker receive codes and tokens (oauth-rfc9700, "2.1."; "4.1.").
+  - if the app runs in a browser or on a phone (a public client) -> it must use PKCE; PKCE is recommended for server-side apps too, the challenge must be unique to each sign-in and bound to the user's browser, and S256 is currently the only method that does not expose the verifier (oauth-rfc9700, "2.1.1.").
+  - if code or a tutorial uses the implicit flow (response_type=token) -> do not: tokens in the URL can leak and be replayed; use the authorization code flow, so access tokens never appear in URLs (oauth-rfc9700, "2.1.2.").
+  - if the redirect could be triggered by another site -> the client must prevent CSRF: PKCE (when the provider supports it) or the OpenID Connect nonce does this, otherwise a one-time state value bound to the browser (oauth-rfc9700, "2.1.").
+  - if the product offers several sign-in providers -> defend against mix-up attacks with the iss parameter (RFC 9207) or the ID token's iss claim, or else a distinct redirect URI per provider (oauth-rfc9700, "2.1.").
+  - if the app collects users' passwords for the other service (the password grant) -> it must not; it exposes the credentials, trains users to type them in the wrong place, and does not work with two-factor sign-in (oauth-rfc9700, "2.4.").
+  - if you request access to a user's account elsewhere -> ask for the minimum privileges, and resource servers must refuse tokens meant for a different audience; refresh tokens held by public clients must be sender-constrained or rotated (oauth-rfc9700, "2.3."; "2.2.2.").
+  - if the page that receives the authorization response loads third-party resources or links -> codes and tokens can leak through the Referer header; keep that page free of them and send Referrer-Policy: no-referrer (oauth-rfc9700, "4.2.4.").
+  - if the ID token is checked by hand -> [inferred] verify it like any JWT (algorithm, issuer, audience); see websec.jwt-verification.
+- skip when: [inferred] The product has only its own email-and-password or passkey sign-in and calls no user-authorized APIs; it still applies the moment a "Sign in with ..." button is added.
+- story: The RFC's own example: a client registered the redirect pattern https://*.somesite.example/*, and a naive matcher read the wildcard as "any character", so it also accepted https://attacker.example/.somesite.example, sending users' authorization codes to the attacker (oauth-rfc9700, "4.1.1.").
+- source: IETF RFC 9700, "Best Current Practice for OAuth 2.0 Security", section "2.1." (also 2.1.1, 2.1.2, 2.2.2, 2.3, 2.4, 4.1, 4.2.4) [doc oauth-rfc9700]
+- evidence: "authorization servers MUST utilize exact string matching except for port numbers in localhost redirection URIs of native apps"

@@ -3314,3 +3314,31 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-04
 
+### R-121 · System-design brain: sign-in with an outside provider (OAuth 2.0 security, RFC 9700)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 129). Freeze recall in
+experiments/security-recall/memory-16.md (sha256 appended to frozen.sha256)
+before fetching. Fetch RFC 9700 as plain text from rfc-editor.org; turn its
+section numbers into "## N." headings for the audit, as for RFC 8725 (R-109).
+Save to system-design-brain/sources/ (gitignored), WEB key oauth-rfc9700,
+source-urls.tsv row. Append websec.oauth-sign-in to cards/websec.md; audit;
+SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.oauth-sign-in appended; source in the file header); sources/oauth-rfc9700.txt (gitignored; section numbers made "## " headings); lookup.py WEB; source-urls.tsv; verified.tsv (413 rows); SKILL.md index count, "Sources covered" and description if it fit within 1,400; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-16.md (frozen, frozen.sha256): 9 of 10 fully supported, 1 partly
+- agents/shared/findings.md → [R-121]
+
+**Closed:** 2026-12-04
+

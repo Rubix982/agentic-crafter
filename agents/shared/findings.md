@@ -1975,3 +1975,11 @@ The receiving side for Stripe was already a card (pay.webhook-events, R-056). Th
 - The saved Stripe copy from R-056 lacks the constant-time sentence that today's Markdown version has; the card cites GitHub for it.
 Confidence: high.
 
+## [R-121] Finding: sign-in with an outside provider (OAuth 2.0 security, RFC 9700)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 413 rows). Before opening the card, the asks of every sign-in card were read (lookup index), per the R-120 lesson. Recall frozen first (experiments/security-recall/memory-16.md): 9 of 10 fully supported, 1 partly (OA10: codes must be invalidated after first use and a second redemption should revoke tokens issued from it, but "short-lived" is not checked).
+- RFC 9700 (BCP 240, January 2025): exact redirect URI matching (2.1, 4.1); PKCE MUST for public clients, RECOMMENDED for confidential ones, S256, unique per transaction (2.1.1); no implicit grant (2.1.2); CSRF by PKCE, nonce or one-time state (2.1); mix-up defence via iss (2.1); password grant MUST NOT be used (2.4); least privilege and audience restriction (2.3); refresh tokens for public clients sender-constrained or rotated (2.2.2); Referer leakage countermeasures (4.2.4). Story: the wildcard redirect pattern that also matched an attacker's domain (4.1.1).
+Confidence: high.
+

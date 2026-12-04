@@ -164,3 +164,4 @@ net-aws-rds-vpc	https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.
 webhooks-github-bp	https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
 webhooks-github-validate	https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries
 webhooks-github-failed	https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries
+oauth-rfc9700	https://www.rfc-editor.org/rfc/rfc9700

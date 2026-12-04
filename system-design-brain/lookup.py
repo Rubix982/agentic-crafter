@@ -175,6 +175,7 @@ WEB = {
     "webhooks-github-bp": ("webhooks-github-bp.txt", None),  # GitHub Docs, Best practices for using webhooks (R-120)
     "webhooks-github-validate": ("webhooks-github-validate.txt", None),  # GitHub Docs, Validating webhook deliveries (R-120)
     "webhooks-github-failed": ("webhooks-github-failed.txt", None),  # GitHub Docs, Handling failed webhook deliveries (R-120)
+    "oauth-rfc9700": ("oauth-rfc9700.txt", None),  # IETF RFC 9700, Best Current Practice for OAuth 2.0 Security (BCP 240, January 2025) (R-121)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)
