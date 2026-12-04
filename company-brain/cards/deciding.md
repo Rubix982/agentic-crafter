@@ -280,3 +280,25 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
 - evidence:
   - "You can change the tactics if you know the principles." [gmm p. 97]
   - "everything that is not a law of nature is just a shared belief" [gmm p. 93]
+
+### decide.leverage-points
+- dial: adjust the numbers ↔ change information, rules and goals
+- ask: When the business is not behaving as you want (customers churn, the team works on the wrong things, agents waste money), are you about to change a number (a price, a target, a budget, a person), or something with more leverage: who sees what information, the rules and incentives, or the goal the system is actually pursuing?
+- schools:
+  - Thinking in Systems (pdf pp. 162–164): leverage points are places where a small change could lead to a large shift in behaviour; people inside a system often sense where they are but "more often than not they push the change in the wrong direction" (Jay Forrester). Meadows offers her list as "a work in progress", not a recipe.
+  - Thinking in Systems (pp. 164–165): numbers (constants and parameters such as subsidies, taxes, standards) come last: "Probably 90—no 95, no 99 percent—of our attention goes to parameters, but there's not a lot of leverage in them." Replacing the people turning the same faucets, plumbed into the same system with the same information, goals and rules, rarely changes much.
+  - Thinking in Systems (pp. 164–181), the list from least to most leverage: 12 numbers; 11 buffers (sizes of stabilising stocks relative to their flows); 10 stock-and-flow structures; 9 delays; 8 balancing feedback loops; 7 reinforcing feedback loops; 6 information flows (who does and does not have access to information); 5 rules (incentives, punishments, constraints); 4 self-organisation (the power to change system structure); 3 goals; 2 paradigms; 1 transcending paradigms.
+  - Thinking in Systems (pp. 173–174), information flows: in a Dutch housing development, houses with the electricity meter in the front hall used 30% less electricity than identical houses with it in the basement; that is a new feedback loop, "delivering feedback to a place where it wasn't going before".
+- 2025–2026 evidence: none checked for this card; it rests on Meadows's account.
+- then vs now: [inferred] In a company that runs partly on AI agents, the agents' instructions are rules and goals in Meadows's sense, and what they log and report is an information flow; changing those may move behaviour more than changing the model or its budget.
+- choose when:
+  - if the fix on the table is a new target, price or budget -> ask what information, rule or goal produces the current behaviour (tis pp. 164–165).
+  - if people do not act on a problem -> show them the feedback where they will see it (tis pp. 173–174).
+  - if you want lasting change across the team -> state and keep repeating the goal; a new leader who enunciates a new goal can move a whole organisation (tis p. 179).
+- niche:
+  - Forrester's urban dynamics study (1969) found subsidised low-income housing to be a leverage point pushed the wrong way; many such projects were later torn down (tis p. 163).
+  - Meadows proposed the list in frustration during a meeting on the implications of global trade regimes (tis p. 163).
+- caution: Meadows writes about societies and ecosystems; the business uses here are the card's application. She calls her own list a work in progress and warns it is dangerous to generalise about complex systems.
+- evidence:
+  - "Probably 90—no 95, no 99 percent—of our attention goes to parameters, but there's not a lot of leverage in them." [tis p. 165]
+  - "Power over the rules is real power." [tis p. 175]

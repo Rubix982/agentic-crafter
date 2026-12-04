@@ -3943,3 +3943,29 @@ body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-144 · Company brain: leverage points
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 152). Freeze recall in
+experiments/company-recall/memory-31.md (sha256 appended to frozen.sha256)
+before reading. Read Meadows, Thinking in Systems (key tis, PDF pages),
+"Leverage Points—Places to Intervene in a System" (~pp. 162–182). Append
+decide.leverage-points to company-brain/cards/deciding.md; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.leverage-points appended); verified.tsv (140 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-31.md (frozen, frozen.sha256): 7 of 8 fully supported, 1 partly
+- agents/shared/findings.md → [R-144]
+
+**Closed:** 2026-12-05
+

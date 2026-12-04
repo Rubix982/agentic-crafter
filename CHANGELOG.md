@@ -208,3 +208,4 @@
 - [R-141] Company brain: running a customer interview with a prototype (Sprint); 38 cards — findings [R-141]
 - [R-142] Company brain: sunk costs (Kahneman); pivot card points to it; 39 cards — findings [R-142]
 - [R-143] Company brain: first principles (The Great Mental Models); 40 cards — findings [R-143]
+- [R-144] Company brain: leverage points (Meadows); 41 cards — findings [R-144]

@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 152 · Company brain, leverage points: where to intervene in a system (R-144) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (40 cards) cites Thinking in Systems
+   for feedback delays (decide.feedback-and-delays) but not its chapter on
+   leverage points, the ranked list of places to intervene (pdf pp.
+   ~162–182).
+2. **WHAT WE ARE DOING.** Write one card (decide.leverage-points) from that
+   chapter (user's library); quotes checked by company_audit.py. Recall
+   frozen first (experiments/company-recall/memory-31.md).
+3. **WHY.** Founders adjust numbers (prices, targets, budgets) when the
+   behaviour they want changes only with rules, information flows or goals;
+   it is not known which of Meadows's points and their order Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   choosing a deeper leverage point; if lower, it corrects the list.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain has feedback and delays but no
+   guide to where a change will actually move the system.
+
+   **Result.** Recall 7 of 8 fully supported, 1 partly; the card centres on
+   moving from numbers to information, rules and goals. 41 cards in the
+   company brain.
+
 ### Card 151 · Company brain, first principles: separate what must be true from what is assumed (R-143) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (39 cards) uses The Great Mental

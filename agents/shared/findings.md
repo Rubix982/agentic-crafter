@@ -2208,3 +2208,12 @@ One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes ver
 - Not in recall: Temple Grandin's curved chute as a tactic for the principle of reducing stress ("You can change the tactics if you know the principles"); "everything that is not a law of nature is just a shared belief"; first principles depend on context.
 Confidence: high for what the book says.
 
+## [R-144] Finding: leverage points
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 140 quotes). Recall frozen first (experiments/company-recall/memory-31.md): 7 of 8 fully supported, 1 partly (LP8: the list came from "a meeting on the implications of global trade regimes"; NAFTA is not named). The twelve points and their order all matched; the Dutch meter result is 30% (recall said "about a third").
+- Not in recall: "Probably 90—no 95, no 99 percent" of attention goes to parameters; changing the people at the same faucets changes little; "Power over the rules is real power"; the Club of Rome world model and growth pushed the wrong way.
+- Unlike the narrative chapters (T-025), a ranked list was recalled almost exactly.
+Confidence: high for what the book says.
+
