@@ -15,6 +15,25 @@
 
 ## Closed cards
 
+### Card 176 · System-design lookup prints a wrong fetch date (E-043) · 2026-12-05
+
+1. **WHERE WE ARE.** `lookup.py page KEY` prints "(saved 2026-11-27)" for
+   every saved web document, including the four saved on 2026-12-05 for
+   R-167; the docstring says web copies were fetched 2026-11-27/28.
+2. **WHAT WE ARE DOING.** Replace the hard-coded date with a pointer to
+   where fetch dates are recorded (each card file's header), in the output
+   and the docstring.
+3. **WHY.** A reader checking a quote is told a false fetch date.
+4. **WHAT IS AFFECTED.** system-design-brain/lookup.py only.
+5. **CONCLUSION IF WE DO IT.** The output stops asserting a date it does not
+   know; if a per-document date is ever needed, it belongs in WEB.
+6. **CONSEQUENCE OF NOT DOING IT.** Every newer web source is shown with a
+   date that is wrong.
+
+   **Result.** `page` now says where the fetch date is recorded instead of
+   printing one fixed date.
+
+
 ### Card 175 · System-design brain, loading related rows in an ORM (R-167) · 2026-12-05
 
 1. **WHERE WE ARE.** hpm.many-queries-or-one says ORMs are often to blame

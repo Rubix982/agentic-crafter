@@ -233,3 +233,4 @@
 - [R-165] Company brain: signal or noise, variation in the numbers (Scholtes, The Leader's Handbook; Kahneman); 50 cards — findings [R-165]
 - [R-166] System-design brain: many small queries or one (High Performance MySQL); 421 cards — findings [R-166]
 - [R-167] System-design brain: loading related rows in an ORM (Django 6.1, Rails, SQLAlchemy docs); 422 cards — findings [R-167]
+- [E-043] System-design lookup: page no longer prints a fixed fetch date for web documents — ticket E-043

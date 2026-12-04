@@ -12,7 +12,7 @@ BOOK is the id prefix: ddia ddd cleanarch releaseit sre bsrs sdi goos pragprog
 accelerate mmm microservices ir. PAGE is the page number exactly as the card cites it.
 DOC is aws-isolation, aws-fundamentals, local-first, dora-2024, aws-genai-lens, ir-joachims-2005, ir-thomas-2024, gpu-mooncake, gpu-orca or gpu-vllm (give PAGE), or azure-tenancy-models,
 azure-tenant-lifecycle, azure-updates, azure-noisy-neighbor, bl-<article>, llm-owasp-NN, llm-anthropic-agents, owasp-cs-<sheet>, sec-wiz-moltbook, sec-nvd-lovable, aip-NNN, applied-llms, genai-platform, azure-ai-*, gpu-deepseek, prov-openai-*, prov-anthropic-* (give words from the
-section heading, or nothing for the whole page). Web copies fetched 2026-11-27/28.
+section heading, or nothing for the whole page). Each card file header gives its web copies' fetch dates.
 """
 import os, pathlib, re, subprocess, sys
 
@@ -52,7 +52,7 @@ BOOKS = {
 }
 
 
-# Web sources saved in sources/ (fetched 2026-11-27): file and offset (None = no pages)
+# Web sources saved in sources/ (fetch dates in each card file header): file and offset (None = no pages)
 WEB = {
     "aws-isolation": ("aws-isolation.pdf", 5),        # SaaS Tenant Isolation Strategies, Aug 2020
     "aws-fundamentals": ("aws-fundamentals.pdf", 4),  # SaaS Architecture Fundamentals, Aug 2022
@@ -371,7 +371,7 @@ def main(argv):
         words = [w.lower() for w in args[1:]]
         secs = re.split(r"\n(?=## )", src.read_text())
         hits = [s for s in secs if all(w in s.split("\n", 1)[0].lower() for w in words)] if words else secs
-        print(f"--- {args[0]} (saved 2026-11-27)\n" + "\n".join(hits or ["no section heading matches"]))
+        print(f"--- {args[0]} (saved copy; the fetch date is in the header of the card file that cites it)\n" + "\n".join(hits or ["no section heading matches"]))
     elif cmd == "page":
         book, page = args[0], int(args[1])
         rel, off = BOOKS[book]

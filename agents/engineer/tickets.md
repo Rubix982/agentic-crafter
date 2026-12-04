@@ -1200,3 +1200,27 @@ clause intact.
 
 **Closed:** 2026-12-05
 
+### E-043 · System-design lookup prints a wrong fetch date for web documents
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 176). `lookup.py page KEY` printed "(saved
+2026-11-27)" for every web document, though sources have been saved on many
+dates since (R-167's on 2026-12-05). Replace the date in the output, the
+docstring and the WEB comment with a pointer to the card file headers,
+which record each fetch date. File mtimes were rejected because the
+reinstall copy (cp -R) resets them.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/lookup.py (page output, docstring, WEB comment); skill reinstalled
+
+**Closed:** 2026-12-05
+
