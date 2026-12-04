@@ -126,3 +126,4 @@
 - [R-067] Coding-styles brain: comments or self-explaining code (Clean Code, Refactoring, Knuth, SICP); 18 cards — findings [R-067]
 - [R-068] System-design brain: feature flags (kinds, lifetimes, removal; Knight Capital 2012); 378 cards — findings [R-068]
 - [R-069] Coding-styles brain: naming, descriptive or concise (Clean Code ch. 2, Pike 1989); 19 cards — findings [R-069]
+- [R-070] System-design brain: app store rules that shape a mobile product (deletion, in-app purchase, login, third-party AI consent); 379 cards — findings [R-070]

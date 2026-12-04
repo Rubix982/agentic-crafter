@@ -1488,3 +1488,13 @@ One card appended to coding-styles-brain/cards/comments.md; 3 of 3 evidence quot
 - Pike (21 February 1989): length is not a virtue; maxphysaddr for a rare global, i for an index; minimum-length, maximum-information names; consistency; function names say what they return.
 - The two agree on scope as the rule and differ on the default length.
 Confidence: high.
+
+## [R-070] Finding: app store rules that shape a mobile product
+
+_Date: 2026-12-04_
+
+One card in system-design-brain/cards/appstore.md; evidence quote found in the saved copy (verified.tsv, 379 rows). Recall frozen first (experiments/appstore-recall/memory.md): 4 supported, 2 partly, 1 unchecked.
+- Apple (guidelines updated 16 October 2026): 5.1.1(v) account deletion within the app; 3.1.1 in-app purchase for digital unlocks, no licence keys or QR codes; 3.1.3(e) other payment methods for goods consumed outside the app; US-storefront apps may link to external purchase without the entitlement; 4.8 equivalent privacy-preserving login; 5.1.1(i) privacy policy in metadata and app.
+- Not in recall: 5.1.2(i) requires disclosing, and getting explicit permission for, sharing personal data with third-party AI.
+- Google Play: in-app deletion path plus a web link for deletion requests; associated data deleted except what security, fraud prevention or regulation requires; Data safety deletion questions due 7 December 2023, extensions to 31 May 2024.
+Confidence: high for the quoted rules as of the fetch date.

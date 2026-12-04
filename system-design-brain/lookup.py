@@ -120,6 +120,8 @@ WEB = {
     "pay-stripe-security-guide": ("pay-stripe-security-guide.txt", None),  # Stripe docs, Integration security guide
     "flags-hodgson": ("flags-hodgson.txt", None),  # Pete Hodgson, Feature Toggles (aka Feature Flags), martinfowler.com 2017 (R-068)
     "flags-wiki-knight": ("flags-wiki-knight.txt", None),  # Wikipedia, Knight Capital Group (2012 trading loss; cites the SEC order)
+    "appstore-apple-guidelines": ("appstore-apple-guidelines.txt", None),  # Apple, App Store Review Guidelines (last updated 16 Oct 2026) (R-070)
+    "appstore-gplay-deletion": ("appstore-gplay-deletion.txt", None),  # Google Play Console Help, app account deletion requirements
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

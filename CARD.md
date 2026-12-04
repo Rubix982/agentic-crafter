@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 76 · System-design brain, app store rules that shape a mobile product (R-070) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (378 cards) has nothing on publishing a
+   mobile app, where store rules decide account deletion, payments and login
+   options before any code is written.
+2. **WHAT WE ARE DOING.** Write one card from Apple's App Store Review
+   Guidelines and Google Play's account-deletion and payments policies
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/appstore-recall/memory.md).
+3. **WHY.** Rejections for missing in-app account deletion or for selling
+   digital goods outside the store's payment system cost weeks; the US rules
+   on external purchase links changed in 2025; it is not known which current
+   rules Claude misstates.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/appstore.md, WEB,
+   sources, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the design consequences; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** A mobile product designed with the brain
+   meets the store's rules at review time.
+
+   **Result.** Recall 4 of 6 checkable claims fully supported, 2 partly;
+   missed Apple's rule (5.1.2(i)) requiring explicit permission before
+   personal data goes to third-party AI. One card; 379 in the brain.
+
 ### Card 75 · Coding-styles brain, naming: descriptive or concise (R-069) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (18 cards) has no card on

@@ -1914,3 +1914,30 @@ commit and push.
 - agents/shared/findings.md → [R-069]
 
 **Closed:** 2026-12-04
+
+### R-070 · System-design brain: app store rules that shape a mobile product
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 76). Fetch Apple's App Store Review Guidelines
+(developer.apple.com/app-store/review/guidelines/) and Google Play Console
+Help's account-deletion requirements page into
+agents/researcher/findings/web-sources/appstore/, one folder per source,
+parsed with `python3 -I`. Write one card (cards/appstore.md); copy sources;
+WEB entries; URL rows; audit; update SKILL.md, BRANCHES.md, README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/appstore.md (appstore.rules-that-shape-design); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (379); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/appstore-recall/memory.md (frozen): 4 supported, 2 partly (AS1 date and AS3 commission not on the page), 1 unchecked (GP2, Play billing page not fetched); missed Apple 5.1.2(i) on third-party AI
+- agents/shared/findings.md → [R-070]
+
+**Closed:** 2026-12-04
