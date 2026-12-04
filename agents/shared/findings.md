@@ -2512,3 +2512,12 @@ One card added to system-design-brain/cards/pay.md (pay.tax-on-digital-sales), e
 - Not in recall: nil returns are required for quarters with no EU sales; the deadline does not move for weekends or holidays; non-EU sellers may choose any member state of identification.
 Confidence: high for what the fetched pages say; not tax advice, and countries outside the EU and UK are not covered.
 
+## [R-174] Finding: accepting uploaded files safely (existing card widened)
+
+_Date: 2026-12-05_
+
+websec.file-uploads (R-045) already covered the OWASP File Upload Cheat Sheet's summary list. It now also carries, from the same saved copy (owasp-cs-upload), the bypasses an extension check must handle (double extensions, null bytes, case, alternative extensions, NTFS alternate data streams), size limits after decompression and the advice against ZIP, image re-encoding with a sandboxed library, disabling per-directory configuration overrides on upload directories, abuse reporting for public files, and an [inferred] branch for documents that feed a language model. Its story field, previously "None sourced here", now holds the cheat sheet's NTFS example. Quote verified in the cited section (426 rows).
+- Process: a duplicate card with the same ID was first written and then removed (see the RCA on R-174). The index lookup keeps one card per ID silently, so a duplicate does not show as an error.
+- Recall frozen first (experiments/security-recall/memory-19.md): 7 of 8 fully supported; it expanded CDR as "Content Disaster Recovery" where the sheet says "Content Disarm & Reconstruct".
+Confidence: high for what the cheat sheet says.
+

@@ -4781,3 +4781,42 @@ and push, chained with &&. Not tax advice.
 
 **Closed:** 2026-12-05
 
+### R-174 · System-design brain: accepting uploaded files safely
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 183). Freeze recall in
+experiments/security-recall/memory-19.md (hash appended to frozen.sha256)
+before reading. Fetch the OWASP File Upload Cheat Sheet
+(https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+with plain curl into its own scratchpad folder; text into
+system-design-brain/sources/websec-file-upload.txt. Register the WEB key in
+lookup.py and source-urls.tsv. Add websec.file-uploads to cards/websec.md;
+audit; BRANCHES.md; README; SKILL.md count; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (existing websec.file-uploads widened: six branches and a sourced story, citing sections of the saved copy owasp-cs-upload; no new card, no new source key); verified.tsv (426 rows, quote in the cited section); BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-19.md (hash appended to frozen.sha256): 7 of 8 fully supported, 1 partly
+- agents/shared/findings.md → [R-174]
+
+**RCA (scope corrected 2026-12-05):**
+
+> The ticket described a new card. A card with the same ID already existed
+> (R-045), but the coverage check ran `grep -i upload ... | head -8`, and the
+> cut-off hid it; the index lookup also collapses duplicate IDs, so the new
+> card replaced the old one in the index without an error. A duplicate-ID
+> count caught it before commit. The fix widened the existing card instead.
+> Lesson: before writing a card, count "### <id>" across all card files and
+> read every index line matching the topic, without truncating.
+
+**Closed:** 2026-12-05
+

@@ -15,6 +15,35 @@
 
 ## Closed cards
 
+### Card 183 · System-design brain, accepting uploaded files safely (R-174) · 2026-12-05
+
+1. **WHERE WE ARE.** sdi.upload-pipeline covers how large uploads get in
+   and are processed (blob storage, signed URLs, chunking), and the websec
+   cards cover many OWASP topics, but none says how to accept a user's file
+   without it becoming an attack (type checks, names, size, storage,
+   scanning).
+2. **WHAT WE ARE DOING.** Write one card (websec.file-uploads) in
+   system-design-brain/cards/websec.md from the OWASP File Upload Cheat
+   Sheet, fetched with plain curl; evidence checked by audit.py. Recall
+   frozen first (experiments/security-recall/memory-19.md).
+3. **WHY.** It is not known whether Claude states the cheat sheet's
+   controls and their order correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If the cheat sheet ranks an extension
+   allow-list and server-generated names above content-type checks, the card
+   leads with those; if not, it follows the cheat sheet's own order.
+6. **CONSEQUENCE OF NOT DOING IT.** An avatar or document upload in a
+   proof of concept accepts a script or an oversized file, and no design
+   question catches it.
+
+   **Result.** Field 1 was wrong: websec.file-uploads already existed
+   (R-045, same cheat sheet). A new card with the same ID was written, then
+   caught by a duplicate-ID count and removed; the original card was widened
+   instead with six branches and a sourced story from its saved copy. Recall
+   7 of 8 fully supported (it expanded CDR wrongly). Still 426 cards.
+
+
 ### Card 182 · System-design brain, tax on digital sales to consumers abroad (R-173) · 2026-12-05
 
 1. **WHERE WE ARE.** The payments cards cover money amounts, card-data
