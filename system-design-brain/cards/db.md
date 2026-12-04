@@ -11,6 +11,8 @@ Web sources, fetched 2026-12-04, cited as whole documents (added R-072):
 - doc time-w3c: W3C, "Working with Time and Timezones", Group Note Draft (20 November 2026); doc time-skeet: Jon Skeet, "Storing UTC is not a silver bullet" (27 March 2019) (added R-075).
 - doc search-pg-textsearch-intro, search-pg-textsearch-controls, search-pg-textsearch-indexes, search-pg-textsearch-tables, search-pg-pgtrgm: PostgreSQL documentation (current version), chapter 12 "Full Text Search" and appendix F "pg_trgm" (added R-082).
 
+Web sources, fetched 2026-12-05, cited as whole documents (added R-167): doc orm-django-fetch-modes: Django documentation (6.1), "Fetch modes" (new in Django 6.1); doc orm-django-optimization: Django documentation (6.1), "Database access optimization"; doc orm-rails-querying: Rails Guides, "Active Record Query Interface"; doc orm-sqlalchemy-loading: SQLAlchemy 2.0 documentation, "Relationship Loading Techniques".
+
 Index design in general is in ddia.index-design; restoring after data loss in bsrs.restore-from-loss; API pagination tokens in the aip cards.
 
 ### hpm.measure-response-time
@@ -100,6 +102,22 @@ Index design in general is in ddia.index-design; restoring after data loss in bs
 - story: The authors have seen applications that retrieve each column individually, "querying each row many times" (hpm p. 208).
 - source: Schwartz et al., High Performance MySQL, ch. 6 "Query Performance Optimization", p. 208 (also pp. 207, 209; ch. 14 "Application-Level Optimization", p. 606)
 - evidence: "using too many queries is a common mistake in application design"
+
+### orm.related-loading
+- phase: data
+- ask: When a page lists rows and shows something from a related table (each book's author, each order's items), does the ORM load the related rows one row at a time (one query for the list plus one per row, the "N+1 queries problem"), in one batch, or with the first query; and is lazy loading made to fail loudly in the code where it should never happen?
+- drives: Loading options per query and default loading per model; development and test settings that raise on lazy loads; the number of queries per request.
+- branches:
+  - if a loop over rows reads a related field -> by default each ORM fetches it for one row at a time: Django's default fetch mode (FETCH_ONE) costs 1+N queries, Rails runs 11 queries for 10 books and their authors, and SQLAlchemy's default for every relationship is lazy loading (orm-django-fetch-modes; orm-rails-querying; orm-sqlalchemy-loading).
+  - if the app runs Django 6.1 or later -> the FETCH_PEERS fetch mode fetches the missing field for every instance from the same QuerySet in one query, reducing most N+1 cases to two queries; a custom manager can make it a model's default (orm-django-fetch-modes).
+  - if the related data a page needs is known in advance -> load it with the query: Django select_related() or prefetch_related() (orm-django-optimization); Rails includes, which chooses preload or eager_load (orm-rails-querying); SQLAlchemy selectinload() for one-to-many and many-to-many collections, joinedload() for many-to-one (orm-sqlalchemy-loading).
+  - if lazy loads should never happen in some code -> make them raise: Django FETCH_RAISE raises FieldFetchBlocked; Rails strict_loading raises ActiveRecord::StrictLoadingViolationError, can be on by default (config.active_record.strict_loading_by_default) or set to log instead; SQLAlchemy raiseload(), or raiseload("*") for every relationship not loaded explicitly (orm-django-fetch-modes; orm-rails-querying; orm-sqlalchemy-loading).
+  - if only values, a count or a key are needed -> in Django use values() or values_list(), count() rather than len(), exists(), entry.blog_id rather than entry.blog.id, and update(), delete() or bulk_create() for many rows at once (orm-django-optimization).
+  - before and after each change -> find out which queries run and what they cost (QuerySet.explain(), django-debug-toolbar or a database monitor), and keep a change only if the gain is worth the loss of readability (orm-django-optimization; hpm.many-queries-or-one).
+- skip when: [inferred] Code that reads one object at a time, or lists that never show related data; counting queries per request is still a cheap check.
+- story: The Rails guide's example: code that finds 10 books and prints each author's last name "looks fine at the first sight" but runs 11 queries; with includes(:author) it runs 2 (orm-rails-querying).
+- source: Django documentation (6.1), "Fetch modes" [doc orm-django-fetch-modes]
+- evidence: "This query pattern is known as the “N+1 queries problem” because it often leads to performance issues when N is large."
 
 ### sqlc.not-in-with-nulls
 - phase: data

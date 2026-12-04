@@ -4567,3 +4567,38 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-167 · System-design brain: loading related rows in an ORM
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 175). Freeze recall in
+experiments/db-recall/memory-7.md (hash appended to frozen.sha256) before
+reading. Fetch with plain curl (each into its own folder in the scratchpad,
+converted to text with python -I into system-design-brain/sources/):
+Django "Database access optimization"
+(https://docs.djangoproject.com/en/stable/topics/db/optimization/), Rails
+Guides "Active Record Query Interface"
+(https://guides.rubyonrails.org/active_record_querying.html), SQLAlchemy
+"Relationship Loading Techniques"
+(https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html).
+Register WEB keys orm-django-optimization, orm-rails-querying,
+orm-sqlalchemy-loading in lookup.py and source-urls.tsv. Add
+orm.related-loading to cards/db.md after hpm.many-queries-or-one; audit;
+BRANCHES.md; README; SKILL.md count; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/db.md (orm.related-loading, after hpm.many-queries-or-one; sources noted in the file header); lookup.py WEB keys orm-django-fetch-modes, orm-django-optimization, orm-rails-querying, orm-sqlalchemy-loading; source-urls.tsv; verified.tsv (422 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/db-recall/memory-7.md (hash appended to frozen.sha256): 8 of 8 supported; Django 6.1 fetch modes not recalled
+- agents/shared/findings.md → [R-167]
+
+**Closed:** 2026-12-05
+

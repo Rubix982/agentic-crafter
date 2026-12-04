@@ -15,6 +15,34 @@
 
 ## Closed cards
 
+### Card 175 · System-design brain, loading related rows in an ORM (R-167) · 2026-12-05
+
+1. **WHERE WE ARE.** hpm.many-queries-or-one says ORMs are often to blame
+   for too many queries but gives no framework fix; High Performance MySQL
+   has no N+1 or eager-loading passage.
+2. **WHAT WE ARE DOING.** Write one card (orm.related-loading) in
+   system-design-brain/cards/db.md from the official Django documentation
+   "Database access optimization", with Rails' Active Record guide and
+   SQLAlchemy's relationship-loading docs in branches; each fetched with plain
+   curl into system-design-brain/sources/, registered in lookup.py WEB and
+   source-urls.tsv; evidence checked by audit.py. Recall frozen first
+   (experiments/db-recall/memory-7.md).
+3. **WHY.** It is not known whether Claude states the three frameworks'
+   loading options (and their ways to make lazy loads fail loudly) correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If the docs name a way to forbid lazy loading,
+   the card's first branch is to switch it on in development; if not, the
+   card says to count queries per request instead.
+6. **CONSEQUENCE OF NOT DOING IT.** The design review finds the N+1 risk
+   but gives the builder no exact switch to fix or prevent it.
+
+   **Result.** Recall 8 of 8 supported, but it missed Django 6.1's fetch
+   modes (FETCH_ONE, FETCH_PEERS, FETCH_RAISE), which are newer than my
+   training. All three ORMs document a way to make lazy loads raise, so
+   that is a branch. 422 cards in the system-design brain.
+
+
 ### Card 174 · System-design brain, many small queries or one (R-166) · 2026-12-05
 
 1. **WHERE WE ARE.** No card in any brain covers the N+1 query pattern (one

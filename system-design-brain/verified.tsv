@@ -83,6 +83,7 @@ hpm.random-primary-keys	hpm	p. 174	on page	2026-12-05
 hpm.blocking-schema-changes	hpm	p. 141	on page	2026-12-05
 hpm.deep-offset-pagination	hpm	p. 246	on page	2026-12-05
 hpm.many-queries-or-one	hpm	p. 208	on page	2026-12-05
+orm.related-loading	orm-django-fetch-modes	whole document	in the saved copy	2026-12-05
 sqlc.not-in-with-nulls	sqlc	p. 36	on page	2026-12-05
 migrate.expand-contract	migrate-sato	whole document	in the saved copy	2026-12-05
 time.instants-and-zones	time-skeet	whole document	in the saved copy	2026-12-05

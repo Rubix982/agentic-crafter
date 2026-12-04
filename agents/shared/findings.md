@@ -2436,3 +2436,13 @@ One card added to system-design-brain/cards/db.md (hpm.many-queries-or-one), fro
 - No 2025–2026 source; ORM documentation (Rails eager loading, Django select_related and prefetch_related, SQLAlchemy loading strategies) would give the framework-specific fixes and is not on the card.
 Confidence: high for what the book says; the book is written for MySQL 5.5 (2012).
 
+## [R-167] Finding: loading related rows in an ORM
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/db.md (orm.related-loading), evidence from Django's "Fetch modes" page, found in the saved copy (422 rows). Four official docs fetched with plain curl: Django 6.1 "Fetch modes" and "Database access optimization" (the docs' "stable" URL now serves 6.1), Rails Guides "Active Record Query Interface", SQLAlchemy 2.0 "Relationship Loading Techniques". Recall frozen first (experiments/db-recall/memory-7.md): 8 of 8 supported.
+- Not in recall: Django 6.1's fetch modes. FETCH_ONE is the default and gives 1+N queries; FETCH_PEERS fetches a missing field for every instance from the same QuerySet in one query; FETCH_RAISE raises FieldFetchBlocked. The feature is newer than my training, so without the fetch the card would have given Django advice one release out of date.
+- Also not in recall: Rails' option to log strict-loading violations instead of raising (config.active_record.action_on_strict_loading_violation = :log).
+- All three ORMs document a way to make lazy loads fail loudly (FETCH_RAISE, strict_loading, raiseload), so the card's fourth branch turns the N+1 risk from something found in review into an error in development.
+Confidence: high for what the docs say as fetched on 2026-12-05; framework docs change with each release.
+

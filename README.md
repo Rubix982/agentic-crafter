@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 421 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 422 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
@@ -52,6 +52,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | llm 7, applied 8, genai 5 | OWASP Top 10 for LLM Applications (2025) and Anthropic's agents article; "What We've Learned From A Year of Building with LLMs" (2024); Huyen, "Building A Generative AI Platform" (2024) |
 | websec 6 | OWASP Cheat Sheet Series (authorization, object references, secrets, passwords and sessions, injection and XSS, file uploads), with Moltbook (2026) and CVE-2025-48757 as failure stories |
 | hpm 6, sqlc 1 | Schwartz et al., *High Performance MySQL* (3rd ed., 2012); Molinaro & de Graaf, *SQL Cookbook* (2nd ed., 2020) |
+| orm 1 | Django documentation 6.1 ("Fetch modes", "Database access optimization"); Rails Guides, "Active Record Query Interface"; SQLAlchemy 2.0, "Relationship Loading Techniques" |
 | tps 2, phoenix 2, aad 1 | Ohno, *Toyota Production System* (1988); Kim, Behr & Spafford, *The Phoenix Project* (2013); Shore & chromatic, *The Art of Agile Development* (2007) |
 | tia 2, dd 1, ha 2, kur 2, gha 1 | Winkler, *Terraform in Action* (2021); Poulton, *Docker Deep Dive* (2020); Ramirez, *Load Balancing with HAProxy* (2016); Burns, Beda & Hightower, *Kubernetes: Up and Running* (2nd ed., 2019); GitHub Docs on secure use of Actions |
 | geron 3 | Géron, *Hands-On Machine Learning*, 2nd ed. (2019) |

@@ -174,3 +174,7 @@ mfa-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authenticat
 push-fcm-tokens	https://firebase.google.com/docs/cloud-messaging/manage-tokens
 edge-nginx-limit-req	https://nginx.org/en/docs/http/ngx_http_limit_req_module.html
 edge-nginx-blog-2017	https://blog.nginx.org/blog/rate-limiting-nginx
+orm-django-fetch-modes	https://docs.djangoproject.com/en/6.1/topics/db/fetch-modes/
+orm-django-optimization	https://docs.djangoproject.com/en/6.1/topics/db/optimization/
+orm-rails-querying	https://guides.rubyonrails.org/active_record_querying.html
+orm-sqlalchemy-loading	https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html

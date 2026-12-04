@@ -232,3 +232,4 @@
 - [R-164] Company brain: when the date is fixed and the work does not fit (Clean Agile; Mythical Man-Month ch. 2); 49 cards — findings [R-164]
 - [R-165] Company brain: signal or noise, variation in the numbers (Scholtes, The Leader's Handbook; Kahneman); 50 cards — findings [R-165]
 - [R-166] System-design brain: many small queries or one (High Performance MySQL); 421 cards — findings [R-166]
+- [R-167] System-design brain: loading related rows in an ORM (Django 6.1, Rails, SQLAlchemy docs); 422 cards — findings [R-167]
