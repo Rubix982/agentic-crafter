@@ -2019,7 +2019,7 @@ reinstall; commit and push.
 
 **Artifacts:**
 
-- system-design-brain/cards/infra.md (cron.scheduled-jobs, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (381); SKILL.md body and description (within 1,400); BRANCHES.md; README; skill reinstalled
+- system-design-brain/cards/infra.md (cron.scheduled-jobs, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (381); SKILL.md body (correction 2026-12-04, E-037 follow-up: the description edit did not apply, silently, because the length guard skipped it in R-074 and the target text was then absent in R-075; added in the R-076 follow-up commit with assertions); BRANCHES.md; README; skill reinstalled
 - experiments/cron-recall/memory.md (frozen): 6 supported, 1 wrong in detail (CJ3: past 100 missed schedules Kubernetes still starts the most recent run, it does not stop)
 - agents/shared/findings.md → [R-074]
 
@@ -2047,7 +2047,7 @@ commit and push.
 
 **Artifacts:**
 
-- system-design-brain/cards/db.md (time.instants-and-zones, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (382); SKILL.md body and description (within 1,400); BRANCHES.md; README; skill reinstalled
+- system-design-brain/cards/db.md (time.instants-and-zones, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (382); SKILL.md body (correction 2026-12-04, E-037 follow-up: the description edit did not apply, silently, because the length guard skipped it in R-074 and the target text was then absent in R-075; added in the R-076 follow-up commit with assertions); BRANCHES.md; README; skill reinstalled
 - experiments/time-recall/memory.md (frozen): 6 of 6 supported (TZ3 by Skeet rather than W3C)
 - agents/shared/findings.md → [R-075]
 

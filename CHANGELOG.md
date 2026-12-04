@@ -133,3 +133,4 @@
 - [R-074] System-design brain: scheduled jobs (double, missed, late and dropped runs; Kubernetes, GitHub Actions); 381 cards — findings [R-074]
 - [R-075] System-design brain: storing times (instants, future local times, floating dates; W3C, Skeet); 382 cards — findings [R-075]
 - [R-076] System-design brain: sending webhooks to customers (signing, retries, SSRF); incident communication marked covered; 383 cards — findings [R-076]
+- [R-074/R-075 correction] The system-design description never received "scheduled jobs" and "time zones" (a length guard skipped the first edit silently, so the second had nothing to match); added now, with assertions on every description edit
