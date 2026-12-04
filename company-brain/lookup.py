@@ -32,7 +32,8 @@ PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick
        "carnegie": (BOOKS_DIR / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
        "g2g": (BOOKS_DIR / "Philosoph/Good To Great, Jim Collins.pdf", 0),
        "drive": (BOOKS_DIR / "Philosoph/Drive, Surprising Truth About What Motivates Us - Daniel H Pink.pdf", 0),
-       "lopp": (BOOKS_DIR / "Software Project Management/Managing Humans, Biting And Humrous Tales Of A Software Engineering Manager - Michael Lopp.pdf", 0)}
+       "lopp": (BOOKS_DIR / "Software Project Management/Managing Humans, Biting And Humrous Tales Of A Software Engineering Manager - Michael Lopp.pdf", 0),
+       "ctci": (BOOKS_DIR / "Interviews/Cracking The Coding Interview - 189 Programming Questions & Solutions, 6E.pdf", 0)}
 TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster-w26", "gtm-polsia", "skeptic-polsia",
                                          "wiki-harvey", "cnbc-harvey", "harvey-2026-09", "businesscloud-lovable",
                                          "fin-facts", "cursor-pricing-2025", "tc-melius", "tc-fde-2026",
@@ -40,7 +41,7 @@ TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster
                                          "metr-2025", "metr-2026", "dora-2025", "wiz-moltbook", "nvd-lovable",
                                          "gallup-2025", "anthropic-agents",
                                          "pew-ai-summaries-2025", "google-ai-clicks-2025", "gsc-ai-features",
-                                         "kuvaas-2025")}
+                                         "kuvaas-2025", "lex-pichai-2025")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -65,6 +66,7 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "google-ai-clicks-2025": "https://blog.google/products/search/ai-search-driving-more-queries-higher-quality-clicks/",
        "gsc-ai-features": "https://developers.google.com/search/docs/appearance/ai-features",
        "kuvaas-2025": "https://selfdeterminationtheory.org/wp-content/uploads/2025/09/2025_KuvaasDing_Pay_PrePrint.pdf (published: https://doi.org/10.1111/joop.70055)",
+       "lex-pichai-2025": "https://lexfridman.com/sundar-pichai-transcript/",
        "anthropic-agents": "https://www.anthropic.com/engineering/building-effective-agents"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 

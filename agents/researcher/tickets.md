@@ -2614,3 +2614,32 @@ within 1,400); BRANCHES.md; README; reinstall; commit and push, chained with
 - agents/shared/findings.md → [R-095]
 
 **Closed:** 2026-12-04
+
+### R-096 · Company brain: interviewing engineers when candidates have AI
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 103). After freezing recall, read Cracking the
+Coding Interview's "Behind the Scenes" and "The Flawed Process" sections
+(Interviews folder; new key ctci, PDF pages) and fetch the Lex Fridman
+podcast transcript with Sundar Pichai (lexfridman.com; Axios returned 403)
+into agents/researcher/findings/web-sources/company/batch8/. Append one card
+(company.interviewing-with-ai) to company-brain/cards/money-and-people.md;
+register keys; audit; SKILL.md (move or trim text to stay within 1,400,
+asserted); BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.interviewing-with-ai appended); ctci key (PDF pages) and lex-pichai-2025 text key in company-brain/lookup.py and company_audit.py; sources (gitignored); verified.tsv (96 quotes); SKILL.md description (asserted, within 1,400; one phrase shortened, book title not added to the list to fit); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-13.md (frozen, hash in frozen.sha256): 2 supported, 1 partly (CC3), 1 unchecked (CC4)
+- one WebSearch (standard) used; Axios returned 403 and was not used; the podcast transcript is the primary source
+- agents/shared/findings.md → [R-096]
+
+**Closed:** 2026-12-04

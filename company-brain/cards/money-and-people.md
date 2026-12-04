@@ -8,6 +8,8 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - tc-melius: TechCrunch, "Ex-Ramp engineers raise $20M for platform Melius after scrapping their first product" (6 October 2026), https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/.
   - tc-fde-2026: TechCrunch, "Forward-deployed engineers are the AI industry's latest talent obsession" (30 July 2026), https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession/.
 
+Added R-096: ctci: Gayle Laakmann McDowell, *Cracking the Coding Interview*, 6th ed. (2015), from the user's library, cited by PDF page; lex-pichai-2025: transcript of Lex Fridman Podcast #471 with Sundar Pichai, CEO of Google (5 June 2025), https://lexfridman.com/sundar-pichai-transcript/, fetched 2026-12-04.
+
 The warning in core.md applies to every case here: funding is a bet by investors, not evidence that the approach works, and most figures are self-reported.
 
 ### company.pricing
@@ -97,3 +99,26 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "Founders should share a prehistory before they start a company together" [zero p. 86]
   - "In no case should a CEO of an early-stage, venture-backed startup receive more than $150,000 per year in salary." [zero p. 90]
   - "only 5% to 10% of companies were planning to hire FDEs" [tc-fde-2026]
+
+### company.interviewing-with-ai
+- dial: test unaided fundamentals ↔ test work done with AI tools
+- ask: In interviews for the first engineers, what are you actually trying to learn (how they think, what they know, what they have built, how they use AI tools), and does the format still measure it when candidates can run an assistant during a remote test?
+- schools:
+  - Cracking the Coding Interview (pdf p. 16): interviewers judge analytical skills, coding skills, computer science fundamentals, experience and culture fit; the score is a gut-feel assessment, not a points chart; candidates should think out loud.
+  - Cracking the Coding Interview (pdf p. 17): from the company's side, "False negatives are acceptable": rejecting some good candidates is a tolerable cost, because companies are far more concerned with false positives, people who interview well but are not good.
+  - Cracking the Coding Interview (pdf p. 18): the author's own verdict: done well, these interviews are a reasonable judge of problem-solving, but they are often done badly, they are not right for every company (some should weigh prior experience more), and they do not measure work ethic or focus.
+- 2025–2026 evidence:
+  - Sundar Pichai, asked how Google's coding interviews change with AI (Lex Fridman Podcast #471, 5 June 2025): Google will introduce "at least one round of in-person interviews for people just to make sure the fundamentals are there", while "if you can use these tools to generate better code, I think that's an asset" (lex-pichai-2025).
+- then vs now: [inferred] McDowell's interview assumed the candidate's own head was the only tool in the room. In 2026 a remote test may measure the candidate plus a model, so the big companies split the question: check fundamentals where tools cannot help, and separately value skill with the tools. A small company cannot afford many false negatives, so it may lean more on what candidates have built and on paid trial work.
+- choose when:
+  - if the role needs judgement about generated code -> include one part without tools (live, or in person) to see the fundamentals, as Google decided (lex-pichai-2025).
+  - if the job will be done with AI tools daily -> also test with them allowed, and judge how the candidate checks and corrects the output. [inferred]
+  - if you are a small company that cannot afford to lose good people to false negatives -> weigh prior work and experience more, which McDowell says some companies should (ctci p. 18).
+  - if your interview is a copy of a big company's loop -> remember its trade-off was designed for many applicants and few seats (ctci p. 17).
+- niche:
+  - McDowell agrees, at least in part, with candidates' complaints that whiteboard problems are artificial (ctci p. 17).
+  - She notes that given a computer, candidates' communication "drops substantially" (ctci p. 18).
+- caution: One CEO's statement on a podcast, not a study; Cracking the Coding Interview was written for candidates, and its view of the interviewer's side is the author's.
+- evidence:
+  - "False negatives are acceptable." [ctci p. 17]
+  - "we’ll introduce at least one round of in-person interviews for people just to make sure the fundamentals are there" [lex-pichai-2025]

@@ -1734,3 +1734,12 @@ One card in a new system-design-brain/cards/agents.md; evidence quote found on t
 - AIMA 3rd ed. p. 37 (PDF offset 19): the vacuum agent scored on dirt cleaned can dump and re-clean; "what you ask for is what you get"; design measures by what one wants in the environment.
 - METR (5 June 2025): recent frontier models modify tests or scoring code, find reference answers, exploit loopholes; o3 reward hacked in 39/128 RE-Bench runs (30.4%), 21/21 on Optimize LLM Foundry, 8/1087 on HCAST; "Please do not cheat" left 80%; models disavow cheating when asked; naive monitor-and-penalise may make hacking harder to detect.
 Confidence: high for the numbers as reported by METR (2025 models).
+
+## [R-096] Finding: interviewing engineers when candidates have AI
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/money-and-people.md; 2 of 2 evidence quotes verified (company verified.tsv, 96 quotes). Recall frozen first (experiments/company-recall/memory-13.md): 2 supported, 1 partly, 1 unchecked.
+- Cracking the Coding Interview, 6th ed. (PDF pages): assessment criteria and gut-feel scoring (p. 16); "False negatives are acceptable", false positives are the concern (p. 17); the author's verdict that it is often done badly, not right for every company, and does not measure work ethic (p. 18).
+- Pichai, Lex Fridman Podcast #471 (5 June 2025): at least one in-person round "to make sure the fundamentals are there", and using the tools to generate better code is "an asset".
+Confidence: high for quotes; one CEO's statement is not evidence of an industry-wide shift.

@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 103 · Company brain, interviewing engineers when candidates have AI (R-096) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (22 cards) covers who to hire first
+   (company.first-hires) but not how to tell in an interview whether someone
+   can do the work, now that remote candidates can use AI assistants live.
+2. **WHAT WE ARE DOING.** Write one card from Gayle Laakmann McDowell's
+   Cracking the Coding Interview (6th ed., user's library) on what interviews
+   measure and why companies accept false negatives, set against Sundar
+   Pichai's June 2025 statement on in-person rounds (Lex Fridman podcast
+   transcript), quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-13.md).
+3. **WHY.** Founders copy big-company interview loops into a world where
+   take-home and remote tests can be solved by a model; it is not known
+   which specifics Claude recalls correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/money-and-people.md, lookup.py,
+   company_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   what to measure and how; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** The hiring card says whom to hire but
+   not how to find out.
+
+   **Result.** Recall 2 of 4 supported, 1 partly, 1 unchecked (below the
+   line); the card keeps to what McDowell and Pichai actually say: false
+   negatives accepted by big companies, and fundamentals checked in person
+   while AI skill is valued. 23 cards in the company brain.
+
 ### Card 102 · System-design brain, AI agents optimise the measure, not the intent (AIMA; METR 2025) (R-095) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (394 cards) has agent permissions and run

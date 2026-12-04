@@ -154,3 +154,4 @@
 - [R-093] Company brain: one-on-ones with the first team (Managing Humans; Gallup 2025); 22 cards — findings [R-093]
 - [R-094] System-design brain: turning text into index terms (Introduction to Information Retrieval ch. 2); 394 cards — findings [R-094]
 - [R-095] System-design brain: AI agents optimise the measure, not the intent (AIMA; METR 2025); 395 cards — findings [R-095]
+- [R-096] Company brain: interviewing engineers when candidates have AI (Cracking the Coding Interview; Pichai 2025); 23 cards — findings [R-096]
