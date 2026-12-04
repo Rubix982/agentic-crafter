@@ -1826,3 +1826,11 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 402 rows). Recall frozen first (experiments/security-recall/memory-9.md): 3 of 4 supported, 1 partly.
 - OWASP: redirect targets from input enable phishing on your own domain and forwards that bypass access control; avoid user-supplied destinations; map IDs server-side (strongest; beware enumeration); local-only helpers for return URLs; parser-based allow-list of scheme, host and port, reject userinfo, no prefix or suffix matching; interstitial confirmation page for external links.
 Confidence: high.
+
+## [R-106] Finding: error responses that leak internals
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 403 rows). Recall frozen first (experiments/security-recall/memory-10.md): 2 supported, 2 partly.
+- OWASP: errors can disclose stack, versions, paths and SQL (Struts2/Tomcat and PHP examples); a global error handler returns a generic response and logs details server-side; 5xx only for unfulfillable requests, no implementation details; RFC 7807/9457 problem details.
+Confidence: high for what the sheet states.

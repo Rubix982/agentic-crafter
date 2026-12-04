@@ -17,6 +17,27 @@
 
 ## Closed cards
 
+### Card 114 · System-design brain, error responses that leak internals (R-106) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (402 cards) has the shape of API errors
+   (microservices.error-contract) but not what an error must never reveal to
+   the caller: stack traces, queries, versions, debug pages.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Error Handling Cheat
+   Sheet (fetched after this card), quotes checked by audit.py. Recall frozen
+   first (experiments/security-recall/memory-10.md).
+3. **WHY.** Apps generated with a framework's development settings ship
+   detailed error pages to production; it is not known which of the sheet's
+   specifics Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the global handler decision; if lower, it corrects the specifics.
+6. **CONSEQUENCE OF NOT DOING IT.** Errors hand attackers a map of the stack.
+
+   **Result.** Recall 2 of 4 supported, 2 partly (below the line); the card
+   keeps to the sheet's rule (global handler, generic response, details
+   logged) and marks the rest as inference. 403 in the brain.
+
 ### Card 113 · System-design brain, open redirects: where ?next= may send users (R-105) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (401 cards) has no card on redirect targets

@@ -14,6 +14,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc csp-owasp: OWASP Content Security Policy Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-102).
 - doc massassign-owasp: OWASP Mass Assignment Cheat Sheet; doc massassign-owasp-api3: OWASP API Security Top 10 2023, "API3:2023 Broken Object Property Level Authorization"; both markdown, fetched 2026-12-04, cited by "## " section (added R-103).
 - doc redirect-owasp: OWASP Unvalidated Redirects and Forwards Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-105).
+- doc errors-owasp: OWASP Error Handling Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-106).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -293,3 +294,18 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's opening scenario: a modified link on the real site's domain redirects to a malicious one, so a phishing page inherits the credibility of a URL that starts with your name (redirect-owasp, "Introduction").
 - source: OWASP Unvalidated Redirects and Forwards Cheat Sheet, section "Preventing Unvalidated Redirects and Forwards" (also "Introduction") [doc redirect-owasp]
 - evidence: "have the user provide short name, ID or token which is mapped server-side to a full target URL"
+
+### websec.error-responses
+- phase: security
+- ask: When something unexpected fails in production, what does the caller see: a stack trace, a database error, a framework's debug page, or a generic message, while the details go to the server's logs?
+- drives: One global error handler; the production configuration of the framework's error pages; status codes; a standard error body for APIs; what is logged on the server for each error.
+- branches:
+  - if exceptions reach the response -> they can disclose the technology stack and versions, file paths and SQL errors, and help an attacker find injection points (errors-owasp, "Context").
+  - in every case -> configure a global error handler so that an unexpected error returns a generic response and the details are logged on the server for investigation, not returned to the user (errors-owasp, "Objective").
+  - if the backend is an API -> use 5xx only for requests it cannot fulfil and put no implementation details in the body; RFC 7807 (now RFC 9457) problem details define a standard error document (errors-owasp, "Context"; the error shape itself is in microservices.error-contract).
+  - for the logging side -> follow websec.logging-what-and-what-not (errors-owasp, "Context").
+  - if the framework was set up from a development template -> [inferred] check that detailed error pages and debug toolbars are off in production, and give users a short reference they can quote to support so the logged details can be found.
+- skip when: Never for anything exposed to users or the internet.
+- story: The sheet's examples of what leaks: a Struts2 exception that names the framework and the Tomcat version in a 500 page, and a PHP warning that reveals the server's installation path next to a failing query (errors-owasp, "Context").
+- source: OWASP Error Handling Cheat Sheet, section "Objective" (also "Context") [doc errors-owasp]
+- evidence: "a generic response is returned by the application but the error details are logged server side for investigation, and not returned to the user"

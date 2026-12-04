@@ -2882,3 +2882,28 @@ push, chained with &&.
 - agents/shared/findings.md → [R-105]
 
 **Closed:** 2026-12-04
+
+### R-106 · System-design brain: error responses that leak internals
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 114). Fetch OWASP's Error Handling Cheat Sheet
+as markdown into agents/researcher/findings/web-sources/errors/. Append one
+card (websec.error-responses) to system-design-brain/cards/websec.md; WEB
+entry; URL row; audit; SKILL.md body; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.error-responses, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (403, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-10.md (frozen, hash in frozen.sha256): 2 supported, 2 partly (reference IDs and disabling debug pages not stated as rules; marked [inferred] on the card)
+- agents/shared/findings.md → [R-106]
+
+**Closed:** 2026-12-04
