@@ -1630,3 +1630,13 @@ One card appended to system-design-brain/cards/webq.md; evidence quote found in 
 - W3C names: question whether separate given/family fields are needed; full-name field; avoid "first/last" labels in non-localised forms; ask "What should we call you?"; long fields; a four-character Japanese name needs about 12 bytes in UTF-8; Icelandic patronymics, Spanish double family names, family-name-first orders.
 - CLDR: categories zero, one, two, few, many, other, defined by minimal pairs; some languages need a separate category for fractions.
 Confidence: high for what the pages say; per-language plural counts were not verified.
+
+## [R-086] Finding: serving user-uploaded files safely
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the saved copy (verified.tsv, 391 rows). Recall frozen first (experiments/serving-recall/memory.md): 4 of 5 supported, 1 partly.
+- Google (Zalewski, 29 August 2012): content sniffing turned images and text into script running in the app's origin; sanitisation proved insufficient; high-risk content moved to *.googleusercontent.com with random or user-specific subdomains; private files use per-document URL tokens, which leak more easily than cookies (Referer), so higher-risk cases add short-lived or user-bound links.
+- MDN: nosniff blocks mismatched script/style and disables sniffing for other responses; Content-Disposition inline vs attachment.
+- AWS: presigned URLs grant time-limited access with the signer's credentials; 7 days maximum via the CLI, 12 hours via the console.
+Confidence: high.

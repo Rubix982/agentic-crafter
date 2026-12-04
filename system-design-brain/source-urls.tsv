@@ -126,3 +126,7 @@ sms-twilio-pumping-glossary	https://www.twilio.com/docs/glossary/what-is-sms-pum
 i18n-w3c-encoding	https://www.w3.org/International/questions/qa-choosing-encodings
 i18n-w3c-names	https://www.w3.org/International/questions/qa-personal-names
 i18n-cldr-plurals	https://cldr.unicode.org/index/cldr-spec/plural-rules
+serving-google-content-hosting	https://security.googleblog.com/2012/08/content-hosting-for-modern-web.html
+serving-mdn-nosniff	https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+serving-mdn-disposition	https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition
+serving-aws-presigned	https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html

@@ -2333,3 +2333,31 @@ README; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-085]
 
 **Closed:** 2026-12-04
+
+### R-086 · System-design brain: serving user-uploaded files safely
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 92). Fetch Google's "Content hosting for the
+modern web" (security.googleblog.com, 2012), MDN's X-Content-Type-Options and
+Content-Disposition reference pages and AWS's "Sharing objects with presigned
+URLs" into agents/researcher/findings/web-sources/serving/, one folder per
+source, parsed with `python3 -I`. Append one card (websec.serving-user-files)
+to system-design-brain/cards/websec.md; copy sources; WEB entries; URL rows;
+audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.serving-user-files, appended); sources (gitignored; the Google post's body was not in the generic text extraction and was taken from the raw HTML); lookup.py WEB; source-urls.tsv; verified.tsv (391); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/serving-recall/memory.md (frozen): 4 supported, 1 partly (UC5: anyone-with-the-link and temporary-credential expiry are not on the saved page)
+- agents/shared/findings.md → [R-086]
+
+**Closed:** 2026-12-04

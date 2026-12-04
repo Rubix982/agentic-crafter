@@ -150,6 +150,10 @@ WEB = {
     "i18n-w3c-encoding": ("i18n-w3c-encoding.txt", None),  # W3C i18n, Choosing & applying a character encoding (R-085)
     "i18n-w3c-names": ("i18n-w3c-names.txt", None),  # W3C i18n, Personal names around the world
     "i18n-cldr-plurals": ("i18n-cldr-plurals.txt", None),  # Unicode CLDR, Plural Rules
+    "serving-google-content-hosting": ("serving-google-content-hosting.txt", None),  # Google Online Security Blog, Content hosting for the modern web (2012) (R-086)
+    "serving-mdn-nosniff": ("serving-mdn-nosniff.txt", None),  # MDN, X-Content-Type-Options
+    "serving-mdn-disposition": ("serving-mdn-disposition.txt", None),  # MDN, Content-Disposition
+    "serving-aws-presigned": ("serving-aws-presigned.txt", None),  # AWS S3 User Guide, Sharing objects with presigned URLs
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

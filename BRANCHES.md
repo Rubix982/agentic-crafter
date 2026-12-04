@@ -49,6 +49,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Application logging | what to record, what never to log, log injection (1 card, in websec.md) | built (R-080) | OWASP Logging Cheat Sheet (free) |
 | Issuing API keys | format, checksum, scanning, scope (1 card, in websec.md) | built (R-083) | GitHub blog and docs; OWASP API Security 2023 (free) |
 | SMS pumping | abuse of send-a-code forms (1 card, in websec.md) | built (R-084) | Twilio docs (vendor, free) |
+| Serving user files | separate domain, headers, expiring links (1 card, in websec.md) | built (R-086) | Google security blog 2012; MDN; AWS docs (free) |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |
 | Company: search channel | search traffic when AI summaries answer first (1 card, company brain) | built (R-066) | Pew 2025; Google blog and Search Central; The Personal MBA |
 | Company: first sales | the first sales conversations (1 card) | built (R-073) | The Personal MBA; How to Win Friends and Influence People; TechCrunch 2026 |

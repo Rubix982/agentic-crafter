@@ -8,6 +8,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc websec-owasp-logging: OWASP Logging Cheat Sheet, fetched 2026-12-04 as markdown from the CheatSheetSeries repository, cited by "## " section (added R-080).
 - doc apikeys-github-format: GitHub blog, "Behind GitHub's new authentication token formats" (5 April 2021, updated 10 May 2023); doc apikeys-github-partner: GitHub Docs, "Secret scanning partner program"; doc apikeys-owasp-api2: OWASP API Security Top 10 2023, "API2:2023 Broken Authentication" (markdown); fetched 2026-12-04 (added R-083).
 - doc sms-twilio-preventing-fraud: Twilio Verify documentation, "Preventing toll fraud"; doc sms-twilio-pumping-glossary: Twilio glossary, "What is SMS pumping fraud?"; fetched 2026-12-04; a vendor's guidance, cited because it is the most specific public account (added R-084).
+- doc serving-google-content-hosting: Google Online Security Blog, "Content hosting for the modern web" (Michal Zalewski, 29 August 2012; post body extracted from the page's HTML); doc serving-mdn-nosniff, serving-mdn-disposition: MDN header references; doc serving-aws-presigned: AWS S3 User Guide, "Sharing objects with presigned URLs"; fetched 2026-12-04 (added R-086).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -172,3 +173,19 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: Twilio's description of the scheme: a fraudster can set up a fake company promising traffic to a small operator, which gets paid by larger operators for traffic and may not ask where it comes from (sms-twilio-pumping-glossary).
 - source: Twilio glossary, "What is SMS pumping fraud?" [doc sms-twilio-pumping-glossary]
 - evidence: "the fraudsters get a share of the generated revenue"
+
+### websec.serving-user-files
+- phase: security
+- ask: When the product serves files that users uploaded (avatars, attachments, documents), from which domain do they come, with which headers, and what makes a private file's link stop working?
+- drives: A separate domain for user content; Content-Type, X-Content-Type-Options and Content-Disposition on every served file; how private files are authorised (cookies, per-file tokens in the URL, expiring signed links); link lifetimes.
+- branches:
+  - if user files are served from the application's own domain -> a crafted image or text file can be interpreted by a browser as HTML or script and run with the application's privileges, "essentially, a cross-site scripting flaw"; Google moved high-risk user content to separate origins, most commonly *.googleusercontent.com, where it poses virtually no threat to the application or its login cookies (serving-google-content-hosting).
+  - if you hoped to clean files instead -> Google found sanitisation insufficient in many cases: its own team made images that keep a chosen text string even after being scrubbed and re-encoded (serving-google-content-hosting).
+  - if unrelated users' files share that domain -> use random or user-specific subdomains when documents need isolating from each other (serving-google-content-hosting).
+  - in every case -> send the correct Content-Type with X-Content-Type-Options: nosniff, so browsers use the declared type rather than guessing from the content (serving-mdn-nosniff); send Content-Disposition: attachment for files that should download rather than display (serving-mdn-disposition).
+  - if files are private -> do not copy login cookies to the user-content domain; put a per-document token in the URL instead, but remember URLs leak more easily than cookies, notably through the Referer header; for higher risk, make links expire quickly or bind them to a user (serving-google-content-hosting).
+  - if you use cloud storage links -> a presigned URL grants time-limited access with the signer's credentials; the page gives a maximum of 7 days when created with the AWS CLI and 12 hours from the console; choose the shortest lifetime the feature allows (serving-aws-presigned).
+- skip when: [inferred] Users never upload files, or uploads are only ever shown back to the uploader as plain text.
+- story: Google's account: by the mid-2000s attackers could get browsers to treat harmless-looking images or text documents as HTML, Java or Flash, and for every content-sniffing problem fixed, researchers found another, which is why Google stopped relying on browsers and moved such content to sandbox domains (serving-google-content-hosting).
+- source: Google Online Security Blog, "Content hosting for the modern web" (2012) [doc serving-google-content-hosting]
+- evidence: "we reacted to this raft of content hosting problems by placing some of the high-risk content in separate, isolated web origins"

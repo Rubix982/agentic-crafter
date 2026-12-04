@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 92 · System-design brain, serving user-uploaded files safely (R-086) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (390 cards) checks and stores uploads
+   (websec.file-uploads, sdi.upload-pipeline) but not how they are served
+   back: from which domain, with which headers, behind which links.
+2. **WHAT WE ARE DOING.** Write one card from Google's 2012 security post on
+   content hosting, MDN's X-Content-Type-Options and Content-Disposition
+   pages, and AWS's documentation on presigned URLs (fetched after this card),
+   quotes checked by audit.py. Recall frozen first
+   (experiments/serving-recall/memory.md).
+3. **WHY.** A file served from the app's own domain can run as part of the
+   app; a "private" link may be shareable forever; it is not known which of
+   these rules Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB,
+   sources, verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the serving decisions; if lower, it corrects the facts.
+6. **CONSEQUENCE OF NOT DOING IT.** Uploads are checked on the way in and
+   served back in the most dangerous way.
+
+   **Result.** Recall 4 of 5 supported, 1 partly; the card centres on the
+   serving decisions (separate origin, nosniff and attachment headers,
+   per-file expiring links). 391 in the brain.
+
 ### Card 91 · System-design brain, text for many languages: encoding, names, plurals (R-085) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (389 cards) has time zones but nothing on

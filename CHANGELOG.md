@@ -143,3 +143,4 @@
 - [R-083] System-design brain: issuing API keys to customers (token format, secret scanning, OWASP API2); 388 cards — findings [R-083]
 - [R-084] System-design brain: SMS verification abuse (SMS pumping); 389 cards — findings [R-084]
 - [R-085] System-design brain: text for many languages (UTF-8, personal names, CLDR plurals); 390 cards — findings [R-085]
+- [R-086] System-design brain: serving user-uploaded files safely (separate origin, headers, expiring links); 391 cards — findings [R-086]
