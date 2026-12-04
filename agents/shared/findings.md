@@ -2414,3 +2414,15 @@ One card appended to company-brain/cards/deciding.md (decide.date-scope-or-peopl
 - No description change (company description at 1,396 characters); the books are named in "Sources covered".
 Confidence: high for what the books say.
 
+## [R-165] Finding: signal or noise, variation in the numbers
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md (decide.signal-or-noise); 4 of 4 evidence quotes verified (company verified.tsv, 170 quotes). Source: Scholtes, The Leader's Handbook (1998), pp. 26–29, 38, 164, 308, 314, the first use of this book; Kahneman's account of the flight instructors (tfs pp. 172–173) beside it. No 2025–2026 source checked. Recall frozen first (experiments/company-recall/memory-40.md): 4 of 8 fully supported, 3 partly, 1 not in the book.
+- Supported: the two kinds of variation; the two responses (change the system, or find and remove the special cause); tampering increasing variation; performance appraisal treating all performance as special cause.
+- Partly: Deming's "system of profound knowledge" is not named on these pages (Scholtes's chapter is "the new leadership competencies"); "most variation is common cause" is in the book, but the 85% or 94% figures recalled are not; looking at a run of data over time is there, but not a rule against two-point comparisons.
+- Not in the book: three-sigma control limits and run rules. The book mentions calculating control limits as a training topic and does not teach it, so the card leaves it out.
+- The flight-instructor story is told differently by Kahneman (his own on-the-spot insight while teaching) and by Scholtes (a psychologist who understood it a year later); the card notes both.
+- No description change (company description at 1,396 characters).
+Confidence: high for what the book says; low for how well it transfers to small samples, which the card flags.
+

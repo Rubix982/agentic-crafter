@@ -4512,3 +4512,31 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-165 · Company brain: signal or noise, variation in the numbers
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 173). Freeze recall in
+experiments/company-recall/memory-40.md (frozen-40.sha256) before reading.
+Read Scholtes, The Leader's Handbook (1998), the pages on variation, common
+and special causes, control charts and tampering (pdf pp. ~26–28, 44–45,
+55, 70, 134, 139–142, 181, 331). Register PDF key scholtes in
+company_audit.py and company-brain/lookup.py. Append decide.signal-or-noise
+to cards/deciding.md; audit; SKILL.md; BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.signal-or-noise appended; source noted in the file header); lookup.py and company_audit.py PDF key scholtes (offset 17); verified.tsv (170 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-40.md (frozen, frozen-40.sha256): 4 of 8 fully supported, 3 partly, 1 not in the book
+- agents/shared/findings.md → [R-165]
+
+**Closed:** 2026-12-05
+

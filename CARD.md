@@ -15,6 +15,34 @@
 
 ## Closed cards
 
+### Card 173 · Company brain, signal or noise: variation in the numbers (R-165) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (49 cards) tells a founder which
+   numbers to watch (company.is-it-working) but not how to tell whether a
+   week's movement in one of them means anything; no brain mentions common-
+   and special-cause variation, and Scholtes's The Leader's Handbook is
+   unused.
+2. **WHAT WE ARE DOING.** Write one card (decide.signal-or-noise) from The
+   Leader's Handbook (variation, control charts, tampering, system versus
+   person), new PDF key scholtes in the company lookup and audit; quotes
+   checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-40.md).
+3. **WHY.** It is not known whether Claude states the common/special-cause
+   distinction, the cost of reacting to noise, and Scholtes's claims about
+   people and systems correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the distinction as recalled; if lower, it keeps strictly to the book.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder reacts to every weekly dip in
+   sign-ups or revenue, or blames a person for what the system produced.
+
+   **Result.** Recall 4 of 8 fully supported, 3 partly, 1 not in the book
+   (control limits and run rules are not taught there); the card keeps
+   strictly to Scholtes, with Kahneman's own account of the flight
+   instructors beside his. 50 cards in the company brain.
+
+
 ### Card 172 · Company brain, when the date is fixed and the work does not fit (R-164) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (48 cards) helps estimate

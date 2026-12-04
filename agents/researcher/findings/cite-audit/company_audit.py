@@ -26,6 +26,7 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "coder": (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
        "sommerville": (BOOKS / "Software Engineering/Software Engineering - Ian Sommerville, 9E.pdf", 17),
        "cleanagile": (BOOKS / "Software Engineering/Clean Agile - Robert C Martin.pdf", 0),
+       "scholtes": (BOOKS / "Philosoph/Leaders Handbook, Peter R. Scholtes.pdf", 17),
        "mmm": (BOOKS / "Software Project Management/The Mythical Man Month - Essays on Software Engineering, Anniversary Edition 2E, Brooks 1974.pdf", 14),
        "carnegie": (BOOKS / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
        "g2g": (BOOKS / "Philosoph/Good To Great, Jim Collins.pdf", 0),

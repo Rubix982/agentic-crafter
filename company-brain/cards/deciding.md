@@ -5,6 +5,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - Added R-132: hard: Ben Horowitz, *The Hard Thing About Hard Things* (2014), as in core.md, cited by PDF page.
 - Added R-159: sommerville: Ian Sommerville, *Software Engineering*, 9th ed. (2011), from the user's library, cited by printed page (offset 17).
 - Added R-164, from the user's library: cleanagile: Robert C. Martin, *Clean Agile* (2019), cited by PDF page (no printed page numbers in the text); mmm: Frederick P. Brooks, *The Mythical Man-Month* (1975 first edition, as in the system-design brain), cited by printed page (offset 14).
+- Added R-165, from the user's library: scholtes: Peter R. Scholtes, *The Leader's Handbook* (1998), cited by printed page (offset 17).
 - g2g: Jim Collins, *Good to Great* (2001), chapter 4 "Confront the Brutal Facts (Yet Never Lose Faith)", from the user's library; the PDF shows no printed page numbers, cited by PDF page (added R-088). tc-ai-graveyard as in focus-and-money.md.
 - Evidence, fetched 2026-12-04, cited as whole documents:
   - metr-2025: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025), a randomised controlled trial, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/.
@@ -361,4 +362,32 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
   - "The schedule is primarily managed by manipulating scope." [cleanagile p. 61]
   - "Men and months are interchangeable commodities only when a task can be partitioned among many workers with no communication among them" [mmm p. 16]
   - "Adding manpower to a late software project makes it later." [mmm p. 25]
+
+### decide.signal-or-noise
+- dial: react to each number as it arrives ↔ chart it over time and change the system
+- ask: When a number moves (this week's sign-ups, a spike in cancellations, a bad sprint, one person's output), is it the usual variation the system produces, which only a change to the system will reduce, or a special cause with a reason you can find; and has it been plotted in time order before anyone acts on it, praises or blames?
+- schools:
+  - Scholtes, The Leader's Handbook (pp. 27–28), after Deming: there are two types of variation. Common-cause variation is built into the system and is the net result of many influences, many of which will never be known; special-cause variation is a unique event attributable to some knowable influence. Most of the problems, defects, errors, mistakes and rework an organisation suffers are common cause, yet managers reflexively treat anything that goes wrong as a special cause attributable to some person.
+  - Scholtes (p. 28), the two responses: a problem from common-cause variation is removed by changing the system, process or method of work; a special cause is sought out with data and eliminated at its point of origin. Without carefully gathered and skilfully analysed data the manager cannot know which kind it is.
+  - Scholtes (pp. 28–29), what goes wrong without this: the manager sees trends where there are none, misses trends where there are some, blames whoever was nearby, credits people for results they did not control (an award to the school nurse because no one caught measles that year), and can neither understand past performance nor predict future performance. "Without data, opinion prevails", and where opinion prevails, whoever has power is king.
+  - Scholtes (pp. 26–27), the flight instructors: in the Israeli air force, reprimands were followed by better flights and compliments by worse ones; re-examined as common-cause variation, neither had any effect. When performance is high it is far more likely to go down than up, and when it is low it is unlikely to stay low.
+  - Scholtes (pp. 308, 314) on judging people: performance appraisal assumes that all performance is a special cause attributable to individuals; few managers chart performance in time order on a run chart or control chart, so, seeing trends where there are none, they intervene unnecessarily, and that tampering increases variation. Feedback should be data, such as a run chart of delivery times, not judgment. A raise or reward gives at most a temporary halo, like a special cause, before performance returns to common-cause variation (p. 38).
+  - Scholtes (p. 164), a worked chart: an order-to-delivery process over 44 weeks ranged from 2 to 19 days, averaged 5.75 days and was unstable, with two special causes; the customer wanted four days at most, and 28 of the 44 deliveries took longer.
+- 2025–2026 evidence: none checked for this card; it rests on Scholtes and on Kahneman's account of the same finding.
+- then vs now: [inferred] A founder now sees daily numbers for sign-ups, revenue, errors and model costs, often from a small base, where the usual swings are large next to the average. Reading each day's change as news is the tampering Scholtes describes; plotting a few weeks in time order first costs minutes.
+- choose when:
+  - if a number moved -> plot it in time order with its recent history before acting, to see whether the movement is within its usual range (scholtes pp. 28, 314).
+  - if it is within the usual range but the level is not good enough -> do not hunt for a culprit or a cause in that week; change the system: the process, the method, the product (scholtes p. 28).
+  - if one point or event stands out -> look for its specific cause with data and remove it where it starts (scholtes p. 28).
+  - if tempted to praise or reprimand after one good or bad result -> expect the next result to move back toward the average whatever you do (scholtes p. 27; tfs p. 173).
+  - if judging a person's results -> separate what the system produced from what the person did, and give feedback as data rather than ratings (scholtes pp. 308, 314; decide.top-risks for the indicators worth watching).
+- niche:
+  - Kahneman tells the flight-instructor story as regression to the mean and as his own eureka moment while teaching the instructors (tfs pp. 172–173); Scholtes's retelling has a psychologist who first observed the effect, gave up the project, and understood it a year later. The conclusion is the same: "we are statistically punished for being nice and rewarded for being nasty" (tfs p. 173).
+  - Scholtes names the managers' version of superstition: after a bad day, having the student pilots kiss the fuselage would be followed by improvement too, because of variation (scholtes p. 28).
+- caution: Scholtes writes in Deming's quality-management tradition, from manufacturing and service cases and experience rather than controlled studies, and the book does not teach how to compute control limits. With small numbers every chart is noisy, so a short series may not tell the two kinds apart.
+- evidence:
+  - "Most variation in our organizations is common cause variation built right into the system." [scholtes p. 27]
+  - "If the problem results from common cause variation—and most do— then getting rid of the problem will involve changing the system, process, or method of work." [scholtes p. 28]
+  - "Such tampering will only increase variation." [scholtes p. 314]
+  - "we are statistically punished for being nice and rewarded for being nasty" [tfs p. 173]
 

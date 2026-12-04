@@ -122,6 +122,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company default alive 1 | Graham, "Default Alive or Default Dead?" (2015) and "The Fatal Pinch" (2014); a16z, "Charts of the Week" (18 September 2026, SVB and SimpleClosure data) |
 | company running a raise 1 | Graham, "How to Raise Money" (2013); Wilson Sonsini, The Entrepreneurs Report, Q1 2026 |
 | company date, scope or people 1 | Martin, Clean Agile, ch. 1 (pdf pp. 37–61); Brooks, The Mythical Man-Month, ch. 2 (pp. 14–26) |
+| company signal or noise 1 | Scholtes, The Leader's Handbook (pp. 26–29, 38, 164, 308, 314); Kahneman, Thinking, Fast and Slow (pdf pp. 172–173) |
 | company interviewing 1 | McDowell, Cracking the Coding Interview, 6th ed.; Lex Fridman Podcast #471 transcript (Sundar Pichai, 5 June 2025) |
 | coding comments 1 | Clean Code ch. 4; Refactoring "Comments" smell; Knuth, "Literate Programming" (1984); SICP preface |
 | coding naming 1 | Clean Code ch. 2 "Meaningful Names"; Pike, "Notes on Programming in C" (1989) |
