@@ -1292,3 +1292,14 @@ _Date: 2026-12-04_
 - Recall before reading: 15 of 16 claims found; "Costs do not exist to be calculated. Costs exist to be reduced." was not found in this book and is not carded.
 
 Confidence: high for quotes; the Phoenix Project is a novel, so its claims are presented as the mentor character's.
+
+## [R-048] Finding: infrastructure for a small team
+
+_Date: 2026-12-04_
+
+- Four cards: tia.remote-state, tia.refactor-without-destroy, dd.small-images, ha.health-checks. All quotes on their cited pages; the brain has 348 cards.
+- Carded: state committed to version control exposes secrets and does not prevent races, and a backend must lock, encrypt and keep history (Winkler pp. 129–131); moving resources into a module planned "9 to add, 0 to change, 7 to destroy", where the real risk is data loss (p. 252); build tools left in images make them slow and widen the attack surface, fixed by multi-stage builds (Poulton); users reach a failed server for up to interval × fall (10 s × 2 = 20 s), and servers should "fail fast and recover slow" (Ramirez).
+- The local Terraform: Up & Running (1st ed., 2017) extracts as font-shifted text and was not used; its recall claims were checked only where Winkler covers the same ground.
+- Recall before reading: of 8 claims checked, 6 found and 2 partly; 7 unchecked (Brikman-specific or not read).
+
+Confidence: high for quotes; tool versions move fast (Terraform's moved blocks postdate parts of Winkler), noted in the cards as inference.

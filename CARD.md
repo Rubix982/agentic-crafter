@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 54 · System-design brain, infrastructure for a small team (R-048) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (344 cards) has no cards from
+   infrastructure books: nothing on infrastructure-as-code state, container
+   images, or load-balancer health checks and timeouts.
+2. **WHAT WE ARE DOING.** Write four to six cards from Terraform in Action
+   (Winkler, 2021), Docker Deep Dive (Poulton, 2020) and Load Balancing with
+   HAProxy (Ramirez, 2016), page-cited, quotes checked by audit.py. Recall
+   frozen first (experiments/infra-recall/memory.md, ceb2c894…; its Terraform
+   claims were written about Brikman's book, whose local copy is unreadable,
+   so they are checked against Winkler instead where the topic overlaps).
+3. **WHY.** A solo founder deploying an AI-built product meets these
+   defaults first (local state files, fat images with secrets in layers, load
+   balancers with no timeouts); it is not known which specific warnings
+   Claude omits unprompted.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, BOOKS,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, cards centre on specific
+   mechanisms; if lower, on the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain designs systems it cannot
+   help deploy or keep running at the infrastructure level.
+
+   **Result.** Recall could be checked for only 8 of 15 claims (6 found,
+   2 partly), because the Brikman copy is unreadable; the cards centre on the
+   books' mechanisms and numbers. Four cards, all on page; 348 cards.
+
 ### Card 53 · System-design brain, flow and delivery (R-047) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (339 cards) has delivery

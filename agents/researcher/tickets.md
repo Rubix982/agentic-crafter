@@ -1305,3 +1305,32 @@ SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-047]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-048 · System-design brain: infrastructure for a small team
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 54). Read Terraform in Action (state, backends,
+secrets in state, refactoring without destroying), Docker Deep Dive (image
+layers, multi-stage builds) and Load Balancing with HAProxy (health checks,
+timeouts). The local Terraform: Up & Running (1st ed., 2017) extracts as
+font-shifted text and cannot be quote-checked, so it is not used. Write
+system-design-brain/cards/infra.md; register the books; run audit.py; update
+SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (4 cards); lookup.py BOOKS (tia, dd, ha); verified.tsv (348); SKILL.md; skill reinstalled
+- experiments/infra-recall/memory.md (frozen): 6 of 8 checked found, 2 partly, 7 unchecked
+- agents/shared/findings.md → [R-048]
+
+**Closed:** 2026-12-04

@@ -37,7 +37,10 @@ BOOKS = {
     "sqlc": ("Databases/SQL Cookbook: Query Solutions and Techniques for Database Developers 2E.pdf", 23),  # 2nd ed. (2020), R-046
     "tps": ("Software Project Management/Toyota Production System Beyond Large-Scale Production.pdf", 0),  # no printed page numbers; cited by PDF page (R-047)
     "phoenix": ("Software Project Management/The Phoenix Project - A Novel about IT, DevOps, and Helping Your Business Win.pdf", 1),
-    "aad": ("Software Project Management/The Art Of Agile Development - James Shore.pdf", 28),  # 1st ed. (2007)  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
+    "aad": ("Software Project Management/The Art Of Agile Development - James Shore.pdf", 28),  # 1st ed. (2007)
+    "tia": ("DevOps/Terraform In Action.pdf", 28),  # Winkler 2021 (R-048)
+    "dd": ("DevOps/Docker Deep Dive Zero To Docker In A Single Book May 2020nbsped.pdf", 0),  # no printed page numbers
+    "ha": ("DevOps/Load Balancing With Haproxy By Nick Ramirez (z Lib.org).pdf", 0),  # no printed page numbers  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
 }
 
 

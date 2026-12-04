@@ -104,3 +104,4 @@
 - [R-045] System-design brain, web-app security checklist: 6 websec.* cards from the OWASP Cheat Sheets, Moltbook and CVE-2025-48757 as stories; 333 cards; recall 20/21 — findings [R-045]
 - [R-046] System-design brain, database depth: 6 cards from High Performance MySQL and SQL Cookbook (measure first, index order, random keys, blocking ALTERs, deep OFFSET, NOT IN with NULLs); 339 cards; recall 11/12 checked — findings [R-046]
 - [R-047] System-design brain, flow and delivery: 5 cards from Toyota Production System, The Phoenix Project, The Art of Agile Development; 344 cards; recall 15/16 — findings [R-047]
+- [R-048] System-design brain, infrastructure for a small team: 4 cards from Terraform in Action, Docker Deep Dive, Load Balancing with HAProxy; 348 cards — findings [R-048]

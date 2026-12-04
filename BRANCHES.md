@@ -13,7 +13,8 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | System design | networking and load balancing | proposed | Computer Networking (Kurose), HAProxy, NGINX |
 | System design | database depth: measure response time; index column order; random primary keys; blocking schema changes; deep OFFSET; NOT IN with NULLs (6 cards) | built (R-046) | High Performance MySQL 3rd ed., SQL Cookbook 2nd ed. |
 | System design | database depth, part 2: replication and backups in practice; isolation levels; normal forms | proposed | High Performance MySQL, Fundamentals of Database Systems |
-| System design | cloud infrastructure for a small team | proposed | DevOps folder (AWS VPC, ECS/Fargate, EKS, Secrets Manager, Ansible, ...) |
+| System design | infrastructure for a small team: remote state; refactor without destroy; small images; health checks (4 cards) | built (R-048) | Terraform in Action, Docker Deep Dive, Load Balancing with HAProxy |
+| System design | infrastructure, part 2: networking (VPC), container orchestration, CI/CD pipelines | proposed | DevOps folder (AWS VPC, Kubernetes Up & Running, GitHub Actions); Terraform: Up & Running is unreadable locally |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |
 | Coding styles | testing: test first; mocks or real; changing untested code; examples or properties (4 cards) | built (R-044) | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper, Fowler's Mocks Aren't Stubs (free) |
 | Coding styles | legacy code and safe change; debugging | proposed | Working Effectively with Legacy Code, Debugging with GDB |
