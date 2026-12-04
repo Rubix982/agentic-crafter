@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 117 · System-design brain, JSON Web Tokens: what a verifier must check (RFC 8725) (R-109) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (405 cards) mentions unsigned JWTs once
+   (websec.issuing-api-keys, from OWASP API2) but has no card on verifying
+   JWTs properly.
+2. **WHAT WE ARE DOING.** Write one card from RFC 8725, "JSON Web Token Best
+   Current Practices" (IETF, BCP 225), fetched after this card, quotes
+   checked by audit.py. Recall frozen first (experiments/security-recall/
+   memory-12.md).
+3. **WHY.** Generated auth code decodes tokens without pinning algorithms or
+   checking audience; it is not known which of the RFC's rules Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the verifier's checklist; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** Tokens accepted with "alg: none" or
+   minted for another service stay possible in designs made with the brain.
+
+   **Result.** Recall 6 of 6, plus header-driven key lookup risks that recall
+   did not list. One card; 406 in the brain.
+
 ### Card 116 · System-design brain, third-party scripts on your pages (R-108) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (404 cards) points at third-party scripts

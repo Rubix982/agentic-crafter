@@ -2958,3 +2958,28 @@ commit and push, chained with &&.
 - agents/shared/findings.md → [R-108]
 
 **Closed:** 2026-12-04
+
+### R-109 · System-design brain: JSON Web Tokens, what a verifier must check (RFC 8725)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 117). Fetch RFC 8725 (plain text from
+rfc-editor.org) into agents/researcher/findings/web-sources/jwt/. Append one
+card (websec.jwt-verification) to system-design-brain/cards/websec.md; WEB
+entry; URL row; audit; SKILL.md body; BRANCHES.md; README; reinstall; commit
+and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.jwt-verification, appended); sources/jwt-rfc8725.txt (gitignored; section numbers made "## " headings); lookup.py WEB; source-urls.tsv; verified.tsv (406, "in the cited section"); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/security-recall/memory-12.md (frozen, hash in frozen.sha256): 6 of 6 supported; not recalled: kid injection and jku/x5u SSRF (3.10)
+- agents/shared/findings.md → [R-109]
+
+**Closed:** 2026-12-04

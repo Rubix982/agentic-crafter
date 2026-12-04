@@ -168,3 +168,4 @@
 - [R-106] System-design brain: error responses that leak internals (OWASP); 403 cards — findings [R-106]
 - [R-107] System-design brain: running containers with least privilege (OWASP Docker cheat sheet); 404 cards — findings [R-107]
 - [R-108] System-design brain: third-party scripts on your pages (OWASP); 405 cards — findings [R-108]
+- [R-109] System-design brain: JWT verification (IETF RFC 8725); 406 cards — findings [R-109]

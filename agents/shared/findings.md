@@ -1850,3 +1850,11 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 405 rows). Recall frozen first (experiments/security-recall/memory-11.md): 2 supported, 1 unchecked.
 - OWASP: vendor-server compromise is the single greatest risk (2018 Ticketmaster); three risks (loss of change control, arbitrary code with the user's privileges, data disclosure); defences: mirroring, Subresource Integrity, sandboxed cross-domain iframes with postMessage, a server-controlled data layer that keeps tags away from URL parameters and inputs.
 Confidence: high.
+
+## [R-109] Finding: JWT verification (RFC 8725)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 406 rows). Recall frozen first (experiments/security-recall/memory-12.md): 6 of 6 supported.
+- RFC 8725 (BCP 225): "none" and RS256→HS256 attacks (CVE-2015-9235); libraries must let callers fix allowed algorithms, one algorithm per key; weak HMAC keys and no human-memorable passwords; validate issuer and audience; explicit typing and mutually exclusive rules per JWT kind; kid can carry injection, jku/x5u can cause SSRF.
+Confidence: high.

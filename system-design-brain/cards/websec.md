@@ -16,6 +16,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc redirect-owasp: OWASP Unvalidated Redirects and Forwards Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-105).
 - doc errors-owasp: OWASP Error Handling Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-106).
 - doc thirdjs-owasp: OWASP Third Party JavaScript Management Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-108).
+- doc jwt-rfc8725: IETF RFC 8725, "JSON Web Token Best Current Practices" (BCP 225, February 2020), plain text with section numbers turned into "## " headings for the audit (added R-109).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -326,3 +327,20 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's own framing: three risks, losing control of changes to your client code, running arbitrary code on users' machines, and leaking sensitive information to third parties, with vendor compromise as the worst (thirdjs-owasp, "Major risks").
 - source: OWASP Third Party JavaScript Management Cheat Sheet, section "Major risks" (also "Security Defense Considerations") [doc thirdjs-owasp]
 - evidence: "The single greatest risk is a compromise of the third party JavaScript server, and the injection of malicious JavaScript into the original tag JavaScript."
+
+### websec.jwt-verification
+- phase: security
+- ask: Where the product accepts JSON Web Tokens (its own sessions, a sign-in provider's ID tokens, service-to-service calls), does the verifier fix the algorithm, check issuer and audience, reject tokens meant for something else, and use strong keys?
+- drives: The verification call and its allowed-algorithm list; one algorithm per key; HMAC key generation; iss, aud and typ checks; how kid and key URLs in headers are handled; which library is used.
+- branches:
+  - if the verifier lets the token's "alg" header choose the algorithm -> attackers have changed it to "none" so some libraries skipped the signature, or from RS256 to HS256 so the RSA public key was used as the HMAC secret (jwt-rfc8725, "2.1.").
+  - in every case -> the library must let you list the allowed algorithms and must use no others, the header must match the algorithm actually used, and each key must be used with exactly one algorithm (jwt-rfc8725, "3.1.").
+  - if tokens are signed with HMAC (HS256) -> the key needs real entropy; a human-memorable password as the key is open to offline brute force once an attacker holds one token (jwt-rfc8725, "2.2."; "3.5.").
+  - if one issuer serves several apps or services -> tokens must carry an audience, and each recipient must reject tokens whose audience is missing or not its own; also validate the issuer (jwt-rfc8725, "3.9."; "3.8.").
+  - if the product uses several kinds of JWT (access tokens, ID tokens, email-confirmation links) -> type them explicitly and give each kind validation rules the others cannot pass, so one cannot be substituted for another (jwt-rfc8725, "3.11."; "3.12.").
+  - if headers name a key ("kid") or a key URL ("jku", "x5u") -> treat them as untrusted input: kid can carry SQL or LDAP injection into key lookup, and following an arbitrary key URL is server-side request forgery; match URLs to an allow-list (jwt-rfc8725, "3.10.").
+  - if the token is a long-lived session -> [inferred] signature checks do not revoke it; see websec.session-lifetime for expiry and logout.
+- skip when: [inferred] The product uses only server-side session IDs and accepts no JWTs.
+- story: The RFC's own record of the attacks that led to it, including CVE-2015-9235, where an RS256 token re-labelled HS256 was checked using the RSA public key as the shared secret (jwt-rfc8725, "2.1.").
+- source: IETF RFC 8725, "JSON Web Token Best Current Practices", section "3.1." (also 2.1, 2.2, 3.5, 3.8–3.12) [doc jwt-rfc8725]
+- evidence: "Libraries MUST enable the caller to specify a supported set of algorithms and MUST NOT use any other algorithms when performing cryptographic operations."

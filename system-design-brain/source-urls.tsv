@@ -145,3 +145,4 @@ redirect-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redire
 errors-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
 docker-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
 thirdjs-owasp	https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html
+jwt-rfc8725	https://www.rfc-editor.org/rfc/rfc8725
