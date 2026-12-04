@@ -4602,3 +4602,31 @@ with &&.
 
 **Closed:** 2026-12-05
 
+### R-168 · Company brain: a weekly growth rate on the is-it-working card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 177). Freeze recall in
+experiments/company-recall/memory-41.md (frozen-41.sha256) before reading.
+Fetch paulgraham.com/growth.html with plain curl into its own folder under
+agents/researcher/findings/web-sources/company/batch9/, convert to
+pg-growth-2012.txt with python -I; register the TEXT key in company_audit.py
+and company-brain/lookup.py. Edit company.is-it-working in
+cards/money-and-people.md (school, choose-when line, evidence); audit;
+SKILL.md; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.is-it-working: Graham school, a choose-when line, a niche line, caution widened, one evidence quote; source noted in the file header); lookup.py and company_audit.py TEXT key pg-growth-2012; verified.tsv (171 quotes); SKILL.md "Sources covered"; BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-41.md (frozen, frozen-41.sha256): 6 of 8 fully supported, 2 partly
+- agents/shared/findings.md → [R-168]
+
+**Closed:** 2026-12-05
+

@@ -2446,3 +2446,14 @@ One card added to system-design-brain/cards/db.md (orm.related-loading), evidenc
 - All three ORMs document a way to make lazy loads fail loudly (FETCH_RAISE, strict_loading, raiseload), so the card's fourth branch turns the N+1 risk from something found in review into an error in development.
 Confidence: high for what the docs say as fetched on 2026-12-05; framework docs change with each release.
 
+## [R-168] Finding: a weekly growth rate on the is-it-working card
+
+_Date: 2026-12-05_
+
+company.is-it-working gains Graham's "Startup = Growth" (2012) as a school: growth rate as a ratio to the existing base, measured weekly at YC; 5–7% a week good, 10% exceptional, 1% not yet working; revenue, or active users before charging; trickery excluded. One evidence quote verified (company verified.tsv, 171 quotes). Recall frozen first (experiments/company-recall/memory-41.md): 6 of 8 fully supported, 2 partly.
+- Supported: the definition; the three phases; the weekly rates; revenue or active users; growth as a compass; the compounding table (1.7x, 12.6x, 142x a year).
+- Partly: the essay's examples were not checked against recall's "Google" and "deal with the devil" lines; "do things that don't scale" is not in this essay (it is the 2013 essay).
+- Not in recall: "a hundred new customers a month is not a rate" (a constant number means a falling rate); note 7's warning that fast spread with high churn grows until it runs out of potential users and then stops; note 6's limit to startups that can launch.
+- The card now links the weekly rate to decide.signal-or-noise, since one week's rate on a small base is noisy.
+Confidence: high for what the essay says.
+

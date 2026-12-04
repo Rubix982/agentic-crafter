@@ -15,6 +15,31 @@
 
 ## Closed cards
 
+### Card 177 · Company brain, a weekly growth rate on the is-it-working card (R-168) · 2026-12-05
+
+1. **WHERE WE ARE.** company.is-it-working measures cohorts and the
+   product-market fit survey but gives no yardstick for how fast a young
+   company's main number should grow; Graham's "Startup = Growth" (2012)
+   gives one, and only a passing "10% a week compounds" line exists
+   (company.do-things-that-dont-scale).
+2. **WHAT WE ARE DOING.** Fetch the essay with plain curl and add it as a
+   school on company.is-it-working, with one choose-when line and an
+   evidence quote checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-41.md).
+3. **WHY.** It is not known whether Claude states Graham's numbers and his
+   reasons (growth as the compass, choosing the metric) correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/money-and-people.md, lookup.py,
+   verified.tsv, SKILL.md); company_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the essay gives weekly rates, the card
+   gains them with Graham's caveats; if not, it says what the essay claims.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder can measure cohorts but has
+   no sense of whether 2% a week is good.
+
+   **Result.** Recall 6 of 8 fully supported, 2 partly; the essay gives the
+   weekly rates (5–7% good, 10% exceptional, 1% not yet working), so the
+   card gains them with Graham's own limits. Still 50 cards.
+
+
 ### Card 176 · System-design lookup prints a wrong fetch date (E-043) · 2026-12-05
 
 1. **WHERE WE ARE.** `lookup.py page KEY` prints "(saved 2026-11-27)" for

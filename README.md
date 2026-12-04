@@ -97,7 +97,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | company brutal facts 1 | Collins, Good to Great, ch. 4; TechCrunch, "The AI graveyard" (November 2026) |
 | company pay 1 | Pink, Drive; Kuvaas & Ding, Journal of Occupational and Organizational Psychology 98(3), 2025 (preprint) |
 | company one-on-ones 1 | Lopp, Managing Humans, ch. 6; Gallup (April 2025) |
-| company is it working 1 | The Lean Startup (measurement); Andreessen (2007); Vohra, First Round Review (Superhuman); RevenueCat (August 2026) |
+| company is it working 1 | The Lean Startup (measurement); Andreessen (2007); Vohra, First Round Review (Superhuman); RevenueCat (August 2026); Graham, "Startup = Growth" (2012) |
 | company foundations 1 | Zero to One, "Foundations"; IRS Form 15620 (Rev. April 2025); 26 U.S.C. § 83 |
 | company don't scale 1 | Graham, "Do Things that Don't Scale" (2013); The Lean Startup (concierge MVP); TechCrunch on forward-deployed engineers (2026) |
 | company SAFEs 1 | Y Combinator, post-money safe user guide |
