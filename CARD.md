@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 101 · System-design brain, turning text into index terms (IIR ch. 2) (R-094) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (393 cards) has in-product keyword search
+   (search.keyword-search-in-product) and search evaluation (ir.*), but not
+   the decisions between them: how text becomes terms (tokens, stop words,
+   case, stemming) and what each choice costs in precision or recall.
+2. **WHAT WE ARE DOING.** Write one card from Manning, Raghavan & Schütze,
+   Introduction to Information Retrieval, chapter 2 (user's library, key ir),
+   quotes checked by audit.py. Recall frozen first
+   (experiments/search-recall/memory-2.md).
+3. **WHY.** E-038 tested stemming on this project's own search; the book's
+   statements about when stemming helps are the general version; it is not
+   known which Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/ir.md or db.md,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the choices; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** Search advice stops at "use full-text
+   search" without the trade-offs inside it.
+
+   **Result.** Recall 4 of 5 supported, 1 partly; the card centres on the
+   choices and their recall-precision cost, and the book's verdict on
+   English stemming matches E-038's result. 394 in the brain.
+
 ### Card 100 · Company brain, one-on-ones with the first team (Managing Humans) (R-093) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain (21 cards) covers trust and conflict

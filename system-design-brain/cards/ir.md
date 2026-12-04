@@ -79,3 +79,19 @@ Sources:
 - skip when: [inferred] No offline evaluation is planned.
 - source: Thomas et al., "Large Language Models can Accurately Predict Searcher Preferences" (SIGIR 2024), section 7 "Concluding remarks", p. 9 (also abstract p. 1; pp. 2, 8) [doc ir-thomas-2024]
 - evidence: "we collect high-quality gold labels from searchers themselves and use these labels to evaluate and select prompts for an LLM"
+
+### ir.index-terms
+- phase: data
+- ask: Before building or tuning a keyword search, how will text become index terms: how is it split into tokens, are common words dropped, is case folded, are words stemmed; and what does each choice gain in recall and lose in precision for this product's queries?
+- drives: The tokeniser and per-language settings; the stop list (or none); case folding; stemming or lemmatisation, or neither; phrase search support; which query examples are used to judge the choices (see ir.which-metric).
+- branches:
+  - if the product's text includes Chinese, Japanese, Korean or Thai -> words are not separated by spaces, so text must be segmented into words first; German-style compounds may need splitting (ir p. 25).
+  - if you plan a stop list -> it shrinks the index, but phrase searches suffer ("flights to London", "To be or not to be"); systems have moved from lists of 200–300 terms to 7–12 to none, and "Web search engines generally do not use stop lists" because compression and term weighting make common words cheap and low-impact (ir p. 27).
+  - if you lowercase everything -> it matches "Automobile" at the start of a sentence and users who type "ferrari", but merges names that differ only by case, such as the Fed and fed (ir p. 30).
+  - if you add stemming -> it raises recall and lowers precision; for English it "tends not to improve" retrieval in aggregate, helping some queries a lot and hurting others as much; the Porter stemmer turns operate, operating, operational and operative all into "oper", which damages queries such as "operational research" or "operating system" (ir p. 34).
+  - if you consider lemmatisation instead -> it does not completely fix that, because particular word forms occur in particular phrases (ir p. 34).
+  - in every case -> judge the choices on a sample of your own users' queries, not by default; this project's own test (E-038) found no gain from light stemming on its card search. [inferred]
+- skip when: [inferred] Search over short structured fields (names, codes, IDs), where exact or prefix matching is enough.
+- story: The book's three stemmers on one sentence: Lovins, Porter and Paice cut "such an analysis can reveal features" into three different sets of fragments, from "analys can reve featur" to "analys can rev feat" (ir p. 34).
+- source: Manning, Raghavan & Schütze, "Introduction to Information Retrieval", p. 34 (ch. 2; also pp. 25, 27, 30)
+- evidence: "Stemming increases recall while harming precision."

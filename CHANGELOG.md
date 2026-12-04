@@ -152,3 +152,4 @@
 - [R-091] Company brain: paying and motivating the first people (Drive; Kuvaas & Ding 2025); 21 cards — findings [R-091]
 - [R-092] System-design brain: normalise or denormalise the schema (Elmasri & Navathe); 393 cards — findings [R-092]
 - [R-093] Company brain: one-on-ones with the first team (Managing Humans; Gallup 2025); 22 cards — findings [R-093]
+- [R-094] System-design brain: turning text into index terms (Introduction to Information Retrieval ch. 2); 394 cards — findings [R-094]

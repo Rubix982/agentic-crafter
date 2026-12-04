@@ -207,6 +207,7 @@ ir.which-metric	ir	p. 169	on page	2026-12-04
 ir.ab-test-ranking	ir	p. 170	on page	2026-12-04
 ir.clicks-are-relative	ir-joachims-2005	p. 1	on page	2026-12-04
 ir.model-relevance-labels	ir-thomas-2024	p. 9	on page	2026-12-04
+ir.index-terms	ir	p. 34	on page	2026-12-04
 llm.simplest-that-works	llm-anthropic-agents	section "When (and when not) to use agents"	in the cited section	2026-12-04
 llm.tool-permissions	llm-owasp-06	section "Prevention and Mitigation Strategies"	in the saved copy	2026-12-04
 llm.output-untrusted	llm-owasp-05	section "Description"	in the cited section	2026-12-04

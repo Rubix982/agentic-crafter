@@ -71,6 +71,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Scheduled jobs | double, missed, late, dropped runs (1 card, in infra.md) | built (R-074) | Kubernetes CronJob docs; GitHub Docs (free) |
 | Storing times | instants, future local times, floating dates (1 card, in db.md) | built (R-075) | W3C Group Note Draft 2026; Skeet 2019 (free) |
 | In-product search | LIKE, full text, trigram, dedicated engine (1 card, in db.md) | built (R-082) | PostgreSQL docs (free) |
+| Index terms | tokens, stop words, case, stemming (1 card, in ir.md) | built (R-094) | Introduction to Information Retrieval ch. 2 (library) |
 | Schema normalisation | normalise or denormalise (1 card, in db.md) | built (R-092) | Fundamentals of Database Systems 7E, ch. 14 (library) |
 | Tested backups | covered by bsrs.restore-from-loss and bsrs.disaster-readiness | covered (R-082 check) | no new card |
 | Sending webhooks | signing, retries, SSRF (1 card, in pay.md) | built (R-076) | Standard Webhooks spec; OWASP SSRF cheat sheet (free) |

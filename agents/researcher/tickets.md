@@ -2560,3 +2560,29 @@ push, chained with &&.
 - agents/shared/findings.md → [R-093]
 
 **Closed:** 2026-12-04
+
+### R-094 · System-design brain: turning text into index terms (IIR ch. 2)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 101). After freezing recall, read Introduction to
+Information Retrieval chapter 2 (key ir; check its page offset in lookup.py)
+on tokenisation, stop words, normalisation, case folding, stemming and
+lemmatisation. Append one card (ir.index-terms) to the file holding the ir.*
+cards; audit; SKILL.md body; BRANCHES.md; README; reinstall; commit and push,
+chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/ir.md (ir.index-terms, appended); verified.tsv (394); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/search-recall/memory-2.md (frozen, hash in frozen.sha256): 4 supported, 1 partly (IR4: morphologically rich languages not checked)
+- agents/shared/findings.md → [R-094]
+
+**Closed:** 2026-12-04

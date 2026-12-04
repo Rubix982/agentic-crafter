@@ -1716,3 +1716,12 @@ One card appended to company-brain/cards/team.md; 3 of 3 evidence quotes verifie
 - Lopp, ch. 6 (PDF pages): give the smallest voice a chance to be heard, same time each week (p. 38); always do it, at least 30 minutes, "you work for them" (p. 39); Update, Vent, Disaster, "A one-on-one is not a project meeting", the quiet answer is the worst (p. 40); handling status, rants and disasters (pp. 41–43).
 - Gallup (April 2025): manager engagement 30% to 27%; best organisations centre manager training and development.
 Confidence: high.
+
+## [R-094] Finding: turning text into index terms (IIR ch. 2)
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/ir.md; evidence quote found on the cited page (verified.tsv, 394 rows). Recall frozen first (experiments/search-recall/memory-2.md): 4 of 5 supported, 1 partly.
+- IIR ch. 2 (printed pages): word segmentation for East Asian languages (p. 25); stop lists shrinking from 200–300 terms to none, "Web search engines generally do not use stop lists", phrase queries hurt (p. 27); case folding trade-offs (p. 30); "Stemming increases recall while harming precision", no aggregate gain for English, Porter's "oper" conflation, lemmatisation not a full fix (p. 34).
+- Consistent with E-038: light stemming gave no top-20 gain on this project's card search.
+Confidence: high.
