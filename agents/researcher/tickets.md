@@ -2220,3 +2220,28 @@ reinstall; commit and push.
 - agents/shared/findings.md → [R-081]
 
 **Closed:** 2026-12-04
+
+### R-082 · System-design brain: keyword search inside the product
+
+**Status:** in-progress
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 88). Fetch PostgreSQL's current documentation
+pages textsearch-intro, textsearch-controls, textsearch-indexes,
+textsearch-tables and pgtrgm into
+agents/researcher/findings/web-sources/search/, one folder per page, parsed
+with `python3 -I`. Append one card (search.keyword-search-in-product) to
+system-design-brain/cards/db.md; copy sources; WEB entries; URL rows; audit;
+SKILL.md body (asserted description edit if any); BRANCHES.md (also: backups
+covered by bsrs.restore-from-loss and bsrs.disaster-readiness); README;
+reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

@@ -137,6 +137,11 @@ WEB = {
     "cookies-edpb-guidelines": ("cookies-edpb-guidelines.txt", None),  # EDPB Guidelines 2/2023 on technical scope of Art. 5(3) ePrivacy, v2.0 (7 Oct 2024)
     "cookies-uk-sch12": ("cookies-uk-sch12.txt", None),  # UK Data (Use and Access) Act 2025, Schedule 12 (PECR Schedule A1), in force 5 Feb 2026
     "websec-owasp-logging": ("websec-owasp-logging.txt", None),  # OWASP Logging Cheat Sheet (markdown) (R-080)
+    "search-pg-textsearch-intro": ("search-pg-textsearch-intro.txt", None),  # PostgreSQL docs, textsearch-intro (R-082)
+    "search-pg-textsearch-controls": ("search-pg-textsearch-controls.txt", None),  # PostgreSQL docs, textsearch-controls (R-082)
+    "search-pg-textsearch-indexes": ("search-pg-textsearch-indexes.txt", None),  # PostgreSQL docs, textsearch-indexes (R-082)
+    "search-pg-textsearch-tables": ("search-pg-textsearch-tables.txt", None),  # PostgreSQL docs, textsearch-tables (R-082)
+    "search-pg-pgtrgm": ("search-pg-pgtrgm.txt", None),  # PostgreSQL docs, pgtrgm (R-082)
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

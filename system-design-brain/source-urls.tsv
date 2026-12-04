@@ -113,3 +113,8 @@ cookies-edpb-taskforce	https://www.edpb.europa.eu/system/files/2023-01/edpb_2023
 cookies-edpb-guidelines	https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf
 cookies-uk-sch12	https://www.legislation.gov.uk/ukpga/2025/18/schedule/12
 websec-owasp-logging	https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+search-pg-textsearch-intro	https://www.postgresql.org/docs/current/textsearch-intro.html
+search-pg-textsearch-controls	https://www.postgresql.org/docs/current/textsearch-controls.html
+search-pg-textsearch-indexes	https://www.postgresql.org/docs/current/textsearch-indexes.html
+search-pg-textsearch-tables	https://www.postgresql.org/docs/current/textsearch-tables.html
+search-pg-pgtrgm	https://www.postgresql.org/docs/current/pgtrgm.html

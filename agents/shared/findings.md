@@ -1593,3 +1593,12 @@ One card appended to coding-styles-brain/cards/functional.md; 3 of 3 evidence qu
 - Gao, Bird & Barr (ICSE 2017): 400 sampled fixed public JavaScript bugs; Flow 0.30 and TypeScript 2.0 each detect 15%, a conservative figure; among undetected bugs, specification errors (186) were 55%.
 - Hickey (2017 talk, community transcript): situated programs, misconceptions as the costliest problems, "a proliferation of non-composable types" around information.
 Confidence: high for the paper's numbers; the Hickey quotes come from a third-party transcript.
+
+## [R-082] Finding: keyword search inside the product
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/db.md; evidence quote found in the saved copy (verified.tsv, 387 rows). Recall frozen first (experiments/search-recall/memory.md): 6 of 6 supported.
+- PostgreSQL docs: LIKE/regex lack linguistic support, ranking and index support; full text search normalises tokens into lexemes with dictionaries; GIN is the preferred text-search index, GiST is lossy; ranking reads every matching document's tsvector and can be I/O bound; generated tsvector column plus GIN index; pg_trgm similarity with a 0.3 default threshold, and trigram indexes also serve LIKE/ILIKE.
+- Tested backups checked: covered by bsrs.restore-from-loss and bsrs.disaster-readiness.
+Confidence: high.

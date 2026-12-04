@@ -11,7 +11,24 @@
 
 ---
 
-## Live card · none open
+## Live card · Card 88 · System-design brain, keyword search inside the product (R-082) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (386 cards) evaluates search (ir.*) and
+   designs indexes (ddia.index-design) but has no card on building the search
+   box itself: why LIKE fails, what full-text search adds, and typo tolerance.
+2. **WHAT WE ARE DOING.** Write one card from PostgreSQL's documentation on
+   full text search (introduction, ranking, index types) and the pg_trgm
+   module (fetched after this card), quotes checked by audit.py. Recall
+   frozen first (experiments/search-recall/memory.md).
+3. **WHY.** Generated code implements search as `LIKE '%term%'`; it is not
+   known which of the documented limits and options Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/db.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the choice between LIKE, full text, trigram and a dedicated engine; if
+   lower, it corrects the facts.
+6. **CONSEQUENCE OF NOT DOING IT.** Small products ship a search box that
+   misses word forms, cannot rank, and scans the whole table.
 
 ---
 

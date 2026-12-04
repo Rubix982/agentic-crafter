@@ -139,3 +139,4 @@
 - [R-079] System-design brain: cookie and tracker consent (EDPB taskforce and guidelines; UK 2026 analytics exception); 385 cards — findings [R-079]
 - [R-080] System-design brain: application logging (what to record, what never to log, log injection); 386 cards — findings [R-080]
 - [R-081] Coding-styles brain: static or dynamic types (Cardelli, Gao et al. 2017, Hickey); 21 cards — findings [R-081]
+- [R-082] System-design brain: keyword search inside the product (PostgreSQL full text, pg_trgm); tested backups marked covered; 387 cards — findings [R-082]

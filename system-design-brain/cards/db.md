@@ -8,6 +8,7 @@ Web sources, fetched 2026-12-04, cited as whole documents (added R-072):
 - doc migrate-sato: Danilo Sato, "Parallel Change", martinfowler.com bliki (13 May 2014).
 - doc migrate-stripe: Jacqueline Xu, "Online migrations at scale", Stripe engineering blog (2 February 2017).
 - doc time-w3c: W3C, "Working with Time and Timezones", Group Note Draft (20 November 2026); doc time-skeet: Jon Skeet, "Storing UTC is not a silver bullet" (27 March 2019) (added R-075).
+- doc search-pg-textsearch-intro, search-pg-textsearch-controls, search-pg-textsearch-indexes, search-pg-textsearch-tables, search-pg-pgtrgm: PostgreSQL documentation (current version), chapter 12 "Full Text Search" and appendix F "pg_trgm" (added R-082).
 
 Index design in general is in ddia.index-design; restoring after data loss in bsrs.restore-from-loss; API pagination tokens in the aip cards.
 
@@ -127,3 +128,20 @@ Index design in general is in ddia.index-design; restoring after data loss in bs
 - story: Skeet's example: a conference registered in 2019 to start at 9:00 in Amsterdam on 10 July 2022, stored as UTC using the rules then known; if the Netherlands later stops observing summer time, the stored instant points to the wrong local hour, though the organiser still means 9:00 (time-skeet).
 - source: Skeet, "Storing UTC is not a silver bullet" (2019), conclusion [doc time-skeet]
 - evidence: "Defaulting to “convert to UTC” is a default to discarding information"
+
+### search.keyword-search-in-product
+- phase: data
+- ask: When users type words into the product's search box, how are matches found and ordered: a pattern match over every row, the database's full-text search with an index, trigram similarity for typos, or a separate search engine; and which of these does the product actually need yet?
+- drives: The search query; a precomputed, indexed text-search column; the language configuration (stop words, stemming); ranking and its cost; typo tolerance; when to move to a dedicated search service; how relevance will be judged (see ir.which-metric).
+- branches:
+  - if search is LIKE or a regular expression -> it misses derived word forms (searching "satisfy" does not find "satisfies"), cannot rank results, and must scan every document because no index helps (search-pg-textsearch-intro).
+  - if you move to full-text search -> documents are parsed into tokens and normalised into lexemes (lower case, suffixes removed), with dictionaries for stop words, synonyms and stemming, so variants match without listing them (search-pg-textsearch-intro).
+  - if searches must be fast -> store the text-search vector in a generated column and put a GIN index on it, the preferred index type for text search; GiST indexes are smaller but lossy and need row rechecks (search-pg-textsearch-tables; search-pg-textsearch-indexes).
+  - if results must be ordered by relevance -> ranking functions read the vector of every matching document, which can be I/O bound and slow when there are many matches; limit or pre-filter before ranking (search-pg-textsearch-controls).
+  - if users misspell names or products -> trigram similarity counts shared three-character sequences and matches near-misses above a threshold (0.3 by default); trigram indexes also speed up LIKE and ILIKE queries (search-pg-pgtrgm).
+  - if you need faceting, per-field boosting, many languages or search across services -> [inferred] that is the point to consider a dedicated search engine, with the cost of keeping a second copy of the data in sync.
+  - if users ask questions rather than type keywords -> see the retrieval and embedding cards (awsai.chunk-and-embed); keyword search often still serves names, codes and exact phrases. [inferred]
+- skip when: [inferred] Lists short enough to filter on the client, or lookups by exact identifier.
+- story: PostgreSQL's own documentation opens its full-text chapter by listing why the ordinary text operators fail a real search box: no linguistic support "even for English", no ranking, and no index support (search-pg-textsearch-intro).
+- source: PostgreSQL documentation, "Full Text Search: Introduction" [doc search-pg-textsearch-intro]
+- evidence: "They tend to be slow because there is no index support, so they must process all documents for every search."
