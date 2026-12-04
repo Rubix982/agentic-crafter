@@ -167,3 +167,4 @@
 - [R-105] System-design brain: open redirects (OWASP); 402 cards — findings [R-105]
 - [R-106] System-design brain: error responses that leak internals (OWASP); 403 cards — findings [R-106]
 - [R-107] System-design brain: running containers with least privilege (OWASP Docker cheat sheet); 404 cards — findings [R-107]
+- [R-108] System-design brain: third-party scripts on your pages (OWASP); 405 cards — findings [R-108]

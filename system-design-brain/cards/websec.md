@@ -15,6 +15,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc massassign-owasp: OWASP Mass Assignment Cheat Sheet; doc massassign-owasp-api3: OWASP API Security Top 10 2023, "API3:2023 Broken Object Property Level Authorization"; both markdown, fetched 2026-12-04, cited by "## " section (added R-103).
 - doc redirect-owasp: OWASP Unvalidated Redirects and Forwards Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-105).
 - doc errors-owasp: OWASP Error Handling Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-106).
+- doc thirdjs-owasp: OWASP Third Party JavaScript Management Cheat Sheet (markdown, fetched 2026-12-04), cited by "## " section (added R-108).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -309,3 +310,19 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The sheet's examples of what leaks: a Struts2 exception that names the framework and the Tomcat version in a 500 page, and a PHP warning that reveals the server's installation path next to a failing query (errors-owasp, "Context").
 - source: OWASP Error Handling Cheat Sheet, section "Objective" (also "Context") [doc errors-owasp]
 - evidence: "a generic response is returned by the application but the error details are logged server side for investigation, and not returned to the user"
+
+### websec.third-party-scripts
+- phase: security
+- ask: For each script the product's pages load from another company (analytics, tag manager, chat widget, A/B testing, ads), what can it read and send, what happens if that company is compromised or changes the code, and which of them run on pages with sign-in or payment forms?
+- drives: An inventory of third-party scripts per page; self-hosted copies or Subresource Integrity hashes; sandboxed iframes for widgets; a data layer that limits what tags can read; CSP sources; keeping such scripts off login and payment pages.
+- branches:
+  - in every case -> the single greatest risk is a compromise of the vendor's server and malicious code injected into the script you load; OWASP points to the 2018 Ticketmaster incident (thirdjs-owasp, "Major risks").
+  - if a third-party script runs in your page -> it gets exactly the privileges the user has, like an XSS payload, and it is rarely reviewed before integration; testing done before production loses validity because the vendor's code can change at any time (thirdjs-owasp, "Major risks").
+  - if the vendor's file is stable -> pin it with a Subresource Integrity hash, or mirror a reviewed copy on your own servers, so only code you reviewed runs (thirdjs-owasp, "Major risks"; "Security Defense Considerations").
+  - if a widget can live outside your DOM -> put it in an iframe from a different domain, which works as a jail without direct access to your page or cookies, and talk to it with postMessage (thirdjs-owasp, "Security Defense Considerations").
+  - if marketing tags need data -> expose only a server-controlled data layer, and do not let tags read URL parameters or form fields directly (thirdjs-owasp, "Security Defense Considerations").
+  - if the page collects passwords or card details -> [inferred] load as few third-party scripts there as possible; this is the condition behind the PCI eligibility check in pay.card-data-scope, and CSP in websec.content-security-policy limits what can load.
+- skip when: [inferred] Pages that load no script from any other origin.
+- story: The sheet's own framing: three risks, losing control of changes to your client code, running arbitrary code on users' machines, and leaking sensitive information to third parties, with vendor compromise as the worst (thirdjs-owasp, "Major risks").
+- source: OWASP Third Party JavaScript Management Cheat Sheet, section "Major risks" (also "Security Defense Considerations") [doc thirdjs-owasp]
+- evidence: "The single greatest risk is a compromise of the third party JavaScript server, and the injection of malicious JavaScript into the original tag JavaScript."

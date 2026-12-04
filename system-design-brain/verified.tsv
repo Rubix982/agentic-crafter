@@ -405,3 +405,4 @@ websec.which-fields-a-request-may-set	massassign-owasp	section "Introduction"	in
 websec.session-lifetime	owasp-cs-session	section "Session Expiration"	in the cited section	2026-12-04
 websec.open-redirects	redirect-owasp	section "Preventing Unvalidated Redirects and Forwards"	in the cited section	2026-12-04
 websec.error-responses	errors-owasp	section "Objective"	in the cited section	2026-12-04
+websec.third-party-scripts	thirdjs-owasp	section "Major risks"	in the cited section	2026-12-04

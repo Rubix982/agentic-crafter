@@ -58,6 +58,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Session lifetime | timeouts, ID renewal, logout, reauthentication (1 card, in websec.md) | built (R-104) | OWASP Session Management cheat sheet (already saved) |
 | Open redirects | where ?next= may send users (1 card, in websec.md) | built (R-105) | OWASP cheat sheet (free) |
 | Error responses | no internals in errors; global handler (1 card, in websec.md) | built (R-106) | OWASP cheat sheet (free) |
+| Third-party scripts | vendor compromise, SRI, iframes, data layer (1 card, in websec.md) | built (R-108) | OWASP cheat sheet (free) |
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |

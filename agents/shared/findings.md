@@ -1842,3 +1842,11 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/infra.md; evidence quote found in the cited section (verified.tsv, 404 rows). Recall frozen first (experiments/infra-recall/memory-5.md): 6 of 6 supported.
 - OWASP Docker rules: patch host and Docker; never expose the daemon socket (read-only mount does not help) or TCP daemon; unprivileged user; drop all capabilities, never --privileged; no-new-privileges; Docker's iptables rules bypass UFW, so bind published ports to localhost where needed; LSMs; resource limits; read-only filesystems; scanning in CI; rootless mode.
 Confidence: high.
+
+## [R-108] Finding: third-party scripts on your pages
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 405 rows). Recall frozen first (experiments/security-recall/memory-11.md): 2 supported, 1 unchecked.
+- OWASP: vendor-server compromise is the single greatest risk (2018 Ticketmaster); three risks (loss of change control, arbitrary code with the user's privileges, data disclosure); defences: mirroring, Subresource Integrity, sandboxed cross-domain iframes with postMessage, a server-controlled data layer that keeps tags away from URL parameters and inputs.
+Confidence: high.

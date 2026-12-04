@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 116 · System-design brain, third-party scripts on your pages (R-108) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (404 cards) points at third-party scripts
+   from the PCI and CSP cards but has no card on managing them: analytics,
+   tag managers, chat widgets and A/B testing tools that run inside your
+   pages.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Third Party JavaScript
+   Management Cheat Sheet (fetched after this card), quotes checked by
+   audit.py. Recall frozen first (experiments/security-recall/memory-11.md).
+3. **WHY.** Products add a widget with one script tag and give its vendor
+   full access to the page; it is not known which of the sheet's defences
+   Claude states correctly.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB, sources,
+   verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the choices per script; if lower, it corrects the defences.
+6. **CONSEQUENCE OF NOT DOING IT.** The cards that warn about scripts on
+   payment pages have nothing to point to.
+
+   **Result.** Recall 2 of 3 supported, 1 unchecked; the card centres on the
+   choice per script (pin or mirror, sandbox, data layer, keep off sensitive
+   pages). 405 in the brain.
+
 ### Card 115 · System-design brain, running containers with least privilege (R-107) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (403 cards) has small images (dd.small-images)

@@ -155,6 +155,7 @@ WEB = {
     "redirect-owasp": ("redirect-owasp.txt", None),  # OWASP Unvalidated Redirects and Forwards Cheat Sheet (markdown) (R-105)
     "errors-owasp": ("errors-owasp.txt", None),  # OWASP Error Handling Cheat Sheet (markdown) (R-106)
     "docker-owasp": ("docker-owasp.txt", None),  # OWASP Docker Security Cheat Sheet (markdown) (R-107)
+    "thirdjs-owasp": ("thirdjs-owasp.txt", None),  # OWASP Third Party JavaScript Management Cheat Sheet (markdown) (R-108)
     "apikeys-github-format": ("apikeys-github-format.txt", None),  # GitHub blog, Behind GitHub's new authentication token formats (2021) (R-083)
     "apikeys-github-partner": ("apikeys-github-partner.txt", None),  # GitHub Docs, Secret scanning partner program
     "apikeys-owasp-api2": ("apikeys-owasp-api2.txt", None),  # OWASP API Security Top 10 2023, API2 Broken Authentication (markdown)
