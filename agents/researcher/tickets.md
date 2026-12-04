@@ -2670,3 +2670,32 @@ with &&.
 - agents/shared/findings.md → [R-097]
 
 **Closed:** 2026-12-04
+
+### R-098 · Coding-styles brain: code review (when to approve, how big, how fast)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 106). Fetch Google's eng-practices pages
+reviewer/standard.html, developer/small-cls.html, reviewer/speed.html and
+reviewer/looking-for.html into agents/researcher/findings/web-sources/coding/
+review/, parsed with `python3 -I`; combine into one text file with "## "
+sections; register text key review in coding-styles-brain/lookup.py and
+style_audit.py. Append one card (style.code-review) to
+coding-styles-brain/cards/testing.md; audit; SKILL.md (asserted description
+edit within 1,400); BRANCHES.md; README; reinstall; commit and push, chained
+with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.code-review appended; source added to the file's header); sources/google-code-review.txt (gitignored, "## " sections); lookup.py TEXT and URL; style_audit.py TEXT; verified.tsv (79 quotes, all "in the cited section"); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-review.md (frozen, frozen-review.sha256): 5 of 5 supported
+- agents/shared/findings.md → [R-098]
+
+**Closed:** 2026-12-04

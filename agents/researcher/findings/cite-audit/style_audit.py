@@ -25,6 +25,7 @@ TEXT.update({"knuth": ROOT / "agents/researcher/findings/web-sources/coding/knut
 TEXT.update({"pike": ROOT / "agents/researcher/findings/web-sources/coding/pike/page.txt"})
 TEXT.update({"go": ROOT / "agents/researcher/findings/web-sources/coding/go/page.txt", "armstrong": ROOT / "agents/researcher/findings/web-sources/coding/armstrong/thesis.txt"})
 TEXT.update({"cardelli": ROOT / "agents/researcher/findings/web-sources/coding/cardelli/ts.txt", "gao": ROOT / "agents/researcher/findings/web-sources/coding/gao/ts.txt", "hickeyep": ROOT / "agents/researcher/findings/web-sources/coding/hickeyep/ep.md"})
+TEXT.update({"review": ROOT / "agents/researcher/findings/web-sources/coding/review/review.txt"})
 LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl", "’": "'"}
 
 def norm(s):  # alphanumerics only; drop letter pairs the SICP PDF loses as ligatures (th, ft, tt, fi, fl, ff), per word

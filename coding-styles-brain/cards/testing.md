@@ -9,6 +9,9 @@ Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.
 
 Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
 
+
+Added R-098: review: Google Engineering Practices, code review guide ("The Standard of Code Review", "Small CLs", "Speed of Code Reviews", "What to look for in a code review"), https://google.github.io/eng-practices/review/, fetched 2026-12-04, cited by section.
+
 ### style.test-first
 - dial: test first ↔ test after
 - ask: Is each test written before the code it checks, as its specification, or after, to confirm what was built; and when a model writes the code, who writes the tests?
@@ -141,3 +144,29 @@ Architecture-level testing (outside-in slices, testing in isolation, misbehaving
   - "The class takes no direct steps to resolve its dependencies; it is completely passive." [cleancode p. 157]
   - "whatever an object needs to know about the larger environment it’s running in must be passed in" [goos p. 54]
   - "the singleton pattern is one of the mechanisms people use to make global variables" [welc p. 120]
+
+### style.code-review
+- dial: approve only when perfect ↔ approve when it improves code health
+- ask: When reviewing a change (a colleague's or a model's), what is the bar for approval, how large may the change be, how quickly does the review come back, and which lines are read?
+- schools:
+  - Google ("The Standard of Code Review"): favour approving a change once it "definitely improves the overall code health of the system", even if it is not perfect; "there is no such thing as 'perfect' code—there is only better code". A reviewer can still refuse a feature they do not want, and nothing justifies changes that definitely worsen code health except an emergency.
+  - Google ("The Standard of Code Review"): optional polish is marked "Nit:" so the author knows it can be ignored.
+  - Google ("Small CLs"): small changes are reviewed more quickly and more thoroughly, are less likely to introduce bugs, and waste less work if the direction is wrong; about 100 lines is usually reasonable and 1,000 usually too large, and a 200-line change spread across 50 files is usually too large too.
+  - Google ("Speed of Code Reviews"): one business day is the maximum time to respond to a review request; slow reviews slow the whole team, push people to submit worse code, and make them protest the process.
+  - Google ("What to look for in a code review"): design first, then functionality, complexity (including over-engineering), tests, naming, comments, style and documentation; look at every line of human-written code, though data files and generated code can sometimes be scanned.
+- tune:
+  - stricter -> read every line, ask for tests and simpler designs, but still approve once the change is a net improvement (review, "The Standard of Code Review").
+  - faster -> answer within a business day and split large changes; small changes make both possible (review, "Small CLs"; "Speed of Code Reviews").
+  - with AI-generated code -> [inferred] Google's licence to scan "generated code" was about machine-produced artefacts such as data files; code written by a model in place of a person should be read line by line like human code, and its changes kept small enough to read.
+- choose when:
+  - if a change is a clear improvement with minor issues -> approve with "Nit:" comments rather than block (review, "The Standard of Code Review").
+  - if a change is over a few hundred lines or touches many files -> ask for it to be split before reviewing in depth (review, "Small CLs").
+  - if reviews take days -> treat review latency as a team throughput problem, not individual diligence (review, "Speed of Code Reviews").
+  - if the design is wrong -> say so first; line comments on a wrong design are wasted (review, "What to look for in a code review").
+- niche:
+  - Google's guide says a reviewer who responds quickly gets fewer complaints about strictness than one who asks for the same changes slowly (review, "Speed of Code Reviews").
+  - Over-engineering, code more generic than needed now, is named explicitly under complexity (review, "What to look for in a code review").
+- evidence:
+  - "there is no such thing as “perfect” code—there is only better code" [review section "The Standard of Code Review"]
+  - "100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large" [review section "Small CLs"]
+  - "One business day is the maximum time it should take to respond to a code review request" [review section "Speed of Code Reviews"]

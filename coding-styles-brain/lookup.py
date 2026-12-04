@@ -6,7 +6,7 @@
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
   lookup.py page sicp SECTION       SICP section text (e.g. 2.4.3), if the local copy exists
   lookup.py page cleancode|refactoring|hughes|tarpit|goos|welc PAGE   the cited page, if the PDF exists
-  lookup.py page king|minsky|wlaschin|seemann|hickey|metz|fowler|carmack|tef|quickcheck|fowlermocks|knuth|pike|go|armstrong|cardelli|gao|hickeyep [WORDS]   a saved article
+  lookup.py page king|minsky|wlaschin|seemann|hickey|metz|fowler|carmack|tef|quickcheck|fowlermocks|knuth|pike|go|armstrong|cardelli|gao|hickeyep|review [WORDS]   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv.
 Books are read from ~/code/books (or SD_BOOKS_DIR); SICP from sources/sicp.txt next to this file."""
@@ -27,7 +27,8 @@ TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-ef
         "quickcheck": SRC / "quickcheck.txt", "fowlermocks": SRC / "fowler-mocks.txt",
         "knuth": SRC / "knuth-literate.txt", "pike": SRC / "pike-notes-c.txt",
         "go": SRC / "effective-go.txt", "armstrong": SRC / "armstrong-thesis.txt",
-        "cardelli": SRC / "cardelli-typesystems.txt", "gao": SRC / "gao-typestudy.txt", "hickeyep": SRC / "hickey-effective-programs.txt"}
+        "cardelli": SRC / "cardelli-typesystems.txt", "gao": SRC / "gao-typestudy.txt", "hickeyep": SRC / "hickey-effective-programs.txt",
+        "review": SRC / "google-code-review.txt"}
 URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "hughes": "https://www.cse.chalmers.se/~rjmh/Papers/whyfp.pdf", "tarpit": "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
        "king": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/", "minsky": "https://blog.janestreet.com/effective-ml-revisited/",
@@ -40,7 +41,8 @@ URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "pike": "http://doc.cat-v.org/bell_labs/pikestyle",
        "go": "https://go.dev/doc/effective_go", "armstrong": "https://erlang.org/download/armstrong_thesis_2003.pdf",
        "cardelli": "http://lucacardelli.name/papers/typesystems.pdf", "gao": "https://earlbarr.com/publications/typestudy.pdf",
-       "hickeyep": "https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/EffectivePrograms.md"}
+       "hickeyep": "https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/EffectivePrograms.md",
+       "review": "https://google.github.io/eng-practices/review/"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

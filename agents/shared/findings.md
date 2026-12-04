@@ -1753,3 +1753,14 @@ One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quote
 - GOOS: avoid global variables and singletons (p. 50); dependencies, notifications, adjustments (p. 52); context independence, what an object needs must be passed in (p. 54).
 - WELC: the singleton as Java's way to make globals; opacity (p. 120); resetForTesting and Introduce Static Setter (p. 122).
 Confidence: high.
+
+## [R-098] Finding: code review (Google Engineering Practices)
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quotes verified in the cited sections (coding verified.tsv, 79 quotes). Recall frozen first (experiments/coding-recall/memory-review.md): 5 of 5 supported.
+- Approve once a change definitely improves overall code health, even if not perfect; "Nit:" for optional polish; nothing justifies worsening code health except emergencies.
+- Small CLs: quicker, more thorough reviews, fewer bugs; ~100 lines reasonable, 1000 usually too large; 200 lines across 50 files too large.
+- Speed: one business day maximum to respond; slow reviews reduce team velocity and lead to protests about strictness.
+- What to look for: design first; complexity and over-engineering; every line of human-written code, while generated code and data files may be scanned (the card marks why this should not extend to model-written code).
+Confidence: high.

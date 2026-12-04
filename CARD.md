@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 106 · Coding-styles brain, code review: when to approve, how big, how fast (R-098) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (24 cards) has testing but no
+   card on reviewing changes, the main check on code written by models.
+2. **WHAT WE ARE DOING.** Write one card from Google's Engineering Practices
+   documentation ("The Standard of Code Review", "Small CLs", "Speed of Code
+   Reviews"), fetched after this card, quotes checked by style_audit.py.
+   Recall frozen first (experiments/coding-recall/memory-review.md).
+3. **WHY.** Reviews of generated code swing between rubber-stamping large
+   changes and blocking on style; it is not known which of Google's specific
+   rules Claude states correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, lookup.py,
+   style_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning; if lower, it corrects the rules.
+6. **CONSEQUENCE OF NOT DOING IT.** "Review this PR" requests get a list of
+   nits instead of the decision rule.
+
+   **Result.** Recall 5 of 5; the card centres on the decision rule
+   (approve a net improvement), size, speed, and reading every line of
+   model-written code. 25 cards in the coding-styles brain.
+
 ### Card 105 · Coding-styles brain, pass dependencies in or reach for them (R-097) · 2026-12-04
 
 1. **WHERE WE ARE.** The coding-styles brain (23 cards) has effects at the
