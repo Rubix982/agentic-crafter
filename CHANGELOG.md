@@ -110,3 +110,4 @@
 - [R-051] System-design brain, ML project hygiene: 3 cards from Géron's Hands-On Machine Learning (2nd ed.); 354 cards — findings [R-051]
 - [R-052] System-design brain, networking for app builders: 3 cards from Kurose & Ross 7th ed.; 357 cards — findings [R-052]
 - [R-053] Company brain, decide branch: state the problem first (Cracked It!), three-point estimates (The Clean Coder); 79/79 quotes; 17 cards — findings [R-053]
+- [R-054] System-design brain: two-factor authentication on privileged accounts (Practical Cloud Security); NGINX rate limiting not carded (no source depth); 358 cards — findings [R-054]

@@ -1473,3 +1473,30 @@ SKILL.md; reinstall.
 - agents/shared/findings.md → [R-053]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-054 · System-design brain: cloud account basics; rate limiting at the edge
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 60). Read Practical Cloud Security's sections on
+multi-factor authentication and shared responsibility, and the NGINX books'
+limit_req sections. Append cards to system-design-brain/cards/infra.md;
+register the books; audit; update SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/infra.md (pcs.mfa-for-privileged-access); lookup.py BOOKS (pcs); verified.tsv (358); SKILL.md; skill reinstalled
+- Not carded: rate limiting; both local NGINX books (Apress From Beginner to Pro; Corona 2015) only list the limit_req module. Logged as a proposed branch needing a source.
+- experiments/infra-recall/memory-3.md (frozen): PC1 (shared responsibility, topic found) and the MFA points found; PC2's "root account" wording not in the excerpt; NG1–NG4 not checkable from these books
+- agents/shared/findings.md → [R-054]
+
+**Closed:** 2026-12-04

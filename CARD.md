@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 60 · System-design brain, cloud account basics and rate limiting at the edge (R-054) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (357 cards) has secrets and
+   CI hardening but nothing on protecting the cloud account itself or on
+   rate limiting at the web server.
+2. **WHAT WE ARE DOING.** Write two or three cards from Practical Cloud
+   Security (Dotson, 2019; a 90-page local excerpt) and the NGINX books
+   (Apress From Beginner to Pro; Corona's Practical Guide, 2015), page-cited,
+   quotes checked by audit.py. Recall frozen first (infra-recall/memory-3.md).
+3. **WHY.** A compromised cloud account or an unthrottled endpoint ends a
+   small product faster than most design flaws; it is not known which of the
+   books' specific settings Claude omits.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/infra.md, BOOKS,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, the cards centre on concrete
+   settings and mechanisms; if lower, on the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain secures the application but
+   not the account and edge it runs behind.
+
+   **Result.** One card (privileged-account 2FA: SMS falling out of favour,
+   TOTP secrets to be forgotten or locked away, email accounts as recovery
+   keys). The NGINX books did not cover rate limiting, so no card; logged as
+   a branch needing a source. 358 cards.
+
 ### Card 59 · Company brain, structuring problems and three-point estimates (R-053) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain's decide.* branch has three cards

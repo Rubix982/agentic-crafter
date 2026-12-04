@@ -103,3 +103,18 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 - story: The page's own reasoning: pinning to a commit SHA means an attacker who backdoors the action's repository would also need a SHA-1 collision for a valid Git object ("Pin actions to a full-length commit SHA").
 - source: GitHub Docs, "Secure use reference" for GitHub Actions, section "Pin actions to a full-length commit SHA" (also "Principle of least privilege", script injection, "Self-hosted runners") [doc gh-secure-use]
 - evidence: "self-hosted runners should almost never be used for public repositories on GitHub"
+
+### pcs.mfa-for-privileged-access
+- phase: security
+- ask: Do the accounts that can change everything (the cloud account owner, administrators, the domain registrar, the email account that can reset all the others) require a second factor, and which kind?
+- drives: Second factors on every privileged and recovery account; which second factor (authenticator app or hardware key rather than text message); where the initial authenticator secrets are kept; single sign-on that enforces it centrally.
+- branches:
+  - if lost or stolen credentials would have high impact (privileged access, sensitive data, or an email account that can reset other passwords) -> two-factor authentication is a must; for most other access it should be the default (pcs p. 29).
+  - if the second factor is a text message -> it is falling out of favour because phone numbers can be stolen by SIM cloning or number porting, and messages intercepted; new setups should not use it, and existing ones should move off it (pcs p. 30).
+  - if you use time-based one-time passwords -> the initial secret (usually a QR code) lets any device generate valid codes; forget it or keep it somewhere physically safe after setup (pcs p. 30).
+  - if staff sign in through single sign-on -> the provider may already enforce two factors; check that it does (pcs p. 29).
+  - for your customers' logins -> see websec.passwords-and-sessions.
+- skip when: Never for privileged or recovery accounts.
+- story: Dotson's banking example: reading a balance may be low-impact, but transferring money is high-impact and should require two factors (pcs p. 29).
+- source: Dotson, "Practical Cloud Security", p. 29 (ch. 4, "Multi-Factor Authentication"; also p. 30)
+- evidence: "2FA should really be the default for most access"

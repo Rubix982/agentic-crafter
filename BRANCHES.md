@@ -19,6 +19,8 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | System design | infrastructure, part 2: liveness vs readiness; requests and limits; CI pinning and least privilege (3 cards) | built (R-050) | Kubernetes: Up and Running 2nd ed.; GitHub Docs, secure use of Actions (free) |
 | System design | networking for app builders: round trips; DNS caching; traffic intensity (3 cards) | built (R-052) | Kurose & Ross, Computer Networking 7th ed. |
 | System design | networking, part 2: VPC layout, TLS, CDNs | proposed | AWS VPC, NGINX books |
+| Security & trust | privileged-account 2FA (1 card) | built (R-054) | Practical Cloud Security (local 90-page excerpt) |
+| System design | rate limiting at the edge | proposed | needs a source: the two local NGINX books only name the module |
 | Coding styles | core, functional, simplicity (13 cards) | built | see coding-styles-brain/ |
 | Coding styles | testing: test first; mocks or real; changing untested code; examples or properties (4 cards) | built (R-044) | GOOS, Working Effectively with Legacy Code, Clean Code ch. 9; QuickCheck paper, Fowler's Mocks Aren't Stubs (free) |
 | Coding styles | legacy code and safe change; debugging | proposed | Working Effectively with Legacy Code, Debugging with GDB |

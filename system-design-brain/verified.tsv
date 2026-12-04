@@ -187,6 +187,7 @@ ha.health-checks	ha	p. 65	on page	2026-12-04
 kur.liveness-vs-readiness	kur	p. 55	on page	2026-12-04
 kur.requests-and-limits	kur	p. 59	on page	2026-12-04
 gha.pin-and-least-privilege	gh-secure-use	section "Pin actions to a full-length commit SHA"	in the saved copy	2026-12-04
+pcs.mfa-for-privileged-access	pcs	p. 29	on page	2026-12-04
 ir.test-collection	ir	p. 152	on page	2026-12-04
 ir.which-metric	ir	p. 169	on page	2026-12-04
 ir.ab-test-ranking	ir	p. 170	on page	2026-12-04

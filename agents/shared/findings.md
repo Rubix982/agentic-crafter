@@ -1342,3 +1342,10 @@ _Date: 2026-12-04_
 
 - Two decide.* cards for the company brain. decide.state-the-problem-first (Cracked It!): TOSCA (Trouble, Owner, Success criteria, Constraints, Actors) as the problem statement; hypothesis-driven solving is "addictively powerful" but exposed to confirmation bias, especially outside consulting firms. decide.three-point-estimate (The Clean Coder): "An estimate is not a number. An estimate is a distribution."; "Agreeing to try is agreeing to succeed."; PERT's (O + 4N + P) / 6 and (P − O) / 6; three tasks with nominal sum 10 days come out at about 14, possibly 17 or 20.
 - 79 of 79 company-brain quotes checked; 17 cards. No 2025–2026 evidence was found for the problem-statement card, and the card says so.
+
+## [R-054] Finding: two-factor authentication for privileged accounts; NGINX books too thin for rate limiting
+
+_Date: 2026-12-04_
+
+- One card, pcs.mfa-for-privileged-access (Dotson, Practical Cloud Security pp. 29–30): two factors are a must wherever stolen credentials have high impact, including email accounts that can reset other passwords; SMS codes are falling out of favour (SIM cloning, number porting); TOTP setup secrets should be forgotten or locked away. 358 cards.
+- The two local NGINX books only list the rate-limiting module, so no rate-limiting card was written; the branch is logged as needing a source.
