@@ -4048,3 +4048,29 @@ BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-148 · Company brain: bored people quit
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 156). Freeze recall in
+experiments/company-recall/memory-35.md (sha256 appended to frozen.sha256)
+before reading. Read Lopp, Managing Humans (key lopp, PDF pages), "Bored
+People Quit" (~pp. 154–160). Append company.bored-people-quit to
+company-brain/cards/team.md; audit; SKILL.md body; BRANCHES.md; README;
+reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.bored-people-quit appended); verified.tsv (148 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-35.md (frozen, frozen.sha256): 3 of 6 fully supported, 2 partly, 1 unsupported
+- agents/shared/findings.md → [R-148]
+
+**Closed:** 2026-12-05
+

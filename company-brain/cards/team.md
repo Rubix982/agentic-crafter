@@ -176,3 +176,25 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - evidence:
   - "Culture does not make a company." [hard p. 152]
   - "Shock is a great mechanism for behavioral change." [hard p. 153]
+
+### company.bored-people-quit
+- dial: react when someone resigns ↔ notice boredom early and keep interesting work in front of each person
+- ask: For each person on the team, do you know where they want to go and what you are doing to get them there; is there a piece of work on their plate that makes their eyes light up; and would you notice the small change in routine, or the passing remark, that says they have stopped being interested?
+- schools:
+  - Managing Humans (pdf p. 156): when a strong person announces they are quitting, the "diving save" sometimes works, but the damage is done: quitting says "I no longer believe in this company", while what they first thought was "I'm bored", and "Boredom is easier to fix than an absence of belief." There are other reasons people leave, but boredom is one you can assess and fix, and it arrives quietly, which makes it easy to ignore.
+  - Managing Humans (p. 157), three ways to detect boredom: any change in daily routine (more snark, unexpected vacations, later arrivals, earlier departures); asking "Are you bored?" directly; and listening when they tell you, which they will do quietly, without the word bored ("I really don't know what to do next"), halfway through a one-on-one. Ignored, "I'm bored" grows into "I told my boss, and he . . . did nothing".
+  - Managing Humans (pp. 158–160), a plan: always be able to answer where each person is going and what you are doing to get them there; keep an interesting problem in front of them; let them experiment, because exploration is as valuable as building ("My job isn't just building product; I also build people"); share unwanted work fairly and know how long each person has been "taking one for the team"; protect the time you promised for their experiment; remove noise and context switches; and tell them what you are thinking about their growth.
+- 2025–2026 evidence: none checked for this card; it rests on Lopp's account.
+- then vs now: [inferred] When AI tools take over routine work, the work left for a small team can become either more interesting or a stream of reviewing and fixing generated output; the second is a new source of the boredom Lopp describes.
+- choose when:
+  - if someone's routine changes -> ask, and keep asking until you get a straight answer (lopp p. 157).
+  - if someone has been on unwanted work for a long time without complaining -> rotate it; some people will not complain because they believe taking one for the team is the right thing (lopp p. 159).
+  - if an urgent task appears -> do not take it out of the time you promised someone for their own project (lopp p. 159).
+  - if you do not know where a person wants to go -> find out in your one-on-ones (company.one-on-ones).
+- niche:
+  - Lopp's advice to managers of engineers: don't stop coding, or you forget how engineers think and how they become bored (lopp p. 160).
+  - Progress on interesting work comes in "blocks of delicious, uninterrupted hours", not interrupt-driven minutes (lopp p. 160).
+- caution: Lopp writes from managing software engineers in larger companies; the signals are judgement calls, and a change in routine may have causes that are none of the manager's business.
+- evidence:
+  - "Boredom is easier to fix than an absence of belief." [lopp p. 156]
+  - "My job isn't just building product; I also build people." [lopp p. 158]

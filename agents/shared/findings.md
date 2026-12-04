@@ -2245,3 +2245,14 @@ One card appended to company-brain/cards/money-and-people.md; 2 of 2 evidence qu
 - The card carries a "books differ" field against company.pivot-or-persevere (Ries's pivots versus Collins's doom loop), and the pivot card now points back to it; neither side is resolved, per the protocol's rule to state disagreements and leave the choice to the user.
 Confidence: high for what the book says.
 
+## [R-148] Finding: bored people quit
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/team.md; 2 of 2 evidence quotes verified (company verified.tsv, 148 quotes). Recall frozen first (experiments/company-recall/memory-35.md): 3 of 6 fully supported, 2 partly, 1 unsupported.
+- Supported: boredom grows quietly from a seed to a resignation; signals in a change of routine; know where each person is going and what you are doing to get them there, with interesting problems and room to experiment.
+- Partly: BQ1 (Lopp lists other reasons people quit and says boredom is the one you can assess and fix; "the most common root cause" is not his claim); BQ6 (the diving save "sometimes works, but even if they stay, the damage has been done"; "they leave within months" is not in the text).
+- Unsupported: BQ5 (the "would I be surprised if they quit tomorrow?" check is not in the chapter; Lopp's technique is to ask "Are you bored?").
+- Not in recall: "Boredom is easier to fix than an absence of belief"; people who silently "take one for the team"; protecting promised experiment time; "My job isn't just building product; I also build people"; managers who stop coding forget how engineers become bored.
+Confidence: high for what the book says.
+

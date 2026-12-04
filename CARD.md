@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 156 · Company brain, bored people quit: noticing before the first people leave (R-148) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (44 cards) uses Managing Humans for
+   one-on-ones (pdf pp. 39–42) and covers pay and letting people go, but
+   nothing on why good early employees leave and how to notice it.
+2. **WHAT WE ARE DOING.** Write one card (company.bored-people-quit) from
+   Lopp's "Bored People Quit" chapter (pdf pp. ~154–160, user's library);
+   quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-35.md).
+3. **WHY.** In a small company losing one strong person is a large loss; it
+   is not known which of Lopp's signals and remedies Claude states
+   correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the warning signs; if lower, it corrects them.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain covers hiring and firing but
+   not keeping the people you want to keep.
+
+   **Result.** Recall 3 of 6 fully supported, 2 partly, 1 unsupported; the
+   card keeps to Lopp's three detection techniques and his plan. 45 cards
+   in the company brain.
+
 ### Card 155 · Company brain, the flywheel and the doom loop: build momentum or lurch between programs (R-147) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain (43 cards) has pivot-or-persevere
