@@ -4,7 +4,7 @@
   lookup.py index                   one line per card: id | dial | ask
   lookup.py search TEXT...          top 10 cards for a decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
-  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard|goal|koch|tfs|tis|gmm PAGE      the cited PDF page, if the book is on this machine
+  lookup.py page lean|sprint|zero|innov|chasm|pmba|hard|goal|koch|tfs|tis|gmm|five|ship PAGE      the cited PDF page, if the book is on this machine
   lookup.py page wiki-lovable|wiki-anysphere|lobster-w26|gtm-polsia|skeptic-polsia   a saved article
 
 Sources are not shipped. Without them, `page` prints the recorded checks from verified.tsv and the URL.
@@ -24,12 +24,15 @@ PDF = {"lean": (BOOKS_DIR / "Finance & Enterpreunership/The Lean Startup - Erick
        "koch": (BOOKS_DIR / "Finance & Enterpreunership/The 80⁄20 Principle: The Secret to Achieving More With Less.pdf", 0),
        "tfs": (BOOKS_DIR / "Entrepreunership/Thinking Fast & Slow - Daniel Kahneman-.pdf", 0),
        "tis": (BOOKS_DIR / "Entrepreunership/Thiking In Systems, A Primer - Donella H. Meadows.pdf", 0),
-       "gmm": (BOOKS_DIR / "Entrepreunership/The Great Mental Models, General Thinking Concepts - Farnam Street.pdf", 0)}
+       "gmm": (BOOKS_DIR / "Entrepreunership/The Great Mental Models, General Thinking Concepts - Farnam Street.pdf", 0),
+       "five": (BOOKS_DIR / "Software Project Management/The Five Dysfunctions of a Team.pdf", 12),
+       "ship": (BOOKS_DIR / "Software Project Management/Turn the Ship Around! - A True Story of Turning Followers into Leaders.pdf", 0)}
 TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster-w26", "gtm-polsia", "skeptic-polsia",
                                          "wiki-harvey", "cnbc-harvey", "harvey-2026-09", "businesscloud-lovable",
                                          "fin-facts", "cursor-pricing-2025", "tc-melius", "tc-fde-2026",
                                          "tc-ai-graveyard", "tc-base44", "wix-base44", "wiki-thinking-machines",
-                                         "metr-2025", "metr-2026", "dora-2025", "wiz-moltbook", "nvd-lovable")}
+                                         "metr-2025", "metr-2026", "dora-2025", "wiz-moltbook", "nvd-lovable",
+                                         "gallup-2025", "anthropic-agents")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -48,7 +51,9 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "metr-2026": "https://metr.org/blog/2026-02-24-uplift-update/",
        "dora-2025": "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
        "wiz-moltbook": "https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys",
-       "nvd-lovable": "https://nvd.nist.gov/vuln/detail/CVE-2025-48757"}
+       "nvd-lovable": "https://nvd.nist.gov/vuln/detail/CVE-2025-48757",
+       "gallup-2025": "https://www.gallup.com/workplace/659279/global-engagement-falls-second-time-2009.aspx",
+       "anthropic-agents": "https://www.anthropic.com/engineering/building-effective-agents"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

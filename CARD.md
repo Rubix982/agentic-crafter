@@ -17,6 +17,32 @@
 
 ## Closed cards
 
+### Card 55 · Company brain, leading the first team (R-049) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (13 cards) covers whom to hire first
+   but not how to lead the people once hired, or how to hand authority to
+   them (or to AI agents acting for the founder).
+2. **WHAT WE ARE DOING.** Write two or three company.* cards from The Five
+   Dysfunctions of a Team and Turn the Ship Around!, set against measured
+   2025–2026 evidence (Gallup's State of the Global Workplace 2025 if it can
+   be fetched), quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-6.md, 7386456a…).
+3. **WHY.** It is not known whether these books' less-known mechanisms
+   (vulnerability-based trust, "I intend to") hold up against current
+   measured data on managers and teams.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, SKILL.md, lookup.py,
+   verified.tsv); company_audit.py; BRANCHES.md.
+5. **CONCLUSION IF WE DO IT.** If the evidence fits, the cards say so; if it
+   cuts against the books, the cards say where.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder who grows past one person has
+   no card on the next decision after hiring.
+
+   **Result.** The evidence fits and shifts the emphasis: Gallup 2025 finds
+   the engagement drop concentrated in managers, the people Lencioni's model
+   relies on. Marquet's "I intend to" is read onto AI-agent checkpoints
+   (inferred). One recalled statistic (70% of variance) was not found and
+   not used. Two cards, 74/74 quotes.
+
 ### Card 54 · System-design brain, infrastructure for a small team (R-048) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (344 cards) has no cards from

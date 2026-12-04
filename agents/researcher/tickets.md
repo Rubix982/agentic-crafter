@@ -1334,3 +1334,32 @@ SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-048]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-049 · Company brain: leading the first team
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 55). Read The Five Dysfunctions of a Team (the
+model section) and Turn the Ship Around! (leader-leader, "I intend to",
+competence and clarity). Trillion Dollar Coach is a 6-page excerpt locally;
+use only if it holds a needed passage. Fetch Gallup's State of the Global
+Workplace 2025 (public pages). Write company-brain/cards/team.md; add
+sources to company_audit.py and lookup.py; verify quotes; update SKILL.md;
+reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.team-trust-and-conflict, company.give-control); sources in company_audit.py and lookup.py (five, ship, gallup-2025, anthropic-agents); verified.tsv (74); SKILL.md; skill reinstalled
+- experiments/company-recall/memory-6.md (frozen)
+- agents/shared/findings.md → [R-049]
+
+**Closed:** 2026-12-04

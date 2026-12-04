@@ -1303,3 +1303,14 @@ _Date: 2026-12-04_
 - Recall before reading: of 8 claims checked, 6 found and 2 partly; 7 unchecked (Brikman-specific or not read).
 
 Confidence: high for quotes; tool versions move fast (Terraform's moved blocks postdate parts of Winkler), noted in the cards as inference.
+
+## [R-049] Finding: leading the first team, for the company brain
+
+_Date: 2026-12-04_
+
+- Two cards (company-brain/cards/team.md): company.team-trust-and-conflict (Lencioni: vulnerability-based trust; teams that fear conflict have boring meetings and back-channel politics; commitment is "clarity and buy-in", undermined by the wish for consensus and certainty) and company.give-control (Marquet: "I intend to …" shifted ownership of the plan; "control without competence is chaos").
+- Evidence: Gallup's 2025 report: engaged employees fell from 23% to 21% in 2024, concentrated in managers (30% to 27%) while individual contributors stayed at 18%. Anthropic's agent guidance has agents "pause for human feedback at checkpoints", which the card reads as Marquet's protocol for delegating to AI agents [inferred].
+- Recall before reading: of the claims checked, the Lencioni and Marquet points were found; Gallup's 21% and 30%→27% figures were right; the remembered "70% of team engagement variance is due to the manager" is not in the fetched pages and was not used. Trillion Dollar Coach is a 6-page excerpt locally and was not used.
+- 74 of 74 company-brain quotes checked; 15 cards.
+
+Confidence: high for quotes; the AI-agent reading is the card writer's.

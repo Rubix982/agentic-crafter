@@ -1,0 +1,56 @@
+# Company & product: leading the first team
+
+Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
+- Books, from the user's library: five: Patrick Lencioni, *The Five Dysfunctions of a Team* (2002), cited by printed page; ship: L. David Marquet, *Turn the Ship Around!* (2012), whose PDF has no printed page numbers, cited by PDF page.
+- Evidence, fetched 2026-12-04, cited as whole documents:
+  - gallup-2025: Gallup, "Global Engagement Falls for the Second Time Since 2009" (22 April 2025), from the State of the Global Workplace 2025 report, https://www.gallup.com/workplace/659279/global-engagement-falls-second-time-2009.aspx.
+  - anthropic-agents: Anthropic, "Building effective agents" (December 2024, since updated), https://www.anthropic.com/engineering/building-effective-agents.
+
+### company.team-trust-and-conflict
+- dial: keep the peace ↔ argue openly, then commit
+- ask: Once there are a few people, do they admit mistakes and argue about the hard questions in the room, and does everyone commit to the decision afterwards, including those who argued against it?
+- schools:
+  - The Five Dysfunctions of a Team (pp. 196–197): the trust a team needs is vulnerability-based: members admit weaknesses, skill gaps, mistakes and requests for help, confident these will not be used against them. Without it they hide mistakes, hesitate to ask for help, hold grudges and dread meetings.
+  - The Five Dysfunctions of a Team (p. 204): teams that fear conflict have boring meetings, let back-channel politics and personal attacks thrive, and ignore the controversial topics that matter most.
+  - The Five Dysfunctions of a Team (p. 207): commitment comes from clarity and buy-in, not consensus. People do not need to get their way to support a decision; they need to know they were heard. The two great enemies of commitment are the wish for consensus and the need for certainty.
+- 2025–2026 evidence:
+  - Gallup (April 2025, from its global survey): the share of engaged employees fell from 23% to 21% in 2024, and the fall was concentrated in managers, whose engagement dropped from 30% to 27% while individual contributors stayed at 18%; Gallup estimates the cost at $438 billion in lost productivity (gallup-2025). This changes where to look: the person expected to build trust and draw out conflict is the one disengaging fastest. [inferred]
+- then vs now: [inferred] Lencioni's model is about a leadership team in one room. A 2026 founding team is often two or three people plus AI tools, with the founder doing the managing on top of the building, which is the role Gallup finds most strained. The model still applies; the founder's own engagement is part of it.
+- choose when:
+  - if meetings are quiet and decisions get reopened later -> the conflict is happening outside the room; ask for disagreement explicitly before deciding (five p. 204).
+  - if a decision waits for everyone to agree, or for more certainty -> decide, say who disagreed and why, and commit as a team; buy-in does not require agreement (five p. 207).
+  - if no one admits mistakes -> the leader goes first, by admitting their own (five pp. 196–197). [inferred: "goes first" is the card writer's reading of the book's advice]
+  - if you are the only manager and also build most of the product -> watch your own engagement; the 2024 drop was largest among managers (gallup-2025).
+- niche:
+  - Trust as vulnerability, not as reliability: knowing a colleague does good work is not the trust Lencioni means (five p. 196).
+  - Consensus and certainty named as the two causes of weak commitment (five p. 207).
+- caution: Lencioni's book is a fable with a model attached; Gallup's figures are survey-based and global, not specific to startups.
+- evidence:
+  - "The vulnerabilities I’m referring to include weaknesses, skill deficiencies, interpersonal shortcomings, mistakes, and requests for help." [five p. 196]
+  - "commitment is a function of two things: clarity and buy-in" [five p. 207]
+  - "Manager engagement fell from 30% to 27%" [gallup-2025]
+
+### company.give-control
+- dial: give orders ↔ give control
+- ask: As people (and AI agents) take on work, who decides: do they ask permission and wait for orders, or state what they intend to do and act unless stopped; and do they have the competence and the clarity to be trusted with that?
+- schools:
+  - Turn the Ship Around! (pdf p. 93): on the submarine Santa Fe, officers stopped asking for orders and instead said "I intend to …", and the captain answered "Very well". Marquet calls it a minor trick of language that profoundly shifted ownership of the plan to the officers. One limit was kept: it applied only when the captain was awake.
+  - Turn the Ship Around! (pdf p. 131): giving control without first building competence failed: "control without competence is chaos". Control has to come with competence (technical knowledge) and clarity (shared purpose).
+- 2025–2026 evidence:
+  - Anthropic's guidance on building agents describes agents that work from the environment's feedback at each step and "pause for human feedback at checkpoints or when encountering blockers" (anthropic-agents). That is Marquet's protocol applied to software: the agent states what it intends, and the person approves or stops it. [inferred]
+  - The company brain's decide.circle-of-competence card records the failure Marquet warns of: a product built by AI tools for a founder who could not judge the access controls (Moltbook, 2026).
+- then vs now: [inferred] Marquet wrote about people. In 2026 the first "crew" a solo founder delegates to is often a set of AI agents, and the same two conditions decide whether delegation works: the delegate states its intent before acting, and someone with the competence to judge the intent reads it.
+- choose when:
+  - if people keep asking for permission -> have them state "I intend to …" and answer "very well" unless there is a reason not to (ship pdf p. 93).
+  - if you hand over a decision the person (or the tool) cannot yet judge -> build the competence first, or keep the decision; control without competence is chaos (ship pdf p. 131).
+  - if you delegate to an AI agent -> require it to state its plan at checkpoints, and review those checkpoints yourself where you have the competence, or get a reviewer where you do not (anthropic-agents; decide.circle-of-competence). [inferred]
+  - if you worry about losing track -> keep a narrow exception, as Marquet did ("only when I was awake"), rather than taking control back (ship pdf p. 93).
+- niche:
+  - The wording change itself was the mechanism; Marquet stopped giving orders (ship pdf p. 93).
+  - The captain was the one who found it hardest, and added the "only when awake" rule (ship pdf p. 93).
+  - Marquet's failed first attempt: control given before competence (ship pdf p. 131).
+- caution: one submarine's story, told by its captain; the application to AI agents is the card writer's.
+- evidence:
+  - "it profoundly shifted ownership of the plan to the officers" [ship p. 93]
+  - "Control without competence is chaos." [ship p. 131]
+  - "Agents can then pause for human feedback at checkpoints or when encountering blockers." [anthropic-agents]
