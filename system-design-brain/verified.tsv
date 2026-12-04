@@ -143,6 +143,11 @@ ddia.event-time	ddia	p. 469	on page	2026-12-04
 dora.ai-adoption-delivery	dora-2024	p. 40	on page	2026-12-04
 dora.internal-platform	dora-2024	p. 49	on page	2026-12-04
 dora.cloud-flexibility	dora-2024	p. 75	on page	2026-12-04
+tps.overproduction	tps	p. 82	on page	2026-12-04
+tps.stop-and-ask-why	tps	p. 31	on page	2026-12-04
+phoenix.unplanned-work	phoenix	p. 196	on page	2026-12-04
+phoenix.queue-at-busy-people	phoenix	p. 235	on page	2026-12-04
+aad.done-done	aad	p. 156	on page	2026-12-04
 genai.model-gateway	genai-platform	section "Step 3. Add Model Router and Gateway"	in the saved copy	2026-12-04
 genai.router	genai-platform	section "Router"	in the cited section	2026-12-04
 genai.pii-before-external-api	genai-platform	section "Leaking private information to external APIs"	in the cited section	2026-12-04

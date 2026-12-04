@@ -1277,3 +1277,31 @@ audit.py; update SKILL.md, BRANCHES.md, README; reinstall.
 - agents/shared/findings.md → [R-046]
 
 **Closed:** 2026-12-04
+
+---
+
+### R-047 · System-design brain: flow and delivery
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 53). Read Toyota Production System (overproduction,
+autonomation, five whys, kanban rules), The Phoenix Project (four types of
+work, the wait-time formula, the constraint, WIP) and The Art of Agile
+Development 1st ed. ("done done", slack). Write system-design-brain/cards/flow.md
+with page-cited cards; register the books in lookup.py; run audit.py; update
+SKILL.md, BRANCHES.md, README; reinstall.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/flow.md (5 cards); lookup.py BOOKS (tps, phoenix, aad); verified.tsv (344); SKILL.md; skill reinstalled
+- experiments/flow-recall/memory.md (frozen): 15/16
+- agents/shared/findings.md → [R-047]
+
+**Closed:** 2026-12-04

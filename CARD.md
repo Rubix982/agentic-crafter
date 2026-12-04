@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 53 · System-design brain, flow and delivery (R-047) · 2026-12-04
+
+1. **WHERE WE ARE.** The system-design brain (339 cards) has delivery
+   metrics, branch lifetime and test ownership from Accelerate and DORA, but
+   nothing on flow: overproduction, stopping to fix, unplanned work, queueing
+   at a busy person, or what "done" means.
+2. **WHAT WE ARE DOING.** Write four to six cards (ids tps.*, phoenix.*,
+   aad.*) from Toyota Production System, The Phoenix Project and The Art of
+   Agile Development (1st ed., 2007), page-cited, quotes checked by audit.py.
+   Recall frozen first (experiments/flow-recall/memory.md, 9571be79…).
+3. **WHY.** A solo founder with AI tools can produce work far faster than
+   they can integrate, test or sell it; it is not known which of these
+   books' flow rules Claude omits unprompted.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/flow.md, BOOKS, verified,
+   SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall ≥ 90%, cards centre on the books'
+   specific mechanisms and numbers; if lower, they card the basics.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain can design the system but not
+   warn when the way the work is run (too much in progress, no stopping on
+   defects) is the bottleneck.
+
+   **Result.** Recall 15/16 (one well-known Ohno line is not in this book),
+   so the first branch: cards centre on the books' mechanisms and numbers.
+   Five cards, all on page; 344 cards.
+
 ### Card 52 · System-design brain, database depth (R-046) · 2026-12-04
 
 1. **WHERE WE ARE.** The system-design brain (333 cards) covers index design,

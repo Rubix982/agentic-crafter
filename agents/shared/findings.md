@@ -1281,3 +1281,14 @@ _Date: 2026-12-04_
 - Recall before reading: of 12 claims checked, 11 found and 1 partly (gh-ost, named as an online schema change tool, postdates the 2012 edition); 4 claims about books not read this batch (Mere Mortals, Fundamentals) were left unchecked.
 
 Confidence: high for quotes and numbers; the PostgreSQL and UUID v7 notes are inference.
+
+## [R-047] Finding: flow and delivery for the system-design brain
+
+_Date: 2026-12-04_
+
+- Five cards: tps.overproduction, tps.stop-and-ask-why, phoenix.unplanned-work, phoenix.queue-at-busy-people, aad.done-done. All quotes on their cited pages; the brain has 344 cards.
+- Carded mechanisms and numbers: overproduction is "our worst enemy" because it hides other wastes, and Ohno's 100-piece line had 125 pieces of capacity lost to unnecessary work; the five whys traced a blown fuse to a missing strainer; unchecked technical debt makes unplanned work "the only work that gets done"; wait time = busy share / idle share, so 90% busy means nine times the wait of 50%, and seven busy hand-offs turned thirty seconds of typing into sixty-three hours; Shore's ten-point "done done" checklist (tested, coded, designed, integrated, builds, installs, migrates, reviewed, fixed, accepted).
+- The [inferred] lines apply these to AI-built products: generated code can outrun review and release (overproduction), a model's "done" is usually only "coded", and a solo founder is every step's queue.
+- Recall before reading: 15 of 16 claims found; "Costs do not exist to be calculated. Costs exist to be reduced." was not found in this book and is not carded.
+
+Confidence: high for quotes; the Phoenix Project is a novel, so its claims are presented as the mentor character's.

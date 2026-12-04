@@ -34,7 +34,10 @@ BOOKS = {
     "microservices": ("System Design/Advanced Microservices - A Hands-on Approach to Microservice Infrastructure & Tooling.pdf", [(1, 15), (13, 14), (90, 13), (158, 12)]),  # offset steps down: blank pages missing from the PDF (E-018 era, R-018)
     "ir": ("Information Retrieval/Introduction To Information Retrieval.pdf", 37),
     "hpm": ("Databases/High Performance MySQL: Optimization, Backups, and Replication.pdf", 30),  # 3rd ed. (2012), R-046
-    "sqlc": ("Databases/SQL Cookbook: Query Solutions and Techniques for Database Developers 2E.pdf", 23),  # 2nd ed. (2020), R-046  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
+    "sqlc": ("Databases/SQL Cookbook: Query Solutions and Techniques for Database Developers 2E.pdf", 23),  # 2nd ed. (2020), R-046
+    "tps": ("Software Project Management/Toyota Production System Beyond Large-Scale Production.pdf", 0),  # no printed page numbers; cited by PDF page (R-047)
+    "phoenix": ("Software Project Management/The Phoenix Project - A Novel about IT, DevOps, and Helping Your Business Win.pdf", 1),
+    "aad": ("Software Project Management/The Art Of Agile Development - James Shore.pdf", 28),  # 1st ed. (2007)  # Manning, Raghavan & Schütze, online edition 2009; ch. 8 only (R-030)
 }
 
 
