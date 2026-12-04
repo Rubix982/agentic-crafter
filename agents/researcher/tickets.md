@@ -1773,3 +1773,29 @@ reinstall; commit and push.
 - agents/shared/findings.md → [R-064]
 
 **Closed:** 2026-12-04
+
+### R-065 · System-design brain: card-payment scope (PCI DSS)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 71). Fetch Stripe's "Integration security guide"
+(docs.stripe.com/security/guide) and the PCI SSC blog post on SAQ A updates
+(January 2025) into agents/researcher/findings/web-sources/pci/, one folder
+per source, parsed with `python3 -I`. Write one card (pay.card-data-scope)
+appended to system-design-brain/cards/pay.md; copy sources; WEB entries; URL
+rows; audit; update SKILL.md, BRANCHES.md, README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.card-data-scope, appended); sources (gitignored; the docs page named in the ticket no longer carries the SAQ table, so Stripe's "A guide to PCI compliance" was added); lookup.py WEB; source-urls.tsv; verified.tsv (377); SKILL.md; BRANCHES.md; README; skill reinstalled
+- experiments/pci-recall/memory.md (frozen): 5 of 5 checkable claims supported; PC4 (raw card API must be enabled) not covered by the saved pages
+- agents/shared/findings.md → [R-065]
+
+**Closed:** 2026-12-04

@@ -67,6 +67,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | privacy 2 | GDPR (Regulation (EU) 2016/679) Articles 3, 12, 27, 28, 33, 34, 83, as adopted, via legislation.gov.uk |
 | aiact 1 | AI Act (Regulation (EU) 2024/1689) Articles 50, 99, 111, 113 as amended, via artificialintelligenceact.eu; European Commission AI Act page |
 | websec +1 | NIST SP 800-63B-4, "Password Verifiers" and related sections |
+| pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |
 | ir 5 | Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, ch. 8; Joachims et al. (2005) on clicks; Thomas et al. (2024) on model-written relevance labels |
 | gpu 12 | Mooncake (Kimi's serving system), DeepSeek's V3/R1 inference overview, Orca, vLLM, and two model providers' docs on rate limits, prompt caching and batch processing |

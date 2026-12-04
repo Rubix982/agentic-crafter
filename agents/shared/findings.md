@@ -1438,3 +1438,13 @@ One card appended to system-design-brain/cards/websec.md; evidence quote found i
 - Password-only sign-in: at least 15 characters; with another factor: at least 8; allow at least 64; no composition rules; no periodic changes; full-password blocklist check with a stated reason; no hints or security questions; password managers and autofill SHALL be allowed, paste SHOULD be.
 - The telephone network for one-time codes is restricted; verifiers must offer alternatives and should watch for SIM change and number porting.
 Confidence: high.
+
+## [R-065] Finding: card-payment scope (PCI DSS) by integration
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/pay.md; evidence quote found in the saved copy (verified.tsv, 377 rows). Recall frozen first (experiments/pci-recall/memory.md): 5 of 5 checkable claims supported; one (raw-card API access must be specially enabled) is not on the saved pages.
+- Stripe's table: Checkout or Elements (iframe from Stripe's domain), Connect platforms and official mobile components → SAQ A; Stripe.js v2 with your own form → SAQ A-EP; Terminal → SAQ C; manual dashboard entry → SAQ C-VT; Direct API → SAQ D. Payment pages need TLS 1.2 or later; every business attests yearly.
+- PCI SSC (30 January 2025): SAQ A drops 6.4.3, 11.6.1 and 12.3.1 from 31 March 2025 and adds an eligibility criterion that the site is not susceptible to script attacks; the underlying requirements stay.
+- Source note: docs.stripe.com/security/guide no longer carries the SAQ table; Stripe's "A guide to PCI compliance" does.
+Confidence: high.

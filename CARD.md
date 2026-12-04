@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 71 · System-design brain, card-payment scope (PCI DSS) for a small product (R-065) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (376 cards) has payment webhooks and
+   idempotency (pay.*) and "send sensitive data to a specialist"
+   (bsrs.hold-sensitive-data), but nothing on PCI DSS scope.
+2. **WHAT WE ARE DOING.** Write one card from Stripe's integration security
+   guide and the PCI Security Standards Council's 2025 notice on SAQ A
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/pci-recall/memory.md).
+3. **WHY.** How card details are collected decides whether a founder fills
+   in a short self-assessment or a long one; it is not known whether Claude
+   knows the 2025 change on payment-page scripts.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, WEB, sources,
+   verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the integration choice; if lower, it corrects the 2025 change.
+6. **CONSEQUENCE OF NOT DOING IT.** A design that touches raw card numbers
+   for convenience inherits the full standard without knowing it.
+
+   **Result.** Recall 5 of 5 checkable claims supported (one not covered by
+   the sources); the card centres on the integration choice: SAQ A for
+   provider-hosted fields, A-EP, C-VT and D for the rest. 377 in the brain.
+
 ### Card 70 · System-design brain, password rules and passkeys (NIST SP 800-63B-4) (R-064) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (375 cards) has password hashing and

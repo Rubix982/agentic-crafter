@@ -91,3 +91,6 @@ privacy-gdpr	https://www.legislation.gov.uk/eur/2016/679/contents/adopted
 aiact-text	https://artificialintelligenceact.eu/article/50/ (also /article/99/, /article/111/, /article/113/)
 aiact-ec	https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 websec-nist-63b	https://pages.nist.gov/800-63-4/sp800-63b.html
+pay-stripe-pci-guide	https://stripe.com/guides/pci-compliance
+pay-pcissc-saqa-2025	https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a
+pay-stripe-security-guide	https://docs.stripe.com/security/guide

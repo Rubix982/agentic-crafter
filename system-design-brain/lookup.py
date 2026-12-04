@@ -115,6 +115,9 @@ WEB = {
     "aiact-text": ("aiact-text.txt", None),  # AI Act Arts 50, 99, 111, 113 as amended, via artificialintelligenceact.eu (R-063)
     "aiact-ec": ("aiact-ec.txt", None),  # European Commission, AI Act policy page (timeline, AI Omnibus)
     "websec-nist-63b": ("websec-nist-63b.txt", None),  # NIST SP 800-63B-4, authentication and authenticator management (R-064)
+    "pay-stripe-pci-guide": ("pay-stripe-pci-guide.txt", None),  # Stripe, "A guide to PCI compliance" (R-065)
+    "pay-pcissc-saqa-2025": ("pay-pcissc-saqa-2025.txt", None),  # PCI SSC blog, SAQ A updates (30 Jan 2025)
+    "pay-stripe-security-guide": ("pay-stripe-security-guide.txt", None),  # Stripe docs, Integration security guide
     "google-senders": ("google-senders.txt", None),  # Google email sender guidelines
     "webdev-vitals": ("webdev-vitals.txt", None),  # web.dev Core Web Vitals (R-057)
     "w3c-wcag22-new": ("w3c-wcag22-new.txt", None),  # W3C WCAG 2.2

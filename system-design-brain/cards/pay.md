@@ -4,6 +4,9 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc stripe-webhooks: Stripe Docs, "Receive Stripe events in your webhook endpoint", https://docs.stripe.com/webhooks
 - doc stripe-idempotency: Stripe API reference, "Idempotent requests", https://docs.stripe.com/api/idempotent_requests
 - doc google-senders: Google Workspace Admin Help, "Email sender guidelines", https://support.google.com/a/answer/81126
+- doc pay-stripe-pci-guide: Stripe, "A guide to PCI compliance", https://stripe.com/guides/pci-compliance (added R-065)
+- doc pay-stripe-security-guide: Stripe Docs, "Integration security guide", https://docs.stripe.com/security/guide
+- doc pay-pcissc-saqa-2025: PCI Security Standards Council blog, "Important Updates Announced for Merchants Validating to Self-Assessment Questionnaire A" (30 January 2025)
 
 General idempotency and retries are in the ddia.* and aip.* cards; secrets in websec.secrets-out-of-code.
 
@@ -50,3 +53,20 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - story: Gmail's announced enforcement: from February 2024, senders above 5,000 messages a day that do not meet the requirements may see their delivery affected ("Requirements for sending 5,000 or more messages per day").
 - source: Google Workspace Admin Help, "Email sender guidelines", section "Requirements for sending 5,000 or more messages per day" [doc google-senders]
 - evidence: "Keep spam rates reported in Postmaster Tools below 0.3%."
+
+### pay.card-data-scope
+- phase: security
+- ask: Where do customers type their card numbers: into fields served by the payment provider (a hosted page, an embedded iframe, the provider's mobile components), or into a form or API call that passes through your own code; and which PCI self-assessment does that choice commit you to every year?
+- drives: The payment integration (hosted checkout, embedded provider fields, your own form, raw card numbers through the API); the yearly self-assessment questionnaire (SAQ) and its length; HTTPS on payment pages; control of scripts on any page that hosts the payment fields; whether staff ever key in cards by hand.
+- branches:
+  - if card fields come from the provider (Stripe Checkout or Elements in an iframe from its domain, or its official mobile components) -> card details never touch your servers and the simplest questionnaire, SAQ A, applies (pay-stripe-pci-guide).
+  - if your own page's form collects the card and a script passes it on (Stripe.js v2) -> SAQ A-EP, every year (pay-stripe-pci-guide).
+  - if your servers send card numbers to the provider's API -> you handle the data and must prove compliance yearly with SAQ D, the most demanding questionnaire; the provider's own advice is to move to its hosted fields or client-side tokenisation (pay-stripe-pci-guide).
+  - if staff type cards into the provider's dashboard -> that is for exceptional cases only and needs SAQ C-VT (pay-stripe-pci-guide).
+  - if you qualify for SAQ A on the web -> since 31 March 2025 the questionnaire drops the payment-page script requirements (6.4.3 and 11.6.1) but adds an eligibility condition: you confirm your site is not susceptible to attacks from scripts that could affect your e-commerce systems; the underlying requirements are not removed (pay-pcissc-saqa-2025).
+  - in every case -> serve payment pages over TLS 1.2 or later, and attest compliance every year; the provider's certification does not cover your side (pay-stripe-security-guide).
+  - if the page that embeds the payment fields loads third-party scripts (analytics, chat widgets, tag managers) -> [inferred] each one is a way to tamper with the page; keep the payment page's scripts few and reviewed, and use a Content Security Policy.
+- skip when: [inferred] Payments go entirely through a hosted page on the provider's domain, or a merchant-of-record service sells on your behalf; the yearly attestation still applies to the first.
+- story: The PCI Council's January 2025 change came "in response to stakeholder feedback regarding the complexity" of the new payment-page script requirements, and it changed only how SAQ A merchants report, not what PCI DSS requires (pay-pcissc-saqa-2025).
+- source: Stripe, "A guide to PCI compliance", integration table (Checkout or Elements: SAQ A; Direct API: SAQ D) [doc pay-stripe-pci-guide]
+- evidence: "your customers’ card information never touches your servers"
