@@ -13,6 +13,7 @@ PDF = {"cleancode": (BOOKS / "Software Engineering/Clean Code - Robert C Martin.
        "hughes": (FP / "hughes-whyfp.pdf", 0), "tarpit": (FP / "tarpit.pdf", 0),
        "goos": (BOOKS / "Growing Object Oriented Software Guided by Tests.pdf", 25),
        "welc": (BOOKS / "Software Engineering/Working Effectively With Legacy Code.pdf", 23)}
+PDF["pragprog"] = (BOOKS / "Software Engineering/The Pragmatic Programmer - Andrew Hunt.pdf", 25)
 TEXT = {k: FP / f for k, f in {"king": "king-parse-dont-validate.txt", "minsky": "minsky-effective-ml.txt",
                                "wlaschin": "wlaschin-against-rop.txt", "seemann": "seemann-impureim.txt"}.items()}
 SIMPLE = ROOT / "agents/researcher/findings/web-sources/simple"

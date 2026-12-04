@@ -32,6 +32,9 @@ style.concurrency	armstrong	whole article	in the article	2026-12-04
 style.inheritance-or-composition	refactoring	p. 287	on page	2026-12-04
 style.inheritance-or-composition	refactoring	p. 290	on page	2026-12-04
 style.inheritance-or-composition	go	whole article	in the article	2026-12-04
+style.fail-fast	pragprog	p. 121	on page	2026-12-04
+style.fail-fast	pragprog	p. 122	on page	2026-12-04
+style.fail-fast	armstrong	whole article	in the article	2026-12-04
 style.errors	wlaschin	whole article	in the article	2026-12-04
 style.errors	cleancode	p. 110	on page	2026-12-04
 style.parse-at-the-boundary	king	section "Parsing, not validating, in practice"	in the cited section	2026-12-04

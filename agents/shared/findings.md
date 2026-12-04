@@ -1668,3 +1668,13 @@ One card appended to system-design-brain/cards/privacy.md; evidence quote found 
 - UK Online Safety Act 2023: s.12(4)/(6) age verification or estimation "highly effective at correctly determining whether or not a particular user is a child" for primary priority content (s.12 in force 10 January 2024); Sch. 13 para 4 penalties up to the greater of £18 million and 10% of qualifying worldwide revenue.
 - Federal Register full text (bot check) and Ofcom (403) were not worked around.
 Confidence: high for the texts; enforcement timing in the UK depends on Ofcom codes not read here.
+
+## [R-090] Finding: fail fast or program defensively
+
+_Date: 2026-12-04_
+
+One card appended to coding-styles-brain/cards/core.md; 3 of 3 evidence quotes verified (coding verified.tsv, 73 quotes). Recall frozen first (experiments/coding-recall/memory-failfast.md): 5 of 5 supported.
+- The Pragmatic Programmer (printed pages, PDF offset 25): Crash Early, "A dead program normally does a lot less damage than a crippled one" (p. 121); every switch needs a default; tip 33 assertions, leave them on (pp. 122–123), not for user input; Design by Contract: contract failure is a bug, "lazy" code (p. 111); tip 34 exceptions for exceptional problems (p. 127).
+- Armstrong 2003: "Let it crash", "Do not program defensively", supervisors recover.
+- The two use "defensive" in opposite senses; both prescribe failing fast.
+Confidence: high.

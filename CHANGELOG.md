@@ -147,3 +147,4 @@
 - [R-087] Coding-styles brain: inheritance or composition (Refactoring, Effective Go); process lapse recorded; 22 cards — findings [R-087]
 - [R-088] Company brain: hearing the brutal facts (Good to Great, 2026 AI shutdowns); 20 cards — findings [R-088]
 - [R-089] System-design brain: children's data and age checks (COPPA 2025 amendments, UK Online Safety Act); 392 cards — findings [R-089]
+- [R-090] Coding-styles brain: fail fast or program defensively (The Pragmatic Programmer, Armstrong); 23 cards — findings [R-090]

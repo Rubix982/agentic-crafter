@@ -2450,3 +2450,31 @@ README; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-089]
 
 **Closed:** 2026-12-04
+
+### R-090 · Coding-styles brain: fail fast or program defensively
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 96). After freezing recall, read The Pragmatic
+Programmer sections "Design by Contract", "Dead Programs Tell No Lies",
+"Assertive Programming" and "When to Use Exceptions" (Software Engineering
+folder; add key pragprog with printed-page offset 25 to coding-styles-brain/
+lookup.py and style_audit.py) and Armstrong §4.3–4.4 (saved). Append one card
+(style.fail-fast) to coding-styles-brain/cards/core.md; audit; SKILL.md
+(asserted description edit within 1,400); BRANCHES.md; README; reinstall;
+commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/core.md (style.fail-fast appended; pragprog added to sources); pragprog key (offset 25) in coding-styles-brain/lookup.py and style_audit.py; verified.tsv (73 quotes); SKILL.md description (asserted, within 1,400); BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-failfast.md (frozen, frozen-failfast.sha256): 5 of 5 supported
+- agents/shared/findings.md → [R-090]
+
+**Closed:** 2026-12-04

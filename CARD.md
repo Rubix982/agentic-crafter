@@ -17,6 +17,30 @@
 
 ## Closed cards
 
+### Card 96 · Coding-styles brain, fail fast or program defensively (R-090) · 2026-12-04
+
+1. **WHERE WE ARE.** The coding-styles brain (22 cards) has how errors are
+   reported (style.errors) but not what code should do when it meets a state
+   that should be impossible: carry on safely, or stop at once.
+2. **WHAT WE ARE DOING.** Write one card from The Pragmatic Programmer (user's
+   library; "Dead Programs Tell No Lies", "Assertive Programming", "Design by
+   Contract") and Armstrong's thesis (already saved), quotes checked by
+   style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-failfast.md).
+3. **WHY.** Generated code wraps everything in try/except and default values,
+   which hides bugs; it is not known which of the books' rules Claude
+   attributes correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/core.md, lookup.py,
+   style_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   tuning; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** "Make this more robust" requests get
+   more defensive code, the opposite of what both sources advise.
+
+   **Result.** Recall 5 of 5; the card centres on tuning, and records that
+   the two sources use "defensive" in opposite senses while agreeing on
+   failing fast. 23 cards in the coding-styles brain.
+
 ### Card 95 · System-design brain, children's data and age checks (COPPA 2025, UK Online Safety Act) (R-089) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (391 cards) has privacy duties for adults

@@ -5,6 +5,7 @@ Sources (kept locally, not in this repository; quotes are checked by `agents/res
 - cleancode: Robert C. Martin, *Clean Code* (2008). Cited by printed page.
 - refactoring: Martin Fowler, *Refactoring: Improving the Design of Existing Code*, 1st ed. (1999). Cited by printed page.
 - go: Effective Go, section "Concurrency", https://go.dev/doc/effective_go; armstrong: Joe Armstrong, "Making reliable distributed systems in the presence of software errors" (PhD thesis, Royal Institute of Technology, Stockholm, 2003), https://erlang.org/download/armstrong_thesis_2003.pdf. Cited as whole documents (added R-078, for style.concurrency).
+- pragprog: Andrew Hunt & David Thomas, *The Pragmatic Programmer* (1999), from the user's library, cited by printed page (added R-090).
 
 Each card: the decision, what each school says, how to tune the code in each direction, when each choice fits, the less-known points ("niche": not among the 36 claims Claude recalled unprompted in experiments/coding-recall/memory.md), and one checked quote per school.
 
@@ -209,3 +210,30 @@ Each card: the decision, what each school says, how to tune the code in each dir
   - "Inheritance is a wonderful thing, but sometimes it isn't what you want." [refactoring p. 287]
   - "a subclass should always follow the interface of the superclass" [refactoring p. 290]
   - "Go does not provide the typical, type-driven notion of subclassing" [go]
+
+### style.fail-fast
+- dial: carry on safely ↔ fail fast
+- ask: When the code meets a state that should be impossible (a null that cannot be null, a switch value with no case, a broken invariant), does it substitute a default and continue, or stop at once and say so; and who recovers?
+- schools:
+  - The Pragmatic Programmer (pp. 120–121, "Dead Programs Tell No Lies"): tip 32, "Crash Early": when something supposed to be impossible happens, the program is no longer viable and anything it does next is suspect, so terminate as soon as possible; "A dead program normally does a lot less damage than a crippled one." Every switch needs a default clause so you learn when the impossible happened.
+  - The Pragmatic Programmer (pp. 122–123, "Assertive Programming"): tip 33, "If It Can't Happen, Use Assertions to Ensure That It Won't"; leave assertions turned on in production, because testing never finds all the bugs and production is a more dangerous world than the test bench; but do not use assertions in place of real error handling for things that can happen, such as bad user input.
+  - The Pragmatic Programmer (p. 111, "Design by Contract"): failure to meet a contract is a bug, which is why preconditions are not for validating user input; write "lazy" code: "be strict in what you will accept before you begin, and promise as little as possible in return".
+  - The Pragmatic Programmer (p. 127): tip 34, "Use Exceptions for Exceptional Problems": a missing file the user named is an ordinary result, not an exception.
+  - Armstrong (thesis, §4.3–4.4): "Let it crash" and "Do not program defensively": a worker that cannot do what it was asked should die, and another process, a supervisor, detects the failure and recovers.
+- tune:
+  - more fail-fast -> replace silent defaults (`or 0`, `?? ""`, empty `except`) for impossible states with assertions or errors that stop the operation, and log what was violated (pragprog pp. 120–122).
+  - more robust for users -> keep the fail-fast checks inside, and put recovery at one boundary: a request handler that returns an error page, a supervisor that restarts a worker, a job queue that retries (armstrong; pragprog p. 121).
+  - simpler -> fewer checks, but at the boundaries where data enters (see style.parse-at-the-boundary), not scattered defensive guards in every function.
+  - with AI-generated code -> [inferred] models tend to wrap code in broad try/except blocks and fallback values; ask for the impossible cases to fail loudly instead, and keep handling only for errors that can legitimately happen.
+- choose when:
+  - if the condition can legitimately occur (bad input, a missing file, a network timeout) -> handle it as an expected result, not an assertion (pragprog pp. 123, 127).
+  - if the condition means the program's own assumptions are broken -> stop the operation now; continuing risks writing corrupt data (pragprog pp. 120–121).
+  - if stopping would leave resources or transactions open -> raise an exception or call an error handler that cleans up, then stop (pragprog pp. 121, 123).
+  - if many independent tasks run together -> isolate them so one can crash without taking the others with it (armstrong).
+- niche:
+  - The two sources use "defensive" in opposite senses: Hunt and Thomas call their check-everything-and-crash style "coding defensively" (p. 120), while Armstrong's "Do not program defensively" means do not guard inside the worker against every error; both end in failing fast (pragprog p. 120; armstrong).
+  - Turning assertions off after testing assumes testing found all the bugs (pragprog p. 123).
+- evidence:
+  - "A dead program normally does a lot less damage than a crippled one." [pragprog p. 121]
+  - "If It Can’t Happen, Use Assertions to Ensure That It Won’t" [pragprog p. 122]
+  - "Do not program defensively." [armstrong]
