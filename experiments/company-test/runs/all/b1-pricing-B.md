@@ -1,0 +1,15 @@
+**Before launch: get the drafts and the security checked, narrow who you sell to, reprice, and replace the free tier with paid pilots.**
+
+**1. Get a lawyer and a security reviewer to check the product.** You can't tell whether a clause is right, and a bad one may only show up years later in a dispute. Confidence is only a good guide where feedback is quick and clear (Thinking, Fast and Slow, p. 237). Pay a practising lawyer to review drafts in your chosen practice area, and ideally make them an adviser. Harvey was founded by a litigator and an AI researcher. Firms will upload confidential client text, so also get an outside security review. Moltbook (Jan–Feb 2026) exposed its whole database through one access setting nobody had checked.
+
+**2. Pick one group of customers, not "any law firm".** Cautious professionals buy when people like them already use a product (Crossing the Chasm, p. 26). If your first market feels big, it is too big to win (Zero to One, p. 44). For example: small commercial-lease practices in one state. Harvey started with one well-known trial at Allen & Overy. Its 2026 valuations of $11–15.5B show it got funded, not that the approach works for everyone.
+
+**3. Fix the pricing.** A flat "unlimited" plan is a bet that most users will be light, because your model costs grow with contract length. Cursor (mid-2025) moved its $20 plan from a request allowance to metered usage, then apologised and refunded customers. Include a usage allowance. $20 is a consumer-app price, and nothing in your offer tells a lawyer why it's worth that. Tie the price to the lawyer time it saves (Personal MBA, p. 129). The book's test: if doubling the price would lose fewer than half your buyers, the price is too low (p. 174). Try higher prices now, while few people are watching.
+
+**4. Replace the free tier with 5–10 paid pilots.** Free signups produce numbers that look like progress but prove little, which The Lean Startup calls "success theater" (p. 60), and they still run up model bills. Decide in advance which result would make you stop. YC's Winter 2026 batch treats paid revenue within weeks as the test of demand.
+
+**5. Use one sales channel.** Sell through lawyers: a bar association section, a practice-area group, or your adviser's network.
+
+**6. Build what bigger platforms won't.** ChatGPT, Word or Harvey could add basic clause drafting as a feature. Relay shut down in August 2026 after bigger platforms added the automation it sold. Build around things they won't copy easily: a clause library for one practice area, each firm's own past contracts, and the lawyer's review step.
+
+*Points 3 (the light-users bet) and 6 are my reading of single cases, not proven rules. Company figures are self-reported. Harvey's 2023 trial and Cursor's 2025 change are now history rather than current practice.*

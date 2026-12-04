@@ -1,0 +1,150 @@
+{
+ "duration_api_ms": 52913,
+ "stop_reason": "end_turn",
+ "session_id": "264f462c-51f8-43dd-b50c-5e7e5180b137",
+ "total_cost_usd": 0.17684319999999998,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 12775,
+  "cache_read_input_tokens": 42021,
+  "output_tokens": 5225,
+  "output_tokens_details": {
+   "thinking_tokens": 2517
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12775
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3223,
+    "cache_read_input_tokens": 12383,
+    "cache_creation_input_tokens": 1896,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1896,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 5225,
+   "cacheReadInputTokens": 42021,
+   "cacheCreationInputTokens": 12775,
+   "webSearchRequests": 0,
+   "costUSD": 0.17684319999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2517,
+   "cacheCreationEphemeral5mInputTokens": 12775,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01P1jVgjrsYXJsbDhH6qHAEs",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.compete-or-avoid; echo ======; python3 lookup.py show company.first-customers",
+    "description": "Show compete-or-avoid and first-customers cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01VithrnhkzpUkqzGnUCsArd",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.what-not-to-build; echo ======; python3 lookup.py show company.distribution",
+    "description": "Show what-not-to-build and distribution cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GupBfcSZczhqnL81w87Yv2",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.test-demand-first; echo ======; python3 lookup.py show company.pricing",
+    "description": "Show test-demand and pricing cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01AgqXUtE5zFzeSCDngJ4jbW",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show company.compete-or-avoid; echo ======; python3 $L show company.first-customers",
+    "description": "Show compete-or-avoid and first-customers cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_018wVt79BKFmQy7jRL7Uc7Gr",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show company.what-not-to-build; echo ======; python3 $L show company.distribution",
+    "description": "Show what-not-to-build and distribution cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_0126qmtANuw1ad3yxMyzJ4gv",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show company.test-demand-first; echo ======; python3 $L show company.pricing",
+    "description": "Show test-demand and pricing cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 15,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer: don't aim to beat Zapier. The bigger threat is the platforms your customers already use.**\n\nThe closest case I found is Relay. It was an AI workflow tool built as an alternative to Zapier. It shut down in August 2026 after five years, as OpenAI, Google and others built similar automation into their own products. That comes from TechCrunch's running list of AI shutdowns: one source, and the closure had several causes. Zapier is still here. The standalone \"AI automation for everyone\" product isn't.\n\n**1. Admit you're in a competitive market.** Describing your market as \"AI \u00d7 email \u00d7 small business\" is what Peter Thiel calls defining a market as an overlap of small markets to look unique. Gmail, Outlook, ChatGPT and Zapier itself all sell to your buyer. Cursor did beat an incumbent, GitHub Copilot, by rebuilding the whole way developers work rather than adding features. That's one case, and that reading of it is mine, not the sources'. A $60B sale price doesn't prove the strategy carries over.\n\n**2. Narrow to one industry.** \"Small businesses\" is far too big a market to win. Pick one, such as property managers, dental clinics or bookkeepers, where the workflows, the software connections and the data are specific enough that Google won't build them. Win a dozen or so of those businesses completely, because they become the references the next customers ask for. Harvey did this in law, with Allen & Overy as its first big client. Its funding doesn't prove that was the right call, but *Crossing the Chasm* and *Zero to One* argue for the same approach on their own terms.\n\n**3. Don't plan six months of features.** Building is cheap now, so engineering probably isn't what's slowing you down. Finding and onboarding customers is. *The Goal*'s point applies: improving anything other than the slowest step adds nothing. Test each feature: if Gmail shipped this tomorrow, would customers still pay you? If not, skip it.\n\n**A six-month plan:**\n- **Weeks 1\u20134:** Pick the industry. Sign five *paying* businesses and run their workflows partly by hand. Decide now what result makes you stop, e.g. fewer than three renew in month two.\n- **Months 2\u20133:** Build only what those customers pay for. What protects you is their data and their industry's workflows, not how many integrations you have.\n- **Months 3\u20136:** Make one way of reaching customers work before trying a second. That could be the industry's software marketplace, its accountants or its trade association.\n- **Pricing:** Charge per result, such as a booking confirmed or an invoice chased. Fin does this at $0.99 per resolved conversation. Include a usage allowance so that long agent runs can't push a customer into loss.\n\nThe companies I've cited are survivors that made the news, and most of their numbers are self-reported. They're examples, not proof.",
+ "ttft_ms": 1452,
+ "type": "result",
+ "duration_ms": 54556,
+ "uuid": "0eb3176b-48d0-4159-bfd0-e75dbc0ab564",
+ "ttft_stream_ms": 1054,
+ "time_to_request_ms": 261,
+ "first_content_frame_ms": 1054,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

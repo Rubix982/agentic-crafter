@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 48 · Does the company brain change founder advice? (E-035) · 2026-12-04
+## Live card · none open
+
+---
+
+## Closed cards
+
+### Card 48 · Does the company brain change founder advice? (E-035) · 2026-12-04
 
 1. **WHERE WE ARE.** The company brain has 13 cards (68 quotes verified) and
    no test of whether consulting it changes an answer. Recall checks showed
@@ -36,9 +42,14 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Thirteen cards whose value to an answer
    is assumed; more batches would add to an untested asset.
 
----
-
-## Closed cards
+   **Result.** Retrieval: a gold card in the top 3 for 6 of 6 briefs.
+   Answers: the brain condition carried 3.17 card-only points per brief
+   against 1.17 (plain) and 1.17 (placebo) by regex, 3.17 against 1.67 and
+   1.33 after a hand pass; basics level (2.67 against 2.50 by hand). So the
+   first branch: the brain adds something, measured as delivery of its
+   content. It named a 2025–2026 case in 6 of 6 answers, plain and placebo
+   in 0 of 12, and changed one estimate verdict (plausible -> best case).
+   One sample per cell; not a blind quality judgement. $1.96.
 
 ### Card 47 · Company brain, deciding under uncertainty (R-043) · 2026-12-04
 

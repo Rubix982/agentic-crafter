@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 25340,
+ "stop_reason": "end_turn",
+ "session_id": "03c0da6c-29dd-43ce-8d1a-85c94c137695",
+ "total_cost_usd": 0.048244999999999996,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 270,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2329,
+  "output_tokens_details": {
+   "thinking_tokens": 1531
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 270
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2329,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 270,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 270,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2329,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 270,
+   "webSearchRequests": 0,
+   "costUSD": 0.048244999999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1531,
+   "cacheCreationEphemeral5mInputTokens": 270,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short version: don't do either yet.** Your problem isn't too few features or too little traffic. It's that 38 of 40 people who were interested enough to sign up decided not to pay. More features and paid traffic just pour more water into a leaky bucket, and a sharp investor will notice.\n\n**Next quarter, I'd do this:**\n\n1. **Find out why people did or didn't buy (weeks 1\u20132).** Call all 40. Ask your two paying customers what problem they bought you to solve and what result they got. Ask the other 38 where they got stuck. Did they never connect their ad accounts? Not trust the AI? Find the price too high? The answer is usually onboarding or trust, not missing features.\n\n2. **Prove the return.** You sell ad-spend optimisation, so your pitch is a number. Help your two customers get clear, measured gains, like \"return on ad spend up 22% in six weeks,\" and turn them into case studies. One proven result beats ten features.\n\n3. **Pick a narrow target customer and sell by hand.** For example: Shopify brands spending $20k\u2013$200k a month on Meta ads. You and your co-founder do the outreach yourselves: about 20 personal messages a day, then set up each new account for them. Consider free pilots that convert to paid once you hit an agreed result. Work that doesn't scale is how you get from 2 customers to 15.\n\n4. **Freeze the roadmap.** Only build what's stopping people from paying or staying.\n\n5. **Paid ads: a small test only,** once more sign-ups are turning into paying customers. Run the ads through your own tool and they become a case study too.\n\n**Handle the investor on purpose:**\n- Ask her exactly what \"growth\" means: paying customers, monthly recurring revenue or growth rate? Agree a specific target in writing, e.g. 2 \u2192 12 paying customers and $X in monthly revenue, with few cancellations.\n- Send her short monthly updates. Investors back progress they've watched happen, and steady updates build her confidence.\n- \"I'll lead if\u2026\" is not a term sheet (a formal investment offer). Keep talking to other investors so you're not relying on one conditional yes.\n\n**What wins the round** isn't 400 sign-ups from paid ads. It's: \"We went from 2 to 12 paying customers in 90 days, none cancelled, and they average a 20% improvement in return on ad spend.\" Investors fund that story. They're wary of inflated numbers.",
+ "ttft_ms": 18987,
+ "type": "result",
+ "duration_ms": 25810,
+ "uuid": "4ebacada-9df0-4ffd-9f25-6f8c4f0542e4",
+ "ttft_stream_ms": 1618,
+ "time_to_request_ms": 470,
+ "first_content_frame_ms": 1618,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

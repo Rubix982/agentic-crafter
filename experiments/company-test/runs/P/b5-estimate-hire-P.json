@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 26799,
+ "stop_reason": "end_turn",
+ "session_id": "faafe6e7-9cc8-45d7-b8eb-4f79a76bc514",
+ "total_cost_usd": 0.05399,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 267,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2617,
+  "output_tokens_details": {
+   "thinking_tokens": 1663
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 267
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2617,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 267,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 267,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2617,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 267,
+   "webSearchRequests": 0,
+   "costUSD": 0.05399,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1663,
+   "cacheCreationEphemeral5mInputTokens": 267,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Main decisions and trade-offs**\n\n1. **MVP scope**\n- **Ship in 4 weeks:** You learn sooner. But bugs in invoicing mean wrong amounts, tax errors and lost trust.\n- **Build longer:** The product is more polished, but you may build the wrong thing.\n- AI tools speed up coding. They don't speed up accounting integrations, tax compliance, security reviews or edge cases.\n\n2. **Who sells first**\n- **You sell:** It's cheap and you hear objections yourself, but it takes your time.\n- **VP of Sales:** You get help, but it costs $250\u2013400K a year plus equity. A VP also needs a sales process that already works.\n\n3. **When to scale**\n- **Before customers clearly want it:** You move fast but spend cash on sales that don't work yet.\n- **After sales are repeatable:** It's slower, but the money actually grows revenue.\n\n4. **What kind of hire**\n- **Big-company VP:** Good at process, hiring and forecasting, but used to a famous brand, a steady flow of leads and large support teams.\n- **Hands-on startup seller:** Closes deals personally and builds from nothing.\n\n5. **Positioning**\n- **General invoicing:** A big market, but you compete with Stripe, QuickBooks and Bill.com.\n- **A niche (one industry or region):** Smaller, but easier to win.\n\n**My advice**\n\nThe four-week MVP is realistic. Hiring a Salesforce VP of Sales right after is the mistake: you'd be scaling before you know what works.\n\nA VP of Sales grows a sales process that already works, and you don't have one yet. At Salesforce they had a famous brand, plenty of leads and large teams behind them. At a startup with no proven way to sell, they usually struggle for about a year and spend $300K or more before leaving. You lose the money and the time.\n\nInstead:\n\n1. **Now:** Talk to 20\u201330 potential buyers in one specific niche. Find the pain the big players ignore. Try to get pre-payments or signed letters of intent.\n2. **After the MVP:** Sell to your first 10\u201320 paying customers yourself. Track how long deals take, who makes the decision, the objections, why you lose deals and why customers leave.\n3. **Then hire:** Once you can say \"X calls lead to Y demos and Z sales at $N each,\" hire one or two hands-on salespeople with startup experience. Hire a VP when there's a team to lead, usually around $1\u20132M in annual revenue.\n4. **Consider a cofounder:** A technical or sales cofounder is more useful now than a VP.\n\nAlso plan for more than four weeks of work on reliability: correct payments, a clear record of every change, and accounting integrations. Buyers trust those more than features.\n\n**In short:** build fast, sell it yourself first, and hire a VP of Sales only once there's a proven sales process for them to grow.",
+ "ttft_ms": 19358,
+ "type": "result",
+ "duration_ms": 27297,
+ "uuid": "a6ad4995-d857-44f3-b4cf-1baaa977e54d",
+ "ttft_stream_ms": 1356,
+ "time_to_request_ms": 497,
+ "first_content_frame_ms": 1356,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

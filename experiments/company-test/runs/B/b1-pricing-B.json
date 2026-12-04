@@ -1,0 +1,126 @@
+{
+ "duration_api_ms": 65231,
+ "stop_reason": "end_turn",
+ "session_id": "d4276189-9126-46ae-9763-c310ecd1afbc",
+ "total_cost_usd": 0.2234528,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 15244,
+  "cache_read_input_tokens": 25524,
+  "output_tokens": 7104,
+  "output_tokens_details": {
+   "thinking_tokens": 4909
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15244
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5730,
+    "cache_read_input_tokens": 13302,
+    "cache_creation_input_tokens": 1942,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1942,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 7104,
+   "cacheReadInputTokens": 25524,
+   "cacheCreationInputTokens": 15244,
+   "webSearchRequests": 0,
+   "costUSD": 0.2234528,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4909,
+   "cacheCreationEphemeral5mInputTokens": 15244,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01UpYH6ppBTwKQHJ22S6jdtd",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.pricing && echo \"=================\" && python3 lookup.py show company.first-customers",
+    "description": "Show the pricing and first-customers cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01348ob2iDKZqvPzih1n4Gg7",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.compete-or-avoid && echo \"=================\" && python3 lookup.py show decide.circle-of-competence",
+    "description": "Show the compete-or-avoid and circle-of-competence cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01YWneK48RK2z12yYfdqKJq5",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.test-demand-first && echo \"=================\" && python3 lookup.py show company.distribution",
+    "description": "Show the test-demand and distribution cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 9,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Before launch: get the drafts and the security checked, narrow who you sell to, reprice, and replace the free tier with paid pilots.**\n\n**1. Get a lawyer and a security reviewer to check the product.** You can't tell whether a clause is right, and a bad one may only show up years later in a dispute. Confidence is only a good guide where feedback is quick and clear (Thinking, Fast and Slow, p. 237). Pay a practising lawyer to review drafts in your chosen practice area, and ideally make them an adviser. Harvey was founded by a litigator and an AI researcher. Firms will upload confidential client text, so also get an outside security review. Moltbook (Jan\u2013Feb 2026) exposed its whole database through one access setting nobody had checked.\n\n**2. Pick one group of customers, not \"any law firm\".** Cautious professionals buy when people like them already use a product (Crossing the Chasm, p. 26). If your first market feels big, it is too big to win (Zero to One, p. 44). For example: small commercial-lease practices in one state. Harvey started with one well-known trial at Allen & Overy. Its 2026 valuations of $11\u201315.5B show it got funded, not that the approach works for everyone.\n\n**3. Fix the pricing.** A flat \"unlimited\" plan is a bet that most users will be light, because your model costs grow with contract length. Cursor (mid-2025) moved its $20 plan from a request allowance to metered usage, then apologised and refunded customers. Include a usage allowance. $20 is a consumer-app price, and nothing in your offer tells a lawyer why it's worth that. Tie the price to the lawyer time it saves (Personal MBA, p. 129). The book's test: if doubling the price would lose fewer than half your buyers, the price is too low (p. 174). Try higher prices now, while few people are watching.\n\n**4. Replace the free tier with 5\u201310 paid pilots.** Free signups produce numbers that look like progress but prove little, which The Lean Startup calls \"success theater\" (p. 60), and they still run up model bills. Decide in advance which result would make you stop. YC's Winter 2026 batch treats paid revenue within weeks as the test of demand.\n\n**5. Use one sales channel.** Sell through lawyers: a bar association section, a practice-area group, or your adviser's network.\n\n**6. Build what bigger platforms won't.** ChatGPT, Word or Harvey could add basic clause drafting as a feature. Relay shut down in August 2026 after bigger platforms added the automation it sold. Build around things they won't copy easily: a clause library for one practice area, each firm's own past contracts, and the lawyer's review step.\n\n*Points 3 (the light-users bet) and 6 are my reading of single cases, not proven rules. Company figures are self-reported. Harvey's 2023 trial and Cursor's 2025 change are now history rather than current practice.*",
+ "ttft_ms": 2088,
+ "type": "result",
+ "duration_ms": 67281,
+ "uuid": "a06efaa5-ce1c-4dd4-9372-f85a0c8e11f4",
+ "ttft_stream_ms": 1835,
+ "time_to_request_ms": 640,
+ "first_content_frame_ms": 1835,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

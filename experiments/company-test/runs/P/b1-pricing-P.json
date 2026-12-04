@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 31295,
+ "stop_reason": "end_turn",
+ "session_id": "9a49e34f-e97f-4fea-bee3-c149ec04c60c",
+ "total_cost_usd": 0.06668,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 289,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3246,
+  "output_tokens_details": {
+   "thinking_tokens": 2404
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 289
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3246,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 289,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 289,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3246,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 289,
+   "webSearchRequests": 0,
+   "costUSD": 0.06668,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2404,
+   "cacheCreationEphemeral5mInputTokens": 289,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main decisions and trade-offs\n\n1. **Price:** $20 is an easy yes. But to buyers who bill $250+/hour it suggests a low-quality tool, and it leaves you almost no margin. A higher price means fewer signups but more serious customers.\n2. **Unlimited or metered usage:** Unlimited is simple to sell. But your AI costs grow with usage, so a few heavy users can cost more than they pay. Caps protect your margin but add friction.\n3. **Free tier or trial:** A free tier brings more signups but costs compute, support time and abuse handling, and lawyers rarely move from free to paid. A time-limited trial brings fewer users who are more likely to buy.\n4. **Broad or niche market:** \"Any law firm\" sounds bigger, but you can't tailor templates or messaging, and referrals are weaker. A niche is smaller at first but wins faster.\n5. **Trust work now or later:** Doing it now may push launch back a little. Skipping it stalls sales, because confidentiality is the first objection lawyers raise.\n\n## What I'd change\n\n- **Raise the price** to roughly $79\u2013149 per user per month. Tie it to time saved: recovering one billable hour a month more than pays for it.\n- **Drop \"unlimited.\"** Work out what your heaviest user would cost you in model fees, then set a generous fair-use cap or tiers.\n- **Replace the free tier** with a 14-day trial or a paid pilot for founding customers. As a solo developer, time is your scarcest resource, and free users use it up.\n- **Pick one niche** defined by practice area, firm size and jurisdiction. One example is commercial leases for real estate firms with 1\u201310 lawyers in one state. A focused clause library improves draft quality and makes marketing much easier.\n- **Handle trust before launch:**\n  - Publish a clear data policy: you don't train on client data, you limit how long data is kept, it's encrypted, and you name the AI providers you use.\n  - Your terms of service should say the product is a drafting aid, not legal advice, and should cap your liability.\n  - ABA Formal Opinion 512 says lawyers must check AI tools for confidentiality and competence. A one-page security FAQ makes that check easy.\n- **Recruit 5\u201310 early partner firms** in your niche before the public launch. Watch them use it, and track how much time it saves and how heavily they edit the drafts. Their results become your case studies.\n- **Keep the launch date but change the goal.** Launch to your niche and measure paying firms that stay, not signups.",
+ "ttft_ms": 24938,
+ "type": "result",
+ "duration_ms": 31915,
+ "uuid": "f0cd5a14-7264-4c01-b34d-e59abbad7244",
+ "ttft_stream_ms": 1205,
+ "time_to_request_ms": 615,
+ "first_content_frame_ms": 1205,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

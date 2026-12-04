@@ -983,7 +983,7 @@ three questions and expected cards fixed in Card 44 before running.
 
 ### E-035 · Company brain usefulness test: briefs, rubric, retrieval, billed harness
 
-**Status:** blocked
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2026-12-04
@@ -999,10 +999,11 @@ retrieval.py (company-brain search on each brief, gold ranks), run.py
 score.py by sha256 before any run. Validate score.py on hand-written answers.
 Run retrieval.py. Do not run billed calls without the user's approval.
 
-**Blockers:**
+**Blockers:** none (the user approved the billed part on 2026-12-04)
 
-- The user's approval for the billed part: 18 `claude -p` calls capped at $1.50 each, at most $27 (experiments/company-test/design.md, Part 2). Part 1 (retrieval) is done.
+**Artifacts:**
 
-**Artifacts:** —
+- experiments/company-test/: briefs.json, design.md, score.py, run.py, retrieval.py (frozen.sha256), results.md, runs/ (answers, logs, score-mechanical.txt, hand-pass.tsv)
+- agents/shared/findings.md → [E-035] parts 1 and 2
 
-**Closed:** —
+**Closed:** 2026-12-04

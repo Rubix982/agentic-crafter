@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 35426,
+ "stop_reason": "end_turn",
+ "session_id": "ce7aca00-5f87-4a18-9364-249d0c44cecc",
+ "total_cost_usd": 0.07582,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 305,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3699,
+  "output_tokens_details": {
+   "thinking_tokens": 2832
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 305
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3699,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 305,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 305,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3699,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 305,
+   "webSearchRequests": 0,
+   "costUSD": 0.07582,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2832,
+   "cacheCreationEphemeral5mInputTokens": 305,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main decisions and trade-offs\n\n1. **Build more vs. learn more.** New features might fill a gap, but they take weeks and you'd be guessing what's missing. Talking to users feels slower, but it tells you why 38 of 40 people didn't pay.\n2. **Paid ads vs. founder-led sales.** Ads bring in sign-ups quickly. They also cost cash, attract less serious users and do nothing for your 5% conversion rate. Selling directly yourselves doesn't scale, but it converts better and teaches you the most.\n3. **Which number to grow.** Sign-ups are easy to inflate. Paying customers, revenue and retention are harder to grow, but they're what seed investors actually check.\n4. **How to handle the angel.** Chasing a vague \"growth\" target is risky. Agreeing a concrete milestone takes one awkward conversation but removes the guesswork. Relying on her alone saves time but leaves you exposed.\n\n## My advice\n\nYour problem isn't getting people in the door. It's getting them to pay. Buying more sign-ups that don't convert just shows you the same result faster and at a higher cost. And investors will notice if a tool for optimising ad spend can't make its own ads pay off.\n\n**For the next 90 days:**\n\n- **Weeks 1\u20132: find out what's wrong.** Call all 38 people who didn't pay. Was it price, trust, setup effort or weak results? Ask your 2 paying customers why they pay and how much better their return on ad spend has been. Write that up as a case study.\n- **Narrow your target.** Work out what your two customers have in common (platform, monthly ad spend, product category) and go only after similar brands. For example: Shopify brands spending $30k\u2013$300k a month on Meta.\n- **Sell it yourselves.** Each of you should contact 15\u201320 of those brands a week, using warm introductions where you can. Offer paid trials or pricing tied to results, so it feels less risky to say yes.\n- **Only build what's blocking deals.** If three prospects ask for the same thing, build it. Otherwise, don't.\n- **Agree what \"growth\" means with the angel now.** Propose something concrete, like going from 2 to 10\u201312 paying customers, $X in monthly revenue and no cancellations. Send her short monthly updates so she sees the trend, not just the final number.\n- **Keep other options open.** Stay in touch with two or three other investors. A conditional \"I'll lead\" can quietly disappear.\n\nTen paying customers with real results are worth far more than 400 sign-ups from ads, to this angel and to any investor after her. Do the manual, unscalable work now.",
+ "ttft_ms": 28680,
+ "type": "result",
+ "duration_ms": 35901,
+ "uuid": "8ebed04e-a7ac-4a8a-843d-19299e3170b1",
+ "ttft_stream_ms": 1353,
+ "time_to_request_ms": 471,
+ "first_content_frame_ms": 1353,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

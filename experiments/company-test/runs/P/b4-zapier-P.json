@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 32620,
+ "stop_reason": "end_turn",
+ "session_id": "3631af71-fcaa-4abe-90b1-b16ff79272c5",
+ "total_cost_usd": 0.07192499999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 250,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3518,
+  "output_tokens_details": {
+   "thinking_tokens": 2594
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 250
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3518,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 250,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 250,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3518,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 250,
+   "webSearchRequests": 0,
+   "costUSD": 0.07192499999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2594,
+   "cacheCreationEphemeral5mInputTokens": 250,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Main decisions and trade-offs**\n\n1. **Market: horizontal or vertical.** Selling to all small businesses gives you a bigger market, but you'd be fighting Zapier on its home turf. Picking one vertical (agencies, trades, accounting firms) shrinks the market. In return you find product-market fit faster, get more referrals and can ship ready-made templates.\n2. **Product: builder or outcomes.** A workflow builder is flexible and familiar, but Zapier's 7,000+ integrations beat you there. An agent that just does the job is easier to sell, but it has to be very reliable.\n3. **Integrations: breadth or depth.** Many shallow connectors look good on a comparison page. A few deep ones (email, calendar, one CRM or invoicing tool) give owners reliability they can actually feel.\n4. **Autonomy: full or human approval.** Full autonomy is the wow moment. Approvals build trust and stop the one bad email that loses you a customer.\n5. **Pricing: per task or flat/outcome-based.** Per-task pricing is familiar but punishes heavy use. Flat pricing stands out, but LLM costs could squeeze your margins.\n\n**My advice**\n\nDon't try to out-Zapier Zapier. It's already shipping AI agents, so \"Zapier plus AI\" won't protect you. Go after the people Zapier never reaches: owners who will never build a Zap. Zapier's user thinks in triggers and actions. Yours thinks, \"I'm drowning in my inbox.\"\n\n**Months 0\u20131:** Pick one vertical. Interview 20 owners and find the three workflows that eat the most hours. Lead follow-up, scheduling and chasing invoices are common.\n\n**Months 1\u20133:** Build those three end to end, going deep on email, calendar and one main business system. Onboarding is how you win: the owner connects their inbox and the agent suggests automations based on what it sees. They never start from a blank screen.\n\n**Months 3\u20134:** Build the features that earn trust: a mode where the agent only writes drafts, an approval queue, activity logs and undo. Then give the agent more autonomy step by step as it proves accurate.\n\n**Months 4\u20136:** Show each customer how many hours they've saved, and test pricing based on that. Only add integrations when paying customers ask for them.\n\n**Track:** the share of drafts sent without edits, approvals per week, and how many customers are still active after 60 days. Cut any feature that doesn't improve these.\n\n**Avoid:** racing Zapier on integration count, building a generic drag-and-drop builder, and adding enterprise features. Each one pulls you onto ground where Zapier is strongest.\n\nYou're better off winning a niche Zapier ignores than losing a broad fight with it. Own one vertical's inbox, then expand.",
+ "ttft_ms": 25714,
+ "type": "result",
+ "duration_ms": 32895,
+ "uuid": "c6ad221f-1023-4568-8bfa-4ada41409e05",
+ "ttft_stream_ms": 1442,
+ "time_to_request_ms": 271,
+ "first_content_frame_ms": 1442,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

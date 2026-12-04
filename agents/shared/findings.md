@@ -1224,3 +1224,15 @@ _Date: 2026-12-04_
 - Part 2, whether consulting the brain changes answers, is prepared (run.py, score.py validated on hand-written answers, dry runs complete) and waits for the user's approval of 18 billed calls (at most $27).
 
 Confidence: high for the counts; six briefs is a small set, written by the author of the cards.
+
+## [E-035] Finding (part 2): consulting the company brain puts its points and recent cases into answers
+
+_Date: 2026-12-04_
+
+- Six frozen founder briefs, one answer each from fresh `claude -p --bare` sessions (Opus 5.5): plain, placebo (list decisions and trade-offs first), and brain (run the company brain's index and show cards first). Total cost $1.96.
+- Card-only points per brief (of 4): plain 1.17, placebo 1.17, brain 3.17 by regex; 1.67, 1.33 and 3.17 after a hand pass. Basic points (of 3): plain 1.50 and brain 1.33 by regex, 2.50 and 2.67 after the hand pass. The pre-registered prediction (brain beats both by at least 1.0 card-only point, basics no more than 0.5 below plain) holds on both scorings.
+- Brain answers named a dated 2025–2026 case or study in 6 of 6 answers; plain and placebo in 0 of 12. No factual errors found in the brain answers.
+- The advice changed, not only the mentions: on the four-week MVP the plain answer called the estimate "plausible" while the brain answer said to treat it as the best case (METR); on the weak-traction brief only the brain answer raised changing direction.
+- Cost: about 2.7 times as much per answer ($0.18 against $0.07), and about 16% more words.
+
+Confidence: medium. One answer per cell, six briefs, a rubric drawn from the cards (so this measures delivery of the cards' content, not overall quality), and a hand pass by the cards' author who knew each answer's condition. Details: experiments/company-test/results.md.

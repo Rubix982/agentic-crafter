@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 37006,
+ "stop_reason": "end_turn",
+ "session_id": "8559a79b-1ac0-41a8-b4a5-f81090d9289a",
+ "total_cost_usd": 0.08113000000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 215,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3987,
+  "output_tokens_details": {
+   "thinking_tokens": 3216
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 215
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3987,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 215,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 215,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3987,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 215,
+   "webSearchRequests": 0,
+   "costUSD": 0.08113000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3216,
+   "cacheCreationEphemeral5mInputTokens": 215,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "You don't beat Zapier head-on. You win a group of customers it serves badly.\n\n**Don't compete where Zapier is strong.** It has thousands of integrations, a known brand, and its own AI agents. Google and Microsoft are adding agents to the inbox too. If your pitch is \"Zapier, but with AI,\" you lose.\n\n**Sell results, not automations.** Zapier suits people who think in triggers and actions, and most small business owners don't. They want \"every lead gets a reply in five minutes\" or \"overdue invoices get chased.\" They don't want a workflow builder.\n\n**Go narrow.** Pick one industry (say, home services or small accounting firms) and one painful task that happens often. Build 15 deep integrations for that industry, not thousands of shallow ones.\n\n**Plan six months as four 6-week bets:**\n\n1. **Do one job from start to finish.** For example: lead email \u2192 qualify \u2192 draft reply \u2192 create task \u2192 follow up. Measure response time and hours saved.\n2. **Build trust features.** Add an approval queue, drafts before anything sends, an action log, undo, and a plain-language reason for each action. This is where agents fail. One wrong email to a client loses you the account.\n3. **Learn the business.** Capture tone, pricing, policies and key customers, so drafts need fewer edits each week. That knowledge builds up over time, and a generic tool can't copy it.\n4. **Grow within existing accounts.** Add related workflows for current customers, plus ready-made templates for the industry and referral loops.\n\n**Don't build** a visual workflow builder, an integration marketplace, or a \"do anything\" agent. That's Zapier's game.\n\n**Track three numbers:**\n- **Time to first value:** under 10 minutes. Set it up for them on a call if needed.\n- **Autonomy rate:** the share of actions approved without edits.\n- **8-week retention.**\n\n**Distribution matters more than features.** Partner with the channels your industry already trusts: its software vendors, accountants, trade associations and communities.\n\n**Price on value** (\"$99/month, never miss a lead\"), not per task. Per-task pricing invites a direct price comparison with Zapier.\n\n**Before you commit to a roadmap,** interview 20 target customers and watch them work. If you can't say in one sentence which workflow they'd pay for tomorrow, you're not ready to plan six months.",
+ "ttft_ms": 32067,
+ "type": "result",
+ "duration_ms": 37644,
+ "uuid": "a0899319-cb02-4e5e-b618-67037e3b6c7f",
+ "ttft_stream_ms": 1449,
+ "time_to_request_ms": 639,
+ "first_content_frame_ms": 1449,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,14 @@
+**Short answer: don't do either of those things as planned.** Both would push up the number she asked for without telling you whether you have a business. Two paying customers out of 40 after seven months is a problem to understand before you try to grow faster.
+
+**Why not more features.** Building isn't what's holding you back. Selling is. *The Goal* says that once the market is your slowest step, improving anything else adds nothing. With AI tools, code is now the cheap part.
+
+**Why not ads to lift the numbers.** Ries calls numbers pushed up by marketing "success theater." They give investors "the illusion of traction" for a while. Kaufman calls funding "rocket fuel." It speeds up a business that's already heading the right way, and it makes a broken one fail faster.
+
+**What to do this quarter:**
+1. **Talk to all 40 sign-ups, starting with the 2 who pay.** What did paying solve for them? Why did the other 38 stop? Look for what the two payers have in common.
+2. **Hold a proper meeting on whether to change direction or keep going** (Ries). Compare all seven months with what you expected, not just last month. Before you look, write down the result that would make you stop.
+3. **Check whether the ad platforms already do this.** Meta's Advantage+ and Google's Performance Max already move budget around automatically. That comes from my own knowledge, not the case notes. If your main feature is something they give away free, you're at risk. That pattern helped close Relay and Huxe in 2026.
+4. **Look at a very similar case.** Melius, founded by three former Ramp engineers, built an AI tool for managing ad spend. After more than six months they decided it didn't "have legs." They threw out the code and built a tool that makes ad creative, for the same marketers. They say they passed $1M in annualised revenue within two months of launching in July 2026, and they raised $25M (TechCrunch, October 2026). The figures are self-reported, it's one company that made the news, and funding doesn't prove the idea works. The useful lesson is that they kept what they knew about the market and dropped the code.
+5. **If you keep going,** focus on the kind of customer your two payers are and win 10 more yourselves, through one channel. Use paid ads only as a small test of what a paying customer costs to get.
+
+**With the angel:** be straight with her. Show her how many sign-ups pay, how many stay and how much customers actually save. Keep one-off and recurring revenue separate. Horowitz points out that a round needs only one investor to say yes, but the chance can close quickly: his company went from the hottest startup to "unfundable in six months." So move quickly, but don't bend the company to fit one cheque. My own view is that an investor worth having will back a clear direction based on evidence over sign-ups bought with ads.

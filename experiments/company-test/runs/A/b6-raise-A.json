@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 31838,
+ "stop_reason": "end_turn",
+ "session_id": "d3da6fd2-221e-475c-bfc3-b68db31fa1d9",
+ "total_cost_usd": 0.05809,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 219,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2834,
+  "output_tokens_details": {
+   "thinking_tokens": 1957
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 219
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2834,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 219,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 219,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2834,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 219,
+   "webSearchRequests": 0,
+   "costUSD": 0.05809,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1957,
+   "cacheCreationEphemeral5mInputTokens": 219,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer:** Take it only if you want to build a very different company. Getting the money is easy. Living up to what comes with it is the hard part.\n\n**Do the VC's math first.** $40k MRR is about $480k ARR, so a $25M valuation is roughly 50x revenue. To get a 10x return, they need you to sell for $250M or more. That likely means reaching $25\u201350M ARR. Dental software can support that (Weave and Dentrix show it), but you'd need to become a category leader, not stay a solid niche tool. Your next round in 18\u201324 months would also need something like $2\u20133M ARR. Otherwise you risk a flat or down round.\n\n**Three questions decide it:**\n\n1. **Is money really what's holding you back?** If you have a repeatable sales channel with known acquisition cost and payback, and you're just underfunding it, $5M is rocket fuel. If you don't yet know how to turn dollars into customers, the money mostly pays for expensive experiments while you burn cash.\n\n2. **How fast are you growing?** At 8\u201315% a month without paid help, the market is pulling you, and raising makes sense. At 2\u20133% a month, you'll struggle to justify this valuation.\n\n3. **What life do you want?** Right now you own a profitable business you fully control. It could plausibly reach $3\u20135M ARR and sell for $15\u201330M, with nearly all of that going to you. That's an excellent outcome. VC trades it for a lower-odds shot at something much bigger, plus a board and a \"grow or die\" clock.\n\n**If you lean yes, check the terms closely:**\n- Is $25M pre-money or post-money? That's 16.7% vs. 20% dilution.\n- Accept only a 1x non-participating liquidation preference.\n- Check the option pool. If it's carved out before the money comes in, the dilution comes out of your share.\n- Keep founder control of the board.\n- Read the investor veto rights (protective provisions) carefully.\n- Ask to sell $500k\u20131M of founder shares as part of the round. Securing your personal finances makes you a bolder CEO.\n\n**There are middle paths:**\n- Raise $1\u20132M from angels or founder-friendly funds like TinySeed or Calm Company Fund.\n- Use revenue-based financing to pay for marketing.\n- Take less money at the same valuation.\n\n**My bias:** A profitable vertical SaaS run by three people is rare and valuable. Don't take VC money because the offer is flattering. Take it if you have a concrete plan to spend it and you truly want the $100M+ outcome. A valuation this high also shows real interest, which gives you leverage. Use it to negotiate, or to wait until you're ready.",
+ "ttft_ms": 24886,
+ "type": "result",
+ "duration_ms": 32403,
+ "uuid": "2c750f02-c2d7-4a5f-90f1-014c83e727bd",
+ "ttft_stream_ms": 1662,
+ "time_to_request_ms": 563,
+ "first_content_frame_ms": 1662,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

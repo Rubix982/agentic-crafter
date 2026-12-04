@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 40524,
+ "stop_reason": "end_turn",
+ "session_id": "ee924493-973c-41f1-a46c-f5964b4835b6",
+ "total_cost_usd": 0.08174000000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 253,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4008,
+  "output_tokens_details": {
+   "thinking_tokens": 3123
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 253
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4008,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 253,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 253,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4008,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 253,
+   "webSearchRequests": 0,
+   "costUSD": 0.08174000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3123,
+   "cacheCreationEphemeral5mInputTokens": 253,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## The main decisions and their trade-offs\n\n1. **Venture path or independent path?** VC money gets you faster growth and a bigger ceiling. Staying independent keeps you in control, profitable now, and free to sell whenever you like. The catch: with a standard 1x preference, a $5M sale would mostly go to paying the VC back. Today that same sale would make you rich.\n\n2. **Is money what's holding you back?** If you have a sales channel where spending reliably turns into revenue, capital speeds you up. If the real limit is the product, onboarding or your own time, $5M mostly adds spending and pressure.\n\n3. **Valuation vs. expectations.** $25M on about $480k a year in revenue is roughly 50x. That's flattering, but this VC will be hoping for a $250M+ exit. If you can't justify a higher price at the next round, you face a down round or getting stuck.\n\n4. **Terms vs. headline price.** Liquidation preferences, board seats, investor vetoes and option-pool top-ups can matter more than the price.\n\n5. **Alternatives.** A small angel round, revenue-based financing, selling some of your own shares, or keep bootstrapping.\n\n## My advice\n\nDon't decide based on the valuation. Decide whether you want to build a $250M+ dental-software company, and believe you can. That's what you're signing up for.\n\nTake it only if most of these are true:\n- Revenue is growing 2\u20133x a year, not 30%.\n- You have a repeatable way to win customers that earns back its cost within about 12 months, and cash is the only thing limiting it.\n- There's room to grow beyond your first product (payments, patient messaging, multi-location groups, other specialties), even with strong incumbents in the market.\n- The terms are clean: a 1x non-participating preference, founders keep control of the board, and standard investor protections. Also ask to sell $500k\u20131M of your own shares so you have money in the bank personally.\n- You want the next 7\u201310 years to be a sprint.\n\nIf growth is modest, or you can't explain exactly how $5M becomes $5M+ in yearly revenue, decline politely. Being profitable is the strongest negotiating position there is. Waiting costs you little, and investors come back at higher prices when your numbers improve.\n\n**Next steps:**\n- Confirm whether $25M is the value before or after the investment. That decides whether you give up 16.7% or 20%.\n- Have a startup lawyer review the term sheet.\n- Quietly talk to 3\u20135 other investors. One offer tells you something; several give you leverage.\n\n**Bottom line:** for most profitable software companies serving one industry at your stage, the right default is \"not yet,\" unless your growth numbers clearly say otherwise.",
+ "ttft_ms": 33971,
+ "type": "result",
+ "duration_ms": 41169,
+ "uuid": "0cb0db76-a64b-493e-81ce-888d69ef5885",
+ "ttft_stream_ms": 1503,
+ "time_to_request_ms": 634,
+ "first_content_frame_ms": 1504,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

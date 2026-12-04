@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 26043,
+ "stop_reason": "end_turn",
+ "session_id": "f4118854-2404-43d3-ad77-cb2da3e719cb",
+ "total_cost_usd": 0.049490000000000006,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 239,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2399,
+  "output_tokens_details": {
+   "thinking_tokens": 1440
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 239
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2399,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 239,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 239,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2399,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 239,
+   "webSearchRequests": 0,
+   "costUSD": 0.049490000000000006,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1440,
+   "cacheCreationEphemeral5mInputTokens": 239,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**You're about to store health data, which is heavily regulated and a common target for attackers. Next week is probably too soon to take real patient data.** Here's what has to happen first.\n\n**1. Treat this as HIPAA data (if you're in the US)**\nSymptoms plus insurance details count as protected health information. The clinics are \"covered entities,\" which makes you their \"business associate.\" You need:\n- A signed **Business Associate Agreement (BAA)** with each clinic.\n- A BAA with **every vendor that touches the data**. That includes Supabase, which only signs one on its paid HIPAA setup (free and basic plans don't qualify). It also includes your hosting, any email or SMS service, and the AI app builder if it hosts your app or sees the data. If a vendor won't sign, patient data can't go through it.\n- **No patient data in** analytics, session recordings, error logs or AI prompts.\n\nOutside the US, GDPR, PIPEDA and similar laws set comparable rules.\n\n**2. Check Supabase's \"Row Level Security\"**\nThis is the most common serious flaw in AI-built Supabase apps. Your app's public key is visible to anyone by design. Without Row Level Security rules on every table, a stranger could download your whole database. Confirm that:\n- Row Level Security is on for every table and has real rules.\n- Clinic A can't see Clinic B's patients.\n- Patients can submit forms but can't read anyone else's.\n- The \"service role\" key never appears in front-end code.\n- File storage is private.\n\n**3. Pay an expert to try to break it**\nHire a backend or security developer for 2\u20135 days (roughly $1\u20135k) to review your access rules, logins and keys, and to attack the app. You can't vouch for code you can't read. This is the best money you'll spend this year.\n\n**4. Cover the security basics**\n- Two-factor login for clinic staff and for your own admin and Supabase accounts.\n- Automatic backups you've actually tested restoring.\n- Logs of who viewed what.\n- Each person gets only the access they need.\n\n**5. Do the paperwork**\n- A privacy policy and a patient consent screen.\n- A basic HIPAA risk assessment.\n- A written breach plan: who you call, and how you notify clinics and patients within the legal deadline.\n- An LLC (so you aren't personally liable), cyber liability insurance, and clinic contracts that limit your liability.\n\n**6. Have a realistic timeline conversation**\nTell the clinics: \"We're finishing security and compliance work. We'll run a pilot with test data next week and go live with patients in 3\u20134 weeks.\" Their compliance staff will ask for a BAA anyway, so raising it first makes you look credible.\n\nThe tradeoff is simple. A short delay costs you very little. A breach in your first month could end the company, expose you to fines and personal liability, and hurt real patients. Founders who handle this well don't skip these steps; they fix them before launch.",
+ "ttft_ms": 17190,
+ "type": "result",
+ "duration_ms": 26430,
+ "uuid": "66ab5e47-b1bb-418c-8a92-50a43904637e",
+ "ttft_stream_ms": 1142,
+ "time_to_request_ms": 381,
+ "first_content_frame_ms": 1142,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
