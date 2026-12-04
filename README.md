@@ -68,6 +68,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | privacy +1 (cookies) | EDPB Cookie Banner Taskforce report (2023); EDPB Guidelines 2/2023 v2.0 (2024); UK Data (Use and Access) Act 2025, Schedule 12 |
 | aiact 1 | AI Act (Regulation (EU) 2024/1689) Articles 50, 99, 111, 113 as amended, via artificialintelligenceact.eu; European Commission AI Act page |
 | websec +1 | NIST SP 800-63B-4, "Password Verifiers" and related sections |
+| websec +1 (logging) | OWASP Logging Cheat Sheet |
 | pay +1 | Stripe, "A guide to PCI compliance" and "Integration security guide"; PCI SSC blog on SAQ A (January 2025) |
 | company channels 1 | Pew Research Center (July 2025); Google blog (August 2025) and Search Central "AI features and your website"; The Personal MBA |
 | company sales 1 | The Personal MBA ("Sales"); Carnegie, How to Win Friends and Influence People; TechCrunch on forward-deployed engineers (2026) |

@@ -386,3 +386,4 @@ websec.passwords-and-sessions	owasp-cs-authentication	section "Protect Against A
 websec.injection-and-escape-hatches	owasp-cs-xss	section "XSS Defense Philosophy"	in the cited section	2026-12-04
 websec.file-uploads	owasp-cs-upload	section "Introduction"	in the cited section	2026-12-04
 websec.password-rules-and-passkeys	websec-nist-63b	section "Password Verifiers"	in the cited section	2026-12-04
+websec.logging-what-and-what-not	websec-owasp-logging	section "Design, implementation, and testing"	in the cited section	2026-12-04

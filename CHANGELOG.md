@@ -137,3 +137,4 @@
 - [R-077] System-design brain: controlling what search engines index (robots.txt, noindex, Google-Extended); 384 cards — findings [R-077]
 - [R-078] Coding-styles brain: concurrency, shared memory with locks or messages (SICP, Effective Go, Armstrong); 20 cards — findings [R-078]
 - [R-079] System-design brain: cookie and tracker consent (EDPB taskforce and guidelines; UK 2026 analytics exception); 385 cards — findings [R-079]
+- [R-080] System-design brain: application logging (what to record, what never to log, log injection); 386 cards — findings [R-080]

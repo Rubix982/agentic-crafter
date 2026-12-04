@@ -1575,3 +1575,11 @@ One card appended to system-design-brain/cards/privacy.md; evidence quote found 
 - UK DUAA 2025 s.112 and Sch. 12, in force 5 February 2026: new PECR Schedule A1 exceptions, including statistics to improve one's own service or website, with clear information, a simple free way to object, and sharing only with those assisting improvements.
 - ICO pages returned 403 to plain requests and were not used.
 Confidence: high for the documents' text; how each EU authority enforces varies.
+
+## [R-080] Finding: application logging, what to record and what never to log
+
+_Date: 2026-12-04_
+
+One card appended to system-design-brain/cards/websec.md; evidence quote found in the cited section (verified.tsv, 386 rows). Recall frozen first (experiments/logging-recall/memory.md): 4 of 5 supported, 1 partly.
+- OWASP Logging Cheat Sheet: always log validation failures, authentication successes and failures, authorisation failures, session failures, errors and higher-risk functions; record when, where, who and what; exclude or mask session IDs, tokens, passwords, connection strings, keys, card and bank data, sensitive personal data, URL userinfo and sensitive query values, and session-replay form fields; prefer structured formats (JSON) against CR/LF log injection and cap logged input length; avoid checklist "alarm fog".
+Confidence: high.

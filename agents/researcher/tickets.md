@@ -2165,3 +2165,29 @@ within 1,400); BRANCHES.md; README; reinstall; commit and push.
 - agents/shared/findings.md → [R-079]
 
 **Closed:** 2026-12-04
+
+### R-080 · System-design brain: application logging, what to record and what never to log
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 86). Fetch OWASP's Logging Cheat Sheet as
+markdown from the OWASP CheatSheetSeries repository into
+agents/researcher/findings/web-sources/logging/. Append one card
+(websec.logging-what-and-what-not) to system-design-brain/cards/websec.md;
+copy the source (keeps "## " sections); WEB entry; URL row; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/websec.md (websec.logging-what-and-what-not, appended); sources (gitignored); lookup.py WEB; source-urls.tsv; verified.tsv (386, "in the cited section"); SKILL.md body (description unchanged: "security" already covers it); BRANCHES.md; README; skill reinstalled
+- experiments/logging-recall/memory.md (frozen): 4 supported, 1 partly (LG2: the sheet now prefers structured formats such as JSON to sanitising)
+- agents/shared/findings.md → [R-080]
+
+**Closed:** 2026-12-04

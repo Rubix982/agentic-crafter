@@ -17,6 +17,29 @@
 
 ## Closed cards
 
+### Card 86 · System-design brain, application logging: what to record and what never to log (R-080) · 2026-12-04
+
+1. **WHERE WE ARE.** The brain (385 cards) covers where security logs live
+   and how long (bsrs.investigation-logging) but not which application events
+   to record, what must never be written to a log, or log injection.
+2. **WHAT WE ARE DOING.** Write one card from OWASP's Logging Cheat Sheet
+   (fetched after this card), quotes checked by audit.py. Recall frozen first
+   (experiments/logging-recall/memory.md).
+3. **WHY.** Generated code logs whole request bodies and headers, tokens
+   included, and AI products log prompts; it is not known which items of the
+   sheet's lists Claude omits.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/websec.md, WEB,
+   sources, verified.tsv, SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   the decisions; if lower, it corrects the lists.
+6. **CONSEQUENCE OF NOT DOING IT.** Logs become the easiest place to steal
+   session tokens and personal data from, and miss the events an
+   investigation needs.
+
+   **Result.** Recall 4 of 5 supported, 1 partly; the card adds what recall
+   lacked: URL credentials and session-replay form fields in the exclusion
+   list, and structured formats as the defence against log injection. 386.
+
 ### Card 85 · System-design brain, cookie and tracker consent (EU and UK) (R-079) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (384 cards) has GDPR duties (privacy.*) but

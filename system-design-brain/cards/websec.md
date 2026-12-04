@@ -5,6 +5,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by shee
 - doc sec-wiz-moltbook: Wiz, "Hacking Moltbook: The AI Social Network Any Human Can Control" (2 February 2026), https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys
 - doc sec-nvd-lovable: NVD, CVE-2025-48757 (published 30 May 2025), https://nvd.nist.gov/vuln/detail/CVE-2025-48757
 - doc websec-nist-63b: NIST Special Publication 800-63B-4, "Digital Identity Guidelines: Authentication and Authenticator Management" (final; web page dated 26 August 2025), https://pages.nist.gov/800-63-4/sp800-63b.html; cited by section (added R-064).
+- doc websec-owasp-logging: OWASP Logging Cheat Sheet, fetched 2026-12-04 as markdown from the CheatSheetSeries repository, cited by "## " section (added R-080).
 
 For a product built quickly with AI tools, these are the checks the tools do not run on the builder's behalf (sec-wiz-moltbook, "Closing Thoughts on Vibe Coding and Security"). Tenant isolation is in saas.isolation-not-auth; model-specific risks are in the llm.* cards.
 
@@ -118,3 +119,20 @@ For a product built quickly with AI tools, these are the checks the tools do not
 - story: The standard's own reason for allowing paste and autofill: password managers make people more likely to choose stronger passwords, particularly when they include password generators (websec-nist-63b, "Password Verifiers").
 - source: NIST SP 800-63B-4, section "Password Verifiers" (also "Authentication Using the Public Switched Telephone Network" and AAL2 "Authenticator and Verifier Requirements") [doc websec-nist-63b]
 - evidence: "Verifiers and CSPs SHALL NOT impose other composition rules"
+
+### websec.logging-what-and-what-not
+- phase: security
+- ask: Which application events are written to the logs (failed logins, refused access, admin actions, exports), what does each entry record, and what is kept out of them (tokens, passwords, card data, personal data, prompts that contain it)?
+- drives: The list of security events the application logs; the fields of each entry; redaction or hashing of sensitive values before anything is written; structured log format; who can read and delete logs; how logging libraries, error trackers and session replays are configured.
+- branches:
+  - if deciding which events to log -> always log input validation failures, authentication successes and failures, authorisation (access control) failures, session management failures, application errors, and use of higher-risk functions: adding or removing users, privilege changes, administrator actions, access to payment data, key rotation, data import and export, file uploads (websec-owasp-logging, "Design, implementation, and testing").
+  - if writing an entry -> record when, where, who and what for each event (websec-owasp-logging, "Design, implementation, and testing").
+  - if a value is sensitive -> do not record it directly; remove, mask, hash or encrypt session identifiers, access tokens, passwords, connection strings, keys, card and bank data, and sensitive personal data; strip usernames, passwords and sensitive query values from URLs before browser telemetry sends them, and mask form fields in session replays (websec-owasp-logging, "Design, implementation, and testing").
+  - if user input goes into log messages -> use a structured format such as JSON rather than plain text lines, which can be forged with carriage return and line feed characters, and limit the length of logged input (websec-owasp-logging, "Attacks on Logs").
+  - if logs are stored -> protect them against tampering, unauthorised reading and deletion, and detect when logging has stopped (websec-owasp-logging, "Deployment and operation"); where they live and for how long is in bsrs.investigation-logging.
+  - if the product logs model prompts and replies -> [inferred] they carry whatever users typed, including personal data and secrets; apply the same redaction, and see awsai.derived-data.
+  - in every case -> do not log blindly: a checklist approach creates "alarm fog" in which real problems go unseen; choose events by risk at design time (websec-owasp-logging, "Design, implementation, and testing").
+- skip when: [inferred] Never for a product with accounts; a static site with no user data needs little beyond server access logs.
+- story: The sheet's example of log injection: untrusted data containing CR and LF characters lets an attacker add an entry that looks as if it came from a completely different user (websec-owasp-logging, "Attacks on Logs").
+- source: OWASP Logging Cheat Sheet, section "Design, implementation, and testing" (also "Attacks on Logs", "Deployment and operation") [doc websec-owasp-logging]
+- evidence: "The following should usually not be recorded directly in the logs, but instead should be removed, masked, sanitized, hashed, or encrypted"
