@@ -4987,3 +4987,31 @@ reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-181 · Coding-styles brain: OWASP's Secure Coding with AI on the generated-code card
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 191). Freeze recall in
+experiments/coding-recall/memory-owasp-ai.md (frozen-owasp-ai.sha256)
+before reading. Fetch the OWASP "Secure Coding with AI" cheat sheet with
+plain curl into agents/researcher/findings/web-sources/coding/owasp-ai/;
+register TEXT key owaspai in coding-styles-brain/lookup.py and
+style_audit.py. Edit style.reviewing-generated-code: school, a tune or
+choose-when line, an evidence quote; audit; SKILL.md body; BRANCHES.md;
+README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- coding-styles-brain/cards/testing.md (style.reviewing-generated-code: OWASP school, a choose-when line, one evidence quote; source noted in the file header); lookup.py and style_audit.py TEXT key owaspai; coding-styles-brain/sources/owasp-secure-coding-ai.txt (gitignored); verified.tsv (120 quotes); SKILL.md body; BRANCHES.md; README; skill reinstalled
+- experiments/coding-recall/memory-owasp-ai.md (frozen, frozen-owasp-ai.sha256): 5 of 7 fully supported, 1 partly, 1 not in the sheet
+- agents/shared/findings.md → [R-181]
+
+**Closed:** 2026-12-05
+

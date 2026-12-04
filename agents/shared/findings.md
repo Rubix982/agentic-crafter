@@ -2574,3 +2574,11 @@ One card added to system-design-brain/cards/llm.md (llm.mcp-servers); evidence f
 - Not in recall: tool shadowing across servers; data exfiltration through legitimate tool calls; hashing the complete tool definition including annotations, which are hints, not enforcement; enforcing read-only at the data source (OWASP's CVE-2026-61788 example, cited as OWASP states it, not checked further); progressive scope minimisation and its list of common mistakes; one-click local setup having to show the exact command.
 Confidence: high for what the two documents say on the fetch date; both change often.
 
+## [R-181] Finding: OWASP's Secure Coding with AI on the generated-code card
+
+_Date: 2026-12-05_
+
+style.reviewing-generated-code gains the OWASP "Secure Coding with AI" cheat sheet (fetched 2026-12-05), written for agentic coding tools. One choose-when line (review every changed file; flag lockfile, CI, rules-file and test changes) and one evidence quote verified (120 quotes). Recall frozen first and flagged in advance as guesses (experiments/coding-recall/memory-owasp-ai.md): 5 of 7 fully supported (untrusted output, invented packages, context leakage, sandboxing, prompt injection through repository content and rules files, human accountability), 1 partly, 1 not in the sheet (asking for secure patterns in prompts; the sheet says it does not restate general secure coding guidance).
+- Not in recall: outdated dependency versions with known CVEs from training data; out-of-scope edits as "the most common review failure mode in agentic coding"; test fabrication and deletion (links to style.test-the-tests); rolling back and starting a fresh session after an untrusted fetch; CI agents as confused deputies; Unicode and markdown injection; propagation across sub-agents.
+Confidence: high for what the sheet says on the fetch date; it changes often.
+

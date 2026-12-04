@@ -15,6 +15,32 @@
 
 ## Closed cards
 
+### Card 191 · Coding-styles brain, OWASP's Secure Coding with AI on the generated-code card (R-181) · 2026-12-05
+
+1. **WHERE WE ARE.** style.reviewing-generated-code rests on two studies
+   (Pearce et al. 2022; Perry et al. 2023) and the review cards; OWASP now
+   publishes a "Secure Coding with AI" cheat sheet that no card cites.
+2. **WHAT WE ARE DOING.** Fetch the cheat sheet with plain curl and add it
+   as a school on style.reviewing-generated-code, with a tune or choose-when
+   line and an evidence quote checked by style_audit.py. Recall frozen first
+   (experiments/coding-recall/memory-owasp-ai.md).
+3. **WHY.** It is not known what the cheat sheet recommends beyond the
+   studies, or whether Claude would guess it correctly.
+4. **WHAT IS AFFECTED.** coding-styles-brain (cards/testing.md, lookup.py,
+   verified.tsv, SKILL.md body); style_audit.py; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the sheet gives practices the studies do
+   not (for example on secrets in prompts or on package names), the card
+   gains them; if it repeats them, the card cites it as agreement only.
+6. **CONSEQUENCE OF NOT DOING IT.** The card's advice rests on two
+   academic studies without the practitioners' checklist.
+
+   **Result.** The sheet adds practices the two studies do not: out-of-scope
+   edits as the most common review failure, deleted tests and weakened
+   assertions, rules files as persistent steering, and rolling back after an
+   untrusted fetch. The card gains them as a school and a choose-when line.
+   Recall 5 of 7 fully supported (I had flagged it as guesses).
+
+
 ### Card 190 · System-design brain, connecting tools through MCP servers (R-180) · 2026-12-05
 
 1. **WHERE WE ARE.** The llm cards cover tool permissions, untrusted output

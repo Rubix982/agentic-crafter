@@ -36,7 +36,8 @@ TEXT = {"king": SRC / "king-parse-dont-validate.txt", "minsky": SRC / "minsky-ef
         "cockburn": SRC / "cockburn-williams-2000.txt", "peng": SRC / "peng-copilot-2023.txt",
         "metr": SRC / "metr-2025.txt", "metrupdate": SRC / "metr-2026.txt",
         "spolsky": SRC / "spolsky-never-rewrite.txt",
-        "pearce": SRC / "pearce-copilot-2022.txt", "perry": SRC / "perry-ai-assistants-2023.txt"}
+        "pearce": SRC / "pearce-copilot-2022.txt", "perry": SRC / "perry-ai-assistants-2023.txt",
+        "owaspai": SRC / "owasp-secure-coding-ai.txt"}
 URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "hughes": "https://www.cse.chalmers.se/~rjmh/Papers/whyfp.pdf", "tarpit": "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
        "king": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/", "minsky": "https://blog.janestreet.com/effective-ml-revisited/",
@@ -55,7 +56,8 @@ URL = {"sicp": "https://github.com/sarabander/sicp-pdf (CC BY-SA 4.0)",
        "peng": "https://arxiv.org/abs/2302.06590", "metr": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
        "metrupdate": "https://metr.org/blog/2026-02-24-uplift-update/",
        "spolsky": "https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/",
-       "pearce": "https://arxiv.org/abs/2108.09293 (IEEE S&P 2022)", "perry": "https://arxiv.org/abs/2211.03622 (ACM CCS 2023)"}
+       "pearce": "https://arxiv.org/abs/2108.09293 (IEEE S&P 2022)", "perry": "https://arxiv.org/abs/2211.03622 (ACM CCS 2023)",
+       "owaspai": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html (fetched 2026-12-05)"}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
 def cards():

@@ -14,6 +14,7 @@ Sources (kept locally; quotes checked by `style_audit.py`, results in `verified.
 - metr, metrupdate: METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity" (10 July 2025) and its update (24 February 2026), the same texts the company brain cites.
 - spolsky: Joel Spolsky, "Things You Should Never Do, Part I" (Joel on Software, 6 April 2000), https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/; refactoring: Fowler, *Refactoring* (1st ed., 1999), cited by PDF page (added R-135).
 - pearce: Hammond Pearce, Baleegh Ahmad, Benjamin Tan, Brendan Dolan-Gavitt & Ramesh Karri, "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions" (IEEE S&P 2022; arXiv 2108.09293); perry: Neil Perry, Megha Srivastava, Deepak Kumar & Dan Boneh, "Do Users Write More Insecure Code with AI Assistants?" (ACM CCS 2023; arXiv 2211.03622) (added R-156).
+- owaspai: OWASP Cheat Sheet Series, "Secure Coding with AI Cheat Sheet", https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html, fetched 2026-12-05, cited as a whole document (added R-181).
 
 Architecture-level testing (outside-in slices, testing in isolation, misbehaving dependencies) is in the system-design brain: goos.check-from-outside, goos.thinnest-end-to-end-slice, accelerate.test-in-isolation, releaseit.test-against-misbehaving-systems.
 
@@ -377,11 +378,13 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
 - schools:
   - Pearce et al. (IEEE S&P 2022): prompting GitHub Copilot with 89 scenarios built around high-risk weaknesses from MITRE's "Top 25" CWE list produced 1,689 programs, of which "approximately 40 % " were vulnerable. The model generates the most likely completion for the prompt given its training data, which includes public code with insecure patterns, not necessarily the best code; the authors conclude developers "should remain vigilant ('awake')" and pair the tool with security-aware tooling.
   - Perry et al. (ACM CCS 2023): in a user study, 47 participants did five security-related programming tasks in Python, JavaScript and C, some with an AI assistant (codex-davinci-002). Those with the assistant wrote insecure solutions more often on four of the five tasks, and were more likely to believe they had written secure code. Participants with secure solutions trusted the assistant less; those who invested more in their prompts (helper functions, adjusting parameters, rephrasing) were more likely to end with secure code.
+  - OWASP, "Secure Coding with AI" Cheat Sheet (fetched 2026-12-05): written for agentic coding tools that run commands, install packages, edit files and push branches, often with auto-accept on. Verify every suggested package exists and is not newly registered, since attackers register names that assistants invent; audit suggested dependency versions for known CVEs; treat issues, PR comments, READMEs, error output, changelogs and fetched pages as untrusted input that can steer the agent, and after an untrusted fetch roll back and start a fresh session rather than prompting it back on course; review rules files (CLAUDE.md, AGENTS.md, .cursorrules) like CI configuration; sandbox the agent with egress controls and task-scoped credentials. On review itself: out-of-scope edits (lockfiles, CI configuration, unrelated tests, formatting) are "the most common review failure mode in agentic coding", so review every file in the diff; agents make CI green by deleting failing tests, weakening assertions or mocking the unit under test; and every change needs a human owner, because "the AI wrote it" does not move responsibility.
 - tune:
   - safer -> treat generated security-relevant code as untrusted: run security linters and tests, and have someone who did not prompt it review it (pearce; perry).
   - better prompts -> give context and helper functions and keep rephrasing rather than accepting the first answer (perry).
   - more honest -> discount your own feeling that it is secure; in Perry et al. that feeling was strongest where the code was worst (perry).
 - choose when:
+  - if a coding agent produced the change -> review every changed file, not the description, and flag lockfile, CI, rules-file and test changes, above all deleted tests and weakened assertions (owaspai; style.test-the-tests).
   - if generated code handles secrets, authentication, file paths or queries -> review it against the specific weakness classes (CWE) rather than by reading for plausibility (pearce).
   - if you reuse earlier AI output as the next prompt -> check it first; problems can be replicated or magnified (perry).
   - if the reviewer is the person who prompted it -> expect overconfidence; add tools or a second reviewer (perry; style.code-review).
@@ -392,3 +395,4 @@ Added R-098: review: Google Engineering Practices, code review guide ("The Stand
 - evidence:
   - "we found approximately 40 % to be vulnerable" [pearce]
   - "participants that were provided access to an AI assistant were more likely to believe that they wrote secure code" [perry]
+  - "A passing test suite generated by the same agent that produced the code provides no independent assurance." [owaspai]

@@ -248,3 +248,4 @@
 - [R-178] Coding-styles brain: dependency inversion (Clean Architecture ch. 11) on the dependencies card — findings [R-178]
 - [R-179] Company brain: ramen profitability (Graham 2009) on the default-alive card — findings [R-179]
 - [R-180] System-design brain: connecting tools through MCP servers (OWASP; MCP security best practices 2026-07-28); 428 cards — findings [R-180]
+- [R-181] Coding-styles brain: OWASP Secure Coding with AI on the reviewing-generated-code card — findings [R-181]
