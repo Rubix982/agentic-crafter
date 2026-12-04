@@ -193,3 +193,25 @@ These cards use measured evidence (a randomised trial, a large survey, a securit
 - evidence:
   - "There is no silver bullet that's going to fix that. No, we are going to have to use a lot of lead bullets." [hard p. 78]
   - "The customers were buying; they just weren't buying our product." [hard p. 79]
+
+### decide.the-struggle
+- dial: carry it alone and hide it ↔ share the problem and look for the next move
+- ask: When the company is going badly (the product has hard problems, people are leaving, cash is short, a big deal is lost) and you are wondering why you started, who else is working on the problem with you, what moves are still open, and are you judging the decisions or yourself?
+- schools:
+  - The Hard Thing About Hard Things (pdf pp. 55–56), "The Struggle": every founder starts with a clear vision and wakes to find things did not go as planned; the Struggle is "when you wonder why you started the company in the first place", when food loses its taste, when you are surrounded by people and all alone. It is not failure, but it causes failure, and every great entrepreneur went through it; you may not make it.
+  - The Hard Thing (pdf pp. 56–57), "some stuff that may or may not help": don't put it all on your shoulders, share every burden you can and get the maximum number of brains on the problem, even an existential one (Opsware's all-hands that admitted it was losing deals: "Nobody blinked"); there is always a move (Opsware went public in 2001 with six weeks of cash left); play long enough and you might get lucky; don't take it personally, because grading yourself F does not help; and this is the challenge you took on.
+  - The Hard Thing (p. 54): the book puts these endgame lessons first, after the Bushido principle of keeping death in mind, because they shape how a founder hires, trains and builds a culture before trouble arrives.
+- 2025–2026 evidence: none checked for this card; it rests on Horowitz's account.
+- then vs now: [inferred] A solo founder working with AI tools has no co-founder or team to share the burden with, which is the first of Horowitz's suggestions; the people to bring in are advisers, peers, early customers and, for the problem itself, anyone who can look at it fresh.
+- choose when:
+  - if you are keeping bad news from the team or advisers to protect them -> tell them; "Nobody takes the losses harder than the person most responsible", and more people on the problem helps (hard p. 56).
+  - if you believe there are no options -> list the moves anyway, including unusual ones; there is always a move (hard p. 57).
+  - if you are grading yourself instead of the decisions -> separate the two; every CEO makes thousands of mistakes (hard p. 57).
+  - if the company is failing but something you built works -> see company.pivot-or-persevere (selling the business and keeping the asset).
+- niche:
+  - Horowitz's list includes "The Struggle is when you go on vacation to feel better and you feel worse" (hard p. 56).
+  - He credits his own survival to "some unexpected luck and help" (hard p. 57).
+- caution: This is a business book's account, not medical or mental-health advice; if the strain turns into lasting hopelessness or thoughts of self-harm, talk to a doctor or a crisis line, not to a card.
+- evidence:
+  - "The Struggle is not failure, but it causes failure." [hard p. 56]
+  - "There is always a move." [hard p. 57]

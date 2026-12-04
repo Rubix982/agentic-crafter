@@ -2126,3 +2126,14 @@ One card appended to coding-styles-brain/cards/testing.md; 3 of 3 evidence quote
 - Coding description: "rewrite or refactor" added; Armstrong and Cardelli moved to the body only, to stay within 1,400 characters.
 Confidence: high.
 
+## [R-136] Finding: the struggle (when the founder wants to quit)
+
+_Date: 2026-12-05_
+
+One card appended to company-brain/cards/deciding.md; 2 of 2 evidence quotes verified (company verified.tsv, 123 quotes). Recall frozen first (experiments/company-recall/memory-23.md; "Nobody Cares" excluded because it was displayed earlier): 3 of 5 fully supported, 2 partly.
+- Supported: the description of the Struggle; "not failure, but it causes failure" and "where greatness comes from"; all five of the things that may help (don't put it all on your shoulders; always a move; play long enough; don't take it personally; separates the great).
+- Partly: ST4 ("There is no answer to the Struggle, but here are some things that helped me"; recall's "you can find solutions" is not the text); ST5 (the text says "you cannot be replaced"; "no one to give the problem to" is a paraphrase not in the text).
+- Not in recall: the Opsware all-hands ("Nobody blinked") and the 2001 IPO with six weeks of cash.
+- The card carries a caution that it is not medical or mental-health advice.
+Confidence: high for what the book says.
+

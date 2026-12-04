@@ -17,6 +17,31 @@
 
 ## Closed cards
 
+### Card 144 · Company brain, the struggle: when the founder wants to quit (R-136) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain (32 cards) covers decisions, money
+   and the team, but nothing on the founder's own state when the company is
+   going badly, which a solo founder carries without a co-founder to share
+   it.
+2. **WHAT WE ARE DOING.** Write one card (decide.the-struggle) from The Hard
+   Thing About Hard Things, "The Struggle" (pdf pp. ~54–57) and, if they
+   are short, "CEOs Should Tell It Like It Is" and "Nobody Cares" (user's
+   library); quotes checked by company_audit.py. Recall frozen first
+   (experiments/company-recall/memory-23.md).
+3. **WHY.** Advice to founders in trouble is usually encouragement; it is not
+   known which of Horowitz's concrete suggestions Claude states correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/deciding.md, verified.tsv,
+   SKILL.md body); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   what to do in the struggle; if lower, it corrects the claims. The card
+   will not give medical or mental-health advice.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain is silent at the point where a
+   founder is most likely to make a bad decision.
+
+   **Result.** Recall 3 of 5 fully supported, 2 partly; the card centres on
+   Horowitz's five suggestions and carries a not-medical-advice caution.
+   33 cards in the company brain.
+
 ### Card 143 · Coding-styles brain, rewrite from scratch or refactor in place (R-135) · 2026-12-05
 
 1. **WHERE WE ARE.** The coding-styles brain (29 cards) has changing

@@ -16,6 +16,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | management debt and politics: two in a box, counter-offers, reviews, remit, promotions (1 card) | built (R-130) | The Hard Thing About Hard Things |
 | Company & product | positioning: the two-sentence claim, the elevator test, the whole product (1 card) | built (R-131) | Crossing the Chasm |
 | Company & product | lead bullets: when a competitor's product is better (1 card) | built (R-132) | The Hard Thing About Hard Things |
+| Company & product | the struggle: the founder in a bad stretch (1 card) | built (R-136) | The Hard Thing About Hard Things |
 | Company & product | deciding under uncertainty: trust your estimate; feedback and delays; circle of competence; state the problem first; three-point estimates (5 cards, R-043 and R-053) | built (R-043) | Thinking Fast & Slow, Thinking in Systems, Great Mental Models; METR trial, DORA 2025, security disclosures |
 | Company & product | leading the first team: trust and conflict; giving control to people and AI agents (2 cards) | built (R-049) | The Five Dysfunctions of a Team, Turn the Ship Around!; Gallup 2025, Anthropic on agents |
 | Company & product | selling (built: company.first-sales); negotiating (built: company.negotiating, R-134); managing managers (not built) | partly built | How to Win Friends, The Personal MBA |

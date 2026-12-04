@@ -3730,3 +3730,29 @@ README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-136 · Company brain: the struggle (when the founder wants to quit)
+
+**Status:** closed
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 144). Freeze recall in
+experiments/company-recall/memory-23.md (sha256 appended to frozen.sha256)
+before reading. Read Horowitz, The Hard Thing About Hard Things (key hard),
+"The Struggle" (pdf pp. ~54–57), plus "Nobody Cares" (pdf p. ~80). Append
+decide.the-struggle to company-brain/cards/deciding.md; audit; SKILL.md
+body; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/deciding.md (decide.the-struggle appended); verified.tsv (123 quotes); BRANCHES.md; README; skill reinstalled (no description change)
+- experiments/company-recall/memory-23.md (frozen, frozen.sha256): 3 of 5 fully supported, 2 partly
+- agents/shared/findings.md → [R-136]
+
+**Closed:** 2026-12-05
+
