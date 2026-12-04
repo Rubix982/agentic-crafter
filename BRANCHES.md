@@ -100,6 +100,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |
 | Subscriptions | recurring-charge consent and cancelling: ROSCA, the vacated FTC rule and its 2026 restart, Germany's cancellation button (1 card, in pay.md) | built (R-171) | 15 U.S.C. 8403; 8th Cir. 2025; Federal Register 2026; BGB 312k (free; California ARL refused fetch) |
+| Tax on digital sales | VAT on software sold to consumers in the EU and UK: One Stop Shop non-Union scheme, UK registration, platforms, location evidence (1 card, in pay.md) | built (R-173) | European Commission OSS portal; HMRC guidance (free) |
 | Company: search channel | search traffic when AI summaries answer first (1 card, company brain) | built (R-066) | Pew 2025; Google blog and Search Central; The Personal MBA |
 | Company: first sales | the first sales conversations (1 card) | built (R-073) | The Personal MBA; How to Win Friends and Influence People; TechCrunch 2026 |
 | Company: brutal facts | hearing bad news in time (1 card, decide branch) | built (R-088) | Good to Great ch. 4; TechCrunch AI graveyard 2026 |

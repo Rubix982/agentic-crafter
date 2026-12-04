@@ -2501,3 +2501,14 @@ One card added to system-design-brain/cards/privacy.md (privacy.transfers-outsid
 - Not checkable here: Schrems II and the Privacy Shield (not on the fetched pages); the framework decision's date and the 2025 General Court judgment (secondary sources only).
 Confidence: high for the article texts and the Commission's list as of the fetch; not legal advice.
 
+## [R-173] Finding: tax on digital sales to consumers abroad
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/pay.md (pay.tax-on-digital-sales), evidence from the European Commission's One Stop Shop "Declare and pay" page, found in the saved copy (426 rows). Sources: the Commission's OSS portal (register; declare and pay) and HMRC's guidance on digital services to private consumers (last updated 28 March 2022, and still naming the EU scheme "MOSS"). Recall frozen first (experiments/payments-recall/memory-3.md): 1 fully supported, 5 partly, 1 not checkable.
+- Supported: quarterly non-Union returns due by the end of the following month (VT3).
+- Partly: the non-Union scheme for non-EU sellers of services is right, but "no threshold" is not on the fetched pages (VT2); platforms accounting for VAT is on HMRC's page for the UK, while the EU pages fetched mention deemed suppliers only for goods (VT4); the business-customer rule and two pieces of location evidence are on HMRC's page, not the EU's (VT5, VT7); UK registration for non-UK sellers is stated, but "from the first sale" and the 20% rate are not (VT6).
+- Not checkable: the 2015 and 2021 start dates (VT1).
+- Not in recall: nil returns are required for quarters with no EU sales; the deadline does not move for weekends or holidays; non-EU sellers may choose any member state of identification.
+Confidence: high for what the fetched pages say; not tax advice, and countries outside the EU and UK are not covered.
+

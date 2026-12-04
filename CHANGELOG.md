@@ -239,3 +239,4 @@
 - [R-170] Company brain: which entity and where (YC FAQ; IRS; Delaware franchise tax); 51 cards — findings [R-170]
 - [R-171] System-design brain: recurring charges and cancelling (ROSCA; Eighth Circuit 2025; FTC 2026; BGB 312k); 424 cards — findings [R-171]
 - [R-172] System-design brain: personal data leaving the EU (GDPR Articles 44–46, 49; Commission adequacy list); 425 cards — findings [R-172]
+- [R-173] System-design brain: tax on digital sales to consumers abroad (EU One Stop Shop; HMRC); 426 cards — findings [R-173]

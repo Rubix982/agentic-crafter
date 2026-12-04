@@ -189,3 +189,6 @@ sub-ftc-anprm-2026	https://www.govinfo.gov/content/pkg/FR-2026-03-13/html/2026-0
 sub-bgb-312k	https://www.gesetze-im-internet.de/bgb/__312k.html
 privacy-gdpr-transfers	https://www.legislation.gov.uk/eur/2016/679/article/46/adopted (also articles 44, 45 and 49)
 privacy-ec-adequacy	https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en
+vat-oss-register	https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/register-oss_en
+vat-oss-declare	https://vat-one-stop-shop.ec.europa.eu/one-stop-shop/declare-and-pay-oss_en
+vat-hmrc-digital	https://www.gov.uk/guidance/the-vat-rules-if-you-supply-digital-services-to-private-consumers

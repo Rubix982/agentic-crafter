@@ -11,6 +11,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc pay-pcissc-saqa-2025: PCI Security Standards Council blog, "Important Updates Announced for Merchants Validating to Self-Assessment Questionnaire A" (30 January 2025)
 - doc webhooks-standard: Standard Webhooks specification (standard-webhooks/standard-webhooks on GitHub, spec/standard-webhooks.md); doc webhooks-owasp-ssrf: OWASP Server-Side Request Forgery Prevention Cheat Sheet; both fetched 2026-12-04 as markdown, cited by "## " section (added R-076)
 - Added R-171, fetched 2026-12-05, cited as whole documents: doc sub-rosca: 15 U.S.C. 8403 (Restore Online Shoppers' Confidence Act), Cornell LII; doc sub-ca8-negopt: Custom Communications, Inc. v. FTC, No. 24-3137 (8th Cir., filed 8 July 2025), from the court's ECF host (its media host's TLS certificate did not match and was not bypassed); doc sub-ftc-recodify-2026: FTC final rule restoring the pre-2024 Negative Option Rule text, 91 FR (12 February 2026), FR Doc. 2026-02866, from govinfo.gov; doc sub-ftc-anprm-2026: FTC advance notice of proposed rulemaking on the Negative Option Rule (13 March 2026), FR Doc. 2026-04952, from govinfo.gov; doc sub-bgb-312k: Bürgerliches Gesetzbuch § 312k (German original, gesetze-im-internet.de; the official English translation predates the section). California's Automatic Renewal Law (leginfo.legislature.ca.gov) refused a plain fetch (403) and is not used.
+- Added R-173, fetched 2026-12-05, cited as whole documents: doc vat-oss-register and vat-oss-declare: European Commission, VAT One Stop Shop portal, "Register" and "Declare and pay" pages, https://vat-one-stop-shop.ec.europa.eu/; doc vat-hmrc-digital: HMRC, "The VAT rules if you supply digital services to private consumers" (gov.uk; last updated 28 March 2022).
 
 General idempotency and retries are in the ddia.* and aip.* cards; secrets in websec.secrets-out-of-code.
 
@@ -128,4 +129,21 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - story: The FTC's 2024 amendments, meant to make cancelling as easy as signing up, were vacated in full on procedure, not on substance; the court wrote that it did "not endorse the use of unfair and deceptive practices in negative option marketing", and ROSCA's three duties never stopped applying (sub-ca8-negopt; sub-rosca).
 - source: 15 U.S.C. 8403 (Restore Online Shoppers' Confidence Act), Cornell LII [doc sub-rosca]
 - evidence: "provides simple mechanisms for a consumer to stop recurring charges from being placed on the consumer’s credit card, debit card, bank account, or other financial account"
+
+### pay.tax-on-digital-sales
+- phase: integrations
+- ask: If the product sells software or digital services to private consumers in other countries (the EU, the UK), who charges and pays their VAT: you, registered there, or a platform that sells on your behalf; and does checkout capture what is needed to show where each consumer lives?
+- drives: Selling directly or through a platform, app store or reseller; VAT registration (the EU's One Stop Shop non-Union scheme, UK VAT); quarterly returns; location evidence captured at checkout; how business customers' VAT numbers are collected.
+- branches:
+  - if you are established outside the EU and supply services to consumers in the EU -> you can register for the One Stop Shop's non-Union scheme, choosing any member state as your member state of identification, and declare your EU consumer sales there (vat-oss-register).
+  - once registered in the non-Union scheme -> file a One Stop Shop VAT return for every calendar quarter by the end of the following month (30 April, 31 July, 31 October, 31 January), with a nil return for a quarter with no EU sales; the deadline does not move when it falls on a weekend or public holiday (vat-oss-declare).
+  - if you sell digital services to UK consumers from outside the UK -> those supplies are liable to UK VAT and you need to register for UK VAT (vat-hmrc-digital).
+  - if you sell through a third-party platform or marketplace -> in the UK the platform accounts for the VAT instead of you (vat-hmrc-digital); [inferred] for the EU, check the platform's terms for who is treated as the supplier before assuming the same.
+  - if the customer says it is a business -> HMRC treats the sale as business-to-business when the customer gives a valid VAT registration number (or other evidence you choose to accept), and the customer then accounts for the VAT; otherwise charge the VAT due in the customer's country (vat-hmrc-digital).
+  - at checkout -> keep two pieces of information showing where the consumer normally lives; HMRC suggests that small businesses ask for the billing address or the phone number's country and take the other piece from the payment provider (vat-hmrc-digital).
+  - if a payment or billing provider offers to "handle tax" -> [inferred] find out whether it is the legal seller to your customers (then it accounts for the VAT) or only calculates the tax (then you still register and file).
+- skip when: [inferred] Sales only to businesses, or only to consumers in your own country; the second still needs your own country's rules.
+- story: HMRC's page, last updated 28 March 2022, still calls the EU scheme for non-EU sellers the "Non-Union VAT MOSS", while the European Commission's portal calls it the One Stop Shop's non-Union scheme; one authority's description of another's rules can lag, so read each authority's own page (vat-hmrc-digital; vat-oss-register).
+- source: European Commission, VAT One Stop Shop, "Declare and pay" [doc vat-oss-declare]
+- evidence: "The tax period is the calendar quarter for the non-Union and Union scheme and the calendar month for the import scheme."
 

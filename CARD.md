@@ -15,6 +15,38 @@
 
 ## Closed cards
 
+### Card 182 · System-design brain, tax on digital sales to consumers abroad (R-173) · 2026-12-05
+
+1. **WHERE WE ARE.** The payments cards cover money amounts, card-data
+   scope, webhooks and subscription cancelling, but no card asks who
+   charges and pays VAT when software is sold to consumers in other
+   countries; "VAT", "One Stop Shop" and "merchant of record" appear nowhere.
+2. **WHAT WE ARE DOING.** Write one card (pay.tax-on-digital-sales) in
+   system-design-brain/cards/pay.md from tax authorities' own guidance,
+   fetched with plain curl: the European Commission's VAT One Stop Shop
+   pages (non-Union scheme) and HMRC's guidance on digital services to UK
+   consumers; evidence checked by audit.py. Recall frozen first
+   (experiments/payments-recall/memory-3.md).
+3. **WHY.** It is not known whether Claude states the thresholds (or their
+   absence for non-EU sellers), the schemes, and when a platform is treated
+   as the seller.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If non-EU sellers owe EU VAT from the first
+   consumer sale, the card's first branch is to decide between registering
+   (OSS) and selling through a merchant of record or app store; if a
+   threshold applies, it says so.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder outside the EU sells
+   subscriptions to EU or UK consumers and owes tax nobody collected.
+
+   **Result.** The fetched EU pages describe the non-Union scheme and its
+   quarterly returns but do not state the threshold position for non-EU
+   sellers, so the card does not claim one; the UK page says non-UK sellers
+   need UK VAT registration and that platforms account for VAT on sales
+   through them. Recall: 1 fully supported, 5 partly, 1 not checkable. 426
+   cards.
+
+
 ### Card 181 · System-design brain, personal data leaving the EU (R-172) · 2026-12-05
 
 1. **WHERE WE ARE.** The privacy cards cover the GDPR's reach (Art. 3),

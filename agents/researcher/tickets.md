@@ -4752,3 +4752,32 @@ commit and push, chained with &&. Not legal advice.
 
 **Closed:** 2026-12-05
 
+### R-173 · System-design brain: tax on digital sales to consumers abroad
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 182). Freeze recall in
+experiments/payments-recall/memory-3.md (hash appended to frozen.sha256)
+before reading. Fetch with plain curl (each into its own scratchpad folder,
+text into system-design-brain/sources/): the European Commission's VAT One
+Stop Shop guidance (non-Union scheme for non-EU sellers of services) and
+HMRC's guidance on VAT for digital services sold to UK consumers. Register
+WEB keys in lookup.py and source-urls.tsv. Add pay.tax-on-digital-sales to
+cards/pay.md; audit; BRANCHES.md; README; SKILL.md count; reinstall; commit
+and push, chained with &&. Not tax advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.tax-on-digital-sales; sources noted in the file header); lookup.py WEB keys vat-oss-register, vat-oss-declare, vat-hmrc-digital; source-urls.tsv; verified.tsv (426 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/payments-recall/memory-3.md (hash appended to frozen.sha256): 1 fully supported, 5 partly, 1 not checkable
+- agents/shared/findings.md → [R-173]
+
+**Closed:** 2026-12-05
+
