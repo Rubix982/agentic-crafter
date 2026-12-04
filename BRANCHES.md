@@ -8,6 +8,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | what not to build; raise or bootstrap (2 cards) | built (R-042) | The Goal (file named Theory of Constraints), 80/20 Principle, Personal MBA, Zero to One, Hard Thing |
 | Company & product | first customers and distribution (2 cards) | built (R-040) | Crossing the Chasm, Zero to One, Innovator's Dilemma |
 | Company & product | pricing; pivot or persevere; first hires (3 cards) | built (R-041) | Personal MBA, Lean Startup, Hard Thing About Hard Things, Zero to One |
+| Company & product | free plan, free trial or paid from the start (1 card) | built (R-184) | The Lean Startup; Graham 2009; RevenueCat 2026 |
 | Company & product | is it working: cohorts, vanity metrics, product-market fit survey, weekly growth rate (1 card) | built (R-118, R-168) | Lean Startup; Andreessen 2007; Vohra (Superhuman); RevenueCat 2026; Graham 2012 |
 | Company & product | founder foundations: ownership, possession, control; board size; 83(b) (1 card, US-specific) | built (R-119) | Zero to One; IRS Form 15620; 26 U.S.C. 83 |
 | Company & product | do things that don't scale: first users by hand, concierge, consulting for one user (1 card) | built (R-122) | Graham 2013; Lean Startup; TechCrunch 2026 |

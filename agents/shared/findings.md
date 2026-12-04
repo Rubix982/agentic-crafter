@@ -2596,3 +2596,12 @@ _Date: 2026-12-05_
 llm.retrieval-permissions gains five branches from OWASP's RAG Security Cheat Sheet (fetched 2026-12-05): access-control metadata on every chunk, checked at retrieval time ("the most common compliance failure in enterprise RAG deployments"); cascading deletion of chunks, embeddings and cached answers; permission-scoped caches; embeddings treated as sensitive; failing closed (return nothing rather than a filtered subset; do not answer from model memory when retrieval fails). The quoted phrases were checked against the saved copy; the audited evidence quote (LLM08) is unchanged. Recall frozen first and flagged as guesses (experiments/agents-recall/memory-4.md): 7 of 7 supported at the level of the sheet's headings; the specifics above were not in recall.
 Confidence: high for what the sheet says on the fetch date.
 
+## [R-184] Finding: a free plan, a free trial or paid from the start
+
+_Date: 2026-12-05_
+
+One card added to company-brain/cards/money-and-people.md (company.free-or-paid); 2 evidence quotes verified (178 quotes). Sources already registered: The Lean Startup (the free-trial sign-up rate as a leap-of-faith assumption, pdf p. 98; Wealthfront's freemium game, 450,000 players and fourteen paying sign-ups, pdf pp. 163–164), Graham's "Ramen Profitable" (Joe Kraus's charge-from-the-start rule and Graham's objection), RevenueCat's August 2026 AI-app data (freemium 66.8% of high retainers against 55.4% of low; hard paywalls under 2%; 7-day trials favoured on weekly and monthly plans, reversed on annual).
+- No recall test: the passages were read while checking that the sources held usable material, before a recall file could be frozen.
+- The sources disagree about charging early; the card records Kraus, Graham and Ries side by side and keeps RevenueCat's own caveat that its patterns are not proof of causation.
+Confidence: high for what the sources say.
+

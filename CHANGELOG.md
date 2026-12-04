@@ -251,3 +251,4 @@
 - [R-181] Coding-styles brain: OWASP Secure Coding with AI on the reviewing-generated-code card — findings [R-181]
 - [R-182] System-design brain: approvals bound to the exact tool call (OWASP AI Agent Security) on the tool-permissions card — findings [R-182]
 - [R-183] System-design brain: OWASP RAG Security on the retrieval-permissions card — findings [R-183]
+- [R-184] Company brain: a free plan, a free trial or paid from the start (Lean Startup; Graham; RevenueCat 2026); 52 cards — findings [R-184]

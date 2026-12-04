@@ -5068,3 +5068,29 @@ audit; BRANCHES.md; README; reinstall; commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-184 · Company brain: a free plan, a free trial or paid from the start
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 194). No recall test (passages read before a
+recall file could be frozen; recorded on the card). Sources already
+registered: lean (The Lean Startup, pdf pp. 98, 163–164), pg-ramen-2009,
+revenuecat-ai-retention-2026. Confirm `grep -c "^### company.free-or-paid"`
+is 0. Add the card after company.pricing in cards/money-and-people.md;
+audit; BRANCHES.md; README; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/money-and-people.md (company.free-or-paid, before company.pivot-or-persevere); verified.tsv (178 quotes); BRANCHES.md; README; skill reinstalled
+- no recall file: the passages were read before one could be frozen (stated on the card and in findings)
+- agents/shared/findings.md → [R-184]
+
+**Closed:** 2026-12-05
+

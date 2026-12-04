@@ -15,6 +15,35 @@
 
 ## Closed cards
 
+### Card 194 · Company brain, a free plan, a free trial or paid from the start (R-184) · 2026-12-05
+
+1. **WHERE WE ARE.** company.pricing covers the unit and level of a price;
+   no card asks whether users get a free plan, a free trial, or must pay
+   from the start, and "freemium" appears only in passing.
+2. **WHAT WE ARE DOING.** Write one card (company.free-or-paid) from The
+   Lean Startup (the free-trial sign-up rate as an assumption to test; the
+   Wealthfront freemium case), Graham's "Ramen Profitable" (Joe Kraus's
+   charge-from-the-start rule and Graham's objection) and RevenueCat's 2026
+   AI-app data on trials and freemium; quotes checked by company_audit.py.
+   No recall test: these passages were read while checking the sources were
+   usable, before a recall file could be frozen.
+3. **WHY.** It is not known on any card what the sources say about free
+   plans versus trials, or how the 2026 data line up with the books.
+4. **WHAT IS AFFECTED.** company-brain (cards/money-and-people.md,
+   verified.tsv); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If the books and the data disagree about
+   charging early, the card carries both sides; if they agree, it states
+   the shared rule.
+6. **CONSEQUENCE OF NOT DOING IT.** A founder picks a free plan by default
+   and reads sign-ups as demand.
+
+   **Result.** The sources disagree about charging early (Kraus against
+   Graham, with Ries testing the assumption through a minimum product), and
+   RevenueCat's 2026 data favour freemium and short trials for subscription
+   apps as correlations only; the card carries all three. No recall test.
+   52 cards in the company brain.
+
+
 ### Card 193 · System-design brain, OWASP RAG Security on the retrieval-permissions card (R-183) · 2026-12-05
 
 1. **WHERE WE ARE.** llm.retrieval-permissions rests on the OWASP Top 10 for

@@ -48,6 +48,29 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "the hardest requests cost an order of magnitude more than simple ones" [cursor-pricing-2025]
   - "Our recent pricing changes for individual plans were not communicated clearly, and we take full responsibility." [cursor-pricing-2025]
 
+### company.free-or-paid
+- dial: free plan for everyone ↔ paid from the start (with or without a trial)
+- ask: Do new users get a free plan, a time-limited free trial, or must they pay from the start; which of these tests whether people will pay, and what number will show it?
+- schools:
+  - The Lean Startup (pdf p. 98): for a service sold with a one-month free trial, the share of people who see the offer and sign up is a leap-of-faith assumption, often "buried in a single cell in a spreadsheet" (say 10 percent); test it with a minimum viable product before building the features the trial promises.
+  - The Lean Startup (pdf pp. 163–164), Wealthfront: its free game kaChing was meant to turn players into paying clients (a freemium model). It drew more than 450,000 players, which Ries calls a vanity metric; when the paid product launched, the conversion rate was close to zero, fourteen sign-ups against the hundreds the model predicted. Customers also found the mix of game and real money management confusing: "the freemium strategy was getting in the way by promoting confusion about the company's positioning." The company pivoted.
+  - Graham, "Ramen Profitable" (2009): Joe Kraus argues for putting the business model in beta with the product, getting people to pay from the beginning; Graham calls that too constraining, since Facebook did not and did better than most, but suggests it to unfocused founders, hoping the constraint will prod them into action. A ramen profitable company need not make money the way it finally will.
+- 2025–2026 evidence: RevenueCat (August 2026), across 3,519 AI subscription apps on its platform: freemium is more common among the best-retaining apps (66.8% against 55.4% among the worst), hard paywalls are under 2% of AI apps, a 7-day trial is 12.7 points more common among high retainers, and no trial at all is 23.7 points more common among low retainers; trials are associated with better retention on weekly and monthly plans, the opposite on annual plans. RevenueCat says these are "patterns, not proof of causation" (revenuecat-ai-retention-2026).
+- then vs now: [inferred] Ries's case is a free consumer game whose players were the wrong people for the paid product; RevenueCat's 2026 apps sell one product, free and paid versions of the same thing. A free plan helps when the free use leads into the paid one, and misleads when it attracts a different audience.
+- choose when:
+  - if the business model rests on a conversion rate (trial to paid, free to paid) -> write the number down as an assumption and measure it with the smallest offer that can, before building the features behind it (lean p. 98).
+  - if free users are a different group from the people you want to pay -> count conversions to paid, not free sign-ups; free sign-ups alone are a vanity metric (lean pp. 163–164; company.is-it-working).
+  - if a subscription app is on weekly or monthly plans -> a short trial (RevenueCat's high retainers favour 7 days) tends to go with better retention; on annual plans the pattern reverses (revenuecat-ai-retention-2026).
+  - if the founders cannot decide what to build -> asking customers to pay for something is a way to force focus (pg-ramen-2009).
+- books differ: Kraus, as Graham reports him, would have people pay from the start; Graham says that is too constraining and cites Facebook; The Lean Startup wants the payment assumption tested early but through a minimum product, not necessarily by charging everyone.
+- niche:
+  - Wealthfront's first paid launch had only seven amateur managers good enough to manage other people's money, far fewer than the model expected (lean p. 163).
+  - RevenueCat notes the low-retention profile (newer apps, no trial, weekly plans, higher prices) looks like a playbook for turning a spike in attention into revenue quickly (revenuecat-ai-retention-2026).
+- caution: RevenueCat's data are correlations among apps on its own platform, and it says better retention may cause the trial choices rather than result from them. Ries's and Graham's cases are single companies.
+- evidence:
+  - "Far from being a clever way of acquiring customers, the freemium strategy was getting in the way by promoting confusion about the company's positioning." [lean p. 164]
+  - "Freemium runs 11.4 points more common among high retainers (66.8% versus 55.4%)." [revenuecat-ai-retention-2026]
+
 ### company.pivot-or-persevere
 - dial: persevere with the plan ↔ change the strategy
 - ask: When results are ambiguous, how do you decide whether to change direction, what do you keep when you do, and how many changes can you still afford?
