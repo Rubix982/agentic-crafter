@@ -182,3 +182,8 @@ lic-agpl3	https://spdx.org/licenses/AGPL-3.0-only.html (gnu.org/licenses/agpl-3.
 lic-gpl3	https://spdx.org/licenses/GPL-3.0-only.html (gnu.org/licenses/gpl-3.0.txt timed out on 2026-12-05)
 lic-apache2	https://www.apache.org/licenses/LICENSE-2.0.txt
 lic-mit	https://opensource.org/license/mit
+sub-rosca	https://www.law.cornell.edu/uscode/text/15/8403
+sub-ca8-negopt	https://ecf.ca8.uscourts.gov/opndir/25/07/243137P.pdf
+sub-ftc-recodify-2026	https://www.govinfo.gov/content/pkg/FR-2026-02-12/html/2026-02866.htm
+sub-ftc-anprm-2026	https://www.govinfo.gov/content/pkg/FR-2026-03-13/html/2026-04952.htm
+sub-bgb-312k	https://www.gesetze-im-internet.de/bgb/__312k.html

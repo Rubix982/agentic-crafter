@@ -10,6 +10,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc pay-stripe-security-guide: Stripe Docs, "Integration security guide", https://docs.stripe.com/security/guide
 - doc pay-pcissc-saqa-2025: PCI Security Standards Council blog, "Important Updates Announced for Merchants Validating to Self-Assessment Questionnaire A" (30 January 2025)
 - doc webhooks-standard: Standard Webhooks specification (standard-webhooks/standard-webhooks on GitHub, spec/standard-webhooks.md); doc webhooks-owasp-ssrf: OWASP Server-Side Request Forgery Prevention Cheat Sheet; both fetched 2026-12-04 as markdown, cited by "## " section (added R-076)
+- Added R-171, fetched 2026-12-05, cited as whole documents: doc sub-rosca: 15 U.S.C. 8403 (Restore Online Shoppers' Confidence Act), Cornell LII; doc sub-ca8-negopt: Custom Communications, Inc. v. FTC, No. 24-3137 (8th Cir., filed 8 July 2025), from the court's ECF host (its media host's TLS certificate did not match and was not bypassed); doc sub-ftc-recodify-2026: FTC final rule restoring the pre-2024 Negative Option Rule text, 91 FR (12 February 2026), FR Doc. 2026-02866, from govinfo.gov; doc sub-ftc-anprm-2026: FTC advance notice of proposed rulemaking on the Negative Option Rule (13 March 2026), FR Doc. 2026-04952, from govinfo.gov; doc sub-bgb-312k: Bürgerliches Gesetzbuch § 312k (German original, gesetze-im-internet.de; the official English translation predates the section). California's Automatic Renewal Law (leginfo.legislature.ca.gov) refused a plain fetch (403) and is not used.
 
 General idempotency and retries are in the ddia.* and aip.* cards; secrets in websec.secrets-out-of-code.
 
@@ -111,3 +112,20 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - story: The Python documentation's own illustration: in binary floating point, 0.1 + 0.1 + 0.1 - 0.3 comes out as 5.5511151231257827e-017 rather than zero, which is why decimal is preferred in accounting applications with strict equality invariants (money-py-decimal).
 - source: Stripe Docs, "Supported currencies" [doc money-stripe-currencies]
 - evidence: "For the following zero-decimal currencies, the charge and the amount are the same, without requiring multiplication."
+
+### pay.recurring-consent-and-cancel
+- phase: integrations
+- ask: If customers are charged again automatically (a subscription, a renewal, a trial that converts), are the terms shown before the payment details are taken, is the customer's express consent recorded before the first charge, and can they stop the charges as simply as they started them, including, for consumers in Germany, through the cancellation button the law prescribes?
+- drives: The checkout page and its disclosures; a consent record per subscription; the cancel flow and its confirmation message; which countries' consumer rules the product sells under; what the billing provider's hosted pages already do.
+- branches:
+  - if US consumers subscribe online -> ROSCA makes the charge unlawful unless the seller clearly and conspicuously discloses all material terms before obtaining billing information, obtains express informed consent before charging, and provides simple mechanisms to stop recurring charges (sub-rosca).
+  - if you were relying on the FTC's 2024 "click to cancel" rule -> the Eighth Circuit vacated it in full on 8 July 2025, because the FTC did not issue a preliminary regulatory analysis after an administrative law judge found the rule would meet the $100 million impact threshold; the FTC restored the rule's earlier text effective 12 February 2026 (sub-ca8-negopt; sub-ftc-recodify-2026).
+  - if you want to know what comes next federally -> the FTC opened a new rulemaking with an advance notice on 13 March 2026 (comments closed 13 April 2026); it says the restored 1973 rule applies only to prenotification plans and does not reach most modern negative option marketing, and that ROSCA is the only federal law primarily designed for it; a Federal Register search on 5 December 2026 found no proposed rule since (sub-ftc-anprm-2026).
+  - if consumers in Germany can sign a paid ongoing contract on your website -> provide a permanently available cancellation button labelled "Verträge hier kündigen" (or an equally clear wording) that leads straight to a confirmation page asking for the kind of cancellation, identification, the contract, the end date and where to send the confirmation, with a button labelled "jetzt kündigen"; confirm the cancellation immediately in text form with its date and time (sub-bgb-312k).
+  - if the German button is missing -> the consumer may cancel at any time without notice period (sub-bgb-312k).
+  - if you sell to Californians -> [inferred] check the state's Automatic Renewal Law before launch; its official text refused a plain fetch, so this card does not state its terms.
+- skip when: [inferred] One-off purchases with no automatic repeat charge; business-to-business contracts still need the terms disclosed, but the consumer rules above do not apply as written.
+- story: The FTC's 2024 amendments, meant to make cancelling as easy as signing up, were vacated in full on procedure, not on substance; the court wrote that it did "not endorse the use of unfair and deceptive practices in negative option marketing", and ROSCA's three duties never stopped applying (sub-ca8-negopt; sub-rosca).
+- source: 15 U.S.C. 8403 (Restore Online Shoppers' Confidence Act), Cornell LII [doc sub-rosca]
+- evidence: "provides simple mechanisms for a consumer to stop recurring charges from being placed on the consumer’s credit card, debit card, bank account, or other financial account"
+

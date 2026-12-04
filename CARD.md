@@ -15,6 +15,39 @@
 
 ## Closed cards
 
+### Card 180 · System-design brain, recurring charges and cancelling (R-171) · 2026-12-05
+
+1. **WHERE WE ARE.** The payments cards cover money amounts, card-data
+   scope and webhooks, and saas.tenant-lifecycle covers what happens after
+   cancellation, but no card says what the law requires of a subscription's
+   sign-up and cancel flow; "auto-renew", "ROSCA" and "click to cancel"
+   appear nowhere.
+2. **WHAT WE ARE DOING.** Write one card (pay.recurring-consent-and-cancel)
+   in system-design-brain/cards/pay.md from primary legal texts fetched with
+   plain curl: ROSCA (15 U.S.C. 8403), California's Automatic Renewal Law
+   (Bus. & Prof. Code 17602) if reachable, the Eighth Circuit's 2025 decision
+   on the FTC's negative option rule, and the current status of that rule;
+   evidence checked by audit.py. Recall frozen first
+   (experiments/payments-recall/memory-2.md).
+3. **WHY.** It is not known whether Claude states what ROSCA requires, what
+   happened to the FTC's "click to cancel" rule, and California's rules.
+4. **WHAT IS AFFECTED.** system-design-brain (cards/pay.md, lookup.py,
+   source-urls.tsv, verified.tsv); BRANCHES.md; README; SKILL.md count.
+5. **CONCLUSION IF WE DO IT.** If the federal rule is vacated and state law
+   still requires online cancellation, the card's branches follow the state
+   rules and ROSCA; if the federal rule is in force, it leads.
+6. **CONSEQUENCE OF NOT DOING IT.** A subscription product ships a
+   cancel-by-email flow or a pre-ticked renewal that state or federal law
+   forbids.
+
+   **Result.** The FTC's 2024 rule is vacated (8 July 2025), the pre-2024
+   text restored (12 February 2026), and a new rulemaking open since March
+   2026 with no proposed rule found; so the card leads with ROSCA's three
+   duties and adds Germany's cancellation button. California's law refused a
+   plain fetch and is flagged, not stated. Recall: 3 fully supported, 1
+   partly, 2 not checkable. 424 cards in the system-design brain.
+
+
 ### Card 179 · Company brain, which entity and where (R-170) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain covers founder equity, the 83(b)

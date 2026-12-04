@@ -2479,3 +2479,15 @@ One card appended to company-brain/cards/focus-and-money.md (company.which-entit
 - The $85,165 figure is arithmetic from Delaware's rate table ($250 plus 999 × $85), marked as such on the card.
 Confidence: high for what the published rules say on the fetch date; not legal or tax advice, and home-country law for founders outside the US is not covered.
 
+## [R-171] Finding: recurring charges and cancelling
+
+_Date: 2026-12-05_
+
+One card added to system-design-brain/cards/pay.md (pay.recurring-consent-and-cancel), evidence from 15 U.S.C. 8403, found in the saved copy (424 rows). Primary sources: ROSCA (Cornell LII); the Eighth Circuit's opinion in Custom Communications v. FTC (filed 8 July 2025), from the court's ECF host because its media host's TLS certificate did not match (not bypassed); the FTC's February 2026 final rule restoring the pre-2024 Negative Option Rule text and its March 2026 advance notice, both from govinfo.gov because the Federal Register's full-text endpoint was throttled; BGB section 312k in German (the official English translation predates the section). California's Automatic Renewal Law refused a plain fetch (403) and is not stated on the card. Recall frozen first (experiments/payments-recall/memory-2.md).
+- Supported: ROSCA's three conditions (RC1); the Eighth Circuit's full vacatur on 8 July 2025 for want of a preliminary regulatory analysis after the $100 million finding (RC4); Germany's cancellation button in section 312k (RC6; the 2022 start date not checked).
+- Partly: the 2024 rule's announcement and effective dates (RC3) were not checked against a primary source.
+- Not checkable here: ROSCA's data-pass section (RC2, not fetched) and California's 2025 amendments (RC5, 403).
+- Not in recall: the FTC restored the pre-2024 text effective 12 February 2026; the advance notice of 13 March 2026 (comments to 13 April) says the restored rule covers only prenotification plans and that ROSCA is the only federal law primarily designed for negative option marketing; section 312k's exact button labels ("Verträge hier kündigen", "jetzt kündigen"), the confirmation-page fields, and the consumer's right to cancel at any time without notice if the button is missing.
+- A Federal Register API search on 5 December 2026 (FTC, "negative option", newest first) found no proposed rule after the March 2026 notice; that is a search result, not a statement by the FTC.
+Confidence: high for what the fetched texts say; not legal advice, and state laws other than those named are not covered.
+

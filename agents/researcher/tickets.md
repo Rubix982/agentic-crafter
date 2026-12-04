@@ -4693,3 +4693,33 @@ commit and push, chained with &&. US-specific; not legal or tax advice.
 
 **Closed:** 2026-12-05
 
+### R-171 · System-design brain: recurring charges and cancelling
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 180). Freeze recall in
+experiments/payments-recall/memory-2.md (hash appended to frozen.sha256)
+before reading. Fetch with plain curl (each into its own scratchpad folder,
+text into system-design-brain/sources/): 15 U.S.C. 8403 (Cornell LII);
+California Business and Professions Code 17602 (leginfo) if reachable; the
+Eighth Circuit opinion in Custom Communications v. FTC (2025); one primary
+source for the rule's status in 2026. Register WEB keys in lookup.py and
+source-urls.tsv. Add pay.recurring-consent-and-cancel to cards/pay.md;
+audit; BRANCHES.md; README; SKILL.md count; reinstall; commit and push,
+chained with &&. Not legal advice.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- system-design-brain/cards/pay.md (pay.recurring-consent-and-cancel; sources noted in the file header); lookup.py WEB keys sub-rosca, sub-ca8-negopt, sub-ftc-recodify-2026, sub-ftc-anprm-2026, sub-bgb-312k; source-urls.tsv; verified.tsv (424 rows); README and SKILL.md counts; BRANCHES.md; skill reinstalled
+- experiments/payments-recall/memory-2.md (hash appended to frozen.sha256): 3 fully supported, 1 partly, 2 not checkable
+- agents/shared/findings.md → [R-171]
+
+**Closed:** 2026-12-05
+

@@ -1,6 +1,6 @@
 # System-design brain
 
-A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 423 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
+A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 424 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
 - what the answer drives (which parts of the design change),
 - if → then branches,
@@ -163,6 +163,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 | ir +1 | Manning, Raghavan & Schütze, Introduction to Information Retrieval, ch. 2 |
 | agents 1 | Russell & Norvig, AIMA 3rd ed., §2.2; METR, "Recent Frontier Models Are Reward Hacking" (June 2025) |
 | pay +1 (webhooks) | Standard Webhooks specification; OWASP SSRF Prevention Cheat Sheet |
+| pay +1 (subscriptions) | 15 U.S.C. 8403 (ROSCA); Custom Communications v. FTC (8th Cir. 2025); FTC Federal Register notices of 12 February and 13 March 2026; BGB section 312k |
 | webq +1 | Google Search Central, "Introduction to robots.txt" and "Block Search indexing with noindex"; "Overview of the Google-Extended token" |
 | webq +1 (i18n) | W3C, "Choosing & applying a character encoding" and "Personal names around the world"; Unicode CLDR, "Plural Rules" |
 | azai 7, awsai 8 | Azure Architecture Center AI guidance (2026); AWS Well-Architected Generative AI Lens (2025) |

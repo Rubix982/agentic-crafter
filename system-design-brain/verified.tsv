@@ -270,6 +270,7 @@ mail.sender-requirements	google-senders	section "Requirements for sending 5,000 
 pay.card-data-scope	pay-stripe-pci-guide	whole document	in the saved copy	2026-12-05
 pay.sending-webhooks	webhooks-standard	section "Specification"	in the cited section	2026-12-05
 pay.money-amounts	money-stripe-currencies	whole document	in the saved copy	2026-12-05
+pay.recurring-consent-and-cancel	sub-rosca	whole document	in the saved copy	2026-12-05
 privacy.breach-72-hours	privacy-gdpr	section "Article 33"	in the cited section	2026-12-05
 privacy.processors-and-requests	privacy-gdpr	section "Article 28"	in the cited section	2026-12-05
 privacy.cookie-consent	cookies-edpb-taskforce	whole document	in the saved copy	2026-12-05

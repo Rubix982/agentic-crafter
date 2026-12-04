@@ -237,3 +237,4 @@
 - [R-168] Company brain: weekly growth rate (Graham, "Startup = Growth") on the is-it-working card — findings [R-168]
 - [R-169] System-design brain: what a dependency's licence obliges (MIT, Apache 2.0, GPL v3, AGPL v3 texts); 423 cards — findings [R-169]
 - [R-170] Company brain: which entity and where (YC FAQ; IRS; Delaware franchise tax); 51 cards — findings [R-170]
+- [R-171] System-design brain: recurring charges and cancelling (ROSCA; Eighth Circuit 2025; FTC 2026; BGB 312k); 424 cards — findings [R-171]
