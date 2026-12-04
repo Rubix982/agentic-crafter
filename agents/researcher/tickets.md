@@ -2534,3 +2534,29 @@ SKILL.md body; BRANCHES.md; README; reinstall; commit and push, chained with
 - agents/shared/findings.md → [R-092]
 
 **Closed:** 2026-12-04
+
+### R-093 · Company brain: one-on-ones with the first team (Managing Humans)
+
+**Status:** closed
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-04
+**Updated:** 2026-12-04
+
+**Description:**
+Live card in CARD.md (Card 100). After freezing recall, read Managing Humans'
+one-on-one chapter (Software Project Management folder; new key lopp, PDF
+pages) and reuse gallup-2025 (batch6). Append one card (company.one-on-ones)
+to company-brain/cards/team.md; register lopp; audit; SKILL.md (asserted
+description edit within 1,400); BRANCHES.md; README; reinstall; commit and
+push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/cards/team.md (company.one-on-ones appended); lopp key (PDF pages) in company-brain/lookup.py and company_audit.py; verified.tsv (94 quotes); SKILL.md description (asserted, within 1,400; three phrases shortened to fit); BRANCHES.md; README; skill reinstalled
+- experiments/company-recall/memory-12.md (frozen, hash in frozen.sha256): 5 of 5 supported
+- agents/shared/findings.md → [R-093]
+
+**Closed:** 2026-12-04

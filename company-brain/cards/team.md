@@ -6,6 +6,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - gallup-2025: Gallup, "Global Engagement Falls for the Second Time Since 2009" (22 April 2025), from the State of the Global Workplace 2025 report, https://www.gallup.com/workplace/659279/global-engagement-falls-second-time-2009.aspx.
   - anthropic-agents: Anthropic, "Building effective agents" (December 2024, since updated), https://www.anthropic.com/engineering/building-effective-agents.
 - Added R-091: drive: Daniel H. Pink, *Drive* (2009), from the user's library, cited by PDF page; kuvaas-2025: Bård Kuvaas & Haien Ding, "Pay for performance and employee outcomes: The mediating roles of controlling and informational perceptions of pay", *Journal of Occupational and Organizational Psychology* 98(3), e70055 (2025), quoted from the authors' preprint, fetched 2026-12-04.
+- Added R-093: lopp: Michael Lopp, *Managing Humans* (Apress edition), chapter 6 "The Update, the Vent, and the Disaster", from the user's library, cited by PDF page. gallup-2025 as above.
 
 ### company.team-trust-and-conflict
 - dial: keep the peace ↔ argue openly, then commit
@@ -81,3 +82,28 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
   - "it takes the issue of money off the table" [drive p. 42]
   - "They can foster short-term thinking." [drive p. 32]
   - "our research suggests that PFP has both favourable and unfavourable perceptions" [kuvaas-2025]
+
+### company.one-on-ones
+- dial: status meetings ↔ a regular conversation that is theirs
+- ask: Does each person on the team get a fixed, regular one-on-one with the founder, and is it spent on project status or on what they would not raise anywhere else?
+- schools:
+  - Managing Humans (pdf p. 38): business is noisy, and the chatter buries the individual voice unless someone pays attention; the manager's job in a one-on-one is "to give the smallest voice a chance to be heard", starting with "How are you?". Hold it at the same time each week.
+  - Managing Humans (pdf p. 39): always do it, because "each time you bail on a one-on-one, the person you're managing hears, 'You don't matter'"; give it at least 30 minutes, since a meaningful conversation takes time.
+  - Managing Humans (pdf p. 40): three kinds: the Update, which most people count as a success and Lopp does not ("A one-on-one is not a project meeting"); the Vent; and the Disaster. The worst answer to the opening question is the quiet one, with something hidden in it.
+  - Managing Humans (pdf pp. 41–43): when it turns into status, listen harder for something to explore, or bring your own current problem to discuss; in a Vent, let it run, but cut a rant that only restates the problem; in a Disaster, stay calm and say nothing until the emotion passes.
+- 2025–2026 evidence:
+  - Gallup (April 2025): manager engagement fell from 30% to 27% in 2024 while individual contributors stayed at 18%, and Gallup says the best organisations put manager training and development at the centre of their strategy (gallup-2025).
+- then vs now: [inferred] Lopp wrote for managers of large engineering groups. A 2026 founder may manage two or three people, often remotely, plus a set of AI agents; the agents need checkpoints (see company.give-control), but the people still need the weekly half hour, and it is the first thing a busy founder drops.
+- choose when:
+  - if one-on-ones keep getting moved -> fix a weekly time and keep it; moving them tells people they don't matter (lopp p. 39).
+  - if every one-on-one is a status report -> move status to written updates and use the meeting for what isn't in them (lopp p. 40).
+  - if someone answers "fine" and goes quiet -> treat the quiet answer as the one to follow up (lopp p. 40).
+  - if you have more people than time for half an hour each -> you have more reports than you can manage; that is a team-shape problem, not a scheduling one (lopp p. 39).
+- niche:
+  - Lopp's view that "those 15 people don't work for you; you work for them" (lopp p. 39).
+  - The rant, a vent that wants no help, is the one case where Lopp says to interrupt (lopp p. 42).
+- caution: Managing Humans is one manager's experience, told with humour; Gallup's figures are global survey results, not about startups.
+- evidence:
+  - "each time you bail on a one-on-one, the person you’re managing hears, “You don’t matter.”" [lopp p. 39]
+  - "A one-on-one is not a project meeting." [lopp p. 40]
+  - "The best organizations Gallup has studied put manager training and development at the center of their strategy." [gallup-2025]

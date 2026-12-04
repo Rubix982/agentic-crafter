@@ -26,7 +26,8 @@ PDF = {"lean": (BOOKS / "Finance & Enterpreunership/The Lean Startup - Erick Rie
        "coder": (BOOKS / "Software Engineering/Clean Coder - Conduct Professional Programmers, Robert C Martin.pdf", 33),
        "carnegie": (BOOKS / "Entrepreunership/How To Win Friends And Influence People - Dale Carnegie.pdf", 0),
        "g2g": (BOOKS / "Philosoph/Good To Great, Jim Collins.pdf", 0),
-       "drive": (BOOKS / "Philosoph/Drive, Surprising Truth About What Motivates Us - Daniel H Pink.pdf", 0)}
+       "drive": (BOOKS / "Philosoph/Drive, Surprising Truth About What Motivates Us - Daniel H Pink.pdf", 0),
+       "lopp": (BOOKS / "Software Project Management/Managing Humans, Biting And Humrous Tales Of A Software Engineering Manager - Michael Lopp.pdf", 0)}
 TEXT = {k: CO / f for k, f in {"wiki-lovable": "wiki-lovable.txt", "wiki-anysphere": "wiki-anysphere.txt", "lobster-w26": "lobster-w26.txt",
                                "gtm-polsia": "gtm-polsia.txt", "skeptic-polsia": "skeptic-311-polsia.txt",
                                "wiki-harvey": "wiki-harvey.txt", "cnbc-harvey": "cnbc-harvey-2026-03.txt", "harvey-2026-09": "harvey-2026-09.txt",

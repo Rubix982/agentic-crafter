@@ -1707,3 +1707,12 @@ _Date: 2026-12-04_
 One card appended to system-design-brain/cards/db.md; evidence quote found on the cited page (verified.tsv, 393 rows). Recall frozen first (experiments/db-recall/memory-4.md): 4 supported, 1 unchecked.
 - Elmasri & Navathe, 7th ed. (printed pages, PDF offset 31): Guideline 1, one entity per relation, mixed ones as views only (pp. 464–465); EMP_DEPT insertion, deletion and modification anomalies (pp. 466–467); Guideline 2, if anomalies are kept, note them and make the update programs correct (p. 467); Guideline 3, frequent NULLs (p. 468); Guideline 4, joins only on key pairs to avoid spurious tuples (p. 470); nonadditive join "at any cost", dependency preservation sometimes sacrificed; industry normalises to 3NF, BCNF or at most 4NF; denormalisation defined (p. 476).
 Confidence: high.
+
+## [R-093] Finding: one-on-ones with the first team (Managing Humans)
+
+_Date: 2026-12-04_
+
+One card appended to company-brain/cards/team.md; 3 of 3 evidence quotes verified (company verified.tsv, 94 quotes). Recall frozen first (experiments/company-recall/memory-12.md): 5 of 5 supported.
+- Lopp, ch. 6 (PDF pages): give the smallest voice a chance to be heard, same time each week (p. 38); always do it, at least 30 minutes, "you work for them" (p. 39); Update, Vent, Disaster, "A one-on-one is not a project meeting", the quiet answer is the worst (p. 40); handling status, rants and disasters (pp. 41–43).
+- Gallup (April 2025): manager engagement 30% to 27%; best organisations centre manager training and development.
+Confidence: high.

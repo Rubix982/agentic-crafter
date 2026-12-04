@@ -17,6 +17,28 @@
 
 ## Closed cards
 
+### Card 100 · Company brain, one-on-ones with the first team (Managing Humans) (R-093) · 2026-12-04
+
+1. **WHERE WE ARE.** The company brain (21 cards) covers trust and conflict
+   and giving control, but not the regular meeting where a founder hears
+   from each person: the one-on-one.
+2. **WHAT WE ARE DOING.** Write one card from Michael Lopp's Managing Humans
+   (user's library), set against Gallup's 2025 finding on managers already
+   saved (gallup-2025), quotes checked by company_audit.py. Recall frozen
+   first (experiments/company-recall/memory-12.md).
+3. **WHY.** First-time founders run one-on-ones as status updates or skip
+   them; it is not known which of Lopp's specifics Claude recalls correctly.
+4. **WHAT IS AFFECTED.** company-brain (cards/team.md, lookup.py,
+   company_audit.py, verified.tsv, SKILL.md); BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is at least 90%, the card centres on
+   how to run the meeting; if lower, it corrects the attributions.
+6. **CONSEQUENCE OF NOT DOING IT.** The team branch says how to build trust
+   but not the weekly habit where it is built or lost.
+
+   **Result.** Recall 5 of 5; the card centres on running the meeting (fixed
+   weekly time, at least 30 minutes, not status, the quiet answer). 22 cards
+   in the company brain.
+
 ### Card 99 · System-design brain, normalise or denormalise the schema (R-092) · 2026-12-04
 
 1. **WHERE WE ARE.** The brain (392 cards) has indexes, schema changes and
