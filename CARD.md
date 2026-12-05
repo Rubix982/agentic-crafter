@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 207 · E-054 rerun on larger YC companies (E-055, T-031) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 207 · E-054 rerun on larger YC companies (E-055, T-031) · 2026-12-05
 
 1. **WHERE WE ARE.** Young YC companies' postings rarely name their stack
    (2 of 60), so E-054 stopped at $0.05.
@@ -26,7 +32,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Inferred diagrams of funded companies
    stay unchecked guesses.
 
-## Closed cards
+   **Result.** Second branch: answers from a company's public pages
+   recovered 0.31 of its posted stack, below the generic template (0.48)
+   and the name alone (0.43), so inferred boxes are mostly not the
+   company's real technologies. Brain +0.025, no measurable difference;
+   the BuildOps impression stays an impression. $16.97 (cap raised to
+   $17.50 by the user).
 
 ### Card 206 · Inferring funded companies' stacks from public pages, scored against their job postings (E-054, T-031) · 2026-12-05
 

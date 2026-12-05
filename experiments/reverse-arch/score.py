@@ -16,7 +16,8 @@ def run(conds):
     for cond in conds:
         out = HERE / "runs" / f"score-{cond}"; out.mkdir(parents=True, exist_ok=True)
         for c in selected():
-            if total() > 15: sys.exit("cost cap reached")
+            if total() > 17.5: sys.exit("cost cap reached")  # user raised the cap from $15 to $17.50 (E-055)
+            if (out / f"{c['slug']}.json").exists(): continue  # resume
             d = CO / c["slug"]; items = json.loads((d / "checklist.json").read_text())
             post = json.loads((d / "postings.json").read_text())["eng"]
             ans = T2 if cond == "T" else (HERE / "runs" / cond / f"{c['slug']}.md").read_text()

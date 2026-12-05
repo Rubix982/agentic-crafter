@@ -1597,7 +1597,7 @@ $15 total.
 
 ### E-055 · Rerun E-054 on larger YC companies (T-031)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1616,6 +1616,10 @@ fewer than six qualify in the first 60; stop past $15 total.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e055.md, results.md (E-055 section), frozen-inputs-e055.sha256, match.py; scripts as E-054; company material local only
+- agents/shared/findings.md → "[E-055]"; decisions.md → "[E-055]"; system-design-brain/SKILL.md Limits; README
+- Result: pages 0.307, template 0.477, name only 0.429, brain 0.333 (frozen judge); $16.97 with the user's raised cap of $17.50.
+- Process: run.py crashed on null bytes in one pack (stripped at send, resumed); the $15 cap was reached with 14 scorings left because brain answers cost about twice the estimate.
 
-**Closed:** —
+**Closed:** 2026-12-05

@@ -322,3 +322,12 @@ _Date: 2026-12-05_
 **Rationale:** E-051 held in five of six cells under the rule frozen before the run. Changing the coding workflow to suit one judge's view of eight answers would fit that judge, and Opus scored the same answers above plain.
 **Alternatives rejected:** dropping the closing sources line from coding answers (untested; Opus scored those answers 8.44 against 8.00); narrowing the README's claims to the author's questions (the frozen rule said hold).
 **Revisit if:** a judge outside the Claude family or a person scores brain answers below plain (T-029), or T-030 shows that claims of having run code cost the answers.
+
+## [E-055] Decision: do not present inferred technology stacks as findings
+
+_Date: 2026-12-05_
+
+**Decision:** The system-design brain's Limits and the README report E-055; inferred stacks of real companies are not offered as evidence of what they run.
+**Rationale:** E-055: inference from public pages recovered less of a company's posted stack than a generic template.
+**Alternatives rejected:** naming technologies with confidence levels as if informative (the confidence did not track the postings; not measured further).
+**Revisit if:** a source that shows internals more directly (API references, status-page components, subprocessor lists alone) is tested and beats the template.

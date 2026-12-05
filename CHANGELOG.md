@@ -269,3 +269,4 @@
 - [E-052] Reverse-architecture test stopped by its rule: no funded company with a post-cutoff whole-system write-up found (0 of 16 queries, 300 aggregator posts, 94 HN stories); $0 — experiments/reverse-arch/results.md
 - [E-053] Older write-ups with name-stripped pages: stopped by its rule, at most 1 qualifying company in 548 HN stories since 2023; $0 — experiments/reverse-arch/results.md
 - [E-054] Stacks scored against job postings: stopped by its rule, 2 of 60 young YC companies' postings name 8+ technologies; $0.05 — experiments/reverse-arch/results.md
+- [E-055] Stacks inferred from ten YC companies' pages, scored against their job postings: pages 0.31, generic template 0.48, name alone 0.43, brain 0.33; Limits and README updated; $16.97 — experiments/reverse-arch/results.md

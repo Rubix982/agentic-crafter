@@ -13,6 +13,7 @@ a = argparse.ArgumentParser(); a.add_argument("--cond", choices="NAC", required=
 o = a.parse_args(); out = HERE / "runs" / o.cond; out.mkdir(parents=True, exist_ok=True)
 for c in selected():
     if total() > 15: sys.exit("cost cap reached")
+    if (out / f"{c['slug']}.md").exists() and (out / f"{c['slug']}.md").read_text().strip(): continue  # resume
     head = f"{c['name']} ({c['website']}): {c['one_liner']}\n\n"
     pages = "" if o.cond == "N" else "Public pages from the company's website:\n<pages>\n" + (CO / c["slug"] / "pack.txt").read_text() + "\n</pages>\n\n"
     prompt = (PRE_C if o.cond == "C" else "") + head + pages + REQ.format(name=c["name"])

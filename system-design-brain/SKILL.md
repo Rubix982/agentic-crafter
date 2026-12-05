@@ -137,6 +137,12 @@ Coverage, for choosing cards (not for the answer). For features built on a
   was level with plain answers, 7.9 against 8.0 under an Opus judge and
   7.9 against 7.6 under a Sonnet judge, and all eight cited the books.
   The gain above did not carry over. Both judges are Claude models.
+- Inferring a real company's stack from its public pages
+  (experiments/reverse-arch, E-055, 2026-12-05): on ten YC companies,
+  scored against their own engineering job postings, answers from their
+  pages recovered 0.31 of the posted technologies, below a fixed generic
+  startup template (0.48) and the name alone (0.43); with the brain,
+  0.33. Public pages show what a company offers, not what it runs.
 
 ## Sources covered
 

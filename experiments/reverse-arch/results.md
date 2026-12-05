@@ -52,3 +52,26 @@ Six were needed. The other seven checklists held 0 to 7 technologies; three post
 **What this says.** Companies one or two years past their YC batch mostly have one or two engineering openings, and those postings describe the role, not the stack. Job postings are a usable ground truth only for larger companies.
 
 Scripts (`pick.py`, `probe.py`, `extract.py`, `build_pack.py`, `run.py`, `score.py`, `common.py`) are kept for a rerun on a different population; the screen log and postings stay local.
+
+# E-055 results · stacks inferred from public pages, scored against job postings, larger YC companies (T-031)
+
+_2026-12-05. Design: [design-e055.md](design-e055.md) (frozen ddd9eb4; postings cap recorded before extraction, 1d18723); inputs hashed before any answer ([frozen-inputs-e055.sha256](frozen-inputs-e055.sha256), b6ae37a). Cost $16.97 (including E-054's $0.05); the user raised the cap from $15 to $17.50 when it was reached with 14 scorings left._
+
+Ten YC companies (active, hiring, 50+ staff, not infrastructure), the first ten in the seeded order whose engineering postings name 8 or more technologies (8 to 30; first 14 extracted). Each company's architecture was inferred three ways by Opus 5.5, and each answer, plus a fixed generic startup template, was scored blind by Opus 5.5 against the technologies named in the company's postings.
+
+| Condition | Recall (frozen judge, 1 / 0.5 / 0) | Strict name match (secondary) | Technologies named | Share confirmed by postings | Contradicted claims |
+|---|---|---|---|---|---|
+| T2 template (same text for all) | **0.477** | 0.367 | 31.0 | 0.20 | 6 |
+| N name and one-liner only | 0.429 | 0.363 | 27.7 | 0.25 | 2 |
+| C pages and system-design brain | 0.333 | 0.244 | 19.4 | 0.22 | 3 |
+| A company's public pages | 0.307 | 0.213 | 18.6 | 0.21 | 1 |
+
+1. **Prediction 1 fails.** Pages minus template: −0.169 (pages lower for 7 companies, higher for 2). The technologies in a diagram inferred from a company's public pages are less of its real stack than a generic React, Python, Postgres and AWS default.
+2. **Prediction 2 fails.** The name alone (0.429) beat the pages by 0.122 and was lower for only 1 of 10 companies. The model knows something about these older companies, and reading their pages narrowed the answer to fewer technologies (18.6 against 27.7) without raising the share confirmed.
+3. **Prediction 3: no measurable difference.** Brain minus pages: +0.025, within ±0.05, with 3 contradictions against 1.
+
+A possible reason, not tested: product pages show what a company offers and integrates with (payment rails, CRMs, partner APIs), while engineering postings name the internal stack; the pages pull the answer toward the first.
+
+**Checks.** Two checklists were read against their postings by hand (8 and 14 items): every item is in the postings and no named technology was missed; 3 of the 22 items (REST twice, JSON) are styles or formats the rule would have left out. The name-only sessions made no web searches or fetches (24 refused shell commands). One pack held null bytes from a fetched page; they were stripped when sending, and the run resumed from that company.
+
+**Limits.** Ten companies, one answer each. Postings name what a company hires for, not everything it runs, so an answer can be right about technologies the postings omit (the low confirmed shares, 0.20 to 0.25, are a floor, not a precision). The scorer, extractor and answering model are all Claude models. Boxes only: services and data flows were not scored.

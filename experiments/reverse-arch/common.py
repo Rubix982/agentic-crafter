@@ -16,6 +16,7 @@ def selected():
     return json.loads((HERE / "sources" / "selected.json").read_text())
 
 def claude(prompt, model, budget, extra=(), timeout=1500):
+    prompt = prompt.replace("\x00", "")  # E-055: a fetched page held null bytes, which cannot pass as an argument
     cmd = ["claude", "-p", prompt, "--bare", "--disable-slash-commands", "--model", model, "--output-format", "json",
            "--max-budget-usd", str(budget), "--no-session-persistence", *extra]
     with tempfile.TemporaryDirectory(prefix="ra-") as ws:

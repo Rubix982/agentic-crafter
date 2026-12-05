@@ -285,8 +285,16 @@ kept from going stale?
 
 ### T-031 · How much of a funded company's architecture can be inferred from its public pages?
 
-**Status:** active
+**Status:** answered
 **Parent:** T-027
 **Opened:** 2026-12-05
 **Question:** The user asked for diagrams of what VC-funded companies probably run, worked backwards from public pages; scored against companies' own post-cutoff architecture write-ups, does inference beat a generic template, and does the system-design brain help (E-052)?
-**Answer:** Not yet: E-052, E-053 and E-054 all stopped by their rules (no whole-system write-ups; young YC companies' postings rarely name their stack; experiments/reverse-arch/results.md). Postings could work for larger companies; the user chooses.
+**Answer:** E-055 (findings [E-055]): for technologies, little; pages 0.31 of the posted stack against a generic template's 0.48 and the name alone 0.43; the brain +0.025. Write-ups were too rare to score flows (E-052, E-053). The user then moved the question to services and business value (T-032).
+
+### T-032 · From a funded company's public pages, what services does it sell, what is its edge, and what would we need to build to offer them?
+
+**Status:** open
+**Parent:** T-031
+**Opened:** 2026-12-05
+**Question:** The user (2026-12-05): not technologies but business value, USP and the features companies sell, and the high-level capabilities we would need to develop to offer them; how to make that checkable is open.
+**Answer:** —
