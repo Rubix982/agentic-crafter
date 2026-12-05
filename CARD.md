@@ -11,7 +11,32 @@
 
 ---
 
-## Live card · none open
+## Live card · Card 202 · Coding-styles brain, blind-judged against plain answers (E-050, T-026) · 2026-12-05
+
+1. **WHERE WE ARE.** Both prose brains lost to plain answers under a blind
+   judge when citations filled the body (company −2.87, system design
+   −2.46, out of 10) and tied or won when the answer was written first and
+   checked against the cards (E-046, E-047). The coding-styles brain's
+   workflow asks the answer to name the school behind each change and both
+   schools where they differ; it has only been measured on change cost,
+   where every condition was at the ceiling (E-030 to E-033).
+2. **WHAT WE ARE DOING.** Answer six coding requests (refactor, review,
+   split a class, test, review AI-written code, simplify) twice each under
+   plain, placebo and the brain's current workflow, judge them blind with
+   E-036's prompt adapted to code, and, only if the brain loses by 0.5 or
+   more, run and judge a revised workflow frozen now.
+3. **WHY.** It is not known whether naming schools and books in a code
+   answer crowds out the code and the situation-specific fixes the way
+   citations did in prose.
+4. **WHAT IS AFFECTED.** coding-styles-brain/SKILL.md (Workflow, Limits);
+   crafter's routing note; README; threads T-026; E-049 (the harness fix is
+   tried here); a new experiments/code-judge/.
+5. **CONCLUSION IF WE DO IT.** If the brain's answers score within 0.5 of
+   plain, its workflow stays. If they score 0.5 or more below, the revised
+   workflow ships if it closes the gap while its answers still cite the
+   brain's sources.
+6. **CONSEQUENCE OF NOT DOING IT.** The third brain keeps a workflow of the
+   kind that lost in both other tests, with no evidence either way.
 
 ## Closed cards
 

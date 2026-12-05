@@ -1402,3 +1402,34 @@ both conditions in each comparison were affected alike.
 **Artifacts:** —
 
 **Closed:** —
+
+### E-050 · Judge the coding-styles brain blind against plain answers (T-026)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 2h
+
+**Description:**
+Live card in CARD.md (Card 202); thread chosen by the user ("continue with
+026"). New folder experiments/code-judge/, built like experiments/sd-judge
+(E-047): six coding requests with code written for this test (briefs.json:
+make a Python function more functional; review a TypeScript checkout
+module; split a Python report class; test a nightly Stripe charge job;
+review an AI-written Go retry helper; simplify an over-built TypeScript
+notification factory), each with one line of team context. Conditions A
+plain, P placebo, B brain (live SKILL.md appended), C revised (skill-c.md:
+Workflow rewritten as in E-046/E-047), at most 600 words with code,
+Opus 5.5, `claude -p --bare`. Brain sessions get `Bash(python3:*)`,
+`Bash(cd:*)` and `Read` (the E-049 fix; denials are counted). Judge prompt:
+E-047's with code wording. Stage 2 (C) only if B − A is −0.5 or worse.
+Predictions frozen and pushed before any call. Expected about $8 for
+stage 1 and $5 for stage 2; stop if the total passes $20.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
