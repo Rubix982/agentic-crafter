@@ -1448,3 +1448,35 @@ stage 1 and $5 for stage 2; stop if the total passes $20.
 - Process slip: the first close-out script stopped on a README match, and the commands after it were not chained, so 28afb6f was pushed with only the SKILL.md, crafter and run files; the rest followed in the next commit.
 
 **Closed:** 2026-12-05
+
+### E-051 · Test the revised brain workflows on public questions with two judges (T-027)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 3h
+
+**Description:**
+Live card in CARD.md (Card 203); thread chosen by the user ("continue with
+026, then 027"). New folder experiments/public-briefs/. select.py fetches
+candidates with plain curl from public APIs and applies a rule fixed in
+design.md before any fetch: eight Ask HN posts from 2026 asking for advice
+on the poster's own company or product decision; eight Software
+Engineering Stack Exchange questions from 2026 on architecture or design;
+eight Code Review Stack Exchange questions from 2026 in Python, JavaScript,
+TypeScript, Go or Java. The texts are third-party, so they stay in a
+gitignored sources/ folder; the repo keeps their URLs, the selection log
+and hashes. run.py answers each question once under A plain, P placebo
+and C the shipped brain (the live SKILL.md), with each earlier experiment's
+prompts and word caps; judge.py uses each experiment's judge prompt
+unchanged, with Opus 5.5 and with Sonnet 5.5. Predictions frozen and
+pushed before any billed call. Expected about $17; stop if the total
+passes $30.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

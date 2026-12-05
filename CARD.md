@@ -11,7 +11,30 @@
 
 ---
 
-## Live card · none open
+## Live card · Card 203 · Revised brain workflows on other people's questions, two judges (E-051, T-027) · 2026-12-05
+
+1. **WHERE WE ARE.** With the revised workflows, brain answers scored
+   level with or above plain answers under one Opus judge (company −0.04,
+   system design +0.96, coding −0.33 out of 10), on questions the card
+   author wrote (E-046, E-047, E-050).
+2. **WHAT WE ARE DOING.** Answer eight public questions per brain, picked
+   by a rule fixed before fetching (Ask HN posts for the company brain,
+   Software Engineering Stack Exchange for system design, Code Review Stack
+   Exchange for coding), once each under plain, placebo and the shipped
+   brain, and judge them with each experiment's judge prompt unchanged, by
+   Opus 5.5 and by Sonnet 5.5.
+3. **WHY.** It is not known whether the gains belong to the author's
+   questions and one judge's taste, or hold for questions real people asked
+   and a second judge.
+4. **WHAT IS AFFECTED.** The Limits lines of all three SKILL.md files and
+   the README's claims; threads T-027; a new experiments/public-briefs/.
+5. **CONCLUSION IF WE DO IT.** If the brain's answers stay within 0.5 of
+   plain or above in at least five of the six brain-and-judge cells, the
+   revised workflows hold beyond the author's questions and the Limits say
+   so. If not, the Limits say where they failed, and the claim is narrowed
+   to the author's questions.
+6. **CONSEQUENCE OF NOT DOING IT.** The brains' only evidence of not
+   harming answers rests on the card author's own questions and one judge.
 
 ## Closed cards
 

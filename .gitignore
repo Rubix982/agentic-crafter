@@ -9,3 +9,6 @@ __pycache__/
 *.pyc
 coding-styles-brain/sources/
 company-brain/sources/
+
+# Public questions used as test briefs (E-051): third-party text, kept local
+experiments/public-briefs/sources/
