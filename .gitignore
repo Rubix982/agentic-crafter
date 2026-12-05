@@ -22,3 +22,6 @@ experiments/public-briefs/runs/*/C/
 experiments/reverse-arch/sources/
 experiments/reverse-arch/runs/
 experiments/reverse-arch/selection.json
+
+# E-067 blind rating page and key (company designs; user: local only)
+experiments/human-judge/local/

@@ -1955,3 +1955,29 @@ opened; the ticket records the work afterwards (as on R-050 and R-056).
 - T-011 answered; T-012 dropped
 
 **Closed:** 2026-12-06
+
+### E-067 · A person judges the round-trip designs blind (T-029)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h of build; the user's reading time
+
+**Description:**
+Live card Card 219; the user chose to judge blind, on the round-trip
+designs. Design in experiments/human-judge/design.md (frozen before the
+page is built). build_page.py writes local/rate.html (three designs per
+company, labels by seeded shuffle, the Claude judges' criteria, scores
+1–10 and a best pick, results as JSON) and local/key.json (gitignored;
+its hash committed). After the user pastes the JSON back, score.py maps
+labels to arms and decides the four comparisons; then record and update
+crafter's round-trip section per the frozen branches.
+
+**Blockers:** the user's ratings (external input: the user reads and
+scores the page).
+
+**Artifacts:** —
+
+**Closed:** —

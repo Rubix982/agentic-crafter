@@ -11,9 +11,23 @@
 
 ---
 
-## Live card
+## Live card · Card 219 · A person judges the round trip blind (E-067, T-029) · 2026-12-06
 
-None open.
+1. **WHERE WE ARE.** Claude judges preferred round-trip designs in 16 of
+   16 judgments against plain cuts (E-060, E-061); no judge outside the
+   Claude family has looked.
+2. **WHAT WE ARE DOING.** The user scores the three first-release designs
+   for each of two companies, blind (labels X, Y, Z, key kept local), on
+   the Claude judges' criteria.
+3. **WHY.** It is not known whether a person agrees with the Claude judges
+   about the shipped round trip.
+4. **WHAT IS AFFECTED.** crafter/SKILL.md round-trip section; README line;
+   T-029.
+5. **CONCLUSION IF WE DO IT.** R picked in 3 or 4 of 4 comparisons: the
+   claim stands with a human check. 0 or 1: the section says a person
+   preferred the plain designs.
+6. **CONSEQUENCE OF NOT DOING IT.** The shipped claim rests on Claude
+   judging Claude.
 
 ## Closed cards
 
