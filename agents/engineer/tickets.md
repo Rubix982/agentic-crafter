@@ -1566,7 +1566,7 @@ without billing if fewer than five qualify; stop past $15 total.
 
 ### E-054 · Infer funded companies' stacks from public pages, scored against their job postings (T-031)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1588,6 +1588,9 @@ $15 total.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e054.md (frozen 09f8f9c), results.md (E-054 section); pick.py, probe.py, extract.py, build_pack.py, run.py, score.py, common.py
+- agents/shared/findings.md → "[E-054]"
+- Result: stop rule fired, 2 of 60 qualified; $0.05.
 
-**Closed:** —
+**Closed:** 2026-12-05

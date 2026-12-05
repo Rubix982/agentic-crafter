@@ -1,9 +1,9 @@
 
 
-## [E-053] Finding: whole-system write-ups by funded application companies are rare before the cutoff too
+## [E-054] Finding: young funded companies' job postings rarely name their stack
 
 _Date: 2026-12-05_
 
-Of 548 Hacker News stories from 2023 to December 2026 with architecture-style titles and 50+ points, at most one came from a company with a venture round since 2025 whose own engineers described its whole system; only 7 "how we built" titles reached 50 points in that period. The rest were news, infrastructure vendors, single components, or companies no longer venture-funded (experiments/reverse-arch/results.md).
-- Together with [E-052]: a reverse-architecture test cannot take its ground truth from published whole-system write-ups at six companies.
-Confidence: medium (HN with a 50-point bar is one source; company blogs not posted to HN were not screened).
+Of the first 60 companies in a seeded draw from YC's 2025–2026 batches (not developer tools or infrastructure), 14 had engineering postings on Ashby, Greenhouse, Lever or YC's jobs page, and only 2 of those named 8 or more technologies; three postings of 230 to 707 words named none (experiments/reverse-arch/results.md).
+- With [E-052] and [E-053]: for companies funded since 2025, neither published write-ups nor job postings give a ground truth at six or more companies; postings may for larger companies.
+Confidence: medium (60 companies, one draw).

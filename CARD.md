@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 206 · Inferring funded companies' stacks from public pages, scored against their job postings (E-054, T-031) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 206 · Inferring funded companies' stacks from public pages, scored against their job postings (E-054, T-031) · 2026-12-05
 
 1. **WHERE WE ARE.** Published whole-system write-ups are too rare to
    score inferred architectures against (E-052, E-053, both stopped at $0).
@@ -31,7 +37,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Inferred diagrams of funded companies
    stay unchecked guesses.
 
-## Closed cards
+   **Result.** Stopped by its rule at $0.05: of the first 60 young YC
+   companies drawn, 14 had engineering postings and only 2 postings named
+   8 or more technologies (six needed). Young companies' postings describe
+   the role, not the stack.
 
 ### Card 205 · Inferring funded companies' architectures from name-stripped pages (E-053, T-031) · 2026-12-05
 

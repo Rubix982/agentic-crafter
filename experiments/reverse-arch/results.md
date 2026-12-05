@@ -34,3 +34,21 @@ _2026-12-05. Design: [design-e053.md](design-e053.md), frozen in 18b28d4. No bil
 - a cloud vendor's post about two other companies' systems (not their own engineers).
 
 Only 7 stories since 2023 with "how we built" in the title reached 50 points. Whole-system write-ups by funded application companies are rare in either period, so ground truth for this test has to come from a source other than such write-ups.
+
+# E-054 results · stacks inferred from public pages, scored against job postings (T-031)
+
+_2026-12-05. Design: [design-e054.md](design-e054.md), frozen in 09f8f9c. Spent $0.05 (nine extraction sessions); no answers or scorings were run._
+
+**The stop rule fired.** Of 1,163 eligible YC companies (Winter 2025 to Fall 2026 batches, active, not developer tools or infrastructure), the first 60 in the seeded order were screened:
+
+| Step | Companies |
+|---|---|
+| Engineering postings found (Ashby 4, Greenhouse 1, YC jobs page for the rest) | 14 of 60 |
+| ...and at least two site pages for the pack | 9 |
+| ...and postings naming at least 8 technologies | **2** (12 and 14 technologies) |
+
+Six were needed. The other seven checklists held 0 to 7 technologies; three postings of 230 to 707 words named none ("you'll work across the entire engineering stack"). The extraction was checked by reading one of the empty postings: it does not name its stack.
+
+**What this says.** Companies one or two years past their YC batch mostly have one or two engineering openings, and those postings describe the role, not the stack. Job postings are a usable ground truth only for larger companies.
+
+Scripts (`pick.py`, `probe.py`, `extract.py`, `build_pack.py`, `run.py`, `score.py`, `common.py`) are kept for a rerun on a different population; the screen log and postings stay local.
