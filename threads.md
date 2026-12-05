@@ -285,8 +285,8 @@ kept from going stale?
 
 ### T-031 · How much of a funded company's architecture can be inferred from its public pages?
 
-**Status:** active
+**Status:** parked
 **Parent:** T-027
 **Opened:** 2026-12-05
 **Question:** The user asked for diagrams of what VC-funded companies probably run, worked backwards from public pages; scored against companies' own post-cutoff architecture write-ups, does inference beat a generic template, and does the system-design brain help (E-052)?
-**Answer:** Not yet: E-052 stopped by its rule (no funded company with a post-cutoff whole-system write-up found; experiments/reverse-arch/results.md). Resume with older write-ups and name-stripped pages, or with people who know the systems; the user chooses.
+**Answer:** Not yet: E-052 and E-053 both stopped by their rules (whole-system write-ups by funded application companies are rare after the cutoff and before it; experiments/reverse-arch/results.md). Needs a different ground truth; the user chooses.

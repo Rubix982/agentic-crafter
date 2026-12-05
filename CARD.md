@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 205 · Inferring funded companies' architectures from name-stripped pages (E-053, T-031) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 205 · Inferring funded companies' architectures from name-stripped pages (E-053, T-031) · 2026-12-05
 
 1. **WHERE WE ARE.** No funded application company described its whole
    system after July 2026, so E-052 stopped at $0; the user chose older
@@ -33,7 +39,11 @@
    unchecked guesses, and the brain's value for design stays one judge's
    taste.
 
-## Closed cards
+   **Result.** Stopped by its rule at $0: of 548 HN stories since 2023
+   with architecture-style titles and 50+ points, at most one came from a
+   company funded since 2025 whose engineers described the whole system.
+   Such write-ups are rare in any period; the ground truth has to come
+   from elsewhere.
 
 ### Card 204 · Inferring a funded company's architecture from its public pages (E-052, T-031) · 2026-12-05
 

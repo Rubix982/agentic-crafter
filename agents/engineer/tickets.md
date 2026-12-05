@@ -1535,7 +1535,7 @@ co1 to co6, hashes and scores.
 
 ### E-053 · Infer funded companies' architectures from name-stripped pages, scored against older write-ups (T-031)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1557,6 +1557,9 @@ without billing if fewer than five qualify; stop past $15 total.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e053.md (frozen 18b28d4), results.md (E-053 section); HN lists local only
+- agents/shared/findings.md → "[E-053]"
+- Result: stop rule fired, at most 1 qualifying company; no billed calls ($0).
 
-**Closed:** —
+**Closed:** 2026-12-05

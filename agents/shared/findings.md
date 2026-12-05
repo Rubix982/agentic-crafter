@@ -1,10 +1,9 @@
 
 
-## [E-052] Finding: funded application startups' whole-system write-ups after the model's cutoff could not be found
+## [E-053] Finding: whole-system write-ups by funded application companies are rare before the cutoff too
 
 _Date: 2026-12-05_
 
-To score architectures inferred from public pages, E-052 needed VC-funded application companies whose own engineers described their whole system after July 2026. None was found in 16 web-search queries, the 300 newest posts of an engineering-blog aggregator (406 feeds) or 94 Hacker News stories since July with architecture-style titles. Post-cutoff write-ups that do exist come from infrastructure vendors, cover one component, or are vendor case studies about a customer's single pipeline (experiments/reverse-arch/results.md).
-- The stop rule fired before any billed call.
-- Inferred diagrams of funded companies therefore stay unchecked unless ground truth comes from older write-ups (with names stripped from the pages, since the model may have read them) or from people who know the systems.
-Confidence: medium (the search tool indexes recent pages thinly; a paid search API might find candidates these routes missed).
+Of 548 Hacker News stories from 2023 to December 2026 with architecture-style titles and 50+ points, at most one came from a company with a venture round since 2025 whose own engineers described its whole system; only 7 "how we built" titles reached 50 points in that period. The rest were news, infrastructure vendors, single components, or companies no longer venture-funded (experiments/reverse-arch/results.md).
+- Together with [E-052]: a reverse-architecture test cannot take its ground truth from published whole-system write-ups at six companies.
+Confidence: medium (HN with a 50-point bar is one source; company blogs not posted to HN were not screened).
