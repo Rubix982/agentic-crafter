@@ -1,0 +1,20 @@
+{
+ "id": "48505805",
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three recommend selling to rights holders and getting a cheap flat-fee consult, but Z adds the most useful specifics: DRM/\u00a71201 risk, Stripe account risk, media-liability insurance, and selling by hand to ten authors first. Its claim that CSAM law covers only visual depictions is roughly right, though it's a bit overconfident, and its book citations are padding. X has a shaky Audible lawsuit claim and leans on the idea that Stripe can verify identity. Y is solid, but its opening decision list adds length without adding much."
+ },
+ "cost": 0.012255,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": "50510042",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives billing fixes as practical as X's and adds the most useful new points: Stripe's reason shifted from 'unauthorized' to 'business model risk', so the recording won't help; the founder should ask in writing whether the account was reported to the MATCH list, since that decides which payment options remain; and with one client paying by bank transfer, finding more clients matters more than card billing, while X is solid but misses MATCH and Y spends too much space on generic trade-off lists."
+ },
+ "cost": 0.03689,
+ "dry_run": false
+}

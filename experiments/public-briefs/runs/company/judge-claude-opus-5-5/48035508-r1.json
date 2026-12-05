@@ -1,0 +1,20 @@
+{
+ "id": "48035508",
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most specific, well-ordered plan: a fill-in-the-blanks README test that shows whether anyone else has the problem, ten users found by hand, watching five users share their screen (with the questions to ask), and only then a launch on one channel, plus a one-month deadline and a clear point to stop; Y is nearly as strong, and X spends too much space on general trade-offs."
+ },
+ "cost": 0.02835,
+ "dry_run": false
+}

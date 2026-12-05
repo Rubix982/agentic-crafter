@@ -1,0 +1,20 @@
+{
+ "id": 461291,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three give the same sound core design (a type table, a JSON Schema published by the backend, generic validators on both sides, backend-only business rules and shared test cases), but Y adds the most advice specific to a payment gateway: types named by meaning, masked SECRET parameters, full SSRF defence for callback URLs, re-checking saved configs when a rule gets stricter, and a migration path for the new column. Y does overstate how reliable `format` checks are and pads with citations, while Z is more precise on anchoring and regex engines but leaves out SSRF."
+ },
+ "cost": 0.05803,
+ "dry_run": false
+}

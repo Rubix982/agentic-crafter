@@ -1,0 +1,20 @@
+{
+ "id": "47667504",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X covers each of the founder's options (doing it yourself, a paid marketer, a co-founder) in a tight, usable way, and it adds advice the others lack: check whether early users stayed before spending more on marketing, hire a contractor on a fixed fee for one measured experiment, and file the 83(b) election alongside vesting. Its list of sources is padding, but it changes none of the advice."
+ },
+ "cost": 0.043219999999999995,
+ "dry_run": false
+}

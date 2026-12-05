@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y finds the same bug as the others, gives a simple fix before the generator refactor, and is honest about not running code, whereas X claims to have run code it likely couldn't."
+ },
+ "cost": 0.0199925,
+ "dry_run": false
+}

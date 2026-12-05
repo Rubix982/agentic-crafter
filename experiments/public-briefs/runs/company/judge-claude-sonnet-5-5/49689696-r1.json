@@ -1,0 +1,20 @@
+{
+ "id": "49689696",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X is the most specific and actionable: it names the free incumbent tools, gives a 60-day plan with a concrete test (the 40% 'very disappointed' survey), and flags the two years of solo work; the book citations add little but don't hurt. Z is solid and its 'verified human-made' reframe is useful, but it's more generic. Y spends space on a trade-off list and gives the least concrete next steps."
+ },
+ "cost": 0.010665,
+ "dry_run": false
+}

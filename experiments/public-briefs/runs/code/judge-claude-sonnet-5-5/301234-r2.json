@@ -1,0 +1,20 @@
+{
+ "id": 301234,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the same correct, cleaner single-ValueError refactor as the others with the tidiest uniform code and focused, relevant notes, without X's padded trade-off section or Z's citation padding."
+ },
+ "cost": 0.02172,
+ "dry_run": false
+}

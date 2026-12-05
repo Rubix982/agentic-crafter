@@ -1,0 +1,20 @@
+{
+ "id": "48673801",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7.5,
+   "Z": 8.5
+  },
+  "best": "Z",
+  "reason": "Z is honest about having no first-hand experience and covers the key issues for a SaaS founder: home-country tax, US persons, OSS VAT and merchant of record, banking redundancy, YC and VC structure, plus clear criteria for when to do it or not."
+ },
+ "cost": 0.016895,
+ "dry_run": false
+}

@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 203 · Revised brain workflows on other people's questions, two judges (E-051, T-027) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 203 · Revised brain workflows on other people's questions, two judges (E-051, T-027) · 2026-12-05
 
 1. **WHERE WE ARE.** With the revised workflows, brain answers scored
    level with or above plain answers under one Opus judge (company −0.04,
@@ -36,7 +42,13 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The brains' only evidence of not
    harming answers rests on the card author's own questions and one judge.
 
-## Closed cards
+   **Result.** First branch: five of six cells held, so the Limits now say
+   the revised workflows held on public questions under two judges. Level,
+   not better (mean +0.04 over the cells), and the earlier system-design
+   gain (+0.96) did not carry over (−0.06, +0.31). The failing cell is
+   coding under Sonnet (7.31 against 8.06), which called the closing
+   citations padding. Brain answers still named sources in 23 of 24.
+   $15.10.
 
 ### Card 202 · Coding-styles brain, blind-judged against plain answers (E-050, T-026) · 2026-12-05
 

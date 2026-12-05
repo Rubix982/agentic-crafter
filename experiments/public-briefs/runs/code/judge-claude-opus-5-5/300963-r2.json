@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X explains the geometry correctly, and its rewrite works out the spoke length and the starting point from the apothem, so the shape is exactly centred for any size; Y keeps the hard-coded 280, misstates the first edge's angle (it is 20\u00b0, not 10\u00b0) and adds book citations that don't change the advice, while Z wrongly blames the 280 for the off-centre start."
+ },
+ "cost": 0.13036499999999998,
+ "dry_run": false
+}

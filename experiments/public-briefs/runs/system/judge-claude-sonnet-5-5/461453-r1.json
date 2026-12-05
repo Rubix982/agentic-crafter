@@ -1,0 +1,20 @@
+{
+ "id": 461453,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y and X both give concrete cache-key reuse, 3-way and 4-way covering arrays, a nightly full sweep, and a hardware calculation. Y adds the selector escape-rate measurement and replaying past commits, the dispatch-registry gap, and guidance on float determinism and platform. Its fabricated book citations with page numbers are a minor flaw. X's random re-check of reused configs and its non-interference checks are strong, but its opening trade-off section is padding. Z is good but gives fewer specifics, and its rolling sweep replaces the nightly full sweep as the backstop, which is weaker."
+ },
+ "cost": 0.0174625,
+ "dry_run": false
+}

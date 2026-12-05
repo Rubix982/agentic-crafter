@@ -1,0 +1,21 @@
+{
+ "id": 461400,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives a precise field table, a concrete per-conversation counter, and a sound offline clock-correction method using written, uploaded and received times, with clamping. Y is also strong and includes a schema, but its offline correction and clamping are looser. Z is more of a trade-off survey, and its checks are cruder, although the Postgres `now()` caveat and the relative-time offset tip are useful.",
+  "best_pick_note": "X"
+ },
+ "cost": 0.013565,
+ "dry_run": false
+}

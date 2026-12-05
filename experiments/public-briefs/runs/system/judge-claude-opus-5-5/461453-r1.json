@@ -1,0 +1,20 @@
+{
+ "id": 461453,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three recommend the same core design (results keyed by traced inputs, 3-way and 4-way covering arrays, confidence states stored as data, a cheap distributed full sweep as backstop), but Y deals most directly with the blind-spot worry: it names the specific failure where new code intercepts configurations it never reached before, tracks how often the nightly sweep catches diffs the gate missed, and replays past commits to test the selector before relying on it; this outweighs its irrelevant source list, while X's non-interference checks and Z's declared expected changes and invariant checks are strong but leave the selector's own failures less covered."
+ },
+ "cost": 0.06656000000000001,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": "48505805",
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three correctly say to sell to rights holders rather than readers, but Z adds points that would change the founder's decisions: DRM removal is a separate legal problem, Stripe can close the account over infringement complaints, audiobook stores may not accept AI narration, federal CSAM law covers visual material, and an insurance quote works as a cheap legal review. Its tacked-on book citations are padding, while X is accurate but has fewer of these insights and Y opens with a trade-off list that adds little."
+ },
+ "cost": 0.047595,
+ "dry_run": false
+}

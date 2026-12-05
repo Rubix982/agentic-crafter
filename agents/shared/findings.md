@@ -2675,3 +2675,15 @@ Six coding requests (refactor, review, split a class, test, review AI-written co
 - Most of the remaining gap is one request: asked to make code "more functional", revised answers also changed its behaviour (signature, return type, money type) and lost all four judgments to plain answers that kept behaviour and flagged bugs separately.
 - Across all three brains, the same pattern: sources or schools in the body lost by about 2 to 3 points out of 10; the answer written first and then checked was level or better.
 Confidence: medium (one judge, the card author's requests; the "level" reading rests mostly on one request).
+
+## [E-051] Finding: on other people's questions and under a second judge, the revised brain workflows stayed level with plain answers
+
+_Date: 2026-12-05_
+
+Eight public 2026 questions per brain (Ask HN; Software Engineering Stack Exchange; Code Review Stack Exchange), answered once each as plain, placebo and with the shipped brain, and judged blind twice each by Opus 5.5 and by Sonnet 5.5 with the earlier experiments' judge prompts. Five of six brain-and-judge cells stayed within 0.5 of plain or above, so the frozen rule reads "hold"; the mean over the six cells was +0.04, level rather than better (experiments/public-briefs/results.md).
+- Company 7.88 vs plain 7.69 (Opus), 7.59 vs 7.50 (Sonnet); system design 7.94 vs 8.00, 7.94 vs 7.62; coding 8.44 vs 8.00 (Opus) but 7.31 vs 8.06 (Sonnet).
+- The system-design gain on the author's briefs (+0.96, E-047) did not carry over.
+- Brain answers still named their sources: 8 of 8, 8 of 8, 7 of 8 (plain 0, 0, 2). None mentioned the brain or its cards.
+- The failing cell: in 7 of the 9 Sonnet judgments where a coding brain answer scored below plain, the reason mentions its citations; 3 doubt that it ran the code as it said. Brain sessions could run python3; plain ones could not.
+- The judges picked the same best answer in 12, 9 and 8 of 16; Sonnet agreed with itself across the two orders in 4 of 8 questions per brain, Opus in 6, 5 and 7.
+Confidence: medium (eight questions per brain, one answer each; both judges are Claude models, like the answerer).

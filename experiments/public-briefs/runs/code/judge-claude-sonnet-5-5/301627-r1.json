@@ -1,0 +1,21 @@
+{
+ "id": 301627,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three find the 0\u20135 gap bug and recommend unpacking, separating logic from I/O, and an if chain, but Y gives the most direct path from the user's dict approach to range objects with a fallback, and its code and bisect example are correct.",
+  "notes": "X's bisect example is correct and includes the range check, but its trailing citations add nothing and the answer is longer. Z opens with a design-tradeoffs section that adds padding, though its final code is correct. Y's bisect example lacks a range check and would misbehave on out-of-range input (a negative hour returns NAMES[0] and 25 returns 'night'), but that example is a side note."
+ },
+ "cost": 0.0191705,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": "50510042",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y says to treat the closure as final and gives the most concrete fix: save the card with a SetupIntent or Checkout in setup mode, show explicit consent wording, and drop the $1 charge. It also covers pre-charge notices, starting with small amounts, and what to tell the next processor, and it avoids the padding and shaky claims in X and Z. X's MATCH-list advice is useful, but its claim that you can't be reported unless you ask is speculative, and its bank-transfer fee comparison and Graham citation add little. Z's trade-off framing is padded, and suggesting Square or PayPal as alternatives is weak."
+ },
+ "cost": 0.0158405,
+ "dry_run": false
+}

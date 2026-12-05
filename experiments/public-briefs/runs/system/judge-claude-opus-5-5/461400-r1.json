@@ -1,0 +1,20 @@
+{
+ "id": 461400,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three give the same sound core design (server time is official, a sequence decides order, a client-generated ID stops duplicates, the client clock is only a hint), but Y is the tightest: it shows how to build a gap-safe per-conversation counter in the same transaction as the insert, explains how to cancel out a wrong device clock for offline messages, and ends with questions that would change the design. Z offers sequence options like database sequences and Snowflake IDs without noting that they can break catch-up sync, and X is good but more generic and repeats itself."
+ },
+ "cost": 0.049095,
+ "dry_run": false
+}

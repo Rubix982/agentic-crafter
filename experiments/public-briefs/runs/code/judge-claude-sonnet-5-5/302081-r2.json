@@ -1,0 +1,20 @@
+{
+ "id": 302081,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most accurate, prioritized feedback and a revised script that validates inputs before creating anything, keeps the interactive prompt, and adds a .gitignore, though it leaves a half-built folder on failure and ends with a pointless 'Sources' line; X cleans up on failure but opens with a padded design-tradeoffs section and drops the interactive prompt, and Z leaves half-built folders and its `Path.home()/projects` default is arbitrary."
+ },
+ "cost": 0.019297500000000002,
+ "dry_run": false
+}

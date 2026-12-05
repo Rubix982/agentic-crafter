@@ -1,0 +1,20 @@
+{
+ "id": 301627,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three answers catch the uncovered hours 0\u20135 and give correct code, but X best explains the cause: writing each boundary twice leaves room for gaps. It fixes this with a gap-free if chain and a correctly guarded bisect version, while Y covers the same ground at greater length and Z repeats itself with a separate design-trade-offs section."
+ },
+ "cost": 0.047869999999999996,
+ "dry_run": false
+}

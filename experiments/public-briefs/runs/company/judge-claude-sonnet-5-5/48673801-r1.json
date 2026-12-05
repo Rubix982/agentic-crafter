@@ -1,0 +1,21 @@
+{
+ "id": "48673801",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X is honest that it isn't first-hand, and it covers the key gotchas: tax residency, the US-person problem, VAT/OSS with a merchant of record, banking, and the YC structure requirement. Y adds useful detail on VAT registration refusal and costs but has some shaky tax specifics, and Z is more of a decision framework, with a questionable VAT threshold point and less depth on US-person issues.",
+  "best_confidence": "moderate"
+ },
+ "cost": 0.011685000000000001,
+ "dry_run": false
+}

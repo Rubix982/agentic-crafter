@@ -1,0 +1,21 @@
+{
+ "id": 461291,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X is the most specific and accurate. It makes a type table plus a backend-published JSON Schema that both sides run, and it flags that existing patterns need `^\u2026$` anchors for JSON Schema. It also covers dialect drift, ReDoS, and the point that the type table is effectively code. Y is close behind and also sensible, with a good SSRF note. Z has good points on migration and SSRF, but it wrongly recommends `format` checks for URL and email, since implementations disagree on those. It also ends with a padded citation list.",
+  "best_raw": "X"
+ },
+ "cost": 0.015905,
+ "dry_run": false
+}

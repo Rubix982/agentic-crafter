@@ -1,0 +1,20 @@
+{
+ "id": 301774,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X answers the hack-or-anti-pattern question correctly, finds the real bugs with accurate details (the instance get((20,)) key, fibo.size({1:2}) and the staticmethod TypeError), and is the only answer that shows code for a per-instance cache that fixes the leak; Y is about as accurate but only describes that fix and its cleaned-up version still does the double lookup it criticised; Z wrongly says refactoring.guru's version is heavy because of __get__, when it is actually a different pattern."
+ },
+ "cost": 0.099715,
+ "dry_run": false
+}

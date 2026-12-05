@@ -1,0 +1,20 @@
+{
+ "id": "47667504",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X is the most direct and complete: it diagnoses the launch-then-move-on pattern, explains vesting, proposes a trial project, and gives concrete green and red flags; Z is nearly as good, adding retention checks and the 83(b) election, but its citations are padding; Y is solid but more generic, with a trade-offs preamble that adds little."
+ },
+ "cost": 0.009107500000000001,
+ "dry_run": false
+}

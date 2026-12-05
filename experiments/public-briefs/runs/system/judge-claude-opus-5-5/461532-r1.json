@@ -1,0 +1,20 @@
+{
+ "id": 461532,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gets the same core points right as the others (store the blocked range as its own column because `timestamptz + interval` is not immutable, use a partial exclusion constraint, confirm and expire with conditional updates, give each vehicle one owner) and adds useful specifics such as rental extensions being checked by the constraint, why an expired hold that hasn't been cleaned up is still safe, a transactional outbox, and why distributed locks need fencing tokens, all without Y's vendor plug and citation padding or X's long trade-off preamble."
+ },
+ "cost": 0.07359500000000001,
+ "dry_run": false
+}

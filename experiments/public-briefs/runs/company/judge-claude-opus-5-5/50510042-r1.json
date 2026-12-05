@@ -1,0 +1,20 @@
+{
+ "id": "50510042",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y answers both questions most directly: it explains that the $1 Payment Link left no record of consent to later charges, and gives a concrete fix (save the card with a no-charge SetupIntent or Checkout setup flow showing explicit consent wording, plus pre-charge notices and smaller early charges), while X's useful MATCH-list check is offset by vaguer card-billing guidance and Z is padded with trade-off lists."
+ },
+ "cost": 0.049531,
+ "dry_run": false
+}

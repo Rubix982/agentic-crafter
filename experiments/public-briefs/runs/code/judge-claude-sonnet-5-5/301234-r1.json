@@ -1,0 +1,20 @@
+{
+ "id": 301234,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three give nearly the same refactor, so the differences come down to small things: X opens with a claim about checking 'reference notes' and closes with named citations that change nothing the developer should do; Y spends a long section on trade-offs (strptime, regex) that is partly useful but adds length; Z is the most focused, with a clear explanation of the single-ValueError idea, the `__name__` guard, and notes on split strictness and calendar validation."
+ },
+ "cost": 0.0164025,
+ "dry_run": false
+}

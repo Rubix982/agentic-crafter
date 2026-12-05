@@ -1,0 +1,21 @@
+{
+ "id": 461521,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific and correct design: a (boot_counter, seq) order key, an offset computed once per boot, and a fix for the reboot-with-buffered-data failure case. It also covers QoS1 duplicates and backend reordering, and it gives a concrete rule for backlog alerts, which is to apply the backlog without alerting and check only the final state. X is nearly as good, with solid coverage of grouped fields, conditional writes and alert dedup keys. Z is more generic, and its up-front trade-off list is padding.",
+  "best_note": "Y is slightly ahead of X."
+ },
+ "cost": 0.015067500000000001,
+ "dry_run": false
+}

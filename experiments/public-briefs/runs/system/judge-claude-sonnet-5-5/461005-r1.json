@@ -1,0 +1,20 @@
+{
+ "id": 461005,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X is the most specific and actionable: it gives the delete-rate math, explains how to avoid long metadata-lock outages, recommends a client-supplied stable timestamp or a dedupe table, includes a safe migration, gives concrete ALGORITHM=INSTANT/INPLACE advice for the counters change, and tells the app to never upsert a counter row after it has been purged, while Y and Z are solid but less detailed or slightly flawed (Y's weekly partitioning, Z's clock-skew window of a few minutes being too tight for retries)."
+ },
+ "cost": 0.0194625,
+ "dry_run": false
+}

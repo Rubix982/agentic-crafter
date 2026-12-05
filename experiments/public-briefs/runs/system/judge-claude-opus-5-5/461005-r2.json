@@ -1,0 +1,20 @@
+{
+ "id": 461005,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three give the same sound core advice: partition req_logs by time with a retry-stable partition key, drop the racy read-before-write check, and use batched deletes rather than partitioning for counters. Z adds the most practical detail for this team, including the zero-downtime `ALGORITHM=INSTANT` change for counters, the warning that purging a separate idempotency table brings back delete load, a rerunnable partition-maintenance job, and the 0-rows-updated behaviour once a counter is deleted. Z loses a little for naming the primary key `(id, created_at)` when it should include `txn_ts`, and for citation padding; X alone remembers to set AUTO_INCREMENT on the new table before the swap."
+ },
+ "cost": 0.074175,
+ "dry_run": false
+}

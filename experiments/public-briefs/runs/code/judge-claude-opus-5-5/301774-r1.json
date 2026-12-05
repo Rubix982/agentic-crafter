@@ -1,0 +1,20 @@
+{
+ "id": 301774,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three correctly explain that this is memoization rather than the Memento pattern, that function attributes are idiomatic, that the instance cache is shared and leaks, and that the staticmethod decorators are in the wrong order; Y goes further with concrete checked details, such as `get((20,))` always returning False on the instance version and the overridable `size({1: 2})`, and it gives working code for a per-instance cache, while Z contradicts its own double-lookup criticism in its cleaned-up code and X is wordier and offers no per-instance fix."
+ },
+ "cost": 0.083445,
+ "dry_run": false
+}

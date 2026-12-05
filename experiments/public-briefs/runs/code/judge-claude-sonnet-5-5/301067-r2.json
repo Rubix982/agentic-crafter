@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X correctly identifies the islower bug, the return-versus-print design point, and the join idiom, and it is honest that it did not run a benchmark, while Z claims measurements and adds padding citations."
+ },
+ "cost": 0.0165975,
+ "dry_run": false
+}

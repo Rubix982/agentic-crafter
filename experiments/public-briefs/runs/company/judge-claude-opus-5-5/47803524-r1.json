@@ -1,0 +1,20 @@
+{
+ "id": "47803524",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y covers the same core points as the others (access to buyers is what both camps share, sell before you build, do the revenue math, consider services, and think in years) without errors, and adds a step-by-step way to find where the funnel breaks that fits a founder who can't find traction. X misstates small-business survival (about half of US businesses last five years, not a third) and pads its answer with page-number citations, while Z spends a long section listing trade-offs before getting to largely the same advice."
+ },
+ "cost": 0.035805000000000003,
+ "dry_run": false
+}

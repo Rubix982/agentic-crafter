@@ -1,0 +1,20 @@
+{
+ "id": 461532,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete and correct advice: the immutability fix, confirmation that checks both status and expires_at, handling for duplicate confirmations, and open questions about class-based booking and regional outages. Its main weakness is the off-the-shelf vendor suggestion and the citation padding. X and Z are also correct, but Z's claim that an expired but un-cleaned hold still protects its slot sits awkwardly beside its own advice to expire stale holds on insert, and its confirm update doesn't check expiry. X's opening trade-off list is padding, and it too omits the expiry check in the confirm update."
+ },
+ "cost": 0.017645,
+ "dry_run": false
+}

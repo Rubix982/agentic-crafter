@@ -1,0 +1,20 @@
+{
+ "id": "48035508",
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z gives the most actionable sequence: recruit ten users by hand, watch them use the tool on screen share, then launch on one channel. It also sets a stop criterion, while X and Y are good but more generic, and Z's Pew statistic and citation list add little."
+ },
+ "cost": 0.008892500000000001,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": 301234,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three find the same real bugs (the split happens outside the try, the year is never checked, a misplaced comma is accepted, the KeyError handler is dead code) and give the same correct single-ValueError refactor, but Y explains it most clearly for a beginner and adds useful notes on `__name__`, pytest and `split()` without padding, while X opens with a mostly unneeded trade-offs section and Z adds an odd opening line and citations that don't change the advice."
+ },
+ "cost": 0.059,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": 461005,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z is the most specific and operational. It covers INSTANT/INPLACE DDL for counters, how to avoid an outage when DROP PARTITION waits on a metadata lock, idempotent partition jobs and alerting, and the point that the txn_keys table needs its own purging. It also covers app behaviour when counter rows disappear, and it ends with useful questions for the team. X and Y give similar core advice (daily or weekly partitions, a deterministic partition key, a dedupe table, drop the read-before-write), but with less depth. X's migration is slightly flawed, since it copies rows after a swap. Z's trailing citations are padding and don't change the advice."
+ },
+ "cost": 0.019784999999999997,
+ "dry_run": false
+}

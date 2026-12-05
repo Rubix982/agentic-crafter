@@ -22,6 +22,7 @@ Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `pag
 ## Limits
 
 - **Tested (experiments/company-test).** E-036 (2026-12-04): answers that put books and cases first were judged worse than plain answers, blind, in 24 of 24 comparisons. E-046 (2026-12-05): with the workflow above, the same judge scored them level with plain answers (7.9 against 8.0 of 10) and picked them best in 14 of 24, and they still carried about twice as many of the cards' points; the old workflow over the same 53 cards stayed 2.4 points below plain. One judge model and six briefs, and this workflow was written after reading that judge's complaints.
+- **Public questions (experiments/public-briefs, E-051, 2026-12-05).** On eight Ask HN posts asking for advice, answers with the workflow above scored 7.9 against 7.7 for plain answers under an Opus judge and 7.6 against 7.5 under a Sonnet judge, best in 10 of 16 under each, and 7 of 8 named a source. Level, not better; both judges are Claude models.
 - The books, essays, companies and studies are those listed under "Sources covered"; cases are chosen from public reporting, not sampled.
 - Book quotes are checked at their PDF page; case quotes are checked in saved copies of the articles. Neither check makes a self-reported figure true.
 

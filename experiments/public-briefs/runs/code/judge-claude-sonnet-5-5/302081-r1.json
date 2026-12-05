@@ -1,0 +1,21 @@
+{
+ "id": 302081,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most complete and accurate feedback, with a clear prioritized list and a clean revised script. Y has a lengthy design-tradeoffs preamble and a revised script that drops the requirements default and the count message. Z has a good script, but its requirements default points at the script's own folder, which is odd, and it ends with citations that add nothing.",
+  "best_note": "X"
+ },
+ "cost": 0.018877500000000002,
+ "dry_run": false
+}

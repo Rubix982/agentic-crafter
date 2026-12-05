@@ -1,0 +1,20 @@
+{
+ "id": "50510042",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z answers both questions directly and adds specific checks the others lack, such as asking Stripe about a MATCH list listing, a 48-hour dispute window, post-appointment confirmations, and a cost comparison; X is solid but more generic, and Y's decision-matrix format adds padding and some less relevant options like a prepaid deposit and Square or PayPal."
+ },
+ "cost": 0.011385,
+ "dry_run": false
+}

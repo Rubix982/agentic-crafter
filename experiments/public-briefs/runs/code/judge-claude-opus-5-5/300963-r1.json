@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y explains correctly why the pattern works and gives a centred, parameterised refactor whose geometry checks out (spokes of twice the apothem land on opposite corners) while keeping the developer's two-function structure, with no factual errors; X is just as thorough but wrongly blames the off-centre start on the 280 value, and Z describes the first edge as 10\u00b0 below horizontal when it is 20\u00b0, wrongly says `movecircle` reads `s`, and adds book citations that change nothing."
+ },
+ "cost": 0.116545,
+ "dry_run": false
+}

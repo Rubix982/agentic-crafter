@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three answers rightly prefer the first version, which returns a string, and spot the `islower()` bug, but X is the most useful: it gives timings showing the printing version is about 4\u00d7 slower and admits `join` is no faster on short strings; I couldn't rerun those timings, though they look plausible. X also covers edge cases like `CamelCase` and `HTTP`, while Y alone notices that version 2 dropped the `snake_case:` label, and X's closing list of sources adds nothing."
+ },
+ "cost": 0.0858612,
+ "dry_run": false
+}

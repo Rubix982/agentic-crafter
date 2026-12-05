@@ -1,0 +1,20 @@
+{
+ "id": 301377,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y and X both correctly find the remove(size+1) head-corruption bug and the late null check, then give working refactors, and Y adds a concrete randomized-testing suggestion and a linkBefore helper; Z is more padded and its code omits the toString it recommends."
+ },
+ "cost": 0.026549999999999997,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three correctly find the islower bug and recommend returning values with a join-based refinement. Z does so most cleanly with a useful test example, while Y adds the label observation and X's unverifiable timings and padded citations (including a likely fabricated page number) count against it."
+ },
+ "cost": 0.0173675,
+ "dry_run": false
+}

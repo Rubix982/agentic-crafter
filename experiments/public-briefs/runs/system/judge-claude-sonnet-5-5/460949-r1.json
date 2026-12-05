@@ -1,0 +1,20 @@
+{
+ "id": 460949,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most concrete and correct plan. It covers three-way merge with a recorded base, `-Wodr` detection, a hook-introduction protocol, a static-versus-shared sequencing for CMake, and a note that the override mechanism isn't standardized. Its citations add nothing, but the design advice is strong. Y is solid but less specific. Z's fork and superbuild idea is useful, though it spends space on a trade-off survey and has less on migration steps."
+ },
+ "cost": 0.0157525,
+ "dry_run": false
+}

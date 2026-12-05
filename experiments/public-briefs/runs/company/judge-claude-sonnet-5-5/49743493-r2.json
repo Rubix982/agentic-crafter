@@ -1,0 +1,20 @@
+{
+ "id": "49743493",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three flag the ethics and ownership issue, the 12-month provisional deadline, cheap demand testing, and equity instead of salary, but Z adds the most useful specifics (a pre-set stop criterion, only showing what the provisional covers, the 83(b) election, a technology transfer office check, and a warning about strangers), while X is nearly as good and Y spends space on a trade-off preamble and is less specific on the legal steps."
+ },
+ "cost": 0.0110325,
+ "dry_run": false
+}

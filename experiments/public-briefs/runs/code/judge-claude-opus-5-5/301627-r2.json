@@ -1,0 +1,20 @@
+{
+ "id": 301627,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three catch the uncovered 0\u20135 hours, the tuple indexing, the missing input validation and the mixing of logic with I/O, but Z goes further: it shows that writing each boundary twice is what let the gap in, suggests `for ... else` to report no match, gives a gap-free if-chain on upper bounds and a validated bisect table, and explains why validation sits at both the input and the function, while X is thorough but less pointed and Y repeats its trade-offs section in the answer that follows."
+ },
+ "cost": 0.04975,
+ "dry_run": false
+}

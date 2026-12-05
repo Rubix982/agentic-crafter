@@ -1,0 +1,20 @@
+{
+ "id": 460949,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y offers the same strong core as X (record each copy's base version, upgrade by three-way merge, place hooks where past overrides cluster, fix the process between the two divisions), and it alone says what to use instead of header overrides, such as named-field registries, free functions and interfaces, which directly removes the barrier to installing the framework and using find_package; X loses a little for a sources list that adds nothing, and Z's fork-plus-superbuild route is valid but does less to explain how to replace the overrides."
+ },
+ "cost": 0.060505,
+ "dry_run": false
+}

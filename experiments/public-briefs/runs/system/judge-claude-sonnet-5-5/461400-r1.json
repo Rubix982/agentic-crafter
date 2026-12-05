@@ -1,0 +1,20 @@
+{
+ "id": 461400,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three recommend server time for the official timestamp, a per-conversation sequence for ordering, and a client-generated ID for deduplication. Y is the most precise: it has a field table, a clock-error correction that uses the written and uploaded times, a clamp on the client's claim, and a note that the per-conversation counter serializes writes. Z is also strong, with a concrete schema and the idea of stamping before any queue. Its offset correction is less rigorous, and its clamp to the sender's previous message is a weaker bound. X is sound and lists trade-offs, but it is more generic and gives less detail on implementation."
+ },
+ "cost": 0.017763,
+ "dry_run": false
+}

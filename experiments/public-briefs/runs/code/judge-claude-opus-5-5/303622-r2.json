@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three correctly find the missed-term bug at limit 10, but Z explains it most clearly, offers the simplest generator (`fibonacci(limit)`) along with a `takewhile` alternative, explains why every third term is even, and tests the generator directly; X is nearly as good but opens with an irrelevant note about not running code, and Y opens with an abstract trade-offs section before it reviews the code."
+ },
+ "cost": 0.06562000000000001,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three correctly find the limit-10 bug, the dead `else` branch and the unneeded `n`, and suggest tuple unpacking, a generator and the even-term recurrence; X does this most tightly and accurately, checks the bug against several limits, and has no padding, while Y opens with a needless note about not running code and wrongly says `n1` and `n2` swap roles, and Z puts a long trade-offs section before its review."
+ },
+ "cost": 0.0628,
+ "dry_run": false
+}

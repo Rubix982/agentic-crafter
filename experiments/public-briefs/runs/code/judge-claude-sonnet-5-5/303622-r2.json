@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X correctly identifies the limit-10 bug, gives clean function and generator versions with tests and a maths bonus, and is honest about not running code, whereas Z claims it ran code it didn't and adds decorative citations, and Y front-loads a padded trade-offs section."
+ },
+ "cost": 0.020810000000000002,
+ "dry_run": false
+}

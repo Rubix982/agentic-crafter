@@ -12,3 +12,8 @@ company-brain/sources/
 
 # Public questions used as test briefs (E-051): third-party text, kept local
 experiments/public-briefs/sources/
+
+# E-051 answer texts (rework third-party posts; hashes in answers.sha256)
+experiments/public-briefs/runs/*/A/
+experiments/public-briefs/runs/*/P/
+experiments/public-briefs/runs/*/C/

@@ -253,11 +253,11 @@ kept from going stale?
 
 ### T-027 · Do the revised workflows hold on briefs and judges the card author did not write?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-020
 **Opened:** 2026-12-05
 **Question:** E-046 and E-047 used the card author's briefs and one Claude judge; briefs written by the user or taken from a public set, and a second judge (another model family or a person), would show whether the revised workflows' gains are this judge's taste.
-**Answer:** —
+**Answer:** E-051 (findings [E-051], experiments/public-briefs/results.md): on 24 public questions, held in 5 of 6 brain-and-judge cells (mean +0.04 against plain, level); coding under Sonnet −0.75. Both judges were Claude models; the other-family or human judge is T-029.
 
 ### T-028 · Should a refactoring answer keep behaviour and flag bugs separately?
 
@@ -265,4 +265,20 @@ kept from going stale?
 **Parent:** T-026
 **Opened:** 2026-12-05
 **Question:** In E-050 the revised coding answers lost all four judgments on a "make it more functional" request because they also changed signature, return type and money type, while plain answers kept behaviour and flagged the bugs as separate changes; would a workflow line "when refactoring, keep behaviour unless asked; list bugs as separate changes" close the rest of the gap?
+**Answer:** —
+
+### T-029 · Does a judge outside the Claude family, or a person, rank brain answers as the Claude judges did?
+
+**Status:** open
+**Parent:** T-027
+**Opened:** 2026-12-05
+**Question:** E-051's two judges are Claude models, as is the answering model; another family's model (needs an account and key) or a person's ratings (needs the user's time) would show whether "level with plain" is a Claude judge's taste. Needs the user.
+**Answer:** —
+
+### T-030 · Should a coding brain session run the code, and say so?
+
+**Status:** open
+**Parent:** T-027
+**Opened:** 2026-12-05
+**Question:** In E-051 brain sessions could run python3, and 5 of 8 coding answers said they ran or checked the code (plain 1 of 8); Sonnet doubted the claim in 3 losing judgments while Opus scored the same answers above plain. Whether showing the run's output helps, or the bare claim hurts, is untested.
 **Answer:** —

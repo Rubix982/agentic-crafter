@@ -1,0 +1,20 @@
+{
+ "id": 460949,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most accurate and specific advice for this team: it corrects the mistaken claim that the linker behaviour is part of the C++ standard, suggests checking for existing ODR violations with `-flto -Wodr`, adds hooks whose defaults keep today's results so changes are safe, puts physics regression cases in the framework's CI, and orders the CMake move from static to shared libraries, while X is sound but less specific and Y's Git-fork route is good but leaves out these numerical-code safety details."
+ },
+ "cost": 0.05674,
+ "dry_run": false
+}

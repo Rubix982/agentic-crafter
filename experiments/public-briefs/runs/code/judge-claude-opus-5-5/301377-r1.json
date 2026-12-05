@@ -1,0 +1,20 @@
+{
+ "id": 301377,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "X and Y both find the same two real bugs (the off-by-one remove bound that corrupts the list and the unsafe `head.previous` read in `insertTail`) and give correct, clean rewrites, but Y adds a `linkBefore` helper, notes that the package-private constructor blocks outside use, and suggests concrete invariant and randomized tests against ArrayList that would have caught bug #1, while Z's rewrite drops any way to view the list and its closing explanation wrongly says self-linked nodes are why the 1-based checks are gone."
+ },
+ "cost": 0.070275,
+ "dry_run": false
+}

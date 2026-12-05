@@ -1,0 +1,20 @@
+{
+ "id": "48673801",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X covers the same key points as the others (home-country tax first, recurring costs, banking, remote operation, fundraising) and adds the Estonia-specific gotchas the founder asked for: the tax board can refuse VAT registration without a real Estonian link, social tax applies to board pay, and the realistic all-in cost is about \u20ac1,500\u20133,500 a year."
+ },
+ "cost": 0.048625,
+ "dry_run": false
+}

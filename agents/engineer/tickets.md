@@ -1405,6 +1405,17 @@ folder here), which the allow list does not override. Next to try:
 `--add-dir <repo>/<brain>` so the brain's folder counts as a working folder,
 checked with one paid brief before a full run.
 
+Update 2026-12-05 (E-051): `--add-dir <brain folder>` did not stop refusals
+either: 28 in 24 brain answers (company 14, system design 6, coding 8).
+12 of the company's 14 were look-ups written as one compound command
+(`cd <brain> && for id in ...; do python3 lookup.py show $id; done`); the
+rest were variable assignments, writes to /tmp and `mkdir`. No
+`Bash(prefix:*)` rule matches such a command, so the working-folder
+explanation was at most part of it. Next to try: a line in each SKILL.md
+saying `show` takes several IDs in one plain `python3 <path>/lookup.py
+show A B C` command, with no `cd`, loops or variables; check with one
+paid brief.
+
 **Blockers:** none
 
 **Artifacts:** —
@@ -1451,7 +1462,7 @@ stage 1 and $5 for stage 2; stop if the total passes $20.
 
 ### E-051 · Test the revised brain workflows on public questions with two judges (T-027)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1477,6 +1488,10 @@ passes $30.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/public-briefs/ (design.md, selection.json, run.py, judge.py, company_sources.py, results.md, runs/log.txt, judge verdicts, answers.sha256; answer texts and sources/ kept local)
+- agents/shared/findings.md → "[E-051]"; agents/shared/decisions.md → "[E-051]"
+- Limits lines in company-brain, system-design-brain and coding-styles-brain SKILL.md; README.md; experiments/README.md
+- Result: held in 5 of 6 brain-and-judge cells (mean +0.04); coding under Sonnet 7.31 against 8.06. $15.10.
 
-**Closed:** —
+**Closed:** 2026-12-05

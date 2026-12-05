@@ -1,0 +1,20 @@
+{
+ "id": 461453,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three agree on reusing results only when a hash of their actual inputs matches, 3-way plus targeted 4-way covering arrays, confidence states stored as data, and a cheap full sweep on extra hardware as the backstop; Y also adds stage-level caching, failing the gate on any change the developer did not declare (which directly catches one option altering another), and geometric invariant checks, while X wastes space on irrelevant book citations and Z spends a long preamble on trade-offs and overclaims that random re-checks make reuse just as strong."
+ },
+ "cost": 0.07775,
+ "dry_run": false
+}

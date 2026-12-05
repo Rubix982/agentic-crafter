@@ -1,0 +1,20 @@
+{
+ "id": "49743493",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y covers the urgent points (agency ownership under EO 10096, the 12-month provisional deadline, cheap demand testing, doubt about the attorney's estimate, licensing, and equity rather than salary) without padding, and it answers the founder's main question of how to find and test a trustworthy co-founder better than X, which ends on a list of book citations, or Z, whose trade-offs section repeats its own advice."
+ },
+ "cost": 0.037805,
+ "dry_run": false
+}

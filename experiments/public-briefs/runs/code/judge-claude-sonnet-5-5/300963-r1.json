@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X's refactor computes the start point and spoke length from the geometry and is correct: I traced it and the shape closes and is centred. It also gives a clear explanation of the inner circle and a useful list of bugs. Y is also correct but opens with a long list of design trade-offs, and Z keeps the hard-coded 280 and 150 and adds citations that don't change what the developer should do."
+ },
+ "cost": 0.024702500000000002,
+ "dry_run": false
+}

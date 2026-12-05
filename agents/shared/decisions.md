@@ -313,3 +313,12 @@ _Date: 2026-12-05_
 **Rationale:** E-050: the earlier workflow lost to plain answers in 23 of 24 judgments (6.54 against 8.62); the revision scored 7.71 against 8.04 and still named its sources.
 **Alternatives rejected:** keeping the earlier workflow (it lost to plain on every request); adding a behaviour-preserving rule to the workflow now (untested; left as T-028).
 **Revisit if:** T-028 or T-027 show the revised coding answers still trail plain ones.
+
+## [E-051] Decision: keep the revised workflows; their Limits report the public-question results
+
+_Date: 2026-12-05_
+
+**Decision:** No workflow change. The Limits of all three SKILL.md files and the README now report E-051's numbers; the coding brain's names the cell that failed (Sonnet, 7.3 against 8.1).
+**Rationale:** E-051 held in five of six cells under the rule frozen before the run. Changing the coding workflow to suit one judge's view of eight answers would fit that judge, and Opus scored the same answers above plain.
+**Alternatives rejected:** dropping the closing sources line from coding answers (untested; Opus scored those answers 8.44 against 8.00); narrowing the README's claims to the author's questions (the frozen rule said hold).
+**Revisit if:** a judge outside the Claude family or a person scores brain answers below plain (T-029), or T-030 shows that claims of having run code cost the answers.

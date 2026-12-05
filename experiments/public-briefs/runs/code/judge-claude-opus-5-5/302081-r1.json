@@ -1,0 +1,20 @@
+{
+ "id": 302081,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three find the same main bugs (errors that are silently ignored, a requirements.txt path that depends on where you run the script, a wrong package count, exiting with code 0 on failure, no check on the project name), but Z's rewrite also checks every input before creating anything, keeps the interactive name prompt as a fallback, writes a .gitignore and fixes the count message, which fits this developer's workflow most closely; Y's cleanup on failure is useful but sits behind a long trade-off section that adds length, and X puts cleanup off as a later idea."
+ },
+ "cost": 0.06767500000000001,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "id": 461453,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y and X give the same core design (computed cache keys, covering arrays, a full-sweep backstop, confidence states as data) and Y adds declared-expected-change checks and invariant checks that fit the problem well, while X's cited book pages are padding and Z's opening trade-off list delays the recommendation and its final claim that the gate is 'just as strong' is overstated.",
+  "best_note": "Y slightly ahead of X because of the declared-change checks and staged caching."
+ },
+ "cost": 0.01702,
+ "dry_run": false
+}

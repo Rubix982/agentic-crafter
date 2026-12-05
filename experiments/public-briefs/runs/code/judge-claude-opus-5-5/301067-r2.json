@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three correctly favour the returning version, catch the `islower` bug and explain why printing each character is slower, but Z adds the most useful detail: a table of the behaviour differences, timings that look plausible though I couldn't run them to check, the point that `join` isn't faster on short strings, and edge cases like `CamelCase` and `parseHTTPResponse`. Its closing list of sources is padding and adds nothing."
+ },
+ "cost": 0.0585354,
+ "dry_run": false
+}

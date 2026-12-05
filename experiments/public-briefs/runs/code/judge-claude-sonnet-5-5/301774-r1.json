@@ -1,0 +1,21 @@
+{
+ "id": 301774,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three correctly say this is memoization rather than the Memento pattern, call the attribute approach idiomatic, and flag the shared-cache leak, the staticmethod order, the `False` ambiguity and the other small issues, so Y edges ahead because it gives a concrete per-instance fix, says it ran the code, and notes that `fibo.get((20,))` on the instance version can never match.",
+  "best_note": "Y's `Fib` example with a per-instance cache actually solves the method problem. X and Z only gesture at a fix. Y's closing 'Sources' line adds nothing, and its claim that it ran the code is unverifiable. Z is honest that it did not run the code and adds a few useful points, such as `cached_property` and the double lookup, but gives no worked per-instance fix. X's claim that `lru_cache` exposes its attributes the same way is accurate, and its cleaned-up decorator is sound."
+ },
+ "cost": 0.018017500000000002,
+ "dry_run": false
+}

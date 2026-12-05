@@ -1,0 +1,21 @@
+{
+ "id": "49743493",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three catch the federal-employee invention-ownership issue, the 12-month provisional deadline, a cheap demand test, and the fact that a co-founder gets equity, not salary; Y adds the most useful specifics (YC matching, a trial project, licensing as the real slow-walk, skepticism about the attorney's seed estimate, and the question of which side gig to drop) without X's padding or Z's decision-matrix preamble.",
+  "score_notes": "X is strong but its sources line is padding, and it gives only vague guidance on where to find a partner. Z spends space on a generic trade-off list and says almost nothing on the 83(b) election."
+ },
+ "cost": 0.011702500000000001,
+ "dry_run": false
+}

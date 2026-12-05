@@ -1,0 +1,20 @@
+{
+ "id": "49689696",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X best tests the 'blue ocean' idea: it points out that free tools without AI, such as Godot, Blender, Krita and itch.io, already serve these users, and it gives a concrete 60-day plan to check whether people keep using the product and will pay, while Z's reframed pitch and list of funding options are useful but less pointed, and Y spends too much space on generic trade-offs."
+ },
+ "cost": 0.033365000000000006,
+ "dry_run": false
+}

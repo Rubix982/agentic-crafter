@@ -1,0 +1,20 @@
+{
+ "id": "48035508",
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific and well-ordered plan: a fill-in-the-blanks README positioning test, finding the first ten users by hand, watching five people use the tool to get the feedback the founder is missing, launching on one channel only after that, and a one-month test for deciding whether this is just a personal tool, though its source list adds nothing; X is solid but more generic, and Z's trade-offs section adds length without much extra direction."
+ },
+ "cost": 0.034525,
+ "dry_run": false
+}

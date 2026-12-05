@@ -1,0 +1,20 @@
+{
+ "id": 461474,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three correctly call this a silent breaking change and recommend a new value that does not overlap RETRY_RESOLUTION, with consumers updated before it is written, but Y adds the most useful specifics: losing a null parent as a bug signal, CHECK constraints for both values, a helper function for the 'either' case, recording the cut-over in the audit-log docs, and the narrow case where reuse would be acceptable."
+ },
+ "cost": 0.037939999999999995,
+ "dry_run": false
+}

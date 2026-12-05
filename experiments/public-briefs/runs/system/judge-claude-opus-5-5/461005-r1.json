@@ -1,0 +1,20 @@
+{
+ "id": 461005,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "All three give the same sound core design: partition req_logs on a time key that stays the same across retries, enforce idempotency with a unique key instead of read-then-write, and use indexed batched deletes on counters. X adds the most practical detail: a delete-rate calculation, a safe-to-rerun daily job with a lock timeout and an alert, an INSTANT add-column that refuses to copy the table, and a warning that late updates must never recreate deleted counters with an upsert, though it has a minor primary-key inconsistency, omits resetting AUTO_INCREMENT on the new table during migration, and pads the end with citations."
+ },
+ "cost": 0.09068499999999999,
+ "dry_run": false
+}

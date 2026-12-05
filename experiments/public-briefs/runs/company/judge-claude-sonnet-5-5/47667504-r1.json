@@ -1,0 +1,20 @@
+{
+ "id": "47667504",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the most concrete and actionable plan: it tells the founder to run a narrow customer-discovery sprint, pick one channel, and check retention. It also recommends a paid trial instead of founder equity, and it correctly notes the 83(b) filing deadline. Y is solid but says the vesting risk is smaller than it is, and Z opens with generic trade-off lists and is less specific."
+ },
+ "cost": 0.0092475,
+ "dry_run": false
+}

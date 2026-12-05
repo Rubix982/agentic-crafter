@@ -132,6 +132,11 @@ Coverage, for choosing cards (not for the answer). For features built on a
   judgments. With the workflow above they scored 8.6 against 7.6, best in
   21 of 24, and every one still cited the books. One judge model, six
   briefs written by the card author, 600-word answers.
+- Public questions (experiments/public-briefs, E-051, 2026-12-05): on
+  eight Software Engineering Stack Exchange questions the same workflow
+  was level with plain answers, 7.9 against 8.0 under an Opus judge and
+  7.9 against 7.6 under a Sonnet judge, and all eight cited the books.
+  The gain above did not carry over. Both judges are Claude models.
 
 ## Sources covered
 

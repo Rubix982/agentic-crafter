@@ -1,0 +1,20 @@
+{
+ "id": 461291,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three propose the same sound core (a normalized parameter_type table, a JSON Schema the backend publishes, Ajv on the frontend and networknt on the backend, complex rules kept server-side, structured errors, shared test cases), but Z adds the most advice specific to this payment gateway: types named by meaning, a masked and encrypted SECRET type, SSRF protection for callback URLs, a step-by-step migration of the existing regex column, re-checking saved configs before tightening a rule, and the question of who authors parameter definitions. Z's claim that schema format checks use real parsers is wrong for Ajv, and its page-number citations are padding. X is tighter and fully correct but omits SSRF and data migration, and Y is solid but less thorough on anchoring and ReDoS."
+ },
+ "cost": 0.061410000000000006,
+ "dry_run": false
+}

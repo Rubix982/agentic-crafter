@@ -1,0 +1,20 @@
+{
+ "id": 461474,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the clearest, most accurate verdict, and it adds the useful point that the new value should be mutually exclusive rather than broader. It also covers the safe rollout order, DB constraints, and the audit-log impact, without the citation padding in Y or the awkward structure and odd 'deprecate the old one' advice in Z."
+ },
+ "cost": 0.013655,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": "48673801",
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific and accurate guidance: it covers home-country management, permanent establishment and CFC rules, the US Form 5471 and GILTI burden, a realistic \u20ac1,500\u20133,500 yearly cost, and the correct 22/78 distribution and 33% social tax rates, and it is the only answer to flag the real risk that Estonia refuses VAT registration to O\u00dcs with no local ties, whereas X stays vaguer on rates and costs and Z leaves out the US-person problem."
+ },
+ "cost": 0.052910000000000006,
+ "dry_run": false
+}

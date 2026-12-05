@@ -1,0 +1,20 @@
+{
+ "id": 461400,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three give the right core design: the server's time is the official one, a per-conversation sequence sets the order, a client-generated ID prevents duplicate sends, and the client's clock is only a display hint; X is chosen because it is the tightest and most actionable, with a concrete transactional counter for the sequence, a clear way to correct offline timestamps for a wrong device clock (comparing the device's upload time with the server's receive time, then clamping), and open questions that fit this team, while Y is about as good but longer and Z weakens its own ordering advice by offering time-sortable IDs, which suffer from the clock-skew problem it had just pointed out."
+ },
+ "cost": 0.057375,
+ "dry_run": false
+}
