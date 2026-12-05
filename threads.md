@@ -322,3 +322,11 @@ kept from going stale?
 **Opened:** 2026-12-05
 **Question:** The nine sessions added 7 to 28 points each and wrote 4,000 to 7,100 words, but cited "skip when" or "not needed yet" once in total, never re-read a source page for a changed decision, and named a disagreement between sources at most once each (workflow steps 5 to 7); whether a stage-sized cut (first slice for a small team) would keep the changes and drop the maximalism is untested.
 **Answer:** —
+
+### T-036 · Does a forward and backward pass through the three brains make each part's output usable by the next?
+
+**Status:** active
+**Parent:** T-033
+**Opened:** 2026-12-05
+**Question:** The user's proposal: forward system design → coding → company, backward company → coding → system design, so information reaches each part in terms it can use; pilot on one company (E-059).
+**Answer:** —

@@ -1725,3 +1725,30 @@ least 1/8, changes at six or more companies).
 - co9 and co10 done after the user raised the cap to $16.50 ($1.59, $2.48); all nine done; total $16.63 (the last session took it $0.13 past the cap, which is checked before each session).
 
 **Closed:** 2026-12-05
+
+### E-059 · Round trip through the three brains, one-company pilot (T-036)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 3h
+
+**Description:**
+Live card Card 211; the user proposed the workflow. Design in
+experiments/reverse-arch/design-e059.md (frozen before work). For co9,
+starting from its E-058 system definition: F2 coding pass and handoff, F3
+company pass (company brain) and verdict, B1 company-to-coding
+constraints, B2 coding-to-system-design commitments, B3 stage-sized
+design with kept and deferred decisions, plus a gaps log. Each handoff at
+most 300 words in the receiving brain's vocabulary. Inline, local output
+(runs/roundtrip/). Count company cards used, capabilities dropped or
+deferred, share of forward points deferred with reasons, and whether
+in-scope [changed] decisions survive.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

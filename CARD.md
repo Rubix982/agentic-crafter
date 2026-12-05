@@ -11,9 +11,26 @@
 
 ---
 
-## Live card
+## Live card · Card 211 · Round trip through the three brains, one-company pilot (E-059, T-036) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** All ten companies have system definitions, but the
+   company brain was never used (0 of 53 cards) and the restraint steps
+   were skipped ("skip when" cited once in ten designs).
+2. **WHAT WE ARE DOING.** For one company, pass its system definition
+   forward through the coding and company brains and back through coding
+   and system design, with a handoff in each receiving brain's terms, and
+   produce a stage-sized design.
+3. **WHY.** It is not known whether a backward pass carrying company
+   constraints yields a design a team can start from while keeping the
+   decisions that prevent real failures.
+4. **WHAT IS AFFECTED.** crafter/SKILL.md (ships the workflow if it
+   passes); T-034, T-035, T-036; a gaps log for new cards.
+5. **CONCLUSION IF WE DO IT.** Company pass uses 5+ cards and drops or
+   defers a capability, and the backward design defers 30%+ of points with
+   reasons while keeping in-scope changes: ship it. Under 10% deferred or
+   no company effect: do not ship.
+6. **CONSEQUENCE OF NOT DOING IT.** The company brain stays unused on the
+   question it was built for, and the designs stay maximal.
 
 ## Closed cards
 
