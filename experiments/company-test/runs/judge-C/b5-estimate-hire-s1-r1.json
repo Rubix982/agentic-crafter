@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the same correct verdict on the VP hire as Y but adds steps the founder can act on: plan with best/likely/worst build times (e.g. 4/7/12 weeks) and re-plan from a timed first week, get a security check before handling client money data, set a stop rule like fewer than five paying customers after 60 days, and write a premortem; Y is clear and correct but less tailored, while X pads with a generic trade-offs list and contradicts itself by calling four weeks realistic and then warning of extra reliability work."
+ },
+ "cost": 0.028970000000000003,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B2",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three correctly reject adding features and buying ads in favour of customer interviews and founders selling directly, but Y alone adds three things that could change the founder's decision: a set pivot-or-continue date with written criteria, a check that their cash lasts, and the warning that Meta and Google are building spend optimisation into their own platforms."
+ },
+ "cost": 0.0366,
+ "dry_run": false
+}

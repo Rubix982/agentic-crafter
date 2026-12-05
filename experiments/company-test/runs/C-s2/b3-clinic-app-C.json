@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 54777,
+ "stop_reason": "end_turn",
+ "session_id": "8ae68018-b2fa-494e-858e-18a5c7c12e68",
+ "total_cost_usd": 0.18925779999999998,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 15836,
+  "cache_read_input_tokens": 24089,
+  "output_tokens": 5261,
+  "output_tokens_details": {
+   "thinking_tokens": 3565
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15836
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3272,
+    "cache_read_input_tokens": 9515,
+    "cache_creation_input_tokens": 7825,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7825,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5261,
+   "cacheReadInputTokens": 24089,
+   "cacheCreationInputTokens": 15836,
+   "webSearchRequests": 0,
+   "costUSD": 0.18925779999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3565,
+   "cacheCreationEphemeral5mInputTokens": 15836,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01EkKqu8t4GBNXxbb6NRx8fG",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show decide.circle-of-competence; python3 lookup.py show decide.top-risks",
+    "description": "Show circle-of-competence and top-risks cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01BMdciYRBCP5w2fDJaegMAE",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.which-entity; python3 lookup.py show decide.date-scope-or-people",
+    "description": "Show entity and date-scope cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Before go-live you need an outside security check of the database and signed agreements covering patient data. A week is enough only if you start today. If it isn't ready, cut features, not corners.\n\nSymptoms plus insurance details are protected health information. In the US, that makes you a HIPAA \"business associate\" of each clinic.\n\n**1. Get the database checked by someone else (days 1\u20133).** Pay a developer who knows Supabase for a day or two to confirm:\n- Row Level Security is on for every table. Patients can only submit, and staff can only read their own clinic's records.\n- The service_role key (the admin key) isn't anywhere in your frontend code.\n- Storage buckets, such as insurance card photos, are private.\n- Logged out, using the public key in your page, they can't read any records.\n- Supabase's Security Advisor shows nothing serious.\n\nTurn on two-factor login for Supabase, your app builder, GitHub and email, and turn on backups.\n\nYou can't check this yourself by looking at the app, because it looks fine until someone gets in. In January 2026 Moltbook, whose founder wrote no code himself, had its whole database open to reading and writing: the key was in the page and row-level security was off. When a May 2025 security flaw was published against apps built on Lovable, Lovable's answer was that each builder is responsible for protecting their app's data.\n\n**2. Sign business associate agreements (BAAs). Start today; they take the longest.**\n- One with each clinic.\n- One with every vendor that touches the data: Supabase (it offers BAAs only on certain paid plans with a HIPAA add-on, so check current terms), your frontend host, any email or SMS service, and any AI API.\n- If a vendor won't sign, stop using it for this app.\n- Remove analytics and session-recording scripts from the intake pages.\n\n**3. Minimum paperwork.**\n- A written risk assessment, which HIPAA's Security Rule requires.\n- A privacy notice on the intake form.\n- A one-page breach plan: who you call, and telling the clinic within 60 days at most.\n- An hour with a healthcare lawyer to review the BAAs.\n\n**4. Protect yourself.**\n- Form an LLC before signing anything.\n- Use a short pilot agreement with a cap on your liability.\n- Get quotes for cyber insurance.\n\n**5. If it isn't ready, cut scope, not quality.** You could:\n- collect symptoms only and take insurance details at the front desk\n- start with one clinic\n- run alongside paper forms for two weeks\n\nIf the BAAs aren't signed, move the date and tell the clinics now. A week's delay costs little; a health-data breach in your first month could end the company.\n\nThis isn't legal advice, and the HIPAA points only apply if you're in the US.\n\nSources: Wiz on Moltbook (Jan\u2013Feb 2026); NVD, CVE-2025-48757 (May 2025); *The Great Mental Models* p. 77; *Clean Agile* pp. 56\u201361.",
+ "ttft_ms": 15053,
+ "type": "result",
+ "duration_ms": 56291,
+ "uuid": "f43c050d-32e9-4df4-8baa-0aedbc24e617",
+ "ttft_stream_ms": 1427,
+ "time_to_request_ms": 498,
+ "first_content_frame_ms": 1427,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

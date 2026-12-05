@@ -11,7 +11,11 @@
 
 ---
 
-## Live card · Card 200 · Company brain, revised workflow retested blind (E-046, T-020) · 2026-12-05
+## Live card · none open
+
+## Closed cards
+
+### Card 200 · Company brain, revised workflow retested blind (E-046, T-020) · 2026-12-05
 
 1. **WHERE WE ARE.** In E-036 a blind Opus judge scored answers that
    followed the company brain's workflow 5.71 of 10, against 8.58 for plain
@@ -41,7 +45,14 @@
    it makes answers worse, and T-022 (whether the system-design brain does
    the same) has no method to reuse.
 
-## Closed cards
+   **Result.** The revised workflow closed the gap: 7.92 against plain's
+   7.96 in the same 24 judgments, picked best in 14 of 24 (plain 10), with
+   2.17 card-only points against plain's 1.00 and placebo's 1.08. The
+   control (old workflow, 53 cards, generated today) stayed at 6.12
+   against 8.50, so the workflow, not the card growth or a change in the
+   model, accounts for it. All three frozen predictions held; the revised
+   workflow ships. Fitted to this judge and these briefs: fresh briefs are
+   the next test. $7.36.
 
 ### Card 199 · System-design brain, session cookie flags and token storage (R-189) · 2026-12-05
 

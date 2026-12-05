@@ -258,3 +258,7 @@
 - [R-187] System-design brain: consent and opt-out for marketing email (CAN-SPAM; 16 CFR 316.3; UK PECR reg. 22); 430 cards — findings [R-187]
 - [R-188] Company brain: who owns what the AI generated (US Copyright Office 2025; Thaler v. Perlmutter); 53 cards — findings [R-188]
 - [R-189] System-design brain: session cookie flags and no tokens in web storage, on the session card — findings [R-189]
+
+## 2026-12-05 · Session (T-020)
+
+- [E-046] Company brain: revised workflow (answer from the founder's situation first, cards only to change it) closes the blind-judged quality gap, 7.92 against plain 7.96, while the old workflow stays 2.4 below; shipped in company-brain/SKILL.md; $7.36 — experiments/company-test/results.md, findings [E-046]

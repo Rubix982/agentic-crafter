@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B2",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "X and Z give the same sound core advice (hold off on real patient data, fix Row Level Security, sign BAAs, pay for an expert review), but Z adds what most changes the decision: the roughly $600+/month Supabase HIPAA cost and the need to price for it, collecting fewer fields to cut liability, and the option of switching to an intake platform that is already compliant, while Y has useful specifics (checking the service_role key, running the Security Advisor) but is muddied by confusing references to 'cards' and padded breach anecdotes."
+ },
+ "cost": 0.03596,
+ "dry_run": false
+}

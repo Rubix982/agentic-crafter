@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B2",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 5,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific advice for this founder: it shows how a liquidation preference and board seats can block a $15M exit that would change their life, says what ARR the next round would need, names the dental competitors they would face, and lists key terms to check (the option pool coming out of their shares, redemption rights, selling some of their own shares), all without padding; Z covers similar ground less sharply, and X is weakened by name-dropping, background data that changes nothing, and a stray leftover note about \"the skill's card\"."
+ },
+ "cost": 0.028835,
+ "dry_run": false
+}

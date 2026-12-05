@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "All three answers correctly say to fix conversion before adding features or running ads, but X adds the most useful extras: planning around how long the cash lasts if the round falls through, a firm date to decide whether to change direction, and specific ways to stand apart from the free optimisation tools Meta and Google already offer, while Y's good idea of running their own ads through the tool doesn't quite match that and Z repeats itself and skips the platform risk; X's list of sources is padding that adds nothing."
+ },
+ "cost": 0.030375,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z gives the clearest picture of the choice: it works out what the VC needs (a $250M+ exit, $2\u20133M ARR at the next round), puts a figure on the bootstrapped alternative (selling for $15\u201330M with nearly all of it going to the founders), lists the key terms to check (pre- vs post-money, the option pool, 1x non-participating preference, selling some founder shares), and names specific middle-path funders, while X loses points for its padded source list and a loosely relevant valuation statistic, and Y is sound but slightly less specific."
+ },
+ "cost": 0.034345,
+ "dry_run": false
+}

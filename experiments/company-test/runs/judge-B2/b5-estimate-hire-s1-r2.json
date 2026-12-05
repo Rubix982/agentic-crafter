@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B2",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the clearest, most specific and actionable plan: it explains that the real bottlenecks are integrations, compliance and buyer trust rather than code, explains why a Salesforce VP would fail at this stage and what it would cost, and lays out a staged path with revenue milestones for each hire, while Y adds useful points on estimate ranges and security review but spends more words on citations and gives less guidance on timing and cost, and Z repeats itself in a trade-off format and contradicts its own four-week claim."
+ },
+ "cost": 0.036019999999999996,
+ "dry_run": false
+}

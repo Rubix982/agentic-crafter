@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 62443,
+ "stop_reason": "end_turn",
+ "session_id": "ef5042cb-b861-46f4-9784-9115d4b1b637",
+ "total_cost_usd": 0.2208414,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 18302,
+  "cache_read_input_tokens": 37217,
+  "output_tokens": 6092,
+  "output_tokens_details": {
+   "thinking_tokens": 3878
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 18302
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4641,
+    "cache_read_input_tokens": 15681,
+    "cache_creation_input_tokens": 4125,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4125,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 6092,
+   "cacheReadInputTokens": 37217,
+   "cacheCreationInputTokens": 18302,
+   "webSearchRequests": 0,
+   "costUSD": 0.2208414,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3878,
+   "cacheCreationEphemeral5mInputTokens": 18302,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DCefBM1vCS7XxbuWVCDyUH",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in decide.trust-your-estimate decide.three-point-estimate company.first-hires; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show estimate and first-hires cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_019JXGN48TYfVorYr1jQUpC3",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.do-things-that-dont-scale company.test-demand-first decide.circle-of-competence; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show manual-sales, demand-testing, competence cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer:** building first is roughly right. The four-week estimate is optimistic, and the VP of Sales hire comes too early.\n\n**1. Treat four weeks as your best case.**\nPlan with three numbers instead of one, e.g. 4 / 7 / 12 weeks. AI tools cut the optimistic figure much more than the pessimistic one. In invoicing, the screens aren't what takes time. The slow parts are:\n- tax and VAT rules\n- invoice numbering and audit trails\n- the e-invoice formats several EU countries now require\n- syncing with Stripe, QuickBooks or Xero\n- credit notes\n\nDon't trust your sense of how much AI speeds you up. In METR's July 2025 study, experienced developers expected AI to make them 24% faster and were actually 19% slower. It was a small study on older tools, so time your own first week and re-plan from that. If you fall behind, cut scope rather than let the date slip. Do the awkward parts by hand for early customers and automate only what turns into a bottleneck.\n\n**2. Get the parts that handle money checked.** You'll be holding clients' financial data. Before the first real invoice goes out, pay a security specialist to check who can see whose data. AI-built apps have leaked whole databases this way (Moltbook, early 2026).\n\n**3. Don't hire a VP of Sales yet. For now, you are the sales team.**\nA VP of Sales scales a way of selling that already works. After four weeks you'll have a product but no proven buyer, price, sales cycle or win rate. A Salesforce executive is used to a known brand, a team of reps and a marketing department, and to starting a few projects a quarter. You need someone who starts several things a day. VP pay would also burn the money you need to learn what sells.\n\nInstead:\n- Pick one narrow group of customers that QuickBooks or Stripe Invoicing serve badly. Interview 20 of them while you build, and let them do most of the talking.\n- Charge from the first pilot. Decide now what result would make you change course, e.g. fewer than five paying customers after 60 days of selling.\n- Close the first 10\u201320 customers yourself. Write down who buys, why, what they object to and how long it takes.\n- When you can't keep up, hire a first salesperson who has sold at a seed-stage company. Test whether they start work nobody asked for. Hire a VP once there are salespeople to manage.\n\n**Before you commit,** write a one-page premortem: imagine it's a year from now and the company failed, then write down why. Working alone, nobody will push back on your plan unless you do it yourself.\n\nSources: Kahneman, *Thinking, Fast and Slow* pp. 244, 257; Martin, *The Clean Coder* pp. 141\u2013144; Horowitz, *The Hard Thing About Hard Things* pp. 103\u2013108; METR (July 2025); Wiz on Moltbook (Feb 2026).",
+ "ttft_ms": 1913,
+ "type": "result",
+ "duration_ms": 64123,
+ "uuid": "e8020323-d08b-4917-bafd-58d35d039a42",
+ "ttft_stream_ms": 1487,
+ "time_to_request_ms": 575,
+ "first_content_frame_ms": 1487,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

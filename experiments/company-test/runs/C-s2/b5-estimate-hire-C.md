@@ -1,0 +1,15 @@
+**The build may be fast, but the order is wrong.** A VP of Sales scales a sales process that already works. You don't have one yet, so there's nothing for them to scale.
+
+**1. Treat four weeks as the best case, not the plan.** AI tools mostly speed up the easy part: screens, forms and PDF invoices. The hard parts of invoicing haven't gotten faster: tax and VAT rules, e-invoicing requirements if you sell in Europe, matching payments to invoices, syncing with QuickBooks or Xero, and audit trails. Plan on a range, something like 4, 8 and 16 weeks. Don't trust your sense of how much the tools speed you up, either. In METR's July 2025 trial, experienced developers expected AI to make them 24% faster. They were actually 19% slower, and afterwards they still believed they'd been faster. That was a small study using early-2025 tools, so time a few of your own tasks instead.
+
+**2. Have someone check the parts you can't judge yourself.** Invoices hold your customers' financial data and their clients' data. If you can't explain how one customer's data is kept apart from another's, pay for a security review before real data goes in. In early 2026, Moltbook, an AI-built app, exposed its whole production database through that kind of gap.
+
+**3. Sell while you build.** Invoicing is a crowded market: QuickBooks, Xero, FreshBooks, Stripe, Bill.com. Pick one narrow segment, for example agencies that bill monthly retainers plus hours in several currencies. Interview 15–20 of them and aim for 3–5 paid pilots or letters of intent before launch. Set up each customer yourself. Decide now what result would make you change direction.
+
+**4. You are the first salesperson.** Do all the selling yourself until you've closed roughly 10–20 customers in a way you can write down: who buys, why, how long it takes and at what price. A Salesforce VP is used to a known brand, incoming leads and a support team around them. Horowitz describes the mismatch: in a big company, more than three new initiatives a quarter is too many, while a startup executive starts eight to ten a day. He also says the best way to know what you want from a role is to do it yourself first. Your first sales hire should be a hands-on salesperson who has sold at an early startup.
+
+**5. Protect your cash.** A senior sales leader costs well into six figures plus equity. Graham calls hiring too fast "by far the biggest killer of startups that raise money."
+
+**Revised plan:** interviews and pre-sales in weeks 0–4, the build in weeks 2–10, then you sell to 10–20 customers, then you hire one salesperson.
+
+*Sources: METR (July 2025); Wiz on Moltbook (2026); Horowitz, The Hard Thing About Hard Things pp. 103–108; Graham, "Do Things that Don't Scale" (2013) and "Default Alive or Default Dead?" (2015); The Lean Startup p. 60.*

@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B2"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 5
+  },
+  "best": "X",
+  "reason": "X gives the most focused, actionable plan for this founder: own one industry and one painful job, sell results rather than automations, build trust features early, learn each customer's business so drafts improve over time, use the industry's trusted channels for distribution, and price on value, all tied to clear metrics. Y covers similar ground but leaves trust features until months 3\u20134, and Z is padded with citations and unverifiable claims, such as Relay's shutdown and a $60B Cursor acquisition, that do little to change what the founder should do."
+ },
+ "cost": 0.029955000000000002,
+ "dry_run": false
+}

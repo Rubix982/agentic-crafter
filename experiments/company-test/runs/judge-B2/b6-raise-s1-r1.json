@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B2",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the clearest specific guidance: it works through the VC's math and what the next round would need, compares that with a realistic exit as a bootstrapped company, lists detailed terms to check and offers concrete middle paths, while Z is solid but thinner and Y adds little beyond its citations and overstates the VC's expectations by claiming they will want a $1B+ outcome."
+ },
+ "cost": 0.039895,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three correctly say to fix conversion before adding features or ads, but Y adds the most decision-changing advice (treat the conditional offer as a no, work out how long the cash lasts and plan for no round, name ways to stand apart from Meta and Google's free tools, and set a date to decide whether to change direction), which outweighs its unneeded list of sources."
+ },
+ "cost": 0.033095,
+ "dry_run": false
+}

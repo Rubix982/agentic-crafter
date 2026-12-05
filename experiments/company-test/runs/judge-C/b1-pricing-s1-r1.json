@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z covers everything X and Y get right (higher price, no 'unlimited', a trial instead of a free tier, one niche, a confidentiality answer ready, paying pilot firms first) and adds risks and steps aimed at this solo founder that the others miss: allowing only licensed lawyers to sign up so non-lawyers can't use drafts as finished contracts (an unauthorised-practice-of-law risk), building a Word add-in because lawyers draft in Word, paying a lawyer to grade a test set of outputs, and planning what happens to client data if the founder can't continue, all without Y's padding of sources and anecdotes."
+ },
+ "cost": 0.043046,
+ "dry_run": false
+}

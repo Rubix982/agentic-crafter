@@ -1,0 +1,126 @@
+{
+ "duration_api_ms": 42867,
+ "stop_reason": "end_turn",
+ "session_id": "418078d5-88f1-45b1-88a4-7776cb6df174",
+ "total_cost_usd": 0.20837860000000002,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 21918,
+  "cache_read_input_tokens": 39303,
+  "output_tokens": 4544,
+  "output_tokens_details": {
+   "thinking_tokens": 2340
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 21918
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2963,
+    "cache_read_input_tokens": 17951,
+    "cache_creation_input_tokens": 5471,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5471,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 4544,
+   "cacheReadInputTokens": 39303,
+   "cacheCreationInputTokens": 21918,
+   "webSearchRequests": 0,
+   "costUSD": 0.20837860000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2340,
+   "cacheCreationEphemeral5mInputTokens": 21918,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01MFSeC9hYhCkQt1gmKquD99",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.pricing && python3 lookup.py show company.free-or-paid",
+    "description": "Show pricing and free-or-paid cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_014GQSNBrZia63iGHaixYcqt",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.first-customers && python3 lookup.py show company.positioning",
+    "description": "Show first-customers and positioning cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01MXJWoNonrdLq1cVmLxAZCp",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show decide.circle-of-competence && python3 lookup.py show company.do-things-that-dont-scale",
+    "description": "Show circle-of-competence and do-things-that-dont-scale cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Five things I'd change, most important first:\n\n**1. Pick one group of customers, not everyone who signs up.** Lawyers are cautious buyers. They want to hear from other lawyers before they commit. Pick one narrow group, such as solo lawyers drafting one kind of contract in one state, and win it completely. Harvey, an AI tool for lawyers, did this with big firms. It had a lawyer co-founder, one famous early client (Allen & Overy, 2023) and lawyers on its sales team. Don't treat its $15.5B valuation as proof the method works. It's one company that succeeded and made the news. The lesson about hiring lawyers is also my reading of the case, not a measured result.\n\n**2. Have a practising lawyer check the drafts before launch.** You can build outside your expertise, but you can't judge the results there. A bad clause shows no sign of trouble until a dispute, maybe years later. The same goes for keeping client data private. Moltbook (February 2026) exposed its whole database because nobody but its founder had checked who could get in. Get one review of the drafts and one of the security.\n\n**3. Drop \"unlimited.\"** Each draft costs you money to run, and heavy users can cost many times what light users do. A flat price only works if most users stay light. Cursor changed its pricing in mid-2025 because hard requests cost far more than easy ones, and the change was explained so badly that it had to apologise and give refunds. That was over a year ago, but the lesson holds: set your pricing before many people are watching. Include a usage allowance. Also, $20 is a guess based on your costs and other tools. Price on what a draft saves a lawyer who bills by the hour. A rough test: if doubling the price loses fewer than half your buyers, it was too low.\n\n**4. Rethink the free tier.** It will draw law students and the curious, not firms that pay. Wealthfront's free game drew over 450,000 players, but when its paid service launched only 14 people signed up. Try a 7-day trial instead. RevenueCat's August 2026 data on 3,519 AI apps found trials more common among apps that keep their subscribers. It says that's a pattern, not proof that trials cause it.\n\n**5. Bring in the first 10\u201320 firms yourself.** Call them, set them up personally and watch them draft. Then track each month's sign-ups as a group. The real test is renewal after the first month, which is where AI apps lose most subscribers. Once you have about 40 active users, ask how they'd feel if they could no longer use it. If over 40% say \"very disappointed,\" that's the usual sign it's working.\n\nLaunch next month if you want, but to one group, with drafts a lawyer has checked and a price you can raise.",
+ "ttft_ms": 1613,
+ "type": "result",
+ "duration_ms": 44611,
+ "uuid": "253320d4-3585-489b-86ef-d194fe2898b2",
+ "ttft_stream_ms": 1333,
+ "time_to_request_ms": 633,
+ "first_content_frame_ms": 1333,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

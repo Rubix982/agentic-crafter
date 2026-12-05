@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z covers everything the founder must do (BAAs including the app builder, specific Row Level Security checks including private file storage, a costed outside review, the risk assessment, consent and breach plan, liability protection and a script for the timeline talk with the clinics) clearly and without padding, while X spends space on decorative book and incident citations and Y skips the required risk assessment and gives less concrete review guidance, though Y usefully suggests running the pilot on an existing compliant intake tool."
+ },
+ "cost": 0.033034999999999995,
+ "dry_run": false
+}

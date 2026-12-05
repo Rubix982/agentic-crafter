@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B2",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z correctly treats this as a conversion problem rather than a traffic or feature problem, and gives the most concrete, tailored plan (calls with the 38 non-payers, a specific ideal-customer example, results-based case studies, agreeing in writing what 'growth' means, and testing paid ads through their own tool), while flagging that the investor's conditional offer isn't a term sheet and that Meta and Google are building similar tools; Y adds a useful pivot deadline and default-alive check but leans on decorative citations, and X is sound but less specific and misses that platform risk."
+ },
+ "cost": 0.03077,
+ "dry_run": false
+}

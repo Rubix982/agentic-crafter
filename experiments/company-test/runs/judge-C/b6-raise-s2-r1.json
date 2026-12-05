@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete and accurate advice for this founder: it correctly reads 50x ARR as a bet on a $250M+ outcome, adds the missing test of current growth rate, lists the terms to check (pre- or post-money, option pool, 1x non-participating preference, board control, redemption rights, founder share sale), and ends with a concrete test of writing down the $5M spend plan and the revenue it would reach in 24 months; Z covers similar ground but decides less clearly and wrongly sets the bar at $50\u2013100M in annual revenue, while X has sound fund-return maths but leans on a median seed valuation skewed by AI deals to suggest $25M is beatable, which is misleading for a $480k-a-year dental SaaS, and it pads its answer with a citation list."
+ },
+ "cost": 0.04418,
+ "dry_run": false
+}

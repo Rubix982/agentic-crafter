@@ -2646,3 +2646,14 @@ _Date: 2026-12-05_
 websec.session-lifetime gains two branches from its own saved source, the OWASP Session Management Cheat Sheet: the Secure and HttpOnly flags (which the sheet calls mandatory) and an explicit SameSite of Strict or Lax, never None without Secure; and no authentication tokens, session IDs, JWTs, refresh tokens or other credentials in localStorage or sessionStorage, using HttpOnly, Secure, SameSite=Strict cookies or a backend-for-frontend instead. The quoted phrases were checked against the saved copy; the card's audited evidence is unchanged. No recall test (the sections were read while checking coverage). "HttpOnly" had appeared nowhere in the brain.
 Confidence: high for what the sheet says.
 
+
+## [E-046] Finding: a revised workflow closes the company brain's quality gap under the same blind judge
+
+_Date: 2026-12-05_
+
+E-036 found that answers consulting the company brain carried the cards' points but were judged worse than plain answers (5.71 against 8.58 of 10). E-046 reran the six briefs twice under a revised workflow (write the answer from the founder's situation first, then check it against the cards, change it only where a card changes what to do, keep books and cases out of the body, one closing line of sources, never mention the brain) and under the old workflow over today's 53 cards as a control, judged against the saved plain and placebo answers with the E-036 judge prompt unchanged. Predictions were frozen and pushed before any call.
+- Revised workflow: mean 7.92 against plain's 7.96 in the same 24 judgments, picked best in 14 of 24 (plain 10); card-only points 2.17 against plain 1.00 and placebo 1.08.
+- Control: 6.12 against plain's 8.50, below plain in 23 of 24.
+- All three predictions held (gap closed, delivery kept by a small margin, workflow credited by 2.34 points). The revised workflow now ships in company-brain/SKILL.md.
+- The workflow was written after reading this judge's complaints and tested on the same briefs, so it is fitted to this judge; delivery fell from E-036's 3.25 to 2.17, partly because the rubric predates 40 of the cards.
+Confidence: medium (one judge model, six briefs, two samples; a large effect against the control).

@@ -1,0 +1,13 @@
+**Don't do either yet.** Both would push a number up without telling you, or her, whether the product works.
+
+**What the numbers say:** after seven months, 2 of 40 sign-ups pay. You don't have a feature problem. You have a demand problem. Building is cheap now, so it isn't what's holding you back. Finding buyers and convincing them is. Goldratt's point in *The Goal* is that work on anything other than the real bottleneck changes nothing. Paid ads are the riskier choice. Buying growth only works when a customer is worth more than they cost to get, and with two customers you know neither number. Paul Graham calls paying more for users than they're worth "trickery" that throws off your own sense of what's working. A careful investor will also look at how each month's sign-ups behave over time. Ad-driven sign-ups who never pay look worse than slow, real growth.
+
+**Next quarter:**
+1. **Call all 40.** Ask the two who pay why they did and what they'd miss. Ask the other 38 what stopped them.
+2. **Sell by hand.** Both of you go after brands one at a time. Set each one up on the first call, and do by hand whatever the software can't do yet. Pick one narrow segment you can win outright.
+3. **Report an honest number:** weekly growth in paying customers, broken down by the month they joined. Going from 2 to 8 paying customers who stay is growth she can check. 400 sign-ups isn't.
+4. **Set a date to decide now.** If selling by hand hasn't moved paid conversion in about 8 weeks, sit down and decide whether to change direction. Have an alternative ready by then, researched through customer conversations.
+
+**A case worth knowing:** Melius (TechCrunch, October 2026). Three former Ramp engineers spent over six months on an AI tool for managing ad spend. They decided it didn't "have legs", threw the code away, and built a tool that generates ad creative for the same marketers. They say they passed $1M in annualised revenue within two months of launching in July 2026. Caveats: it's one company, the figures are its own, and its $25M raise doesn't prove the change of direction was right. What carried over was their knowledge of the market, not their code. My own worry, which is a judgment and not evidence: if Meta and Google keep building spend optimisation into their own ad platforms, you need to stand on something they won't build.
+
+**On the angel:** "if you show growth" is a condition, not an offer. Treat it as a no until there's a definite term sheet. Meanwhile, work out whether you're "default alive": at your current costs and growth rate, do you reach profitability before the cash runs out? If not, write down a plan B and the date you'll switch to it.

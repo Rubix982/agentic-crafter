@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B2"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 5
+  },
+  "best": "Y",
+  "reason": "Y gives the most concrete plan for this founder: interview 30+ owners in one industry, build one workflow end to end with trust features, cut setup to under 10 minutes, and sell through the app marketplaces and advisers those businesses already use; X sets out the trade-offs well but is less specific on finding customers and distribution, and Z's good warning about Google and Microsoft is buried under book citations and unverified claims (the Relay shutdown, a $60B Cursor sale)."
+ },
+ "cost": 0.02976,
+ "dry_run": false
+}

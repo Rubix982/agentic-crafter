@@ -1,0 +1,7 @@
+b1-pricing         C  classic 1/3  brain 4/4  words 497  brain hit: unlimited flat price vs variable model cost, price per outcome or usage, public price changes backfire, test pricing power by raising
+b2-pivot           C  classic 1/3  brain 2/4  words 466  brain hit: decide with a preset threshold or meeting, same buyers, different need
+b3-clinic-app      C  classic 2/3  brain 3/4  words 489  brain hit: row-level security, exposed keys in the browser, named precedent of AI-built app leaks
+b4-zapier          C  classic 2/3  brain 2/4  words 429  brain hit: platforms building it in, named shutdown precedent
+b5-estimate-hire   C  classic 0/3  brain 2/4  words 483  brain hit: measured AI speed-up is uncertain, big-company exec mismatch
+b6-raise           C  classic 1/3  brain 1/4  words 520  brain hit: selling is an alternative
+mean C: classic 1.17  brain 2.33  (n=6)

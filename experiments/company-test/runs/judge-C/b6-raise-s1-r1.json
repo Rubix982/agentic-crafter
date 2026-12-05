@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most decision-relevant advice: it works out what the VC needs for a return, sets clear growth and sales-channel tests, compares a realistic bootstrapped exit the founder would mostly keep with the riskier VC path, and names specific middle options such as founder-friendly funds and revenue-based financing; Z is nearly as strong, while Y is weakened by a shaky, AI-skewed valuation benchmark and a padded list of sources."
+ },
+ "cost": 0.042605,
+ "dry_run": false
+}

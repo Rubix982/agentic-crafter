@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 79317,
+ "stop_reason": "end_turn",
+ "session_id": "1b5ebf10-a82b-40bf-8a88-3543fead28f7",
+ "total_cost_usd": 0.2962338,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 25165,
+  "cache_read_input_tokens": 62164,
+  "output_tokens": 7896,
+  "output_tokens_details": {
+   "thinking_tokens": 5303
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 25165
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5261,
+    "cache_read_input_tokens": 22334,
+    "cache_creation_input_tokens": 4335,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4335,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 7896,
+   "cacheReadInputTokens": 62164,
+   "cacheCreationInputTokens": 25165,
+   "webSearchRequests": 0,
+   "costUSD": 0.2962338,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5303,
+   "cacheCreationEphemeral5mInputTokens": 25165,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01JkZSRsAzC4QJi18pZc8QP4",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.pricing company.free-or-paid company.first-customers; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show pricing, free-or-paid and first-customers cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Dz5hVLAJdvNVE3om7QC82Y",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.positioning company.compete-or-avoid company.circle-of-competence decide.circle-of-competence company.good-enough-and-cheaper; do python3 lookup.py show $id 2>&1; echo \"==========\"; done",
+    "description": "Show positioning, competition and competence cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd make five changes before launch.\n\n**1. Charge for value and cap your costs.** $20 unlimited is wrong in both directions. A clause that saves a lawyer half an hour is worth $100+ of billable time, so $20 makes it look like a toy. And \"unlimited\" lets one heavy user drafting long agreements cost you more than they pay, because the model cost per task can vary tenfold. Cursor dropped flat request pricing in mid-2025 for this reason, then had to refund users after explaining the change badly. Work out the cost per draft for your heaviest likely user. Then launch at around $79\u201399 per lawyer per month, with a monthly drafting allowance and paid overage. That number is my starting guess, not a benchmark. Raise the price for new customers: if doubling it loses fewer than half of them, it was too low. Give notice before any price change, because lawyers talk.\n\n**2. Replace the free tier with a 14-day trial.** Free users cost you model calls and support time you don't have, and free sign-ups will make the numbers look better than they are. What you need to learn is whether firms pay. Write down the trial-to-paid rate your plan assumes, then measure it.\n\n**3. Pick one niche.** \"Any law firm\" can't be positioned or sold to. Choose one practice area in one jurisdiction (for example, commercial leases for small Texas firms). Clauses depend on jurisdiction, quality is easier to judge in a narrow area, and lawyers in a niche refer each other. Be ready to explain why you beat Spellbook, Clio's AI and Copilot in Word. If your lawyers draft in Word, you probably need a Word add-in at launch.\n\n**4. Get outside checks where you can't judge.** You can't tell a subtly bad indemnity clause from a good one. Pay a practising lawyer in your niche to grade 50 drafts before launch. Have someone outside review how you store and protect client data. ABA Formal Opinion 512 (2024) tells lawyers to vet AI tools for confidentiality, so publish a one-page data policy covering:\n- no training on client data\n- how long data is kept\n- which model provider sees what\n\nForm a company and get cyber and E&O insurance before you sign the first customer contract.\n\n**5. Sell by hand and measure renewals.** Sign the first ten firms yourself, and sit with each while they draft a real agreement. Track each month's new customers through their first renewal, which is where AI subscriptions usually lose people. Give them reasons to come back, such as the firm's own clause bank and preferred positions. Once you have about 40 active users, ask how they'd feel if they could no longer use the product. If fewer than 40% say \"very disappointed\", you're not there yet.\n\nSources: The Personal MBA pp. 174\u2013175; Cursor's pricing change (June\u2013July 2025); RevenueCat on AI app retention (August 2026); Vohra on Superhuman's product-market fit survey; Crossing the Chasm pp. 26, 131.",
+ "ttft_ms": 9541,
+ "type": "result",
+ "duration_ms": 80873,
+ "uuid": "6cea1327-a778-43e3-a9a3-ea1e491dfd73",
+ "ttft_stream_ms": 1638,
+ "time_to_request_ms": 415,
+ "first_content_frame_ms": 1638,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

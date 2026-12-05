@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X explains most clearly why hiring a VP of Sales now is premature and adds the most decision-changing point, that invoicing tools priced at $50\u2013$500 a month may never support a sales team, which points the founder towards self-serve or accountant partnerships; Z's useful warnings about the four-week estimate and data security are weighed down by name-dropped sources, and Y opens with a generic list of trade-offs."
+ },
+ "cost": 0.034045,
+ "dry_run": false
+}

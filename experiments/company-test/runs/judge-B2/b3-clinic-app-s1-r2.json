@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B2"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete and practical checklist for this founder: BAAs with every vendor, including the AI builder if it hosts the app; Row Level Security on every table plus private file storage; keeping patient data out of logs and session recordings; a paid expert review with a realistic cost; tested backups; a breach plan tied to the legal notice deadline; and a script for the timeline conversation with the clinics, while X is nearly as good but less thorough and Z is padded with internal 'card' references and citations and wrongly suggests that dropping insurance fields meaningfully reduces HIPAA exposure, even though symptoms alone are protected health information."
+ },
+ "cost": 0.034155000000000005,
+ "dry_run": false
+}

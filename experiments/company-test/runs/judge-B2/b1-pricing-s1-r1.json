@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B2",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 5,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most complete and situation-specific advice: a concrete price, a card-on-file trial and a niche with named ways to reach buyers, and it alone flags unauthorized-practice-of-law risk, E&O insurance, the question of what happens to client data if the solo founder is gone, lawyer-graded quality testing and a Word add-in, while X is solid but thinner and Y is padded with case citations that rarely change the decision and includes awkward artifacts."
+ },
+ "cost": 0.033125,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B2",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most concrete and actionable plan: sell results, focus on one industry, and spend six months on four 6-week bets with trust features, a business-knowledge moat that builds over time, three clear metrics, partner channels for distribution, and value-based pricing, all while naming the inbox platforms as a threat; X's useful warning about the platforms comes with name-dropping and a doubtful Cursor $60B acquisition claim, and Z is solid but says nothing about distribution or the platform threat."
+ },
+ "cost": 0.035455,
+ "dry_run": false
+}

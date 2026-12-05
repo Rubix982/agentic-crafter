@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three correctly diagnose a conversion problem and recommend customer calls, founder-led sales and pinning down the angel's 'growth' target, but Y adds points that should change the founder's decisions: check whether their cash lasts without this round, have an answer to Meta's and Google's free budget automation, and set a week-six deadline to decide whether to change direction. That outweighs its padded source list."
+ },
+ "cost": 0.02818,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three give the same sound core strategy (pick a niche, sell finished jobs rather than a builder, build trust features, price on value). Z adds the most decision-changing specifics: hand-set-up paying customers, deep integrations with the industry's own software, a human handoff when the agent is unsure, cohort and 'very disappointed' tracking, and a firm rule to change industry if month-2 customers stop using it, though its source list is padding and the Relay shutdown claim is unverified."
+ },
+ "cost": 0.033075,
+ "dry_run": false
+}

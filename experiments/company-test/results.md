@@ -63,3 +63,40 @@ The prediction (B beats both by at least 1.0 and is picked best in at least 12 o
 - It shows that, with this prompt and this skill workflow (cite books and pages, give both sides, warn that funding is not evidence, date the cases) under a 400-word cap, consulting the brain makes answers worse as one model judges them.
 - It does not show that the cards' content is useless: the judge credited several brain-only points when they changed the decision (the platform threat in b2 and b4, having a practising lawyer check output in b1) and faulted the space they took and the way they were presented.
 - The judge is one model, of the same family as the answerers, and could not verify post-cutoff cases. No founder outcome was measured.
+
+# E-046 · Revised workflow, judged blind (run 2026-12-05)
+
+**Run.** 24 answers ($5.71: revised workflow C and control B2, two samples each, all succeeded) and 48 blind judgments ($1.65, all parsed), $7.36 in all. Design and predictions in `design-e046.md`, frozen in `frozen-e046.sha256` and pushed (c696627) before any call. A and P are the answers saved by E-035 and E-036.
+
+**Quality.** Each set of 24 judgments puts the new condition in exactly the position B had in E-036.
+
+| | mean score | picked best | below plain | lowest of three |
+|---|---|---|---|---|
+| judgments of (A, P, C): A, plain | 7.96 | 10 of 24 | | |
+| P, placebo | 6.88 | 0 of 24 | | |
+| **C, revised workflow** | **7.92** | **14 of 24** | 10 of 24 | 2 of 24 |
+| judgments of (A, P, B2): A, plain | 8.50 | 22 of 24 | | |
+| P, placebo | 7.17 | 1 of 24 | | |
+| B2, old workflow, 53 cards | 6.12 | 1 of 24 | 23 of 24 | 18 of 24 |
+
+C − A per brief (mean of four judgments): pricing −0.25, pivot +0.75, clinic app 0, Zapier +0.75, estimate and hire 0, raise −1.5.
+
+**Delivery** (`runs/score-mechanical-*.txt`, card-only points of 4, mean of 12 answers): A 1.00, P 1.08, C 2.17, B2 2.50; E-036's B 3.25. Mean words: A 427, P 454, C 492, B2 487.
+
+**Predictions.**
+1. Quality: C − A = −0.04, so the gap is **closed** (bar: no more than 0.5 below).
+2. Delivery: C exceeds A by 1.17 and P by 1.08, so it is **kept**, by a small margin over the 1.0 bar.
+3. Attribution: (C − A) − (B2 − A) = 2.34, above the 1.0 bar, and B2 − A = −2.38 stayed well below −0.5, so the **workflow is credited**: today's model and cards with the old workflow still lose.
+
+The ship rule in the design is met, so company-brain/SKILL.md now carries the revised workflow.
+
+**From the judge's reasons** (`runs/judge-C/*.json`): C was picked where it added a point that changed the decision in a sentence of advice, such as the platforms (Meta and Google's own tools, inbox agents) as the real competitor in the pivot and Zapier briefs, treating a conditional angel offer as a no and planning on current cash, a best/likely/worst estimate with a timed first week, and paying a practising lawyer to grade drafts. Plain won the raise brief in all four judgments (it worked through the VC's return math, the bootstrapped exit and the terms to check) and the estimate brief's second sample (invoicing tools at $50–$500 a month may never pay for a sales team).
+
+**Plain sentence.** Told to write the answer from the founder's situation first and use the cards only to change it, Claude's brain answers were scored level with plain answers by the same blind judge (7.92 against 7.96 of 10) and picked best in 14 of 24 comparisons, while still carrying about twice as many of the cards' points; the old workflow over the same cards stayed 2.4 points below plain.
+
+**Limits.**
+- The revised workflow was written by the card author after reading E-036's judge reasons, and tested on the same six briefs with the same judge, so it is fitted to this judge. Fresh briefs, or a different judge, would test whether it generalises.
+- A judge scores an answer next to the other two: plain scored 7.96 beside C and 8.50 beside B2 (8.58 beside B in E-036). Comparisons are within a judgment set, not across sets.
+- Delivery fell from 3.25 (B) to 2.17 (C). Part of that is the rubric, written from the 13 cards that existed at E-035 (B2, with the old workflow over 53 cards, also fell, to 2.50); part is the workflow, which drops a card's point that does not change the advice.
+- One revised answer and two control answers still mention "the card writer's reading" or "the skill's card".
+- One judge model, of the answerers' family; no founder outcome measured.

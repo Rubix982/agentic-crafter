@@ -196,11 +196,11 @@ kept from going stale?
 
 ### T-020 · Revise how the brains are used so cards inform the answer instead of filling it
 
-**Status:** open
+**Status:** answered
 **Parent:** T-013
 **Opened:** 2026-12-04
 **Question:** E-036 found brain answers judged worse because citations and cases displaced situation-specific advice. Does a revised workflow (answer first from the founder's situation, consult cards silently, add a card's point only where it changes what to do, sources in one closing line, never name the brain) keep the delivery gain and close the quality gap, measured with the frozen judge on the same briefs?
-**Answer:** —
+**Answer:** Yes, under this judge and these briefs (E-046, findings [E-046]): 7.92 against plain's 7.96, best in 14 of 24, card-only points 2.17 against 1.00; the old workflow over the same cards stayed 2.38 below plain. Shipped in company-brain/SKILL.md. Not yet tested on fresh briefs or another judge.
 
 ### T-021 · Does a judge read post-cutoff cases as unverifiable or invented?
 
@@ -216,7 +216,7 @@ kept from going stale?
 **Parent:** T-020
 **Opened:** 2026-12-04
 **Question:** Its SKILL.md also asks for page-cited points; E-016's 35/41 sourced points were never judged blind against an answer written without it.
-**Answer:** —
+**Answer:** — (E-046's harness, with a control condition and a frozen judge, is the method to reuse; the system-design workflow already asks for a brainstorm before the cards.)
 
 ### T-023 · The system-design brain's description is too long to be read where it matters
 

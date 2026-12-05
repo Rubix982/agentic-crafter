@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B2",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete and actionable plan for this solo legal-tech founder: a concrete price of $99\u2013149 with fair-use limits, a card-on-file trial, one niche, sign-ups limited to licensed lawyers to avoid unauthorized-practice risk, E&O insurance, a confidentiality checklist that covers what happens if the solo founder disappears, lawyer-graded quality tests and a Word add-in, where Z covers less and X is padded with loosely relevant case citations and never names a price."
+ },
+ "cost": 0.038675,
+ "dry_run": false
+}

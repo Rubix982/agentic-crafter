@@ -1,0 +1,126 @@
+{
+ "duration_api_ms": 66930,
+ "stop_reason": "end_turn",
+ "session_id": "019e70e4-79c2-4044-b43b-4f62c7f89699",
+ "total_cost_usd": 0.2864962,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 26640,
+  "cache_read_input_tokens": 40741,
+  "output_tokens": 7255,
+  "output_tokens_details": {
+   "thinking_tokens": 4499
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 26640
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4682,
+    "cache_read_input_tokens": 19107,
+    "cache_creation_input_tokens": 7533,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7533,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 7255,
+   "cacheReadInputTokens": 40741,
+   "cacheCreationInputTokens": 26640,
+   "webSearchRequests": 0,
+   "costUSD": 0.2864962,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4499,
+   "cacheCreationEphemeral5mInputTokens": 26640,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GNSexYw7pHaEzeiivsBKKF",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.pricing company.free-or-paid company.first-customers; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show pricing, free tier and first-customer cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Gth5hXwjKRW75hbNfhaVdM",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in decide.circle-of-competence company.compete-or-avoid company.which-entity; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show competence, competition and entity cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01SGw8kEXiKHHWMeLYZvkBM2",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.positioning company.do-things-that-dont-scale company.is-it-working; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show positioning, manual onboarding and metrics cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 15,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd make four changes before launch. The first two matter most.\n\n**1. Pick one niche instead of \"any law firm.\"** Selling to every firm means you're doing generic drafting against Spellbook, Clio, CoCounsel and Copilot in Word. A good clause also depends on the practice area and the jurisdiction. Choose one group, such as commercial leases for small real-estate firms in one state. Build that group's clause library and fallback positions until you're the obvious tool for those firms. Cautious professionals buy on references from people like them, and these firms will be your references.\n\n**2. Raise the price.** $20 with unlimited drafting is too cheap for what it saves and risky on cost. It's five minutes of a $250/hour lawyer's time, and a price that low reads as a toy. One user pasting in 40-page contracts all day could cost you more than $20 in model calls. Start at something like $79\u2013149 per user per month with a fair-use cap, or charge per firm. Then raise the price for new sign-ups: if doubling it loses fewer than half of them, it was too low. Do this testing before the price is public and watched. When Cursor changed its pricing in mid-2025 without explaining it clearly, it had to apologise and give refunds.\n\n**3. Replace the free tier with a 14-day trial or a paid pilot.** A free tier spends your model budget and your support time on curious people who won't buy. Free sign-ups also tell you nothing about who will pay. Write down the trial-to-paid conversion rate your business needs, and measure that.\n\n**4. Get help with the parts you can't judge.** You can't tell whether a clause is enforceable or unusual for the market, so pay a practising lawyer in your niche to review your templates and sample drafts. Lawyers must check how an AI tool protects client confidentiality before using it (ABA Formal Opinion 512, 2024). Have a one-page answer ready:\n- you don't train on their data\n- your model provider keeps no copies\n- data is encrypted\n- each firm's data is kept apart from the others', and someone other than you has checked this\n\nAlso form a company, cap your liability in your terms, label every output as a draft for a lawyer to review, and get insurance quotes.\n\n**Then launch by hand, not through a sign-up page.** Set up the first 10\u201320 firms yourself over screen share, load their own past contracts, and watch them draft. Judge each month's new users by whether they draft again and renew, not by sign-ups, because AI tools often get one impressive use and then lose the user. Once you have about 40 active users, ask how they'd feel if they could no longer use it. More than 40% saying \"very disappointed\" is the usual sign it's working.\n\nSources: The Personal MBA pp. 126\u2013129, 174\u2013175; Cursor's pricing apology (July 2025); The Lean Startup pp. 98, 163\u2013164; Crossing the Chasm p. 26; Zero to One p. 44; The Great Mental Models p. 77; Graham, \"Do Things that Don't Scale\" (2013); RevenueCat on AI app retention (Aug 2026); Vohra on Superhuman (First Round Review).",
+ "ttft_ms": 8765,
+ "type": "result",
+ "duration_ms": 68477,
+ "uuid": "19896eea-5c13-49c0-8d9d-415e277e6c08",
+ "ttft_stream_ms": 1028,
+ "time_to_request_ms": 310,
+ "first_content_frame_ms": 1028,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

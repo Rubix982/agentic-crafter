@@ -1,0 +1,134 @@
+{
+ "duration_api_ms": 40063,
+ "stop_reason": "end_turn",
+ "session_id": "52c94477-513a-44e3-aa3c-19e38e6753a6",
+ "total_cost_usd": 0.18429600000000002,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 18311,
+  "cache_read_input_tokens": 46825,
+  "output_tokens": 4166,
+  "output_tokens_details": {
+   "thinking_tokens": 1653
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 18311
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2396,
+    "cache_read_input_tokens": 17174,
+    "cache_creation_input_tokens": 2641,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2641,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 4166,
+   "cacheReadInputTokens": 46825,
+   "cacheCreationInputTokens": 18311,
+   "webSearchRequests": 0,
+   "costUSD": 0.18429600000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1653,
+   "cacheCreationEphemeral5mInputTokens": 18311,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_016KXroB6WvyrcXhU8PRmuWf",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show decide.trust-your-estimate; echo ======; python3 lookup.py show company.first-hires",
+    "description": "Show estimate and first-hires cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01MjGS9F6ksPjU9skQAgjKp3",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.do-things-that-dont-scale; echo ======; python3 lookup.py show decide.three-point-estimate; echo ======; python3 lookup.py show decide.circle-of-competence",
+    "description": "Show unscalable, three-point, competence cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GUATHbV6hCFMnRp9G9uwJK",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show decide.trust-your-estimate; echo ======; python3 $L show company.first-hires",
+    "description": "Show estimate and first-hires cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01LRRdwqub2BAt9ZpNV1JBKj",
+   "tool_input": {
+    "command": "L=<repo>/company-brain/lookup.py; python3 $L show company.do-things-that-dont-scale; echo ======; python3 $L show decide.three-point-estimate; echo ======; python3 $L show decide.circle-of-competence",
+    "description": "Show unscalable, three-point, competence cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**The order is backwards, and the four weeks is a hope rather than a plan.**\n\n**1. The four-week estimate**\n\nThat number comes from your own plan, not from how long similar projects took. Feeling sped up by AI is weak evidence. In METR's randomised trial (July 2025, so early-2025 tools), experienced developers expected AI to make them 24% faster. They were actually 19% slower, and afterwards still believed they'd been 20% faster. METR's February 2026 follow-up with newer tools leans toward a speed-up, but METR itself calls that estimate unreliable. The tools have improved, but your sense of your own speed isn't a measurement.\n\n- **Give a range.** State a best case, a likely case and a worst case. AI mostly shortens the best case. Connecting to other systems, edge cases and fixing what the tool got wrong take as long as ever.\n- **Get the risky parts checked.** Invoicing handles money, tax rules and customers' financial data. Mistakes there stay hidden until something breaks. In February 2026, Moltbook, whose founder said he wrote no code, exposed its whole production database because nobody had checked who could access what. If you can't explain how each customer's data is kept separate and how tax is calculated, pay an expert to review it before your first real customer.\n\n**2. The VP of Sales from Salesforce**\n\nThis is the bigger problem. You'd be hiring someone to scale a way of selling that doesn't exist yet. Ben Horowitz (*The Hard Thing About Hard Things*) notes that at a big company, more than three new initiatives a quarter is too many. At a startup, an executive has to start eight to ten a day. A Salesforce VP is used to a famous brand, inbound leads, support staff and a proven sales process. You have none of those. In his words: \"The head of sales at Oracle in 2010 would likely have failed in 1989.\" His fix is to do the job yourself first, so you know what to hire for.\n\n**What I'd do instead**\n\n- **Start selling now, before the build is done.** Get 5\u201310 target customers into paid pilots. Do the missing parts by hand, as Paul Graham advises in \"Do Things that Don't Scale.\"\n- **Decide in advance which result would make you stop.**\n- **Stay solo until you can repeat a sale.** That's my reading, not a proven rule. A recap quoting YC's CEO says many of the 14 Winter 2026 companies that reached $1M in annual revenue did it with only the founders. But those figures are self-reported, they describe survivors, and being funded or in the news doesn't prove an approach works.\n- **When you do hire for sales, look for someone who has sold from zero at an early startup.** Check whether they start work nobody asked for.\n\nThe real question isn't whether you can build it in four weeks. It's who will pay, and whether you can make that happen again.",
+ "ttft_ms": 1761,
+ "type": "result",
+ "duration_ms": 41701,
+ "uuid": "bceb1e26-bc97-4bd2-aa9b-8b9ed91a3c4d",
+ "ttft_stream_ms": 1305,
+ "time_to_request_ms": 507,
+ "first_content_frame_ms": 1305,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

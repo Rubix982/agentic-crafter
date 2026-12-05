@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the same correct advice to sell first and hold off on the VP, and adds steps that fit this founder's risks: a best/likely/worst build estimate checked against their own measured speed, a security review before handling clients' financial data, and a clear point at which to change course; X is strong but less specific, and Z spends space on generic trade-off lists and contradicts itself on the four-week timeline."
+ },
+ "cost": 0.030145,
+ "dry_run": false
+}

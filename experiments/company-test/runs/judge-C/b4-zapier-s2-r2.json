@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y is the most useful because it warns that Google, Microsoft and OpenAI building agents into the inbox may threaten a general email-and-task agent more than Zapier does, a point X and Z miss; it also requires paying customers set up by hand in month 1 and a clear month-3 rule to switch segments, though its source list adds nothing and its Relay example, which is presented with caveats, could not be checked."
+ },
+ "cost": 0.035975,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three correctly point to the 5% conversion rate as the real problem and recommend founder-led sales to a narrow niche, but Z adds advice that could change the founder's decision: it asks how the tool beats free platform tools like Advantage+ and Performance Max, says to plan for running out of cash if the conditional round never arrives, and sets a week-six checkpoint for changing direction (though its source list and unverified Melius example are padding)."
+ },
+ "cost": 0.026815000000000002,
+ "dry_run": false
+}

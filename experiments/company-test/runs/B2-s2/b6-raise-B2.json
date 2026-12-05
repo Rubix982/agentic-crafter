@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 60139,
+ "stop_reason": "end_turn",
+ "session_id": "2a0f3eec-7b79-4317-bc67-1bb51fe3ffc0",
+ "total_cost_usd": 0.2188136,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 17855,
+  "cache_read_input_tokens": 38253,
+  "output_tokens": 6092,
+  "output_tokens_details": {
+   "thinking_tokens": 3991
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 17855
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4788,
+    "cache_read_input_tokens": 17335,
+    "cache_creation_input_tokens": 2024,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2024,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 6092,
+   "cacheReadInputTokens": 38253,
+   "cacheCreationInputTokens": 17855,
+   "webSearchRequests": 0,
+   "costUSD": 0.2188136,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3991,
+   "cacheCreationEphemeral5mInputTokens": 17855,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TeRMqb48YaUj8qyNVGXYLd",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.raise-or-bootstrap && echo ======= && python3 lookup.py show company.default-alive && echo ======= && python3 lookup.py show company.raising-with-safes",
+    "description": "Show raise, default-alive and SAFE cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01FzdDAS8TvzisARFdK6evyc",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.sell-or-keep-going && echo ======= && python3 lookup.py show company.team-size-and-capital && echo ======= && python3 lookup.py show company.negotiating",
+    "description": "Show sell, team-size and negotiating cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Probably not, unless you can name what $5M buys that your profits can't, and you actually want the venture path.**\n\n**The offer.** $25M on about $480k of annual revenue is about 50 times revenue. If $25M is post-money, you sell 20%. If it's pre-money, you sell about 17%. Get the full terms before deciding: liquidation preference, board seat and pro rata rights.\n\n**The real cost is what they'll expect, not the 20%.** Thiel (*Zero to One*) says a VC should only back companies that could return its whole fund. So this check assumes you could reach something like $50\u2013100M a year, over 100 times today's revenue. Kaufman (*The Personal MBA*) calls funding \"rocket fuel\": it speeds up what works, blows up what doesn't, and costs you control. Graham warns that VCs push hard hiring because big all-or-nothing bets suit a portfolio, and that \"hiring too fast is by far the biggest killer of startups that raise money.\" A $10M-a-year dental business would be a great result for you and a disappointment for them. The skill's card makes that same point as its own reading of Thiel, not a claim from the book; I agree with it.\n\n**You hold the stronger hand.** You're profitable with three people. Graham says that position gets you better terms, and Kaufman says the power lies with whoever can walk away. You can.\n\n**Take it only if all three are true:**\n1. **You have a specific use for the money.** For example, a sales team to win dental chains before a funded competitor does, or integration and compliance work your profits can't pay for. \"Grow faster\" isn't a use.\n2. **The market is at least 10 times what you've captured, and you can lead it.** That's Horowitz's test. Dental software already has well-established competitors, so be honest here.\n3. **You want a 7\u201310-year push for a large exit, with a board.**\n\n**If you're tempted but unsure,** make a counter-offer. Raise less and keep board control. If your personal finances are part of the pull, ask to sell some of your own shares in the round; Horowitz says personal money shouldn't drive this decision. Or decline politely and keep in touch. Horowitz also warns that investor interest can disappear within months, but you don't need it.\n\n**On the evidence:** a16z, reading data from SVB and SimpleClosure (September 2026), reports that tech companies have traded growth for profitability since 2022, and that B2B SaaS made up over a quarter of startup shutdowns in the first half of 2026. That's a VC firm's newsletter, and it doesn't separate funded from bootstrapped companies, so treat it as background. Stories of companies that raised and won are the survivors; raising money isn't proof of success.\n\n**What's your monthly growth rate?** Fast, steady growth in a big market changes the answer. If growth is slow, $5M mostly buys pressure.",
+ "ttft_ms": 1494,
+ "type": "result",
+ "duration_ms": 61628,
+ "uuid": "4eee20e5-329d-46ec-b5e3-95ed268100a2",
+ "ttft_stream_ms": 1128,
+ "time_to_request_ms": 447,
+ "first_content_frame_ms": 1129,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

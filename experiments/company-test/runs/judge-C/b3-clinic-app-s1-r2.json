@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete and practical pre-launch checklist: specific Row Level Security checks including private file storage, BAAs with every vendor including the AI builder if it hosts the app, a cost estimate for an outside security review, and a script for a test-data pilot before a 3\u20134 week go-live; X is close and uniquely suggests running the pilot on an existing compliant intake tool, and Z adds useful Supabase HIPAA settings but pads its answer with incident and book citations that don't change what the founder should do."
+ },
+ "cost": 0.032575,
+ "dry_run": false
+}

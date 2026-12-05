@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most usable advice: it works through the 50x-ARR math, says what traction would justify the money (3x growth, a sales channel that pays back within 12 months), and lists the terms to negotiate, including the round size, a 1x non-participating preference, board control and a $500k\u2013$1M founder share sale, then ends with a written 24-month test. Y covers similar ground but repeats itself and is less specific. Z adds useful exit math and the advice to talk to several investors, but leaves the terms to a lawyer, pads with book citations, and leans on an AI-skewed valuation benchmark."
+ },
+ "cost": 0.04289,
+ "dry_run": false
+}

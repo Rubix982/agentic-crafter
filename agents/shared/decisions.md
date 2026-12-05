@@ -286,3 +286,12 @@ _Date: 2026-12-04_
 **Rationale:** At 1,371 of 1,400 characters, three commits in one evening were stopped by the E-037 length check, each needing unrelated phrases cut. Topics, not titles, are what the listing needs to route requests.
 **Alternatives rejected:** grouping topics into broader phrases (loses the specific triggers); raising the 1,400 limit (the listing shows about 1,535).
 **Revisit if:** requests that name a specific book stop reaching the company brain.
+
+## [E-046] Decision: brains are consulted after the answer is written, not before
+
+_Date: 2026-12-05_
+
+**Decision:** company-brain's workflow is now: answer from the founder's situation first; then check the answer against the cards; change it only where a card changes what to do, in the answer's own words; keep books and cases out of the body unless one is the reason for a recommendation; one closing line of sources; never mention the brain. Crafter's routing note says the same for company cards.
+**Rationale:** Under the same blind judge, the revised workflow scored level with plain answers (7.92 against 7.96) while the old cite-both-sides workflow over the same cards scored 2.38 below plain (E-046).
+**Alternatives rejected:** keeping the old workflow with a warning (it still lost in 23 of 24 judgments); dropping citations entirely (the closing sources line costs little and keeps points checkable).
+**Revisit if:** fresh briefs or a different judge put the revised answers back below plain, or the card-only points fall to plain's level.

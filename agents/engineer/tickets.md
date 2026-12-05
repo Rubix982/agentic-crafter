@@ -1273,7 +1273,7 @@ count. Too small for a card of its own (one line, no question to answer).
 
 ### E-046 · Retest the company brain with a revised workflow, judged blind (T-020)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1299,6 +1299,13 @@ passes $12. Score delivery with score.py unchanged.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1.5h; $7.36 billed (answers $5.71, judgments $1.65)
 
-**Closed:** —
+**Artifacts:**
+
+- experiments/company-test/design-e046.md, frozen-e046.sha256 (pushed in c696627 before any call), skill-c.md, skill-b2.md
+- experiments/company-test/runs/C, C-s2, B2, B2-s2, judge-C, judge-B2, score-mechanical-*.txt, e046-log.txt, e046-judge-log.txt
+- experiments/company-test/results.md (E-046 section); findings [E-046]; decisions [E-046]
+- company-brain/SKILL.md (Workflow replaced, Limits updated); crafter/SKILL.md (routing note); both reinstalled
+
+**Closed:** 2026-12-05

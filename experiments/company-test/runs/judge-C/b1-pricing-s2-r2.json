@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three agree on the core fixes (raise the price, cap usage, swap the free tier for a trial, pick a niche, handle confidentiality and insurance), but Z adds steps a non-lawyer solo founder especially needs: paying a practising lawyer to grade drafts before launch, forming a company before signing contracts, a concrete way to test price, and tracking renewals. Y is close behind with its unauthorized-practice and bar-check point, while X spends space on a trade-offs list that repeats its recommendations, and Z's source list is padding that earns no credit."
+ },
+ "cost": 0.03745999999999999,
+ "dry_run": false
+}

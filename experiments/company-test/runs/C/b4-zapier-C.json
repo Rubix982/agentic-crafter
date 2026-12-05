@@ -1,0 +1,150 @@
+{
+ "duration_api_ms": 77414,
+ "stop_reason": "end_turn",
+ "session_id": "7b8cdec4-5415-4165-b79e-6552ea26795e",
+ "total_cost_usd": 0.3029556,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 26356,
+  "cache_read_input_tokens": 51998,
+  "output_tokens": 8036,
+  "output_tokens_details": {
+   "thinking_tokens": 4747
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 26356
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4803,
+    "cache_read_input_tokens": 19971,
+    "cache_creation_input_tokens": 7889,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7889,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 8036,
+   "cacheReadInputTokens": 51998,
+   "cacheCreationInputTokens": 26356,
+   "webSearchRequests": 0,
+   "costUSD": 0.3029556,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4747,
+   "cacheCreationEphemeral5mInputTokens": 26356,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_011XvWtrc3SbkMgh9ZbUWBL4",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.compete-or-avoid company.good-enough-and-cheaper company.first-customers company.positioning; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show competition, positioning and first-customer cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_014uc4vXGB5qsXv7hTcEHdeQ",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && for id in company.what-not-to-build company.test-demand-first company.distribution decide.lead-bullets; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show build-scope, demand-test, distribution and product-quality cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01CRYAS8ULnjSGtU3oM2bztg",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.compete-or-avoid && python3 lookup.py show company.good-enough-and-cheaper",
+    "description": "Show compete-or-avoid and good-enough cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_013b1f653maN9ML6bSea9Fzo",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.first-customers && python3 lookup.py show company.positioning",
+    "description": "Show first-customers and positioning cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01MBUTFXhggsJt1yxLVEsXkr",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show company.what-not-to-build && python3 lookup.py show company.distribution",
+    "description": "Show what-not-to-build and distribution cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XBF68ivfEQng8o4GYxto5h",
+   "tool_input": {
+    "command": "cd <repo>/company-brain && python3 lookup.py show decide.lead-bullets && python3 lookup.py show company.test-demand-first",
+    "description": "Show lead-bullets and test-demand cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 19,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Don't try to out-Zapier Zapier. Make it irrelevant to one kind of customer.**\n\nZapier's moat is its 8,000+ integrations, and it already sells its own AI agents. Google and Microsoft are also building agents into Gmail and Outlook. Relay, an AI workflow tool built as a Zapier alternative, shut down in August 2026 after five years as those platforms added similar automation. That's one company and it had several problems, but a general-purpose \"AI Zapier\" is exactly what the big platforms are building.\n\nYour opening is small-business owners who will never build a Zapier workflow themselves. Zapier already does far more than they need. They want the work done, not a builder.\n\n1. **Pick one industry (month 1).** For example property managers, bookkeeping firms or trades businesses. Look for lots of incoming email, plus a core business system (AppFolio, Karbon, Jobber) that general tools connect to only shallowly. Write your pitch: \"For [segment] drowning in [X]: unlike Zapier, which makes you build automations, we handle [job] end to end.\"\n\n2. **Replace the feature roadmap with 10\u201315 customers you sign up by hand (months 1\u20132).** Set up each account yourself, do by hand whatever the agent can't do yet, and charge from day one. You're looking for the three jobs that come up in every account.\n\n3. **Go deep, not wide (months 2\u20135).** Build those three jobs deep in Gmail/Outlook plus the 3\u20135 tools your industry runs on. Build trust in: a draft-and-approve mode, a log of every action, undo, and handing off to a person when the agent is unsure. One wrong email to a client loses you the account. What lasts is what the agent learns about each business (its customers, policies and tone). The platforms won't build that for each industry.\n\n4. **Charge per business or per result**, not per task. Per-task billing is a common Zapier complaint.\n\n5. **Use one sales channel:** an industry association, the marketplace of that industry's software, or the accountants who serve these businesses. Don't compete for \"X + Y integration\" searches. Those are Zapier's ground, and AI search summaries roughly halve the clicks on results.\n\n6. **Judge it by who stays (month 6).** Track each month's new users separately and count automations actually used each week per account. Once you have about 40 active users, ask how they'd feel if they lost the product, and aim for 40%+ saying \"very disappointed.\" AI subscription apps lose more users than other apps, mostly at the first renewal, after the first impressive result. Set your rule now: if the month-2 customers aren't still paying and using it weekly, change industry before you add features.\n\nSources: TechCrunch's list of AI shutdowns (Relay, Aug 2026); The Innovator's Dilemma pp. 148\u2013152; Crossing the Chasm pp. 131\u2013132; Graham, \"Do Things that Don't Scale\" (2013); Pew (Jul 2025); Vohra on the Ellis survey (First Round Review); RevenueCat (Aug 2026).",
+ "ttft_ms": 1939,
+ "type": "result",
+ "duration_ms": 79056,
+ "uuid": "4ac30c6a-ef0d-4480-a219-842f733a24dc",
+ "ttft_stream_ms": 1320,
+ "time_to_request_ms": 430,
+ "first_content_frame_ms": 1320,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

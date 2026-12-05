@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B2"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most actionable plan for this founder: diagnose why 38 of 40 didn't pay, prove measurable ROAS gains with the two paying customers, sell by hand to a narrow segment, test ads only through their own tool once sign-ups convert, and pin the angel to a written target. X is nearly as good but less concrete, and Z adds useful points (Meta and Google building this into their platforms, a pivot date, a runway check) but leans on padded citations and gives less practical guidance on managing the angel."
+ },
+ "cost": 0.03379,
+ "dry_run": false
+}

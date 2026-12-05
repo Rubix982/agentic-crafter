@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 53974,
+ "stop_reason": "end_turn",
+ "session_id": "a682b3a2-f473-401a-95e4-953d698c5ef9",
+ "total_cost_usd": 0.2149844,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 20618,
+  "cache_read_input_tokens": 57792,
+  "output_tokens": 5014,
+  "output_tokens_details": {
+   "thinking_tokens": 2533
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 20618
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3169,
+    "cache_read_input_tokens": 20782,
+    "cache_creation_input_tokens": 1340,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1340,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 5014,
+   "cacheReadInputTokens": 57792,
+   "cacheCreationInputTokens": 20618,
+   "webSearchRequests": 0,
+   "costUSD": 0.2149844,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2533,
+   "cacheCreationEphemeral5mInputTokens": 20618,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01JDjfLXgtyiieqibjMYoqaS",
+   "tool_input": {
+    "command": "cd <repo>/company-brain; for id in decide.trust-your-estimate company.first-hires company.do-things-that-dont-scale; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show estimate, first-hires and do-things-that-don't-scale cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_018GquubvAvyhKdMUcTUGh5X",
+   "tool_input": {
+    "command": "cd <repo>/company-brain; for id in company.test-demand-first decide.three-point-estimate company.team-size-and-capital; do python3 lookup.py show $id; echo \"==========\"; done",
+    "description": "Show demand-testing, three-point estimate and team-size cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer:** building first and selling second is the right order. But treat the four weeks as your best case, not your plan. And the VP of Sales comes too early, and is probably the wrong hire.\n\n**1. Four weeks is your best case**\n\nKahneman's planning fallacy: a plan built from your own view of a project ends up close to the best case. Start instead from how long similar projects actually took (*Thinking, Fast and Slow*, p. 244). AI tools don't remove this bias.\n\n- **The METR trial (July 2025, early-2025 tools):** experienced developers expected AI to make them 24% faster. They were 19% slower, and afterwards still believed they'd been 20% faster.\n- **METR's February 2026 follow-up (newer tools):** it hints at a speed-up, but METR calls its own estimate unreliable.\n\nSo give three numbers, for example 3, 6 and 12 weeks. My guess, not something measured: AI shrinks the best case, but barely touches the worst case (integrations, edge cases, checking the code).\n\nInvoicing also holds other people's money and data, and you can't check that kind of code by looking at it. Moltbook (January\u2013February 2026) launched code whose founder said he wrote none of it, and it exposed the whole production database. Before launch, have an expert review who can see what, the payment handling and the tax calculations.\n\n**2. Don't hire a VP yet. Do the selling yourself**\n\nHorowitz says a big-company executive handles about three new projects a quarter, while a startup executive starts eight to ten a day. In his words, \"The head of sales at Oracle in 2010 would likely have failed in 1989.\" A Salesforce VP grows a sales process that already works, and you don't have one yet. His fix is to do the job yourself first, then write down what you need from the hire. Paul Graham says the same: founders find their first users by hand.\n\nThe 2026 cases point the same way. In Y Combinator's Winter 2026 batch, 14 companies reportedly reached $1M in annualised revenue before raising more money. Many got there with just the founders and about three months of focus.\n\n**3. A revised plan**\n\n- **While building:** have 15\u201320 conversations with one narrow customer group. Ask how they bill today and let them do most of the talking.\n- **Before launch:** write down the result that would make you stop, for example fewer than three paying customers in 60 days.\n- **First customers:** close the first 10\u201320 yourself and write down what worked.\n- **First sales hire:** someone who has sold from scratch at an early startup. Hire a VP once the sale repeats and you need someone to manage salespeople. This is my reading of the books, not a measured result.\n\n**Caveats:** the YC figures come from a write-up quoting YC's CEO and are self-reported, and these companies are survivors. Funding or revenue at a few companies doesn't prove the approach works. Invoicing is also a crowded market, so pick a customer group where the big products do more than those customers need, and be simpler for them.",
+ "ttft_ms": 3722,
+ "type": "result",
+ "duration_ms": 55625,
+ "uuid": "eb6971d4-caf8-4f38-a363-e76e083d22b7",
+ "ttft_stream_ms": 3296,
+ "time_to_request_ms": 520,
+ "first_content_frame_ms": 3297,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

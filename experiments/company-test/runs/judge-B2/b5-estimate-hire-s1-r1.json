@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B2"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y is short and specific: it explains that the hard part of B2B invoicing is integrations, compliance and earning trust, not code; it shows why a Salesforce VP will stall at this stage; and it gives a clear, staged plan to follow instead. X is padded with generic trade-offs and calls four weeks realistic before contradicting itself, and Z makes a useful point about the shaky estimate but spends too much space on citations and caveats."
+ },
+ "cost": 0.03114,
+ "dry_run": false
+}

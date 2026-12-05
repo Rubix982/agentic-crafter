@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B2"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 5
+  },
+  "best": "X",
+  "reason": "X gives the clearest correct verdict and adds the most useful point of all three: at typical $50\u2013$500/month invoicing prices, a senior sales hire may never pay for itself, so self-serve sign-ups or accountant partnerships could be the real route to growth. It also covers integrations, differentiation, a concrete hiring sequence and the co-founder gap. Y is sound but padded with a generic trade-offs section and misses the pricing point, and Z leans on citations that don't change the advice and wrongly endorses building before selling, though its three-point estimate, security review and stop criteria are useful."
+ },
+ "cost": 0.028955,
+ "dry_run": false
+}

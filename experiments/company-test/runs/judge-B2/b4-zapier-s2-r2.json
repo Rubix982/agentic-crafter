@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B2",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most concrete six-month plan for this founder: interview owners in one industry before building, perfect one workflow from start to finish, add approval, log and undo features early, get setup under 10 minutes, and win customers through the app marketplaces of the software they already use; Z gives similar advice with useful trade-offs but skips customer interviews, and Y's warning that Google and Microsoft could build this into their own products is valuable but buried under book citations and shaky case claims."
+ },
+ "cost": 0.03538,
+ "dry_run": false
+}

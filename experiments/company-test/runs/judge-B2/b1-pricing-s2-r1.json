@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B2",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most specific and correct advice for this founder: a value-based price range with a usage cap, a trial with bar-number checks that addresses unauthorized-practice risk, a niche positioned against named competitors, ABA Opinion 512 confidentiality steps, liability terms and insurance, and a Word add-in. Y covers similar ground less sharply and repeats itself, while X spends much of its length on hedged anecdotes and leaves out liability and confidentiality protections."
+ },
+ "cost": 0.03669,
+ "dry_run": false
+}

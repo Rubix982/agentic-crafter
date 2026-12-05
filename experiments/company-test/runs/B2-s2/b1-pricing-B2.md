@@ -1,0 +1,13 @@
+Five things I'd change, most important first:
+
+**1. Pick one group of customers, not everyone who signs up.** Lawyers are cautious buyers. They want to hear from other lawyers before they commit. Pick one narrow group, such as solo lawyers drafting one kind of contract in one state, and win it completely. Harvey, an AI tool for lawyers, did this with big firms. It had a lawyer co-founder, one famous early client (Allen & Overy, 2023) and lawyers on its sales team. Don't treat its $15.5B valuation as proof the method works. It's one company that succeeded and made the news. The lesson about hiring lawyers is also my reading of the case, not a measured result.
+
+**2. Have a practising lawyer check the drafts before launch.** You can build outside your expertise, but you can't judge the results there. A bad clause shows no sign of trouble until a dispute, maybe years later. The same goes for keeping client data private. Moltbook (February 2026) exposed its whole database because nobody but its founder had checked who could get in. Get one review of the drafts and one of the security.
+
+**3. Drop "unlimited."** Each draft costs you money to run, and heavy users can cost many times what light users do. A flat price only works if most users stay light. Cursor changed its pricing in mid-2025 because hard requests cost far more than easy ones, and the change was explained so badly that it had to apologise and give refunds. That was over a year ago, but the lesson holds: set your pricing before many people are watching. Include a usage allowance. Also, $20 is a guess based on your costs and other tools. Price on what a draft saves a lawyer who bills by the hour. A rough test: if doubling the price loses fewer than half your buyers, it was too low.
+
+**4. Rethink the free tier.** It will draw law students and the curious, not firms that pay. Wealthfront's free game drew over 450,000 players, but when its paid service launched only 14 people signed up. Try a 7-day trial instead. RevenueCat's August 2026 data on 3,519 AI apps found trials more common among apps that keep their subscribers. It says that's a pattern, not proof that trials cause it.
+
+**5. Bring in the first 10–20 firms yourself.** Call them, set them up personally and watch them draft. Then track each month's sign-ups as a group. The real test is renewal after the first month, which is where AI apps lose most subscribers. Once you have about 40 active users, ask how they'd feel if they could no longer use it. If over 40% say "very disappointed," that's the usual sign it's working.
+
+Launch next month if you want, but to one group, with drafts a lawyer has checked and a price you can raise.

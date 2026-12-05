@@ -13,16 +13,15 @@ Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `pag
 
 ## Workflow
 
-1. Name the decision the founder faces and read the index.
-2. Give both sides: what the book says and what the 2026 cases did. Where they differ, say so; do not pick a winner by fame.
-3. **Funding is not evidence of success.** Say so whenever a case is used to argue for an approach. The cases are survivors that made the news, and most figures are self-reported.
-4. Lines marked [inferred] are the card writer's reading; say so if one decides the advice.
-5. The cases date quickly: give each case's date, and treat anything older than a year as history, not current practice.
+1. **Answer from the founder's situation first.** Before opening any card, work out what this founder should do: their numbers, their market, their constraints and the decision in front of them. Prefer specifics that fit them (the tools, prices, rules and next steps for their case) to general principles.
+2. **Then check that answer against the cards.** Read the index and open the cards that bear on the decision. They are for checking the answer, not for writing it.
+3. **Change the answer only where a card changes what the founder should do:** a risk they have not seen, a step in the wrong order, a number that breaks the plan. Put the point in your own words, inside the advice it changes. A card that agrees with your answer adds nothing; leave it out.
+4. **Keep books and cases out of the body** unless one is the reason for a recommendation; then give it in a clause, with its date. A case that argues for an approach is a survivor that made the news, often with self-reported figures, and funding is not evidence that the approach worked: say so if you use one. Lines marked [inferred] are the card writer's reading; if one decides the advice, say it is a judgement.
+5. **End with one line of sources** for the points you took from cards (book and page, or case and date). Do not mention the brain, the cards or this workflow.
 
 ## Limits
 
-- **Tested 2026-12-04 (experiments/company-test, E-035/E-036):** answers that followed this workflow carried the cards' points, but a blind judge rated them worse than plain answers in 24 of 24 comparisons, because book citations and case stories displaced advice specific to the founder's situation. Until the workflow is revised and retested (thread T-020), use the cards to check your advice, lead with what this founder should do, and bring in a card's point or case only where it changes that.
-
+- **Tested (experiments/company-test).** E-036 (2026-12-04): answers that put books and cases first were judged worse than plain answers, blind, in 24 of 24 comparisons. E-046 (2026-12-05): with the workflow above, the same judge scored them level with plain answers (7.9 against 8.0 of 10) and picked them best in 14 of 24, and they still carried about twice as many of the cards' points; the old workflow over the same 53 cards stayed 2.4 points below plain. One judge model and six briefs, and this workflow was written after reading that judge's complaints.
 - Thirteen decisions, twelve books, about a dozen companies, one accelerator batch, one hiring study, one randomised trial with a follow-up, and one survey. Cases are chosen from public reporting, not sampled.
 - Book quotes are checked at their PDF page; case quotes are checked in saved copies of the articles. Neither check makes a self-reported figure true.
 

@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B2",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most complete and specific pre-launch checklist: BAAs with every vendor including the AI builder, no patient data in analytics, logs or AI prompts, the exact row-level security checks including file storage, a costed expert review, tested backups, a HIPAA risk assessment, a breach-notification plan, and a script for the timeline talk with the clinics, all without X's distracting case histories and internal-reference padding."
+ },
+ "cost": 0.029644999999999998,
+ "dry_run": false
+}

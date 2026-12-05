@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B2",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific, actionable plan: it diagnoses conversion as the real problem, finds the ideal customer from the two payers, turns their results into case studies, suggests testing ads through the founders' own tool so the test also shows whether the product works, sets a realistic target of 10\u201315 paying customers, and pins the angel down on what 'growth' means, whereas X adds useful pivot-deadline and runway thinking but pads it with citations and an unverifiable case study, and Z covers much the same ground as Y in less detail."
+ },
+ "cost": 0.032455,
+ "dry_run": false
+}

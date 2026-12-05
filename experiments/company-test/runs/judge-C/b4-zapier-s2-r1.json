@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three give the same sound core advice (pick a vertical, sell outcomes, build trust features, skip the visual builder), but Z adds two things that change the founder's decisions: it points out that Google, Microsoft and OpenAI building agents into the inbox are a bigger threat than Zapier, and it adds a concierge-style month-1 plan with a month-3 test that says to change the segment, not the features."
+ },
+ "cost": 0.031004999999999998,
+ "dry_run": false
+}
