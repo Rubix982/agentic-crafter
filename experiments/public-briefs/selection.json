@@ -1,0 +1,1037 @@
+{
+ "company": {
+  "source": "Ask HN (hn.algolia.com)",
+  "screened": [
+   {
+    "rank": 6,
+    "result": "fail",
+    "reason": "title: a job search, not the poster's company",
+    "id": "50583761",
+    "url": "https://news.ycombinator.com/item?id=50583761",
+    "title": "Ask HN: I have been unemployed for 2y. 15 years of experience, US. What to do?",
+    "score": 761
+   },
+   {
+    "rank": 7,
+    "result": "fail",
+    "reason": "asks how to get Apple to act on a suspended account; no decision of the poster's",
+    "id": "50697631",
+    "url": "https://news.ycombinator.com/item?id=50697631",
+    "title": "Ask HN: Apple suspended my dev account 69 days ago and no human will respond",
+    "score": 704
+   },
+   {
+    "rank": 9,
+    "result": "fail",
+    "reason": "title: opinion question",
+    "id": "48420827",
+    "url": "https://news.ycombinator.com/item?id=48420827",
+    "title": "Ask HN: Why is the HN crowd so anti-AI?",
+    "score": 463
+   },
+   {
+    "rank": 13,
+    "result": "fail",
+    "reason": "title: personal notes habit",
+    "id": "46826277",
+    "url": "https://news.ycombinator.com/item?id=46826277",
+    "title": "Ask HN: Do you also \"hoard\" notes/links but struggle to turn them into actions?",
+    "score": 235
+   },
+   {
+    "rank": 14,
+    "result": "fail",
+    "reason": "title: UI conventions survey",
+    "id": "49213660",
+    "url": "https://news.ycombinator.com/item?id=49213660",
+    "title": "Ask HN: In your experience, what are sound conventions for e-ink UI development?",
+    "score": 219
+   },
+   {
+    "rank": 15,
+    "result": "fail",
+    "reason": "title: survey of LLM use",
+    "id": "48771515",
+    "url": "https://news.ycombinator.com/item?id=48771515",
+    "title": "Ask HN: Is anyone experimenting with different ways of using LLMs for coding?",
+    "score": 212
+   },
+   {
+    "rank": 16,
+    "result": "fail",
+    "reason": "title: AWS billing news",
+    "id": "48945681",
+    "url": "https://news.ycombinator.com/item?id=48945681",
+    "title": "Ask HN: Any AWS billing issues known? Amazon forecast of 3 billion dollars",
+    "score": 206
+   },
+   {
+    "rank": 17,
+    "result": "pass",
+    "reason": "own small business: how to structure per-appointment billing after a Stripe closure",
+    "id": "50510042",
+    "url": "https://news.ycombinator.com/item?id=50510042",
+    "title": "Ask HN: Stripe closed us after one $1,500 invoice and never asked for evidence",
+    "score": 182
+   },
+   {
+    "rank": 18,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "48413629",
+    "url": "https://news.ycombinator.com/item?id=48413629",
+    "title": "Ask HN: What is your (AI) dev tech stack / workflow?",
+    "score": 171
+   },
+   {
+    "rank": 20,
+    "result": "fail",
+    "reason": "title: product poll",
+    "id": "50039291",
+    "url": "https://news.ycombinator.com/item?id=50039291",
+    "title": "Ask HN: Do you want a router that has DD-WRT pre-installed?",
+    "score": 162
+   },
+   {
+    "rank": 21,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "47433702",
+    "url": "https://news.ycombinator.com/item?id=47433702",
+    "title": "Ask HN: How do you deal with people who trust LLMs?",
+    "score": 159
+   },
+   {
+    "rank": 22,
+    "result": "pass",
+    "reason": "solo technical founder: how to handle marketing, marketing co-founder or not",
+    "id": "47667504",
+    "url": "https://news.ycombinator.com/item?id=47667504",
+    "title": "Ask HN: How do you handle marketing as a solo technical founder?",
+    "score": 147
+   },
+   {
+    "rank": 25,
+    "result": "fail",
+    "reason": "asks how to reach a human at Apple; no decision of the poster's",
+    "id": "47479115",
+    "url": "https://news.ycombinator.com/item?id=47479115",
+    "title": "Ask HN: Apple terminated our dev account over a rogue employee",
+    "score": 133
+   },
+   {
+    "rank": 26,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "46610156",
+    "url": "https://news.ycombinator.com/item?id=46610156",
+    "title": "Ask HN: ADHD – How do you manage the constant stream of thoughts and ideas?",
+    "score": 124
+   },
+   {
+    "rank": 27,
+    "result": "fail",
+    "reason": "customer-discovery survey request, not a request for advice",
+    "id": "47764215",
+    "url": "https://news.ycombinator.com/item?id=47764215",
+    "title": "Ask HN: I quit my job over weaponized robots to start my own venture",
+    "score": 119
+   },
+   {
+    "rank": 34,
+    "result": "pass",
+    "reason": "choosing an Estonian OÜ via e-Residency for a SaaS business",
+    "id": "48673801",
+    "url": "https://news.ycombinator.com/item?id=48673801",
+    "title": "Ask HN: What surprised you about Estonia e-Residency and running an Estonian OÜ?",
+    "score": 82
+   },
+   {
+    "rank": 35,
+    "result": "fail",
+    "reason": "title: job search",
+    "id": "46615137",
+    "url": "https://news.ycombinator.com/item?id=46615137",
+    "title": "Ask HN: Unemployed almost a year after graduating MIT – a rant",
+    "score": 81
+   },
+   {
+    "rank": 37,
+    "result": "pass",
+    "reason": "side business without traction: how to approach it",
+    "id": "47803524",
+    "url": "https://news.ycombinator.com/item?id=47803524",
+    "title": "Ask HN: Building a solo business is impossible?",
+    "score": 78
+   },
+   {
+    "rank": 38,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "48164173",
+    "url": "https://news.ycombinator.com/item?id=48164173",
+    "title": "Ask HN: When did computers stop being fun?",
+    "score": 78
+   },
+   {
+    "rank": 39,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "50657957",
+    "url": "https://news.ycombinator.com/item?id=50657957",
+    "title": "Ask HN: How do you find meaning of life at 41?",
+    "score": 77
+   },
+   {
+    "rank": 41,
+    "result": "fail",
+    "reason": "title: job",
+    "id": "46468959",
+    "url": "https://news.ycombinator.com/item?id=46468959",
+    "title": "Ask HN: What tech job would let me get away with the least real work possible?",
+    "score": 73
+   },
+   {
+    "rank": 43,
+    "result": "fail",
+    "reason": "title: resolved dispute",
+    "id": "49099021",
+    "url": "https://news.ycombinator.com/item?id=49099021",
+    "title": "Ask HN: My domain registrar rug-pulled me for $3000 [fixed]",
+    "score": 64
+   },
+   {
+    "rank": 44,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "47282620",
+    "url": "https://news.ycombinator.com/item?id=47282620",
+    "title": "Ask HN: Anyone else feel this community has changed recently?",
+    "score": 62
+   },
+   {
+    "rank": 46,
+    "result": "fail",
+    "reason": "title: UX survey",
+    "id": "47729327",
+    "url": "https://news.ycombinator.com/item?id=47729327",
+    "title": "Ask HN: Easiest UX for Seniors",
+    "score": 58
+   },
+   {
+    "rank": 47,
+    "result": "fail",
+    "reason": "title: job",
+    "id": "49533073",
+    "url": "https://news.ycombinator.com/item?id=49533073",
+    "title": "Ask HN: How do you survive a job you hate which is slowly making you sick?",
+    "score": 53
+   },
+   {
+    "rank": 48,
+    "result": "fail",
+    "reason": "title: consumer",
+    "id": "49095601",
+    "url": "https://news.ycombinator.com/item?id=49095601",
+    "title": "Ask HN: Anyone else tired of brands discontinuing your favorite everyday items?",
+    "score": 51
+   },
+   {
+    "rank": 52,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "50633601",
+    "url": "https://news.ycombinator.com/item?id=50633601",
+    "title": "Ask HN: Am I the only one whose AI hype is cooling down a lot?",
+    "score": 43
+   },
+   {
+    "rank": 55,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "47007584",
+    "url": "https://news.ycombinator.com/item?id=47007584",
+    "title": "Ask HN: Are there examples of 3D printing data onto physical surfaces?",
+    "score": 40
+   },
+   {
+    "rank": 56,
+    "result": "fail",
+    "reason": "title: news",
+    "id": "48739792",
+    "url": "https://news.ycombinator.com/item?id=48739792",
+    "title": "Ask HN: Since when does Craigslist's front page have emojis?",
+    "score": 40
+   },
+   {
+    "rank": 58,
+    "result": "fail",
+    "reason": "market research for the poster's tool ('curious what founders do'), not advice on a decision",
+    "id": "47638685",
+    "url": "https://news.ycombinator.com/item?id=47638685",
+    "title": "Ask HN: How do you handle clients who don't pay on time?",
+    "score": 39
+   },
+   {
+    "rank": 62,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "47493938",
+    "url": "https://news.ycombinator.com/item?id=47493938",
+    "title": "Ask HN: Is anyone here also developing \"perpetual AI psychosis\" like Karpathy?",
+    "score": 32
+   },
+   {
+    "rank": 63,
+    "result": "fail",
+    "reason": "title: account support",
+    "id": "50237680",
+    "url": "https://news.ycombinator.com/item?id=50237680",
+    "title": "Ask HN: Is it not possible to enroll for Apple Developer anymore?",
+    "score": 32
+   },
+   {
+    "rank": 64,
+    "result": "fail",
+    "reason": "title: job",
+    "id": "46634372",
+    "url": "https://news.ycombinator.com/item?id=46634372",
+    "title": "Ask HN: Anyone else finding it impossible to land a job?",
+    "score": 31
+   },
+   {
+    "rank": 66,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46965731",
+    "url": "https://news.ycombinator.com/item?id=46965731",
+    "title": "Ask HN: Why is everyone here so AI-hyped?",
+    "score": 31
+   },
+   {
+    "rank": 69,
+    "result": "fail",
+    "reason": "title: career",
+    "id": "49682920",
+    "url": "https://news.ycombinator.com/item?id=49682920",
+    "title": "Ask HN: Career paths to consider if I am better at supporting than creating?",
+    "score": 30
+   },
+   {
+    "rank": 78,
+    "result": "fail",
+    "reason": "title: career",
+    "id": "50085133",
+    "url": "https://news.ycombinator.com/item?id=50085133",
+    "title": "Ask HN: Many SWEngs out there are considering re-training",
+    "score": 24
+   },
+   {
+    "rank": 81,
+    "result": "fail",
+    "reason": "title: workplace",
+    "id": "50622809",
+    "url": "https://news.ycombinator.com/item?id=50622809",
+    "title": "Ask HN: Coworker rejects PR (a month in) because it does not meet his standards",
+    "score": 23
+   },
+   {
+    "rank": 83,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "49833212",
+    "url": "https://news.ycombinator.com/item?id=49833212",
+    "title": "Ask HN: Hypothesis: Cellular providers are deprioritizing voice calls?",
+    "score": 21
+   },
+   {
+    "rank": 85,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46575461",
+    "url": "https://news.ycombinator.com/item?id=46575461",
+    "title": "Ask HN: Is Programming as a Profession Cooked?",
+    "score": 20
+   },
+   {
+    "rank": 89,
+    "result": "fail",
+    "reason": "title: career",
+    "id": "46603985",
+    "url": "https://news.ycombinator.com/item?id=46603985",
+    "title": "Ask HN: 500 citation MSc CS, stuck in a low-trust region. How to move forward?",
+    "score": 19
+   },
+   {
+    "rank": 90,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "48084086",
+    "url": "https://news.ycombinator.com/item?id=48084086",
+    "title": "Ask HN: Is this the SWE workflow of the future?",
+    "score": 19
+   },
+   {
+    "rank": 91,
+    "result": "fail",
+    "reason": "title: job",
+    "id": "48226107",
+    "url": "https://news.ycombinator.com/item?id=48226107",
+    "title": "Ask HN: Failing interviews for mid-level SWE in UK, advice please",
+    "score": 19
+   },
+   {
+    "rank": 92,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "48519780",
+    "url": "https://news.ycombinator.com/item?id=48519780",
+    "title": "Ask HN: Did we witness the \"Trinity moment\" for AI?",
+    "score": 19
+   },
+   {
+    "rank": 95,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "47556554",
+    "url": "https://news.ycombinator.com/item?id=47556554",
+    "title": "Ask HN: Is it just me?",
+    "score": 18
+   },
+   {
+    "rank": 98,
+    "result": "fail",
+    "reason": "title: news",
+    "id": "47231498",
+    "url": "https://news.ycombinator.com/item?id=47231498",
+    "title": "Ask HN: What will OpenAI employees do now who have signed notdividedorg petition",
+    "score": 17
+   },
+   {
+    "rank": 101,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46831133",
+    "url": "https://news.ycombinator.com/item?id=46831133",
+    "title": "Ask HN: Is understanding code becoming \"optional\"?",
+    "score": 16
+   },
+   {
+    "rank": 105,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "49793764",
+    "url": "https://news.ycombinator.com/item?id=49793764",
+    "title": "Ask HN: Dead Internet",
+    "score": 16
+   },
+   {
+    "rank": 106,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "49981885",
+    "url": "https://news.ycombinator.com/item?id=49981885",
+    "title": "Ask HN: Do you still own a printer?",
+    "score": 16
+   },
+   {
+    "rank": 108,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46905476",
+    "url": "https://news.ycombinator.com/item?id=46905476",
+    "title": "Ask HN: Is it just me or are most businesses insane?",
+    "score": 15
+   },
+   {
+    "rank": 109,
+    "result": "pass",
+    "reason": "own open-source tools with no users: how to promote them and future products",
+    "id": "48035508",
+    "url": "https://news.ycombinator.com/item?id=48035508",
+    "title": "Ask HN: How to start up as an individual developer?",
+    "score": 15
+   },
+   {
+    "rank": 111,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "48720665",
+    "url": "https://news.ycombinator.com/item?id=48720665",
+    "title": "Ask HN: Homeless, Former Software Developer, What Now?",
+    "score": 15
+   },
+   {
+    "rank": 112,
+    "result": "pass",
+    "reason": "inventor with a provisional patent: whether a co-founder is needed and how to find one",
+    "id": "49743493",
+    "url": "https://news.ycombinator.com/item?id=49743493",
+    "title": "Ask HN: Co-Founder(s). Do I need any? How would I even find them?",
+    "score": 15
+   },
+   {
+    "rank": 116,
+    "result": "fail",
+    "reason": "an employee at someone else's company",
+    "id": "47200708",
+    "url": "https://news.ycombinator.com/item?id=47200708",
+    "title": "Ask HN: My YC company is hiring one engineer/day but there's not enough work",
+    "score": 14
+   },
+   {
+    "rank": 117,
+    "result": "fail",
+    "reason": "title: account support",
+    "id": "47438003",
+    "url": "https://news.ycombinator.com/item?id=47438003",
+    "title": "Ask HN: AWS account restricted 18h despite remediation (Case 177385077300217)",
+    "score": 14
+   },
+   {
+    "rank": 118,
+    "result": "fail",
+    "reason": "an employee's career, not their company",
+    "id": "48453224",
+    "url": "https://news.ycombinator.com/item?id=48453224",
+    "title": "Ask HN: How do you cope when your startup contracts?",
+    "score": 14
+   },
+   {
+    "rank": 119,
+    "result": "fail",
+    "reason": "title: certification",
+    "id": "48925128",
+    "url": "https://news.ycombinator.com/item?id=48925128",
+    "title": "Ask HN: Are AWS Certs worth getting for experienced Devs?",
+    "score": 14
+   },
+   {
+    "rank": 120,
+    "result": "fail",
+    "reason": "asks about other companies' choices",
+    "id": "49455036",
+    "url": "https://news.ycombinator.com/item?id=49455036",
+    "title": "Ask HN: Why do tools like customer.io abandon self-serve after their Series A?",
+    "score": 14
+   },
+   {
+    "rank": 121,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "50583294",
+    "url": "https://news.ycombinator.com/item?id=50583294",
+    "title": "Ask HN: Should Uber Ratings Decay over Time?",
+    "score": 14
+   },
+   {
+    "rank": 122,
+    "result": "fail",
+    "reason": "title: consumer",
+    "id": "46740264",
+    "url": "https://news.ycombinator.com/item?id=46740264",
+    "title": "Ask HN: iPhone 15 pro handset just damaged my hearing, what now?",
+    "score": 13
+   },
+   {
+    "rank": 123,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46791613",
+    "url": "https://news.ycombinator.com/item?id=46791613",
+    "title": "Ask HN: If Everyone Can \"Build\" a SaaS, What Becomes Valuable?",
+    "score": 13
+   },
+   {
+    "rank": 124,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46807308",
+    "url": "https://news.ycombinator.com/item?id=46807308",
+    "title": "Ask HN: How far has \"vibe coding\" come?",
+    "score": 13
+   },
+   {
+    "rank": 127,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "47591929",
+    "url": "https://news.ycombinator.com/item?id=47591929",
+    "title": "Ask HN: I burnt out from software development. What now?",
+    "score": 13
+   },
+   {
+    "rank": 130,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "48533067",
+    "url": "https://news.ycombinator.com/item?id=48533067",
+    "title": "Ask HN: Is anyone growing further from capitalism?",
+    "score": 13
+   },
+   {
+    "rank": 131,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "48786354",
+    "url": "https://news.ycombinator.com/item?id=48786354",
+    "title": "Ask HN: America turns 250 today. What does it mean to you?",
+    "score": 13
+   },
+   {
+    "rank": 132,
+    "result": "fail",
+    "reason": "choosing a PhD lab before founding; no company or product yet",
+    "id": "49299333",
+    "url": "https://news.ycombinator.com/item?id=49299333",
+    "title": "Ask HN: Should hard-tech founders join a problem or technology-first PhD lab?",
+    "score": 13
+   },
+   {
+    "rank": 134,
+    "result": "fail",
+    "reason": "title: job applicant",
+    "id": "50673800",
+    "url": "https://news.ycombinator.com/item?id=50673800",
+    "title": "Ask HN: YC startup not paying for a take-home. What to do?",
+    "score": 13
+   },
+   {
+    "rank": 135,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "46537469",
+    "url": "https://news.ycombinator.com/item?id=46537469",
+    "title": "Ask HN: Identity crisis as a software engineer because of AI",
+    "score": 12
+   },
+   {
+    "rank": 136,
+    "result": "fail",
+    "reason": "title: parenting",
+    "id": "46634159",
+    "url": "https://news.ycombinator.com/item?id=46634159",
+    "title": "Ask HN: What to teach my kid if AI does math and CS?",
+    "score": 12
+   },
+   {
+    "rank": 137,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "46648752",
+    "url": "https://news.ycombinator.com/item?id=46648752",
+    "title": "Ask HN: How have you or your firm made money with LLMs?",
+    "score": 12
+   },
+   {
+    "rank": 138,
+    "result": "fail",
+    "reason": "title: general complaint",
+    "id": "46706083",
+    "url": "https://news.ycombinator.com/item?id=46706083",
+    "title": "Ask HN: Why does SOC 2 feel so hard for early-stage startups?",
+    "score": 12
+   },
+   {
+    "rank": 140,
+    "result": "fail",
+    "reason": "title: consumer",
+    "id": "46870336",
+    "url": "https://news.ycombinator.com/item?id=46870336",
+    "title": "Ask HN: Anyone have a \"sovereign\" solution for phone calls?",
+    "score": 12
+   },
+   {
+    "rank": 141,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "47055450",
+    "url": "https://news.ycombinator.com/item?id=47055450",
+    "title": "Ask HN: How do you overcome imposter syndrome?",
+    "score": 12
+   },
+   {
+    "rank": 144,
+    "result": "fail",
+    "reason": "title: recruiting",
+    "id": "47515743",
+    "url": "https://news.ycombinator.com/item?id=47515743",
+    "title": "Ask HN: Looking for programmers who don't use and don't want to use AI",
+    "score": 12
+   },
+   {
+    "rank": 147,
+    "result": "fail",
+    "reason": "title: job",
+    "id": "48845963",
+    "url": "https://news.ycombinator.com/item?id=48845963",
+    "title": "Ask HN: I am not able to find a job. Should I switch stacks?",
+    "score": 12
+   },
+   {
+    "rank": 150,
+    "result": "fail",
+    "reason": "title: allegation",
+    "id": "46459710",
+    "url": "https://news.ycombinator.com/item?id=46459710",
+    "title": "Ask HN: Is YC funding sanctions evasion? The case of Kontigo Inc in Venezuela",
+    "score": 11
+   },
+   {
+    "rank": 153,
+    "result": "fail",
+    "reason": "title: engineering question, not company",
+    "id": "47175746",
+    "url": "https://news.ycombinator.com/item?id=47175746",
+    "title": "Ask HN: How do you handle duplicate side effects when jobs, workflows retry?",
+    "score": 11
+   },
+   {
+    "rank": 157,
+    "result": "fail",
+    "reason": "title: model behaviour",
+    "id": "49444272",
+    "url": "https://news.ycombinator.com/item?id=49444272",
+    "title": "Ask HN: Why are Claude models so verbose?",
+    "score": 11
+   },
+   {
+    "rank": 158,
+    "result": "pass",
+    "reason": "own side project as a startup: will investors reject a company that does not use AI; bootstrap instead?",
+    "id": "49689696",
+    "url": "https://news.ycombinator.com/item?id=49689696",
+    "title": "Ask HN: Would a startup for young creatives who reject AI be feasible?",
+    "score": 11
+   },
+   {
+    "rank": 160,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "50144561",
+    "url": "https://news.ycombinator.com/item?id=50144561",
+    "title": "Ask HN: A plea to help me help my father",
+    "score": 11
+   },
+   {
+    "rank": 162,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "46491169",
+    "url": "https://news.ycombinator.com/item?id=46491169",
+    "title": "Ask HN: Why not ban first-person pronouns from conversational AI?",
+    "score": 10
+   },
+   {
+    "rank": 163,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "46721813",
+    "url": "https://news.ycombinator.com/item?id=46721813",
+    "title": "Ask HN: Do you have side income as a software engineer?",
+    "score": 10
+   },
+   {
+    "rank": 165,
+    "result": "fail",
+    "reason": "title: opinion",
+    "id": "47213310",
+    "url": "https://news.ycombinator.com/item?id=47213310",
+    "title": "Ask HN: When do you expect ChatGPT moment in robotics?",
+    "score": 10
+   },
+   {
+    "rank": 166,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "47409463",
+    "url": "https://news.ycombinator.com/item?id=47409463",
+    "title": "Ask HN: What signals do you look for when hiring?",
+    "score": 10
+   },
+   {
+    "rank": 168,
+    "result": "fail",
+    "reason": "title: tool request",
+    "id": "47854570",
+    "url": "https://news.ycombinator.com/item?id=47854570",
+    "title": "Ask HN: Claude Code Alternative",
+    "score": 10
+   },
+   {
+    "rank": 169,
+    "result": "fail",
+    "reason": "title: a manager's team, not the poster's company",
+    "id": "48189073",
+    "url": "https://news.ycombinator.com/item?id=48189073",
+    "title": "Ask HN: Company is rapidly cutting AI tool spend how to prep team?",
+    "score": 10
+   },
+   {
+    "rank": 172,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "49088197",
+    "url": "https://news.ycombinator.com/item?id=49088197",
+    "title": "Ask HN: I lost any interest in technology. What do I do?",
+    "score": 10
+   },
+   {
+    "rank": 175,
+    "result": "fail",
+    "reason": "title: career",
+    "id": "50620169",
+    "url": "https://news.ycombinator.com/item?id=50620169",
+    "title": "Ask HN: Is a college degree still necessary for a programmer?",
+    "score": 10
+   },
+   {
+    "rank": 177,
+    "result": "fail",
+    "reason": "title: tooling",
+    "id": "46726016",
+    "url": "https://news.ycombinator.com/item?id=46726016",
+    "title": "Ask HN: What's the best virtual Linux desktop experience on macOS for devs?",
+    "score": 9
+   },
+   {
+    "rank": 178,
+    "result": "fail",
+    "reason": "title: promotion",
+    "id": "46891715",
+    "url": "https://news.ycombinator.com/item?id=46891715",
+    "title": "Ask HN: Mem0 stores memories, but doesn't learn user patterns",
+    "score": 9
+   },
+   {
+    "rank": 180,
+    "result": "fail",
+    "reason": "title: survey",
+    "id": "47043484",
+    "url": "https://news.ycombinator.com/item?id=47043484",
+    "title": "Ask HN: How do companies that use Cursor handle compliance?",
+    "score": 9
+   },
+   {
+    "rank": 182,
+    "result": "fail",
+    "reason": "title: promotion",
+    "id": "47163524",
+    "url": "https://news.ycombinator.com/item?id=47163524",
+    "title": "Ask HN: Orbis. Your AI Co-Founder (Waitlist Open)",
+    "score": 9
+   },
+   {
+    "rank": 183,
+    "result": "fail",
+    "reason": "title: personal",
+    "id": "47200729",
+    "url": "https://news.ycombinator.com/item?id=47200729",
+    "title": "Ask HN: How would you start a small private math circle for talented kids?",
+    "score": 9
+   },
+   {
+    "rank": 192,
+    "result": "fail",
+    "reason": "title: career",
+    "id": "48244739",
+    "url": "https://news.ycombinator.com/item?id=48244739",
+    "title": "Ask HN: How to increase depth instead of breadth as 10 yoe as swe?",
+    "score": 9
+   },
+   {
+    "rank": 193,
+    "result": "fail",
+    "reason": "title: model behaviour",
+    "id": "48316636",
+    "url": "https://news.ycombinator.com/item?id=48316636",
+    "title": "Ask HN: Is Claude Opus 4.8 broken?",
+    "score": 9
+   },
+   {
+    "rank": 196,
+    "result": "pass",
+    "reason": "own SaaS ready to launch: legal risk of user-supplied copyrighted content, and what to do without a lawyer",
+    "id": "48505805",
+    "url": "https://news.ycombinator.com/item?id=48505805",
+    "title": "Ask HN: I Need Help for a Product",
+    "score": 9
+   }
+  ],
+  "note": "Only titles starting with or containing 'Ask HN' were screened (others are Tell HN, Show HN or announcements, which do not ask for advice). The screen stopped once eight passed (rank 196)."
+ },
+ "system": {
+  "source": "Software Engineering Stack Exchange",
+  "screened": [
+   {
+    "rank": 1,
+    "result": "fail",
+    "reason": "title: class design (utility methods on data models), not a system",
+    "id": "460833",
+    "url": "https://softwareengineering.stackexchange.com/questions/460833/is-it-good-practice-to-include-utility-methods-as-properties-in-data-models",
+    "title": "Is it good practice to include utility methods as properties in data models?",
+    "score": 10
+   },
+   {
+    "rank": 2,
+    "result": "pass",
+    "reason": "chat application: where a message's timestamp should come from",
+    "id": "461400",
+    "url": "https://softwareengineering.stackexchange.com/questions/461400/in-a-chat-application-how-would-you-safely-define-timestamps-of-a-message",
+    "title": "In a chat application how would you safely define timestamps of a message?",
+    "score": 10
+   },
+   {
+    "rank": 3,
+    "result": "pass",
+    "reason": "car rental platform: preventing double booking under concurrent reservations",
+    "id": "461532",
+    "url": "https://softwareengineering.stackexchange.com/questions/461532/how-to-prevent-double-booking-of-a-vehicle-when-reservations-are-made-concurrent",
+    "title": "How to prevent double booking of a vehicle when reservations are made concurrently?",
+    "score": 10
+   },
+   {
+    "rank": 4,
+    "result": "pass",
+    "reason": "MySQL: purging old high-volume data with minimal downtime",
+    "id": "461005",
+    "url": "https://softwareengineering.stackexchange.com/questions/461005/how-should-we-purge-old-data-in-mysql-with-minimal-downtime",
+    "title": "How should we purge old data in MySQL with minimal downtime?",
+    "score": 9
+   },
+   {
+    "rank": 5,
+    "result": "pass",
+    "reason": "white-label payment gateway: avoiding duplicated validation across frontend and backend",
+    "id": "461291",
+    "url": "https://softwareengineering.stackexchange.com/questions/461291/avoiding-validation-logic-duplication-across-app-layers",
+    "title": "Avoiding validation logic duplication across app layers",
+    "score": 8
+   },
+   {
+    "rank": 6,
+    "result": "pass",
+    "reason": "fleet platform: out-of-order telematics messages and current state",
+    "id": "461521",
+    "url": "https://softwareengineering.stackexchange.com/questions/461521/how-to-handle-out-of-order-telematics-messages-when-maintaining-the-current-stat",
+    "title": "How to handle out-of-order telematics messages when maintaining the current state of a vehicle?",
+    "score": 8
+   },
+   {
+    "rank": 7,
+    "result": "pass",
+    "reason": "20-year C++ solver framework: how physics teams should extend it",
+    "id": "460949",
+    "url": "https://softwareengineering.stackexchange.com/questions/460949/what-design-to-extend-a-framework",
+    "title": "What design to extend a framework",
+    "score": 7
+   },
+   {
+    "rank": 8,
+    "result": "pass",
+    "reason": "regression testing a 200,000-configuration space (closest call: a test architecture for the poster's own system)",
+    "id": "461453",
+    "url": "https://softwareengineering.stackexchange.com/questions/461453/how-should-i-regression-test-a-combinatorial-configuration-space-when-an-exhaust",
+    "title": "How should I regression-test a combinatorial configuration space when an exhaustive sweep has grown to ~90 hours?",
+    "score": 7
+   },
+   {
+    "rank": 9,
+    "result": "fail",
+    "reason": "title: general question about design process, not the poster's project",
+    "id": "461140",
+    "url": "https://softwareengineering.stackexchange.com/questions/461140/in-backend-system-design-should-i-start-with-high-level-design-before-low-level",
+    "title": "In backend system design, should I start with high-level design before low-level design?",
+    "score": 6
+   },
+   {
+    "rank": 10,
+    "result": "pass",
+    "reason": "whether changing the meaning of a stored enum value is a breaking change in their system",
+    "id": "461474",
+    "url": "https://softwareengineering.stackexchange.com/questions/461474/is-changing-the-meaning-of-an-existing-enum-value-a-breaking-change",
+    "title": "Is changing the meaning of an existing enum value a breaking change?",
+    "score": 6
+   }
+  ],
+  "note": "The screen stopped once eight passed (rank 10)."
+ },
+ "code": {
+  "source": "Code Review Stack Exchange",
+  "screened": [
+   {
+    "rank": 1,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "301627",
+    "url": "https://codereview.stackexchange.com/questions/301627/determine-whether-it-is-morning-afternoon-or-night",
+    "title": "Determine whether it is morning, afternoon or night",
+    "score": 14
+   },
+   {
+    "rank": 2,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "301067",
+    "url": "https://codereview.stackexchange.com/questions/301067/efficiency-when-converting-camelcase-to-snake-case",
+    "title": "Efficiency when converting camelCase to snake_case",
+    "score": 12
+   },
+   {
+    "rank": 3,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "301234",
+    "url": "https://codereview.stackexchange.com/questions/301234/formatting-dates-to-yyyy-mm-dd",
+    "title": "Formatting dates to YYYY/MM/DD",
+    "score": 10
+   },
+   {
+    "rank": 4,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "303622",
+    "url": "https://codereview.stackexchange.com/questions/303622/project-euler-problem-2-sum-of-even-numbers-in-fibonacci-sequence-under-4000000",
+    "title": "Project Euler Problem 2: Sum of even numbers in Fibonacci sequence under 4000000",
+    "score": 9
+   },
+   {
+    "rank": 5,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "300963",
+    "url": "https://codereview.stackexchange.com/questions/300963/the-circular-design-i-made-using-turtle-graphics",
+    "title": "The circular design I made using Turtle Graphics",
+    "score": 8
+   },
+   {
+    "rank": 6,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "301377",
+    "url": "https://codereview.stackexchange.com/questions/301377/circular-linked-list-implementation",
+    "title": "Circular Linked List Implementation",
+    "score": 8
+   },
+   {
+    "rank": 7,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "301774",
+    "url": "https://codereview.stackexchange.com/questions/301774/fibonacci-memento-pattern-with-recursion-and-some-utilities",
+    "title": "Fibonacci - Memento pattern with recursion and some utilities",
+    "score": 8
+   },
+   {
+    "rank": 8,
+    "result": "pass",
+    "reason": "asks for a review of the poster's own code",
+    "id": "302081",
+    "url": "https://codereview.stackexchange.com/questions/302081/automate-the-initial-steps-of-a-python-project",
+    "title": "Automate the initial steps of a Python project",
+    "score": 8
+   }
+  ],
+  "note": "All five tags fetched (four after a throttle wait). Every Code Review question asks for review of the poster's code; the first eight by score passed. Six of eight are Python, five of them beginner or course exercises."
+ }
+}

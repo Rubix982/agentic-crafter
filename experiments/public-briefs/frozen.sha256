@@ -1,0 +1,19 @@
+a4d6deb16a72cba9f04c3e6948c89fb3fbc1b0e8613a428a1122105046bf6e1a  run.py
+c1f76ce5777dc86c246ccd0921bcf3f48924170c522046ba4960b94e5e1cba96  judge.py
+aa68f6e585a9c25e66028bd9d58ad089c173c067a886833f9ae1e1a6cf2056cc  pick_questions.py
+dd37387f9a4b1aef79f79460ab029886c5c873ffedc8aafab50896f18d623998  selection.json
+8a43822d4e63d653ead442f8fe655397bf777edb701f03cd3ec0843f5165de5a  sources/selected-company.json
+48d65a29cbc48875d38f783ac6b4280d2216c319ba54841834c00c8fb5694352  sources/selected-system.json
+c69ac7397a3ac7c611e4e9a4af0643acc1b569383895f2ad6262921bf2e1dc50  sources/selected-code.json
+2c21581ce97417b419198d4eb795829360567bd4d9e51f39cb459f6e0564ba72  ../../company-brain/SKILL.md
+09b77e8fa97f29abc9c255a8bd95aafb7373a26b97897ed1d0a16ab520a4628d  ../../system-design-brain/SKILL.md
+fe292696857fbce728a4a98f23fa191eea0d345e2506d3acf747e954aad12604  ../../coding-styles-brain/SKILL.md
+d34aeccdbb2e64971ea4e9a152f84bd0eb13ab98d35ed41c94c0dc46af2b3279  ../company-test/judge.py
+c314bd3dc0c64a86ac637e9d9088e641a89f6ecd68adfd2bf9a3c61ddd9943dd  ../sd-judge/judge.py
+ddb4e7dab9154f9e0a019002208f5f2689ad9bbadba20c3fc3561f0bbefed361  ../code-judge/judge.py
+# E-051, before any billed call. design.md was frozen earlier (frozen-design.sha256, commit 00f0825) before any fetch.
+# Deviations from design.md, none touching the rule itself: select.py was renamed pick_questions.py (the name shadowed
+# Python's standard select module); Stack Exchange's search treats several tags as AND, so each tag was queried
+# separately and the results joined, which is the any-of rule as written; four Code Review tags were throttled
+# (HTTP 429) and fetched again about 30 minutes later, and the selection was made only once all five had arrived.
+# The sources/selected-*.json hashes identify the exact question texts; the files themselves are gitignored.
