@@ -1,0 +1,9 @@
+2b46b0929fb6eb2518f6ef5eb11f7f1a4f4f63e8817d331c523439ba4275e5d6  design-e046.md
+47e9a9b3c2648076a3cd01cb74b384d9cd82c221f7e43a6db73f8c1e7c341cfd  run.py
+d34aeccdbb2e64971ea4e9a152f84bd0eb13ab98d35ed41c94c0dc46af2b3279  judge.py
+bcfa5c4588ec5fb486ab9a6de4921b372d4cd475bab87a63dadcf54dc9256ea0  skill-c.md
+c9d1ddce9f578a9a05614c3706b48c6a4141d7fd4236d2d576688e653d2c8b33  skill-b2.md
+f92285fff6cb6ee9292433465b3013df64fabb21dabc78ba5a820baafb6211e5  briefs.json
+e1ed243a5592aba17a6ecea46d9696182b57661f78b3552a5fcecf420c08abdc  score.py
+42ca496acd8abd6e5c2a504460fb773f795db2bf20f661e47085e12f397300d9  ../../company-brain/lookup.py
+# E-046: run.py gained C and B2 and judge.py gained --conds before any E-046 call; judge.py's PROMPT and seed unchanged from frozen-e036.sha256; briefs.json and score.py unchanged since E-035.

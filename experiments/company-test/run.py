@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E-035 billed part: one answer per brief and condition, from a fresh `claude -p --bare` session in an empty folder.
 
-  run.py --cond A|P|B [--briefs b1-pricing,b3-clinic-app] [--model claude-opus-5-5] [--budget 1.5] [--dry-run]
+  run.py --cond A|P|B|C|B2 [--briefs b1-pricing,b3-clinic-app] [--model claude-opus-5-5] [--budget 1.5] [--dry-run]
 A = plain; P = placebo (list the decisions and trade-offs first); B = consult the company brain first (its SKILL.md
 appended to the system prompt). All answers are capped at 400 words. --bare bills ANTHROPIC_API_KEY; each call is
 capped by --budget. --dry-run writes a stub instead of calling the model. Writes runs/<cond>[-dry]/<brief>-<cond>.md
@@ -16,6 +16,10 @@ PRE = {"A": "",
        "P": "Before answering, list the main decisions this founder faces and the trade-offs between the options for each. Then answer. ",
        "B": (f"Before answering, consult the company brain, a set of cards on founder decisions: run `python3 {LOOKUP} index`, "
              f"then `python3 {LOOKUP} show <id>` for the cards that bear on this question, and follow its workflow. Then answer. ")}
+# E-046: C and B2 use B's prompt word for word; only the appended skill file differs.
+# C = revised workflow (skill-c.md); B2 = old workflow over the current cards (skill-b2.md). B keeps the live SKILL.md.
+PRE["C"] = PRE["B2"] = PRE["B"]
+SKILLS = {"B": SKILL, "C": HERE / "skill-c.md", "B2": HERE / "skill-b2.md"}
 
 def main():
     a = argparse.ArgumentParser()
@@ -34,8 +38,8 @@ def main():
             cmd = ["claude", "-p", prompt, "--bare", "--disable-slash-commands", "--model", o.model,
                    "--allowedTools", "Bash(python3:*)", "Read", "--output-format", "json",
                    "--max-budget-usd", str(o.budget), "--no-session-persistence"]
-            if o.cond != "B": cmd[cmd.index("--allowedTools"):cmd.index("--output-format")] = []
-            if o.cond == "B": cmd += ["--append-system-prompt-file", str(SKILL)]
+            if o.cond not in SKILLS: cmd[cmd.index("--allowedTools"):cmd.index("--output-format")] = []
+            if o.cond in SKILLS: cmd += ["--append-system-prompt-file", str(SKILLS[o.cond])]
             with tempfile.TemporaryDirectory(prefix="ct-") as ws:
                 r = subprocess.run(cmd, cwd=ws, capture_output=True, text=True, timeout=1200)
             try: log = json.loads(r.stdout)

@@ -1270,3 +1270,35 @@ count. Too small for a card of its own (one line, no question to answer).
 
 **Closed:** 2026-12-05
 
+
+### E-046 · Retest the company brain with a revised workflow, judged blind (T-020)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 2h
+
+**Description:**
+Live card in CARD.md (Card 200); approved by the user ("start with 020").
+In experiments/company-test: write the revised workflow into skill-c.md
+(the current company-brain/SKILL.md with its Workflow replaced and the
+E-036 warning removed) and the control into skill-b2.md (the current
+SKILL.md with the E-036 warning removed, so the old workflow over today's
+53 cards). Give run.py conditions C and B2 (same prompt as B, a different
+skill file appended); give judge.py a --conds option and an output folder
+per condition set, leaving its PROMPT byte for byte as frozen in
+frozen-e036.sha256 and the shuffle seed unchanged, so C and B2 take B's
+positions. Write design-e046.md with the predictions, dry-run both
+scripts, freeze the hashes, then run C and B2 for samples 1 and 2 (24
+answers, cap $0.75 each) and judge (A, P, C) and (A, P, B2) for both
+samples in both orders (48 judgments, cap $0.25 each), reusing the saved
+A and P answers. Expected cost about $6.50; stop if the running total
+passes $12. Score delivery with score.py unchanged.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

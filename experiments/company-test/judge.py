@@ -4,7 +4,7 @@ three answers (plain, placebo, brain) as X, Y, Z in a seeded random order, score
 Each brief and sample is judged twice, the second time with the order rotated by one, so every answer changes position.
 
   judge.py --samples 1,2 [--model claude-opus-5-5] [--budget 0.5] [--dry-run]
-  judge.py --summary            summarise runs/judge/*.json by condition
+  judge.py --summary [--conds A,P,C]   summarise runs/judge/*.json (or runs/judge-C/) by condition
 Answer folders: sample 1 = runs/<cond>/, sample k = runs/<cond>-s<k>/."""
 import argparse, json, pathlib, random, re, statistics, subprocess, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
@@ -29,15 +29,19 @@ ANSWER Z:
 {Z}
 """
 
+def outdir(conds):
+    # E-036's folder for the original set; E-046 sets get their own, e.g. runs/judge-C
+    return OUT if conds == CONDS else HERE / "runs" / f"judge-{conds[2]}"
+
 def folder(cond, k):
     return HERE / "runs" / (cond if k == 1 else f"{cond}-s{k}")
 
 def run(o):
     briefs = json.loads((HERE / "briefs.json").read_text())["briefs"]
-    OUT.mkdir(parents=True, exist_ok=True)
+    conds = o.conds.split(","); out = outdir(conds); out.mkdir(parents=True, exist_ok=True)
     for k in [int(x) for x in o.samples.split(",")]:
         for b in briefs:
-            order = CONDS[:]; random.Random(f"{b['id']}-{k}").shuffle(order)
+            order = conds[:]; random.Random(f"{b['id']}-{k}").shuffle(order)
             for rep, perm in ((1, order), (2, order[1:] + order[:1])):
                 labels = dict(zip("XYZ", perm))
                 text = {L: (folder(c, k) / f"{b['id']}-{c}.md").read_text() for L, c in labels.items()}
@@ -56,23 +60,25 @@ def run(o):
                 verdict = json.loads(m.group(0)) if m else None
                 rec = {"brief": b["id"], "sample": k, "rep": rep, "labels": labels, "verdict": verdict,
                        "cost": log.get("total_cost_usd"), "dry_run": o.dry_run}
-                (OUT / f"{name}{'-dry' if o.dry_run else ''}.json").write_text(json.dumps(rec, indent=1))
+                (out / f"{name}{'-dry' if o.dry_run else ''}.json").write_text(json.dumps(rec, indent=1))
                 print(name, labels, verdict and verdict.get("best"), log.get("total_cost_usd"))
 
-def summary():
-    recs = [json.loads(f.read_text()) for f in sorted(OUT.glob("*.json")) if not f.stem.endswith("-dry")]
-    scores = {c: [] for c in CONDS}; best = {c: 0 for c in CONDS}; bad = 0
+def summary(o):
+    conds = o.conds.split(",")
+    recs = [json.loads(f.read_text()) for f in sorted(outdir(conds).glob("*.json")) if not f.stem.endswith("-dry")]
+    scores = {c: [] for c in conds}; best = {c: 0 for c in conds}; bad = 0
     for r in recs:
         v = r["verdict"]
         if not v: bad += 1; continue
         for L, c in r["labels"].items(): scores[c].append(v["scores"][L])
         best[r["labels"][v["best"]]] += 1
-    for c in CONDS:
+    for c in conds:
         print(f"{c}: mean score {statistics.mean(scores[c]):.2f} (n={len(scores[c])}), picked best {best[c]}/{len(recs) - bad}")
     print(f"unparsed verdicts: {bad}; judge cost ${sum(r['cost'] or 0 for r in recs):.2f}")
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--samples", default="1,2"); a.add_argument("--model", default="claude-opus-5-5")
     a.add_argument("--budget", type=float, default=0.5); a.add_argument("--dry-run", action="store_true"); a.add_argument("--summary", action="store_true")
+    a.add_argument("--conds", default="A,P,B", help="three conditions; the third takes B's place in the seeded order (E-046)")
     o = a.parse_args()
-    summary() if o.summary else run(o)
+    summary(o) if o.summary else run(o)

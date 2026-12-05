@@ -11,7 +11,35 @@
 
 ---
 
-## Live card · none open
+## Live card · Card 200 · Company brain, revised workflow retested blind (E-046, T-020) · 2026-12-05
+
+1. **WHERE WE ARE.** In E-036 a blind Opus judge scored answers that
+   followed the company brain's workflow 5.71 of 10, against 8.58 for plain
+   answers to the same six briefs (below plain in 24 of 24 judgments), while
+   the brain answers still carried about 3.3 of 4 card-only points against
+   about 1 for plain.
+2. **WHAT WE ARE DOING.** Answer the same six briefs twice more under a
+   revised workflow (write the answer from the founder's situation first,
+   then check it against the cards, add a card's point only where it changes
+   what to do, sources in one closing line, never name the brain), and, as a
+   control, under the old workflow with today's 53 cards; judge each against
+   the saved plain and placebo answers with the E-036 judge prompt unchanged.
+3. **WHY.** It is not known whether the quality loss comes from how the
+   cards are used, which a workflow can fix, or from carrying their content
+   at all.
+4. **WHAT IS AFFECTED.** company-brain/SKILL.md (Workflow, Limits);
+   experiments/company-test (run.py, judge.py, new design and results);
+   threads T-020 and T-022; crafter's advice on how to use brains.
+5. **CONCLUSION IF WE DO IT.** If the revised answers score within 0.5 of
+   plain and still carry at least 1.0 more card-only point than plain and
+   placebo, the brain ships the revised workflow and the Limits warning is
+   replaced by the result. If they do not come within 1.0 point of closing
+   the gap (mean below plain by more than 1.87), the workflow is not the
+   cause and the brain stays a reference to check advice against, not to
+   answer from.
+6. **CONSEQUENCE OF NOT DOING IT.** The company brain keeps a warning that
+   it makes answers worse, and T-022 (whether the system-design brain does
+   the same) has no method to reuse.
 
 ## Closed cards
 
