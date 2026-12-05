@@ -11,9 +11,23 @@
 
 ---
 
-## Live card
+## Live card · Card 215 · Are recall misses concentrated in attributions, terms and figures? (E-063, T-025) · 2026-12-06
 
-None open.
+1. **WHERE WE ARE.** About 150 frozen recall files exist; the impression
+   that misses cluster in attributions, terms and figures came from
+   reading misses after scoring (T-025).
+2. **WHAT WE ARE DOING.** Tag every recall claim mechanically (figure,
+   term, attribution, rule), map each file's recorded outcomes to its
+   claims by fixed rules, and compare full-support rates by class.
+3. **WHY.** It is not known whether the clustering is real or an
+   impression from memorable misses.
+4. **WHAT IS AFFECTED.** The card-writing rule on quoting attributions and
+   figures; T-025.
+5. **CONCLUSION IF WE DO IT.** A gap of 10 points or more: misses cluster;
+   keep quoting attributions and figures from the page. Under 5: no
+   clustering; recall is as good on details as on rules.
+6. **CONSEQUENCE OF NOT DOING IT.** The card-writing rule rests on an
+   impression.
 
 ## Closed cards
 

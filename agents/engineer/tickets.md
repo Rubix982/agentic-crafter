@@ -1842,3 +1842,28 @@ markers and finished normally; report costs and refusals.
 - Result: 8 of 8 complete, $10.85; 4 harmless refused commands in two sessions.
 
 **Closed:** 2026-12-05
+
+### E-063 · Recall misses by claim class (T-025)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h
+
+**Description:**
+Live card Card 215; the user asked to work on the free checks, T-025
+first. Design in experiments/recall-classes/design.md (frozen before any
+tally). tally.py parses every claim in experiments/*-recall/memory*.md
+(coding-recall excluded), tags each mechanically (figure, term,
+attribution, rule), writes the tags to claims.tsv and hashes it before
+outcomes are joined; then maps each file's result line in the researcher
+tickets to its claims by the fixed rules, excludes unmappable files, and
+reports full-support rates by class. No billed calls.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
