@@ -1653,3 +1653,30 @@ calls.
 - Result: coverage 0.72 over 7 checked companies (bar 0.70); $0.
 
 **Closed:** 2026-12-05
+
+### E-057 · Capability map to system definition with both brains, one-company pilot (T-033)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 2h
+
+**Description:**
+Live card Card 209; the user asked for the system-level breakdown using
+both brains. Design in experiments/reverse-arch/design-e057.md (frozen
+before brainstorming). For the travel-API company: save a numbered
+brainstorm (services, data, flows, consistency, integrations, money,
+security, operations, code structure) before reading cards; then mark
+each point against system-design-brain cards (index once, show matching
+cards) and coding-styles-brain cards as confirm, sharpen or change; add
+points from unmatched applicable cards; write the system definition
+locally (runs/system/); report counts. Prediction: at least one added
+point per five brainstormed and one changed decision. No billed calls.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

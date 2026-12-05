@@ -298,3 +298,11 @@ kept from going stale?
 **Opened:** 2026-12-05
 **Question:** The user (2026-12-05): not technologies but business value, USP and the features companies sell, and the high-level capabilities we would need to develop to offer them; how to make that checkable is open.
 **Answer:** E-056 (findings [E-056]): ten analyses written (local, experiments/reverse-arch/runs/business/); maps from marketing pages covered 0.72 of the companies' own docs sections, missing admin features and side products; add the docs to plan a full build.
+
+### T-033 · What system would one define and build for each company's capabilities, using the system-design and coding brains?
+
+**Status:** active
+**Parent:** T-032
+**Opened:** 2026-12-05
+**Question:** The user (2026-12-05): from the capability maps, break down the system to define and build, using both brains' cards; pilot on one company first (E-057).
+**Answer:** —

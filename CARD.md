@@ -11,9 +11,25 @@
 
 ---
 
-## Live card
+## Live card · Card 209 · From a capability map to a system definition with both brains, one-company pilot (E-057, T-033) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** Capability maps from marketing pages cover 0.72 of
+   companies' own docs sections (E-056); ten analyses exist locally.
+2. **WHAT WE ARE DOING.** For one company (the travel API), brainstorm
+   its system definition, then check every point against the
+   system-design and coding-styles cards, counting confirms, sharpens,
+   changes and additions.
+3. **WHY.** It is not known whether the cards add decisions when the
+   starting point is a checked capability map, which decides whether the
+   other nine use them.
+4. **WHAT IS AFFECTED.** T-033; how the other nine are done; a local
+   system definition for the user.
+5. **CONCLUSION IF WE DO IT.** At least one added point per five
+   brainstormed and one changed decision: the cards earn their place in
+   this workflow. Fewer than one in ten and no change: the other nine are
+   done without them.
+6. **CONSEQUENCE OF NOT DOING IT.** The ten companies stay at the
+   capability level, with no system the user could build from.
 
 ## Closed cards
 
