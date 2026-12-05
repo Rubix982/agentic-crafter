@@ -124,3 +124,10 @@ _Date: 2026-12-06_
 
 The user rated the three first-release designs for each of two companies blind (labels by seeded shuffle, key hashed before rating). The round trip won 2 of 4 comparisons: both for co5 (as the Claude judges did, by their widest margin) and neither for co9, where the person ranked it last and preferred the plain design told the criteria, "because the language is easier to read" (experiments/human-judge/results.md). Both of the person's notes weigh readability and pacing, which the judges' criteria did not name.
 Confidence: low (one person, four comparisons).
+
+## [R-192] Finding: a diagrams brain from three free sources; recall knew the principles, not the specifics
+
+_Date: 2026-12-06_
+
+Six cards on qualitative diagrams (which diagram and level, one point per picture, labelling, leading the eye, sets of diagrams, Mermaid in practice) from the C4 model's site, Google's technical-writing unit on illustrations and Mermaid's flowchart documentation; 15 quotes checked. Recall frozen before reading: 10 of 13 claims fully supported, 2 partly (Mermaid now lays flowcharts out with ELK and offers a grid layout for fixed placement; "one entry point" is not in the sources), 1 not checkable. Specifics recall lacked: no more than one paragraph's worth per diagram (or five bullets to explain it), the caption under the figure, avoiding single-word arrow labels such as "Uses", component diagrams only if they add value.
+Confidence: high for the quotes; untested whether the cards improve diagrams.

@@ -25,3 +25,4 @@ experiments/reverse-arch/selection.json
 
 # E-067 blind rating page and key (company designs; user: local only)
 experiments/human-judge/local/
+diagrams-brain/sources/

@@ -289,3 +289,4 @@
 - [E-066] `lookup.py fetch DOC` with a per-card quote check on today's copy (T-011); T-012 dropped as moot — system-design-brain/lookup.py
 - [R-191] Cursor (SpaceX, now Grok Build) and Fin (Salesforce) cases updated from primary sources; re-check rule in company SKILL.md (T-019) — company-brain/cards/core.md, money-and-people.md
 - [E-067] A person judging blind split 2 of 4 on the round-trip designs (Claude judges: 4 of 4); crafter and README claims narrowed; T-038, T-039 opened — experiments/human-judge/results.md
+- [R-192] New diagrams brain: six cards on clear qualitative diagrams (C4, Google technical writing, Mermaid), 15 quotes checked; in crafter — diagrams-brain/

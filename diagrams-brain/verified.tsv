@@ -1,0 +1,18 @@
+# Written by agents/researcher/findings/cite-audit/diagrams_audit.py on 2026-12-06: where each card's evidence quote
+# was found when checked against the cited source. The sources are not shipped; this record is.
+card	source	cited	result	checked
+diagram.pick-the-level	c4-system-context	whole page	in the saved page	2026-12-06
+diagram.pick-the-level	c4-component	whole page	in the saved page	2026-12-06
+diagram.pick-the-level	c4-what-is-a-container	whole page	in the saved page	2026-12-06
+diagram.one-point-per-picture	gtw-illustrations	whole page	in the saved page	2026-12-06
+diagram.one-point-per-picture	gtw-illustrations	whole page	in the saved page	2026-12-06
+diagram.one-point-per-picture	gtw-illustrations	whole page	in the saved page	2026-12-06
+diagram.label-every-box-and-line	c4-notation	whole page	in the saved page	2026-12-06
+diagram.label-every-box-and-line	c4-notation	whole page	in the saved page	2026-12-06
+diagram.label-every-box-and-line	c4-faq	whole page	in the saved page	2026-12-06
+diagram.lead-the-eye	gtw-illustrations	whole page	in the saved page	2026-12-06
+diagram.lead-the-eye	gtw-illustrations	whole page	in the saved page	2026-12-06
+diagram.a-set-of-diagrams	c4-introduction	whole page	in the saved page	2026-12-06
+diagram.a-set-of-diagrams	c4-introduction	whole page	in the saved page	2026-12-06
+diagram.mermaid-in-practice	mermaid-flowchart	whole page	in the saved page	2026-12-06
+diagram.mermaid-in-practice	mermaid-flowchart	whole page	in the saved page	2026-12-06

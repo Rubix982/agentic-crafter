@@ -361,7 +361,7 @@ kept from going stale?
 **Parent:** T-039
 **Opened:** 2026-12-06
 **Question:** The user (2026-12-06): the brains' diagrams need work; a part of the brain with expertise at better qualitative diagrams (what to draw, at what level, what to leave out, how to lead the eye) would be useful. First batch R-192; a new diagrams-brain registered in crafter.
-**Answer:** —
+**Answer:** Batch 1 built (R-192): diagrams-brain with six cards, 15 quotes checked, in crafter. Still active: test whether designs drawn with it read better (for example a blind rating by the user, as in E-067).
 
 ### T-041 · Should brain outputs open gently, with a hook, before the detail?
 

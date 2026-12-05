@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 220 · Diagrams brain, batch 1: what makes a qualitative diagram clear (R-192, T-040) · 2026-12-06
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 220 · Diagrams brain, batch 1: what makes a qualitative diagram clear (R-192, T-040) · 2026-12-06
 
 1. **WHERE WE ARE.** The brains' designs carry Mermaid diagrams that the
    user finds hard to follow; no brain has cards on drawing diagrams, and
@@ -30,7 +36,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Diagrams in every brain's output stay
    as they are, which the user named as a weakness.
 
-## Closed cards
+   **Result.** First branch: recall fully supported on 10 of 13 claims (2
+   partly, 1 not checkable), so the six cards add the sources' specifics
+   (the one-paragraph rule, caption first, arrows labelled with intent and
+   direction, Mermaid 12's layout and grid) more than new ideas. A new
+   diagrams-brain is installed and registered in crafter; whether diagrams
+   improve is the next test.
 
 ### Card 219 · A person judges the round trip blind (E-067, T-029) · 2026-12-06
 

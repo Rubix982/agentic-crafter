@@ -1,6 +1,6 @@
 ---
 name: crafter
-description: One entry point to every brain in this project (system design, coding styles, company and product). Use when a task touches several areas at once, for example building a product end to end (what to build, how to architect it, how to write and test the code, how to find customers), or when it is not clear which brain applies; and to cut a full system design for a product down to what a small team should build first (the round trip below). Searches all brains together and reports the best cards from each, then shows any card from the brain that owns it, with its checked quotes.
+description: One entry point to every brain in this project (system design, coding styles, company and product, diagrams). Use when a task touches several areas at once, for example building a product end to end (what to build, how to architect it, how to write and test the code, how to find customers), or when it is not clear which brain applies; and to cut a full system design for a product down to what a small team should build first (the round trip below). Searches all brains together and reports the best cards from each, then shows any card from the brain that owns it, with its checked quotes.
 ---
 
 # Crafter
@@ -26,10 +26,11 @@ When a product or company case has a full system design (or is about to get one)
 1. **Forward.** System design → **coding** (per module: boundaries, parsing at the edge, errors, effects, tests; hand on build effort, risk and what is hard to undo per capability) → **company** (what is unproven, testing demand first, what not to build, first customers, team, money, pricing, competition, top risks; a verdict to build, buy, do by hand or drop for each capability).
 2. **Backward.** Company → **coding** (the verdict as constraints: stage, team, what is in and out of the first release, where failure would be fatal; rigour there, "build for now" elsewhere) → **system design** (keep each decision with the failure it prevents; defer the rest with its card's "skip when" line or a named company reason; leave disagreements to the user).
 3. Log the points no card covers; they are candidates for new cards.
+4. If the output carries a diagram, draw it with the diagrams brain's workflow: caption first, one level of zoom, every arrow labelled, one starting point for the eye; and open the written design gently, with what the product is and for whom before the details (T-041). Not yet tested.
 
 In a blind test (E-060: two companies, Opus and Sonnet judges, both orders), first releases written this way beat a plain "cut this to a first release for a small team" in 8 of 8 judgments (+1.06 out of 10), mostly by aiming the first work at what is unproven. A plain session told the judges' criteria did no better: the round trip still won 8 of 8 (+1.00, E-061), so the gain is not just knowing what to aim for. Those judges were all Claude models. A person judging the same designs blind (E-067) split: the round trip won both comparisons for one company and lost both for the other, where the person preferred the plain designs as easier to read (2 of 4). In a single session, read the three indexes once (or have them in the prompt) and call `show` at most twice per brain, several IDs each; sessions that looked cards up one at a time ran out of budget before answering.
 
 ## Limits
 
-- Three brains as of 2026-12-05: system design (432 cards), coding styles (38), company (55); `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
+- Three brains as of 2026-12-05: system design (432 cards), coding styles (38), company (55), diagrams (6); `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
 - Search is word-based; it does not know synonyms or word forms (thread T-018).

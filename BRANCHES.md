@@ -102,6 +102,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |
+| Diagrams (new brain) | which diagram and level (C4); one point per picture, caption first; labelling boxes and arrows; leading the eye; sets of diagrams; Mermaid layout (6 cards) | built (R-192) | C4 model (c4model.com); Google Technical Writing, "Illustrating"; Mermaid docs (free) |
 | Platform payments and US calls | Stripe Connect platform liability (pay.md); US calls and texts under the TCPA, AI voices included (privacy.md) (2 cards, gaps found by the round trip, T-037) | built (R-190) | Stripe Docs; 47 CFR 64.1200 (eCFR); FCC 24-17 (free) |
 | Subscriptions | recurring-charge consent and cancelling: ROSCA, the vacated FTC rule and its 2026 restart, Germany's cancellation button (1 card, in pay.md) | built (R-171) | 15 U.S.C. 8403; 8th Cir. 2025; Federal Register 2026; BGB 312k (free; California ARL refused fetch) |
 | Tax on digital sales | VAT on software sold to consumers in the EU and UK: One Stop Shop non-Union scheme, UK registration, platforms, location evidence (1 card, in pay.md) | built (R-173) | European Commission OSS portal; HMRC guidance (free) |

@@ -5304,7 +5304,7 @@ Limits. Audit; reinstall; commit and push, chained with &&.
 
 ### R-192 · Diagrams brain, batch 1: clear qualitative diagrams (T-040)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-06
@@ -5326,6 +5326,12 @@ and push, chained with &&.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
 
-**Closed:** —
+- diagrams-brain/ (cards/diagrams.md: six cards; lookup.py; SKILL.md; verified.tsv, 15 quotes found; sources/ gitignored); installed
+- agents/researcher/findings/cite-audit/diagrams_audit.py
+- experiments/diagrams-recall/memory.md (frozen): 10 of 13 fully supported, 2 partly (DG11 Mermaid layout, now ELK and a grid layout; DG13 one entry point, inference), 1 not checkable (DG12 Tufte)
+- crafter: lookup.py BRAINS, SKILL.md description, limits and round-trip step 4 (untested); README section; BRANCHES.md row
+- agents/shared/findings.md → [R-192]
+
+**Closed:** 2026-12-06
