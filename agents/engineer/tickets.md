@@ -1594,3 +1594,28 @@ $15 total.
 - Result: stop rule fired, 2 of 60 qualified; $0.05.
 
 **Closed:** 2026-12-05
+
+### E-055 · Rerun E-054 on larger YC companies (T-031)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 3h
+
+**Description:**
+Live card Card 207; the user chose this after E-054 stopped. Design in
+experiments/reverse-arch/design-e055.md: E-054 unchanged except the
+population (YC, any batch, active, hiring, team of 50+, not developer
+tools or infrastructure; 262 companies), the seed ("E-055"), and no check
+of round dates. pick.py e055, probe.py 0 60 -e055, extract.py on those
+with postings and two pages, first ten with 8+ technologies; then
+build_pack.py, run.py N/A/C, score.py N A C T. Stop without billing if
+fewer than six qualify in the first 60; stop past $15 total.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

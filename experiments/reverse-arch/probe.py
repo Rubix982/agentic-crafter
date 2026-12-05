@@ -2,7 +2,7 @@
 """E-054 screen, criteria 1 and 3 (design-e054.md): for companies in sources/yc/order.json, in order, find engineering
 postings (Ashby, Greenhouse, Lever public APIs, then the YC jobs page) and the site's pages for the pack. Plain curl,
 one request a second. Writes sources/co/<slug>/postings.json and pages.json; appends to sources/screen.jsonl.
-  python3 -I probe.py START END"""
+  python3 -I probe.py START END [ORDER-TAG, e.g. -e055]"""
 import json, pathlib, re, subprocess, sys, time, html
 from urllib.parse import urljoin, urlparse
 HERE = pathlib.Path(__file__).resolve().parent
@@ -62,7 +62,8 @@ def pages(site):
     return found[:12]
 
 start, end = int(sys.argv[1]), int(sys.argv[2])
-order = json.loads((HERE / "sources/yc/order.json").read_text())
+TAG = sys.argv[3] if len(sys.argv) > 3 else ""
+order = json.loads((HERE / f"sources/yc/order{TAG}.json").read_text())
 for i, c in enumerate(order[start:end], start):
     src, ps = postings(c)
     eng = [(t, d) for t, d in ps if ENG.search(t) and not NOT.search(t) and len(d) > 300]
@@ -71,5 +72,5 @@ for i, c in enumerate(order[start:end], start):
     (d / "postings.json").write_text(json.dumps({"source": src, "eng": eng}, indent=1))
     (d / "pages.json").write_text(json.dumps(pg, indent=1))
     row = {"rank": i, "slug": c["slug"], "board": src, "eng_postings": len(eng), "eng_words": sum(len(x[1].split()) for x in eng), "pages": len(pg)}
-    with open(HERE / "sources/screen.jsonl", "a") as f: f.write(json.dumps(row) + "\n")
+    with open(HERE / f"sources/screen{TAG}.jsonl", "a") as f: f.write(json.dumps(row) + "\n")
     print(json.dumps(row), flush=True)

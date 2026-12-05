@@ -285,7 +285,7 @@ kept from going stale?
 
 ### T-031 · How much of a funded company's architecture can be inferred from its public pages?
 
-**Status:** parked
+**Status:** active
 **Parent:** T-027
 **Opened:** 2026-12-05
 **Question:** The user asked for diagrams of what VC-funded companies probably run, worked backwards from public pages; scored against companies' own post-cutoff architecture write-ups, does inference beat a generic template, and does the system-design brain help (E-052)?

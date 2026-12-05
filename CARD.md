@@ -11,9 +11,20 @@
 
 ---
 
-## Live card
+## Live card · Card 207 · E-054 rerun on larger YC companies (E-055, T-031) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** Young YC companies' postings rarely name their stack
+   (2 of 60), so E-054 stopped at $0.05.
+2. **WHAT WE ARE DOING.** Run E-054's frozen design unchanged on active,
+   hiring YC companies with 50+ staff, drawn by a seeded shuffle.
+3. **WHY.** As Card 206: whether an inferred diagram's boxes are the
+   company's real technologies or a startup default, and whether the brain
+   changes that.
+4. **WHAT IS AFFECTED.** As Card 206.
+5. **CONCLUSION IF WE DO IT.** As Card 206, with condition N read
+   alongside, since memory is likelier for older companies.
+6. **CONSEQUENCE OF NOT DOING IT.** Inferred diagrams of funded companies
+   stay unchecked guesses.
 
 ## Closed cards
 
