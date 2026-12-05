@@ -5301,3 +5301,31 @@ Limits. Audit; reinstall; commit and push, chained with &&.
 - agents/shared/findings.md → [R-191]; T-019 answered
 
 **Closed:** 2026-12-06
+
+### R-192 · Diagrams brain, batch 1: clear qualitative diagrams (T-040)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+
+**Description:**
+Live card in CARD.md (Card 220); the user asked for "exceptional
+expertise at developing better qualitative diagrams". Recall frozen in
+experiments/diagrams-recall/memory.md (DG1–DG13) before reading. Fetch
+with plain curl, no workarounds: c4model.com (the model, notation, review
+checklist, supplementary diagrams), Google's Technical Writing course
+page on illustrations, Mermaid's flowchart syntax page. Create
+diagrams-brain/ (cards/, lookup.py adapted from company-brain, SKILL.md,
+sources/ gitignored, verified.tsv) and an audit script; write cards on
+choosing the diagram and its level, one point per diagram, labelling
+elements and arrows, a key and a title, leading the eye, and Mermaid's
+limits; audit; register in crafter; BRANCHES.md; README; install; commit
+and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

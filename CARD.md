@@ -11,9 +11,24 @@
 
 ---
 
-## Live card
+## Live card · Card 220 · Diagrams brain, batch 1: what makes a qualitative diagram clear (R-192, T-040) · 2026-12-06
 
-None open.
+1. **WHERE WE ARE.** The brains' designs carry Mermaid diagrams that the
+   user finds hard to follow; no brain has cards on drawing diagrams, and
+   the user's library has no book on it.
+2. **WHAT WE ARE DOING.** Write the first cards of a new diagrams-brain
+   from the C4 model's site, Google's technical-writing course on
+   illustrations and Mermaid's flowchart documentation, every quote
+   checked, after freezing what Claude recalls about each.
+3. **WHY.** It is not known how much of this the model already applies,
+   or whether cards would change the diagrams it draws.
+4. **WHAT IS AFFECTED.** A new diagrams-brain/ (cards, lookup, SKILL.md,
+   audit), crafter's routing; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is mostly right, the cards add
+   sources and specifics and a later test checks whether diagrams improve;
+   if recall misses several, the cards close real gaps.
+6. **CONSEQUENCE OF NOT DOING IT.** Diagrams in every brain's output stay
+   as they are, which the user named as a weakness.
 
 ## Closed cards
 

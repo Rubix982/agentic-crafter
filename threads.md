@@ -354,3 +354,19 @@ kept from going stale?
 **Opened:** 2026-12-06
 **Question:** In E-067 the person chose the most readable design and marked down the one that started with "the hardest things first", the behaviour a judging criterion asked for; would adding readability to the judges' criteria, or judging by a person's criteria, change the earlier blind results?
 **Answer:** —
+
+### T-040 · A diagrams brain: exceptional expertise at clear qualitative diagrams
+
+**Status:** active
+**Parent:** T-039
+**Opened:** 2026-12-06
+**Question:** The user (2026-12-06): the brains' diagrams need work; a part of the brain with expertise at better qualitative diagrams (what to draw, at what level, what to leave out, how to lead the eye) would be useful. First batch R-192; a new diagrams-brain registered in crafter.
+**Answer:** —
+
+### T-041 · Should brain outputs open gently, with a hook, before the detail?
+
+**Status:** open
+**Parent:** T-039
+**Opened:** 2026-12-06
+**Question:** The user found the designs "dive in too fast", a volley of points before the reader knows what the product is. Would an opening rule (what this is and for whom, the one idea everything hangs on, then detail in the order a reader asks) make designs easier to read, judged by the user blind?
+**Answer:** —
