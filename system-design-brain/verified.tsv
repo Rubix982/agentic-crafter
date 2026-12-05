@@ -275,11 +275,13 @@ pay.sending-webhooks	webhooks-standard	section "Specification"	in the cited sect
 pay.money-amounts	money-stripe-currencies	whole document	in the saved copy	2026-12-05
 pay.recurring-consent-and-cancel	sub-rosca	whole document	in the saved copy	2026-12-05
 pay.tax-on-digital-sales	vat-oss-declare	whole document	in the saved copy	2026-12-05
+pay.connect-platform-liability	stripe-destination-charges	whole document	in the saved copy	2026-12-05
 privacy.breach-72-hours	privacy-gdpr	section "Article 33"	in the cited section	2026-12-05
 privacy.processors-and-requests	privacy-gdpr	section "Article 28"	in the cited section	2026-12-05
 privacy.cookie-consent	cookies-edpb-taskforce	whole document	in the saved copy	2026-12-05
 privacy.children-and-age-checks	children-ftc-coppa-2025	whole document	in the saved copy	2026-12-05
 privacy.transfers-outside-eu	privacy-gdpr-transfers	section "Article 46"	in the cited section	2026-12-05
+privacy.us-calls-and-texts	ecfr-64-1200	whole document	in the saved copy	2026-12-05
 releaseit.slow-or-silent-dependency	releaseit	p. 46	on page	2026-12-05
 releaseit.answer-now-or-later	releaseit	p. 143	on page	2026-12-05
 releaseit.business-rules-when-dependency-down	releaseit	p. 117	on page	2026-12-05

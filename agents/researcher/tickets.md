@@ -5235,7 +5235,7 @@ commit and push, chained with &&.
 
 ### R-190 · Four cards for the round trip's gaps: Connect liability, TCPA consent, funding customers, off-platform leakage (T-037)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** medium
 **Created:** 2026-12-05
@@ -5261,6 +5261,12 @@ are not legal advice.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
 
-**Closed:** —
+- system-design-brain/cards/pay.md (pay.connect-platform-liability), cards/privacy.md (privacy.us-calls-and-texts); lookup.py WEB, source-urls.tsv, verified.tsv (two rows, both found in the saved copy)
+- company-brain/cards/focus-and-money.md (company.funding-customers), cards/market.md (company.off-platform-leakage); lookup.py TEXT and URL; company_audit.py TEXT; verified.tsv (all seven quotes found)
+- experiments/payments-recall/memory-5.md (5 fully, 2 partly), sms-recall/memory-2.md (5 fully, 2 partly, 3 not checkable), company-recall/memory-46.md (5 fully, 1 partly, 3 not checkable); all hashed before reading
+- SKILL.md counts (system design 432, company 55), crafter limits, README, BRANCHES.md; skills reinstalled without deleting sources
+- agents/shared/findings.md → [R-190]; T-037 answered
+
+**Closed:** 2026-12-05

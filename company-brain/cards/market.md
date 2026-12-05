@@ -2,6 +2,7 @@
 
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, cited by PDF page: zero, lean (as in core.md); chasm: Geoffrey A. Moore, *Crossing the Chasm* (user's copy).
+- Added R-190, fetched 2026-12-05, cited as whole documents: gu-technology-2021: Grace Gu (Boston College), "Technology and Disintermediation in Online Marketplaces", preliminary draft (2021), hosted by the Wharton Mack Institute, https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2021/03/Gu-Grace_Technology-and-Disintermediation-in-Online-Marketplaces.pdf; wonderly-pricing (as in focus-and-money.md). Gu and Zhu's "Trust and Disintermediation" (Management Science, 2021) is described through Gu (2021): its HBS working paper and the Harvard repository copy refused plain downloads (403).
 - Cases, fetched 2026-12-03, cited as whole articles:
   - wiki-harvey: Wikipedia, "Harvey (software)", https://en.wikipedia.org/wiki/Harvey_(software).
   - cnbc-harvey: CNBC, "Legal AI startup Harvey valued at $11 billion in funding round" (25 March 2026), https://www.cnbc.com/2026/03/25/legal-ai-startup-harvey-raises-200-million-at-11-billion-valuation.html.
@@ -110,3 +111,28 @@ The warning in core.md applies to every case here: funding is a bet by investors
 - evidence:
   - "Can you explain your product in the time it takes to ride up in an elevator?" [chasm p. 130]
   - "Positioning is not about hype. It is about clear and precise direction." [chasm p. 132]
+
+### company.off-platform-leakage
+- dial: trust the introduction to keep paying ↔ design so the deal stays on the platform
+- ask: Once the product has introduced a buyer to a seller (a client to a freelancer, a homeowner to a contractor), what stops them from dealing directly next time, and does the business still earn when they do?
+- schools:
+  - Gu (2021), "Technology and Disintermediation in Online Marketplaces": disintermediation, buyers and sellers going around a platform to deal directly, stops the platform capturing value; the paper names Homejoy among online businesses that failed to sustain revenue.
+  - Gu (2021), a natural experiment: when China's firewall blocked Skype, disintermediation between US clients and mainland-China freelancers on a large US freelance marketplace fell, more for communication-heavy jobs and for personal rather than business clients; the implication drawn is to invest in the platform's own communication tools.
+  - Gu (2021) on measuring it: the platform scores each job's messages for words that signal moving off the platform, with weights learned from past transactions.
+  - Gu (2021) on repeat work: long and repeated jobs let the two sides try each other on the platform and then leave for the rest of the work.
+  - Gu and Zhu (Management Science, 2021) ran a randomized trial on how trust built by the platform affects disintermediation; described here only as Gu (2021) describes it.
+- 2025–2026 evidence: Wonderly earns a share only "after the homeowner pays you", and has the contractor "collect payment via Wonderly’s software" (wonderly-pricing, fetched 2026-12-05). [inferred] Routing the payment through its own system is how such a business sees each job it is owed a share of.
+- then vs now: [inferred] Messaging, calling and payments are now a few clicks for anyone, which by Gu's evidence makes leaving easier; a business that lives on a cut of introduced deals has to keep earning its place after the first job.
+- choose when:
+  - if the business earns a cut of deals it introduces -> plan for leakage from the first customer and measure it, for example by scoring the platform's messages for contact details and talk of paying elsewhere (gu-technology-2021).
+  - if the two sides need to talk a lot -> give them good communication inside the product; the deal tends to follow the conversation (gu-technology-2021).
+  - if the relationship repeats (cleaning, freelance work, home repairs) -> expect it to leave after the first jobs (gu-technology-2021); [inferred] keep earning by doing something on every later job (handling payment, scheduling, guarantees), not only the introduction.
+  - if the business takes its share from payments -> run the payment through your own system, as Wonderly's terms do (wonderly-pricing). [inferred: the reason]
+- niche:
+  - Detection by message keywords, with weights learned from past transactions (gu-technology-2021).
+  - The effect was larger for personal clients than for business clients (gu-technology-2021).
+- caution: Gu (2021) is a preliminary draft about one freelance marketplace, and the Skype block is a single natural experiment. The trust study is cited second-hand. The Wonderly page is the company's own marketing.
+- evidence:
+  - "disintermediation—sellers and buyers circumventing a platform to transact directly—prevents the platform from capturing value in this process" [gu-technology-2021]
+  - "The study provides implications for platforms to invest in their own communication technologies to fight against disintermediation." [gu-technology-2021]
+  - "You meet with great leads, close them, and collect payment via Wonderly’s software." [wonderly-pricing]

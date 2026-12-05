@@ -10,6 +10,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Company & product | pricing; pivot or persevere; first hires (3 cards) | built (R-041) | Personal MBA, Lean Startup, Hard Thing About Hard Things, Zero to One |
 | Company & product | free plan, free trial or paid from the start (1 card) | built (R-184) | The Lean Startup; Graham 2009; RevenueCat 2026 |
 | Company & product | who owns AI-generated output: human contribution, prompts alone (1 card, US) | built (R-188) | US Copyright Office 2025; Thaler v. Perlmutter (D.C. Cir. 2025) |
+| Company & product | funding customers' costs up front; deals going off the platform (2 cards, gaps found by the round trip, T-037) | built (R-190) | The Personal MBA; Gu (2021, Wharton Mack Institute draft); Wonderly pricing page (2026) |
 | Company & product | is it working: cohorts, vanity metrics, product-market fit survey, weekly growth rate (1 card) | built (R-118, R-168) | Lean Startup; Andreessen 2007; Vohra (Superhuman); RevenueCat 2026; Graham 2012 |
 | Company & product | founder foundations: ownership, possession, control; board size; 83(b) (1 card, US-specific) | built (R-119) | Zero to One; IRS Form 15620; 26 U.S.C. 83 |
 | Company & product | do things that don't scale: first users by hand, concierge, consulting for one user (1 card) | built (R-122) | Graham 2013; Lean Startup; TechCrunch 2026 |
@@ -101,6 +102,7 @@ The long-range aim (the user, 2026-12-03): one person building a company proof o
 | Status updates to users | covered by sre.incident-communication | covered (R-086 check) | no new card |
 | Concurrent edits and conflicts | covered by aip.etag-freshness, ddia.lost-updates and the local-first cards | covered (R-086 check) | no new card |
 | Card payments scope | PCI DSS SAQ by integration (1 card, in pay.md) | built (R-065) | Stripe PCI guide; PCI SSC blog 2025 (free) |
+| Platform payments and US calls | Stripe Connect platform liability (pay.md); US calls and texts under the TCPA, AI voices included (privacy.md) (2 cards, gaps found by the round trip, T-037) | built (R-190) | Stripe Docs; 47 CFR 64.1200 (eCFR); FCC 24-17 (free) |
 | Subscriptions | recurring-charge consent and cancelling: ROSCA, the vacated FTC rule and its 2026 restart, Germany's cancellation button (1 card, in pay.md) | built (R-171) | 15 U.S.C. 8403; 8th Cir. 2025; Federal Register 2026; BGB 312k (free; California ARL refused fetch) |
 | Tax on digital sales | VAT on software sold to consumers in the EU and UK: One Stop Shop non-Union scheme, UK registration, platforms, location evidence (1 card, in pay.md) | built (R-173) | European Commission OSS portal; HMRC guidance (free) |
 | Company: search channel | search traffic when AI summaries answer first (1 card, company brain) | built (R-066) | Pew 2025; Google blog and Search Central; The Personal MBA |

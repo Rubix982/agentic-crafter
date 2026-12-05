@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 214 · Four cards for the gaps the round trip exposed (R-190, T-037) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 214 · Four cards for the gaps the round trip exposed (R-190, T-037) · 2026-12-05
 
 1. **WHERE WE ARE.** The round trip on one company logged four points no
    card in any brain covers (E-059): Stripe Connect platform liability,
@@ -31,7 +37,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Designs for marketplaces, call-heavy
    products and capital-backed models keep missing the same four points.
 
-## Closed cards
+   **Result.** First branch: recall was fully supported on 15 of the 20
+   claims the sources could check (5 partly, none wrong), so the four cards
+   add sources and branches more than knowledge; what recall missed was
+   detail that changes designs (who covers a refunded destination charge,
+   the TCPA's fixed opt-out words, keyword detection of off-platform deals).
+   System design 432 cards, company 55.
 
 ### Card 213 · Control: a plain session told the judges' criteria, against the round trip (E-061, T-036) · 2026-12-05
 

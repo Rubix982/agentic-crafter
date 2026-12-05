@@ -333,8 +333,8 @@ kept from going stale?
 
 ### T-037 · Which missing cards did the round trip expose?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-036
 **Opened:** 2026-12-05
 **Question:** E-059's gaps log: Stripe Connect platform liability and fees; US telemarketing and recording-consent law (TCPA); businesses that fund their customers' costs; revenue leakage when customers close deals off the platform. Each is a candidate card.
-**Answer:** —
+**Answer:** R-190 (findings [R-190]): four cards written, every quote checked; recall fully supported on 15 of 20 checkable claims.

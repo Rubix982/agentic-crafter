@@ -94,6 +94,11 @@ WEB = {
     "gh-secure-use": ("gh-secure-use.txt", None),  # GitHub Docs, secure use of Actions (R-050)
     "stripe-webhooks": ("stripe-webhooks.txt", None),  # Stripe Docs (R-056)
     "stripe-idempotency": ("stripe-idempotency.txt", None),
+    "stripe-connect-accounts": ("stripe-connect-accounts.txt", None),        # Stripe Docs, Connected account types (legacy) (R-190)
+    "stripe-destination-charges": ("stripe-destination-charges.txt", None),  # Stripe Docs, Create destination charges (R-190)
+    "stripe-direct-charges": ("stripe-direct-charges.txt", None),            # Stripe Docs, Create direct charges (R-190)
+    "ecfr-64-1200": ("ecfr-64-1200.txt", None),                              # 47 CFR 64.1200, eCFR current to 2026-11-30 (R-190)
+    "fcc-24-17": ("fcc-24-17.txt", None),                                    # FCC Declaratory Ruling FCC 24-17, AI voices (R-190)
     "deps-hallucination": ("deps-hallucination.txt", None),  # Spracklen et al., package hallucinations (R-058)
     "deps-cox": ("deps-cox.txt", None),  # Russ Cox, Our Software Dependency Problem (2019)
     "deps-npm-ci": ("deps-npm-ci.txt", None),  # npm docs, npm ci

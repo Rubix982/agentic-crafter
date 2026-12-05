@@ -278,3 +278,4 @@
 - [E-059] Round trip through the three brains on one company: first release 16 → 4 modules, 9 capabilities dropped; deferral 27.5% (bar 30%), not shipped automatically; $0 — experiments/reverse-arch/results.md
 - [E-060] Round trip vs plain first-release cut, judged blind: round trip 8 of 8 (+1.06); shipped as crafter's round-trip workflow; first run failed on caps (RCA); $10.94 — experiments/reverse-arch/results.md
 - [E-061] Control: a plain session told the judges' criteria still lost to the round trip 8 of 8 (+1.00); crafter section updated; $1.54 — experiments/reverse-arch/results.md
+- [R-190] Four cards for the round trip's gaps (Stripe Connect liability, US calls and texts, funding customers' costs, off-platform leakage); recall 15 of 20 checkable claims fully supported — agents/shared/findings.md

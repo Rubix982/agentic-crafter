@@ -8,6 +8,7 @@ Sources (local only; quotes checked by `company_audit.py`, results in `verified.
 - Added R-170, fetched 2026-12-05, cited as whole documents: yc-faq: Y Combinator, "Frequently Asked Questions" (section "Incorporating"), https://www.ycombinator.com/faq; irs-corporations: IRS, "Corporations", https://www.irs.gov/businesses/small-businesses-self-employed/corporations; irs-llc: IRS, "Limited liability company (LLC)", https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc; irs-i5472-2024: IRS, Instructions for Form 5472 (Rev. December 2024), https://www.irs.gov/pub/irs-pdf/i5472.pdf (the IRS web page on foreign-owned disregarded entities returned 404); de-annual-report: Delaware Division of Corporations, "Annual Report and Tax Information", https://corp.delaware.gov/frtax/; de-franchise-methods: Delaware Division of Corporations, franchise tax calculation methods, https://corp.delaware.gov/frtaxcalc/.
 - Added R-179, fetched 2026-12-05, cited as a whole essay: pg-ramen-2009: Paul Graham, "Ramen Profitable" (July 2009), https://paulgraham.com/ramenprofitable.html.
 - Added R-162, fetched 2026-12-05: pg-fr-2013: Paul Graham, "How to Raise Money" (September 2013), https://paulgraham.com/fr.html, cited as a whole essay; wsgr-q1-2026: Wilson Sonsini, "The Entrepreneurs Report: Private Company Financing Trends, Q1 2026" (PDF), https://www.wsgr.com/a/web/53Cr6jTCinxG7PhbSHKt4H/entrepreneurs-report-q1-2026.pdf, cited as a whole document.
+- Added R-190, fetched 2026-12-05, cited as a whole page: wonderly-pricing: Wonderly, "Pricing" (the company's own page; a YC company), https://www.wonderly.com/pricing. pmba is cited for its Cash Flow Cycle, Purchasing Power and Leverage sections.
 - Cases, fetched 2026-12-04, cited as whole articles:
   - tc-ai-graveyard: TechCrunch, "The AI graveyard: a running list of projects and startups that didn't make it" (14 November 2026), https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/.
   - tc-base44: TechCrunch, "6-month-old, solo-owned vibe coder Base44 sells to Wix for $80M cash" (18 June 2025), https://techcrunch.com/2025/06/18/6-month-old-solo-owned-vibe-coder-base44-sells-to-wix-for-80m-cash.
@@ -249,3 +250,29 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "The minimum tax is $175.00, for corporations using the Authorized Shares method and a minimum tax of $400.00 for corporations using the Assumed Par Value Capital Method." [de-annual-report]
   - "A penalty of $25,000 will be assessed on any reporting corporation that fails to file Form 5472 when due and in the manner prescribed." [irs-i5472-2024]
 
+
+### company.funding-customers
+- dial: get paid before you spend ↔ pay your customers' costs up front and earn it back
+- ask: Does the business pay for something its customers would otherwise pay for (their ads, their stock, their equipment) before it earns anything back, and if so, how much cash does each new customer tie up, for how long, and what happens to the bank balance when growth speeds up?
+- schools:
+  - Kaufman, *The Personal MBA*, "Cash Flow Cycle" (PDF pp. 185–186): cash moves through a business like water through a bathtub; receivables are promises, not cash, and many businesses have closed with millions of dollars of "sales" on the books. Speed up collections, extend less credit, ideally get paid before delivering, and remember you are a business, not a bank, unless lending is the business.
+  - Kaufman, "Purchasing Power" (PDF p. 185): as soon as a business runs out of cash and available credit, it is finished; track both.
+  - Kaufman, "Leverage" (PDF pp. 190–191): borrowed money magnifies losses as much as gains; use it only knowing the consequences.
+  - Graham's default-alive test and his "fatal pinch" apply with extra force when cash goes out before it comes back (company.default-alive).
+- 2025–2026 evidence: Wonderly, a YC company, pays home-services businesses' Meta and Google ad spend, website, CRM, AI tools and setup, and takes 8% to 12% of the extra revenue it brings in "after the homeowner pays you"; it says it accepts 20 businesses a month and "carries the risk instead of you" (wonderly-pricing, fetched 2026-12-05).
+- then vs now: [inferred] Kaufman's advice is not to act as a bank; a company that funds its customers' costs chooses to be one, so its unit economics are a lender's: cash out per customer, time until it comes back, and the share that never does. AI makes the software around such a model cheap to build; it does not change the capital it needs.
+- choose when:
+  - if the model pays customers' costs up front -> before growing, measure for each cohort of customers the cash out, the months until it comes back and the share never recovered (pmba pp. 185–186). [inferred: the cohort measure]
+  - if money comes back slowly -> collect sooner, take payment through your own system where you can, and extend less credit (pmba p. 186).
+  - if the up-front spending is financed with borrowed money -> leverage multiplies a bad cohort's losses as much as a good one's gains (pmba p. 191).
+  - if the plan needs a raise to fund more customers -> run the default-alive test with the funded spend counted as an expense (company.default-alive). [inferred]
+  - if the industry allows it -> get paid before spending, which removes the problem (pmba p. 186).
+- niche:
+  - Kaufman's caution goes both ways: paying your own creditors later can help, "particularly for marketing expenses": borrowing $1 to make $10 is better still when the bill comes months later (pmba p. 186).
+  - Wonderly's figure, 8% to 12% of the extra revenue, after the customer is paid, is a share of collected revenue, not of booked sales (wonderly-pricing).
+- caution: Kaufman writes general business advice, not measured data. The Wonderly page is the company's own marketing; a YC place or a funding round shows that investors bet on the model, not that it works.
+- evidence:
+  - "Many businesses have closed with millions of dollars of “sales” on the books." [pmba p. 186]
+  - "Always remember that you’re a business, not a bank (unless your business involves Loans)" [pmba p. 186]
+  - "Leverage is a form of financial Amplification—it magnifies the potential for both gains and losses." [pmba p. 191]
+  - "We take between 8% - 12% of the extra revenue we bring in, after the homeowner pays you." [wonderly-pricing]

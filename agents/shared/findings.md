@@ -70,3 +70,14 @@ _Date: 2026-12-05_
 
 A plain session given the four judging criteria word for word still lost to the round-trip design in 8 of 8 blind judgments (+1.00, against +1.06 without the criteria in E-060), on the same two companies (experiments/reverse-arch/results.md). The judges again credited the round trip's first move of testing whether anyone pays, by hand, before building.
 Confidence: medium (two companies, one sample per arm, Claude judges).
+
+## [R-190] Finding: four gap cards, and what recall already knew about them
+
+_Date: 2026-12-05_
+
+The round trip's gaps log (E-059, T-037) became four cards with every quote checked: pay.connect-platform-liability (Stripe Docs), privacy.us-calls-and-texts (47 CFR 64.1200 via eCFR's API; FCC 24-17 on AI voices), company.funding-customers (The Personal MBA; Wonderly's pricing page) and company.off-platform-leakage (Gu 2021, a Wharton-hosted draft; Wonderly). Recall frozen before reading: 26 claims, 15 fully supported, 5 partly, 6 not checkable in the fetched sources, none contradicted.
+- Connect (C1–C7): 5 fully, 2 partly. Missed: with Standard accounts dispute liability depends on the charge type; a refunded destination charge leaves the platform covering the negative balance unless the transfer is reversed; wait for a challenged dispute's outcome before reversing.
+- TCPA (T1–T10): 5 fully, 2 partly (texts as calls; the deadline for honouring revocation), 3 not checkable (damages, the vacated one-to-one rule, state recording laws). Missed: the fixed opt-out words and the permitted confirmation text, the 31-day registry copy, the written do-not-call policy, the narrow exemptions with message limits.
+- Funding customers and leakage (F1–F4, L1–L5): 5 fully, 1 partly (the trust study's direction is not in the source), 3 not checkable (a lender's 2022 restructuring, the HBR article, the remedies recalled). The source supports a different remedy than recall offered: keep the conversation on the platform's own tools and score messages for off-platform talk.
+- Two copies of the Gu and Zhu trust paper refused plain downloads (403, hbs.edu and Harvard DASH); eCFR's web page served a bot check and its API was used instead, with the compression header the API itself asks for.
+Confidence: high for the quotes (audited); medium for the recall scoring (the card author marked it).

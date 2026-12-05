@@ -5,6 +5,7 @@ Sources, fetched 2026-12-04, saved in the skill's sources/ folder; cited by page
 - doc stripe-idempotency: Stripe API reference, "Idempotent requests", https://docs.stripe.com/api/idempotent_requests
 - doc webhooks-github-bp, webhooks-github-validate, webhooks-github-failed: GitHub Docs, "Best practices for using webhooks", "Validating webhook deliveries" and "Handling failed webhook deliveries", fetched 2026-12-04 (added R-120).
 - doc money-stripe-currencies: Stripe Docs, "Supported currencies" (Markdown); doc money-pg-numeric, money-pg-money: PostgreSQL documentation, "Numeric Types" and "Monetary Types" (current version); doc money-py-decimal: Python documentation, "decimal — Decimal fixed-point and floating-point arithmetic"; fetched 2026-12-04 (added R-125).
+- Added R-190, fetched 2026-12-05: doc stripe-connect-accounts, stripe-destination-charges, stripe-direct-charges: Stripe Docs, "Connected account types" (legacy account types), "Create destination charges" and "Create direct charges", https://docs.stripe.com/connect/accounts and /connect/destination-charges, /connect/direct-charges.
 - doc google-senders: Google Workspace Admin Help, "Email sender guidelines", https://support.google.com/a/answer/81126
 - doc pay-stripe-pci-guide: Stripe, "A guide to PCI compliance", https://stripe.com/guides/pci-compliance (added R-065)
 - doc pay-stripe-security-guide: Stripe Docs, "Integration security guide", https://docs.stripe.com/security/guide
@@ -164,3 +165,21 @@ General idempotency and retries are in the ddia.* and aip.* cards; secrets in we
 - source: European Commission, VAT One Stop Shop, "Declare and pay" [doc vat-oss-declare]
 - evidence: "The tax period is the calendar quarter for the non-Union and Union scheme and the calendar month for the import scheme."
 
+
+### pay.connect-platform-liability
+- phase: integrations
+- ask: If the product takes payments on behalf of other businesses (a marketplace, or a platform that pays out to sellers, contractors or creators), who covers refunds, disputes and negative balances, the platform or each connected business, and does the way charges are created decide that?
+- drives: The connected-account type or controller settings; the charge type (direct, destination, separate charges and transfers); how refunds treat the platform's fee and the money already transferred; when to claw back after a dispute; reserves for what the platform may lose.
+- branches:
+  - if connected accounts are Express or Custom -> the platform carries fraud and dispute liability; with Standard accounts it depends on the charge type: the connected account for direct charges, the platform for destination charges ("Connected account types").
+  - if charges are destination charges -> the platform's balance pays the Stripe fees, refunds and chargebacks ("Create destination charges").
+  - if a destination charge is refunded -> by default the connected account keeps the money already transferred and the platform covers the negative balance; reverse the transfer in the refund to pull it back ("Create destination charges", "Issue refunds").
+  - if a direct charge is refunded -> the platform's application fee is not refunded automatically, and unless the platform refunds it (in proportion for a partial refund) the connected account loses that amount too ("Create direct charges", "Issue refunds").
+  - if a destination charge is disputed -> Stripe debits the amount and the dispute fee from the platform; reverse the transfer at once if you accept the dispute, wait for the outcome if you challenge it, and do not reverse if you win ("Create destination charges", "Handle disputes").
+  - if the connected account's balance goes negative -> Stripe tries to debit its bank account only when negative-balance debits are enabled for that account ("Create destination charges", "Handle disputes").
+  - if you are building a new platform -> Stripe recommends choosing controller properties over the legacy account types ("Connected account types").
+  - in every case -> [inferred] record the platform's exposure per charge in its own ledger (fee earned, amount at risk until the dispute window closes) and hold reserves against it.
+- skip when: [inferred] The product never moves money for others: it charges only its own customers, or sends buyers to the seller's own payment page.
+- story: [inferred] From the direct-charges rule: a platform takes a 10% application fee, refunds a customer in full and forgets the fee; the business that made the sale loses the platform's 10% as well as the sale.
+- source: Stripe Docs, "Create destination charges" (also "Connected account types", doc stripe-connect-accounts, and "Create direct charges", doc stripe-direct-charges) [doc stripe-destination-charges]
+- evidence: "Your account balance is debited for the cost of the Stripe fees, refunds, and chargebacks."

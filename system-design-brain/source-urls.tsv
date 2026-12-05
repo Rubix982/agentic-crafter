@@ -205,3 +205,8 @@ pd-anthropic-terms	https://www.anthropic.com/legal/commercial-terms
 mail-canspam	https://www.law.cornell.edu/uscode/text/15/7704
 mail-cfr316	https://www.law.cornell.edu/cfr/text/16/316.3
 mail-pecr22	https://www.legislation.gov.uk/uksi/2003/2426/regulation/22
+stripe-connect-accounts	https://docs.stripe.com/connect/accounts
+stripe-destination-charges	https://docs.stripe.com/connect/destination-charges
+stripe-direct-charges	https://docs.stripe.com/connect/direct-charges
+ecfr-64-1200	https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200
+fcc-24-17	https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf
