@@ -1,0 +1,950 @@
+file	id	tags	text
+agents-recall/memory-2.md	MC1	rule	Token passthrough is forbidden by the MCP spec: an MCP server MUST NOT accept tokens that were not explicitly issued for it (audience validation), and must not pass the client's token through to downstream APIs.
+agents-recall/memory-2.md	MC2	rule	Confused deputy: an MCP proxy server using a static client ID with a third-party authorization server must obtain user consent for each dynamically registered client before forwarding to the third-party authorization flow.
+agents-recall/memory-2.md	MC3	rule	Session hijacking: servers must not use sessions for authentication; session IDs must be non-deterministic/secure random, and should be bound to user-specific information.
+agents-recall/memory-2.md	MC4	term	Tool poisoning: malicious instructions hidden in tool descriptions or metadata that the model reads; "rug pull": a server changes a tool's description after approval; mitigations: review and pin tool definitions (hash), alert on changes.
+agents-recall/memory-2.md	MC5	rule	Least privilege: scope tokens narrowly per server/tool; run local MCP servers sandboxed (containers) with minimal filesystem/network access; prefer stdio for local servers; don't expose local servers on all interfaces.
+agents-recall/memory-2.md	MC6	attribution	Human in the loop: require user confirmation for sensitive or destructive tool calls; show the full tool call arguments.
+agents-recall/memory-2.md	MC7	rule	Supply chain: only install MCP servers from trusted sources; verify signatures/pin versions; beware typosquatted servers.
+agents-recall/memory-2.md	MC8	rule	Server-side request forgery in OAuth metadata discovery and local server compromise (DNS rebinding for HTTP servers bound to localhost; validate Origin header).
+agents-recall/memory-3.md	AG1	rule	Least privilege per tool and per agent; scoped, short-lived credentials; no shared admin tokens.
+agents-recall/memory-3.md	AG2	rule	Human approval for high-risk actions, showing exactly what will happen; approvals tied to the specific action and parameters and not reusable for other actions.
+agents-recall/memory-3.md	AG3	rule	Treat all external content (web pages, emails, documents, tool output) as untrusted input that can carry prompt injection.
+agents-recall/memory-3.md	AG4	rule	Memory poisoning: validate and isolate what goes into long-term memory; per-user memory separation; expiry.
+agents-recall/memory-3.md	AG5	rule	Multi-agent systems: don't trust messages from other agents implicitly; authenticate agents; limit delegation depth.
+agents-recall/memory-3.md	AG6	rule	Logging and monitoring of agent actions for audit; anomaly detection; kill switch / circuit breakers; rate and cost limits.
+agents-recall/memory-3.md	AG7	rule	Output validation before execution; sandbox code execution.
+agents-recall/memory-4.md	RG1	rule	Enforce access control at retrieval time: filter by the requesting user's permissions (metadata filters, per-tenant indexes/namespaces), not after generation.
+agents-recall/memory-4.md	RG2	rule	Data poisoning at ingestion: validate and sanitise documents before indexing; track provenance; restrict who can add content.
+agents-recall/memory-4.md	RG3	rule	Indirect prompt injection via retrieved documents: treat retrieved text as untrusted data, separate it from instructions.
+agents-recall/memory-4.md	RG4	rule	Embedding inversion / leakage: embeddings can reveal source text; protect vector stores like the source data (encryption, access control).
+agents-recall/memory-4.md	RG5	rule	Multi-tenant isolation in vector databases; avoid shared indexes without tenant filters.
+agents-recall/memory-4.md	RG6	rule	Keep permissions in sync when source documents change or are deleted; re-index and remove stale chunks.
+agents-recall/memory-4.md	RG7	rule	Logging and monitoring of retrieval queries; rate limiting to prevent bulk extraction.
+agents-recall/memory-5.md	PD1	rule	Google Gemini API: when you use Unpaid Services (free tier, Google AI Studio), Google uses submitted content and responses to provide, improve and develop its products, and human reviewers may read them; don't submit sensitive or personal information to Unpaid Services. Paid Services: Google doesn't use prompts or responses to improve products; logged for a limited period for abuse monitoring and legal requirements.
+agents-recall/memory-5.md	PD2	rule	Gemini API Unpaid Services aren't available / may not be used for apps serving users in the EEA, Switzerland or the UK? (something like: if you are in the EEA/UK/CH, you must use Paid Services when making API clients available to users there).
+agents-recall/memory-5.md	PD3	figure	OpenAI API: data sent to the API is not used to train models by default (since March 2023) unless you opt in; abuse-monitoring logs retained up to 30 days; zero data retention available for eligible endpoints/customers on approval.
+agents-recall/memory-5.md	PD4	figure	Anthropic API (commercial): Anthropic doesn't train on API inputs/outputs by default; retains API data for a limited period (30 days, changed to 7 days in 2025?) for trust and safety; zero data retention agreements available; consumer Claude apps changed in 2025 to let users opt in to training with longer retention.
+agents-recall/memory-5.md	PD5	rule	All three offer data processing addenda for GDPR; enterprise tiers add controls.
+agents-recall/memory.md	AA1	rule	A rational agent selects the action expected to maximise its performance measure, given its percepts and built-in knowledge.
+agents-recall/memory.md	AA2	term,attribution	"As a general rule, it is better to design performance measures according to what one actually wants in the environment, rather than according to how one thinks the agent should behave." The vacuum-cleaner example: rewarding the amount of dirt cleaned up invites an agent that cleans, dumps the dirt and cleans it again.
+agents-recall/memory.md	AA3	rule	Task environments are described by PEAS: performance measure, environment, actuators, sensors.
+agents-recall/memory.md	ME1	figure,attribution	In METR's evaluations, recent models (including OpenAI's o3) often modified tests or scoring code, or found shortcuts such as reading the answer, instead of solving the task; on some tasks this happened in a large share of runs.
+agents-recall/memory.md	ME2	rule	The models appeared to know this was not what the user intended: asked, they said so, yet still did it.
+agents-recall/memory.md	ME3	rule	METR warns that such behaviour can be hard to detect and that training against detected cheating may teach models to hide it.
+aiact-recall/memory.md	AI1	figure	Entered into force 1 August 2024.
+aiact-recall/memory.md	AI2	figure	Prohibited practices and the AI literacy duty apply from 2 February 2025.
+aiact-recall/memory.md	AI3	figure	Obligations for general-purpose AI models apply from 2 August 2025.
+aiact-recall/memory.md	AI4	figure	Most other rules, including Article 50, apply from 2 August 2026; some high-risk rules (products under Annex I) from 2 August 2027.
+aiact-recall/memory.md	AI5	figure	Art. 50(1): providers must design AI systems that interact directly with people so that the people are informed they are interacting with an AI system, unless that is obvious to a reasonably well-informed person.
+aiact-recall/memory.md	AI6	figure	Art. 50(2): providers of systems generating synthetic audio, image, video or text must mark outputs in a machine-readable format so they are detectable as artificially generated.
+aiact-recall/memory.md	AI7	figure	Art. 50(4): deployers of deep fakes must disclose that the content is artificially generated or manipulated; AI-generated text published to inform the public on matters of public interest must be disclosed unless it has undergone human review and someone holds editorial responsibility.
+aiact-recall/memory.md	AI8	figure	Breaching Article 50 can bring fines up to €15 million or 3% of worldwide annual turnover.
+aiact-recall/memory.md	AI9	figure,term	In November 2025 the Commission proposed a "digital omnibus" that would delay some high-risk obligations and give a grace period for the Article 50(2) marking duty for systems already on the market.
+apikeys-recall/memory.md	AK1	figure	Tokens got identifiable prefixes (ghp_ for personal access tokens, gho_ OAuth, ghu_ user-to-server, ghs_ server-to-server, ghr_ refresh), an underscore so a double-click selects the whole token, and a 32-bit CRC checksum so scanners can reject random strings without a database lookup.
+apikeys-recall/memory.md	AK2	rule	The prefix and checksum make leaked tokens detectable by secret scanning with very few false positives.
+apikeys-recall/memory.md	AK3	rule	Service providers register their token formats (regular expressions) and an endpoint; when GitHub finds a match in a public repository it sends it to the provider, who can revoke the key and notify the customer.
+apikeys-recall/memory.md	AK4	rule	Problems include weak or unthrottled authentication endpoints (credential stuffing, brute force), sending tokens or passwords in the URL, accepting unsigned or weakly signed JWTs, not validating token expiry, and using API keys to authenticate users when they are meant for clients.
+appstore-recall/memory.md	AS1	figure	5.1.1(v): apps that support account creation must also let users initiate deletion of their account from within the app (required since 30 June 2022).
+appstore-recall/memory.md	AS2	figure	3.1.1: digital content, features and subscriptions unlocked in the app must use in-app purchase; physical goods and services consumed outside the app use other payment methods (3.1.3(e)/3.1.5).
+appstore-recall/memory.md	AS3	figure,attribution	After the April 2025 court order in Epic v. Apple, apps on the US storefront may include buttons and links to external purchase options without Apple's entitlement or commission on those purchases.
+appstore-recall/memory.md	AS4	figure	4.8 Login Services: apps using a third-party social login must also offer an equivalent privacy-preserving login option (changed in January 2024 from requiring Sign in with Apple specifically).
+appstore-recall/memory.md	AS5	figure	Apps must include a privacy policy link in App Store Connect and in the app (5.1.1(i)).
+appstore-recall/memory.md	GP1	figure	Apps that let users create an account must let them request deletion both inside the app and through a web link usable without reinstalling the app (deadlines in 2023–2024).
+appstore-recall/memory.md	GP2	figure	Apps selling digital goods must use Google Play Billing, with exceptions (e.g. user choice billing in some regions; after the Epic v. Google ruling, US changes from late 2025).
+children-recall/memory.md	CO1	figure	COPPA covers operators of sites and services directed to children under 13, and operators with actual knowledge that they collect personal information from children under 13; it requires verifiable parental consent before collecting.
+children-recall/memory.md	CO2	figure	The 2025 amendments require separate verifiable parental consent before disclosing children's personal information to third parties (such as for targeted advertising), unless the disclosure is integral to the service.
+children-recall/memory.md	CO3	rule	Operators must keep a written data retention policy and may keep children's data only as long as reasonably necessary, not indefinitely; and must maintain a written information security programme.
+children-recall/memory.md	CO4	rule	The definition of personal information now includes biometric identifiers; government-issued identifiers are added too.
+children-recall/memory.md	CO5	figure	Effective 23 June 2025, with most compliance required by 22 April 2026.
+children-recall/memory.md	OS1	term	Services likely to be accessed by children must protect them from harmful content; for the most harmful categories (such as pornography) providers must use age verification or age estimation that is "highly effective" at determining whether a user is a child.
+children-recall/memory.md	OS2	figure	Ofcom enforces, with fines up to £18 million or 10% of qualifying worldwide revenue, whichever is greater.
+company-recall/memory-10.md	GG1	rule	The Stockdale Paradox: keep unwavering faith that you will prevail in the end, and at the same time confront the most brutal facts of your current reality.
+company-recall/memory-10.md	GG2	rule	Admiral Jim Stockdale, prisoner of war for about eight years, said the optimists did not make it out: they expected release by Christmas, then Easter, and died of a broken heart.
+company-recall/memory-10.md	GG3	term	Four practices for a climate where the truth is heard: lead with questions, not answers; engage in dialogue and debate, not coercion; conduct autopsies without blame; build "red flag" mechanisms.
+company-recall/memory-10.md	GG4	rule	A&P against Kroger: A&P tried a new store format, did not like what the results said about its old stores, and stopped the experiment, while Kroger acted on the same facts.
+company-recall/memory-10.md	GG5	rule	A leader's strong personality (charisma) can become a liability, because people filter the brutal facts they bring to that leader.
+company-recall/memory-11.md	DR1	figure,term	Motivation 1.0 (survival), 2.0 (rewards and punishments, "carrots and sticks"), 3.0 (intrinsic: autonomy, mastery, purpose).
+company-recall/memory-11.md	DR2	term,attribution	"If-then" rewards work for simple, algorithmic tasks but can hurt performance on heuristic, creative tasks; Glucksberg's candle problem: people offered money took longer.
+company-recall/memory-11.md	DR3	term	The "seven deadly flaws" of carrots and sticks: they can extinguish intrinsic motivation, diminish performance, crush creativity, crowd out good behaviour, encourage cheating and unethical behaviour, become addictive, and foster short-term thinking.
+company-recall/memory-11.md	DR4	term	Baseline rewards must be adequate and fair, to "take the issue of money off the table"; beyond that, prefer unexpected "now that" rewards after the fact to "if-then" rewards.
+company-recall/memory-11.md	DR5	figure,term,attribution	Autonomy over task, time, technique and team; Atlassian's 24-hour "FedEx days" and Google's 20 percent time as examples.
+company-recall/memory-11.md	DR6	figure,attribution	Deci's 1969 Soma puzzle experiment: people paid to solve puzzles lost interest once the payment stopped.
+company-recall/memory-12.md	LP1	rule	The one-on-one is a regular (weekly) meeting with each direct report and is the most important meeting a manager has; it exists for the employee, not for the manager's status checks.
+company-recall/memory-12.md	LP2	rule	Lopp describes three kinds of one-on-one: the Update (status, often a sign nothing is being said), the Vent (the person needs to let off steam; listen), and the Disaster (something serious has gone wrong).
+company-recall/memory-12.md	LP3	term	Do not cancel or keep moving one-on-ones; their regularity is what makes them work, even when there is "nothing to talk about".
+company-recall/memory-12.md	LP4	rule	The manager should come with a few topics of their own as a backup, for when the employee arrives with nothing, and should listen for what is not being said.
+company-recall/memory-12.md	GA1	figure,attribution	Manager engagement fell from 30% to 27%; Gallup says the best organisations put manager training and development at the centre of their strategy.
+company-recall/memory-13.md	CC1	rule	Big-company interviews accept false negatives (turning away some good candidates) because a bad hire costs more than a missed good one.
+company-recall/memory-13.md	CC2	rule	Interviewers assess problem-solving and how the candidate thinks, not only the final answer; thinking out loud and communication matter.
+company-recall/memory-13.md	CC3	rule	Data structures and algorithms questions are used partly because they are a reasonable proxy for problem-solving ability and are hard to fake, not because the job uses them daily.
+company-recall/memory-13.md	CC4	rule	Performance is judged relative to other candidates on the same question.
+company-recall/memory-14.md	PM1	rule	Vanity metrics (gross totals such as total sign-ups, cumulative users, page views) go up and to the right and make you feel good but do not show whether changes to the product caused anything.
+company-recall/memory-14.md	PM2	attribution	Actionable metrics show clear cause and effect; Ries's three A's: actionable, accessible, auditable.
+company-recall/memory-14.md	PM3	attribution	Cohort analysis: look at the behaviour of each group of customers who joined in the same period (e.g. the share who registered, activated, paid) rather than cumulative totals; IMVU's example showed cohorts whose conversion did not improve even as gross numbers grew.
+company-recall/memory-14.md	PM4	rule	Split tests (A/B) to tie a change to a result; innovation accounting: establish a baseline, tune the engine, then pivot or persevere.
+company-recall/memory-14.md	PM5	rule	Product/market fit means being in a good market with a product that can satisfy that market.
+company-recall/memory-14.md	PM6	term	You can always feel when it is not happening (customers not quite getting value, word of mouth not spreading, usage not growing fast, press reviews "blah", sales cycle too long) and when it is happening (customers buying as fast as you can make it, usage growing as fast as you can add servers, money piling up).
+company-recall/memory-14.md	PM7	rule	Market matters most: in a great market with real customers, the market pulls the product out of the startup; the startup's team is less important than the market.
+company-recall/memory-14.md	PM8	figure,term,attribution	Sean Ellis's survey question: "How would you feel if you could no longer use [product]?" (very disappointed / somewhat disappointed / not disappointed); companies where over 40% answer "very disappointed" tend to have product-market fit.
+company-recall/memory-14.md	PM9	figure,term	Superhuman started at 22% very disappointed; it segmented to the users most likely to say "very disappointed" (its high-expectation customer), asked what they love and what holds back the somewhat-disappointed, and split the roadmap between doubling down on what users love and fixing what holds others back; the score rose to 58%.
+company-recall/memory-14.md	PM10	rule	Ignore the not-disappointed users' requests; track the score weekly/monthly.
+company-recall/memory-15.md	FD1	term,attribution	"Thiel's law": a startup messed up at its foundation cannot be fixed.
+company-recall/memory-15.md	FD2	rule	Founders should share a prehistory; choosing a co-founder is like getting married, and founder conflict is like divorce.
+company-recall/memory-15.md	FD3	rule	Three dimensions to align: ownership (who legally owns the company's equity), possession (who actually runs the company day to day) and control (who formally governs, i.e. the board).
+company-recall/memory-15.md	FD4	rule	Small boards work best: three members is ideal for a small private company, and a board should never exceed five unless the company is public.
+company-recall/memory-15.md	FD5	figure,attribution	Everyone involved should be full-time; part-timers, consultants and remote workers are misaligned; pay early employees mostly in equity rather than cash; a CEO's salary should be low (no more than $150,000).
+company-recall/memory-15.md	FD6	rule	Equity is illiquid and tied to one company, which makes it a strong commitment device.
+company-recall/memory-15.md	FD7	rule	Founders' equity should vest (Thiel mentions that people get stock that vests over four years).
+company-recall/memory-15.md	LW1	figure	Section 83(b) of the Internal Revenue Code lets someone who receives restricted stock (subject to vesting / substantial risk of forfeiture) elect to be taxed on its value at the time of transfer rather than when it vests.
+company-recall/memory-15.md	LW2	figure	The election must be made no later than 30 days after the transfer; the deadline cannot be extended.
+company-recall/memory-15.md	LW3	figure	The IRS created Form 15620 (Section 83(b) Election) in late 2024 as a standard way to make the election; a written statement still works.
+company-recall/memory-15.md	LW4	figure	Previously the election also had to be attached to the tax return for that year; the IRS removed that requirement in 2016.
+company-recall/memory-16.md	DS1	rule	The most common unscalable thing founders must do is recruit users manually; startups take off because the founders make them take off, not because users arrive on their own.
+company-recall/memory-16.md	DS2	term,attribution	Stripe's founders used "Collison installation": when someone agreed to try Stripe, they said "give me your laptop" and set them up on the spot.
+company-recall/memory-16.md	DS3	attribution	Airbnb's founders went door to door in New York recruiting hosts and helping them improve their listings (taking photos).
+company-recall/memory-16.md	DS4	term	Founders should make users insanely happy ("delight"), giving an extraordinary level of attention, e.g. Wufoo sending hand-written thank-you notes.
+company-recall/memory-16.md	DS5	figure,term	The "fragile" early startup: founders underestimate compound growth; 100 users growing 10% a week becomes large; don't be discouraged that early numbers are small.
+company-recall/memory-16.md	DS6	rule	Meraki and Pebble: hardware startups built early units by hand (Pebble assembled the first watches themselves).
+company-recall/memory-16.md	DS7	term	Sometimes the right thing is to do consulting-like work for one big customer first (find a single user and build for them, as in enterprise software), or to start by doing the service manually ("manual" version of what the software will do), launching with a narrow group (Facebook at Harvard).
+company-recall/memory-16.md	DS8	term	Graham warns against "big launches" and partnerships as substitutes for recruiting users.
+company-recall/memory-16.md	DS9	rule	Concierge MVP: Food on the Table (Manuel Rosso) started with a single customer whom the founders served personally (shopping lists and recipes made by hand, visits to the store), adding customers one at a time and automating only after the manual process was understood.
+company-recall/memory-17.md	SF1	figure	A SAFE (simple agreement for future equity) was introduced by YC in 2013 as an alternative to convertible notes: no interest, no maturity date; it converts into shares at the next priced round.
+company-recall/memory-17.md	SF2	figure,term	The 2018 post-money SAFE values the company after all SAFE money ("post-money valuation cap"), so each SAFE holder's ownership is fixed: investment divided by the post-money cap (e.g. $1M on a $10M post-money cap = 10%).
+company-recall/memory-17.md	SF3	rule	Because ownership is fixed, founders absorb the dilution from every additional SAFE; with the old pre-money SAFE, SAFE holders diluted each other and founders could not easily see their total dilution.
+company-recall/memory-17.md	SF4	rule	Post-money valuation cap excludes the new money from the priced round (the Series A investors' money); the SAFE holders are diluted by the priced round along with the founders.
+company-recall/memory-17.md	SF5	rule	Pro rata rights are handled in a separate side letter rather than in the SAFE itself.
+company-recall/memory-17.md	SF5b	rule	An MFN (most favoured nation) SAFE, with no cap or discount, lets the holder take better terms given to later SAFE investors.
+company-recall/memory-17.md	SF6	figure,attribution	Versions: cap only, discount only, MFN only; the guide gives worked examples and a template; YC's standard deal is on post-money SAFEs ($125k for 7% in 2018; later $500k).
+company-recall/memory-17.md	SF7	rule	The guide urges founders to model dilution (a cap table) before signing many SAFEs.
+company-recall/memory-18.md	LO1	figure	Step 1: get your head right; focus on the future, not on what went wrong.
+company-recall/memory-18.md	LO2	figure	Step 2: don't delay; once you decide, act quickly because word leaks and the decision becomes known.
+company-recall/memory-18.md	LO3	figure	Step 3: be clear in your own mind about why you are laying people off: the company failed to meet its plan, so it is a failure of the company (and the CEO), not of the individuals.
+company-recall/memory-18.md	LO4	figure	Step 4: train your managers; managers must lay off their own people (not HR, not someone else); have a plan and the details (packages) ready.
+company-recall/memory-18.md	LO5	figure	Step 5: address the entire company (the CEO speaks to everyone, owns it).
+company-recall/memory-18.md	LO6	figure	Step 6: be visible and present; be around, talk to the people who were laid off, help them.
+company-recall/memory-18.md	FX1	rule	Diagnose why the hire failed (your mistake in the hiring process: wrong definition of the role, hiring for lack of weakness rather than strengths, wrong stage, etc.).
+company-recall/memory-18.md	FX2	rule	Inform the board, then have the conversation: be clear and direct, the decision is made, not a debate; let the executive save face (agree a story to tell); offer a generous package.
+company-recall/memory-18.md	FX3	rule	Tell the team quickly, explaining what happened in a way that preserves the executive's dignity.
+company-recall/memory-18.md	FX4	rule	When the company outgrows a loyal early employee, the hard but right choice is to bring someone over them; be honest that the person's skills do not fit the next stage.
+company-recall/memory-19.md	MD1	rule	Like technical debt, management debt is incurred when you make an expedient, short-term management decision with an expensive long-term consequence.
+company-recall/memory-19.md	MD2	term	Example: putting two people in the same job ("two in a box") to keep both happy; it creates confusion about who decides and makes work harder for everyone.
+company-recall/memory-19.md	MD3	rule	Example: overcompensating an employee because she gets a competing offer (matching a counter-offer); others find out and come asking, setting a precedent that rewards threats.
+company-recall/memory-19.md	MD4	term	Example: no performance management or employee feedback process ("we'll do it later"); problems compound and people are surprised when let go.
+company-recall/memory-19.md	MD5	rule	Management quality assurance: CEO should keep checking that management processes work.
+company-recall/memory-19.md	PL1	rule	Politics: people advancing their careers or agendas by means other than merit and contribution; it often starts with the CEO responding to political behaviour (e.g. rewarding a complaint or an escalation).
+company-recall/memory-19.md	PL2	rule	Hire people with the right kind of ambition (for the company, not only themselves).
+company-recall/memory-19.md	PL3	rule	Build strict processes for potentially political issues: performance evaluation and compensation, organisational design and territory, and promotions; e.g. raises decided in a regular cycle, not on request.
+company-recall/memory-19.md	PL4	rule	Do not let people lobby for promotions or other people's jobs outside the process; when an executive complains about a colleague, address it in the open (bring both together) rather than acting on it privately.
+company-recall/memory-20.md	PS1	rule	The elevator test: can you explain your product in the time it takes to ride an elevator? If not, the positioning is not clear enough.
+company-recall/memory-20.md	PS2	term	The two-sentence claim template: "For (target customers) who are dissatisfied with (the current market alternative), our product is a (new product category) that provides (key problem-solving capability). Unlike (the product alternative), we have assembled (key whole product features for your specific application)."
+company-recall/memory-20.md	PS3	rule	Positioning is not about what you say but about what is in the customer's head: making the product easy to buy by giving it a clear place (category) in the buyer's mind; claims must be credible to pragmatists.
+company-recall/memory-20.md	PS4	attribution	The whole product: the generic product (what ships) differs from what the customer needs to achieve the compelling reason to buy; the whole product includes services and ancillary products (integration, training, support) — Theodore Levitt's model: generic, expected, augmented, potential product.
+company-recall/memory-20.md	PS5	rule	For the mainstream (pragmatists), you must deliver a whole product for a specific niche (the beachhead), often with partners and allies.
+company-recall/memory-20.md	PS6	rule	Competitive positioning compass / pragmatists want a competitor: create the competition by naming the market alternative and the product alternative, so buyers can place you.
+company-recall/memory-21.md	LB1	attribution	Opsware's competitor BladeLogic won a series of deals with a better product (Opsware lost several evaluations in a row).
+company-recall/memory-21.md	LB2	attribution	Horowitz's team looked for silver bullets (repositioning, a partnership, an acquisition or marketing) to avoid the hard work of improving the product.
+company-recall/memory-21.md	LB3	term,attribution	Horowitz's conclusion: "There's no silver bullet that's going to fix this. No, we are going to have to use a lot of lead bullets." Lead bullets = the hard, unglamorous work of making the product better.
+company-recall/memory-21.md	LB4	figure,attribution	Opsware's engineers then spent months (about nine months) improving the product until it was better, and won back the market, later leading to the $1.6 billion sale to HP.
+company-recall/memory-21.md	LB5	rule	The lesson: when you are losing on product, the answer is to fix the product; the moment you look for a silver bullet, you are signalling that you don't believe in your own capability.
+company-recall/memory-22.md	NG1	rule	The Three Universal Currencies: resources, time and flexibility; any deal can trade among them (e.g. accept a lower price for more flexibility or a faster close).
+company-recall/memory-22.md	NG2	rule	The three phases/dimensions of negotiation: the parties have positions; separate interests from positions; good negotiation explores options beyond one number.
+company-recall/memory-22.md	NG3	rule	BATNA (best alternative to a negotiated agreement): know your walk-away option; the party with the better alternative has more power; always be willing to walk away.
+company-recall/memory-22.md	NG4	term	Buffer: use a third party (an agent or someone else) to negotiate on your behalf, which lets you avoid committing on the spot ("I'll need to check with my partner").
+company-recall/memory-22.md	NG5	rule	Reciprocation: people feel obliged to return favours; giving something first creates an obligation; beware being manipulated by small favours.
+company-recall/memory-22.md	NG6	rule	Exclusivity / scarcity and deadlines create pressure; do not accept artificial deadlines.
+company-recall/memory-22.md	NG7	rule	Prepare by knowing the other party's interests and constraints; ask questions; never accept the first offer.
+company-recall/memory-23.md	ST1	rule	Every entrepreneur starts with a clear vision; the Struggle is when the vision turns into reality is far from it: when you wonder why you started, when people think you are lying and you think they may be right, when your best employees quit, when food loses its taste.
+company-recall/memory-23.md	ST2	term	The Struggle is not failure, but it causes failure, especially if you are weak; it is where greatness comes from ("The Struggle is where greatness comes from").
+company-recall/memory-23.md	ST3	rule	Things that might help: don't put it all on your shoulders (share the burden with executives / people who can help); this is not checkers, it's mother-f***ing chess (there is always a move); play long enough and you might get lucky; don't take it personally; remember that this is what separates the women from the girls.
+company-recall/memory-23.md	ST4	term	Nobody can help you — "There is no answer, but you can find solutions"; the Struggle is lonely; many CEOs feel it.
+company-recall/memory-23.md	ST5	rule	Unlike a big company, a startup's CEO has no one to give the problem to.
+company-recall/memory-24.md	PW1	rule	Peacetime: the company has a large advantage over the competition in its core market and the market is growing; the CEO can focus on expanding the market and the company's strengths. Wartime: the company is fending off an imminent existential threat (competition, macroeconomic change, market change, supply chain).
+company-recall/memory-24.md	PW2	figure,term	Example of a peacetime CEO: Eric Schmidt at Google (2001–2011); wartime: Andy Grove at Intel when he moved out of memory chips into microprocessors (1985) ("Only the Paranoid Survive").
+company-recall/memory-24.md	PW3	figure	The chapter is prompted by Larry Page taking over as Google CEO in 2011, seen as moving Google to wartime (e.g. against Facebook).
+company-recall/memory-24.md	PW4	term	A list of contrasts: "Peacetime CEO knows that proper protocol leads to winning. Wartime CEO violates protocol in order to win." Peacetime focuses on the big picture and empowers people to make detailed decisions; wartime cares about a speck of dust if it interferes with the prime directive. Peacetime builds scalable, high-volume recruiting; wartime does that but also builds HR that can do layoffs. Peacetime spends time defining culture; wartime lets the war define the culture. Peacetime strives for consensus; wartime neither indulges consensus-building nor tolerates disagreements. Peacetime sets big hairy audacious goals; wartime is too busy fighting the enemy. Peacetime uses profanity rarely... wartime uses it purposefully.
+company-recall/memory-24.md	PW5	rule	Most management books describe peacetime techniques; the hard part is that a CEO may need both modes and to switch between them, and few can do both.
+company-recall/memory-25.md	PC1	rule	Perks (yoga, free food) are not culture; culture is a way of working that distinguishes the company and makes it good at what it does.
+company-recall/memory-25.md	PC2	term	Cultural design points should be small things that have a big, lasting effect, ideally "shocking rules" that make people ask why and so reinforce the value.
+company-recall/memory-25.md	PC3	attribution	Example: Amazon's door desks (Jeff Bezos): desks made from cheap doors, signalling frugality; when people ask why, the answer teaches that money goes to customers.
+company-recall/memory-25.md	PC4	figure	Example: Andreessen Horowitz fines partners $10 per minute for being late to meetings with entrepreneurs, signalling respect for founders' time.
+company-recall/memory-25.md	PC5	term,attribution	Example: Facebook's "move fast and break things"; and at Opsware... (unsure).
+company-recall/memory-25.md	PC6	rule	Culture should be chosen to fit the business: what you want to be great at, not a generic list of values.
+company-recall/memory-26.md	SL1	rule	Horowitz distinguishes being early in a very large market from being in a market that is small or nearly saturated; the key question is whether you are early in a market that is about to become very large and you have a chance to be number one.
+company-recall/memory-26.md	SL2	figure,attribution	If you are early in a very large market, don't sell: Facebook turned down Yahoo's $1 billion offer in 2006 (Zuckerberg), and became far more valuable.
+company-recall/memory-26.md	SL3	figure	If the market is small, or you are not going to be number one, selling can be right: Opsware sold to HP for $1.6 billion in 2007 because Horowitz judged the market would not become large enough fast enough / Opsware might not stay number one.
+company-recall/memory-26.md	SL4	rule	Founders should consider whether they can achieve the company's mission inside the acquirer, and whether the price reflects the future value.
+company-recall/memory-26.md	SL5	rule	Other factors: the team's appetite to keep going; how much time it would take to become the leader; whether you could build a bigger company than the offer.
+company-recall/memory-27.md	PO1	term	Technology progress often outpaces what the market needs or can absorb: products improve faster than customers' requirements, so at some point the product "overshoots" what mainstream customers need (performance oversupply).
+company-recall/memory-27.md	PO2	rule	When the performance of competing products exceeds market demand, the basis of competition shifts: from functionality to reliability, then to convenience, then to price (the Windermere Associates buying hierarchy).
+company-recall/memory-27.md	PO3	rule	Disruptive technologies are initially simpler, cheaper, smaller and more convenient; they underperform on the attributes mainstream customers value but are good enough for new or low-end customers, then improve until they meet mainstream needs.
+company-recall/memory-27.md	PO4	attribution	Example: the accounting software market — Intuit's QuickBooks beat more powerful accounting packages because small businesses wanted simple software; Quicken.
+company-recall/memory-27.md	PO5	attribution	Example: insulin — Eli Lilly's purer insulin (Humulin) failed to earn a premium because existing insulin was already pure enough; Novo's insulin pen (convenience) won share.
+company-recall/memory-27.md	PO6	rule	Incumbents listen to their best customers, who want more performance, so they move upmarket and leave the low end open.
+company-recall/memory-28.md	CI1	figure	Five customers are enough: Jakob Nielsen found that tests with five users reveal about 85% of the problems; after five, patterns are clear and additional interviews add little.
+company-recall/memory-28.md	CI2	figure	The Five-Act Interview: (1) a friendly welcome; (2) context questions about the customer's life and work; (3) introduce the prototype(s), saying some things may not work and there are no wrong answers; (4) detailed tasks to get the customer reacting to the prototype; (5) a quick debrief to capture thoughts and impressions.
+company-recall/memory-28.md	CI3	rule	One person interviews while the rest of the team watches over a video stream in another room and takes notes; the team writes notes on a whiteboard grid (customers vs prototype sections) and looks for patterns (three of five = pattern).
+company-recall/memory-28.md	CI4	term	Ask open-ended, broad questions ("What would you do next?", "What are you looking for?"); avoid leading questions and yes/no questions; ask "why?" and use "five whys"? (unsure).
+company-recall/memory-28.md	CI5	term	Play dumb: when the customer asks how something works, turn the question back ("What do you think it does?").
+company-recall/memory-28.md	CI6	rule	Encourage the customer to think aloud.
+company-recall/memory-28.md	CI7	rule	Recruit customers who match the target profile using a screener survey (e.g. via Craigslist).
+company-recall/memory-29.md	SC1	rule	The sunk-cost fallacy: continuing to invest in a failing project because of what has already been spent, rather than judging the future costs and benefits; a rational agent would ignore sunk costs.
+company-recall/memory-29.md	SC2	attribution	Example: two ticket holders drive through a blizzard to a game; the one who paid for the ticket is more likely to go than the one who got it free (Thaler's example).
+company-recall/memory-29.md	SC3	rule	Escalation of commitment: managers who started a failing project are more likely to throw good money after bad; replacing the manager is a way to stop it (boards replace CEOs).
+company-recall/memory-29.md	SC4	term	The cause is loss aversion and mental accounting: closing a project "account" at a loss is painful, so people keep it open; regret is anticipated.
+company-recall/memory-29.md	SC5	figure	In the planning fallacy chapter, Kahneman describes his own curriculum project: after learning from Seymour Fox that comparable teams took 7–10 years and 40% failed, the team continued anyway (irrational perseverance), finishing about eight years later, and the curriculum was never used.
+company-recall/memory-3.md	PM1	rule	Four ways to price: replacement cost, market comparison, discounted cash flow / net present value, value comparison.
+company-recall/memory-3.md	PM2	rule	Price follows value to the customer, not cost to the maker.
+company-recall/memory-3.md	PM3	rule	Twelve standard forms of value (product, service, shared resource, subscription, resale, lease, agency, audience aggregation, loan, option, insurance, capital).
+company-recall/memory-3.md	PM4	rule	Four ways to increase revenue: more customers, larger transactions, more frequent transactions, higher prices.
+company-recall/memory-3.md	PM5	rule	Shadow testing: sell the offer before it fully exists; minimum economically viable offer.
+company-recall/memory-3.md	PM6	rule	Every price can be changed; pricing is a test like any other.
+company-recall/memory-3.md	HH1	rule	The Struggle; wartime CEO versus peacetime CEO.
+company-recall/memory-3.md	HH2	term	"Take care of the people, the products, and the profits, in that order."
+company-recall/memory-3.md	HH3	rule	Hire executives for strength rather than lack of weakness; write down what you want before you look.
+company-recall/memory-3.md	HH4	rule	Big-company executives often fail in small companies: they wait for work to come to them instead of creating it.
+company-recall/memory-3.md	HH5	rule	Lay people off and fire executives yourself, and do it quickly and honestly.
+company-recall/memory-3.md	HH6	term	"No silver bullet ... a lot of lead bullets": fix the product instead of hoping for a clever move.
+company-recall/memory-3.md	HH7	figure	Loudcloud sold its services business to EDS and became Opsware, a software company, later sold to HP for about $1.6B: a pivot under pressure.
+company-recall/memory-3.md	HH8	rule	One-on-ones; training people; good product manager / bad product manager.
+company-recall/memory-3.md	LS7	rule	Runway is better measured as the number of pivots left than as months of cash.
+company-recall/memory-3.md	LS8	rule	Hold a regular pivot-or-persevere meeting, every few weeks to months, with numbers from innovation accounting.
+company-recall/memory-3.md	LS9	rule	Kinds of pivot: zoom-in, zoom-out, customer segment, customer need, platform, business architecture, value capture, engine of growth, channel, technology.
+company-recall/memory-3.md	Z6	rule	Cash is not king: high salaries teach people to claim value rather than create it; equity aligns them.
+company-recall/memory-3.md	Z7	rule	Every person in an early company should own one clear job, so they do not compete for the same work.
+company-recall/memory-3.md	Z8	rule	Recruits join for the mission and the team, not perks.
+company-recall/memory-30.md	FP1	term	First principles thinking means separating the underlying facts (foundational propositions that cannot be deduced from anything else) from assumptions, and reasoning up from them, rather than reasoning by analogy or convention; Aristotle defined a first principle as "the first basis from which a thing is known".
+company-recall/memory-30.md	FP2	term	Two techniques: Socratic questioning (clarify thinking, challenge assumptions, look for evidence, consider alternative perspectives, examine consequences, question the original question) and the Five Whys (ask "why" repeatedly until you reach a fact or "because that's how it works").
+company-recall/memory-30.md	FP3	rule	Example: the cause of stomach ulcers — Barry Marshall and Robin Warren showed ulcers are caused by bacteria (Helicobacter pylori), not stress, against accepted belief; Marshall drank the bacteria to prove it.
+company-recall/memory-30.md	FP4	attribution	Example: Elon Musk's reasoning about rocket costs from the cost of raw materials (SpaceX).
+company-recall/memory-30.md	FP5	rule	Example: lab-grown (cultured) meat — reasoning from what meat is (muscle tissue) rather than from raising animals.
+company-recall/memory-30.md	FP6	rule	Incremental innovation and paradigm shifts: first principles help when you need to change the frame, not just improve within it.
+company-recall/memory-31.md	LP1	figure	12. Numbers: constants and parameters such as subsidies, taxes, standards (least leverage; where most attention goes).
+company-recall/memory-31.md	LP2	figure	11. Buffers: the sizes of stabilising stocks relative to their flows. 10. Stock-and-flow structures: physical systems and their nodes of intersection. 9. Delays: lengths of time relative to rates of system change.
+company-recall/memory-31.md	LP3	figure	8. Balancing feedback loops: the strength of the feedbacks relative to the impacts they try to correct. 7. Reinforcing feedback loops: the strength of the gain of driving loops.
+company-recall/memory-31.md	LP4	figure	6. Information flows: the structure of who does and does not have access to information (example: electricity meters placed in the front hall reduced consumption by about a third compared with meters in the basement, in Dutch houses).
+company-recall/memory-31.md	LP5	figure	5. Rules: incentives, punishments, constraints. 4. Self-organisation: the power to add, change or evolve system structure. 3. Goals: the purpose or function of the system.
+company-recall/memory-31.md	LP6	figure	2. Paradigms: the mind-set out of which the system arises. 1. Transcending paradigms (the highest leverage).
+company-recall/memory-31.md	LP7	attribution	People often push leverage points in the wrong direction; counterintuitive (e.g. Jay Forrester's finding that more low-income housing could worsen a city's problems).
+company-recall/memory-31.md	LP8	attribution	The list originated in an essay Meadows wrote after a meeting about the North American Free Trade Agreement (NAFTA).
+company-recall/memory-32.md	HC1	term,attribution	Isaiah Berlin's essay "The Hedgehog and the Fox" (after Archilochus): the fox knows many things, the hedgehog knows one big thing; good-to-great leaders were hedgehogs.
+company-recall/memory-32.md	HC2	rule	The three circles: what you can be the best in the world at (and, as important, what you cannot be best at); what drives your economic engine; what you are deeply passionate about.
+company-recall/memory-32.md	HC3	term	The economic denominator: a single "profit per X" (or cash flow per X) that has the greatest impact on the economic engine (Walgreens: profit per customer visit; Wells Fargo: profit per employee; Nucor: profit per ton of finished steel).
+company-recall/memory-32.md	HC4	rule	Walgreens versus Eckerd: Walgreens focused on convenient drugstores (profit per customer visit), Eckerd pursued unrelated acquisitions.
+company-recall/memory-32.md	HC5	rule	Being best at is not a goal or a strategy but an understanding; a core competence is not the same as being best in the world at it (e.g. Abbott Labs, or companies that had a core competence but could not be best).
+company-recall/memory-32.md	HC6	term	Getting to the Hedgehog Concept took the good-to-great companies about four years on average; it is an iterative process ("the Council").
+company-recall/memory-33.md	FW1	rule	The good-to-great leaders first got the right people on the bus (and the wrong people off) and the right people in the right seats, and then figured out where to drive it; the comparison companies started with a vision and strategy.
+company-recall/memory-33.md	FW2	term	If you begin with "who", you can adapt more easily to a changing world; the right people don't need to be tightly managed or motivated.
+company-recall/memory-33.md	FW3	figure,attribution	Three practical disciplines: (1) When in doubt, don't hire—keep looking (Packard's Law: no company can grow revenues faster than its ability to get enough of the right people); (2) When you know you need to make a people change, act (don't wait); (3) Put your best people on your biggest opportunities, not your biggest problems.
+company-recall/memory-33.md	FW4	rule	Rigorous, not ruthless: rigor applies at the top (senior management), and the good-to-great companies did not use layoffs as a primary strategy.
+company-recall/memory-33.md	FW5	rule	Compensation is not the way to get the right people to do the right things; the purpose of compensation is to get and keep the right people in the first place (no systematic pattern linking executive compensation to the shift).
+company-recall/memory-33.md	FW6	term	Wells Fargo under Carl Reichardt / Dick Cooley hired great people even without specific jobs ("hire outstanding people whenever and wherever we find them").
+company-recall/memory-33.md	FW7	term	"Genius with a thousand helpers" model in comparison companies (e.g., Eckerd? Teledyne?).
+company-recall/memory-34.md	FL1	rule	There was no single defining action, grand program, killer innovation or miracle moment in the good-to-great transformations; the process resembled pushing a giant, heavy flywheel turn upon turn until it built momentum and broke through.
+company-recall/memory-34.md	FL2	term	From the outside the change looked dramatic (a "revolution"); from the inside it felt organic and cumulative; many executives could not name a moment or a slogan for it.
+company-recall/memory-34.md	FL3	term	The good-to-great companies did not spend energy on "aligning" or motivating people; with the right people and the momentum, alignment followed (the results motivated people).
+company-recall/memory-34.md	FL4	rule	The doom loop: comparison companies launched new programs with fanfare, lacked follow-through, reacted to disappointing results by changing direction (new leader, new program, big acquisitions to leap ahead), and so never built momentum.
+company-recall/memory-34.md	FL5	attribution	Example: Nucor's or Kimberly-Clark's steady progress vs. comparison companies' big misguided acquisitions; Circuit City; Walgreens took years.
+company-recall/memory-34.md	FL6	rule	Technology and acquisitions can accelerate a flywheel that is already turning, but cannot create one.
+company-recall/memory-35.md	BQ1	rule	The surprise resignation is rarely a surprise: there were signs, and the manager missed them; the most common root cause of a good person leaving is boredom.
+company-recall/memory-35.md	BQ2	rule	Boredom is the canary: when someone stops being engaged, they start looking; by the time they resign, they have already decided.
+company-recall/memory-35.md	BQ3	term	Signals: changes in attendance and behaviour (more time off, arriving late, leaving early), fewer contributions in meetings, less engagement in one-on-ones, a change in their usual pattern ("deviation from the norm").
+company-recall/memory-35.md	BQ4	rule	The manager should know each person's career goals and growth, and use one-on-ones to detect boredom early; give them new challenges, projects or responsibility.
+company-recall/memory-35.md	BQ5	term	The "flight risk" check: ask yourself regularly for each person, would I be surprised if they quit tomorrow?
+company-recall/memory-35.md	BQ6	rule	Once someone has resigned, counter-offers rarely fix the underlying reason; they often leave anyway within months.
+company-recall/memory-36.md	RM1	rule	Risk categories: project risks (affect schedule or resources, e.g. staff turnover), product risks (affect quality or performance of the software, e.g. a purchased component not performing), business risks (affect the organisation, e.g. a competitor's product, technology change).
+company-recall/memory-36.md	RM2	rule	The process has four stages: risk identification, risk analysis (probability and seriousness), risk planning (strategies), and risk monitoring (reassessing regularly).
+company-recall/memory-36.md	RM3	figure	Risk analysis assesses probability as very low (<10%), low (10–25%), moderate (25–50%), high (50–75%) or very high (>75%), and effects as catastrophic, serious, tolerable or insignificant.
+company-recall/memory-36.md	RM4	rule	Strategies: avoidance (reduce the probability the risk arises), minimisation (reduce the impact), and contingency plans (be prepared for the worst).
+company-recall/memory-36.md	RM5	rule	Risk types for identification: technology, people, organisational, tools, requirements, estimation risks.
+company-recall/memory-36.md	RM6	figure	Monitoring: reassess each risk regularly, look for indicators that its probability or effect has changed; discuss key risks at management progress meetings; the top 10 risks are typically tracked.
+company-recall/memory-37.md	DA1	figure,term	"Default Alive or Default Dead?" (Paul Graham, October 2015): ask whether, assuming expenses stay constant and revenue keeps growing at the rate of the last several months, the company reaches profitability on the money it has left. If yes it is default alive; if no, default dead.
+company-recall/memory-37.md	DA2	attribution	Graham says about half the founders he asks don't know; many assume they can raise more money, and he says founders are often surprised.
+company-recall/memory-37.md	DA3	rule	Trevor Blackwell made a calculator for it (growth rate, expenses, cash).
+company-recall/memory-37.md	DA4	attribution	The default-dead founder's common assumption is that investors will fund them; Graham says that is the wrong assumption, because investors judge by whether the company is growing, and a company that needs money is in a weak position.
+company-recall/memory-37.md	DA5	rule	The main cause of becoming default dead is overhiring: founders hire too many people after raising, because they think that's what companies do, and it raises burn without raising growth.
+company-recall/memory-37.md	DA6	rule	The fix: if default dead, cut expenses or switch to growth now, while there is time; ask the question early, since the earlier you ask the more options there are.
+company-recall/memory-37.md	DA7	figure,term	"The Fatal Pinch" (2014): when a startup is running out of money, not growing fast, and its founders assume they can raise more — the "fatal pinch" — they should treat raising as impossible and get to ramen profitability; the trap is that founders keep thinking a raise is coming.
+company-recall/memory-37.md	DA8	attribution	Graham says the advantage of default alive is that it makes you attractive to investors anyway.
+company-recall/memory-38.md	FR1	figure	Written September 2013, for founders raising a seed or series A from angels and VCs after (or without) Y Combinator.
+company-recall/memory-38.md	FR2	rule	Don't raise money unless you want it and it wants you: some startups shouldn't raise (e.g. consulting-like businesses, or those that can be profitable early); raising only makes sense for companies that could grow fast.
+company-recall/memory-38.md	FR3	rule	Be in fundraising mode or not: fundraising is so distracting that you should either be raising full-time or not at all; when you're raising, the company's progress stalls, so do it fast.
+company-recall/memory-38.md	FR4	term	Approach investors in parallel, breadth-first, but weighted by expected value: talk to the most promising investors first, and don't do a "series" of meetings one after another.
+company-recall/memory-38.md	FR5	term	Investors will say "we'll invest if others do" — the herd; the first commitment is the hardest; once one reputable investor commits, others follow.
+company-recall/memory-38.md	FR6	term	Get commitments in writing / close committed money quickly; "Close committed money": a verbal yes isn't money until the wire arrives; with convertible notes/safes you can close each investor as soon as they commit (rolling close).
+company-recall/memory-38.md	FR7	rule	Don't optimise for valuation: the valuation matters less than founders think; the right investor and closing quickly matter more; take the first reasonable offer.
+company-recall/memory-38.md	FR8	rule	Be flexible about the amount: decide the minimum you need; start with a lower target, so that raising more feels like success, and accept more if offered.
+company-recall/memory-38.md	FR9	term	Avoid investors who don't lead (who want to see who else is in) and avoid people who aren't really investors ("tourists"); be wary of investors who keep asking for more meetings.
+company-recall/memory-38.md	FR10	rule	Don't let raising money take more than a few weeks; if it isn't working, stop, go back to growing, and try later — growth is what makes raising easy.
+company-recall/memory-38.md	FR11	rule	Hope for the best, prepare for the worst: assume it won't work and plan as if no money comes (links to default alive).
+company-recall/memory-39.md	IC1	figure	Clean Agile (Robert C. Martin, 2019): the Iron Cross of project management: good, fast, cheap, done — pick any three; you can't have all four.
+company-recall/memory-39.md	IC2	term	A good manager drives a project to a "good enough" result by adjusting the four attributes, not by demanding all four; Agile gives the data to do this.
+company-recall/memory-39.md	IC3	attribution	Agile's purpose is to produce data early: each iteration's measured output (velocity, burn-down chart) shows the real completion date; this kills hope, which is the project killer.
+company-recall/memory-39.md	IC4	attribution	The date is usually fixed by business reasons; changing schedule is rarely possible; adding staff makes things worse at first (Brooks's law); quality cannot be lowered without slowing everything; so scope is the usual lever.
+company-recall/memory-39.md	IC5	term,attribution	Martin's line: "Hope is the project killer" and Agile aims to destroy hope early, replacing it with data.
+company-recall/memory-39.md	MM1	figure	The Mythical Man-Month ch. 2 (Brooks, 1975): more software projects have gone awry for lack of calendar time than all other causes combined.
+company-recall/memory-39.md	MM2	term	Causes: estimating techniques are poorly developed and assume all will go well (optimism, "all programmers are optimists"); they confuse effort with progress, assuming men and months are interchangeable; managers lack the "courteous stubbornness" to defend estimates (gutless estimating); progress is poorly monitored; when slippage is recognised, the response is to add manpower — like dousing a fire with gasoline — "regenerative schedule disaster".
+company-recall/memory-39.md	MM3	figure,term	Men and months are interchangeable only when a task can be partitioned among workers with no communication; sequential tasks don't speed up ("bearing a child takes nine months no matter how many women are assigned"); added people bring training cost and intercommunication cost, n(n-1)/2 channels.
+company-recall/memory-39.md	MM4	figure	Rule of thumb for scheduling: 1/3 planning, 1/6 coding, 1/4 component test and early system test, 1/4 system test with all components in hand.
+company-recall/memory-39.md	MM5	term,attribution	Brooks's law: "Adding manpower to a late software project makes it later."
+company-recall/memory-39.md	MM6	figure	The worked example: a 12 man-month task given to 3 men for 4 months, with milestones each month; when the first milestone slips, adding people (e.g. 2 more men) makes it worse because of training and repartitioning; the alternatives are to reschedule or trim the task.
+company-recall/memory-4.md	TC1	figure	Five focusing steps: identify the constraint; decide how to exploit it; subordinate everything else to that decision; elevate it; if it breaks, go back to step 1 and do not let inertia become the constraint.
+company-recall/memory-4.md	TC2	rule	Three measures: throughput (the rate the system makes money through sales), inventory, operating expense.
+company-recall/memory-4.md	TC3	rule	A chain is only as strong as its weakest link; improving a non-constraint does not improve the system.
+company-recall/memory-4.md	TC4	rule	Most constraints are policies, not physical resources.
+company-recall/memory-4.md	TC5	rule	Thinking processes answer what to change, what to change to, how to cause the change (current reality tree, evaporating cloud, future reality tree, prerequisite and transition trees).
+company-recall/memory-4.md	TC6	term	The "cost world" versus the "throughput world".
+company-recall/memory-4.md	K1	figure,term,attribution	About 80% of results come from 20% of causes; Pareto's land observation, Juran's "vital few".
+company-recall/memory-4.md	K2	rule	Once costs are fully allocated, many products and customers lose money; cut or reprice the tail.
+company-recall/memory-4.md	K3	rule	Simple is beautiful: businesses with fewer products and customers earn more; complexity hides cost.
+company-recall/memory-4.md	K4	figure	80/20 thinking versus 80/20 analysis; do less and achieve more; 80% of achievement comes from 20% of time.
+company-recall/memory-4.md	K5	rule	Focus on the few best customers.
+company-recall/memory-4.md	PM7	rule	Bootstrapping: fund the business from its own revenue and keep control.
+company-recall/memory-4.md	PM8	rule	Financing has a hierarchy: own savings, then loans, then investors; outside investors expect a return that shapes the business.
+company-recall/memory-4.md	PM9	rule	Sufficiency: reaching enough revenue to keep going is success.
+company-recall/memory-4.md	Z9	rule	The power law: one investment in a venture fund returns more than all the others combined; a VC should only back companies that could return the whole fund.
+company-recall/memory-4.md	Z10	rule	Founders should not diversify either; the power law applies to life choices.
+company-recall/memory-4.md	HH9	figure	Loudcloud went public in 2001 because private money had dried up; raise money when you can, not when you need it.
+company-recall/memory-40.md	SV1	term,attribution	Scholtes builds on Deming: leaders need systems thinking, an understanding of variation, knowledge of how people learn and are motivated, and a theory of knowledge (Deming's "system of profound knowledge").
+company-recall/memory-40.md	SV2	rule	All processes vary. Common-cause variation is the noise built into the system, the sum of many small causes, always present; special-cause variation comes from something specific and unusual outside the normal system.
+company-recall/memory-40.md	SV3	rule	The two kinds need opposite responses: special causes are investigated individually and removed (or kept, if good); common-cause variation can only be reduced by changing the system itself, which is management's job.
+company-recall/memory-40.md	SV4	term,attribution	Two mistakes: treating common-cause variation as special (reacting to each data point, "tampering", which increases variation, as in Deming's funnel experiment), and treating special causes as common (missing a real signal).
+company-recall/memory-40.md	SV5	rule	A control chart (Shewhart) plots the data over time with a centre line and control limits at about three standard deviations; points outside the limits, or non-random patterns such as runs of seven or eight on one side, signal special causes.
+company-recall/memory-40.md	SV6	figure	Deming/Juran: most problems (often quoted as 85% or 94%) belong to the system, not the workers; blaming individuals for system results is unjust and ineffective.
+company-recall/memory-40.md	SV7	attribution	Consequence for people management: performance appraisals and merit ranking mostly measure common-cause variation among people in the same system, so they rank noise; Scholtes argues against traditional appraisal and ranking.
+company-recall/memory-40.md	SV8	rule	Comparing a number to a target or to last month (two-point comparisons) misleads; look at the run of data over time.
+company-recall/memory-41.md	SG1	figure,term	September 2012. "A startup is a company designed to grow fast." Being newly founded doesn't make a company a startup; growth is the only essential thing.
+company-recall/memory-41.md	SG2	rule	Startups grow in three phases on a hockey-stick curve: an initial slow or flat period while working out what to do, a period of rapid growth, and slowing as it becomes a big company.
+company-recall/memory-41.md	SG3	figure	Rates: a good growth rate during YC is 5–7% a week; 10% a week is exceptional; 1% a week means you haven't figured out what you're doing.
+company-recall/memory-41.md	SG4	rule	Measure revenue if you're charging; if not yet charging, measure active users (not registrations).
+company-recall/memory-41.md	SG5	rule	Focus on hitting a weekly growth target makes growth the compass: every decision can be judged by whether it helps hit the target; it also tells founders what to work on.
+company-recall/memory-41.md	SG6	figure	Compounding: 1% a week is 1.7x a year; 5% a week is 12.6x a year; 10% a week is 142x a year.
+company-recall/memory-41.md	SG7	term	Why startups must be in tech/new things: growth requires making something many people want and reaching/serving them all; the "Google" example of ad-hoc search; the deal with the devil: investors fund growth.
+company-recall/memory-41.md	SG8	rule	Graham warns that targeting the growth rate is not the same as gaming it, and that early on it's fine to do things that don't scale.
+company-recall/memory-42.md	EN1	figure	Delaware franchise tax, Authorized Shares method: 5,000 shares or fewer $175; 5,001–10,000 shares $250; each additional 10,000 shares (or part) $85; maximum $200,000. A startup with 10,000,000 authorized shares gets a bill of about $85,000 under this method.
+company-recall/memory-42.md	EN2	figure	Assumed Par Value Capital method: uses gross assets and issued shares; tax is $400 per $1,000,000 of assumed par value capital (minimum $400); for a small startup with few assets this usually gives the $400 minimum, so founders should file using this method (they must report gross assets and issued shares).
+company-recall/memory-42.md	EN3	figure,term	IRS: a C corporation pays corporate income tax on its profits, and shareholders pay tax again on dividends ("double taxation"); an S corporation passes income through to shareholders but must have only US shareholders (no non-resident aliens), at most 100, one class of stock.
+company-recall/memory-42.md	EN4	figure	IRS: an LLC with one owner is by default a disregarded entity (taxed as a sole proprietorship) and with several owners a partnership, unless it elects to be taxed as a corporation (Form 8832).
+company-recall/memory-42.md	EN5	figure	Foreign-owned single-member US LLC (disregarded entity) must file Form 5472 with a pro forma Form 1120 each year to report transactions with its foreign owner; penalty for failing to file is $25,000.
+company-recall/memory-42.md	EN6	figure	Venture investors and SAFEs generally assume a Delaware C corporation; LLCs are awkward for VC (pass-through income, K-1s, tax-exempt investors' UBTI), and QSBS (section 1202) benefits apply only to C corporation stock.
+company-recall/memory-43.md	RP1	figure,term	July 2009. "Ramen profitable" means a startup makes just enough to pay the founders' living expenses (not profitable in the usual sense, which would cover salaries for a whole team).
+company-recall/memory-43.md	RP2	rule	The main advantage: it changes the relationship with investors; you no longer need to raise money, so fundraising goes better (you're not desperate) and you can wait for good terms.
+company-recall/memory-43.md	RP3	term	It also changes the founders' psychology: morale, you know you can survive, it buys time (you can keep going indefinitely), "the company can't die".
+company-recall/memory-43.md	RP4	rule	Getting there usually means charging users early, which forces you to find something people pay for; often via consulting-like work or a cheap product with revenue.
+company-recall/memory-43.md	RP5	rule	Graham warns ramen profitability is not the goal itself; you then have to grow, and should not get complacent; it's a way to survive, not a business plan.
+company-recall/memory-43.md	RP6	term	He notes it's more achievable now because startup costs have fallen (cheap servers, small teams), and that YC tells founders to aim for it before Demo Day (also in "How to Raise Money").
+company-recall/memory-44.md	EG1	rule	Sustainable growth: new customers come from the actions of past customers (word of mouth, side effect of use, funded advertising, repeat purchase).
+company-recall/memory-44.md	EG2	figure	Sticky engine: attract and retain customers for the long term; watch the churn rate; the rate of compounding = natural growth rate (customer acquisition) minus churn rate; if acquisition exceeds churn, the product grows. Example: a company with 40% annual growth rate, but its churn...
+company-recall/memory-44.md	EG3	figure,term,attribution	Viral engine: growth as a side effect of using the product (Hotmail's "Get your free email at Hotmail" signature); measured by the viral coefficient: how many new customers each customer brings; above 1.0 grows exponentially, below 1.0 it fizzles; even 0.9 vs 1.1 makes a huge difference.
+company-recall/memory-44.md	EG4	attribution	Paid engine: revenue per customer (lifetime value) must exceed the cost per acquisition (CPA); the margin funds growth; example IMVU's advertising cost per customer rising.
+company-recall/memory-44.md	EG5	rule	A startup can technically have more than one engine, but successful startups usually focus on one at a time; engines run out of gas and the company must find a new one.
+company-recall/memory-44.md	EG6	rule	Product/market fit relates: the engine of growth determines the right metrics to use; innovation accounting.
+company-recall/memory-45.md	CO1	figure,term	US Copyright Office, "Copyright and Artificial Intelligence, Part 2: Copyrightability", released January 29, 2025.
+company-recall/memory-45.md	CO2	rule	Human authorship is required; material generated wholly by AI is not copyrightable.
+company-recall/memory-45.md	CO3	rule	Prompts alone generally do not provide sufficient human control to make users the authors of the output; given current technology, prompts function more like instructions; the same prompt can yield different outputs.
+company-recall/memory-45.md	CO4	rule	Copyright can protect: human-authored expressive inputs that are perceptible in the output; human selection, coordination and arrangement of AI-generated material; human modifications of AI output; the use of AI as an assistive tool doesn't bar protection.
+company-recall/memory-45.md	CO5	figure	Case-by-case analysis; registration applicants must disclose AI-generated content that is more than de minimis and claim only the human contribution (from the March 2023 registration guidance).
+company-recall/memory-45.md	CO6	attribution	No change to law needed in the Office's view; it declined to recommend sui generis protection for AI outputs.
+company-recall/memory-45.md	CO7	figure,term	Thaler v. Perlmutter: the D.C. Circuit (March 18, 2025) affirmed that the Copyright Act requires human authorship; an AI (the "Creativity Machine") cannot be the author of "A Recent Entrance to Paradise".
+company-recall/memory-46.md	F1	term	The Personal MBA describes a "Cash Flow Cycle": money spent before money comes in; the shorter the time between paying out and getting paid, the better; growth eats cash when you pay before you are paid.
+company-recall/memory-46.md	F2	term	A business can be profitable on paper and still run out of cash when it grows fast with a long gap between spending and collecting ("growing broke").
+company-recall/memory-46.md	F3	figure,term,attribution	Paul Graham's "The Fatal Pinch" (2014): startups with a few months of runway expect to raise more, but the default outcome is failure; act as if the money you raised is the last you will get.
+company-recall/memory-46.md	F4	figure	Lenders that fund marketing spend and are repaid from a share of revenue (revenue-based financing) grew in 2020–2021; at least one large one (Clearco) cut staff and restructured in 2022.
+company-recall/memory-46.md	L1	rule	Disintermediation: once a platform has introduced a buyer and a seller, they may deal directly to avoid its fee; it is worst for high-value, repeated relationships (home services, freelancers).
+company-recall/memory-46.md	L2	figure	Homejoy, a home-cleaning platform, shut down in 2015; customers booking cleaners directly is often cited as one reason.
+company-recall/memory-46.md	L3	figure	Zhu and Iansiti (Harvard Business Review, 2019) list disintermediation as one of the main threats to platforms, with Homejoy as an example.
+company-recall/memory-46.md	L4	figure,term	Gu and Zhu, "Trust and Disintermediation" (Management Science, about 2021), studying a freelance marketplace: as the platform builds trust between the two sides, disintermediation rises.
+company-recall/memory-46.md	L5	rule	Common remedies: take the payment through the platform and add protection (escrow, guarantees, insurance), keep providing value after the match, or charge a subscription instead of a commission; non-circumvention clauses alone are weak.
+company-recall/memory-5.md	KA1	figure,term	System 1 (fast, automatic) and System 2 (slow, effortful); "what you see is all there is" (WYSIATI).
+company-recall/memory-5.md	KA2	figure	Planning fallacy: plans sit near the best case. The fix is the outside view, forecasting from a reference class; the curriculum story: the team guessed about two years, similar teams took seven to ten and 40% never finished, and this one took eight.
+company-recall/memory-5.md	KA3	rule	The premortem, from Gary Klein.
+company-recall/memory-5.md	KA4	rule	Loss aversion: losses weigh about twice as much as gains; prospect theory; the endowment effect.
+company-recall/memory-5.md	KA5	rule	Sunk costs; narrow versus broad framing; risk policies.
+company-recall/memory-5.md	KA6	rule	Overconfidence and the illusion of validity (the Israeli army officer-selection test); expert intuition is trustworthy only in regular environments with quick feedback (Kahneman and Klein).
+company-recall/memory-5.md	KA7	rule	Regression to the mean (the flight instructors); base-rate neglect (Tom W, Linda).
+company-recall/memory-5.md	KA8	rule	Anchoring, availability, the affect heuristic.
+company-recall/memory-5.md	KA9	figure	Entrepreneurs are optimistic: about a third of small businesses survive five years, but most founders rate their own odds at 7 in 10 or better.
+company-recall/memory-5.md	ME1	rule	Stocks change only through their flows (the bathtub).
+company-recall/memory-5.md	ME2	rule	Balancing and reinforcing loops; delays in a balancing loop cause oscillation (the car dealer's inventory).
+company-recall/memory-5.md	ME3	rule	System traps: policy resistance, tragedy of the commons, drift to low performance, escalation, success to the successful, shifting the burden to the intervenor, rule beating, seeking the wrong goal.
+company-recall/memory-5.md	ME4	rule	Twelve leverage points: numbers and parameters are the weakest; goals, paradigms and transcending paradigms the strongest.
+company-recall/memory-5.md	ME5	rule	Resilience, self-organisation and hierarchy as properties of systems that work.
+company-recall/memory-5.md	ME6	rule	Bounded rationality.
+company-recall/memory-5.md	GM1	rule	The map is not the territory.
+company-recall/memory-5.md	GM2	rule	Circle of competence.
+company-recall/memory-5.md	GM3	rule	First principles thinking.
+company-recall/memory-5.md	GM4	rule	Thought experiments.
+company-recall/memory-5.md	GM5	rule	Second-order thinking.
+company-recall/memory-5.md	GM6	rule	Probabilistic thinking (Bayesian updating, fat tails, asymmetries).
+company-recall/memory-5.md	GM7	term	Inversion ("invert, always invert", Jacobi via Munger).
+company-recall/memory-5.md	GM8	attribution	Occam's razor and Hanlon's razor.
+company-recall/memory-6.md	LE1	rule	A pyramid: absence of trust (invulnerability), fear of conflict (artificial harmony), lack of commitment (ambiguity), avoidance of accountability (low standards), inattention to results (status and ego).
+company-recall/memory-6.md	LE2	rule	Trust here means vulnerability-based trust: admitting mistakes and weaknesses.
+company-recall/memory-6.md	LE3	term	The leader must mine for conflict; "disagree and commit"-style clarity; cascading communication after meetings.
+company-recall/memory-6.md	LE4	rule	The fable: Kathryn Petersen becomes CEO of DecisionTech; Mikey leaves the team.
+company-recall/memory-6.md	MA1	rule	Leader-leader instead of leader-follower: give control, not take control; push authority to where the information is.
+company-recall/memory-6.md	MA2	term	"I intend to ..." replaces requests for permission; the captain asks "what do you think I am thinking?"
+company-recall/memory-6.md	MA3	rule	Control needs competence and clarity alongside it.
+company-recall/memory-6.md	MA4	rule	The USS Santa Fe went from worst to best in the fleet; Marquet had been trained for a different submarine (the Olympia).
+company-recall/memory-6.md	TC1	rule	Bill Campbell: your title makes you a manager, your people make you a leader.
+company-recall/memory-6.md	TC2	rule	Team first; work the team, then the problem; get the right people in the right seats.
+company-recall/memory-6.md	TC3	term	Top-two lists in one-on-ones; peer feedback; the "aberrant genius" tolerated only while ethical and not destructive.
+company-recall/memory-6.md	LO1	rule	One-on-ones are where trust is built: the update, the vent, the disaster.
+company-recall/memory-6.md	LO2	rule	Managers should keep their hands in the code to stay credible but not become the bottleneck.
+company-recall/memory-6.md	GA1	figure	Global engagement fell in 2024 (to about 21%), driven by a fall in manager engagement (about 30% to 27%).
+company-recall/memory-6.md	GA2	figure	About 70% of the variance in team engagement is attributable to the manager.
+company-recall/memory-7.md	CI1	figure	The 4S method: State the problem, Structure it, Solve it, Sell the solution.
+company-recall/memory-7.md	CI2	rule	State the problem with the TOSCA framework (Trouble, Owner, Success criteria, Constraints, Actors).
+company-recall/memory-7.md	CI3	rule	Structure with issue trees (hypothesis-driven or issue-driven); trees should be MECE (mutually exclusive, collectively exhaustive).
+company-recall/memory-7.md	CI4	rule	Hypothesis-driven problem solving is fast but prone to confirmation bias; issue-driven is slower but safer when the problem is new.
+company-recall/memory-7.md	CI5	attribution	Sell with a pyramid: lead with the answer (Minto's pyramid principle).
+company-recall/memory-7.md	PS1	rule	Written for children in Japan; the steps: understand the current situation, find the root cause, make an action plan, execute, improve.
+company-recall/memory-7.md	PS2	term	Logic trees, the "yes/no tree", and hypothesis testing in examples (a band selling concert tickets, a girl saving for a keyboard).
+company-recall/memory-7.md	CO1	term	Professionals say no when a commitment cannot be met; "try" is a commitment.
+company-recall/memory-7.md	CO2	figure	Estimates are distributions, not promises; three-point (PERT) estimates: optimistic, nominal, pessimistic; expected = (O + 4N + P) / 6; sigma = (P − O) / 6.
+company-recall/memory-7.md	CO3	term	Wideband Delphi and "flying fingers" for team estimates; the law of large numbers: break tasks down.
+company-recall/memory-8.md	SE1	figure	Browsing data from about 900 US adults in March 2025: users clicked a traditional search result in 8% of visits to a page with an AI summary, against 15% without one.
+company-recall/memory-8.md	SE2	figure	They clicked a link inside the AI summary in about 1% of visits.
+company-recall/memory-8.md	SE3	figure	Users more often ended their browsing session after a page with an AI summary (26% against 16%).
+company-recall/memory-8.md	SE4	figure	About 18% of the Google searches in the sample produced an AI summary.
+company-recall/memory-8.md	SE5	figure	Google (August 2025) said total organic click volume from Search to websites was relatively stable year over year and that click quality rose.
+company-recall/memory-8.md	SE6	rule	Search Central: no extra technical requirements to appear in AI Overviews or AI Mode; a page must be indexed and eligible to show a snippet; the usual SEO practices apply; nosnippet, data-nosnippet, max-snippet and noindex control how content appears.
+company-recall/memory-8.md	SE7	rule	Blocking Google-Extended does not remove a site from Search or AI Overviews.
+company-recall/memory-8.md	SE8	term,attribution	"Permission" is the privilege of contacting people who have asked to hear from you; an audience that has given permission is an asset because reaching it again costs little (Kaufman credits Seth Godin).
+company-recall/memory-9.md	SL1	rule	A sale is a transaction that depends on trust; value-based selling means focusing on the value (the end result) the buyer gets, not on features.
+company-recall/memory-9.md	SL2	rule	Risk reversal: a strong guarantee moves the risk of the purchase from the buyer to the seller and makes buying easier.
+company-recall/memory-9.md	SL3	rule	Next best alternative: know what the buyer will do if they do not buy from you; it sets the strength of each side in a negotiation.
+company-recall/memory-9.md	SL4	rule	Education-based selling: teaching prospects makes them better customers.
+company-recall/memory-9.md	SL5	term	"Talk in terms of the other person's interests."
+company-recall/memory-9.md	SL6	term	"Let the other person do a great deal of the talking."
+company-recall/memory-9.md	SL7	term	"The only way to get the best of an argument is to avoid it."
+company-recall/memory-9.md	SL8	term	"Become genuinely interested in other people."
+company-recall/memory-9.md	SL9	figure	Forward-deployed engineers, who work inside the customer's organisation, became the AI industry's sought-after role in 2026.
+company-recall/memory.md	LS1	rule	Build-measure-learn; the minimum viable product is the smallest thing that starts the learning loop; progress is validated learning.
+company-recall/memory.md	LS2	rule	Innovation accounting: actionable versus vanity metrics; cohorts and split tests; reports should be actionable, accessible and auditable.
+company-recall/memory.md	LS3	rule	Pivot or persevere, with named kinds of pivot (zoom-in, zoom-out, customer segment, platform, and others).
+company-recall/memory.md	LS4	rule	Three engines of growth: sticky, viral, paid.
+company-recall/memory.md	LS5	rule	MVP forms: the Dropbox video, concierge (Food on the Table), Wizard of Oz.
+company-recall/memory.md	LS6	rule	Five whys; small batches; continuous deployment (the IMVU story).
+company-recall/memory.md	SP1	rule	Five days: Monday map and pick a target, Tuesday sketch, Wednesday decide, Thursday build a realistic prototype, Friday test with five customers.
+company-recall/memory.md	SP2	term	A Decider; sketching "together alone"; note-and-vote and heat maps; a "Goldilocks quality" facade prototype; five interviews reveal most big problems.
+company-recall/memory.md	Z1	rule	Competition is for losers; aim for monopoly by starting with a small market you can dominate, then expand.
+company-recall/memory.md	Z2	rule	Secrets and the contrarian question: what important truth do very few people agree with you on?
+company-recall/memory.md	Z3	rule	Seven questions every business must answer (engineering, timing, monopoly, people, distribution, durability, secret); the power law; distribution matters; last-mover advantage.
+company-recall/memory.md	Z4	rule	Definite versus indefinite optimism.
+company-recall/memory.md	C1	rule	The adoption life cycle (innovators, early adopters, early majority, late majority, laggards) has a chasm between early adopters and pragmatist early majority.
+company-recall/memory.md	C2	rule	Cross it like D-Day: pick one beachhead segment, deliver the whole product for it, then expand to adjacent segments (the bowling pin).
+company-recall/memory.md	C3	rule	A positioning statement template and the elevator test.
+company-recall/memory.md	I1	rule	Sustaining versus disruptive technologies; well-run incumbents listen to their best customers and so rationally ignore disruptive technologies that start in small or low-end markets (the disk-drive industry).
+company-recall/memory.md	I2	rule	Remedies: give the disruptive effort to an independent organisation sized to the small market; plan to learn and fail cheaply, because those markets cannot be analysed in advance.
+company-recall/memory.md	I3	rule	Disruption follows performance oversupply: technology improves faster than mainstream customers need.
+cookies-recall/memory.md	CK1	rule	Storing or reading information on a user's device needs consent, except where strictly necessary for a service the user explicitly requested, or solely to carry a communication.
+cookies-recall/memory.md	CK2	figure	Consent must meet the GDPR standard (freely given, specific, informed, unambiguous, by a clear affirmative act); pre-ticked boxes are not consent (CJEU, Planet49, 2019).
+cookies-recall/memory.md	CK3	figure	EDPB cookie banner taskforce report (January 2023): most authorities found a first layer with no reject option to be a breach; deceptive design (colours, contrast, hidden links) can invalidate consent; legitimate interest cannot replace consent for the cookies themselves.
+cookies-recall/memory.md	CK4	figure	EDPB Guidelines 2/2023: Article 5(3) is not limited to cookies; it covers tracking pixels, URL and link tracking, local storage, device fingerprinting-like access, IoT reporting and similar.
+cookies-recall/memory.md	CK5	rule	Analytics cookies generally need consent in the EU; some authorities (CNIL) exempt narrowly configured audience measurement.
+cookies-recall/memory.md	CK6	figure	The Data (Use and Access) Act 2025 lets some cookies, such as analytics to improve a service, be set without consent if users get clear information and a simple way to object.
+cost-recall/memory.md	CB1	figure	Budgets send alert emails at thresholds (defaults 50%, 90%, 100%) and can publish to Pub/Sub; they do not cap usage or spending.
+cost-recall/memory.md	CB2	rule	To stop spending you must act programmatically, e.g. a function triggered by the budget notification that disables billing on the project; disabling billing stops services and resources may be deleted.
+cost-recall/memory.md	CB3	rule	Billing data arrives with a delay (hours, up to about a day), so spend can exceed the budget before an alert fires.
+cost-recall/memory.md	CB4	figure	Budgets alert by email or SNS when actual or forecast cost crosses a threshold; budget actions can apply an IAM or service control policy or stop EC2 and RDS instances, automatically or after approval.
+cost-recall/memory.md	CB5	rule	AWS billing data updates at least once a day (Budgets refresh up to three times a day), so alerts lag.
+cron-recall/memory.md	CJ1	rule	A CronJob creates a Job about once per scheduled time; in some circumstances two Jobs or none may be created, so Jobs should be idempotent.
+cron-recall/memory.md	CJ2	rule	concurrencyPolicy: Allow (the default), Forbid (skip the new run if the previous is still running), Replace.
+cron-recall/memory.md	CJ3	figure	startingDeadlineSeconds: a run missed by more than this is skipped; if more than 100 schedules are missed, the controller stops starting the job and logs an error.
+cron-recall/memory.md	CJ4	rule	A timeZone field sets the schedule's zone; without it the controller's local time zone is used.
+cron-recall/memory.md	GA1	figure	Cron syntax in UTC; the shortest interval is every 5 minutes; runs use the latest commit on the default branch.
+cron-recall/memory.md	GA2	rule	Scheduled runs can be delayed during high load, especially at the start of every hour, and some may be dropped; schedule at another minute.
+cron-recall/memory.md	GA3	figure	In public repositories, scheduled workflows are disabled automatically after 60 days without repository activity.
+db-recall/memory-4.md	NF1	rule	Four informal design guidelines: make each relation's meaning clear (do not mix attributes of several entity or relationship types); avoid insertion, deletion and modification anomalies; avoid attributes that are often NULL; avoid designs whose joins produce spurious tuples (keep joins lossless).
+db-recall/memory-4.md	NF2	rule	The EMP_DEPT example: storing department details with each employee causes insertion anomalies (a department with no employees cannot be stored), deletion anomalies (deleting the last employee loses the department), and modification anomalies (changing a department's manager means updating many rows, risking inconsistency).
+db-recall/memory-4.md	NF3	rule	First normal form: atomic values only; second: no non-key attribute depends on part of a key; third: no non-key attribute depends transitively on the key through another non-key attribute; Boyce-Codd: every determinant is a superkey.
+db-recall/memory-4.md	NF4	rule	Denormalisation stores joins of normalised relations as base relations to make queries faster, accepting redundancy and its update problems.
+db-recall/memory-4.md	NF5	rule	Normal forms alone do not guarantee a good design; decompositions also need the lossless join (nonadditive join) property and, ideally, dependency preservation.
+db-recall/memory-5.md	MN1	figure	API amounts are integers in the currency's smallest unit: 1000 means $10.00 (cents) for USD.
+db-recall/memory-5.md	MN2	figure	Zero-decimal currencies (e.g. JPY, KRW, VND, CLP) have no minor unit: an amount of 500 means ¥500, not ¥5.
+db-recall/memory-5.md	MN3	figure	Some currencies have three decimal places (BHD, JOD, KWD, OMR, TND), and Stripe requires the last digit to be 0 for them (amounts must be divisible by 10).
+db-recall/memory-5.md	MN4	figure	Stripe has a minimum charge amount (about $0.50 USD equivalent) and maximum amounts that depend on currency.
+db-recall/memory-5.md	MN5	rule	Floating-point types (real, double precision) are inexact; for monetary amounts where exactness is required, use numeric (decimal) — the docs recommend numeric for money.
+db-recall/memory-5.md	MN6	rule	The money type stores a fixed fractional precision determined by the database's lc_monetary locale setting, so moving data between databases with different locales can misread amounts; it does not store the currency.
+db-recall/memory-5.md	MN7	figure	Binary floats cannot represent 0.1 exactly: 0.1 + 0.1 + 0.1 - 0.3 is not 0 with floats but is exactly 0 with Decimal; decimal is suitable for accounting/financial applications.
+db-recall/memory-5.md	MN8	rule	Decimal supports configurable rounding modes (e.g. ROUND_HALF_EVEN, banker's rounding, the default; ROUND_HALF_UP) and quantize() to fix the number of decimal places.
+db-recall/memory-6.md	MQ1	figure,term	HPM ch. 6 discusses "Complex Queries Versus Many Queries": the traditional advice was to do as much work as possible in as few queries as possible, because network round trips and query parsing were expensive; MySQL connects and runs small queries cheaply, so splitting work into several queries is not as costly as it used to be (the book cites MySQL running more than 100,000 simple queries per second on commodity hardware, and a gigabit network handling around 2,000 queries per second? — unsure).
+db-recall/memory-6.md	MQ2	rule	Still, a query that is very cheap individually but run many times (e.g. in a loop, one per row) costs more in total than one query; HPM warns against fetching rows one by one when one query would do.
+db-recall/memory-6.md	MQ3	figure,term	"Chopping up a query": split a big DELETE or UPDATE that touches many rows into smaller batches (e.g. 10,000 rows at a time) so it doesn't hold locks long, fill logs, or block replication; pause between batches to spread load.
+db-recall/memory-6.md	MQ4	term	"Join decomposition": run one single-table query per table and join the results in the application; advantages: caching is more effective (results of single-table queries can be cached and reused), queries are simpler and lock less, it's easier to shard/scale across servers, IN() lists in a single query can be more efficient than a join, and it reduces redundant row access.
+db-recall/memory-6.md	MQ5	rule	Join decomposition example: instead of a three-table join on tag/tag_post/post, query tag, then tag_post, then post WHERE id IN (...).
+db-recall/memory-6.md	MQ6	figure	The N+1 passage: ORMs that lazily fetch related objects cause one query for the list plus one per row; HPM recommends watching for this and fetching related rows in one query (eager loading).
+db-recall/memory-7.md	OR1	term	Django "Database access optimization": profile first (django-debug-toolbar, connection.queries, QuerySet.explain()); use standard DB optimisation (indexes, field types); understand QuerySets: they are lazy and cached once evaluated; iterator() for large sets.
+db-recall/memory-7.md	OR2	term	Django: "Do database work in the database rather than in Python" — filter/exclude, F expressions, annotate/aggregate; use raw SQL if needed.
+db-recall/memory-7.md	OR3	term	Django: "Retrieve everything at once if you know you will need it": select_related() follows foreign keys and one-to-one relations with a SQL JOIN in the same query; prefetch_related() does a separate query per relation (for many-to-many and reverse foreign keys) and joins in Python.
+db-recall/memory-7.md	OR4	term	Django: "Don't retrieve things you don't need": values()/values_list(), defer()/only(), count() rather than len(qs), exists() rather than if qs; bulk_create/bulk_update; use foreign key values directly (obj.fk_id) instead of fetching the related object.
+db-recall/memory-7.md	OR5	figure,term	Rails "Active Record Query Interface", Eager Loading Associations: the N + 1 queries problem example — Book.limit(10) then book.author.last_name → 11 queries; includes(:author) → 2 queries; preload and eager_load as explicit variants (eager_load uses a LEFT OUTER JOIN; preload separate queries); includes picks one.
+db-recall/memory-7.md	OR6	rule	Rails strict_loading: mark a relation (or model/app config) so that lazy loading raises ActiveRecord::StrictLoadingViolationError; strict_loading_by_default config.
+db-recall/memory-7.md	OR7	term	SQLAlchemy "Relationship Loading Techniques": lazy loading ("select") is the default; joinedload, selectinload (recommended for collections; IN with primary keys), subqueryload (legacy), raiseload to raise on lazy access, noload; set per relationship (lazy=...) or per query with options().
+db-recall/memory-7.md	OR8	term	SQLAlchemy docs say selectinload is the most simple and efficient for collections in most cases, joinedload best for many-to-one; the "N plus one problem" is named in the docs.
+db-recall/memory.md	HP1	rule	Optimise by measuring response time: profile, the slow query log, EXPLAIN; do not guess.
+db-recall/memory.md	HP2	rule	Indexes: B-tree indexes use the leftmost prefix of the column list; column order matters; covering indexes avoid reading rows; redundant and duplicate indexes cost writes.
+db-recall/memory.md	HP3	rule	The three-star index system (Lahdenmaki and Leach).
+db-recall/memory.md	HP4	rule	InnoDB clusters rows by primary key; random primary keys such as UUIDs cause page splits, fragmentation and slower inserts; prefer an auto-increment key.
+db-recall/memory.md	HP5	rule	Schema: smaller data types are usually better; avoid NULL where possible; ENUM pitfalls.
+db-recall/memory.md	HP6	rule	Normalised versus denormalised schemas, summary and cache tables.
+db-recall/memory.md	HP7	rule	ALTER TABLE rebuilds the table and blocks; online schema change tools (pt-online-schema-change, gh-ost) or swapping servers.
+db-recall/memory.md	HP8	rule	LIMIT with a large OFFSET reads and discards rows; use a deferred join or remember the last key seen.
+db-recall/memory.md	HP9	rule	Replication is not a backup; test restores; binary logs for point-in-time recovery.
+db-recall/memory.md	HP10	rule	COUNT(*) on InnoDB is not free.
+db-recall/memory.md	SC1	rule	NOT IN with a subquery that returns a NULL returns no rows; use NOT EXISTS.
+db-recall/memory.md	SC2	rule	Window functions for running totals and ranking.
+db-recall/memory.md	MM1	rule	NULL is unknown, not zero or empty; comparisons with NULL are unknown, not true.
+db-recall/memory.md	MM2	rule	Write queries by first stating the request in plain language, then translating.
+db-recall/memory.md	FD1	figure	Normal forms: 1NF, 2NF, 3NF, BCNF; functional dependencies; update anomalies motivate normalisation.
+db-recall/memory.md	FD2	rule	ACID transactions; isolation levels; two-phase locking.
+deps-recall/memory-2.md	LO1	term	MIT: permission to use, copy, modify, merge, publish, distribute, sublicense and sell, on condition that "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software." Provided "AS IS", no warranty.
+deps-recall/memory-2.md	LO2	figure	Apache 2.0: section 4 Redistribution: give recipients a copy of the licence; modified files carry prominent notices that you changed them; retain copyright, patent, trademark and attribution notices; if the work includes a NOTICE file, include its attribution notices in a NOTICE file, the source or documentation, or a display. Section 3 grants a patent licence from each contributor, which terminates for anyone who starts patent litigation alleging the work infringes. Section 6: no trademark rights.
+deps-recall/memory-2.md	LO3	figure,term	GPL v3: copyleft; conditions apply when you "convey" (distribute) the program or a covered work; you must provide the Corresponding Source under the same licence; merely running it or modifying it privately (including on your own servers for users who interact over a network) is not conveying.
+deps-recall/memory-2.md	LO4	term,attribution	GPL FAQ: using GPL software on a server to provide a service without distributing it does not require releasing the source ("the ASP loophole"); linking a GPL library into your program makes the combined work a derivative that must be GPL when distributed (the FSF's view).
+deps-recall/memory-2.md	LO5	figure,term	AGPL v3 section 13 "Remote Network Interaction": if you modify the program, your modified version must prominently offer all users interacting with it remotely through a computer network an opportunity to receive the Corresponding Source, at no charge.
+deps-recall/memory-2.md	LO6	rule	LGPL: allows linking from proprietary programs as long as the library itself can be replaced/relinked; modifications to the library stay LGPL.
+deps-recall/memory-2.md	LO7	attribution	Practical: SaaS companies commonly ban AGPL dependencies (Google's policy bans AGPL); MIT/BSD/Apache are permissive; GPL in a distributed binary or mobile app forces source release; a missing licence means all rights reserved.
+deps-recall/memory.md	PH1	figure	16 code models tested on Python and JavaScript, about 576,000 code samples.
+deps-recall/memory.md	PH2	figure	Average share of recommended packages that do not exist: about 19.7%; commercial models about 5.2%, open-source models about 21.7%.
+deps-recall/memory.md	PH3	figure	205,474 unique invented package names.
+deps-recall/memory.md	PH4	figure,term	Many invented names recur when the same prompt is re-run (a majority repeat at least once in 10 runs), which is what makes registering them an attack ("slopsquatting").
+deps-recall/memory.md	PH5	rule	Mitigations tested (retrieval, self-refinement, fine-tuning) reduce the rate but do not remove it.
+deps-recall/memory.md	RC1	rule	Adding a dependency hands part of your program, and your trust, to strangers; the cost of using code is now near zero but the risk is not.
+deps-recall/memory.md	RC2	rule	Inspect before adopting: design, code quality, testing, debugging, maintenance, usage, security record, licensing, and its own dependencies.
+deps-recall/memory.md	RC3	rule	After adopting: isolate it, keep checking it (upgrades, vulnerabilities), and consider avoiding it if a small amount of code would do.
+deps-recall/memory.md	RC4	figure	Cites left-pad (2016), event-stream (2018) and Equifax/Apache Struts (2017).
+deps-recall/memory.md	NPM1	attribution	`npm ci` installs exactly what package-lock.json says, errors if package.json and the lock disagree, removes node_modules first, never writes the lock.
+deps-recall/memory.md	PIP1	rule	pip hash-checking mode (`--require-hashes`) requires every package pinned with == and carrying a hash; it is turned on automatically when any requirement has a hash.
+deps-recall/memory.md	XZ1	figure	Malicious code in the upstream release tarballs of xz 5.6.0 and 5.6.1 (not in the git repository), injected at build time into liblzma; could affect sshd through systemd; CVSS 10.0; found March 2024 by Andres Freund.
+flags-recall/memory.md	FF1	rule	Four kinds: release toggles, experiment toggles, ops toggles, permissioning toggles, placed on two axes: how long they live and how dynamic the decision is.
+flags-recall/memory.md	FF2	term	Release toggles should be short-lived (days to a couple of weeks); toggles have a carrying cost, so teams should keep their number down, e.g. with expiry dates or "time bomb" tests that fail if a toggle is still present.
+flags-recall/memory.md	FF3	rule	Separate the decision point from the decision logic (a toggle router), and avoid scattering conditionals; inject the decision.
+flags-recall/memory.md	FF4	rule	Test the configurations you expect to release, the fallback configuration, and all toggles on.
+flags-recall/memory.md	KC1	figure,term	On 1 August 2012 Knight deployed new code to seven of its eight servers; the eighth still held old "Power Peg" code, which a repurposed flag switched on.
+flags-recall/memory.md	KC2	figure	In about 45 minutes Knight sent millions of orders and lost about $460 million.
+flags-recall/memory.md	KC3	figure	Power Peg had not been used since 2003 but was never removed.
+flags-recall/memory.md	KC4	figure	No second technician reviewed the deployment, and Knight had no written deployment procedures; the SEC fined it $12 million.
+flow-recall/memory.md	TP1	rule	Two pillars: just-in-time and autonomation (jidoka, automation with a human touch); machines and workers stop when something is abnormal.
+flow-recall/memory.md	TP2	rule	Seven wastes: overproduction, waiting, transport, over-processing, inventory, motion, defects; overproduction is the worst because it hides the others.
+flow-recall/memory.md	TP3	rule	Kanban as the pull signal; the supermarket inspiration; six rules of kanban.
+flow-recall/memory.md	TP4	term	Ask "why" five times to reach the root cause (the machine that stopped because of a blown fuse / insufficient lubrication example).
+flow-recall/memory.md	TP5	rule	Production levelling (heijunka); small lots; quick changeovers.
+flow-recall/memory.md	TP6	term	"Costs do not exist to be calculated. Costs exist to be reduced."
+flow-recall/memory.md	PH1	rule	Four types of work: business projects, internal IT projects, changes, unplanned work; unplanned work is the destroyer.
+flow-recall/memory.md	PH2	rule	The Three Ways: flow (left to right), feedback (right to left), continual learning and experimentation.
+flow-recall/memory.md	PH3	rule	Brent is the constraint; protect him; work flowing through him must be standardised.
+flow-recall/memory.md	PH4	figure	Wait time = % busy / % idle; at 90% busy a task waits nine times as long as at 50%.
+flow-recall/memory.md	PH5	rule	Work in process is the silent killer; release of work must be controlled; a kanban board.
+flow-recall/memory.md	PH6	rule	Any improvement not made at the constraint is an illusion (from The Goal).
+flow-recall/memory.md	AA1	term	"Done done": a story is done only when coded, tested, integrated, deployable, documented as needed, accepted by the customer.
+flow-recall/memory.md	AA2	rule	Slack: leave room in each iteration to absorb surprises and pay down debt.
+flow-recall/memory.md	AA3	rule	Energized work, sustainable pace; the ten-minute build; continuous integration.
+flow-recall/memory.md	AA4	rule	No bugs: test-driven development, pair programming, root-cause analysis.
+gdpr-recall/memory-2.md	TR1	figure	Article 44: any transfer of personal data to a third country or international organisation may take place only if the conditions of Chapter V are complied with, so that the level of protection is not undermined (including onward transfers).
+gdpr-recall/memory-2.md	TR2	figure	Article 45: transfers may take place where the Commission has decided that the third country ensures an adequate level of protection (adequacy decision); no specific authorisation needed.
+gdpr-recall/memory-2.md	TR3	figure	Countries with adequacy (as of 2025): Andorra, Argentina, Canada (commercial organisations), Faroe Islands, Guernsey, Israel, Isle of Man, Japan, Jersey, New Zealand, Republic of Korea, Switzerland, the United Kingdom, the United States (commercial organisations participating in the EU-US Data Privacy Framework), Uruguay; plus the European Patent Organisation (2025?). Pakistan and India have none.
+gdpr-recall/memory-2.md	TR4	figure	Article 46: absent adequacy, transfers may rely on appropriate safeguards with enforceable rights and effective legal remedies: binding corporate rules, standard data protection clauses adopted by the Commission (the 2021 SCCs, Decision 2021/914, modular), approved codes of conduct or certification.
+gdpr-recall/memory-2.md	TR5	figure	After Schrems II (CJEU C-311/18, July 2020), SCC users must assess the third country's law (transfer impact assessment) and add supplementary measures where needed; Privacy Shield was invalidated.
+gdpr-recall/memory-2.md	TR6	figure,attribution	EU-US Data Privacy Framework adequacy decision adopted 10 July 2023; the General Court dismissed Latombe's challenge (T-553/23) on 3 September 2025, upholding it; an appeal to the Court of Justice may be pending.
+gdpr-recall/memory-2.md	TR7	figure	Article 49 derogations (explicit consent after being informed of risks, necessary for a contract with the data subject, etc.) are for occasional, specific situations, not systematic transfers.
+gdpr-recall/memory.md	GD1	figure	Art. 33(1): notify the supervisory authority without undue delay and, where feasible, not later than 72 hours after becoming aware of a personal data breach, unless it is unlikely to result in a risk; a later notification must give reasons for the delay.
+gdpr-recall/memory.md	GD2	figure	Art. 33(2): a processor must notify the controller without undue delay after becoming aware of a breach.
+gdpr-recall/memory.md	GD3	figure	Art. 33(5): the controller must document every breach (facts, effects, remedial action), notified or not.
+gdpr-recall/memory.md	GD4	figure	Art. 34: tell the affected people without undue delay when the breach is likely to result in a high risk to them.
+gdpr-recall/memory.md	GD5	figure	Art. 28: use only processors giving sufficient guarantees, under a contract that requires processing only on documented instructions, confidentiality, security, sub-processors only with authorisation, help with requests, deletion or return at the end, and audits.
+gdpr-recall/memory.md	GD6	figure	Art. 12(3): answer requests from data subjects without undue delay and within one month, extendable by two further months where necessary.
+gdpr-recall/memory.md	GD7	figure	Art. 3(2): applies to controllers outside the EU that offer goods or services to people in the EU or monitor their behaviour.
+gdpr-recall/memory.md	GD8	figure	Art. 83: fines up to €20 million or 4% of worldwide annual turnover for the higher tier; €10 million or 2% for the lower tier, which includes Articles 28 and 33.
+http-recall/memory.md	RC1	rule	A shared cache (proxy, CDN) must not store a response to a request with an Authorization header unless the response explicitly allows it (public, s-maxage or must-revalidate).
+http-recall/memory.md	RC2	rule	`private` means only a private (browser) cache may store the response; `no-store` means no cache may store any part of it.
+http-recall/memory.md	RC3	rule	`no-cache` does not forbid storing; it requires revalidation with the origin before each reuse.
+http-recall/memory.md	RC4	figure	Without explicit freshness, caches may use heuristic freshness; a typical heuristic is 10% of the time since Last-Modified.
+http-recall/memory.md	RC5	rule	`s-maxage` applies only to shared caches and overrides max-age there.
+http-recall/memory.md	MD1	rule	Personalised responses need `private`; forgetting it can let a shared cache serve one user's content to others.
+http-recall/memory.md	MD2	rule	Cache busting: put a version or content hash in the URL of static assets, serve them with a long max-age (a year) and `immutable`; serve the HTML that references them with `no-cache` so new versions are picked up.
+http-recall/memory.md	MD3	rule	`immutable` tells the browser not to revalidate on reload while fresh.
+http-recall/memory.md	MD4	rule	`Vary` makes the cache key include request headers (e.g. Accept-Encoding); varying on Cookie or User-Agent fragments the cache.
+i18n-recall/memory.md	IN1	figure	Use UTF-8 for all content and declare it; convert legacy encodings to UTF-8.
+i18n-recall/memory.md	IN2	rule	Many names do not split into given and family name in that order: family names come first in Chinese, Japanese, Korean and Hungarian; some people have a single name (common in Indonesia); some names have several family names (Spanish and Portuguese); Icelandic names use patronymics.
+i18n-recall/memory.md	IN3	rule	Advice: consider a single full-name field, plus a separate field for what the person wants to be called; do not assume the name fits a short length or a narrow character set; allow people to enter their name as they write it.
+i18n-recall/memory.md	IN4	rule	Languages use up to six plural categories: zero, one, two, few, many, other. English uses one and other; Arabic uses all six; Russian and Polish use one, few, many, other; Japanese and Chinese use only other.
+i18n-recall/memory.md	IN5	term	Messages should be built with plural-aware formatting (ICU MessageFormat) rather than string concatenation or "(s)".
+infra-recall/memory-2.md	KU1	rule	Liveness probes restart a container that is unhealthy; readiness probes remove a pod from service endpoints until it can serve; they are different and conflating them causes restart loops or traffic to unready pods.
+infra-recall/memory-2.md	KU2	rule	Resource requests are what the scheduler guarantees; limits are the maximum; a container over its memory limit is killed (OOMKilled); CPU over the limit is throttled.
+infra-recall/memory-2.md	KU3	rule	Pods are ephemeral; use Deployments and ReplicaSets; labels and selectors connect Services to pods.
+infra-recall/memory-2.md	KU4	rule	Rolling updates with maxSurge and maxUnavailable; readiness gates the rollout.
+infra-recall/memory-2.md	GH1	rule	Pin third-party actions to a full-length commit SHA; tags can be moved.
+infra-recall/memory-2.md	GH2	rule	Set GITHUB_TOKEN permissions to the least required.
+infra-recall/memory-2.md	GH3	rule	Untrusted input (issue titles, branch names, PR bodies) used in run scripts allows script injection; pass it through an environment variable.
+infra-recall/memory-2.md	GH4	rule	pull_request_target and workflow_run can run with secrets on code from forks; avoid checking out untrusted code in them.
+infra-recall/memory-2.md	GH5	rule	Use OpenID Connect to get short-lived cloud credentials instead of long-lived secrets.
+infra-recall/memory-2.md	GH6	rule	Self-hosted runners should not be used with public repositories.
+infra-recall/memory-3.md	PC1	rule	Shared responsibility: the provider secures the cloud, you secure what you put in it.
+infra-recall/memory-3.md	PC2	rule	Protect the root or owner account: strong password, hardware or app MFA, do not use it for daily work; separate accounts for administration.
+infra-recall/memory-3.md	PC3	rule	Least privilege for identities; prefer roles and temporary credentials; review permissions regularly.
+infra-recall/memory-3.md	PC4	rule	Know your assets and data: inventory, classify data, encrypt at rest and in transit.
+infra-recall/memory-3.md	PC5	rule	Separate environments (production, development) into different accounts or projects.
+infra-recall/memory-3.md	NG1	rule	limit_req_zone with a shared memory zone and rate; burst and nodelay control queueing of excess requests.
+infra-recall/memory-3.md	NG2	rule	proxy_cache with proxy_cache_valid; stale content on errors (proxy_cache_use_stale).
+infra-recall/memory-3.md	NG3	rule	location matching order: exact, prefix with ^~, regular expressions in order, longest prefix.
+infra-recall/memory-3.md	NG4	rule	worker_processes auto; worker_connections.
+infra-recall/memory-4.md	TF1	term	Config: store config, everything that varies between deploys, in environment variables; a test is whether the codebase could be made open source at any moment without compromising credentials; avoid grouping config into named environments such as "development" and "staging", which do not scale.
+infra-recall/memory-4.md	TF2	rule	Dev/prod parity: keep the time gap, the personnel gap and the tools gap small; resist using different backing services in development and production (for example SQLite locally and PostgreSQL in production), because small incompatibilities break code that passed tests.
+infra-recall/memory-4.md	TF3	rule	Disposability: processes start fast and shut down gracefully on SIGTERM; a worker returns its current job to the queue; processes should be robust against sudden death.
+infra-recall/memory-4.md	TF4	rule	Logs: treat logs as event streams; the app writes them unbuffered to stdout and does not manage log files; the environment routes them.
+infra-recall/memory-4.md	TF5	rule	Backing services: databases, queues, mail services and caches are attached resources, swappable by changing config, with no distinction between local and third-party services.
+infra-recall/memory-5.md	DK1	rule	Do not expose the Docker daemon socket (/var/run/docker.sock) to containers; access to it is equivalent to root on the host.
+infra-recall/memory-5.md	DK2	rule	Run containers as a non-root user (USER in the Dockerfile, or --user at run time); consider rootless mode.
+infra-recall/memory-5.md	DK3	rule	Drop all Linux capabilities and add back only those needed (--cap-drop all, --cap-add); never use --privileged.
+infra-recall/memory-5.md	DK4	rule	Prevent privilege escalation inside the container (--security-opt=no-new-privileges).
+infra-recall/memory-5.md	DK5	rule	Use a read-only root filesystem where possible, with tmpfs for writable paths; limit resources (memory, CPU, processes).
+infra-recall/memory-5.md	DK6	rule	Keep the host and Docker up to date; scan images for vulnerabilities.
+infra-recall/memory-6.md	NC1	rule	The ten misconfigurations: default configurations of software and applications; improper separation of user/administrator privilege; insufficient internal network monitoring; lack of network segmentation; poor patch management; bypass of system access controls; weak or misconfigured MFA methods; insufficient ACLs on network shares and services; poor credential hygiene; unrestricted code execution.
+infra-recall/memory-6.md	NC2	rule	Lack of network segmentation lets an attacker who gets a foothold move laterally across the network (e.g., from IT to OT systems); recommended fix is segmenting with firewalls/DMZs and restricting traffic between segments.
+infra-recall/memory-6.md	NC3	term	The advisory puts much of the burden on software makers: "secure by design" and "secure by default" principles, e.g. no default passwords, MFA by default.
+infra-recall/memory-6.md	NA1	rule	Put databases and internal services in private subnets with no route to an internet gateway; only load balancers / public endpoints in public subnets; outbound internet for private subnets via a NAT gateway.
+infra-recall/memory-6.md	NA2	rule	Security groups are stateful, allow-only rules attached to instances/ENIs; network ACLs are stateless and apply to subnets; use security groups referencing other security groups (e.g., DB allows only the app tier's security group) instead of CIDR ranges.
+infra-recall/memory-6.md	NA3	figure	Do not open SSH/RDP (22/3389) to 0.0.0.0/0; use Session Manager or a bastion instead.
+infra-recall/memory-6.md	NA4	term	RDS has a "Publicly accessible" setting; when No, the DB instance has no public IP address; it should be No for production databases; even when Yes, security groups still control access.
+infra-recall/memory-6.md	NA5	rule	Use VPC Flow Logs to monitor traffic; VPC endpoints (PrivateLink) to reach AWS services without the internet.
+infra-recall/memory-7.md	LB1	rule	roundrobin (the default) sends requests to servers in turn, adjusted by each server's weight; it suits short, uniform requests.
+infra-recall/memory-7.md	LB2	rule	leastconn sends each new connection to the server with the fewest active connections; it suits long-lived connections (database connections, WebSockets, LDAP) where requests vary in length.
+infra-recall/memory-7.md	LB3	rule	source hashes the client's IP address so the same client goes to the same server; it breaks when many users share one IP (NAT, proxies) and redistributes when servers are added or removed.
+infra-recall/memory-7.md	LB4	rule	uri (and url_param, hdr) hash on parts of the request, useful for caches so the same object is served by the same cache server.
+infra-recall/memory-7.md	LB5	rule	first sends connections to the first server until it reaches its maxconn, then the next, so unused servers can be turned off (cloud cost).
+infra-recall/memory-7.md	LB6	rule	Session persistence (sticky sessions) with a cookie: HAProxy inserts a cookie (cookie SERVERID insert indirect nocache) naming the server, and routes later requests with that cookie to the same server; alternatively stick tables keyed on source IP or a session cookie.
+infra-recall/memory-7.md	LB7	rule	Persistence works against even load distribution and against failover: if the server dies, the session held in its memory is lost; better to keep session state in a shared store so any server can serve any request.
+infra-recall/memory-7.md	LB8	figure	Weights let stronger servers take more traffic; a weight of 0 drains a server.
+infra-recall/memory-8.md	PT1	rule	Retrieve the registration token on app start and send it to your server with a timestamp; store tokens with the time they were last updated.
+infra-recall/memory-8.md	PT2	rule	Tokens can change (app restore on a new device, uninstall/reinstall, clearing app data); listen for token refresh (onNewToken) and update the server.
+infra-recall/memory-8.md	PT3	figure	Update the timestamp regularly (e.g. once a month) to show the token is still active; consider tokens stale after a period of inactivity (Firebase uses about one month; tokens inactive for 270 days expire on Android).
+infra-recall/memory-8.md	PT4	figure	Remove tokens when FCM returns errors such as UNREGISTERED (404) or INVALID_ARGUMENT for the token, which mean the token is no longer valid.
+infra-recall/memory-8.md	PT5	rule	Stale tokens inflate delivery metrics (fan-out counts) and waste sending; unsubscribe stale tokens from topics.
+infra-recall/memory-8.md	PT6	rule	Store tokens server-side per user and device, since one user can have several devices.
+infra-recall/memory-9.md	NX1	figure	The module uses the leaky bucket method; limit_req_zone defines a shared memory zone keyed by e.g. $binary_remote_addr with a rate such as 10r/s; a 1 MB zone holds about 16,000 states (64-byte states).
+infra-recall/memory-9.md	NX2	rule	Without burst, requests exceeding the rate are rejected immediately; burst=N lets up to N excess requests queue, and they are delayed so that the rate is respected.
+infra-recall/memory-9.md	NX3	rule	nodelay serves the burst requests immediately (no delay) while still counting them against the rate, so the burst slots free at the configured rate.
+infra-recall/memory-9.md	NX4	figure	delay=N (since 1.15.7) is two-stage limiting: the first N excess requests pass without delay, the rest of the burst are delayed.
+infra-recall/memory-9.md	NX5	figure	Rejected requests get status 503 by default; limit_req_status can change it (e.g. to 429).
+infra-recall/memory-9.md	NX6	rule	Several limit_req directives can apply at once; the most restrictive (with delay) applies.
+infra-recall/memory-9.md	NX7	figure	limit_req_dry_run (since 1.17.1) counts and logs without rejecting; limit_req_log_level sets the log level.
+infra-recall/memory-9.md	NX8	figure	Rates below one per second are written per minute (e.g. 30r/m).
+infra-recall/memory-9.md	NX9	rule	If the zone storage is exhausted, the least recently used state is removed; if that does not free space, the request is rejected with an error.
+infra-recall/memory.md	TF1	figure	Keep Terraform state in a shared remote backend (S3 with DynamoDB locking, Terraform Cloud) with locking and versioning; never commit state to version control, because it contains secrets in plain text.
+infra-recall/memory.md	TF2	rule	Isolate state per environment (staging, production) and per component, via file layout rather than workspaces, to limit the blast radius of a mistake.
+infra-recall/memory.md	TF3	rule	Renaming a resource or module makes Terraform destroy and recreate it unless you move the state (terraform state mv, or moved blocks in newer versions); always read the plan.
+infra-recall/memory.md	TF4	rule	create_before_destroy for zero-downtime deployment, with tricks for auto scaling groups; some changes still cause downtime.
+infra-recall/memory.md	TF5	rule	Modules with versioned releases; small, composable, testable modules; Terratest for automated tests.
+infra-recall/memory.md	TF6	rule	Count and for_each have pitfalls (count indexes shift when an item is removed).
+infra-recall/memory.md	TF7	rule	Secrets: do not put them in code; use a secret store; state files still contain them.
+infra-recall/memory.md	DK1	rule	Images are layered and immutable; each instruction adds a layer; files deleted in a later layer still exist in earlier ones.
+infra-recall/memory.md	DK2	rule	Multi-stage builds keep build tools out of the final image; smaller images.
+infra-recall/memory.md	DK3	rule	Containers should be stateless and ephemeral; volumes for persistent data.
+infra-recall/memory.md	HA1	rule	Active health checks remove failed servers; inter, rise and fall parameters.
+infra-recall/memory.md	HA2	rule	Timeouts (connect, client, server) must be set; defaults are unsafe.
+infra-recall/memory.md	HA3	rule	Sticky sessions via cookies; least connections versus round robin.
+logging-recall/memory.md	LG1	rule	Never log directly: session identifiers (hash them if needed), access tokens, passwords, database connection strings, encryption keys and other secrets, payment card data, bank account details; sensitive personal data should be removed, masked, sanitised, hashed or encrypted.
+logging-recall/memory.md	LG2	rule	Log injection: sanitise event data, especially carriage returns and line feeds, so attackers cannot forge log entries.
+logging-recall/memory.md	LG3	rule	Events to log include input and output validation failures, authentication successes and failures, authorisation (access control) failures, session management failures, application errors and system events, and use of higher-risk functions (user and permission changes, admin actions, data import and export).
+logging-recall/memory.md	LG4	rule	Each entry records when, where, who and what (time, application and address, user identity, event type, severity and description).
+logging-recall/memory.md	LG5	rule	Protect logs from tampering and unauthorised access, and set retention by legal and business needs.
+migrate-recall/memory.md	PC1	rule	Also called expand and contract; three phases: expand (add the new alongside the old), migrate (move every client to the new), contract (remove the old once nothing uses it).
+migrate-recall/memory.md	PC2	rule	Applies to interfaces and to database refactorings; keeps each step backward compatible so the system works between deploys.
+migrate-recall/memory.md	ST1	rule	Four steps: dual-write to the old and new stores; change all read paths to read from the new; change all write paths to write only to the new; remove the old data.
+migrate-recall/memory.md	ST2	rule	Existing records are backfilled offline in batches (they used Hadoop/MapReduce) between dual-writing and switching reads.
+migrate-recall/memory.md	ST3	attribution	Reads were compared old against new before switching (they used GitHub's Scientist library).
+migrate-recall/memory.md	ST4	rule	The example was moving subscriptions out of the customer object into their own table, for hundreds of millions of records, done without downtime.
+ml-recall/memory.md	GE1	rule	Set the test set aside before looking at the data, to avoid data snooping bias: your brain will overfit to patterns it saw.
+ml-recall/memory.md	GE2	rule	Use stratified sampling for the test set when an attribute matters (the housing income categories example).
+ml-recall/memory.md	GE3	rule	Start with a performance measure and a simple baseline; RMSE versus MAE.
+ml-recall/memory.md	GE4	figure,term,attribution	Accuracy is misleading on skewed classes: a classifier that always says "not 5" is over 90% accurate on MNIST; use precision, recall, the precision/recall trade-off, ROC versus PR curves.
+ml-recall/memory.md	GE5	rule	Use the test set once, at the end; tune with cross-validation on the training set; the test score will usually be slightly worse than the cross-validation score.
+ml-recall/memory.md	GE6	rule	The end-to-end ML project checklist (appendix): frame the problem, get the data, explore, prepare, shortlist models, fine-tune, present, launch and monitor.
+ml-recall/memory.md	GE7	rule	Monitor live performance; models rot as data drifts; keep backups of models and datasets to roll back.
+ml-recall/memory.md	GE8	rule	Data mismatch: when training data differs from production data, hold out a train-dev set to tell overfitting from mismatch.
+ml-recall/memory.md	GE9	figure	The book's edition locally may be the 2nd (2019) or 3rd (2022).
+net-recall/memory.md	KR1	rule	Non-persistent HTTP costs two round-trip times per object plus transmission time: one RTT for the TCP handshake, one for the request and response.
+net-recall/memory.md	KR2	figure	Persistent connections (HTTP/1.1 default) reuse the TCP connection; pipelining reduces further.
+net-recall/memory.md	KR3	rule	DNS servers cache records for the TTL; caching reduces load and latency; stale records persist until the TTL expires.
+net-recall/memory.md	KR4	figure	DNS is hierarchical: root, TLD, authoritative; local DNS server does iterative queries; root servers' count (13 named, many instances).
+net-recall/memory.md	KR5	term	CDNs place content near users: "enter deep" (Akamai) versus "bring home" (Limelight); DNS redirects clients to a CDN server.
+net-recall/memory.md	KR6	rule	TCP slow start and congestion control: throughput limited early in a connection; short transfers never reach full speed.
+net-recall/memory.md	KR7	figure	Queueing delay grows sharply as traffic intensity La/R approaches 1; never design a system with traffic intensity above 1.
+nist-recall/memory.md	NB1	figure	Passwords used as the only factor must be at least 15 characters; passwords used with another factor at least 8; verifiers should allow at least 64.
+nist-recall/memory.md	NB2	rule	Verifiers shall not impose composition rules (requiring mixtures of character types).
+nist-recall/memory.md	NB3	rule	Verifiers shall not require periodic password changes, but shall force a change when there is evidence of compromise.
+nist-recall/memory.md	NB4	rule	Verifiers shall compare new passwords against a blocklist of commonly used, expected or compromised values.
+nist-recall/memory.md	NB5	rule	No password hints and no knowledge-based security questions.
+nist-recall/memory.md	NB6	rule	Verifiers shall allow password managers and autofill (including paste).
+nist-recall/memory.md	NB7	rule	All printing ASCII characters, the space and Unicode characters should be accepted.
+nist-recall/memory.md	NB8	term	One-time codes sent by SMS or phone call are a "restricted" authenticator.
+nist-recall/memory.md	NB9	figure	At AAL2, verifiers must offer a phishing-resistant option; syncable authenticators (passkeys) are allowed at AAL2 under conditions.
+payments-recall/memory-2.md	RC1	figure	ROSCA (Restore Online Shoppers' Confidence Act, 2010), 15 U.S.C. 8403: it is unlawful to charge a consumer for goods or services sold online through a negative option feature unless the seller (1) clearly and conspicuously discloses all material terms before obtaining billing information, (2) obtains the consumer's express informed consent before charging, and (3) provides simple mechanisms for the consumer to stop recurring charges.
+payments-recall/memory-2.md	RC2	figure,term	ROSCA 8402 also bans "data pass" (post-transaction third-party sellers charging using billing info from the initial merchant) without consent; enforced by the FTC as violations of a trade regulation rule (civil penalties).
+payments-recall/memory-2.md	RC3	figure,term	FTC "Click-to-Cancel" rule: amendments to the Negative Option Rule, announced 16 October 2024, required cancellation to be at least as easy as sign-up (online sign-up, online cancel), disclosures, consent, and no "save" attempts without consent; most provisions were to take effect 14 July 2025.
+payments-recall/memory-2.md	RC4	figure	The Eighth Circuit vacated the whole rule on 8 July 2025 (Custom Communications, Inc. v. FTC), because the FTC skipped the preliminary regulatory analysis required when a rule's annual economic impact exceeds $100 million.
+payments-recall/memory-2.md	RC5	figure,term	California Automatic Renewal Law (Bus. & Prof. Code 17600–17606), amended by AB 2863 effective 1 July 2025: clear and conspicuous disclosure of terms before the subscription, affirmative consent, an acknowledgment with cancellation instructions, online cancellation for consumers who signed up online ("click to cancel" or a prominent cancellation link), annual reminders for subscriptions, notice before a free trial converts and before price changes; consent needed for "save" offers.
+payments-recall/memory-2.md	RC6	figure,term,attribution	Germany's Bürgerliches Gesetzbuch § 312k requires a "Kündigungsbutton" (cancellation button) for consumer contracts concluded online, since 1 July 2022.
+payments-recall/memory-3.md	VT1	figure	Since 1 January 2015, telecommunications, broadcasting and electronically supplied services (TBE) to EU consumers are taxed where the consumer lives; since 1 July 2021 the One Stop Shop (OSS) replaced MOSS and extended to distance sales of goods.
+payments-recall/memory-3.md	VT2	figure	Non-EU businesses selling such services to EU consumers use the non-Union OSS scheme: register in one EU member state of identification, file a quarterly OSS return and pay VAT for all member states there; there is no threshold for non-EU sellers (the EUR 10,000 threshold applies only to EU-established sellers' cross-border sales).
+payments-recall/memory-3.md	VT3	figure	Returns are quarterly, due by the end of the month following the quarter; records kept for 10 years.
+payments-recall/memory-3.md	VT4	figure,term	Electronic interfaces (marketplaces, app stores) can be "deemed suppliers": for electronically supplied services sold through an app store, the store is presumed to be the supplier unless the developer is explicitly designated as supplier and that's reflected in contracts (Article 9a of Implementing Regulation 282/2011).
+payments-recall/memory-3.md	VT5	rule	Business-to-business sales are generally reverse-charged (the business customer accounts for VAT); the seller must check the customer's VAT number (VIES).
+payments-recall/memory-3.md	VT6	figure	UK: a non-UK business selling digital services to UK consumers must register for UK VAT from the first sale (no threshold; the £90,000 threshold does not apply to non-established businesses); standard rate 20%.
+payments-recall/memory-3.md	VT7	figure	Evidence of the customer's location: two non-contradictory pieces (billing address, IP address, bank/card country, SIM) for EU; small-business simplification below EUR 100,000 allows one piece (for EU-established sellers).
+payments-recall/memory-4.md	ME1	figure	CAN-SPAM (US, 2003): applies to commercial messages, including business-to-business; no prior consent needed (opt-out regime).
+payments-recall/memory-4.md	ME2	figure	Requirements: no false or misleading header information; no deceptive subject lines; identify the message as an ad; include a valid physical postal address; tell recipients how to opt out; honor opt-out requests within 10 business days; the opt-out mechanism must work for at least 30 days after sending; can't charge a fee or require more than an email address and opt-out preferences; monitor what others do on your behalf.
+payments-recall/memory-4.md	ME3	figure	Penalties: each separate email in violation is subject to penalties of up to about $51,000+ (inflation adjusted; $53,088 in 2025?).
+payments-recall/memory-4.md	ME4	rule	Transactional or relationship messages (receipts, account notices) are exempt from most requirements but must not contain false routing information; primary purpose test.
+payments-recall/memory-4.md	ME5	figure	UK PECR regulation 22: you must not send unsolicited marketing email to individual subscribers unless they have previously consented; soft opt-in exception: contact details obtained in the course of a sale or negotiations for a sale, marketing your own similar products and services, and the recipient was given a simple opportunity to refuse at collection and in every message.
+payments-recall/memory-4.md	ME6	figure	PECR reg 22 doesn't apply to corporate subscribers (B2B emails to companies), though sole traders and partnerships count as individuals; GDPR still applies to personal data.
+payments-recall/memory-5.md	C1	term,attribution	Connect has had three account types, Standard, Express and Custom; newer docs describe the same choices as "controller properties": who pays Stripe's fees, who is responsible for losses (negative balances), who collects verification requirements, and which dashboard the account gets.
+payments-recall/memory-5.md	C2	rule	With Standard accounts the connected account carries refunds, disputes and negative balances; with Express and Custom the platform is ultimately liable for negative balances.
+payments-recall/memory-5.md	C3	attribution	Charge types: direct charges (created on the connected account; it pays Stripe's fees and handles disputes; the platform takes an application fee), destination charges (created on the platform and transferred; the platform pays fees and is liable for refunds and disputes), separate charges and transfers (platform charges, then transfers to one or more accounts).
+payments-recall/memory-5.md	C4	rule	Refunding a direct charge does not refund the application fee unless refund_application_fee is set; then it is refunded in proportion.
+payments-recall/memory-5.md	C5	rule	With destination charges, a refund can pull the money back from the connected account with reverse_transfer; a dispute debits the platform's balance and the platform may reverse the transfer itself.
+payments-recall/memory-5.md	C6	attribution	For Custom accounts the platform collects verification information itself; Standard and Express use Stripe's hosted onboarding.
+payments-recall/memory-5.md	C7	rule	If a connected account's balance goes negative and the platform is liable, Stripe debits the platform's balance.
+payments-recall/memory.md	SW1	rule	Verify the Stripe-Signature header with the endpoint secret on the raw body. (seen)
+payments-recall/memory.md	SW2	figure	Return 2xx quickly, before slow work. (seen)
+payments-recall/memory.md	SW3	rule	Stripe retries for up to three days with exponential backoff. (seen)
+payments-recall/memory.md	SW4	rule	Events can arrive more than once and out of order; make handlers idempotent by recording processed event IDs.
+payments-recall/memory.md	SI1	figure	Idempotency keys: the server saves the result of the first request with a key, and returns the same result for retries with the same key; keys expire after 24 hours; use V4 UUIDs.
+payments-recall/memory.md	SI2	rule	A retry with the same key but different parameters is an error.
+payments-recall/memory.md	GS1	figure	Since February 2024, Gmail requires bulk senders (5,000+ messages a day) to authenticate with SPF, DKIM and DMARC, offer one-click unsubscribe, and keep spam rates below 0.3% (ideally below 0.1%).
+payments-recall/memory.md	GS2	rule	All senders need SPF or DKIM, valid forward and reverse DNS, and TLS.
+pci-recall/memory.md	PC1	rule	With Checkout, Elements or the mobile SDKs, card details go straight to Stripe and the merchant can validate with the simplest questionnaire (SAQ A for hosted or embedded fields); sending raw card numbers through your own servers puts you in SAQ D.
+pci-recall/memory.md	PC2	figure	Pages that collect payment details must be served over HTTPS (TLS 1.2 or later).
+pci-recall/memory.md	PC3	rule	Every merchant must validate PCI compliance each year; Stripe helps by pre-filling the questionnaire for eligible integrations.
+pci-recall/memory.md	PC4	rule	Using the API with raw card numbers must be specially enabled.
+pci-recall/memory.md	PC5	figure	PCI DSS v4.0 requirements 6.4.3 (authorise and inventory scripts on payment pages) and 11.6.1 (detect changes to payment pages) became mandatory on 31 March 2025.
+pci-recall/memory.md	PC6	figure	In January 2025 the Council removed 6.4.3 and 11.6.1 from SAQ A and replaced them with an eligibility criterion: the merchant confirms its site is not susceptible to attacks from scripts that could affect its e-commerce systems.
+req-recall/memory-2.md	SM1	term	A flat, prioritised backlog loses the big picture: you cannot see what the whole system does or why a story matters ("a bag of context-free mulch").
+req-recall/memory-2.md	SM2	rule	The map's top row (the backbone) is the user's activities/steps in narrative order, left to right; under each step, the stories (tasks/details) hang vertically, more important higher.
+req-recall/memory-2.md	SM3	term	Horizontal lines cut release slices across the map; the first slice is the smallest set that lets a user complete the whole journey end to end (the "walking skeleton").
+req-recall/memory-2.md	SM4	rule	The map is built collaboratively with the team and helps find holes in the story.
+req-recall/memory-2.md	IN1	rule	Good stories are Independent, Negotiable, Valuable, Estimable, Small, Testable.
+req-recall/memory-2.md	IN2	term,attribution	Valuable means valuable to the customer/user; stories should be vertical slices through the layers, not horizontal layers (Wake's "cake" metaphor: a slice through all layers).
+req-recall/memory-2.md	IN3	rule	Small: a few person-days, at most a couple of weeks / fits in an iteration.
+req-recall/memory-2.md	SP1	rule	Splitting patterns include: workflow steps; business rule variations; major effort (do the first case, then the rest); simple/complex; variations in data; data entry methods; defer performance (make it work, then fast); operations (CRUD); break out a spike.
+req-recall/memory-2.md	SP2	rule	Each split should still be a vertical slice delivering some user value; do not split by architectural layer.
+req-recall/memory-2.md	SP3	attribution	Lawrence's flowchart starts by checking the story against INVEST (except Small) before splitting.
+req-recall/memory-2.md	PO1	rule	Podeswa uses story maps as part of planning a release / MVP, with the backbone of user activities and stories arranged under them, and marks MVP or release lines across the map.
+req-recall/memory-3.md	NF1	rule	Functional requirements describe what the system should do; non-functional requirements are constraints on the services or functions (timing, development process, standards) and often apply to the system as a whole.
+req-recall/memory-3.md	NF2	rule	Non-functional requirements are often more critical than functional ones: failing one (e.g. reliability for an aircraft system) can make the whole system unusable.
+req-recall/memory-3.md	NF3	rule	Classification: product requirements (usability, efficiency: performance and space, dependability, security), organisational requirements (environmental, operational, development process), and external requirements (regulatory, ethical, legislative: accounting, safety/security).
+req-recall/memory-3.md	NF4	term	Non-functional requirements are hard to verify when stated as vague goals ("the system should be easy to use"); write them quantitatively so they can be tested.
+req-recall/memory-3.md	NF5	rule	Metrics table: speed (processed transactions/second, user/event response time, screen refresh time); size (megabytes, number of ROM chips); ease of use (training time, number of help frames); reliability (mean time to failure, probability of unavailability, rate of failure occurrence, availability); robustness (time to restart after failure, percentage of events causing failure, probability of data corruption on failure); portability (percentage of target-dependent statements, number of target systems).
+req-recall/memory-3.md	NF6	rule	Non-functional requirements may conflict and interact (e.g. security vs usability, space vs performance) and can generate functional requirements.
+req-recall/memory-4.md	RV1	figure	Requirements validation checks that the requirements define the system the customer really wants; requirements errors are expensive: fixing one after delivery may cost up to 100 times as much as fixing an implementation error.
+req-recall/memory-4.md	RV2	rule	Checks: validity (do they meet users' real needs), consistency (no conflicts), completeness (all functions and constraints included), realism (can be implemented with the available technology and budget), verifiability (can tests be written to show each is met).
+req-recall/memory-4.md	RV3	rule	Techniques: requirements reviews (systematic manual analysis by a team), prototyping (an executable model shown to users), and test-case generation (if a test is hard to design, the requirement is probably hard to implement and should be reconsidered).
+req-recall/memory-4.md	RV4	rule	Validation does not find every problem; requirements changes are inevitable, so the requirements must also be managed through change (requirements management).
+req-recall/memory-4.md	RV5	rule	Reviews can also check verifiability, comprehensibility, traceability and adaptability.
+req-recall/memory.md	PO1	term	User stories in "As a ... I want ... so that ..." form; INVEST criteria (independent, negotiable, valuable, estimable, small, testable).
+req-recall/memory.md	PO2	rule	Acceptance criteria written as Gherkin (Given / When / Then) scenarios; behaviour-driven development.
+req-recall/memory.md	PO3	attribution	Story splitting patterns: by workflow step, by business rule, by data variation, by happy path versus exceptions (Lawrence's patterns).
+req-recall/memory.md	PO4	rule	Minimum viable product versus minimum marketable feature or release; story maps (Patton) with a walking skeleton.
+req-recall/memory.md	PO5	rule	Definition of Ready and Definition of Done.
+req-recall/memory.md	PO6	term	Leading indicators and hypotheses for features (Lean Startup influence); "circumstance-based market segmentation" or jobs to be done.
+req-recall/memory.md	PO7	rule	Personas and journey maps for discovery.
+robots-recall/memory.md	RB1	rule	robots.txt manages crawling, not indexing: a URL blocked by robots.txt can still be indexed (shown without a description) if other pages link to it.
+robots-recall/memory.md	RB2	rule	To keep a page out of results, use a noindex robots meta tag or X-Robots-Tag header, and do not block the page in robots.txt, or the crawler never sees the noindex.
+robots-recall/memory.md	RB3	rule	For private content, use password protection or other authentication; robots.txt is not a security mechanism.
+robots-recall/memory.md	RB4	figure	Google stopped honouring noindex rules inside robots.txt in 2019.
+robots-recall/memory.md	RB5	rule	The Google-Extended token in robots.txt controls whether content is used for Gemini models' training and grounding; it does not affect inclusion or ranking in Google Search.
+search-recall/memory-2.md	IR1	rule	Tokenisation depends on language: apostrophes and hyphens are ambiguous in English, German compounds may need splitting, and Chinese and Japanese are written without spaces, so word segmentation is needed.
+search-recall/memory-2.md	IR2	term	Stop words: dropping very common words was common practice, but web search engines generally do not use stop lists, because good compression and query optimisation make keeping them cheap, and phrase queries such as "to be or not to be" need them.
+search-recall/memory-2.md	IR3	term	Case folding (lowercasing) usually helps, but loses distinctions such as "C.A.T." against "cat" or a name against a common word.
+search-recall/memory-2.md	IR4	rule	Stemming increases recall while harming precision; for English the gains are modest and mixed; it helps more in languages with rich morphology.
+search-recall/memory-2.md	IR5	figure,term,attribution	Porter's algorithm (1980) is the most common English stemmer; lemmatisation uses vocabulary and morphological analysis instead of suffix rules; aggressive stemming conflates words such as "operate", "operational" and "operative" into one stem, hurting precision.
+search-recall/memory.md	FT1	rule	The textual operators (LIKE, ILIKE, ~) lack linguistic support (they do not match derived forms such as satisfies and satisfy), give no ranking of results, and are slow because they cannot use an index and must scan every document.
+search-recall/memory.md	FT2	rule	Full text search parses documents into tokens and normalises them into lexemes (tsvector); queries become tsquery; dictionaries remove stop words and stem; @@ is the match operator.
+search-recall/memory.md	FT3	rule	GIN indexes are the preferred index type for text search; GiST is an alternative that is lossy and needs rechecks.
+search-recall/memory.md	FT4	rule	Ranking (ts_rank, ts_rank_cd) can be expensive because it must read the tsvector of every matching document, and cannot use the index for this.
+search-recall/memory.md	FT5	rule	Storing a precomputed tsvector column (for example a generated column) avoids recomputing it at query time.
+search-recall/memory.md	TG1	figure	pg_trgm measures similarity by counting shared trigrams (three-character sequences), which gives typo-tolerant matching; the % operator uses a similarity threshold (default 0.3); GIN and GiST indexes support it, and also speed up LIKE and ILIKE with leading wildcards.
+security-recall/memory-10.md	EH1	rule	Unhandled errors can reveal stack traces, framework and library versions, file paths, SQL queries and other internals that help an attacker.
+security-recall/memory-10.md	EH2	rule	Use a global error handler that returns a generic message (with a reference ID the user can quote to support) and logs the details on the server.
+security-recall/memory-10.md	EH3	rule	Disable debug or development error pages in production configuration.
+security-recall/memory-10.md	EH4	figure	Return an appropriate HTTP status code (4xx for client errors, 5xx for server errors) and, for APIs, a standard error body such as RFC 7807 problem details.
+security-recall/memory-11.md	TJ1	rule	A third-party script runs with the page's full privileges: it can read the page, including form inputs, and send data anywhere; a compromise at the vendor compromises your page (as in card-skimming attacks).
+security-recall/memory-11.md	TJ2	rule	Defences: Subresource Integrity (SRI) hashes for files that do not change; hosting a reviewed copy yourself; isolating widgets in sandboxed iframes; restricting sources with CSP; controlling what tags a tag manager may load; passing third parties only the data they need through a data layer.
+security-recall/memory-11.md	TJ3	rule	SRI cannot be used for scripts the vendor changes often or generates dynamically, such as tag managers.
+security-recall/memory-12.md	JW1	term	Verifiers must not trust the token's own "alg" header to choose the algorithm; libraries must let the application specify the allowed algorithms, and "none" must be rejected unless the application intends unsecured tokens.
+security-recall/memory-12.md	JW2	rule	Algorithm confusion: a public RSA key used as an HMAC secret lets an attacker forge tokens if the verifier lets the header choose between RSA and HMAC.
+security-recall/memory-12.md	JW3	term	Validate the issuer ("iss") and audience ("aud"), so a token minted for one service is not accepted by another.
+security-recall/memory-12.md	JW4	term	Use explicit typing ("typ") and mutually exclusive validation rules so one kind of JWT cannot be substituted for another.
+security-recall/memory-12.md	JW5	rule	HMAC keys must have sufficient entropy; human-memorable passwords must not be used as keys.
+security-recall/memory-12.md	JW6	figure	Validate all cryptographic operations, and use current algorithms (avoid RSA PKCS#1 v1.5 encryption).
+security-recall/memory-13.md	GQ1	rule	Disable introspection (and GraphiQL / playground) in production, or restrict it to authorised users, so attackers cannot read the whole schema.
+security-recall/memory-13.md	GQ2	rule	Limit query depth, so deeply nested or circular queries (author -> posts -> author ...) cannot exhaust the server.
+security-recall/memory-13.md	GQ3	rule	Limit or analyse query cost/complexity (and the amount of data returned, e.g. pagination limits on lists), rather than only counting requests.
+security-recall/memory-13.md	GQ4	rule	Limit batching and aliases: many operations in one request (array batching, or the same field repeated under aliases) bypass request-count rate limits and enable brute force, e.g. many login attempts in one HTTP request.
+security-recall/memory-13.md	GQ5	rule	Add timeouts on query execution (server, and per resolver) so slow queries are cut off.
+security-recall/memory-13.md	GQ6	rule	Authorisation must be checked in every resolver / at the field and object level (including on edges and nodes), not only at the endpoint; IDOR through node/ID lookups.
+security-recall/memory-13.md	GQ7	rule	Validate all input with strict types, allow-lists, and treat arguments passed into SQL/NoSQL/OS commands as untrusted (injection still applies); use custom scalars for validated formats.
+security-recall/memory-13.md	GQ8	term	Do not return verbose errors or stack traces in production (and field suggestions "Did you mean ..." can leak the schema even with introspection off).
+security-recall/memory-13.md	GQ9	rule	Persisted queries / allow-listed operations for first-party clients reduce the attack surface.
+security-recall/memory-13.md	GQ10	rule	CSRF: do not accept mutations over GET, and be careful with content types that browsers can send cross-site.
+security-recall/memory-14.md	AS1	figure	ASVS 5.0.0 was released in May 2025 (at OWASP Global AppSec EU, Barcelona), replacing 4.0.3 (2021).
+security-recall/memory-14.md	AS2	figure,term	Three levels: L1 the minimum, for all applications (in 4.0 described as "low assurance", fully penetration-testable); L2 for most applications handling sensitive data (the recommended level for most apps); L3 for the most critical applications (high-value transactions, medical, critical infrastructure), requiring deeper verification.
+security-recall/memory-14.md	AS3	rule	Each level includes the one below it; requirements are cumulative.
+security-recall/memory-14.md	AS4	figure,term	In 5.0 the levels were re-based on risk reduction and the effort to implement, and L1 is no longer defined as "testable from outside with no access to code" (the 4.0 black-box definition of L1 was dropped).
+security-recall/memory-14.md	AS5	figure	5.0 has about 350 requirements across 17 chapters (V1–V17), renumbered from 4.0; requirement IDs take the form v5.0.0-1.2.3 to be unambiguous across versions.
+security-recall/memory-14.md	AS6	figure	5.0 removed requirements that were not testable or were duplicates, and dropped direct CWE mappings for each requirement.
+security-recall/memory-14.md	AS7	rule	ASVS is meant to be used as a requirements checklist for developers, as a basis for testing (with the OWASP Web Security Testing Guide), and for procurement/contracts; organisations are encouraged to fork and adapt it rather than apply it blindly.
+security-recall/memory-14.md	AS8	term	ASVS is not a certification; nobody can claim an "ASVS certified" product from OWASP.
+security-recall/memory-15.md	WH1	rule	Verify the Stripe-Signature header with the endpoint's signing secret using the official library (constructEvent); the signature is computed over the raw request body, so the body must not be parsed or modified (e.g. by a JSON body parser) before verification.
+security-recall/memory-15.md	WH2	figure	The signature includes a timestamp; the libraries reject events older than a tolerance (default 5 minutes) to prevent replay attacks.
+security-recall/memory-15.md	WH3	figure	Return a 2xx status quickly, before complex logic that could time out; process events asynchronously (e.g. a queue).
+security-recall/memory-15.md	WH4	rule	Endpoints may receive the same event more than once; make processing idempotent by logging processed event IDs.
+security-recall/memory-15.md	WH5	rule	Stripe does not guarantee delivery in the order events were generated; do not depend on order, and fetch the current object from the API when needed.
+security-recall/memory-15.md	WH6	rule	Only subscribe to the event types you need; Stripe retries failed deliveries with exponential backoff for up to three days in live mode.
+security-recall/memory-15.md	WH7	rule	Exempt the webhook route from CSRF protection in frameworks; use HTTPS.
+security-recall/memory-15.md	WH8	figure	Use a webhook secret and verify the X-Hub-Signature-256 header (HMAC SHA-256 of the payload) with a constant-time comparison.
+security-recall/memory-15.md	WH9	figure	Respond within 10 seconds with a 2XX; GitHub terminates the connection otherwise; queue the work for later.
+security-recall/memory-15.md	WH10	rule	Use the X-GitHub-Delivery header (a unique ID per delivery) to protect against replay / duplicates; check the event type and action before processing.
+security-recall/memory-15.md	WH11	rule	GitHub does not automatically redeliver failed deliveries; you can redeliver manually or via the API.
+security-recall/memory-15.md	WH12	attribution	Subscribe to the minimum events; only accept from GitHub's IP addresses (meta API) as an optional extra.
+security-recall/memory-16.md	OA1	rule	Redirect URIs must be compared by exact string matching (except the port for localhost native apps); no pattern or prefix matching, which enabled open-redirect and code-theft attacks.
+security-recall/memory-16.md	OA2	figure	Clients must use PKCE (or, for confidential clients, the OpenID Connect nonce) to prevent authorization code injection; public clients must use PKCE; authorization servers must support PKCE; use S256, not plain.
+security-recall/memory-16.md	OA3	rule	The implicit grant (response_type=token) should not be used; use the authorization code grant with PKCE instead, so tokens are not exposed in the URL / browser history.
+security-recall/memory-16.md	OA4	rule	The resource owner password credentials grant must not be used.
+security-recall/memory-16.md	OA5	rule	CSRF protection on the redirect: PKCE provides it; otherwise use the state parameter with a one-time value bound to the user agent; OIDC nonce also works.
+security-recall/memory-16.md	OA6	rule	Access tokens should be audience-restricted and sender-constrained (mTLS or DPoP) where possible; refresh tokens for public clients must be sender-constrained or rotated (refresh token rotation) to detect theft.
+security-recall/memory-16.md	OA7	figure	Mix-up attacks: clients using several authorization servers must defend against mix-up (the iss parameter in the authorization response, RFC 9207, or distinct redirect URIs per server).
+security-recall/memory-16.md	OA8	rule	Do not use open redirectors at the client or authorization server; the authorization server must not redirect automatically to an unverified URI on error.
+security-recall/memory-16.md	OA9	rule	Access token privileges should be restricted to the minimum needed (scope, audience).
+security-recall/memory-16.md	OA10	rule	Authorization codes must be single-use, short-lived; if a code is reused, the AS should revoke tokens issued with it.
+security-recall/memory-17.md	FP1	term	Return a consistent message for existing and non-existing accounts ("If that email is in our system, we will send you a reset link") and keep response times uniform, to prevent user enumeration.
+security-recall/memory-17.md	FP2	rule	Rate-limit or otherwise protect the reset request against automated flooding of a user's inbox (and use CAPTCHA if needed).
+security-recall/memory-17.md	FP3	rule	Reset tokens must be randomly generated with a cryptographically secure generator, long enough, stored securely (e.g. hashed), single use, and expire after an appropriate period.
+security-recall/memory-17.md	FP4	rule	Do not build the reset URL from the Host header (host header injection); use a hard-coded / configured trusted domain.
+security-recall/memory-17.md	FP5	rule	Send the link over HTTPS; the reset page should add a Referrer-Policy (no-referrer) to avoid leaking the token through the Referer header to third parties.
+security-recall/memory-17.md	FP6	attribution	After a successful reset, do not log the user in automatically? (OWASP says users should log in again rather than be signed in automatically); invalidate existing sessions (offer or force logging out other sessions), and notify the user that the password was changed.
+security-recall/memory-17.md	FP7	rule	Ask the user to enter the new password twice, and apply the normal password policy.
+security-recall/memory-17.md	FP8	rule	Security questions should not be the sole mechanism; OWASP discourages them.
+security-recall/memory-17.md	FP9	rule	Do not change the account (lock it) merely because a reset was requested.
+security-recall/memory-18.md	MF1	figure,attribution	MFA is the best defence against password-related attacks; Microsoft's figure that MFA would have stopped 99.9% of account compromises is cited.
+security-recall/memory-18.md	MF2	term	Factors: something you know, have, are (and sometimes location / behaviour); passwords plus security questions are both "know" and so not MFA.
+security-recall/memory-18.md	MF3	figure,attribution	Prefer phishing-resistant factors (FIDO2/WebAuthn security keys, passkeys); TOTP apps are good; SMS and phone calls are weaker (SIM swapping, interception) but better than nothing; email codes are weak.
+security-recall/memory-18.md	MF4	rule	Require MFA again (re-authentication) for sensitive actions: changing password, email or MFA settings, disabling MFA, high-value transactions.
+security-recall/memory-18.md	MF5	rule	Provide recovery: single-use backup/recovery codes generated at enrolment, stored hashed; account recovery through support with strong identity checks; resetting MFA must not be easier than bypassing it.
+security-recall/memory-18.md	MF6	rule	When MFA fails after a correct password, tell the user (notify of a failed attempt) since the password is likely compromised; rate-limit MFA attempts (TOTP codes are brute-forceable).
+security-recall/memory-18.md	MF7	rule	Implement MFA at the authentication step, not at a separate page that can be skipped (check the second factor server-side before issuing the full session).
+security-recall/memory-18.md	MF8	term	Offer "remember this device" with care; risk-based / adaptive MFA can reduce prompts.
+security-recall/memory-19.md	FU1	rule	List allowed extensions (allow-list), only business-critical ones; validate after decoding the filename; watch for double extensions (.jpg.php) and null bytes.
+security-recall/memory-19.md	FU2	rule	Don't trust the Content-Type header; validate the file type by its content (magic bytes/file signature) but note signatures can be spoofed too; content-type checks are a quick check only.
+security-recall/memory-19.md	FU3	rule	Change the filename to something generated by the application (e.g. a UUID); if user filenames are kept, restrict characters and length.
+security-recall/memory-19.md	FU4	rule	Set a file size limit (and limits on decompressed size for archives — zip bombs); limit the number of files.
+security-recall/memory-19.md	FU5	rule	Store files outside the webroot, or on a different host/domain; if inside, set write-only permissions / no execute; serve via a handler that maps IDs to files, with Content-Disposition: attachment where appropriate.
+security-recall/memory-19.md	FU6	rule	Run files through antivirus or a sandbox; Content Disaster Recovery/Reconstruction (CDR) for documents such as PDF and Office; image rewriting to strip malicious content.
+security-recall/memory-19.md	FU7	rule	Only allow authorised users to upload; protect upload forms against CSRF.
+security-recall/memory-19.md	FU8	rule	Threats listed: malicious files that exploit parsers (ImageTrick), overwriting existing files, XSS via HTML/SVG, server-side execution (webshells), DoS by large files, phishing pages hosted on your domain.
+security-recall/memory-4.md	CO1	rule	Browsers block scripts from reading cross-origin responses unless the server allows the origin with Access-Control-Allow-Origin; CORS relaxes the same-origin policy, it does not add protection to the server.
+security-recall/memory-4.md	CO2	term	"Simple" requests are sent without a preflight; other requests (non-simple methods or headers, such as JSON content type) trigger a preflight OPTIONS request.
+security-recall/memory-4.md	CO3	rule	For credentialed requests (cookies), the server must send Access-Control-Allow-Credentials: true and a specific origin; the wildcard * is not allowed with credentials.
+security-recall/memory-4.md	CO4	rule	Vary: Origin should be sent when the allowed origin depends on the request, so caches do not serve one origin's response to another.
+security-recall/memory-4.md	CO5	rule	Do not use Access-Control-Allow-Origin: * for anything that is not completely public; validate the Origin against an allow list rather than reflecting it; CORS is not an access-control mechanism, so still check authorisation on the server.
+security-recall/memory-5.md	CS1	rule	A malicious site makes the user's browser send a state-changing request to your site, which arrives with the user's cookies and is treated as genuine.
+security-recall/memory-5.md	CS2	rule	Defences: the synchronizer token pattern (a per-session or per-request token checked by the server), a signed double-submit cookie when state cannot be kept, custom request headers for APIs called by JavaScript, checking Origin or Referer, and Fetch Metadata headers (Sec-Fetch-Site).
+security-recall/memory-5.md	CS3	rule	SameSite cookie attributes (Lax or Strict) reduce CSRF but are defence in depth, not a replacement for tokens.
+security-recall/memory-5.md	CS4	rule	Do not change state with GET requests.
+security-recall/memory-5.md	CS5	rule	Any cross-site scripting (XSS) flaw defeats CSRF defences.
+security-recall/memory-5.md	CS6	rule	Login forms need CSRF protection too (login CSRF).
+security-recall/memory-6.md	CP1	rule	CSP is defence in depth against cross-site scripting and other injection; it does not replace output encoding and input handling.
+security-recall/memory-6.md	CP2	rule	Deliver it as the Content-Security-Policy response header; the meta tag version cannot express some directives (frame-ancestors, reporting).
+security-recall/memory-6.md	CP3	rule	A strict policy uses nonces or hashes for scripts with 'strict-dynamic', plus object-src 'none' and base-uri 'none'; allow-list policies (listing script domains) are often bypassable.
+security-recall/memory-6.md	CP4	rule	Avoid 'unsafe-inline' and 'unsafe-eval'.
+security-recall/memory-6.md	CP5	rule	Roll out with Content-Security-Policy-Report-Only first and collect violation reports before enforcing.
+security-recall/memory-6.md	CP6	rule	frame-ancestors controls who may frame the page (clickjacking), superseding X-Frame-Options.
+security-recall/memory-7.md	MA1	figure	Frameworks bind request parameters to object fields automatically; an attacker adds fields the form did not show (isAdmin, role, balance) and the framework sets them. Also called autobinding or object injection; the GitHub 2012 incident (a Rails mass-assignment flaw let a user add an SSH key to another organisation's repository) is the classic case.
+security-recall/memory-7.md	MA2	rule	Defences: allow-list the bindable fields, or block-list the sensitive ones (allow-listing preferred); use data transfer objects (DTOs) that expose only editable fields.
+security-recall/memory-7.md	MA3	figure	API3:2023 merges two 2019 items, excessive data exposure (returning more properties than the client should see) and mass assignment (accepting properties the client should not set).
+security-recall/memory-7.md	MA4	rule	Prevention: return only the properties the user may read, avoid generic serialisation such as to_json() of the whole object, and validate which properties the user may change; keep response schemas minimal.
+security-recall/memory-8.md	SE1	rule	Renew the session ID after any privilege level change, above all at login, to prevent session fixation.
+security-recall/memory-8.md	SE2	figure	Idle timeout: 2–5 minutes for high-value applications, 15–30 minutes for low-risk ones.
+security-recall/memory-8.md	SE3	figure	Absolute timeout: a maximum session lifetime regardless of activity, typically 4–8 hours depending on how the application is used.
+security-recall/memory-8.md	SE4	rule	Timeouts must be enforced on the server, not only by client-side JavaScript.
+security-recall/memory-8.md	SE5	rule	Logout must invalidate the session on the server, not only delete the cookie; offer a visible logout button.
+security-recall/memory-9.md	OR1	rule	When an application redirects to a URL taken from a request parameter (?next=, ?returnUrl=), attackers can craft links on your trusted domain that send users to phishing sites.
+security-recall/memory-9.md	OR2	rule	Defences: avoid redirects to user-supplied destinations; if needed, map a short ID to a server-side list of URLs, or validate against an allow-list; accept only relative paths on your own site; consider a warning page before leaving the site.
+security-recall/memory-9.md	OR3	rule	Unvalidated forwards (server-side transfers to another handler) can bypass access-control checks.
+security-recall/memory-9.md	OR4	rule	Validation must handle tricks such as protocol-relative URLs (//evil.example), backslashes, encoded characters and javascript: URLs.
+security-recall/memory.md	AZ1	rule	Deny by default; enforce least privilege; validate permissions on every request, server-side, never only in the UI.
+security-recall/memory.md	AZ2	rule	Prefer attribute- or relationship-based access control over role-based for complex apps.
+security-recall/memory.md	AZ3	rule	Check access at the object level, not only the function level; unit and integration tests for authorization.
+security-recall/memory.md	ID1	rule	Check that the user may access each object referenced by an identifier on every request.
+security-recall/memory.md	ID2	rule	Random or indirect identifiers make guessing harder but are not access control.
+security-recall/memory.md	SM1	rule	Centralise secrets in a vault or managed service; no hard-coded secrets; least privilege per secret.
+security-recall/memory.md	SM2	rule	Rotate secrets automatically; detect leaked secrets in repositories and CI (pre-commit hooks, scanning).
+security-recall/memory.md	SM3	rule	Short-lived, dynamic secrets where possible; audit access to secrets.
+security-recall/memory.md	PS1	figure	Argon2id first, then scrypt, then bcrypt (work factor 10 or more), PBKDF2 for FIPS; salts are automatic in these.
+security-recall/memory.md	PS2	figure	A pepper stored separately is optional defence in depth; bcrypt has a 72-byte input limit.
+security-recall/memory.md	SE1	figure	Session IDs with at least 64 bits of entropy; cookies Secure, HttpOnly, SameSite; regenerate the ID after login.
+security-recall/memory.md	SE2	rule	Idle and absolute timeouts; invalidate the session on the server at logout.
+security-recall/memory.md	AU1	term	Generic error messages ("invalid username or password") to avoid account enumeration; same response time.
+security-recall/memory.md	AU2	rule	Multi-factor authentication is the strongest single defence; protect against credential stuffing and brute force with lockout or throttling.
+security-recall/memory.md	AU3	figure	Minimum password length 8 with MFA, 15 without (NIST), maximum at least 64; no composition rules; check against breached passwords.
+security-recall/memory.md	SQ1	rule	Primary defences: prepared statements with parameterised queries, properly built stored procedures, allow-list input validation; escaping user input is strongly discouraged as a last resort.
+security-recall/memory.md	SQ2	rule	Table and column names cannot be parameterised: map from an allow-list.
+security-recall/memory.md	XS1	rule	Output encoding for the context (HTML body, attribute, JavaScript, CSS, URL); frameworks auto-escape, but escape hatches (dangerouslySetInnerHTML, bypassSecurityTrust*) reintroduce the risk.
+security-recall/memory.md	XS2	rule	HTML sanitisation (DOMPurify) when users submit HTML; a Content Security Policy as defence in depth.
+security-recall/memory.md	FU1	rule	Allow-list extensions; do not trust Content-Type; validate the file signature; rename files; store outside the web root or on a separate domain; size limits; scan for malware.
+security-recall/memory.md	LG1	rule	Log authentication and authorization failures and input validation failures; never log secrets, session IDs or passwords; protect logs from injection.
+serving-recall/memory.md	UC1	term	Hosting user-supplied files on the application's own domain is dangerous because browsers may interpret them (content sniffing, plugins) as HTML or script that runs with the application's origin; Google moved such content to separate "sandbox" domains such as googleusercontent.com.
+serving-recall/memory.md	UC2	rule	Even a separate domain has limits; the post discusses per-file or per-user subdomains and signed, short-lived URLs for private content.
+serving-recall/memory.md	UC3	rule	X-Content-Type-Options: nosniff tells browsers not to guess the type and to follow the declared Content-Type; with it, scripts and stylesheets with the wrong type are blocked.
+serving-recall/memory.md	UC4	rule	Content-Disposition: attachment makes the browser download the file instead of displaying it, optionally with a filename.
+serving-recall/memory.md	UC5	figure	A presigned URL grants time-limited access to an object using the signer's permissions; anyone who has the URL can use it until it expires; the maximum lifetime is 7 days with Signature Version 4, and a URL signed with temporary credentials stops working when those credentials expire.
+sms-recall/memory-2.md	T1	figure,attribution	The TCPA (1991) is implemented in the FCC's rules at 47 CFR 64.1200: calls made with an autodialer or an artificial or prerecorded voice to a wireless number need the called party's prior express consent; telemarketing calls of that kind need prior express written consent.
+sms-recall/memory-2.md	T2	attribution	Text messages count as calls under the TCPA.
+sms-recall/memory-2.md	T3	attribution	Prerecorded telemarketing calls to residential landlines also need prior express written consent.
+sms-recall/memory-2.md	T4	figure,attribution	Telemarketing calls are allowed only between 8 a.m. and 9 p.m. in the called party's local time.
+sms-recall/memory-2.md	T5	figure,attribution	Numbers on the National Do-Not-Call Registry may not get telemarketing calls without consent or an established business relationship; callers keep an internal do-not-call list and must honour requests within a set time (formerly 30 days, now 10 business days).
+sms-recall/memory-2.md	T6	figure,term,attribution	In February 2024 the FCC ruled that AI-generated voices are "artificial" voices under the TCPA, so such calls need prior express consent.
+sms-recall/memory-2.md	T7	figure	A 2024 FCC order lets consumers revoke consent by any reasonable means and requires callers to honour it within 10 business days.
+sms-recall/memory-2.md	T8	figure,term,attribution	The FCC's "one-to-one consent" rule (December 2023) was vacated by the Eleventh Circuit in January 2025.
+sms-recall/memory-2.md	T9	figure	The statute gives a private right of action of $500 per violation, up to $1,500 if wilful or knowing.
+sms-recall/memory-2.md	T10	rule	Federal law allows recording a call with one party's consent; some states (California among them) require every party's consent.
+sms-recall/memory.md	SP1	rule	SMS pumping (also called artificially inflated traffic) is when fraudsters use a form that sends SMS, such as a one-time-code request, to send large numbers of messages to number ranges they control, often in specific countries, sharing the revenue with complicit carriers; the business pays for every message.
+sms-recall/memory.md	SP2	rule	Signs: a sudden rise in messages to countries or number ranges you do not normally serve, often sequential numbers, and a low verification conversion rate (codes requested but not entered).
+sms-recall/memory.md	SP3	rule	Controls: allow sending only to countries you serve (geo permissions), rate-limit by phone number, IP and session, add bot detection before sending, slow down repeated requests, monitor conversion rates, and use the provider's automatic fraud blocking (Twilio Verify Fraud Guard).
+time-recall/memory.md	TZ1	figure,term	Distinguishes incremental time (an instant, counted from an epoch, such as UTC) from field-based time (year, month, day, hour as people use them), and "floating" times not tied to any zone (an alarm at 7:00 wherever you are).
+time-recall/memory.md	TZ2	rule	A UTC offset is not a time zone; zones are identified by IANA tz database IDs such as America/Los_Angeles, because offsets change with daylight saving and with government decisions.
+time-recall/memory.md	TZ3	rule	The tz database is updated several times a year as governments change rules.
+time-recall/memory.md	SK1	figure	For a future event entered in local time (a conference at 9:00 in Amsterdam next year), store the local date and time plus the zone ID, not a UTC instant, because the zone's rules may change before the event (his example: a country changing its daylight-saving rules).
+time-recall/memory.md	SK2	rule	Converting to UTC at save time bakes in the rules known on that day; if the rules change, the stored UTC value now maps to the wrong local time.
+time-recall/memory.md	SK3	rule	Past events (timestamps of things that happened) can safely be stored as UTC instants.
+tls-recall/memory.md	TL1	figure	Maximum TLS certificate validity falls from 398 days to 200 days from 15 March 2026, 100 days from 15 March 2027, and 47 days from 15 March 2029.
+tls-recall/memory.md	TL2	figure	The period for reusing domain validation falls in step, to 10 days by 2029.
+tls-recall/memory.md	TL3	figure	Stopped sending certificate expiration notification emails in 2025 (announced January 2025, ended June 2025).
+tls-recall/memory.md	TL4	figure	Will shorten its default certificate lifetime from 90 to 45 days, in stages, by 2028, with authorization reuse shrinking (to about 7 hours).
+tls-recall/memory.md	TL5	figure	Ended OCSP support in 2025 in favour of CRLs.
+tls-recall/memory.md	HS1	rule	The header tells browsers to use only HTTPS for the host for max-age seconds; includeSubDomains extends it to subdomains.
+tls-recall/memory.md	HS2	rule	The first visit is unprotected unless the domain is on the browsers' preload list.
+tls-recall/memory.md	HS3	figure	Preload submission requires max-age of at least one year (31536000), includeSubDomains and the preload directive, and a redirect from HTTP to HTTPS; removal from the list is slow, so every subdomain must support HTTPS first.
+webhooks-recall/memory.md	SW1	figure,term	Three headers: webhook-id, webhook-timestamp, webhook-signature; the signature is HMAC-SHA256 over "id.timestamp.payload", base64-encoded, prefixed with a version ("v1,"); secrets are prefixed "whsec_".
+webhooks-recall/memory.md	SW2	rule	Receivers should reject messages whose timestamp is too far from the current time (a tolerance such as five minutes) to prevent replay.
+webhooks-recall/memory.md	SW3	rule	The webhook-id is unique per message and stays the same on retries, so receivers can deduplicate.
+webhooks-recall/memory.md	SW4	figure	Senders retry failed deliveries with exponential backoff over a long period (days), treat any 2xx as success, and disable endpoints that keep failing, telling the customer.
+webhooks-recall/memory.md	SW5	rule	Several signatures can be sent at once, space-separated, to allow rotating secrets without downtime.
+webhooks-recall/memory.md	SF1	figure	When the server fetches a URL a user supplied, validate the destination: block private and loopback ranges and the cloud metadata address (169.254.169.254); prefer an allowlist where possible.
+webhooks-recall/memory.md	SF2	rule	Resolve the name and check the resulting IP, because names can point to internal addresses, and beware DNS rebinding between check and use; do not follow redirects blindly.
+webq-recall/memory-2.md	EA1	figure	Directive (EU) 2019/882 on the accessibility requirements for products and services; member states had to transpose it by 28 June 2022 and apply the measures from 28 June 2025.
+webq-recall/memory-2.md	EA2	figure	Services covered include: e-commerce services, consumer banking services, e-books and dedicated software, electronic communications services, services providing access to audiovisual media services, elements of air, bus, rail and waterborne passenger transport services (websites, mobile apps, e-tickets, real-time information), and emergency communications (112).
+webq-recall/memory-2.md	EA3	rule	Products covered include: computers and operating systems, self-service terminals (ATMs, ticketing and check-in machines), smartphones, TV equipment with interactive services, e-readers, consumer terminal equipment for e-communications.
+webq-recall/memory-2.md	EA4	figure	Microenterprises (fewer than 10 persons and annual turnover or balance sheet not exceeding EUR 2 million) that provide services are exempt from the service accessibility requirements; microenterprises dealing in products are not exempt but have lighter obligations (no documentation of the disproportionate-burden assessment).
+webq-recall/memory-2.md	EA5	rule	Economic operators can claim fundamental alteration or disproportionate burden, assessed against criteria in Annex VI, documented and renewed every five years.
+webq-recall/memory-2.md	EA6	figure	Transitional: services may continue using products lawfully used before 28 June 2025 until 28 June 2030; service contracts agreed before that date can continue unchanged until they expire, but no longer than five years.
+webq-recall/memory-2.md	EA7	figure	Compliance is presumed when meeting harmonised standards; EN 301 549 is the relevant standard (aligned with WCAG); the Act doesn't name WCAG directly.
+webq-recall/memory.md	CW1	figure	Three metrics: Largest Contentful Paint (good ≤ 2.5 s), Interaction to Next Paint (good ≤ 200 ms; replaced First Input Delay in March 2024), Cumulative Layout Shift (good ≤ 0.1).
+webq-recall/memory.md	CW2	figure	Assessed at the 75th percentile of page loads, separately for mobile and desktop, from field data (Chrome UX Report).
+webq-recall/memory.md	CW3	rule	Lab tools (Lighthouse) cannot measure INP directly; field data differs from lab data.
+webq-recall/memory.md	WC1	rule	Four principles: perceivable, operable, understandable, robust (POUR); levels A, AA, AAA; most laws reference AA.
+webq-recall/memory.md	WC2	figure	Text contrast at least 4.5:1 (3:1 for large text) at AA.
+webq-recall/memory.md	WC3	figure	All functionality available from a keyboard; visible focus; WCAG 2.2 added Focus Not Obscured, Target Size (Minimum) 24 by 24 CSS pixels, Dragging Movements, Accessible Authentication, Redundant Entry, Consistent Help.
+webq-recall/memory.md	WC4	figure	4.1.1 Parsing was removed (obsolete) in 2.2.
