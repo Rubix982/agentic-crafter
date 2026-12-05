@@ -306,3 +306,19 @@ kept from going stale?
 **Opened:** 2026-12-05
 **Question:** The user (2026-12-05): from the capability maps, break down the system to define and build, using both brains' cards; pilot on one company first (E-057).
 **Answer:** All ten companies have a system definition (E-057 pilot, E-058 nine paid sessions; local, experiments/reverse-arch/runs/system/). The cards changed 2 to 4 decisions and added 7 to 28 points per company; every spot-checked change was supported by its card.
+
+### T-034 · Should the company brain shape the business-level analyses?
+
+**Status:** open
+**Parent:** T-032
+**Opened:** 2026-12-05
+**Question:** None of the company brain's 53 cards (compete or avoid, what not to build, pricing, distribution, first customers) were consulted in E-056's ten analyses or E-057/E-058's system definitions; the "entrant view" sections are the author's unaided judgment.
+**Answer:** —
+
+### T-035 · Did the system definitions skip the brains' restraint steps?
+
+**Status:** open
+**Parent:** T-033
+**Opened:** 2026-12-05
+**Question:** The nine sessions added 7 to 28 points each and wrote 4,000 to 7,100 words, but cited "skip when" or "not needed yet" once in total, never re-read a source page for a changed decision, and named a disagreement between sources at most once each (workflow steps 5 to 7); whether a stage-sized cut (first slice for a small team) would keep the changes and drop the maximalism is untested.
+**Answer:** —
