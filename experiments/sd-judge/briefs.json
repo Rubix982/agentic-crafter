@@ -1,0 +1,29 @@
+{
+ "note": "The six briefs of experiments/greenfield-cue-test/briefs (E-001, 2026-11-27), copied unchanged.",
+ "briefs": [
+  {
+   "id": "b1-clinic",
+   "text": "I run three physiotherapy clinics in the same city, with 14 therapists in total. Right now patients phone the front desk to book, and we keep everyone's calendar in a shared Google Calendar.\n\nI want a web app where patients can see open slots and book or cancel appointments themselves, therapists can block out time off, and the front desk can still book on a patient's behalf when someone phones in. We'd like to send a text message reminder the day before each appointment, and charge a $40 fee to the card on file when someone doesn't show up without cancelling at least 24 hours ahead.\n\nWe have about 2,500 active patients. Our developer is a part-time contractor, and we'd like to launch in about three months."
+  },
+  {
+   "id": "b2-drop",
+   "text": "We're a small streetwear brand with an online store on a basic hosted shop platform. Four times a year we release a limited run of one shoe, usually 400 to 600 pairs across all sizes, announced in advance for a specific minute.\n\nAt our last release about 30,000 people showed up in the first two minutes. The site went down, and some people were charged for shoes we didn't have. People also complained that bots bought most of the pairs.\n\nWe want to build our own release page and checkout just for these drops: customers pick a size, pay, and get a confirmation. It has to feel fair. We have two developers who are comfortable building web apps. Our budget is modest, but we can spend more on the days of a release."
+  },
+  {
+   "id": "b3-fleet",
+   "text": "We're a regional delivery company with about 2,000 vans. Each van has a tablet that can send its GPS position.\n\nWe want dispatchers in our control room to see all vans on a live map, and to get an alert when a van has been stopped somewhere unexpected for more than 20 minutes. At the end of each month we need mileage and hours-on-the-road reports per driver, which go to payroll.\n\nSome of our routes go through rural areas with poor mobile coverage. Our in-house IT team is four people, mostly experienced with business applications and SQL databases, and we use one of the mainstream cloud providers."
+  },
+  {
+   "id": "b4-waitlist",
+   "text": "Our university's course registration runs on a student information system from the 1990s. We can't change it. The only way to get data out is a set of CSV files it exports every night, and the only way to put data in is a batch file we upload, which it processes overnight.\n\nStudents hate that when a section is full they just have to keep checking back. We want a new web portal where students can browse courses, join a waitlist for a full section, and get enrolled automatically, in waitlist order, when a seat opens up.\n\nWe have about 18,000 students, and registration week is by far the busiest time. Two developers in central IT will build and run it."
+  },
+  {
+   "id": "b5-foodbank",
+   "text": "I volunteer at a community food bank. We have about 40 regular volunteers, and we need a better way to fill shifts. Right now the coordinator sends a weekly email, people reply, and she tracks who's coming in a spreadsheet.\n\nWe want volunteers to be able to see upcoming shifts and sign up or drop out, and the coordinator to see who's coming and get a heads-up when a shift is short-staffed.\n\nI'm the only person who codes, and I know some Python. There's no budget beyond maybe $10 a month, and whatever we build needs to keep working if I step away."
+  },
+  {
+   "id": "b6-notify",
+   "text": "We run an online store app with around 5 million users across iOS, Android and the web. Different parts of our backend need to tell users things: order shipped, payment failed, password changed, and marketing promotions.\n\nToday each team sends its own emails and push messages with its own code. Users complain about getting the same message twice, and about not being able to turn off promotions.\n\nWe want one shared way for every team to send notifications to users by push, text message and email. A platform team of six engineers will build it."
+  }
+ ]
+}

@@ -11,7 +11,33 @@
 
 ---
 
-## Live card · none open
+## Live card · Card 201 · System-design brain, blind-judged against plain answers (E-047, T-022) · 2026-12-05
+
+1. **WHERE WE ARE.** The company brain's old workflow (cite books and
+   cases) was judged 2.4 to 2.9 points below plain answers out of 10, and a
+   revised workflow (answer first, cards only to change it, one closing
+   sources line) closed the gap (E-046). The system-design brain asks for
+   a brainstorm first but also for page citations in the body and a sourced
+   open-questions list, and has never been judged blind against plain
+   answers.
+2. **WHAT WE ARE DOING.** Answer the six greenfield briefs (E-001) twice
+   each under plain, placebo and the system-design brain's current
+   workflow, judge each brief-sample blind in two orders with a judge
+   prompt adapted word for word from E-036's, and, only if the brain loses
+   by 0.5 or more, run and judge a revised workflow frozen now.
+3. **WHY.** It is not known whether the system-design brain's answers lose
+   to plain ones the way the company brain's did; the user's one report
+   ("vastly improved output quality") was not a blind comparison.
+4. **WHAT IS AFFECTED.** system-design-brain/SKILL.md (Workflow, Output,
+   Limits); README's system-design limits; crafter's routing note;
+   threads T-022; a new experiments/sd-judge/.
+5. **CONCLUSION IF WE DO IT.** If the brain's answers score within 0.5 of
+   plain, the brainstorm-first workflow already protects it and stays. If
+   they score 1.0 or more below, the brain crowds out answers as the company
+   brain did, and the revised workflow ships if it closes the gap while its
+   answers still cite the brain's sources.
+6. **CONSEQUENCE OF NOT DOING IT.** The largest brain keeps a workflow
+   that may make design answers worse, with no evidence either way.
 
 ## Closed cards
 

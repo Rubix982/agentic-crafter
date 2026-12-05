@@ -1309,3 +1309,37 @@ passes $12. Score delivery with score.py unchanged.
 - company-brain/SKILL.md (Workflow replaced, Limits updated); crafter/SKILL.md (routing note); both reinstalled
 
 **Closed:** 2026-12-05
+
+### E-047 · Judge the system-design brain blind against plain answers (T-022)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 2h
+
+**Description:**
+Live card in CARD.md (Card 201); thread chosen by the user ("T-022"),
+billed runs approved with it. New folder experiments/sd-judge/ modelled on
+experiments/company-test (E-035, E-036, E-046). briefs.json holds the six
+greenfield briefs (experiments/greenfield-cue-test/briefs, written for
+E-001, never used to build cards). run.py: one `claude -p --bare` answer
+per brief, condition and sample in an empty temporary folder, Opus 5.5,
+at most 600 words: A plain; P placebo (list the design decisions and
+trade-offs first); B brain (run index and show, follow its workflow; the
+live SKILL.md appended); C revised (same prompt as B, skill-c.md
+appended). judge.py: E-036's judge prompt with only the domain words
+changed (founder → team, advice → design), seeded order, two orders per
+brief-sample, --conds. score.py: per answer, page citations, named brain
+sources and words. Stage 1: A, P, B for two samples (36 answers) and 24
+judgments of (A, P, B). Stage 2, only if B − A is −0.5 or worse: C for two
+samples and 24 judgments of (A, P, C). Predictions in design.md, frozen and
+pushed before any call. Expected about $12 for stage 1 and $8 for stage 2;
+stop if the total passes $25.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
