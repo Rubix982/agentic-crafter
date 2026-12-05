@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 204 · Inferring a funded company's architecture from its public pages (E-052, T-031) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 204 · Inferring a funded company's architecture from its public pages (E-052, T-031) · 2026-12-05
 
 1. **WHERE WE ARE.** The system-design brain has only been judged by a
    Claude judge's taste (E-047, E-051: level with plain on public
@@ -38,7 +44,14 @@
    unchecked guesses, and the brain's value for design stays a matter of
    one judge's taste.
 
-## Closed cards
+   **Result.** Stopped by its own rule before any billed call: no
+   VC-funded application company with a whole-system write-up dated after
+   July 2026 was found (0 qualified from 16 web queries, 300 aggregator
+   posts and 94 HN stories). What exists after the cutoff is infrastructure
+   vendors, one-component posts and vendor case studies. Inferred diagrams
+   of funded companies stay unchecked until the ground truth comes from
+   elsewhere (older write-ups with names removed, or people who know the
+   systems). $0.
 
 ### Card 203 · Revised brain workflows on other people's questions, two judges (E-051, T-027) · 2026-12-05
 

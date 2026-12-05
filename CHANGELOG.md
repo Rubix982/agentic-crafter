@@ -266,3 +266,4 @@
 - [E-047] System-design brain judged blind: earlier workflow 6.00 vs plain 8.46 (crowd-out, as the company brain); revised workflow 8.58 vs 7.62, best in 21 of 24; shipped; T-026, T-027 opened; $19.29 — experiments/sd-judge/results.md, findings [E-047]
 - [E-050] Coding-styles brain judged blind: earlier workflow 6.54 vs plain 8.62 (crowd-out); revised 7.71 vs 8.04, level not better; shipped; T-028 opened; $10.64 — experiments/code-judge/results.md, findings [E-050]
 - [E-051] Revised brain workflows on 24 public questions, two Claude judges: level with plain (held in 5 of 6 brain-and-judge cells, mean +0.04; coding under Sonnet −0.75); Limits updated in all three brains — experiments/public-briefs/results.md
+- [E-052] Reverse-architecture test stopped by its rule: no funded company with a post-cutoff whole-system write-up found (0 of 16 queries, 300 aggregator posts, 94 HN stories); $0 — experiments/reverse-arch/results.md

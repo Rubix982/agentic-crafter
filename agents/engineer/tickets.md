@@ -1498,7 +1498,7 @@ passes $30.
 
 ### E-052 · Infer funded companies' architectures from public pages, scored against their own write-ups (T-031)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1526,6 +1526,9 @@ co1 to co6, hashes and scores.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design.md (frozen 2c4877e; deviations a7a141c, c2be816), results.md; selection.json local only
+- agents/shared/findings.md → "[E-052]"
+- Result: stop rule fired, 0 qualifying companies; no billed calls ($0).
 
-**Closed:** —
+**Closed:** 2026-12-05
