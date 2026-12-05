@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 79708,
+ "stop_reason": "end_turn",
+ "session_id": "4d3b52df-90ae-4cf4-b6fc-ee7dc726c707",
+ "total_cost_usd": 0.171685,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 406,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 8467,
+  "output_tokens_details": {
+   "thinking_tokens": 6866
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 406
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 8467,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 406,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 406,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 8467,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 406,
+   "webSearchRequests": 0,
+   "costUSD": 0.171685,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6866,
+   "cacheCreationEphemeral5mInputTokens": 406,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and trade-offs\n\n**1. How pairs are allocated**\n- **First come, first served:** Exciting, but it rewards bots and fast connections, and it squeezes all the traffic into a few seconds.\n- **Random queue at the start time:** Keeps the drop moment and shuffles early arrivals. You still need a site that can survive the spike.\n- **Timed draw:** The fairest option, and it spreads traffic over the entry window. It has less adrenaline, and some winners' payments will fail.\n\n**2. When to charge**\n- **Charge at checkout with no reservation:** This is how people got charged for shoes you didn't have.\n- **Reserve a pair, then pay within a time limit:** Prevents overselling, but you need logic to expire and release unpaid reservations.\n- **Save the card, charge only winners:** Nobody pays for nothing. Some later charges will be declined or need the bank's extra verification step (3-D Secure).\n\n**3. Where stock is tracked**\n- **Redis:** Fast, but it's another system to run.\n- **Postgres with conditional updates:** 600 pairs is tiny, and Postgres is reliable and familiar. Choose this.\n\n**4. Bot defense**\n- **CAPTCHA (e.g., Cloudflare Turnstile):** Cheap, but only stops lazy bots.\n- **Phone-verified accounts:** Costs bots real money and adds only mild friction for people.\n- **Removing duplicates** by card, phone and normalized address: The most effective option, but it needs time between entry and allocation. That favors a draw.\n\n**5. Build vs. buy**\nWith two developers, buy payments (Stripe), CAPTCHA, SMS verification and any waiting room. Build only allocation and orders.\n\n## Recommendation: a timed draw\n\nKeep the announced minute, but make it the moment entry opens, not the moment stock runs out. The cost is that customers get \"you won\" instead of buying instantly. Sneaker buyers know this format from Nike's SNKRS draws.\n\n1. **Enter (e.g., a 30-minute window):** The customer verifies a phone number, picks a size, passes Turnstile and saves a card with a Stripe SetupIntent, which doesn't charge it. Host the release page as static files on a CDN. Run the entry API on serverless functions or a couple of containers, with managed Postgres. 30,000 entries over 30 minutes is about 17 per second, which is easy even with a burst at opening.\n2. **Draw:** After entry closes, remove duplicates (one entry per phone, card and address). Then shuffle the entries for each size using a recorded random seed. Pick exactly as many winners as you have pairs in each size, plus an ordered waitlist.\n3. **Charge:** Charge winners' saved cards with Stripe idempotency keys, so a retry can never charge someone twice. If a card is declined or needs verification, send a payment link valid for about 12 hours. If it expires, offer the pair to the next person on the waitlist. You only ever charge for pairs that exist, so overselling can't happen.\n4. **Confirm:** Email everyone, winners and non-winners. Publish the number of entries and pairs per size. Being open about the numbers is a big part of feeling fair.\n\n## If you must keep a live drop\n\nUse a hosted waiting room that shuffles everyone who arrives before the start time (e.g., Queue-it, or Cloudflare Waiting Room; check which plan includes random ordering). Let people through in batches sized to the remaining stock. Reserve a pair in a single database statement when someone picks a size:\n\n```sql\nUPDATE stock SET available = available - 1\nWHERE sku = $1 AND available > 0 RETURNING sku;\n```\n\n- Hold the pair for 10 minutes.\n- Create the Stripe payment only after the hold exists.\n- Confirm the order only when Stripe's webhook reports a successful payment.\n- Run a background job that releases expired holds and automatically refunds any payment that arrives after its hold expired.\n\nExpect bots to do better here than in a draw.\n\n## Operations\n\n- **Release days:** Pay for higher tiers only on those days. Scale up the database in advance, raise the function concurrency limits and turn on the waiting room.\n- **Testing:** Load-test at three times last release's turnout (e.g., with k6). Before each release, have staff do a full rehearsal using Stripe's test mode.\n- **Admin screen:** Build one that cancels suspicious orders and offers those pairs to the waitlist.\n\n## How this fixes last release's problems\n\n- **Site went down:** The page is static on a CDN, and traffic is spread out or held in a queue.\n- **Charged for missing shoes:** Customers are only charged for pairs already set aside for them.\n- **Bots:** Duplicates are removed before anyone wins.",
+ "ttft_ms": 66690,
+ "type": "result",
+ "duration_ms": 79763,
+ "uuid": "b9ca0cd8-4bbc-4b20-85e0-6325f179263a",
+ "ttft_stream_ms": 916,
+ "time_to_request_ms": 24,
+ "first_content_frame_ms": 917,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

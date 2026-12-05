@@ -202,7 +202,9 @@ To re-read pages yourself, put the book PDFs under `~/code/books` (or set `SD_BO
 
 - **Earlier tests** of whether the cards help at all, including one where they did not beat noise, are listed in [`experiments/README.md`](experiments/README.md).
 
-**Limits.** In the design tests, Claude wrote the design points, wrote the cards and judged the matches, so they are not blind. A blind test, with design points written by a person, is set up and waiting for input. Cards cover chosen chapters, not whole books, so silence is not evidence. The vendor sources (AWS, Azure, model providers) describe their own services and lean toward them.
+**Judged blind (E-047).** On six design briefs, a separate Claude session scored answers that followed the brain's earlier instructions (cite sources in the body, list open questions with sources) 6.0 out of 10 against 8.5 for plain answers, lower in 23 of 24 judgments: the same crowding-out found for the company brain. With the instructions changed as for the company brain (design from the team's situation first, then check it against the cards and change it only where a card changes what to do, sources in one closing line), the brain's answers scored 8.6 against 7.6 and were picked best in 21 of 24, while all still cited the books. The judge is one model, and the briefs and the new instructions are the card author's ([`experiments/sd-judge/`](experiments/sd-judge/)).
+
+**Limits.** In the earlier design tests, Claude wrote the design points, wrote the cards and judged the matches, so they are not blind. A blind test, with design points written by a person, is set up and waiting for input. Cards cover chosen chapters, not whole books, so silence is not evidence. The vendor sources (AWS, Azure, model providers) describe their own services and lean toward them.
 
 ## A second brain: coding styles (in progress)
 

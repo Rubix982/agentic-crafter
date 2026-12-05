@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X gives the most useful plan for this team: it says to trial existing physio software first, and its fallback build plan is specific and low-risk, with a database rule against double bookings, a secure link for collecting cards on phone bookings, staff confirmation before any no-show charge, clinic ownership of all accounts, and a one-clinic phased rollout that drops the fees first if time runs short. Z is close behind and alone notes that current patients have no card on file. Y has good points, such as Stripe's duplicate-charge protection and the risk of fraud through texted login codes, but it is padded with citations and notes about its own sources."
+ },
+ "cost": 0.04589,
+ "dry_run": false
+}

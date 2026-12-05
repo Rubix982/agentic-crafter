@@ -1,0 +1,126 @@
+{
+ "duration_api_ms": 101269,
+ "stop_reason": "end_turn",
+ "session_id": "3d6afe5d-0b0a-4ec5-aa20-80fb8a49ccab",
+ "total_cost_usd": 0.5219642,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 52781,
+  "cache_read_input_tokens": 295056,
+  "output_tokens": 9948,
+  "output_tokens_details": {
+   "thinking_tokens": 5695
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 52781
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3509,
+    "cache_read_input_tokens": 51975,
+    "cache_creation_input_tokens": 806,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 806,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 9948,
+   "cacheReadInputTokens": 295056,
+   "cacheCreationInputTokens": 52781,
+   "webSearchRequests": 0,
+   "costUSD": 0.5219642,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5695,
+   "cacheCreationEphemeral5mInputTokens": 52781,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TLmv5qxxbDYkZNcwprWrRd",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show ddd.generic-parts-sourcing ddd.core-domain accelerate.core-built-in-house ddia.check-then-write-race ddia.prevent-or-apologize time.instants-and-zones",
+    "description": "Show build-or-buy, double-booking and time cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01MDXAJU46PSB4pSBXBRwNcv",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show pay.card-data-scope pay.idempotency-keys cron.scheduled-jobs websec.sms-pumping ddd.legacy-replacement ddia.history-or-current-state",
+    "description": "Show payment, scheduling, SMS and migration cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01KHeonsMjeF1o9HNM6zrEU3",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page ddia 247 | head -40; echo ----; python3 $L page ddd 356 | head -30; echo ----; python3 $L page pay-stripe-pci-guide 1 | head -20",
+    "description": "Check source pages for decision-changing cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 17,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Start by pricing a product before planning a build.** Nothing in your spec is specific to your clinics. Jane App and Cliniko are both built for physio practices with several locations. Out of the box they handle:\n- online booking by therapist and location\n- front-desk booking\n- therapist time off\n- text reminders\n- cards on file and no-show fees\n- charting and insurance billing, which you'll probably want next\n\nFor 14 therapists, expect very roughly $250\u2013600 a month including texts (check current prices). You could be live within weeks, and your contractor would spend their time moving you off Google Calendar instead of building a scheduler. Trial both, and build only if a trial finds something you need that they can't do.\n\n**If you build anyway**, keep it small:\n\n- **Shape:** one web app (Django, Rails or Laravel) on a managed Postgres database with point-in-time backups. You'll have about 150 bookings a day, so one server and nothing more complicated.\n- **Double booking is the rule that matters.** A patient booking online and the front desk booking by phone can both see 10:00 as free and both save it. Checking first and then saving won't catch this in Postgres. Instead:\n  - Put appointments and time-off blocks in one table.\n  - Add a constraint that stops two active rows for the same therapist from overlapping in time (`EXCLUDE USING gist (therapist_id WITH =, slot WITH &&)`, which needs the btree_gist extension). The database then refuses the second booking.\n  - Show the patient \"that slot was just taken\".\n- **Time:** store each appointment's local date and time with its time zone name (`America/\u2026`), not just UTC. Store therapists' working hours as weekly rules. Daylight saving still shifts reminder times in a single city.\n- **Saving cards:** use Stripe's own card fields (Checkout in setup mode, or Elements), so card numbers never reach your servers. That keeps you on the shortest yearly card-security form (PCI SAQ A).\n  - Patients who book by phone get a text link to add their card. Staff never type card numbers into your app.\n  - Record the wording of the no-show policy the patient agreed to, and when. You'll need it when patients dispute a charge with their bank.\n- **No-show fee:**\n  - The front desk marks a no-show, and only then is the card charged.\n  - Each charge carries the appointment ID as its idempotency key (a Stripe feature), so a retry can never charge twice.\n  - Make $40 and 24 hours editable settings, and allow waivers.\n  - Keep a history of who booked, cancelled or moved each appointment, and when. That's your evidence when someone says \"I did cancel.\"\n  - Handle declined cards. Check the signature on Stripe's webhook calls and ignore repeated events.\n- **Reminders:**\n  - Run one daily job (say 10:15) and mark each appointment as reminded, so a repeated run doesn't text twice. Get an alert if the job doesn't run at all.\n  - Keep treatment details out of the message and honour STOP replies.\n  - In the US, start Twilio's business texting registration (A2P 10DLC) in week one, because approval can take weeks.\n  - Text only your own country's numbers. Rate-limit any form that sends codes by text, because fraudsters use those forms to send paid texts at your expense.\n- **Access and privacy:**\n  - Patients see only their own appointments. The server must check who owns each appointment on every request; being logged in isn't enough.\n  - Use three roles: patient, therapist, front desk.\n  - Physio appointments count as health information. Under US law (HIPAA), that means signed agreements (BAAs) with your host, your text provider and your email provider.\n\n**Roll it out in stages:**\n1. **Months 1\u20132:** staff-only scheduling replaces Google Calendar. Import future appointments, make the old calendar read-only, and optionally give therapists a calendar feed for their phones.\n2. **Months 2\u20133:** patient self-booking and reminders.\n3. **Last:** no-show charging, once patients have cards on file and you've announced the policy.\n\nBefore anything is designed, have your contractor spend a day at a front desk.\n\n**Questions for you:**\n- Does cancelling within 24 hours count as a no-show, or carry a different fee?\n- Which country and province or state are you in? That decides the health-privacy and texting-consent rules.\n- Can patients book any therapist, or only their own after an assessment?\n\nSources: Evans, *Domain-Driven Design*, pp. 322 and 353\u2013356; Kleppmann, *DDIA*, p. 247; Skeet, \"Storing UTC is not a silver bullet\"; Stripe's PCI guide and its idempotency and webhook docs; Kubernetes CronJob docs; Twilio on SMS pumping.",
+ "ttft_ms": 5286,
+ "type": "result",
+ "duration_ms": 104679,
+ "uuid": "dcadb07c-41f8-4816-9151-22a12060b8d0",
+ "ttft_stream_ms": 1302,
+ "time_to_request_ms": 452,
+ "first_content_frame_ms": 1303,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

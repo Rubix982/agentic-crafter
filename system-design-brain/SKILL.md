@@ -26,42 +26,44 @@ Tool: `python3 <this skill's folder>/lookup.py`
 
 ## Workflow
 
-1. **Brainstorm first, without the cards.** Write your own numbered list of
-   design points for this system. The cards are for checking that list, not
-   for writing it.
+1. **Design from the team's situation first, without the cards.** Work out
+   what this team should build: their users and load, their people, budget
+   and deadline, the rules they are under, and the decisions in front of
+   them. Prefer specifics that fit them (products, settings, limits,
+   numbers) to general principles.
 2. **If the user arrived with a stack or plan already chosen, the first point
    is build-or-buy.** Name the off-the-shelf option (a product, a SaaS or a
    managed service) once, with a rough cost, before designing the build. In
    tests this was the one question that disappeared when the user opened
    with their own plan.
-3. **Map your points to cards.** Run `index` (use `search` only for a quick look-up mid-discussion), then `show` the
-   matching cards. Mark each point:
-   - *confirm*: the card agrees and adds nothing; say nothing extra;
-   - *sharpen*: the card adds a concrete rule, number or failure story; fold
-     it in, with its source;
-   - *change*: the card shows the point is wrong, or that two of your points
-     contradict each other; fix the design and say why.
-4. **Scan the index for cards that apply but that you missed.** Add them.
-   In a test, this step added about one point for every four brainstormed.
-5. **Respect "skip when".** For small, low-stakes or short-lived systems most
-   cards should come back "not needed yet". Keep the design small and say
-   which questions you skipped on purpose.
-6. **Surface disagreements.** Where cards or books disagree (e.g. Evans vs
-   Kleppmann on rules that span units, buy vs build the core), state both
-   sides and leave the choice to the user.
-7. **Check before you rely on it.** For any card that changes a decision,
-   run `page` on its source. If the source is on this machine, read the
-   passage and confirm it says what the card says. If it is not, `page`
-   prints the recorded check: the card's quote was found on the cited page
-   when it was audited, but nobody has re-read the passage around it now.
-   Say which of the two your claim rests on.
+3. **Then check the design against the cards.** Run `index` (use `search`
+   only for a quick look-up mid-discussion), then `show` the cards that bear
+   on the design, including ones for points you did not think of. They are
+   for checking the design, not for writing it.
+4. **Change the design only where a card changes what the team should do:**
+   a risk they have not seen, a wrong choice, a step in the wrong order, a
+   number that breaks the plan. Put the point in your own words, inside the
+   part of the design it changes. A card that agrees with the design adds
+   nothing; leave it out. Respect "skip when": for small, low-stakes or
+   short-lived systems most cards are "not needed yet".
+5. **Where sources disagree on a choice that matters here** (e.g. Evans vs
+   Kleppmann on rules that span units), give both sides in a sentence and
+   leave the choice to the user.
+6. **Check before you rely on it.** For any card that changes a decision,
+   run `page` on its source; if the source is not on this machine, `page`
+   prints the recorded check instead.
 
 ## Output
 
-- The design, with sourced points cited briefly: (Kleppmann, DDIA, p. 248).
-- An **open questions** list. For each: decided / open / set aside by the
-  user, what depends on it, and its source.
-- A **not covered** line for points with no card. For features built on a
+- The design, written for this team, with a card's point folded in only
+  where it changed the design. Keep books, pages and failure stories out of
+  the body unless one is the reason for a decision; then a clause.
+- Open questions only where the user has to decide, one line each.
+- End with one line of sources for the points you took from cards (book
+  and page, or document). Do not mention the brain, the cards or this
+  workflow.
+
+Coverage, for choosing cards (not for the answer). For features built on a
   language model, the llm.* cards (OWASP Top 10 for LLM Applications 2025;
   Anthropic, "Building effective agents", 2024) cover when an agent is
   warranted, tool permissions under prompt injection, model output as
@@ -124,6 +126,12 @@ Tool: `python3 <this skill's folder>/lookup.py`
 - Tested on two brainstorms (findings [E-016] in ~/code/agentic-crafter):
   35 of 41 points found a source, 22 were sharpened, 1 decision changed,
   and 11 points were added.
+- Judged blind (experiments/sd-judge, E-047, 2026-12-05): on six design
+  briefs, answers that cited sources in the body under the earlier workflow
+  scored 6.0 of 10 against 8.5 for plain answers, below plain in 23 of 24
+  judgments. With the workflow above they scored 8.6 against 7.6, best in
+  21 of 24, and every one still cited the books. One judge model, six
+  briefs written by the card author, 600-word answers.
 
 ## Sources covered
 

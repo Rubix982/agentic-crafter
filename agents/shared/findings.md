@@ -2657,3 +2657,12 @@ E-036 found that answers consulting the company brain carried the cards' points 
 - All three predictions held (gap closed, delivery kept by a small margin, workflow credited by 2.34 points). The revised workflow now ships in company-brain/SKILL.md.
 - The workflow was written after reading this judge's complaints and tested on the same briefs, so it is fitted to this judge; delivery fell from E-036's 3.25 to 2.17, partly because the rubric predates 40 of the cards.
 Confidence: medium (one judge model, six briefs, two samples; a large effect against the control).
+
+## [E-047] Finding: the system-design brain crowded out answers too, and the revised workflow reverses it
+
+_Date: 2026-12-05_
+
+Six greenfield design briefs (E-001), two samples each, judged blind with E-036's judge prompt adapted to design (domain words only). Under its earlier workflow (brainstorm first, but sourced points cited in the body and a sourced open-questions list), the brain's answers scored 6.00 against plain's 8.46, below plain in 23 of 24 judgments, with about 12 page citations per answer. Under the E-046-style revision (design from the team's situation first, then check against the cards, change only where a card changes what to do, one closing sources line, never mention the brain) they scored 8.58 against plain's 7.62, best in 21 of 24, below plain in 1, and all 12 still cited the books. Every brief moved the same way (B − A from −1.5 to −3.25; C − A from +0.75 to +1.25).
+- A brainstorm-first step was not enough: what the answer is asked to show (citations in the body) decided the loss.
+- The revised workflow now ships in system-design-brain/SKILL.md; crafter's routing note says the same for both brains and no longer asks to name the brain behind each point.
+Confidence: medium-high for this judge (large, consistent effect on every brief); one judge model, the card author's briefs, no LLM features exercised.

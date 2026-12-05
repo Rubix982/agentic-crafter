@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most specific and correct design advice: it starts with a realistic buy-or-build decision, then covers outbox publishing, per-channel duplicate checks just before sending, queue claim timeouts, preference checks at send time, Apple's push opt-in rules, message expiry, separate email subdomains and SMS fraud controls. Y is a solid, well-structured design with useful operational advice, while X has a small error: it claims the API-side key check stops duplicates when the queue delivers a message twice, but that needs a check at send time."
+ },
+ "cost": 0.044649999999999995,
+ "dry_run": false
+}

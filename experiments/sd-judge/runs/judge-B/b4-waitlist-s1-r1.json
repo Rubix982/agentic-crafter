@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three propose the same sound design (one app, one Postgres database and a nightly job that treats the SIS as the official record and checks results against the next export), but Z covers the most hard cases that fit this team, such as one student waitlisted for two sections of the same course, add/drop cutoffs, dry runs with an admin preview, testing against archived exports and a runbook, while Y is close behind and X buries good points under page citations and stray notes."
+ },
+ "cost": 0.045375,
+ "dry_run": false
+}

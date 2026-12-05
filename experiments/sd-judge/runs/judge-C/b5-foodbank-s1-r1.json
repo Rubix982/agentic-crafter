@@ -1,0 +1,21 @@
+{
+ "brief": "b5-foodbank",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three rightly say to try an existing sign-up tool first, but Z's fallback fits the team best: a Google Sheet with a short daily alert script costs nothing and needs no hosting, and Z specifies the layout, the short-shift highlighting formula, the alert script, co-owners and settings kept in cells, so a non-coder can run it; Y instead falls back to a well-designed but harder-to-hand-over custom Django app, and X describes its fallback only vaguely."
+ },
+ "cost": 0.046415,
+ "dry_run": false
+}

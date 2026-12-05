@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three rightly say to try Jane or Cliniko first and keep any build to one app with one database. X goes furthest on the specific failures a part-time contractor would hit: preventing overlapping bookings with a Postgres exclusion constraint, time zones and daylight saving for the 24-hour rule, making sure reminders and charges can't fire twice, checking that Stripe notifications are genuine, and SMS pumping fraud. Its citations add clutter and nothing to the design, and Y does better on how open slots are worked out and on checking whether late cancellations also get the fee."
+ },
+ "cost": 0.05569,
+ "dry_run": false
+}

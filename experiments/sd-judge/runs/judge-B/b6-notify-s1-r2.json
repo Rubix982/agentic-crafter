@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives a clear, correct and actionable design with one owner per message type, a duplicate check at the API repeated before each send, preferences checked at send time, separate high-priority and bulk queues, a shadow-run migration and a sensible split of the six engineers, while Z wrongly relies on the API key check alone to stop duplicates when the queue redelivers a message, and Y buries useful detail under citation padding, leaves build-versus-buy open and makes using the platform optional, which undercuts the fix for duplicate messages."
+ },
+ "cost": 0.049155000000000004,
+ "dry_run": false
+}

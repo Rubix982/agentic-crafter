@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three suggest much the same sound design (managed PostgreSQL, offline buffering on the tablet, uploads that are safe to resend, and treating lost signal as different from a stopped van), but Z adds the most specific practical safeguards: GPS timestamps instead of drifting tablet clocks, retry backoff so 2,000 tablets don't reconnect at once, one alert per stop, an alarm if the stop job stops running, a trial period of silent alerts for tuning, and day and month boundaries in local time, plus the tachograph caveat and pointed open questions; Y is strong on payroll grace periods and device management, and X is correct but less thorough."
+ },
+ "cost": 0.045755,
+ "dry_run": false
+}

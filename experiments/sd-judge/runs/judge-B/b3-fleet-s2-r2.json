@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z sets out the key trade-offs for this team's skills and constraints, then adds concrete touches the others lack: newest point uploaded first so the map stays fresh, a queue to absorb backlog bursts, four map states, late stops re-checked, flagged gap-filled shifts for payroll review, and a replay simulator for testing; X is nearly as strong, and Y has good content but is padded with page citations and confusing notes about its own sources."
+ },
+ "cost": 0.05703,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b2-drop",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z recommends the same sound timed-draw design as X, then adds a fairness method customers can check for themselves (publish a hash of the random seed before the drop and the seed afterwards), stronger anti-bot steps such as blocking virtual phone numbers and grouping address variants, and realistic cost and timeline estimates; X is strong but thinner on these points, and Y buries useful extras under citation padding and notes about its own sources."
+ },
+ "cost": 0.04639,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three get the core right: the SIS stays the official record, the portal holds only waitlists, one app with Postgres, and a checked, safe-to-repeat nightly job. Z adds the most useful specifics on top: check for a switched-off vendor waitlist module first, ask whether the batch file can reserve seats, return students to their original place when a seat is taken, block runs with abnormal row counts or add volumes, alert if no batch is produced, protect student records, and test against a fake SIS and then a no-upload trial term. Y is solid on operations, and X explains its trade-offs clearly but leaves out failure handling and testing."
+ },
+ "cost": 0.048034999999999994,
+ "dry_run": false
+}

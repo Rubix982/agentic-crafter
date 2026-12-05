@@ -1,0 +1,150 @@
+{
+ "duration_api_ms": 111041,
+ "stop_reason": "end_turn",
+ "session_id": "42e2b1c0-fa63-4ce2-a79d-36d34b4a104d",
+ "total_cost_usd": 0.524475,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 50511,
+  "cache_read_input_tokens": 268720,
+  "output_tokens": 10904,
+  "output_tokens_details": {
+   "thinking_tokens": 5983
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 50511
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5608,
+    "cache_read_input_tokens": 49951,
+    "cache_creation_input_tokens": 2064,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2064,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 10904,
+   "cacheReadInputTokens": 268720,
+   "cacheCreationInputTokens": 50511,
+   "webSearchRequests": 0,
+   "costUSD": 0.524475,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5983,
+   "cacheCreationEphemeral5mInputTokens": 50511,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01L2uM8FWVabRmSCxSwY1wQZ",
+   "tool_input": {
+    "command": "F=~/.claude/projects/-private-var-folders-l4-m2hkdpt50bj34vq1pb4-82jc0000gn-T-sj-gkgbbrq5/9d0ffc01-439a-4a6a-a2c3-b1da04bd5079/tool-results/b8z342l7l.txt; wc -l $F; cut -c1-120 $F | sed -n '1,150p'",
+    "description": "Show first 150 index lines, trimmed"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TTaJShnP7GukWGK1H23hhk",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show sdi.notification-pipeline ddd.generic-parts-sourcing push.device-tokens mail.sender-requirements mail.marketing-consent ddia.retry-twice",
+    "description": "Show core notification-related cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01CpQboRxfw2J2tFrEjHo2GS",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show releaseit.protect-critical-callers releaseit.business-made-traffic-spikes sre.request-classes bl.avoid-fallback appstore.rules-that-shape-design dora.internal-platform",
+    "description": "Show cards on isolation, spikes, fallback and platform"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01JMEHjqnVuQGRuVVL1AhPtu",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show websec.sms-pumping ddd.legacy-replacement time.instants-and-zones ddia.queue-or-log cost.budget-is-not-a-cap pay.webhook-events",
+    "description": "Show cards on SMS, migration, time zones, queues, cost, webhooks"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01QoN3aJ9SAW3HpsXWyWyLNU",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page bl-fallback \"Convert fallback into failover\" | head -40; echo ======; python3 $L page sdi 160 | head -60",
+    "description": "Check fallback and notification pipeline source pages"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XTbDh8D3xnnFwRBHgMvHzd",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page ddd 356 | head -50; echo =====; python3 $L page google-senders \"Requirements for sending 5,000\" | head -40",
+    "description": "Check build-or-buy and email sender source pages"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 19,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I checked my own design against the design-brain cards. It holds up, with one change. Before your six engineers build anything, price the products that already do this.\n\n**Build or buy first.** Six engineers cost roughly $1M+ a year. Products like Courier and Knock already handle routing, templates and preferences. Braze and Customer.io add marketing campaigns; at 5M users, expect a six-figure yearly contract (a rough guess, so get quotes). You pay for delivery either way: Apple and Google push are free, Amazon SES is about $0.10 per 1,000 emails, and Twilio texts are about $0.008 each in the US and much more abroad. Evans finds that ready-made products for generic needs are \"usually not worth the trouble\", but he names workflow systems with API hooks as the case where they worked (*Domain-Driven Design*, p. 356). A notification service is close to that case, so this is your call. The design below applies either way.\n\n**Design**\n\n1. **Teams send events, not messages.** Each team calls `notify(event_id, user_id, type, data)`. A registry gives each notification type one owning team, a category and its allowed channels. The platform then picks the channel and template. Some of today's duplicates are two teams sending the same news, and the registry stops that.\n2. **Remove duplicates by event ID.** Put a unique constraint on `event_id` in the notification log and check it before handing anything to a provider. Exactly-once delivery is impossible, so retries must be safe (Xu, *System Design Interview*, p. 160; Kleppmann, *DDIA*, p. 517).\n3. **Three categories.**\n   - Security (password changed): users can't turn it off.\n   - Transactional (order shipped, payment failed).\n   - Marketing: opt-in per channel, with a per-user cap.\n\n   Check preferences before every send (Xu, p. 161). The UK needs prior consent for marketing email, with a narrow exception for existing customers. US opt-outs must take effect within 10 business days, and each email needs a postal address (CAN-SPAM). Above 5,000 emails a day, Gmail requires DMARC and one-click unsubscribe, and spam complaints must stay under 0.3%. Send marketing from its own subdomain so complaints about it don't hurt password emails.\n4. **Keep marketing from blocking urgent messages.** Give each channel and priority its own queues and workers, so a promotion to 5M users can never delay a security notice (Nygard, *Release It!*, p. 119; *SRE Workbook*, p. 39). Alert on the age of the oldest queued message, and drop expired promotions rather than send them late (AWS Builders' Library). Warn the store's backend teams before big push campaigns, because opens arrive all at once (*Release It!*, p. 88).\n5. **Providers (the one change to my first draft).** I had planned to switch to a backup provider only when the main one fails. Amazon's guidance says such a backup path goes untested until the day it is needed, and then it fails or makes the outage worse. If you want two SMS or email providers, send live traffic through both all the time (AWS Builders' Library, \"Avoiding fallback\").\n6. **Keeping contact data clean.**\n   - Store one push token per app install with a last-seen date. Delete it when the push service rejects it, and treat about one month without contact as stale (Firebase).\n   - Take bounces and complaints from provider webhooks into a suppression list. Verify each webhook's signature, drop duplicates, and don't assume they arrive in order.\n   - SMS: allow only the countries you serve and set spend alerts. An alert does not cap spending.\n7. **Time zones.** Store each user's time zone so marketing can respect quiet hours and send at local times.\n8. **Privacy.** Every provider handles personal data for you, so GDPR requires a contract with each. The log holds personal data too: set a retention period and handle deletion requests within a month (GDPR Arts. 12, 28).\n9. **Rollout.** Move one notification type at a time, starting with the ones users get twice (Evans, p. 322). Run the platform as a product for the other teams. DORA found that making a platform mandatory lowered throughput (DORA 2024, pp. 49, 53).\n\n**First slice:** \"order shipped\" by email and push, with duplicate removal and preferences, live for one team.\n\n**Left out on purpose:** running in several regions at once, the choice of queue technology, and exactly-once delivery.\n\n**Open questions**\n- **Build or buy:** open, and most other decisions depend on it (Evans, p. 356).\n- **Marketing campaign tool:** open. If marketing buys one, it must read your preference store, or users will again be unable to turn off promotions.\n- **Delivery-time targets per category** (for example, security notices within one minute): open (*SRE Workbook*, p. 39).\n- **Countries for SMS:** open (Twilio).\n- **Legal basis for your existing marketing list:** open; this needs a lawyer.\n\n**Not covered by the cards:** an in-app inbox. Apple's guideline 4.5.4 requires explicit in-app opt-in for promotional push, and Android 13+ needs a runtime notification permission; both of these come from my own knowledge.\n\n**Checked sources:** I re-read the source passages for Xu p. 160, Evans p. 356 and the AWS fallback article. The other citations rely on the skill's earlier audit, which found each quote on the cited page; I did not re-read those passages.",
+ "ttft_ms": 8311,
+ "type": "result",
+ "duration_ms": 113196,
+ "uuid": "dcf91f8f-c58e-4f07-9d08-1a8fc4d807af",
+ "ttft_stream_ms": 893,
+ "time_to_request_ms": 23,
+ "first_content_frame_ms": 893,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

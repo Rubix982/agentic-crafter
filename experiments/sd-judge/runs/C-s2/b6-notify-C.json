@@ -1,0 +1,142 @@
+{
+ "duration_api_ms": 153528,
+ "stop_reason": "end_turn",
+ "session_id": "b25d1b26-f9c3-4a6f-8e31-f3f5bc49850e",
+ "total_cost_usd": 0.8034898,
+ "usage": {
+  "input_tokens": 30,
+  "cache_creation_input_tokens": 70942,
+  "cache_read_input_tokens": 573899,
+  "output_tokens": 16694,
+  "output_tokens_details": {
+   "thinking_tokens": 8769
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 70942
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2063,
+    "cache_read_input_tokens": 70952,
+    "cache_creation_input_tokens": 1494,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1494,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 16694,
+   "cacheReadInputTokens": 573899,
+   "cacheCreationInputTokens": 70942,
+   "webSearchRequests": 0,
+   "costUSD": 0.8034898,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8769,
+   "cacheCreationEphemeral5mInputTokens": 70942,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Rv8onBGn5zk1vgpw73S6s3",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show sdi.notification-pipeline push.device-tokens mail.sender-requirements mail.marketing-consent websec.sms-pumping ddia.retry-twice",
+    "description": "Show notification, push, email and SMS cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01PWXHrVuQJmLWLioH6kJq1W",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show bl.queue-backlog releaseit.business-made-traffic-spikes releaseit.protect-critical-callers sre.request-classes ddia.distributed-transactions ddd.generic-parts-sourcing dora.internal-platform ddd.legacy-replacement",
+    "description": "Show queueing, priority, outbox and platform cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01UmHfcqG1TkyihahTSWp5Vv",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page google-senders \"Requirements for sending 5,000 or more messages per day\" | head -60; echo ----; python3 $L page releaseit 90 | head -60",
+    "description": "Check Gmail sender rules and Release It! page 90"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01SnsuTYeyqhZYJTwXUpoiBi",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page sdi 160 | head -50; echo ----; python3 $L page bl-queue-backlogs \"Separating workloads into separate queues\" | head -40; echo ----; python3 $L page mail-canspam 7704 | grep -n -i \"10 business days\\|business days\" | head",
+    "description": "Check notification, queue backlog and CAN-SPAM sources"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Y8v33UsurVbweUHyUJizLv",
+   "tool_input": {
+    "command": "cat > draft.md <<'EOF'\n**Buy or build first.** Every retailer needs this. Braze, Iterable or Customer.io handle campaigns, preferences and frequency caps. Knock, Courier or open-source Novu route transactional messages through SES/SendGrid, Twilio and FCM/APNs. At 5M users, expect a six-figure yearly quote for a marketing suite (get real quotes). Weigh that against six salaries plus on-call. A common split: buy campaigns, build a thin transactional core. If you build, here is the shape.\n\n**One API: events, not messages.** Teams call `notify(type, user_id, data, idempotency_key)` and never choose channels or addresses. Each type (`order.shipped`, `payment.failed`, `security.password_changed`, `promo.*`) is registered once, with one owning team, a category, default channels and templates. One owner per type ends duplicates where two teams both announce a shipment.\n\n**Duplicates.** Exactly-once delivery is impossible, so make the gap small:\n- Producers record the event in the same transaction as the business change (an outbox). Nothing is lost, and nothing goes out for a rolled-back order.\n- Keys come from the business fact (`order-123:shipped`), not random IDs. A unique constraint on the notification log turns retries into no-ops.\n- Each delivery (notification \u00d7 channel) has a state that workers check before calling the provider.\n\n**Preferences and the law.**\n- Security messages can't be turned off. Users pick channels for transactional ones. Marketing is opt-in per channel.\n- Check preferences when sending, not when queuing. A campaign that sits in a queue for hours must not reach someone who opted out in the meantime.\n- Gmail requires one-click unsubscribe on marketing email above 5,000 messages a day, plus SPF, DKIM, aligned DMARC and a spam rate under 0.3%. US law allows 10 business days to honour an opt-out. The UK and EU need prior consent. Honour opt-outs immediately.\n- Keep promotions out of transactional messages. \"Your order shipped, 20% off\" can count as marketing.\n- Cap marketing per user per week across all teams, and send only in daytime in the user's stored time zone. Security messages skip both.\n\n**Separate lanes.** Give security, transactional and marketing their own queues and workers, so a campaign to all 5M users (about 10M sends) can't delay a password-change alert. Alert on the age of the oldest message in each lane. Spread campaigns over hours: a push to everyone at once also sends a crowd to your store. Link to cacheable landing pages and warn the store's on-call.\n\n**Channels.**\n- Email: use separate subdomains for transactional and marketing mail, so complaints about promotions don't hurt receipts. Bounces and complaints feed one suppression list.\n- Push: store each install's token with a last-seen time. Delete it on UNREGISTERED, skip installs idle about a month, and unbind it on logout.\n- SMS: it is costly and a fraud target. Send only to verified numbers, in allowed countries, with per-user caps and a spend alert.\n- Don't keep a standby provider that only runs in outages. If you use two, send traffic through both all the time.\n\n**Log.** Keep IDs, type, template version and status, not message bodies (they contain reset links). Purge old rows from the first release.\n\n**Rollout.** First slice: the preference centre, `order.shipped` and one campaign. Then move every marketing sender (opt-out only works once nothing bypasses the platform). Then move transactional flows team by team. Require only that messages to customers go through the platform. Make templates and new types self-service.\n\n**Open questions**\n- Buy campaigns and build transactional, or build everything?\n- Which messages justify SMS, and in which countries?\n\nSources: Xu, *System Design Interview* 2E p. 160; Kleppmann, *DDIA* pp. 360\u2013361, 517; Nygard, *Release It!* pp. 88\u201390; AWS Builders' Library on queue backlogs and fallback; Google email sender guidelines; 15 U.S.C. \u00a77704; Firebase FCM token guide; Twilio on SMS pumping.\nEOF\nwc -w draft.md",
+    "description": "Write draft answer and count its words"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 24,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd build it as one service that teams send events to. The service, not the teams, decides the channel, checks the user's settings and sends. Before building it, price the products that already do this.\n\n**Buy or build.** Braze, Iterable and Customer.io handle marketing campaigns, user settings and limits on how often someone gets messages. Knock, Courier and the open-source Novu route transactional messages through SES or SendGrid, Twilio and FCM/APNs. At 5 million users, expect a marketing suite to cost six figures a year (get real quotes). Compare that with six salaries plus on-call. A common split is to buy the campaign tool and build a small core for transactional messages. If you build, here is the shape.\n\n**One API: teams send events, not messages.** Teams call `notify(type, user_id, data, idempotency_key)` and never choose channels or addresses. Each type (`order.shipped`, `payment.failed`, `security.password_changed`, `promo.*`) is registered once, with one owning team, a category, default channels and templates. One owner per type stops duplicates like two teams both announcing a shipment.\n\n**Duplicates.** You can't guarantee a message arrives exactly once, so make the gap small:\n- A team saves the event in the same database transaction as the business change (an \"outbox\" table). Nothing is lost, and nothing is sent for an order that was rolled back.\n- Build the key from the business fact (`order-123:shipped`), not a random ID. A unique constraint on the notification log turns retries into no-ops.\n- Each delivery (one notification on one channel) has a status that workers check before calling the provider.\n\n**User settings and the law.**\n- Security messages can't be turned off. Users choose channels for transactional messages. Marketing is opt-in per channel.\n- Check settings at send time, not when the message is queued. A campaign queued for hours must not reach someone who opted out in the meantime.\n- Gmail requires one-click unsubscribe on marketing email from senders of more than 5,000 messages a day, plus SPF, DKIM and DMARC set up for your domain, and a spam-report rate under 0.3%. US law allows 10 business days to honour an opt-out, and the UK and EU need prior consent. Honour opt-outs immediately anyway.\n- Keep promotions out of transactional messages. \"Your order shipped, 20% off\" can count as marketing.\n- Limit marketing per user per week across all teams, and send it only in daytime in the user's saved time zone. Security messages skip both rules.\n\n**Separate queues by priority.** Give security, transactional and marketing messages their own queues and workers. Then a campaign to all 5 million users (about 10 million sends) can't delay a password-change alert. Alert on the age of the oldest message in each queue. Spread campaigns over hours, because a push to everyone at once also sends a crowd to your store. Warn the store's on-call before big sends.\n\n**Channels.**\n- Email: send transactional and marketing mail from separate subdomains, so spam complaints about promotions don't hurt delivery of receipts. Bounces and complaints go into one list of addresses you no longer send to.\n- Push: store each app install's push token with the time it was last seen. Delete it when FCM says it's no longer registered, skip installs idle for about a month, and detach it on logout.\n- SMS: it's expensive, and fraudsters target it to run up message charges. Send only to verified numbers, in countries you allow, with per-user limits and a spending alert.\n- Don't keep a backup provider that only runs during outages. Use two only if both carry traffic every day.\n\n**Log.** Keep IDs, type, template version and status, but not message bodies, because they contain password-reset links. Delete old rows on a schedule from the first release.\n\n**Rollout.** Start with the settings page, `order.shipped` and one campaign. Then move every marketing sender, because opt-out only works once nothing goes around the platform. Then move transactional messages team by team. The only rule should be that messages to customers go through the platform. Let teams add templates and new types themselves.\n\n**Open questions**\n- Buy a campaign tool and build transactional, or build everything?\n- Which messages are worth SMS, and in which countries?\n\nSources: Xu, *System Design Interview* 2E p. 160; Kleppmann, *DDIA* pp. 360\u2013361, 517; Nygard, *Release It!* pp. 88\u201390; AWS Builders' Library articles on queue backlogs and fallback; Google email sender guidelines; 15 U.S.C. \u00a77704; Firebase guide to push tokens; Twilio on SMS pumping fraud.",
+ "ttft_ms": 10162,
+ "type": "result",
+ "duration_ms": 156811,
+ "uuid": "4c78553c-6ca7-4e13-ab26-a3ffa7f40b08",
+ "ttft_stream_ms": 1493,
+ "time_to_request_ms": 860,
+ "first_content_frame_ms": 1493,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

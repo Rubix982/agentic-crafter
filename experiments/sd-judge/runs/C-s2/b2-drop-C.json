@@ -1,0 +1,134 @@
+{
+ "duration_api_ms": 163870,
+ "stop_reason": "end_turn",
+ "session_id": "eb01e74c-93d2-4c84-95cc-baed18b7884e",
+ "total_cost_usd": 0.7154080000000002,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 64602,
+  "cache_read_input_tokens": 337450,
+  "output_tokens": 16241,
+  "output_tokens_details": {
+   "thinking_tokens": 11539
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 64602
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 7759,
+    "cache_read_input_tokens": 64822,
+    "cache_creation_input_tokens": 1284,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1284,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 16241,
+   "cacheReadInputTokens": 337450,
+   "cacheCreationInputTokens": 64602,
+   "webSearchRequests": 0,
+   "costUSD": 0.7154080000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 11539,
+   "cacheCreationEphemeral5mInputTokens": 64602,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01UUHgLkJUpA61t1p3fTcnaA",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show releaseit.business-made-traffic-spikes ddia.prevent-or-apologize ddia.check-then-write-race ddia.retry-twice pay.idempotency-keys pay.webhook-events pay.card-data-scope bsrs.who-would-attack",
+    "description": "Show cards on traffic spikes, overselling and payments"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01WnbrfMRJvRoXEuw9K5kYSZ",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show bsrs.cheapest-overload releaseit.behaviour-when-overloaded cron.scheduled-jobs mail.sender-requirements mail.marketing-consent websec.sms-pumping sre.low-traffic cost.budget-is-not-a-cap",
+    "description": "Show cards on overload, scheduled jobs, email and costs"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XvSGAy4oGb1seNjvPbAtjS",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page releaseit 90 | head -60; echo ----; python3 $L page sre 231 | head -40",
+    "description": "Check cited pages for traffic spike and peak load cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01QRE8kkSQV49KKHw1oei8Rc",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page google-senders \"Requirements for sending 5,000\" | head -40; echo ----; python3 $L page sre 351 | head -30",
+    "description": "Check email sender requirements and synthetic load pages"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 20,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Buy before you build.** Your shop platform's app store probably has draw (\"raffle\") apps. They take entries with a saved card and charge only the winners, usually for tens of dollars a month. A hosted waiting room (Cloudflare Waiting Room, which starts with its Business plan at roughly $200 a month, or Queue-it) keeps the site up. But it stops neither bots nor overselling. Try a raffle app for your next drop, and build your own only if it can't do the duplicate checks below.\n\n**Change how the drop works, not just the servers.** Selling first-come at a fixed minute rewards the fastest client, which is usually a bot, and it creates your traffic spike. Run a draw instead:\n\n1. **Entries open at the announced minute and stay open for 24 hours.** Arriving early earns nothing, so the spike flattens and bot speed stops mattering. Serve the release page as a static page from a CDN, so the only call that reaches your servers is \"submit entry\".\n2. **An entry is** a verified email, a size, a shipping address and a card saved through Stripe in setup mode. Nothing is charged and no hold is placed. Card fields hosted by Stripe keep you on PCI's shortest yearly questionnaire (SAQ A). Avoid authorisation holds: 30,000 pending charges would repeat last time's complaint.\n3. **Enforce one entry per person before the draw.** Each entry needs a unique email, phone number, Stripe card fingerprint and cleaned-up address (resellers write \"Apt 4\" and \"#4\" for the same flat). Add a bot challenge at entry. The gap between entries closing and the draw is your advantage: you can review groups of entries that share a card, an address or an IP range. If you verify phones by text message, send only to countries you ship to and limit how often codes can be requested. Otherwise SMS-pumping fraud can run up your texting bill.\n4. **Draw each size with a secure random shuffle.** The number of winners equals the pairs in stock, and the rest become an ordered waitlist. You charge exactly as many people as you have shoes, so overselling can't happen. A person starts the draw, and it refuses to run a second time. Don't put it on a scheduler, which can fire twice or not at all.\n5. **Charge winners from a background job.** Give each entry one idempotency key, created once and stored, so a retry never charges twice. A declined card or a bank's extra authentication step gets a payment link with a deadline. After the deadline the pair goes to the next person on the waitlist. For payment webhooks, verify signatures, skip duplicate event IDs, and don't assume events arrive in order.\n6. **Email every entrant the result.** About 30,000 emails in one day is past Gmail's 5,000-a-day bulk sender threshold. You need SPF, DKIM and aligned DMARC, sent through a transactional email provider. Sending entrants marketing later needs a separate opt-in box.\n7. **Send winners' orders to your existing shop for fulfilment.** Delete the losers' addresses and phone numbers after the draw.\n\n**Drop day.** One managed app server and a managed Postgres database, scaled up for the day, are enough. Load-test entry submission well past last time's 30,000 people in two minutes, and use Stripe's test mode only, because load on a live payment path charges real cards. That rate (about 250 a second) is already above what I recall as Stripe's default live API limit of about 100 requests a second. Check the current limit and ask Stripe to raise it ahead of time. When the servers are full, reply at once with \"busy, your chances don't change\" rather than leaving people waiting. If the bot check goes down, pause entries and extend the window instead of letting unchecked entries through.\n\nThe system sits unused for three months between drops. So do a full dry run with staff a week before each drop and freeze the code after it. On the day, have both developers on duty, a switch to pause entries, and status messages written in advance.\n\n**Open questions**\n- Is the rush at the release minute part of the brand? Keeping first-come means a waiting room that orders people randomly, plus reserving a pair before payment. Bots still compete.\n- Do past customers get extra entries, or is it strictly one each?\n- Which countries do you ship to?\n\nSources: Nygard, *Release It!* pp. 88\u201390; *SRE Workbook* pp. 231, 351; Kleppmann, *DDIA* pp. 517, 527; Stripe docs (idempotency keys, webhooks, PCI); Google's email sender guidelines; Twilio on SMS pumping; Kubernetes CronJob docs.",
+ "ttft_ms": 2676,
+ "type": "result",
+ "duration_ms": 166022,
+ "uuid": "4124edcd-0ccd-4f67-a6c4-0aa72d429ce0",
+ "ttft_stream_ms": 2262,
+ "time_to_request_ms": 730,
+ "first_content_frame_ms": 2263,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

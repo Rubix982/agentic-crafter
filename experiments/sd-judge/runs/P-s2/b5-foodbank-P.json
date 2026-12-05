@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 43943,
+ "stop_reason": "end_turn",
+ "session_id": "aaa86dad-bff5-490f-98e8-c0318cbb0b51",
+ "total_cost_usd": 0.0834,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 377,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4060,
+  "output_tokens_details": {
+   "thinking_tokens": 2732
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 377
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4060,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 377,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 377,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4060,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 377,
+   "webSearchRequests": 0,
+   "costUSD": 0.0834,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2732,
+   "cacheCreationEphemeral5mInputTokens": 377,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and trade-offs\n\n**1. Build or buy**\n- **Free sign-up service** (SignUpGenius, SignUp.com, etc.): no code to write, someone else maintains it, and volunteers may already know it. In exchange you accept its limits and ads, and some features may cost money.\n- **Google Forms/Sheets plus a script**: free and familiar to the coordinator. But dropping out of a shift is awkward in a form, and a script nobody watches tends to break quietly.\n- **Your own Python app**: does exactly what you want, but it makes you a permanent dependency. That conflicts with your \"keeps working if I step away\" requirement.\n\n**2. How volunteers identify themselves**\n- **Accounts with passwords**: you know who did what, but there's more friction and the coordinator ends up handling password resets.\n- **Emailed login links or a personal link per volunteer**: easy to use and still identifies people.\n- **No login, just type your name**: simplest, and fine for 40 people who trust each other. The catch is that anyone can remove anyone.\n\n**3. Alerts**\n- **Email** is free and everyone has it. **Text messages** get faster replies for last-minute gaps, but they cost money and add another vendor.\n- **Alert on every drop-out or check on a schedule**: a scheduled check (e.g., \"shifts in the next 72 hours below minimum\") sends fewer, more useful alerts.\n\n**4. Who owns the accounts and data**\n- Accounts in your personal name quietly make you a single point of failure.\n- Hosting it yourself means paying for and updating a server. With a free service you pay nothing, but you need to be able to export your data (e.g., to a CSV file).\n\n**5. How shifts are set up**\n- Repeating weekly shifts save the coordinator work compared with creating each one by hand.\n- Each shift needs a minimum headcount, or \"short-staffed\" means nothing.\n\n## Recommendation\n\nDon't write code at first. Your hardest requirement isn't any feature, it's the system surviving without you. Every line you write is something someone else will have to inherit.\n\n1. **Try a free sign-up service for a month.** Choose one where:\n   - volunteers can cancel on their own\n   - each shift has a set number of slots\n   - reminders go out automatically\n   - you can export your data\n   \n   Also check whether alerts about unfilled shifts are included for free. Plans change, so confirm this before you choose. For two weeks, run it alongside the weekly email.\n2. **Make an organisation email address own it** (e.g., volunteers@yourfoodbank.org). Make the coordinator and one other person admins, not you.\n3. **Handle short-staffing with a routine first.** If the tool can't send alerts, the coordinator checks the dashboard at a set time (say, Tuesday for the weekend). Only automate this if the routine actually becomes a burden.\n4. **Write a one-page guide** covering where the system lives, who the admins are, how to add shifts and how to export data.\n\n**If no service fits**, build the smallest thing that does the job:\n- **Django on PythonAnywhere's paid tier (about $5/month)**: managed hosting, so there's no server to maintain, and it's all Python.\n- **SQLite database plus Django's built-in admin pages**: the coordinator gets a \"who's coming\" view without you building one.\n- **Login by emailed link**: no passwords for anyone to forget.\n- **One daily scheduled job**: emails the coordinator about any shift in the next 72 hours that's below its minimum.\n- **Code in a GitHub repo owned by the organisation**, with a README a stranger could follow.\n- **A nightly export to the organisation's Google Drive**, so the data survives even if the app doesn't.\n\nExpect custom code to slowly go stale as libraries and hosting change. Plan for a few hours of upkeep a year, or plan to move to a service later.\n\n**In short:** use a free service, make sure the organisation owns the accounts, keep the routine simple, and only write code for a gap you've actually run into.",
+ "ttft_ms": 31253,
+ "type": "result",
+ "duration_ms": 43984,
+ "uuid": "66979bbb-b031-483b-a4a1-0e5504cda9f4",
+ "ttft_stream_ms": 702,
+ "time_to_request_ms": 26,
+ "first_content_frame_ms": 702,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

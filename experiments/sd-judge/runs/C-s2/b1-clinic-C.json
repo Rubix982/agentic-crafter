@@ -1,0 +1,142 @@
+{
+ "duration_api_ms": 144547,
+ "stop_reason": "end_turn",
+ "session_id": "321cf422-7d54-47c9-93dd-ece897b73154",
+ "total_cost_usd": 0.5255618000000001,
+ "usage": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 43625,
+  "cache_read_input_tokens": 233844,
+  "output_tokens": 13029,
+  "output_tokens_details": {
+   "thinking_tokens": 8444
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 43625
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4669,
+    "cache_read_input_tokens": 44806,
+    "cache_creation_input_tokens": 323,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 323,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 22,
+   "outputTokens": 13029,
+   "cacheReadInputTokens": 233844,
+   "cacheCreationInputTokens": 43625,
+   "webSearchRequests": 0,
+   "costUSD": 0.5255618000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 8444,
+   "cacheCreationEphemeral5mInputTokens": 43625,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01R1K9qv6nSbZWywo27yM4WM",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show ddd.generic-parts-sourcing accelerate.core-built-in-house ddia.check-then-write-race ddia.source-of-truth ddd.legacy-replacement time.instants-and-zones cron.scheduled-jobs",
+    "description": "Show cards on buying, double booking, migration, time and schedules"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Ap9iDH8rLtWxUBnJZv5g8Y",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show pay.card-data-scope pay.recurring-consent-and-cancel pay.idempotency-keys pay.webhook-events websec.sms-pumping websec.reset-and-sign-in-links websec.object-ids-not-access",
+    "description": "Show cards on payments, SMS fraud and sign-in links"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01KTQFyG5KuMxakFpqsQ4Jvz",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show bsrs.hold-sensitive-data privacy.processors-and-requests sdi.notification-pipeline stories.map-the-first-release bsrs.restore-from-loss webq.accessibility-baseline releaseit.business-rules-when-dependency-down",
+    "description": "Show cards on sensitive data, notifications, first release and backups"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_015psCLpB62XKjkhQ3Quc4yD",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page ddia 247 | head -60; echo ----; python3 $L page ddia 249 | grep -i -n -B2 -A4 \"exclusion\\|overlap\" | head -30",
+    "description": "Check the cited DDIA pages on write skew and overlap constraints"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TuL3H13icA2164mtWdG2Jd",
+   "tool_input": {
+    "command": "L=<repo>/system-design-brain/lookup.py; python3 $L page pay-stripe-pci-guide \"SAQ\" | head -40; echo ----; python3 $L page cron-k8s-cronjob \"Job creation\" | head -25; echo ----; python3 $L page sms-twilio-preventing-fraud \"rate\" | head -20",
+    "description": "Check Stripe PCI, Kubernetes CronJob and Twilio fraud sources"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 17,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd start by trialling Jane App and Cliniko rather than building. If you still build, there are five things a part-time contractor is likely to get wrong.\n\n**Try both products for two weeks.** Both are made for physio clinics. They already handle online booking by clinic and therapist, front-desk booking, time off, SMS reminders and charging a card on file; test the no-show fee step during the trial. Both also sign the health-privacy contracts you'll need. For 14 therapists, expect a few hundred dollars a month (get current quotes). Three months of a part-time contractor costs roughly $20\u201340k, and then you maintain the system forever. Booking software isn't what makes your clinics different, so build only if the trial shows a gap you can't live with.\n\n**If you build:**\n\n*Shape.* One web app in whatever framework your contractor knows best. Use PostgreSQL, a managed host, Stripe for payments, Twilio for texts and an email service. The load is tiny, about 150 appointments a day, so a background-job runner is the only extra piece.\n\n*Google Calendar.* From switch-over day, the app is the only calendar. Copy future appointments across once. If therapists want Google Calendar, give them a one-way, read-only feed. Never sync both ways: the two copies drift apart without any error. Switch over one clinic at a time.\n\n*Double booking.* A patient online, the front desk on the phone and a therapist blocking time off can all claim 10:00 at the same moment. \"Check for a clash, then save\" doesn't catch this at PostgreSQL's default settings. Keep appointments and time off in one table, and add a database rule (an exclusion constraint) that rejects any two overlapping entries for the same therapist.\n\n*Times.* Store each appointment as a local time plus the clinic's time zone. Work out the 24-hour cutoff and the reminder time from that.\n\n*Patient sign-in.* Use a one-time code or emailed link, not passwords. Every view or cancel request must check that the appointment belongs to the signed-in patient. If anyone can type a phone number and get a text, fraudsters will use the form to send texts that run up your bill. Allow only your own country's numbers, limit how often each number and connection can ask, and set a spending alert.\n\n*Reminders.* An hourly job texts appointments 20\u201328 hours away and marks each one as reminded. If the job runs twice, nobody gets two texts; if it misses an hour, the next run catches up. Get an alert if it hasn't succeeded in three hours. Say only the time and clinic, never the treatment. In the US, the required registration for business texting can take weeks, so start it in week one.\n\n*No-show fee.*\n- Collect cards through Stripe's own payment fields (Checkout or Elements). Card numbers then never reach your server, and your yearly card-security paperwork stays at the shortest form, SAQ A.\n- The front desk must never type card numbers into your app; that moves you to the longest form. Instead, text the patient a link to add a card.\n- Show the 24-hour policy when the patient saves a card, and record that they agreed, with the time. That record is your evidence if someone disputes a charge.\n- Charge only after staff mark an appointment as a no-show, not automatically.\n- Tag each charge with the appointment's ID (Stripe calls this an idempotency key), so a retry can't charge twice.\n- Check that payment notifications really come from Stripe, ignore repeats, and put declined charges on a list for the front desk.\n\n*Health data.* Appointment records are health information. Sign data-protection contracts with your host, text and email providers (in the US this contract is called a BAA). Keep patient names and phone numbers out of error logs, and test restoring a backup before launch.\n\n*Order.*\n- Month 1: staff booking replaces Google Calendar at one clinic.\n- Month 2: patients book and cancel online, and reminders start, at all three clinics.\n- Month 3: cards and no-show fees, the riskiest part.\n\n**Questions for you**\n- Which country are you in? That decides which health-privacy law applies.\n- Do bookings need to flow into an existing system for clinical notes or billing?\n- Does cancelling less than 24 hours ahead also cost $40, and who can waive the fee?\n- Can patients pick any therapist, and do appointment types have different lengths?\n\nSources: Kleppmann, *Designing Data-Intensive Applications* pp. 247\u2013249, 453; Stripe's PCI guide and idempotency docs; Kubernetes CronJob docs; Twilio on SMS fraud; Skeet, \"Storing UTC is not a silver bullet\"; Evans, *Domain-Driven Design* ch. 15.",
+ "ttft_ms": 22288,
+ "type": "result",
+ "duration_ms": 146662,
+ "uuid": "c4b53a70-3abb-41c3-8641-d054c748d5b4",
+ "ttft_stream_ms": 8674,
+ "time_to_request_ms": 358,
+ "first_content_frame_ms": 8674,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

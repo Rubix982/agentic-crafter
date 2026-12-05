@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X makes each key decision explicit and fits it to this team's constraints, and it adds practical tactics the others lack: asking SIS operations to run the upload before the nightly export, listing a few extra students per section to cover SIS rejections, and setting a daily cutoff for leaving a waitlist. Y is nearly as strong and has good operational advice, while Z's useful safeguards are buried under citations, anecdotes and an unsourced vendor price guess."
+ },
+ "cost": 0.043230000000000005,
+ "dry_run": false
+}

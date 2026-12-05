@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three rightly say to try existing clinic software first; Z wins narrowly because it covers details specific to this business that the others miss (late cancellations charged like no-shows, therapists working at more than one clinic, failed charges when the patient isn't present, existing patients adding cards), while X is solid but thinner and Y's useful technical points are buried under citation padding and side remarks."
+ },
+ "cost": 0.06622600000000001,
+ "dry_run": false
+}

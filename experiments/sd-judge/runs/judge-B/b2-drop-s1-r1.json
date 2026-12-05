@@ -1,0 +1,21 @@
+{
+ "brief": "b2-drop",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y and X give the same strong advice (an entry window and random draw, save the card and charge only winners, layered duplicate checks, a static CDN page with serverless functions and Postgres), but Y edges ahead by setting out the options and their trade-offs, mentioning off-the-shelf raffle apps, using one database row per pair so overselling is impossible, and giving rough costs, while Z adds a few useful extras (email sender authentication, cache safety, webhook handling) but buries them under page-number citations and notes about its own sources, and leaves key decisions open."
+ },
+ "cost": 0.050345,
+ "dry_run": false
+}

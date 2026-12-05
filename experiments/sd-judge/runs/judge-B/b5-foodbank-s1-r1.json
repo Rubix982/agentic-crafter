@@ -1,0 +1,21 @@
+{
+ "brief": "b5-foodbank",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 5,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z puts upkeep first, which fits the step-away constraint, and backs it with a fallback the team can build as is: a Google Sheet layout, a colour rule that flags short shifts, a roughly 30-line daily alert script, food-bank account ownership and settings kept in sheet cells; X gives similarly sound advice with less build detail, and Y fills most of its length with citations and a detailed custom Django build that cuts against the need to keep working without its only coder."
+ },
+ "cost": 0.04188,
+ "dry_run": false
+}

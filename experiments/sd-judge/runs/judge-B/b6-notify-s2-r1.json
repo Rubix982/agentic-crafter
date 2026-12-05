@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most concrete and decisive plan: one owner per notification type, a rule not to send the same message on every channel by default, STOP and List-Unsubscribe handling, a log that lets support answer 'why did I get this twice', the risk of teams labelling marketing as transactional, and a phased rollout with a six-person team split; X is nearly as strong but less specific, and Y has useful deliverability and platform details but is padded with citation and self-audit text and leaves build-or-buy open."
+ },
+ "cost": 0.049784999999999996,
+ "dry_run": false
+}

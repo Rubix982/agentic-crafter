@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 54749,
+ "stop_reason": "end_turn",
+ "session_id": "b980c28f-5cd1-4ade-9523-c01ed20bc4c6",
+ "total_cost_usd": 0.11196500000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 334,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5499,
+  "output_tokens_details": {
+   "thinking_tokens": 4028
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 334
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5499,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 334,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 334,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5499,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 334,
+   "webSearchRequests": 0,
+   "costUSD": 0.11196500000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4028,
+   "cacheCreationEphemeral5mInputTokens": 334,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Key design decisions\n\n**1. How teams send: direct call or queue**\n- **Direct call:** simple, and bad requests are rejected immediately. But sending depends on the platform being up at that moment.\n- **Queue:** teams are decoupled from the platform and nothing is lost during outages. But errors show up later.\n- **Choice:** an API that checks the request, saves it to a durable queue and replies \"accepted\" (HTTP 202).\n\n**2. Who decides channel and wording**\n- **Each team decides:** flexible, but it brings back today's inconsistency.\n- **Platform decides:** consistent, but every new message needs platform work.\n- **Choice:** a central list of notification types. Each type sets its category, priority, channels, backup channel and templates. Teams send the type, user ID, data and an idempotency key (a unique ID that lets the platform spot repeats). Teams add new types through reviewed config.\n\n**3. Stopping duplicates**\n- Guaranteed exactly-once delivery isn't possible across push, SMS and email providers.\n- **Choice:** accept that a message may be processed more than once, and check the idempotency key before every send (stored in Redis or DynamoDB for about 72 hours). Also block identical messages to the same user within a short window, which catches two teams sending the same thing.\n\n**4. How detailed preferences are**\n- **Per message type and channel:** most control, but a complicated settings screen.\n- **Broad categories:** easier to use, less precise.\n- **Choice:** three categories.\n  - **Security:** can't be turned off.\n  - **Transactional:** users pick channels.\n  - **Marketing:** opt in per channel, with quiet hours and frequency limits.\n- Store consent records and offer one-click unsubscribe, as GDPR, CAN-SPAM and the US texting law (TCPA) require.\n\n**5. Build or buy**\n- **Buy a full platform (Braze, Customer.io, Courier):** fast, with strong marketing tools. But it's priced per user and adds a second place where preferences live.\n- **Build everything:** too much for six engineers.\n- **Choice:** build a thin routing layer and buy delivery (APNs/FCM for push, SES/SendGrid for email, Twilio for SMS). If marketing later adopts a campaign tool, it must read your preference store.\n\n**6. Keeping urgent messages fast**\n- **One queue:** simple, but a 5-million-user promotion would delay \"payment failed.\"\n- **Choice:** separate high, normal and bulk queues, with rate limits for each provider.\n\n**7. Backup channels**\n- Falling back from push to SMS reaches more people, but every text costs money.\n- **Choice:** set per message type. Marketing never falls back.\n\n## Recommended design\n\n```\nTeam services \u2192 Notification API \u2192 Queues (high | normal | bulk)\n  \u2192 Router: dedupe \u2192 look up type \u2192 check preferences/quiet hours\n      \u2192 fill template (user's language) \u2192 per-channel queues\n  \u2192 Push / SMS / Email workers \u2192 providers\n  \u2190 provider callbacks \u2192 delivery log, cleanup of dead device tokens\n```\n\n- **Preference service:** the one source of truth, used by all three apps and by unsubscribe links.\n- **Device registry:** push tokens for each device. Tokens are removed when Apple or Google report them invalid.\n- **Templates:** versioned, translated, and editable without a code release.\n- **Delivery log:** each user's message history, for support and metrics. Personal data is deleted after a set period.\n- **Bulk sender:** splits marketing audiences into batches, applies frequency limits and spreads sends over time.\n\nUse managed infrastructure (SQS or Pub/Sub, DynamoDB or Postgres) so six people can run it. For 5 million users, total volume is modest. The hard part is the sudden bursts from big promotions.\n\n## Rollout\n\n1. **Build the preference service first** and connect opt-out to the senders teams use today. This fixes the biggest complaint within weeks.\n2. Build the API, router, push and email. Move transactional messages first (password changed, order shipped).\n3. Move marketing over and add SMS.\n4. Remove provider credentials from team services so nobody can bypass the platform.\n\n## Risks\n\n- **The platform slows teams down** \u2192 teams add new types themselves through config.\n- **An outage blocks security alerts** \u2192 run across multiple availability zones and keep backup providers.\n- **Users get too many messages overall** \u2192 a frequency limit per user across all teams.",
+ "ttft_ms": 41987,
+ "type": "result",
+ "duration_ms": 54850,
+ "uuid": "37774a57-328e-4818-bc23-578fbe74bb77",
+ "ttft_stream_ms": 967,
+ "time_to_request_ms": 39,
+ "first_content_frame_ms": 967,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

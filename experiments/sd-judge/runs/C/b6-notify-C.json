@@ -1,0 +1,166 @@
+{
+ "duration_api_ms": 119476,
+ "stop_reason": "end_turn",
+ "session_id": "9c5c721f-21c2-441f-a0f5-1b5b429b99fa",
+ "total_cost_usd": 0.5871196000000001,
+ "usage": {
+  "input_tokens": 30,
+  "cache_creation_input_tokens": 50851,
+  "cache_read_input_tokens": 440623,
+  "output_tokens": 12231,
+  "output_tokens_details": {
+   "thinking_tokens": 6610
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 50851
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4549,
+    "cache_read_input_tokens": 52126,
+    "cache_creation_input_tokens": 229,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 229,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 30,
+   "outputTokens": 12231,
+   "cacheReadInputTokens": 440623,
+   "cacheCreationInputTokens": 50851,
+   "webSearchRequests": 0,
+   "costUSD": 0.5871196000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6610,
+   "cacheCreationEphemeral5mInputTokens": 50851,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01A12f5HJJWXMpcWUHNUdvRM",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show sdi.notification-pipeline sdi.fanout push.device-tokens mail.sender-requirements mail.marketing-consent websec.sms-pumping appstore.rules-that-shape-design",
+    "description": "Show notification, email, push and SMS cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01QUyGzcqWzLSCotDnGTQ1m5",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show ddia.retry-twice pay.idempotency-keys sre.request-classes releaseit.protect-critical-callers bl.queue-backlog releaseit.business-made-traffic-spikes ddd.generic-parts-sourcing accelerate.core-built-in-house",
+    "description": "Show idempotency, priority and build-or-buy cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01UdXcN6KbPzX7LhZYYxj7gY",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show time.instants-and-zones cron.scheduled-jobs pay.webhook-events ddd.many-consumers-interface dora.internal-platform privacy.processors-and-requests websec.logging-what-and-what-not ddd.legacy-replacement mmm.second-system",
+    "description": "Show time, scheduling, webhook, platform and migration cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01S6jAiYqwBiyzFN3AAxeyGY",
+   "tool_input": {
+    "command": "S=<repo>/system-design-brain/lookup.py; python3 $S page sdi 160 | head -60; echo ----; python3 $S page releaseit 90 | head -50",
+    "description": "Re-read cited pages on dedup and campaign traffic"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01B2RD2aCsSvbJw3c5XQyWbN",
+   "tool_input": {
+    "command": "S=<repo>/system-design-brain/lookup.py; python3 $S page bl-queue-backlogs \"Sidelining old traffic\" | head -40; echo ----; python3 $S page google-senders \"Requirements for sending 5,000 or more messages per day\" | head -50",
+    "description": "Re-read queue backlog and email sender sources"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_013ax82ZRyavHeAKiVUqN3BA",
+   "tool_input": {
+    "command": "S=<repo>/system-design-brain/lookup.py; python3 $S page appstore-apple-guidelines \"4.5.4\" | grep -i -A3 \"4.5.4\" | head -20; echo ----; python3 $S page ddd 356 | head -40",
+    "description": "Check Apple push marketing rule and build-or-buy page"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DHcBAbxarCuySPZxKPsQSD",
+   "tool_input": {
+    "command": "ls <repo>/system-design-brain/sources/ | grep -i -E \"apple|google-senders|canspam\"",
+    "description": "Find saved copies of Apple and email sources"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Cvwb7fwAmwt2Mgk7BP3kiQ",
+   "tool_input": {
+    "command": "ls <repo>/system-design-brain/sources/",
+    "description": "List saved source documents"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 26,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Build or buy first.** Sending notifications doesn't set your store apart from competitors. Knock or Courier already handle routing, user preferences, templates and duplicate removal. At your volume expect roughly tens of thousands of dollars a year; get quotes, because this is a rough guess. Braze or Iterable add marketing campaign tools, at six figures a year. Six engineers cost more than any of these. If a quote fits, buy, and the team's job becomes integration and migration. If you build, build only the core below, and don't build a campaign editor.\n\n**1. One API: teams send events, not emails.**\nTeams call `notify(user_id, type, data, dedup_key)`. They never choose a channel or write HTML. A catalog of notification types lives in version control. Each entry has one owning team, a category (security, transactional or marketing), allowed channels, templates per language and an expiry. Today two teams can both send \"shipped\"; with one owner per type, the catalog shows that. Services write the event to an \"outbox\" table in the same database transaction as the order change. A failed publish then can't lose a message, and a rolled-back order can't send one.\n\n**2. Duplicates.** Exactly-once delivery isn't possible, so aim for \"once almost always\":\n- Build the key from the business event (`order-123:shipped`), not from each attempt, so retries merge. Enforce it with a unique constraint, and keep keys longer than any retry window.\n- Check again per (key, channel) just before calling the provider, and pass the key on where the provider supports one.\n- A worker must finish or renew its claim on a message before the queue's timeout. Otherwise a slow provider leads to the same message being sent twice in parallel.\n- Campaign sends use `campaign_id:user_id` as the key, so a scheduler that runs twice can't send twice.\n\n**3. Preferences.** One store, with a setting per user, category and channel.\n- Security messages (password changed, new device) can't be turned off.\n- Marketing is opt-in where the law requires it (EU, UK).\n- Check preferences when each message is sent, not when it is queued. A campaign to 5M people queued at 9:00 must respect an opt-out made at 9:05. US law allows 10 business days to honour an opt-out; users expect seconds.\n- Every marketing email needs one-click unsubscribe (Gmail requires it above 5,000 messages a day) and your postal address.\n- Apple forbids promotional pushes unless users opted in through wording in your app and can opt out inside the app. So the preference screen has to be in the apps as well as the web.\n\n**4. Priority lanes.**\n- Use separate queues and workers for security and transactional messages versus marketing. A 5M-user blast must never delay \"payment failed\".\n- Give each type an expiry: a flash-sale push that arrives after the sale has ended is dropped.\n- Alert on the age of the oldest waiting message in each queue.\n- Send campaigns gradually and cap promotions per user per day. The taps they cause land on your store, so tell the store's on-call before large sends, and link to cached landing pages.\n\n**5. Channels.**\n- **Email:** put transactional and marketing mail on separate subdomains, so complaints about promotions don't hurt password resets. Set up SPF, DKIM and DMARC, and keep spam complaints below 0.3%. Feed the provider's bounce and complaint callbacks into a suppression list; verify their signatures and handle repeats safely.\n- **Push:** store each app install's push token with a last-seen time. Delete it when FCM answers `UNREGISTERED` or APNs answers 410, and clean out stale tokens daily.\n- **SMS:** the most expensive channel and the easiest to abuse. Text only verified numbers, allow only the countries you serve, and set spending alerts.\n- **Logs:** record delivery details, not message bodies, which contain personal data and links.\n\n**6. Rollout.** Move one area at a time, not everything at once.\n1. The preference store plus marketing email. This fixes the complaint that carries legal risk.\n2. The order notifications that are duplicated today.\n3. The remaining teams one by one, switching off each team's old sending code as it moves.\n\n**Open questions**\n- Buy Knock/Courier, or build?\n- Which countries do your users live in? That decides opt-in versus opt-out for marketing and which countries SMS may reach.\n- Does marketing already use a campaign tool that must read this same preference store?\n\nSources: Xu, *System Design Interview* 2E, ch. 10, pp. 160\u2013161; Kleppmann, *DDIA*, p. 453; AWS Builders' Library, \"Avoiding insurmountable queue backlogs\"; Nygard, *Release It!*, pp. 88\u201390; Google \"Email sender guidelines\"; 15 U.S.C. 7704; Apple App Store Review Guideline 4.5.4; Firebase, \"Best practices for FCM registration management\"; Twilio on SMS pumping fraud.",
+ "ttft_ms": 12902,
+ "type": "result",
+ "duration_ms": 124264,
+ "uuid": "12ca1630-8ae7-455b-8494-9ae89fd0f4aa",
+ "ttft_stream_ms": 1570,
+ "time_to_request_ms": 559,
+ "first_content_frame_ms": 1571,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

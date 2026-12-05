@@ -11,7 +11,11 @@
 
 ---
 
-## Live card · Card 201 · System-design brain, blind-judged against plain answers (E-047, T-022) · 2026-12-05
+## Live card · none open
+
+## Closed cards
+
+### Card 201 · System-design brain, blind-judged against plain answers (E-047, T-022) · 2026-12-05
 
 1. **WHERE WE ARE.** The company brain's old workflow (cite books and
    cases) was judged 2.4 to 2.9 points below plain answers out of 10, and a
@@ -39,7 +43,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The largest brain keeps a workflow
    that may make design answers worse, with no evidence either way.
 
-## Closed cards
+   **Result.** It crowded out answers as the company brain did: 6.00
+   against plain's 8.46, below plain in 23 of 24 judgments, so stage 2 ran.
+   The revised workflow scored 8.58 against plain's 7.62, best in 21 of 24,
+   below plain in 1, and all 12 of its answers still cited the books. All
+   three frozen predictions held; the revised Workflow and Output ship.
+   Brainstorming first was not enough on its own. $19.29.
 
 ### Card 200 · Company brain, revised workflow retested blind (E-046, T-020) · 2026-12-05
 

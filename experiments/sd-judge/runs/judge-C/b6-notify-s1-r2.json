@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific advice that the team can act on, and all of it is correct: the outbox pattern, per-channel duplicate checks before sending, renewing a worker's claim on a message so slow providers don't cause double sends, expiry times on messages, Apple's opt-in rule for promotional pushes, separate email subdomains, and push token cleanup. X is solid but shallower, and Z wrongly says a duplicate check at the API stops repeats when the queue delivers a message twice."
+ },
+ "cost": 0.04903,
+ "dry_run": false
+}

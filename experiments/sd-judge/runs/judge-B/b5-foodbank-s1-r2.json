@@ -1,0 +1,21 @@
+{
+ "brief": "b5-foodbank",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 5,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y best fits a lone part-time coder with no budget who must be able to step away: it says to try an existing sign-up tool for a month first, and its fallback is a concrete, maintainable Google Sheet design with a slot layout, a red-row formula for short shifts and a daily alert script that meets every requirement at $0, all owned by a food-bank account; Z gives similarly sound advice with good rollout guidance but treats the short-staffed alert as optional, and X spends most of its length on a citation-heavy custom Django build that the team shouldn't take on."
+ },
+ "cost": 0.0528,
+ "dry_run": false
+}

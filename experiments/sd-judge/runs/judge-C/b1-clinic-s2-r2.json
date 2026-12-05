@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three rightly say to trial Jane or Cliniko before building, but Y gives the most useful build guidance for this team: it puts time off and appointments under one overlap rule in the database, stores local time plus the clinic's time zone, guards against SMS fraud, flags the weeks-long US texting registration, and covers card-security scope, charging no-shows only once, and keeping a record of patient consent; X is solid but less detailed, and Z gives less build detail on the risky parts despite its useful note about existing patients having no card on file."
+ },
+ "cost": 0.045700000000000005,
+ "dry_run": false
+}

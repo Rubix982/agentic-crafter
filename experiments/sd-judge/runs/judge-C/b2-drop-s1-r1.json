@@ -1,0 +1,21 @@
+{
+ "brief": "b2-drop",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three correctly recommend a draw with saved cards, charging winners only and idempotent charges; Z adds the most useful details for this team, including trying an existing raffle app before building, keeping card entry in Stripe's form so PCI compliance stays simple, verifying and deduplicating Stripe webhooks, setting up email authentication so 30,000 result emails get delivered, avoiding paid SMS checks and running drops on a separate subdomain so the main shop stays up."
+ },
+ "cost": 0.05015,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the same sound buy-first advice as X and adds practical details the team needs: a texted secure link so phone bookings never have staff typing card numbers, staff confirming each no-show charge, clinic ownership of code and accounts, a month-by-month plan with a clear thing to drop if it slips, and the policy questions to settle early. Z has some strong technical points but buries them under citations and notes about its own sources that don't help the clinic."
+ },
+ "cost": 0.043725,
+ "dry_run": false
+}

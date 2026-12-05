@@ -1,0 +1,21 @@
+{
+ "brief": "b2-drop",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X does the most to make the drop fair: it uses a draw whose seed is published as a hash before the drop and revealed afterwards, so anyone can check the results, and it charges only winners' saved cards; it also gives concrete bot defences (carrier lookup, clustering entries by address variant), costs and a build timeline, while Y covers similar ground without verifiable fairness and Z is padded with citations and notes about its own process and leaves fairness and bot matching uncovered."
+ },
+ "cost": 0.051719999999999995,
+ "dry_run": false
+}

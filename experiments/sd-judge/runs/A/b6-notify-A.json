@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 82145,
+ "stop_reason": "end_turn",
+ "session_id": "26cae7a4-a74c-4918-98b2-f98af1afabad",
+ "total_cost_usd": 0.20399240000000002,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 6110,
+  "cache_read_input_tokens": 3292,
+  "output_tokens": 8638,
+  "output_tokens_details": {
+   "thinking_tokens": 5827
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 6110
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2880,
+    "cache_read_input_tokens": 1797,
+    "cache_creation_input_tokens": 5808,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5808,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 8638,
+   "cacheReadInputTokens": 3292,
+   "cacheCreationInputTokens": 6110,
+   "webSearchRequests": 0,
+   "costUSD": 0.20399240000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5827,
+   "cacheCreationEphemeral5mInputTokens": 6110,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_017uPNZmgwHeLo4mdBQSbXUT",
+   "tool_input": {
+    "command": "cat > /tmp/draft.md << 'EOF'\n**Core principle:** teams report *what happened*. The platform decides *whether, how and when* to tell the user. Teams stop calling email, SMS and push providers directly.\n\n**1. Architecture**\n\n```\nTeam services \u2192 Notification API \u2192 Queue \u2192 Orchestrator \u2192 Channel queues \u2192 Workers \u2192 Providers\n                                              \u2195\n                       Preferences \u00b7 Contacts/Devices \u00b7 Templates \u00b7 Dedupe store\n```\n\n- **Notification API:** `POST /notifications {type, user_id, idempotency_key, data}`. It accepts requests asynchronously and returns 202.\n- **Type catalog:** every notification type is registered in a reviewed git repo with its owner team, category (security, transactional or marketing), allowed channels, priority and localized templates. Teams own the content and the platform owns the delivery.\n- **Orchestrator:** checks for duplicates \u2192 checks preferences \u2192 picks channels \u2192 applies frequency caps and quiet hours \u2192 renders templates \u2192 queues per channel.\n- **Channel workers:** thin adapters for APNs/FCM and the SMS and email providers. They handle retries, provider rate limits and delivery webhooks. They remove dead device tokens and stop sending to bounced addresses.\n\nUse separate high-priority and bulk queues so a promotion to 5 million users never delays a \"password changed\" alert.\n\n**2. Ending duplicates**\n\n- Callers must send an idempotency key (e.g. `order-123:shipped`). Store seen keys for a set period. Queues can deliver a message more than once, so workers also check for duplicates before calling providers.\n- Each type has exactly one owner team, so two services can't both send \"order shipped.\"\n- Most of today's duplicates come from old code running alongside new code. Migrating means deleting the old paths, not adding a new one next to them.\n\n**3. Preferences that work**\n\n- A preference service stores each user's setting per category and channel, shown in one settings screen on iOS, Android and web.\n- Security messages are mandatory. Transactional messages are on by default. Marketing is under user control, and opt-in where the law requires it (GDPR, and TCPA for SMS).\n- Unsubscribing is handled centrally: one-click unsubscribe headers (Gmail and Yahoo require these from bulk senders), SMS STOP replies and in-app toggles.\n- Check preferences at send time, not when the request arrives, so opt-outs apply immediately.\n\n**4. Operations**\n\n- A per-user notification log shows what was sent, what was blocked and why, and delivery status. Support will use this daily.\n- Dashboards per type and channel track delivery, bounce and opt-out rates. Keep a backup email and SMS provider for failover.\n- Each SMS costs money. Use it only for critical types, or as a fallback when push fails.\n\n**5. Build vs. buy**\n\nSix engineers shouldn't build delivery infrastructure. Use FCM/APNs, SES or SendGrid, and Twilio or similar. Build the thin core yourselves (API, catalog, preferences, duplicate checks, log), because it's tied to your user data. Marketing will soon want segmentation, scheduling and A/B tests. That's a product in itself, so evaluate Braze, Customer.io or open-source Novu for campaigns, but send everything through your preference checks.\n\n**6. Rollout**\n\n1. Preference service, settings screen and the email channel. Move marketing first: it causes the most complaints and carries the biggest legal risk.\n2. Transactional email and push, one team at a time. Run the new system in shadow mode, compare its output with the old one, then switch over.\n3. SMS, fallback rules and frequency caps.\n4. Revoke teams' direct provider credentials. Otherwise the old paths never die.\n\n**Team split:** two engineers on the API and orchestrator, two on channels and providers, one on preferences and client SDKs, one on monitoring and helping teams migrate.\n\n**Biggest risk:** getting every team to migrate is an organizational problem, not a technical one. Make the platform the easiest option (client library, templates, self-serve catalog) and get leadership to set a shutdown date for the old paths.\nEOF\nwc -w /tmp/draft.md",
+    "description": "Count words in the draft answer"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd build one central notification service. Teams send it events like \"order shipped\", and the platform decides whether, how and when to tell the user. Teams stop calling email, SMS and push providers directly.\n\n**1. Architecture**\n\n```\nTeam services \u2192 Notification API \u2192 Queue \u2192 Orchestrator \u2192 Channel workers \u2192 Providers\n```\n\n- **Notification API:** `POST /notifications {type, user_id, idempotency_key, data}`. It accepts requests asynchronously and returns 202.\n- **Type catalog:** every notification type is listed in a reviewed git repo. Each entry has an owner team, a category (security, transactional or marketing), allowed channels, priority and translated templates. Teams own the content and the platform owns the delivery.\n- **Orchestrator:** checks for duplicates \u2192 checks preferences \u2192 picks channels \u2192 applies frequency limits and quiet hours \u2192 fills in templates \u2192 queues each channel.\n- **Channel workers:** thin adapters for push (APNs/FCM), SMS and email providers. They handle retries, provider rate limits and delivery receipts. They also remove dead device tokens and stop sending to addresses that bounce.\n\nUse separate high-priority and bulk queues. That way a promotion to 5 million users never delays a \"password changed\" alert.\n\n**2. Ending duplicates**\n\n- Callers must send an idempotency key (e.g. `order-123:shipped`), and the platform drops repeats. Queues can deliver a message twice, so workers check again before sending.\n- Each type has one owner team and fixed channels. Two services can't both send \"order shipped,\" and it won't go out by both email and push unless you choose that.\n- Most duplicates today probably come from separate team systems sending the same message. Migrating a team means deleting its old sending code, not running both side by side.\n\n**3. Preferences that work**\n\n- A preference service stores each user's settings per category and channel. One settings screen shows them on iOS, Android and web.\n- Security messages can't be turned off. Transactional messages are on by default. Users control marketing, and it's opt-in wherever the law requires (GDPR in Europe, TCPA for US texts).\n- Unsubscribes are handled in one place: one-click email unsubscribe (Gmail and Yahoo require it from bulk senders) and SMS STOP replies.\n- Check preferences when sending, not when the request arrives, so opt-outs take effect immediately.\n\n**4. Operations**\n\n- A per-user log shows what was sent, what was blocked and why, and whether it was delivered. Support will use it daily.\n- Dashboards per type and channel show delivery, bounce and opt-out rates. Keep a backup email and SMS provider in case one fails.\n- Every SMS costs money. Use it only for critical messages, or as a fallback when push fails.\n\n**5. Build vs. buy**\n\nSix engineers shouldn't build delivery infrastructure. Use FCM/APNs, SES or SendGrid, and Twilio or similar. Build the thin core yourselves (API, catalog, preferences, duplicate checks, log), because it's closely tied to your user data. Marketing will soon want audience targeting, scheduling and A/B tests, which is a whole product. Look at Braze, Customer.io or the open-source Novu for that, but send everything through your preference checks.\n\n**6. Rollout**\n\n1. Build the preference service, the settings screen and email. Move marketing first: it causes the most complaints and carries the most legal risk.\n2. Move transactional email and push, one team at a time. Run the new system alongside the old one without sending, compare the results, then switch over.\n3. Add SMS, fallback rules and frequency limits.\n4. Take away teams' direct access to the providers. Otherwise the old code never gets removed.\n\n**Team split:** two engineers on the API and orchestrator, two on channels and providers, one on preferences and client libraries, and one on monitoring and helping teams migrate.\n\n**Biggest risk:** the hard part is getting every team to move over, not the technology. Make the platform the easiest option (a client library and self-service templates), and get leadership to set a shutdown date for the old systems.",
+ "ttft_ms": 45433,
+ "type": "result",
+ "duration_ms": 82187,
+ "uuid": "fde0b71b-7cca-41ba-ad78-bb9a211513aa",
+ "ttft_stream_ms": 569,
+ "time_to_request_ms": 22,
+ "first_content_frame_ms": 569,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

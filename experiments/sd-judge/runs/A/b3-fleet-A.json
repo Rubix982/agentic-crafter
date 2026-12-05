@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 69917,
+ "stop_reason": "end_turn",
+ "session_id": "5b48a020-6a20-48cd-8239-ef86f400a210",
+ "total_cost_usd": 0.14678999999999998,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 347,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 7237,
+  "output_tokens_details": {
+   "thinking_tokens": 5923
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 347
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 7237,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 347,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 347,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 7237,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 347,
+   "webSearchRequests": 0,
+   "costUSD": 0.14678999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5923,
+   "cacheCreationEphemeral5mInputTokens": 347,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Bottom line:** This is a small workload. 2,000 vans each sending a position every 15 seconds comes to about 130 messages per second. A design built on managed cloud services and a SQL database fits your team well. You don't need Kafka, stream processing or microservices.\n\n**Consider buying first.** Fleet-tracking products such as Webfleet, Samsara and Geotab do this out of the box. Build your own only if you need close integration with your own dispatch data, or the per-van licence fees don't add up.\n\n**If you build**\n\n1. **Tablet app:** Saves each GPS position on the device with its timestamp, accuracy, speed, a sequence number and the driver ID from shift login. It then uploads them in batches over HTTPS.\n2. **Ingestion API:** A serverless function behind your provider's API gateway, with separate credentials for each tablet. It discards duplicate uploads and puts batches on a managed queue, so traffic spikes and database maintenance don't lose data.\n3. **Worker:** Writes positions to the database and keeps a \"current position per van\" table up to date.\n4. **Database:** Managed PostgreSQL with PostGIS (all major clouds offer it), with the positions table split by month. About 5 million rows a day is comfortable, and your team's SQL skills apply directly.\n5. **Dispatcher web app:** A map built with MapLibre, Leaflet or your provider's map service. Refreshing every 5\u201310 seconds is fine for one control room.\n6. **Scheduled jobs:** Stop detection every minute, nightly driver summaries and month-end reports.\n\n**Poor coverage: design for it from day one**\n\n- Tablets store positions while offline and send them when the signal returns. Never throw away unsent data.\n- Always use the time the position was recorded, not when it arrived. Accept data that turns up hours late or out of order.\n- Show on the map how old each position is (\"last seen 14 min ago\"), so a dead zone isn't mistaken for a stopped van.\n\n**Stop alerts**\n\n- \"Unexpected\" has to be written down as data: zones around depots, today's planned delivery stops and approved break locations.\n- Alert when a van has stayed within about 50 m for over 20 minutes, outside all expected zones, *and* its data is current.\n- Treat \"no signal\" as a separate, lower-priority state. Delayed data arriving later will confirm or clear it.\n- Let dispatchers acknowledge and comment on alerts, and suppress repeats. Otherwise they'll learn to ignore them.\n\n**Payroll reports: the highest-risk part**\n\n- Payroll needs accuracy and an audit trail, not speed. Calculate per-driver totals every night so problems show up early. Run month-end after a grace period (say 3 days) for late uploads, then lock a versioned copy.\n- Raw GPS mileage is unreliable. Small position errors inflate it, and coverage gaps reduce it. Filter out inaccurate positions and those recorded while stationary. Fill gaps using a road-routing service rather than straight lines. If disputes are likely, record odometer readings as well.\n- Agree definitions with payroll and HR before building. Does \"hours on the road\" mean login to logout, or driving time only? How are breaks and van swaps handled?\n- Build a way to correct figures that records who changed what. Drivers will dispute numbers.\n\n**Also**\n\n- Tracking employees has legal implications. Check privacy law and any works council or union requirements, track only during shifts, and set limits on how long data is kept.\n- Use mobile device management software to push app updates and lock in location permissions and battery settings. Otherwise the tablet's operating system may cut off GPS while the app runs in the background.\n- Use managed services and scripted, repeatable infrastructure setup throughout. With four people, keep to a minimum anything you have to patch or get called out for.\n\n**Order of work:** live map first, then stop alerts, then reports. But record driver logins and odometer readings from the first release, because the reports will need them.",
+ "ttft_ms": 59288,
+ "type": "result",
+ "duration_ms": 69949,
+ "uuid": "54c4c945-f28a-472a-906f-d9008f7c6453",
+ "ttft_stream_ms": 966,
+ "time_to_request_ms": 19,
+ "first_content_frame_ms": 966,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

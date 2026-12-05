@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 74796,
+ "stop_reason": "end_turn",
+ "session_id": "70507861-1581-493b-96e4-1fef458537dc",
+ "total_cost_usd": 0.14919999999999997,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 373,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 7351,
+  "output_tokens_details": {
+   "thinking_tokens": 5979
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 373
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 7351,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 373,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 373,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 7351,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 373,
+   "webSearchRequests": 0,
+   "costUSD": 0.14919999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5979,
+   "cacheCreationEphemeral5mInputTokens": 373,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Design decisions and trade-offs\n\n**1. Which system holds the official enrollment record?**\nIf the portal holds it, students see results right away. But the portal's records stop matching the SIS whenever the SIS rejects a request or someone registers in the SIS directly. If the SIS holds it, the two systems are easy to keep in sync, but enrollments are only confirmed overnight.\n\u2192 **The SIS holds enrollment; the portal holds only waitlists.**\n\n**2. How fast should seats be filled?**\nShowing a \"provisional\" enrollment right away feels instant, but sometimes you'll have to take it back. Filling seats once per night is slower (up to a day) but never shows a student something false.\n\u2192 **Once per night, and the UI says so plainly.**\n\n**3. Enroll automatically, or offer the seat and wait for a yes?**\nWith a nightly cycle, waiting for students to accept adds a full day to every round. Enrolling automatically is fast but may enroll someone who no longer wants the class.\n\u2192 **Enroll automatically; students can leave a waitlist up to a daily cutoff (e.g. 10pm).**\n\n**4. SIS rejections** (holds, time conflicts, credit limits, prerequisites)\nCopying the SIS rules into the portal avoids wasted nights, but the copy goes out of date. Letting the SIS reject is simpler, but each rejection leaves a seat empty for a day.\n\u2192 **Check the simple rules using the exported data; the SIS has the final say.** If the SIS processes uploads in order and won't go over capacity, list a few extra students per section so a rejection doesn't leave a seat empty.\n\n**5. Students skipping the line**\nWhile the portal manages the waitlist, anyone can take a freed seat directly in the SIS during the day. You can either accept that, or the registrar makes the portal the only way to add a waitlisted section (or closes those sections in the SIS, if the upload file can do that). This is a policy decision to make with the registrar.\n\n**6. Loading the nightly files**\nReloading everything each night is simple and fixes any errors from the night before. Loading only the changes breaks easily. \u2192 **Full reload; keep the changes only for audit and emails.**\n\n**7. Architecture for two developers**\nMicroservices and message queues add operations work you can't staff and handle load you won't have. Even at peak, 18,000 students mostly means catalog reads (easy to cache) plus small waitlist writes. \u2192 **One application and a Postgres database.**\n\n## Recommended design\n\nOne web app in a language the team already knows, a managed Postgres database, campus single sign-on, and one scheduled nightly job:\n\n1. **Import:** Load the CSVs into temporary tables and check row counts and columns. If anything looks wrong, stop and alert someone. Never assign seats from a cut-off file. Then replace the live tables in one transaction.\n2. **Check last night's results:** Compare last night's upload with the new export. Mark an entry *Enrolled* only once the export shows it, and mark the rest *Rejected* with the reason. Remove students from waitlists for sections they're now enrolled in.\n3. **Assign seats:** Open seats = capacity \u2212 enrolled \u2212 already submitted. Fill them from the waitlist in order. The database assigns the order numbers and allows each student only one entry per section.\n4. **Write the upload:** Create the upload file with a batch ID and mark those entries *Submitted*. If the job runs twice, it must not submit anyone twice.\n5. **Notify:** Email students their results every morning.\n\nThe portal shows each student's place in line, their status, and when the data was last updated (\"as of 2:00am\").\n\n## Confirm before building\n\n- **Job order:** Ask the SIS operations team to process uploads *before* the nightly export runs. That way results appear the next morning instead of two days later. You can't change the system, but you may be able to change when its jobs run.\n- **How the upload is processed:** whether it runs in file order, whether it stops at capacity, and how it reports errors.\n- **Waitlist rules:** first come first served or priority by year, the maximum number of waitlists per student, and when add/drop ends. Make these settings rather than code, because the registrar will change them.",
+ "ttft_ms": 63262,
+ "type": "result",
+ "duration_ms": 74860,
+ "uuid": "17b57ade-e278-445f-b42a-6831e1ed8f9f",
+ "ttft_stream_ms": 1257,
+ "time_to_request_ms": 50,
+ "first_content_frame_ms": 1257,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

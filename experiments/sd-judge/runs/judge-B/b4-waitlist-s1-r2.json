@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the same sound core design as X (SIS as the official record, one app and one nightly job that imports, reconciles, allocates and uploads), but it also covers more of the hard cases this team will actually hit: a student waitlisted for two sections of one course, the add/drop deadline, dry-run mode and an admin preview, archiving files for disputes, and a runbook for a failed batch; Z adds some useful points but pads them with citations, anecdotes and leftover meta notes, and states unverified SIS behaviour as fact."
+ },
+ "cost": 0.043095,
+ "dry_run": false
+}

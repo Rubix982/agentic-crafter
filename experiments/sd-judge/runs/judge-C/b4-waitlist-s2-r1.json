@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three propose the same sound core design (the old system stays the official enrollment record, a nightly job checks the exports, and open seats are counted net of pending adds), but X adds the most safeguards specific to this team: a human must approve any run with abnormally many adds, an alert fires if no batch exists by the upload deadline, students who lose a seat keep their original place, students consent to tuition effects, one real add goes through the actual system early, and a no-upload trial runs first. Y's ideas to ask that the old system's nightly jobs be reordered and to list a few extra students per section are strong, but it lacks those operational safeguards, and Z is solid but less specific."
+ },
+ "cost": 0.04849,
+ "dry_run": false
+}

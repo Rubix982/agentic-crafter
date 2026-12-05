@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three sensibly say to try Jane or Cliniko before building, but Y gives the most specific and practical build advice: time-off blocks in the same overlap-protected table, a guard so retries can't charge a card twice, protection against duplicate reminder texts, early US texting registration, SMS-fraud rate limits and per-appointment access checks, plus the sharpest questions back (does a late cancellation count as a no-show, which country or province, can patients book any therapist); its source list adds nothing, but nothing in it is wrong."
+ },
+ "cost": 0.053166,
+ "dry_run": false
+}

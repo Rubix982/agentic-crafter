@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 47170,
+ "stop_reason": "end_turn",
+ "session_id": "04280c44-c704-4121-b7f1-cea9a7db13f9",
+ "total_cost_usd": 0.091405,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 370,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4462,
+  "output_tokens_details": {
+   "thinking_tokens": 3075
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 370
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4462,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 370,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 370,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4462,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 370,
+   "webSearchRequests": 0,
+   "costUSD": 0.091405,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3075,
+   "cacheCreationEphemeral5mInputTokens": 370,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Run a draw instead of a race\n\nYou have about 500 pairs and 30,000 buyers. When the drop is first-come-first-served at a set minute, the fastest buyer wins, and bots are faster than people. That same rush is also what took your site down. More servers won't make a race fair, so change how the drop works.\n\n**How it works:**\n1. **Entry window.** Entries open at the announced minute and stay open for 24 hours or more. The customer verifies their email, picks a size, enters a shipping address and saves a card through Stripe. The card is checked but not charged.\n2. **Draw.** After entries close, randomly pick as many winners for each size as you have pairs, plus a ranked waitlist.\n3. **Charge winners** using the saved card. If a charge fails, move to the next person on the waitlist.\n4. **Tell everyone the result.** Winners get a confirmation and everyone else gets a \"not this time\" email.\n\n**Why this fixes all three problems:**\n- **No crash:** being first gives no advantage, so traffic spreads out, and each entry is a single small database write.\n- **No overselling:** you only charge someone after a specific pair has been assigned to them.\n- **Bots lose their edge:** speed doesn't matter. What counts is unique people, and you can check for that.\n\n## Limiting bots to one entry per person\n- Allow one entry per card (Stripe gives each card an ID you can compare), per cleaned-up shipping address, per email and per phone number. Enforce this with database unique constraints, not just app code.\n- Add Cloudflare Turnstile, a free bot check, to the entry form, and limit how many requests one IP address can send.\n- Before the draw, look for suspicious groups: address variants like \"Apt 1\" and \"#1\", throwaway email domains, or many entries from one IP. Remove them, and say publicly that you do this. Bots can use disposable cards, so layering these checks is what makes it work.\n\n## Architecture (about 3\u20135 weeks for two developers)\n- **Release page:** a static site on a CDN (Cloudflare Pages, Netlify or Vercel). 30,000 visitors cost almost nothing.\n- **API:** serverless functions or one container, with three endpoints: create entry, Stripe webhook and admin draw.\n- **Database:** managed Postgres, which handles 30,000 writes in a few minutes easily.\n- **Payments:** at entry, Stripe saves and checks the card (SetupIntent). At the draw, it charges winners without them present (off-session PaymentIntent). Use idempotency keys so a retry can never charge someone twice. If a winner's bank requires extra authentication (common in Europe), email them a payment link with a deadline.\n- **Draw:** a script that a person runs. It uses a secure random number generator, writes the results in one database transaction and keeps a log. Publish the entry counts and winners per size afterwards, because openness is part of feeling fair.\n- **Email:** a sending service (Postmark, Resend or SES) with a queue, so the bulk \"not this time\" emails go out over time.\n- **Fulfillment:** export winners to your current shop or fulfillment tool instead of rebuilding it.\n\nOn release days, upgrade the database tier and serverless limits temporarily, keep both developers on call and have a \"pause entries\" switch.\n\n## If you must keep first-come-first-served\nYou would need:\n- A **virtual waiting room** (Queue-it or Cloudflare Waiting Room) that puts everyone who arrives before the start in random order.\n- **Atomic stock holds:** `UPDATE stock SET remaining = remaining - 1 WHERE size = $1 AND remaining > 0`, held for 10 minutes.\n- **Charges only against a held pair**, with a background job that returns expired holds to stock.\n\nThis can work, but it's harder to build and test and costs more. It's also still a race that bots tend to win. I'd only do it if an instant \"you got them\" moment really matters to your brand.\n\n## Before the first real drop\n- Load-test the entry endpoint at three times the traffic you expect (k6 is a good tool).\n- Do a full staff test run with Stripe in test mode.\n- Run one real, low-stakes draw first, such as a T-shirt.",
+ "ttft_ms": 34514,
+ "type": "result",
+ "duration_ms": 47210,
+ "uuid": "ac68b434-246b-4919-b806-26c64b63ac13",
+ "ttft_stream_ms": 557,
+ "time_to_request_ms": 21,
+ "first_content_frame_ms": 557,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

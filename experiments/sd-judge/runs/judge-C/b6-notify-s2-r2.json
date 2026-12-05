@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most specific and correct advice that this team can act on, including an outbox table so events are saved with the business change, idempotency keys built from the business fact, checking preferences at send time, Gmail sender rules, SMS fraud controls and keeping message bodies out of the log; Y is a clear, practical runner-up with a useful team split and channel-selection rules, and Z is sound but shallower and slightly overstates what the law requires for unsubscribe."
+ },
+ "cost": 0.04437,
+ "dry_run": false
+}

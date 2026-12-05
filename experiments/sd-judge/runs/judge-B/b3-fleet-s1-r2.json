@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete practical design for a four-person SQL team: storing positions on the tablet with sequence numbers, using recorded time rather than arrival time, alerting only on current data, a month-end grace period, versioned and auditable payroll corrections, and device management to stop the tablet's OS from cutting off GPS. X is nearly as good but less complete, and Z is padded with citations and meta-commentary, suggests WebSockets and Kubernetes the team doesn't need, and proposes a 'still here' signal that cannot get through in the dead zones it is meant to handle."
+ },
+ "cost": 0.053775,
+ "dry_run": false
+}

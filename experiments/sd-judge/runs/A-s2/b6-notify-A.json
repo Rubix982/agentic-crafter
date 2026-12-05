@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 40158,
+ "stop_reason": "end_turn",
+ "session_id": "75c13cbd-d341-4a96-ba8b-969d7964bd26",
+ "total_cost_usd": 0.07962999999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 299,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3891,
+  "output_tokens_details": {
+   "thinking_tokens": 2383
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 299
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3891,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 299,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 299,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3891,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 299,
+   "webSearchRequests": 0,
+   "costUSD": 0.07962999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2383,
+   "cacheCreationEphemeral5mInputTokens": 299,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# Recommendation: one central notification service\n\nBuild one service that handles every message sent to users. Product teams say **what happened**. The platform decides **whether, how and when** to tell the user. Build the decision layer yourselves and pay external providers for the actual sending.\n\n## 1. Teams send events, not messages\n\nTeams call one API or publish to a queue:\n\n`notify(type=\"order_shipped\", user_id, data, idempotency_key=\"order-123-shipped\")`\n\n- Every notification type is registered in a catalog with its owning team, category (security, transactional or marketing), allowed channels, templates and priority.\n- **Each type has exactly one owner.** This fixes one cause of duplicates: two teams both sending \"order shipped.\"\n- Teams no longer choose channels or write email HTML.\n\n## 2. Processing steps\n\n1. **Remove duplicates** using the idempotency key (Redis with an expiry, plus a unique database constraint). This stops double sends caused by retries.\n2. **Check the user's preferences.**\n3. **Pick channels** using rules for each type. For example: password changed goes to email and push, always. Order shipped goes to push, or to email if the user has no device. Don't send the same message on every channel by default. Users also see that as a duplicate.\n4. **Fill in templates** for each channel and language. Templates are versioned and can be edited without a code release.\n5. **Queue each channel separately.** Workers then call the providers.\n\n## 3. Preferences: the fix users will notice\n\n- Store preferences in one place, per user, per category and per channel. Show one settings screen on iOS, Android and web.\n- Every marketing email gets a one-click unsubscribe link (List-Unsubscribe header). \"STOP\" replies to texts are handled automatically.\n- Users can't turn off security messages or essential order messages. Marketing needs opt-in where the law requires it (GDPR, and TCPA for marketing texts).\n- Add quiet hours and frequency limits for marketing.\n\n## 4. Delivery\n\n- **Use providers for sending.** Push goes through APNs, FCM and Web Push. Text messages go through something like Twilio, email through SES or SendGrid. Put each provider behind an adapter so you can switch later.\n- **Separate urgent and bulk traffic.** A promotion sent to 5 million users must never delay a \"password changed\" alert. Give each its own queues, workers and rate limits. Send marketing email from a separate domain or IP so spam complaints don't hurt delivery of transactional email.\n- Retry with increasing delays and keep a queue for failed messages. Act on provider feedback: delete dead device tokens, stop emailing addresses that bounce, and respect spam complaints.\n- Keep a contact registry: device tokens per app install, plus verified email addresses and phone numbers.\n\n## 5. Visibility\n\nLog every step of each notification: accepted, removed as a duplicate, blocked by preferences, sent, delivered, failed. Support can then answer \"why did I get this twice?\" Set targets, for example: security alerts delivered within 30 seconds.\n\n## 6. Marketing campaigns\n\nA campaign means picking a user segment and then making millions of `notify` calls through the bulk queue. **Consider buying a marketing tool** (Braze, Iterable or Customer.io) for segments and A/B tests, connected to your preference store. Six engineers shouldn't also build a campaign tool.\n\n## Scale\n\n5 million users is modest. A managed queue (SQS or Kafka), Postgres for the catalog, preferences and log (log split by date), Redis for duplicate checks, and workers you can add as needed. Nothing unusual is required.\n\n## Rollout (about two quarters)\n\n- **Phase 1 (6\u20138 weeks):** core API, duplicate checks, preferences, email and push, one pilot type. Ship the settings screen and unsubscribe first. Promotions are the biggest complaint and carry legal risk.\n- **Phase 2:** move marketing over first, then each transactional type team by team. Add text messages.\n- **Phase 3:** take provider credentials away from product teams. If you skip this, old sending code comes back and so do the duplicates.\n\n**Team split:** 2 on the core API and pipeline, 2 on channels and providers, 1 on preferences and the settings screens, 1 on monitoring and helping teams migrate.\n\n## Main risks\n\n- Teams labelling marketing as \"transactional\" to get around opt-outs. The platform team and legal approve the category when a type is registered.\n- Badly designed idempotency keys. Publish clear guidelines and review keys when each type is registered.",
+ "ttft_ms": 26879,
+ "type": "result",
+ "duration_ms": 40185,
+ "uuid": "93e0c997-e5b9-4401-b3ba-bd041b369c1f",
+ "ttft_stream_ms": 1061,
+ "time_to_request_ms": 22,
+ "first_content_frame_ms": 1062,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

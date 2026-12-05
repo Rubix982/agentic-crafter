@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three answers propose the same sound design: one app, PostgreSQL and a nightly reconcile job. Z gives the most concrete safeguards against the nightly job's real failure modes, such as a cut-off export causing mass auto-enrollment, duplicate uploads, oversized batches and a job that never starts, and it also adds explicit opt-in because enrollment can add tuition; Y is close behind and catches the multiple-sections case, while X is clear but less thorough."
+ },
+ "cost": 0.04776999999999999,
+ "dry_run": false
+}

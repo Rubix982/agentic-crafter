@@ -1,0 +1,21 @@
+{
+ "brief": "b5-foodbank",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 5
+  },
+  "best": "X",
+  "reason": "X gives the clearest answer for this team: use an existing tool, with practical tests for choosing one, a Sheets and Apps Script fallback that still works if the script breaks, specific steps so the system outlives the volunteer, and a rollout plan. Y gives similar advice with less detail; Z is padded with citations and spends space on race conditions, time zones and compliance that a 40-volunteer food bank doesn't need."
+ },
+ "cost": 0.041449999999999994,
+ "dry_run": false
+}

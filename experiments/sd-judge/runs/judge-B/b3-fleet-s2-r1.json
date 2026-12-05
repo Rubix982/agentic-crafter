@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y and X propose the same right-sized design (offline store-and-forward over HTTPS, a queue, PostgreSQL/PostGIS, polling, stopped vs no-signal, reviewed payroll), but Y adds steps the team can act on: an OBD odometer, a month-end grace period with a lock, running payroll alongside the current process, and phasing, while Z has some good unique points (clock correction, local-time month boundaries, fleet-wide monitoring) buried under citations that change nothing, a misapplied quote and leaked process notes."
+ },
+ "cost": 0.052555000000000004,
+ "dry_run": false
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 71793,
+ "stop_reason": "end_turn",
+ "session_id": "c4b57588-ca3b-4d36-8788-a9d3811e6ea3",
+ "total_cost_usd": 0.15190499999999998,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 382,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 7484,
+  "output_tokens_details": {
+   "thinking_tokens": 5914
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 382
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 7484,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 382,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 382,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 7484,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 382,
+   "webSearchRequests": 0,
+   "costUSD": 0.15190499999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5914,
+   "cacheCreationEphemeral5mInputTokens": 382,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and trade-offs\n\n1. **Build or buy.** Commercial telematics products (Webfleet, Samsara, Geotab) already offer live maps, stop alerts and driver reports. You'd pay a fee per van per month, which for 2,000 vans can run to hundreds of thousands a year, and you'd have less control over payroll rules. Building your own is realistic at this size, but your four people will own it for good. Get quotes before you decide. The design below assumes you build.\n\n2. **How tablets send data.** MQTT through a managed IoT service is efficient, but your team won't know it. Plain HTTPS uploads in batches use a bit more data, but they're simple, easy to secure and work well when tablets store data offline. \u2192 HTTPS.\n\n3. **Handling poor coverage.** Tablets must store points locally and send them later. To keep the map fresh and the reports complete, send the newest point first (for the map), then the backlog (for reports). Each point carries the tablet's own timestamp and a sequence number so the server can drop duplicates and order late data correctly.\n\n4. **Storage.** A specialised time-series database or streaming platform, versus ordinary PostgreSQL with PostGIS (its mapping extension). The load is small: one point every 15 seconds is about 130 writes per second, or about 150M rows a month for 10-hour shifts. PostgreSQL split into monthly partitions handles that easily and fits your SQL skills.\n\n5. **Real-time or scheduled processing.** Real-time stream processing reacts faster but is harder to run. A 20-minute alert threshold can easily wait for a SQL job that runs every minute. For the same reason, having the map refresh itself every few seconds is fine for a few dozen dispatchers. You don't need live push connections.\n\n6. **Defining \"unexpected\".** This needs reference data: depots, planned stops from your route planner and approved break spots. More reference data means fewer false alarms but more integration work. Most importantly, \"stopped\" must be a different state from \"no signal\". Otherwise rural dead zones will swamp dispatchers with alerts.\n\n7. **Where mileage comes from.** Adding up GPS points: GPS drift inflates the total, and coverage gaps undercount it. A routing service's road distance: more accurate, but you pay for it. Odometer readings: the most trustworthy, but manual. Because this feeds pay, being able to check and explain the figures matters most.\n\n8. **What \"hours on the road\" means.** Is it time logged in for the shift, or time actually moving? That's for HR to decide, and it needs settling first.\n\n## Recommended design\n\n**Tablet app:** The driver logs in at the start of the shift, which tells you who is driving which van. The app records a position every 10\u201315 seconds during the shift, stores it locally and uploads in batches every 30 seconds. Tracking stops at logout.\n\n**Receiving data:** API gateway \u2192 a small stateless service \u2192 queue \u2192 database writer. The queue absorbs the burst when many vans regain signal at once. Each point is keyed on (device, sequence number), so a resent point is never stored twice.\n\n**Database:** Managed PostgreSQL with PostGIS. A `positions` table split by month, plus a `van_status` table holding each van's latest position, state and last-seen time.\n\n**Live map:** A web app (Leaflet or Mapbox) that reads `van_status` every 5\u201310 seconds. Icons show four states: moving, stopped, alerted, and out of contact (no data for over 5 minutes).\n\n**Alerts:** Every minute, a job flags any van that is on shift, has stayed within about 100 m for over 20 minutes (by the tablet's clock) and isn't at a depot, planned stop or break spot. Alerts appear in the dispatcher screen, with Teams or email as an option. Dispatchers acknowledge each alert with a reason, and places that keep coming up get added to the approved list. Out of contact is its own state. When delayed data arrives, the job checks it again, because a van may reappear having been stopped for 40 minutes, and dispatchers still need to see that.\n\n**Monthly reports:** A nightly job works out distance and hours for each shift and stores them in a `shift_summary` table. It throws out inaccurate points and ignores tiny movements caused by GPS drift. Gaps longer than about 2 minutes are filled with the routing service's road distance and flagged. At month end, supervisors review the flagged shifts, make corrections (all logged), approve, and export to payroll. Optionally, check the totals against weekly odometer photos.\n\n**Operations:** Use only your cloud provider's managed services and define the setup as code. For testing, build a simulator that replays recorded van journeys. Agree data retention and employee-monitoring rules with your legal team or works council early.",
+ "ttft_ms": 58488,
+ "type": "result",
+ "duration_ms": 71842,
+ "uuid": "527a7bd7-de38-410d-9c8a-64a87624b024",
+ "ttft_stream_ms": 670,
+ "time_to_request_ms": 34,
+ "first_content_frame_ms": 670,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

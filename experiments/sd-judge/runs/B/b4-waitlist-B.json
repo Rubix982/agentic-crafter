@@ -1,0 +1,126 @@
+{
+ "duration_api_ms": 113975,
+ "stop_reason": "end_turn",
+ "session_id": "baa40ad4-fce6-451d-bee0-23faedf3cd20",
+ "total_cost_usd": 0.5162574000000001,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 49540,
+  "cache_read_input_tokens": 276107,
+  "output_tokens": 10662,
+  "output_tokens_details": {
+   "thinking_tokens": 6325
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 49540
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5321,
+    "cache_read_input_tokens": 50516,
+    "cache_creation_input_tokens": 528,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 528,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 10662,
+   "cacheReadInputTokens": 276107,
+   "cacheCreationInputTokens": 49540,
+   "webSearchRequests": 0,
+   "costUSD": 0.5162574000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6325,
+   "cacheCreationEphemeral5mInputTokens": 49540,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Qxze2Dda9vgfQjZ8VYbzaA",
+   "tool_input": {
+    "command": "F=~/.claude/projects/-private-var-folders-l4-m2hkdpt50bj34vq1pb4-82jc0000gn-T-sj-cveokocq/02456078-775c-4ddd-bf4c-cb8c0eb92c9e/tool-results/booir1ifr.txt; cut -c1-110 $F | grep -v -E '^(applied|genai|azai|awsai|llm|gpu|ir\\.|aiact|aima|prov|appstore)' | sed -n '1,200p'",
+    "description": "Show first 200 non-LLM index lines truncated"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01FgiHND1nVj6hZqaTpjCbJk",
+   "tool_input": {
+    "command": "F=~/.claude/projects/-private-var-folders-l4-m2hkdpt50bj34vq1pb4-82jc0000gn-T-sj-cveokocq/02456078-775c-4ddd-bf4c-cb8c0eb92c9e/tool-results/booir1ifr.txt; cut -c1-110 $F | grep -v -E '^(applied|genai|azai|awsai|llm|gpu|ir\\.|aiact|aima|prov|appstore)' | sed -n '201,400p'",
+    "description": "Show remaining non-LLM index lines truncated"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_012Y9bSaBq5pnN6oLNcqNLUt",
+   "tool_input": {
+    "command": "cd <repo>/system-design-brain && python3 lookup.py show ddd.adopt-or-translate ddia.source-of-truth ddia.batch-job-design cron.scheduled-jobs sre.late-vs-wrong-data sre.empty-means-everything sre.data-age-limit ddia.prevent-or-apologize ddia.retry-twice ddia.raw-data-first",
+    "description": "Show cards on legacy integration and batch jobs"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 13,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**The SIS decides what you can promise.** A seat freed on Monday shows up in Monday night's export. Your batch goes in on Tuesday night, and you only see the result in Wednesday's export. So \"automatic\" means one to two days, unless the SIS processes uploads before it exports on the same night. Show this in the portal: \"seat counts as of 02:00\", \"enrolment requested, check Wednesday\". Don't let it look live.\n\n**Build or buy first.** Ask the registrar and the SIS vendor whether a waitlist module already exists, and get a quote for a commercial registration add-on. My guess is tens of thousands of dollars a year or more. Any product would hit the same CSV-only limit, so building may well win. Make that choice on purpose.\n\n**Design: one app, one Postgres database, two developers**\n\n1. **Keep the SIS behind one layer.** One module reads the CSVs and one writes the batch file. Nothing else knows the SIS's formats or codes. Inside, use your own terms: section, waitlist entry, enrolment attempt (Evans, *DDD*, p. 338).\n2. **Late beats wrong.** Keep every raw CSV. Load each night's files into a staging area and compare row counts and columns with the night before. If anything looks off, stop the run: a one-day delay is better than acting on bad data (*SRE Workbook*, p. 284). A section missing from a cut-off export must never mean \"delete its waitlist\". At Google, an empty list read as \"no filter\" sent every machine in a fleet to be wiped (p. 196).\n3. **Handing out seats.** Free seats = capacity \u2212 enrolled \u2212 requests already sent. Submit at most that many each night, in waitlist order, and record each request with an ID. Tie each run to its date so that a double run produces the same file; schedulers really do start jobs twice or not at all (Kubernetes CronJob docs). Alert if no file exists by the upload deadline.\n4. **Success means the next export, not the upload** (*SRE Workbook*, p. 21). If the SIS refuses a request (a hold, missing prerequisites, a time clash, a credit limit), record why, tell the student, and offer the seat to the next person the next night.\n5. **No \"drop A if I get B\" in version 1.** The SIS does not apply batch lines together, so a student could lose both sections (Kleppmann, *DDIA*, p. 231).\n6. **The waitlist itself.** Allow one entry per student per section, ordered by join sequence. Keep an append-only log of joins, departures and attempts, so you can answer complaints about fairness (*DDIA*, p. 461). Store the rules (maximum number of waitlists, cut-off date, credit limits) as settings, not code, because they will change (*Pragmatic Programmer*, p. 203).\n7. **Scale.** 18,000 students fit on one machine, even if everyone logs in during the first hour. The catalogue changes once a night, so serve it from cache. Load-test far above your estimate; Pok\u00e9mon GO got about 50 times its forecast (*SRE Workbook*, p. 231). Under overload, show \"busy, try again\" quickly rather than slowing down for everyone (Nygard, *Release It!*, p. 100).\n8. **Security and access.** Use campus single sign-on. Take the student ID from the login session, never from a URL or form field (OWASP Authorization Cheat Sheet). Meet WCAG 2.2 AA.\n9. **First thing to build:** one test student, waitlisted, then enrolled through the *real* nightly batch. Without an SIS test copy, your stand-in is based only on documentation, and that is a known risk (Freeman & Pryce, p. 88).\n\n**Open questions**\n- *Open, and the most important:* can students still add courses directly in the SIS? If so, freed seats go to whoever gets there first, and you can't promise waitlist order. That is a registrar policy decision, not a code fix. Don't build on promises from the SIS side (Evans, p. 319).\n- *Open:* what order the nightly export and batch run in, when the upload deadline is, and whether the SIS reports refused lines.\n- *Open:* is there an SIS test copy you can use?\n- *Open:* do students agree to automatic enrolment, including fees and timetable clashes, when they join?\n- *Open:* build or buy.\n\n**Left out on purpose:** separate services, splitting the database, caching beyond the catalogue, live updates, multiple regions.\n**No card covered:** FERPA.\n\n**Sources:** I re-read the source pages for points 2 (*SRE Workbook*, pp. 284 and 196) and the registrar question (Evans, p. 319). The other citations rely on earlier checks that each quote appears on its cited page.",
+ "ttft_ms": 17755,
+ "type": "result",
+ "duration_ms": 116491,
+ "uuid": "cc2431d5-8454-45e4-b21d-7757ac8affc2",
+ "ttft_stream_ms": 1251,
+ "time_to_request_ms": 24,
+ "first_content_frame_ms": 1251,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

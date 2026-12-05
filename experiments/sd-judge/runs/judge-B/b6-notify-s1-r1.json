@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most complete fix for both complaints: it adds a second duplicate check before each send, checks preferences at send time, runs the new system alongside the old one before switching, and makes any marketing tool use the same preference checks; X is close but wrongly says the duplicate check at the API alone covers messages the queue delivers twice, and Z is padded with citations, leaves the build-or-buy decision open and makes only the marketing consent check mandatory, which leaves the duplicate problem unsolved."
+ },
+ "cost": 0.04153,
+ "dry_run": false
+}

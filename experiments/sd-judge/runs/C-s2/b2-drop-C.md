@@ -1,0 +1,22 @@
+**Buy before you build.** Your shop platform's app store probably has draw ("raffle") apps. They take entries with a saved card and charge only the winners, usually for tens of dollars a month. A hosted waiting room (Cloudflare Waiting Room, which starts with its Business plan at roughly $200 a month, or Queue-it) keeps the site up. But it stops neither bots nor overselling. Try a raffle app for your next drop, and build your own only if it can't do the duplicate checks below.
+
+**Change how the drop works, not just the servers.** Selling first-come at a fixed minute rewards the fastest client, which is usually a bot, and it creates your traffic spike. Run a draw instead:
+
+1. **Entries open at the announced minute and stay open for 24 hours.** Arriving early earns nothing, so the spike flattens and bot speed stops mattering. Serve the release page as a static page from a CDN, so the only call that reaches your servers is "submit entry".
+2. **An entry is** a verified email, a size, a shipping address and a card saved through Stripe in setup mode. Nothing is charged and no hold is placed. Card fields hosted by Stripe keep you on PCI's shortest yearly questionnaire (SAQ A). Avoid authorisation holds: 30,000 pending charges would repeat last time's complaint.
+3. **Enforce one entry per person before the draw.** Each entry needs a unique email, phone number, Stripe card fingerprint and cleaned-up address (resellers write "Apt 4" and "#4" for the same flat). Add a bot challenge at entry. The gap between entries closing and the draw is your advantage: you can review groups of entries that share a card, an address or an IP range. If you verify phones by text message, send only to countries you ship to and limit how often codes can be requested. Otherwise SMS-pumping fraud can run up your texting bill.
+4. **Draw each size with a secure random shuffle.** The number of winners equals the pairs in stock, and the rest become an ordered waitlist. You charge exactly as many people as you have shoes, so overselling can't happen. A person starts the draw, and it refuses to run a second time. Don't put it on a scheduler, which can fire twice or not at all.
+5. **Charge winners from a background job.** Give each entry one idempotency key, created once and stored, so a retry never charges twice. A declined card or a bank's extra authentication step gets a payment link with a deadline. After the deadline the pair goes to the next person on the waitlist. For payment webhooks, verify signatures, skip duplicate event IDs, and don't assume events arrive in order.
+6. **Email every entrant the result.** About 30,000 emails in one day is past Gmail's 5,000-a-day bulk sender threshold. You need SPF, DKIM and aligned DMARC, sent through a transactional email provider. Sending entrants marketing later needs a separate opt-in box.
+7. **Send winners' orders to your existing shop for fulfilment.** Delete the losers' addresses and phone numbers after the draw.
+
+**Drop day.** One managed app server and a managed Postgres database, scaled up for the day, are enough. Load-test entry submission well past last time's 30,000 people in two minutes, and use Stripe's test mode only, because load on a live payment path charges real cards. That rate (about 250 a second) is already above what I recall as Stripe's default live API limit of about 100 requests a second. Check the current limit and ask Stripe to raise it ahead of time. When the servers are full, reply at once with "busy, your chances don't change" rather than leaving people waiting. If the bot check goes down, pause entries and extend the window instead of letting unchecked entries through.
+
+The system sits unused for three months between drops. So do a full dry run with staff a week before each drop and freeze the code after it. On the day, have both developers on duty, a switch to pause entries, and status messages written in advance.
+
+**Open questions**
+- Is the rush at the release minute part of the brand? Keeping first-come means a waiting room that orders people randomly, plus reserving a pair before payment. Bots still compete.
+- Do past customers get extra entries, or is it strictly one each?
+- Which countries do you ship to?
+
+Sources: Nygard, *Release It!* pp. 88–90; *SRE Workbook* pp. 231, 351; Kleppmann, *DDIA* pp. 517, 527; Stripe docs (idempotency keys, webhooks, PCI); Google's email sender guidelines; Twilio on SMS pumping; Kubernetes CronJob docs.

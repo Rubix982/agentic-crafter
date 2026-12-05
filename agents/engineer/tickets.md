@@ -1312,7 +1312,7 @@ passes $12. Score delivery with score.py unchanged.
 
 ### E-047 · Judge the system-design brain blind against plain answers (T-022)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1340,9 +1340,15 @@ stop if the total passes $25.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 2h; $19.29 billed (stage 1 $10.91, stage 2 $8.38)
 
-**Closed:** —
+**Artifacts:**
+
+- experiments/sd-judge/ (design.md, frozen.sha256 pushed in 098e63a before any call; run.py, judge.py, score.py, skill-c.md, briefs.json; runs/; results.md)
+- findings [E-047]; decisions [E-047]; threads T-022 answered, T-026 and T-027 opened
+- system-design-brain/SKILL.md (Workflow, Output, Limits); crafter/SKILL.md (steps 3 and 4); README.md; all reinstalled
+
+**Closed:** 2026-12-05
 
 ### E-048 · Company brain states stale card counts in its body
 

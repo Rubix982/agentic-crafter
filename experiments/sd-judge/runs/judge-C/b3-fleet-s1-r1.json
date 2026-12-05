@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "All three suggest the same sound basic design (managed PostgreSQL, buffering positions on the tablet with duplicate-safe sequence numbers, a separate 'signal lost' state, nightly summaries and locked months), but X adds the most useful specifics: a cost estimate to weigh buying against building, using GPS time rather than the drifting tablet clock, sending the newest position first, randomised retry delays so 2,000 tablets don't reconnect at once, an alarm if the alert job stops running, a silent trial run to tune alerts, and the tachograph and payroll-definition questions."
+ },
+ "cost": 0.048174999999999996,
+ "dry_run": false
+}

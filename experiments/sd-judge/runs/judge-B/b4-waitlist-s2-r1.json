@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y lays out the key trade-offs clearly and gives concrete, team-sized fixes: running the SIS upload before the export, a daily cutoff for leaving a waitlist, slight overbooking when the SIS stops at capacity, and full reloads checked against the next export. Z is nearly as practical but less sharp on these trade-offs, and X has similar substance buried under padding: citation clutter, off-topic incidents and an unsupported vendor suggestion."
+ },
+ "cost": 0.04677,
+ "dry_run": false
+}

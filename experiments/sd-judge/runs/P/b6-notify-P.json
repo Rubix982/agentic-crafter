@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 57132,
+ "stop_reason": "end_turn",
+ "session_id": "5485cdd6-6336-4dbe-bd67-b87a2a6886df",
+ "total_cost_usd": 0.11728,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 333,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5765,
+  "output_tokens_details": {
+   "thinking_tokens": 4188
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 333
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5765,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 333,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 333,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5765,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 333,
+   "webSearchRequests": 0,
+   "costUSD": 0.11728,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4188,
+   "cacheCreationEphemeral5mInputTokens": 333,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and trade-offs\n\n**1. How teams call the service.** A synchronous API is simple and returns errors right away, but every caller then depends on the service being up. A queue absorbs traffic spikes and decouples teams, but problems are harder to trace. *Choice:* a thin API that checks the request, puts it on a queue and replies \"accepted\" (HTTP 202).\n\n**2. What teams send.** Teams could send finished messages. That's flexible, but it keeps today's chaos. Or they send typed requests such as \"`order_shipped` for user 42, with this data\", and the platform writes the actual message. That gives consistency and lets the platform enforce rules, but teams depend on a shared template catalogue. *Choice:* typed requests.\n\n**3. Preference model.** A single on/off switch is simple, but users who want to stop promotions also lose order updates. A grid of categories by channel is precise but needs more settings UI. *Choice:* three categories (security, which can't be turned off; transactional; marketing), each settable per channel.\n\n**4. Stopping duplicates.** Matching similar content within a time window catches careless repeats, but can also block legitimate ones. A unique key from the sender (an \"idempotency key\") is exact, but teams must always supply it. *Choice:* a required key, e.g. `order-123:shipped`.\n\n**5. Channel choice.** Sending on every channel is reliable but noisy, and text messages are expensive. Per-type rules with fallbacks are quieter. *Choice:* rules, e.g. push, else email. Text messages only for security and urgent payment problems.\n\n**6. Build vs. buy.** All-in-one products (Braze, Customer.io, Courier) are fast to adopt but costly at 5M users and hard to leave. Building on basic providers (Apple/Google push, SES/SendGrid, Twilio) gives control but means more work. *Choice:* buy the delivery, build the coordination layer. Six engineers can do that well.\n\n**7. Isolation.** One queue is simpler. Separate priority lanes mean a 5M-user promotion never delays a password-change alert. *Choice:* separate lanes.\n\n## Recommended architecture\n\n```\nTeams \u2192 Notification API \u2192 Router \u2192 channel queues \u2192 senders \u2192 providers\n                              \u2191                                  \u2502\n              Preferences / Contacts \u2190\u2500\u2500\u2500\u2500 delivery feedback \u2500\u2500\u2500\u2500\u2518\n```\n\n- **API and client library:** checks the request against the template catalogue, rejects repeated keys (keys kept in Redis or DynamoDB for 72 hours), then queues it. Queues may deliver a message twice, but the key check means users get it once. This fixes the duplicate complaint.\n- **Template catalogue:** each notification type lists its owning team, category, channels and translated templates. Marketing templates must include an unsubscribe link.\n- **Router:** loads the user's preferences and contact details, then applies consent, frequency limits (e.g. at most one promotional push a day) and quiet hours in the user's time zone. It then picks channels and builds the message.\n- **Preference service:** the single source of truth, behind the app settings screens and one-click email unsubscribe. Any marketing tool must read it too, or \"can't turn off promotions\" comes back.\n- **Contact store:** device tokens, verified emails and phone numbers. Cleaned automatically when emails bounce, tokens expire or users reply \"STOP\" to a text.\n- **Delivery log:** status of each message on each channel, so support can answer \"did they get it?\"\n- **Campaign sender:** sends promotions to large audiences in slowed-down batches on the low-priority lane.\n\nThe scale is moderate: 5M pushes in an hour is about 1,400 a second. Managed queues (SQS or hosted Kafka) and Postgres are enough. Don't over-engineer.\n\n**Legal:** marketing email needs consent in the EU (GDPR) and a working unsubscribe everywhere (CAN-SPAM, plus Gmail/Yahoo rules for bulk senders). Marketing text messages need separate written opt-in in the US (TCPA).\n\n## Rollout\n\n1. **Months 1\u20133:** preference service, unsubscribe, email and push. Move marketing first because it's the biggest complaint.\n2. **Months 3\u20136:** move order, payment and security messages over one team at a time. Switch off each team's old sending code as it moves, or duplicates continue.\n3. **Later:** text messages, fallback rules, an in-app inbox.\n\n**Team split:** two engineers on the API and router, two on channels and provider feedback, one on preferences and the settings screens, one on the client library, migration support and monitoring.\n\n**Biggest risk:** getting every team to switch, more than the technology. Set a deadline, then revoke team-level provider credentials so nobody can send directly anymore.",
+ "ttft_ms": 44239,
+ "type": "result",
+ "duration_ms": 57166,
+ "uuid": "2b8f7f0d-ced2-488c-b5e0-d8af0965945d",
+ "ttft_stream_ms": 1478,
+ "time_to_request_ms": 26,
+ "first_content_frame_ms": 1478,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

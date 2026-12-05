@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the clearest and most complete plan for both complaints: one owner per notification type, idempotency keys, channel rules so the same message is not sent on every channel, a single preference store with one-click unsubscribe and a settings screen shipped first, a log of every step so support can explain a double message, a team split, and the risk of teams calling marketing 'transactional'. Z is nearly as good and its idea of wiring opt-out into today's senders first is very practical, while X has useful deliverability and legal detail but is padded with citations and notes about its own process."
+ },
+ "cost": 0.07623,
+ "dry_run": false
+}

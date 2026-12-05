@@ -1,0 +1,21 @@
+{
+ "brief": "b6-notify",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most accurate design points that fit this team's situation: an outbox table so no event is lost or sent for a rolled-back order, idempotency keys built from the business fact, checking opt-outs at send time rather than queue time, separate email subdomains, SMS-pumping fraud controls and keeping message bodies out of logs, which fix the duplicate and opt-out problems at their root; Z is close behind with a strong phased rollout and team split, and X is sound but more generic."
+ },
+ "cost": 0.055705000000000005,
+ "dry_run": false
+}

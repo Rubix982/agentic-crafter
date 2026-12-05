@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 43976,
+ "stop_reason": "end_turn",
+ "session_id": "90934e1d-ff55-4d73-a8cd-d243d4ec5365",
+ "total_cost_usd": 0.084945,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 370,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4139,
+  "output_tokens_details": {
+   "thinking_tokens": 2759
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 370
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4139,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 370,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 370,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4139,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 370,
+   "webSearchRequests": 0,
+   "costUSD": 0.084945,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2759,
+   "cacheCreationEphemeral5mInputTokens": 370,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Change how the drop works, not just how much traffic you can handle\n\nYou have about 500 pairs and 30,000 buyers. A first-come-first-served race at a fixed minute causes two problems. First, all your traffic arrives in one minute. Second, the fastest buyers win, and bots are faster than people. Even with perfect scaling, bots would still win the race. So replace the race with a **timed draw** (a raffle). Most major sneaker brands have switched to draws for the same reasons.\n\n## Flow\n\n1. The release page opens at the announced minute, and entries stay open for 30\u201360 minutes.\n2. Each person confirms their email and phone with a code, picks **one** size, enters a shipping address and saves a card with Stripe. A saved card is not charged and has no hold on it.\n3. Entries close. You remove duplicate and suspicious entries. You have hours for this, not seconds.\n4. Draw winners for each size by computer, from a secret number (a \"seed\"). Publish a scrambled fingerprint (hash) of the seed before the drop and the seed itself afterward. Anyone can then check that you didn't change the results.\n5. Charge the winners' saved cards. If a payment fails or the bank needs extra verification, send a pay link that's valid for 24 hours. If they don't pay, give the pair to a backup winner picked in the same draw.\n6. Email everyone their result and export the winners to your shipping tool.\n\n**No one is charged unless a specific pair has been set aside for them.** Your last drop charged people for shoes you didn't have. That can't happen here: in one database step, the draw script ensures winners per size never exceed stock for that size.\n\n## Architecture: small and boring\n\n- **Release page:** static HTML on a content delivery network (Cloudflare Pages, Vercel or Netlify). 30,000 visitors is easy at that level.\n- **Entry API:** a few serverless functions plus a managed database (Postgres via Neon, Supabase or RDS). Add database rules that allow only one entry per phone, email, card and normalized address. 30,000 entries in two minutes is about 250 writes per second, which is fine. Still, upgrade the database on release day and load-test at 5\u201310\u00d7 your expected traffic.\n- **Payments:** Stripe. It gives each card a unique ID, so \"one card, one entry\" comes free, and its built-in fraud screening (Radar) adds another check.\n- **Draw and charging:** scripts your developers run. Give every charge a unique ID that Stripe recognizes (an idempotency key), so retrying a charge can never bill someone twice.\n- **Admin view:** entries, flags and results.\n\nOn normal days this costs almost nothing. On release days most of the cost is SMS codes (roughly $0.05 each, so about $1,500 for 30,000 entries) plus Stripe fees. Estimate for two developers: 4\u20136 weeks, including a full practice drop.\n\n## Bots\n\nIn a draw, speed gives bots no advantage. They can only win by creating many fake identities, so make each one expensive:\n\n- One entry per phone (use a carrier lookup to block virtual numbers), email, card and normalized address.\n- A bot check on the entry form (Cloudflare Turnstile or reCAPTCHA).\n- Before the draw, group entries by address variations (\"Apt 1\" vs. \"#1\"), IP address or device, and mail-forwarding addresses, then reject the clusters.\n- Optional: give some priority to past customers.\n\nIt won't stop every bot, but each fake entry now costs real money and gets reviewed.\n\n## Fairness also depends on what you publish\n\nBefore the drop, publish the rules: one entry per person, how the draw works and when results go out. Afterward, post entry counts per size and reveal the seed. Being open about it will earn more trust than the technology will.\n\n## If you want to keep the live race\n\nPut a waiting room in front (Cloudflare Waiting Room or Queue-it). Shuffle everyone who arrived before the start into random order, let them in in batches, and hold each pair for 10 minutes. Approve the payment first and take the money only once the pair is confirmed. This works, but it's more complicated, costs more on release day, and still favors whoever runs the most browsers.",
+ "ttft_ms": 31783,
+ "type": "result",
+ "duration_ms": 44009,
+ "uuid": "e86f6e72-01a5-4d58-9a6a-3ccb2eda6fc7",
+ "ttft_stream_ms": 930,
+ "time_to_request_ms": 24,
+ "first_content_frame_ms": 930,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

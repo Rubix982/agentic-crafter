@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 40552,
+ "stop_reason": "end_turn",
+ "session_id": "22c9e261-d5a4-4855-a17c-e8b0b5c0b77a",
+ "total_cost_usd": 0.07788999999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 343,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3793,
+  "output_tokens_details": {
+   "thinking_tokens": 2609
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 343
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3793,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 343,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 343,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3793,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 343,
+   "webSearchRequests": 0,
+   "costUSD": 0.07788999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2609,
+   "cacheCreationEphemeral5mInputTokens": 343,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# Don't build it. Set up an existing tool.\n\nYour hardest constraint isn't the $10 budget or your Python level. It's that this has to keep working if you step away. Custom software with one developer fails that test. Someone has to patch it, keep the hosting bill paid, fix logins when email breaks and restore backups. A food bank coordinator can't do that. So the best architecture here is to write as little code as possible.\n\n## Option 1 (recommended): a ready-made sign-up tool\n\nTools like SignUpGenius, SignUp.com or Ivolunteer already cover most of what you want:\n\n- Volunteers see upcoming shifts and sign up or cancel themselves\n- Automatic reminder emails go out to volunteers\n- The coordinator sees who's signed up for each shift and can add people by hand\n- Data exports to a spreadsheet file (CSV)\n\nMost have free or low-cost tiers. Check current prices and nonprofit discounts, since they change. Ads on a free tier are usually fine. The one feature that might be missing is an automatic **short-staffed alert**. You can set how many people each shift needs, so empty spots show up at a glance. A pushed alert may need a paid tier or a small add-on (see below).\n\n## Option 2: Google Forms + Sheets + a short script\n\nGoogle Workspace is free for nonprofits. A Sheet lists the shifts, a Form handles sign-ups, and a script of about 50 lines runs daily. It emails the coordinator when a shift in the next 3 days is below its minimum. This is cheap and flexible, but dropping out is clunky, and the script is code someone has to understand. Use it only if no Option 1 tool fits.\n\n## Option 3: a custom Python app (avoid)\n\nYou could build a Flask or Django app on a $5 host in a few weekends. Running it for years is the hard part: logins and password resets for 40 people, getting emails delivered, security updates, backups and billing. If it breaks after you leave, the food bank goes back to the weekly email.\n\n## Filling the alert gap safely\n\nKeep the core on a ready-made tool and treat the alert as an optional add-on. That could be a free Zapier/Make plan or a small scheduled script that reads the tool's export or API, if it has one. If the add-on breaks, nothing important stops working. The coordinator just checks the roster twice a week, which is still easier than today.\n\n## Rules that matter more than which tool you pick\n\n1. **The food bank owns the accounts.** Sign up with a shared address like volunteers@\u2026, not your personal email. Store logins somewhere the board can reach.\n2. **The coordinator chooses.** Give her a shortlist of two tools to trial. She's the daily user and the long-term owner. Your job is setup.\n3. **Make sure you can leave.** Only pick a tool with spreadsheet export, so the data is never locked in.\n4. **Protect privacy.** Check that volunteers can't see each other's emails or phone numbers.\n5. **Write a one-page guide.** Cover adding shifts, changing minimums, signing someone up by hand and who pays the bill.\n6. **Keep a backup route.** Some volunteers will never use a website. The coordinator should be able to sign them up for them.\n\n## Rollout\n\nRun a 3\u20134 week trial alongside the weekly email. Start with a few willing volunteers, then switch everyone over. Track one thing: does the coordinator spend less time chasing people? If yes, you're done.\n\n**How to judge success:** a year from now, if you disappeared, the coordinator would barely notice. If a tool passes that test, it's the right one, however little code it took.",
+ "ttft_ms": 29951,
+ "type": "result",
+ "duration_ms": 40586,
+ "uuid": "4e301501-51de-49cb-9947-437ef2c81166",
+ "ttft_stream_ms": 771,
+ "time_to_request_ms": 25,
+ "first_content_frame_ms": 771,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

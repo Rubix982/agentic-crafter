@@ -1,0 +1,21 @@
+{
+ "brief": "b4-waitlist",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three propose the same sound design (one app with a validated nightly import, reconcile, allocate and upload job), and Z adds the most useful practical guidance: ask whether the SIS export runs before or after the batch, since that sets the real enrollment delay; keep a student rejected for 'section full' at the front of the line; stop one student being enrolled in two sections of the same course; add a dry-run mode and a runbook; and spend the first week with the SIS operator. Y is about as good, while X has strong safety points (a cut-off export file triggering mass enrollments, duplicate uploads, an alert when no run has succeeded) but wrongly moves on to the next student after a section-full rejection and never asks about the job order."
+ },
+ "cost": 0.06345,
+ "dry_run": false
+}

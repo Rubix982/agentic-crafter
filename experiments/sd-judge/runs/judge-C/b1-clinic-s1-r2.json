@@ -1,0 +1,21 @@
+{
+ "brief": "b1-clinic",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three rightly say to trial Jane or Cliniko before building, but X gives the most specific and correct build guidance, with a database rule that blocks overlapping bookings, retry-safe no-show charges, starting US business-texting registration in week one, protection against text-message fraud, and per-request checks that patients see only their own appointments, plus a sensible staged rollout and the right questions for the clinic owner, though its source list adds nothing."
+ },
+ "cost": 0.037885,
+ "dry_run": false
+}

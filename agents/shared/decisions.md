@@ -295,3 +295,12 @@ _Date: 2026-12-05_
 **Rationale:** Under the same blind judge, the revised workflow scored level with plain answers (7.92 against 7.96) while the old cite-both-sides workflow over the same cards scored 2.38 below plain (E-046).
 **Alternatives rejected:** keeping the old workflow with a warning (it still lost in 23 of 24 judgments); dropping citations entirely (the closing sources line costs little and keeps points checkable).
 **Revisit if:** fresh briefs or a different judge put the revised answers back below plain, or the card-only points fall to plain's level.
+
+## [E-047] Decision: the system-design brain also checks a design written first, with sources in one closing line
+
+_Date: 2026-12-05_
+
+**Decision:** system-design-brain/SKILL.md's Workflow and Output are replaced by the E-046 pattern: design from the team's situation first (build-or-buy kept as the first point when a stack is chosen), then check against the cards, change the design only where a card changes what to do, both sides only where sources disagree on a choice that matters, open questions only where the user must decide, one closing line of sources, never mention the brain. The coverage notes stay, marked as being for choosing cards. Crafter no longer asks to name the brain behind each point.
+**Rationale:** Under a blind judge the earlier output rules lost to plain answers in 23 of 24 judgments (6.00 against 8.46); the revision won 21 of 24 (8.58 against 7.62) and still cited the books in every answer (E-047).
+**Alternatives rejected:** keeping citations in the body (they took the space plain answers used for the team's own hard cases); dropping sources (the closing line keeps points checkable at little cost).
+**Revisit if:** briefs written by someone else, or a different judge, put the revised answers below plain; or a multi-turn test shows the open-questions list was what users valued.

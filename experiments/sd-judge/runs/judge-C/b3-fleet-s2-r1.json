@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three suggest the same sound design (store-and-forward on the tablet, de-duplication by device and sequence number, PostgreSQL with PostGIS, a polled map, treating 'silent' as different from 'stopped'), but Z adds the most useful specifics: buy-cost figures, clock-skew detection, a separate silent-van alert muted where coverage usually drops, and a payroll process built for correctness (a cut-off that lists missing vans, local-time month boundaries, versioned reruns, alerts on missed runs), while Y is close behind with its odometer-device option and parallel-run plan, and X leaves out how month-end payroll handles late uploads."
+ },
+ "cost": 0.06186,
+ "dry_run": false
+}

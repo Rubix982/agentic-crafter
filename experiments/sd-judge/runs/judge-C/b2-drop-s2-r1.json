@@ -1,0 +1,21 @@
+{
+ "brief": "b2-drop",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three correctly recommend a draw with saved cards that charges only as many winners as there are pairs, but Z also catches the problems most likely to hurt a small team on drop day: Stripe's live API rate limits, SMS-pumping fraud, bulk email deliverability, authorisation holds, duplicate scheduled draw runs and webhook ordering, and it suggests trying an existing raffle app before building."
+ },
+ "cost": 0.062470000000000005,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b5-foodbank",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most specific advice for this team: watch the coordinator's real weekly routine and define 'short-staffed' before choosing, have her run a trial against concrete pass/fail tests, and use a Google Sheet plus Apps Script (noting it is JavaScript, not Python) as the fallback, with failure emails turned on. It also names real ways free Python hosting silently stops once the coder leaves and covers ownership, two-step login and keeping client data out. X is nearly as practical and adds a good rollout plan, while Y is more generic and its Django fallback is heavier to maintain than the team's situation warrants; Z's list of sources at the end adds nothing to the design."
+ },
+ "cost": 0.050464999999999996,
+ "dry_run": false
+}

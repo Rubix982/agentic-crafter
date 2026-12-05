@@ -1,0 +1,21 @@
+{
+ "brief": "b3-fleet",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three give the same sound core design (buy-vs-build check, managed PostgreSQL/PostGIS, store-and-forward tablets, a polled map, and 'silent' kept separate from 'stopped'), but Y adds the most useful specifics for this team: a rough cost to compare against building, randomised retry delays so tablets don't all upload at once after an outage, a way to spot tablets with wrong clocks, a payroll cut-off that waits until every van has uploaded and lists missing vans as exceptions, month boundaries in local time, versioned payroll runs that are safe to rerun, an alert when a run doesn't happen, and pointed questions for the team, while X lacks some of these payroll safeguards and Z never says to wait for late rural uploads before month end."
+ },
+ "cost": 0.052485000000000004,
+ "dry_run": false
+}

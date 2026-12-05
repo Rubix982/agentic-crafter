@@ -212,11 +212,11 @@ kept from going stale?
 
 ### T-022 · Does the system-design brain crowd out answers the same way?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-020
 **Opened:** 2026-12-04
 **Question:** Its SKILL.md also asks for page-cited points; E-016's 35/41 sourced points were never judged blind against an answer written without it.
-**Answer:** — (E-046's harness, with a control condition and a frozen judge, is the method to reuse; the system-design workflow already asks for a brainstorm before the cards.)
+**Answer:** Yes, and the E-046 revision reverses it (E-047, findings [E-047]): the earlier workflow scored 6.00 against plain 8.46, below plain in 23 of 24; the revised one 8.58 against 7.62, best in 21 of 24, still citing the books in every answer. Shipped. Brainstorming first was not enough; citations in the body decided the loss.
 
 ### T-023 · The system-design brain's description is too long to be read where it matters
 
@@ -242,3 +242,19 @@ kept from going stale?
 **Question:** In the frozen recall tests of R-111 to R-134, the general rules came back correct almost every time, while the misses clustered in who said what (the "lead bullets" line is Bill Turpin's, not Horowitz's; four-year vesting is not in Zero to One), the source's own terms (Kaufman's "Next Best Alternative", not BATNA; setup-structure-discussion, not positions and interests) and specific figures (three-decimal currencies; 16,000 zone states only on 32-bit). If each recall claim were tagged rule / attribution / term / figure before scoring, would the attribution, term and figure classes score clearly lower, and should cards then quote attributions and figures from the page rather than restating them?
 **Answer:** —
 
+
+### T-026 · Does the coding-styles brain's workflow crowd out code the same way?
+
+**Status:** open
+**Parent:** T-022
+**Opened:** 2026-12-05
+**Question:** Both prose brains lost to plain answers when citations filled the body and won or tied when the answer came first (E-046, E-047); the coding-styles brain's output is code plus schools and tune lines, and E-030 to E-033 measured only change cost at a ceiling, so would a blind judge of code reviews or refactors find the same pattern?
+**Answer:** —
+
+### T-027 · Do the revised workflows hold on briefs and judges the card author did not write?
+
+**Status:** open
+**Parent:** T-020
+**Opened:** 2026-12-05
+**Question:** E-046 and E-047 used the card author's briefs and one Claude judge; briefs written by the user or taken from a public set, and a second judge (another model family or a person), would show whether the revised workflows' gains are this judge's taste.
+**Answer:** —
