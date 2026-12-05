@@ -279,3 +279,4 @@
 - [E-060] Round trip vs plain first-release cut, judged blind: round trip 8 of 8 (+1.06); shipped as crafter's round-trip workflow; first run failed on caps (RCA); $10.94 — experiments/reverse-arch/results.md
 - [E-061] Control: a plain session told the judges' criteria still lost to the round trip 8 of 8 (+1.00); crafter section updated; $1.54 — experiments/reverse-arch/results.md
 - [R-190] Four cards for the round trip's gaps (Stripe Connect liability, US calls and texts, funding customers' costs, off-platform leakage); recall 15 of 20 checkable claims fully supported — agents/shared/findings.md
+- [E-062] Round trip for the eight remaining companies; all ten now have first-release designs (local); $10.85 — experiments/reverse-arch/results.md

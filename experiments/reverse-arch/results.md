@@ -223,3 +223,9 @@ _2026-12-05. Design: [design-e061.md](design-e061.md), frozen before any call. $
 **First branch.** Round trip minus the criteria-told plain cut: +1.00 over 8 judgments, round trip picked 8 of 8 in both orders (E-060 without the criteria: +1.06). Stating the criteria barely moved the plain arm. For co5 the judges again named the round trip's first move, founders hand-running the generator for the first paying sites in one vertical to test whether anyone pays, which the plain design lacked; for co9 both designs built the same core and the round trip was preferred narrowly. crafter's round-trip section stands, with this control added.
 
 **Limits.** Two companies, one sample per arm, Claude judges; the round-trip designs are the same two from E-060.
+
+# E-062 · round trip for the eight remaining companies
+
+_2026-12-05. `rt_all.py`, E-060's round-trip prompt unchanged; $10.85 (stop $14). Outputs local (`runs/roundtrip-all/`; all ten first releases together in `runs/first-releases/ALL.md`)._
+
+All eight sessions finished normally ($1.21 to $1.51 each, 11 to 16 turns), each with the forward and backward handoffs (F2, F3, B1, B2, B3) and a final design between the markers (1,618 to 1,883 words; the 1,500-word limit was exceeded by every session, as in E-060). Four commands were refused across two sessions: one tried to filter card output with awk and grep, one tried to read its own saved tool output; neither affected the answer. All ten companies now have a first-release design. No quality claim beyond E-060 and E-061: these eight were not judged.

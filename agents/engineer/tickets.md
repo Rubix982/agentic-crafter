@@ -1818,7 +1818,7 @@ Sonnet, both orders; stop past $3. Bands on R − C as frozen.
 
 ### E-062 · Round trip for the eight companies without one (T-036)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** medium
 **Created:** 2026-12-05
@@ -1836,6 +1836,9 @@ markers and finished normally; report costs and refusals.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/rt_all.py, results.md (E-062 section)
+- Local only: runs/roundtrip-all/ (eight designs and logs), runs/first-releases/ALL.md (all ten first releases)
+- Result: 8 of 8 complete, $10.85; 4 harmless refused commands in two sessions.
 
-**Closed:** —
+**Closed:** 2026-12-05

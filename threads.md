@@ -329,7 +329,7 @@ kept from going stale?
 **Parent:** T-033
 **Opened:** 2026-12-05
 **Question:** The user's proposal: forward system design → coding → company, backward company → coding → system design, so information reaches each part in terms it can use; pilot on one company (E-059).
-**Answer:** E-060 (findings [E-060]): in a blind test on two companies the round trip beat a plain first-release cut in 8 of 8 judgments (+1.06); shipped in crafter/SKILL.md.
+**Answer:** E-060 (findings [E-060]): in a blind test on two companies the round trip beat a plain first-release cut in 8 of 8 judgments (+1.06); shipped in crafter/SKILL.md. E-061: also beat a plain session told the judges' criteria, 8 of 8 (+1.00). E-062: all ten companies now have a round-trip first release (local).
 
 ### T-037 · Which missing cards did the round trip expose?
 
