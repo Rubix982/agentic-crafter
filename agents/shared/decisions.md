@@ -367,3 +367,12 @@ _Date: 2026-12-06_
 **Rationale:** Saved copies are not shipped (third-party material), so `page` could not show web sources on a fresh clone; E-028 deferred a fetch because pages change, and the per-card quote check turns that risk into a visible warning instead of a silent swap.
 **Alternatives rejected:** shipping the copies (the user keeps third-party material out of the public repo); fetching without a check (a changed page would look verified).
 **Revisit if:** many sources refuse scripted fetches, or pages change often enough that warnings become noise.
+
+## [E-067] Decision: keep the round trip, drop the claim that its output is preferred
+
+_Date: 2026-12-06_
+
+**Decision:** crafter's round-trip section and the README state that the 8-of-8 results came from Claude judges and that a person judging blind split 2 of 4; the workflow stays.
+**Rationale:** E-067 landed in the frozen "mixed" band; the round trip still surfaces the company-level questions (what is unproven, what not to build) that the earlier designs missed, but there is no evidence that people prefer the result.
+**Alternatives rejected:** removing the workflow (one person and four comparisons are too few to reverse it); leaving the claim as it was (it would overstate the evidence).
+**Revisit if:** more human ratings, or a judge from another model family (T-038), lean one way.

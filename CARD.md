@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 219 · A person judges the round trip blind (E-067, T-029) · 2026-12-06
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 219 · A person judges the round trip blind (E-067, T-029) · 2026-12-06
 
 1. **WHERE WE ARE.** Claude judges preferred round-trip designs in 16 of
    16 judgments against plain cuts (E-060, E-061); no judge outside the
@@ -29,7 +35,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The shipped claim rests on Claude
    judging Claude.
 
-## Closed cards
+   **Result.** Mixed: the round trip won 2 of 4 comparisons with a person
+   judging blind (agreed with Claude for co5, ranked last for co9, where
+   the person preferred the more readable plain design). crafter and the
+   README now say the 8-of-8 came from Claude judges.
 
 ### Card 218 · Keep acquired companies' cases current (R-191, T-019) · 2026-12-06
 

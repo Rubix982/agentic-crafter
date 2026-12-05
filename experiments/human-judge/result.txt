@@ -1,0 +1,7 @@
+wonderly: labels {'X': 'R', 'Y': 'P', 'Z': 'C'}; scores R 5, P 7, C 9; best C
+   R vs P: P
+   R vs C: C
+webflow: labels {'X': 'C', 'Y': 'P', 'Z': 'R'}; scores R 8, P 8, C 5; best R
+   R vs P: R (tie on score, decided by best pick)
+   R vs C: R
+R picked in 2 of 4 comparisons (Claude judges: 4 of 4)

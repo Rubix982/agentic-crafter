@@ -117,3 +117,10 @@ _Date: 2026-12-06_
 
 Cursor, the case in company.compete-or-avoid, announced on 14 August 2026 that SpaceX had completed its acquisition, and by December 2026 cursor.com presents the product as "Grok Build"; Fin, a case in company.pricing, was acquired by Salesforce (press release, 10 September 2026), and its pricing page still charges $0.99 per outcome. Both cards now carry the dated updates with checked quotes; the company skill's Limits now say to re-check cases when a card is edited and at least every six months.
 Confidence: high (primary sources, quotes audited).
+
+## [E-067] Finding: a person judging blind split on the round trip, where Claude judges were unanimous
+
+_Date: 2026-12-06_
+
+The user rated the three first-release designs for each of two companies blind (labels by seeded shuffle, key hashed before rating). The round trip won 2 of 4 comparisons: both for co5 (as the Claude judges did, by their widest margin) and neither for co9, where the person ranked it last and preferred the plain design told the criteria, "because the language is easier to read" (experiments/human-judge/results.md). Both of the person's notes weigh readability and pacing, which the judges' criteria did not name.
+Confidence: low (one person, four comparisons).

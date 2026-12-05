@@ -288,3 +288,4 @@
 - [E-065] Rewording of 8 worst-found cards: hold-out unchanged (13 of 21), development 13 → 18 (fitted); shipped as harmless; E-064 rank swap corrected — experiments/reword/results.md
 - [E-066] `lookup.py fetch DOC` with a per-card quote check on today's copy (T-011); T-012 dropped as moot — system-design-brain/lookup.py
 - [R-191] Cursor (SpaceX, now Grok Build) and Fin (Salesforce) cases updated from primary sources; re-check rule in company SKILL.md (T-019) — company-brain/cards/core.md, money-and-people.md
+- [E-067] A person judging blind split 2 of 4 on the round-trip designs (Claude judges: 4 of 4); crafter and README claims narrowed; T-038, T-039 opened — experiments/human-judge/results.md

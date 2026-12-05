@@ -1958,7 +1958,7 @@ opened; the ticket records the work afterwards (as on R-050 and R-056).
 
 ### E-067 · A person judges the round-trip designs blind (T-029)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-06
@@ -1975,9 +1975,11 @@ its hash committed). After the user pastes the JSON back, score.py maps
 labels to arms and decides the four comparisons; then record and update
 crafter's round-trip section per the frozen branches.
 
-**Blockers:** the user's ratings (external input: the user reads and
-scores the page).
+**Blockers:** none (the user's ratings arrived).
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/human-judge/ (design.md, build_page.py, frozen-key.sha256, ratings.json, score.py, result.txt, results.md); page and key local only
+- crafter/SKILL.md round-trip section and README line updated; agents/shared/findings.md → "[E-067]"; decisions.md → "[E-067]"; T-029 answered, T-038 and T-039 opened
+- Result: round trip 2 of 4 (mixed).
 
-**Closed:** —
+**Closed:** 2026-12-06

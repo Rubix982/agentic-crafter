@@ -269,11 +269,11 @@ kept from going stale?
 
 ### T-029 · Does a judge outside the Claude family, or a person, rank brain answers as the Claude judges did?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-027
 **Opened:** 2026-12-05
 **Question:** E-051's two judges are Claude models, as is the answering model; another family's model (needs an account and key) or a person's ratings (needs the user's time) would show whether "level with plain" is a Claude judge's taste. Needs the user.
-**Answer:** —
+**Answer:** For a person, on the round trip (E-067, findings [E-067]): only partly; the user, judging blind, agreed on one company and preferred both plain designs on the other (2 of 4), citing readability. A judge from another model family is still untested (T-038).
 
 ### T-030 · Should a coding brain session run the code, and say so?
 
@@ -338,3 +338,19 @@ kept from going stale?
 **Opened:** 2026-12-05
 **Question:** E-059's gaps log: Stripe Connect platform liability and fees; US telemarketing and recording-consent law (TCPA); businesses that fund their customers' costs; revenue leakage when customers close deals off the platform. Each is a candidate card.
 **Answer:** R-190 (findings [R-190]): four cards written, every quote checked; recall fully supported on 15 of 20 checkable claims.
+
+### T-038 · Does a judge from another model family agree with the Claude judges?
+
+**Status:** open
+**Parent:** T-029
+**Opened:** 2026-12-06
+**Question:** E-067 used a person; no model outside the Claude family has judged any of the blind comparisons. Needs the user's account and key with another provider.
+**Answer:** —
+
+### T-039 · Do the Claude judges' criteria reward what readers don't value?
+
+**Status:** open
+**Parent:** T-029
+**Opened:** 2026-12-06
+**Question:** In E-067 the person chose the most readable design and marked down the one that started with "the hardest things first", the behaviour a judging criterion asked for; would adding readability to the judges' criteria, or judging by a person's criteria, change the earlier blind results?
+**Answer:** —
