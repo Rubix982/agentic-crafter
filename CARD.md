@@ -11,9 +11,27 @@
 
 ---
 
-## Live card
+## Live card · Card 205 · Inferring funded companies' architectures from name-stripped pages (E-053, T-031) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** No funded application company described its whole
+   system after July 2026, so E-052 stopped at $0; the user chose older
+   write-ups with the company's name removed from the pages.
+2. **WHAT WE ARE DOING.** For six companies funded since 2025 whose
+   engineers described the whole system since 2023 (screened from Hacker
+   News by a fixed rule), infer the architecture from their name-stripped
+   public pages (and from the name alone, and with the brain), and score
+   each against a checklist from the write-up, beside the fixed template.
+3. **WHY.** It is not known whether working backwards from public pages
+   recovers a company's real architecture or draws a template, nor whether
+   the brain changes that.
+4. **WHAT IS AFFECTED.** As Card 204: the system-design brain's Limits,
+   README, memory's note on the BuildOps impression, T-031.
+5. **CONCLUSION IF WE DO IT.** As Card 204's branches (pages beat the
+   template by 0.10 recall or not; brain ±0.05), read on the unrecognised
+   companies if the recognition check flags any.
+6. **CONSEQUENCE OF NOT DOING IT.** Diagrams of funded companies stay
+   unchecked guesses, and the brain's value for design stays one judge's
+   taste.
 
 ## Closed cards
 

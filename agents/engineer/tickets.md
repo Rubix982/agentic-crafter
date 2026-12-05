@@ -1532,3 +1532,31 @@ co1 to co6, hashes and scores.
 - Result: stop rule fired, 0 qualifying companies; no billed calls ($0).
 
 **Closed:** 2026-12-05
+
+### E-053 · Infer funded companies' architectures from name-stripped pages, scored against older write-ups (T-031)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 4h
+
+**Description:**
+Live card Card 205; the user chose this after E-052 stopped. Design in
+experiments/reverse-arch/design-e053.md (frozen before any fetch), else as
+design.md: candidates from the HN search API (stories 2023-01-01 to
+2026-12-05, 50+ points, architecture-style titles), screened newest first;
+first six with a venture round since 2025, an own-engineer whole-system
+write-up since 2023 naming 8+ components, an application not an
+infrastructure vendor, and two curl-fetchable signal sources. Packs have
+the company, product, domain and founder names replaced. A recognition
+session per company flags packs the model can name. Conditions N, A, C
+and the template T; checklist and blind Opus scoring as E-052. Stop
+without billing if fewer than five qualify; stop past $15 total.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
