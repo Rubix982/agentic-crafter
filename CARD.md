@@ -28,6 +28,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The workflow ships or not on the card
    author's own judgment of one company.
 
+   **Status (first run).** No output: all four sessions hit their caps
+   before answering; $6.78 spent of about $5 approved. Rerun needs the
+   user's approval (RCA on E-060).
+
 ## Closed cards
 
 ### Card 211 · Round trip through the three brains, one-company pilot (E-059, T-036) · 2026-12-05

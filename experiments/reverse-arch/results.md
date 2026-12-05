@@ -175,3 +175,11 @@ By the frozen rule the workflow does not ship into crafter automatically: one co
 **Gaps log (candidates for new cards).** Stripe Connect platform liability and fees; US telemarketing and recording-consent law; businesses that fund their customers' costs; revenue leakage when customers close deals off the platform.
 
 **Limits.** One company; the author wrote every step and every classification, so this is not blind, and the effort figures in F2 are the author's estimates.
+
+# E-060 · first run: no usable output
+
+_2026-12-05. $6.78 spent of about $5 approved; nothing to judge._
+
+All four generation sessions stopped at their budget caps before writing their answer (`error_max_budget_usd`, empty result): round trips at $2.55 and $2.52 (cap $2.50), plain cuts at $0.88 and $0.83 (cap $0.80). Judging never started because generation had already passed the $6 stop, which is checked before each call.
+
+**Why.** (1) The plain sessions drafted the design, then tried to save it to a file to count words against the 1,500-word limit; with no tools allowed this was refused, and they drafted again (24,000 to 27,000 output tokens). (2) The round-trip sessions made 31 to 37 tool turns, re-reading a growing context about 2.4 million times in cache, and ran out before the final design. (3) The caps were set from earlier sessions that did less work, and an answer arrives only at the end, so a session that hits its cap returns nothing. (4) The prompts did not say to answer in text without files.

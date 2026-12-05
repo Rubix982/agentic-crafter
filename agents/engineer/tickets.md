@@ -1759,7 +1759,7 @@ in-scope [changed] decisions survive.
 
 ### E-060 · Round trip vs a plain first-release cut, judged blind (T-036)
 
-**Status:** in-progress
+**Status:** blocked
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1776,7 +1776,11 @@ has Opus 5.5 and Sonnet 5.5 compare the two final designs blind, both
 orders (cap $0.40 each); stop past $6 total. Ship decision by the frozen
 bands on R − P.
 
-**Blockers:** none
+**Blockers:** the user's approval for a rerun (the first run spent $6.78 of about $5 approved and produced nothing).
+
+**RCA (2026-12-05):**
+
+> The first run produced no output: all four generation sessions hit their per-session budget caps before answering, and judging never ran because generation passed the $6 total stop. The caps came from earlier sessions that did less work (E-058: two brains, no round trip); the round trip took 31 to 37 tool turns, and the plain sessions, given a 1,500-word limit and no tools, kept redrafting and trying to save drafts to files to count words. The prompts never said to answer in text without files, and a capped session returns nothing. The second company was also misrecorded twice in the design (co3, then co10) before the run; the script's seeded draw over the sorted list gives co5, which is what ran. Fix for a rerun: tell every session to write its whole answer in the reply, with no files and no word counting; disallow tools in the plain arm; batch lookups (one index and at most two show calls per brain); raise caps to fit the work.
 
 **Artifacts:** —
 
