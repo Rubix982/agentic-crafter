@@ -1812,3 +1812,27 @@ Sonnet, both orders; stop past $3. Bands on R − C as frozen.
 **Artifacts:** —
 
 **Closed:** —
+
+### E-062 · Round trip for the eight companies without one (T-036)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 1h
+
+**Description:**
+The user asked for first-release designs for the eight companies that do
+not have one ("continue with these", about $11). rt_all.py runs the
+shipped round trip with E-060's round-trip prompt unchanged (three
+brains, indexes in the prompt, show at most twice per brain, answer in
+text) for each company except co9 and co5; cap $3.00 per session, stop
+past $14. Outputs local in runs/roundtrip-all/. Check that each has the
+markers and finished normally; report costs and refusals.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
