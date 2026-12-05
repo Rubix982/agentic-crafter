@@ -1374,3 +1374,31 @@ as E-045.
 - company-brain/SKILL.md (body map and Limits line); skill reinstalled
 
 **Closed:** 2026-12-05
+
+### E-049 · Brain sessions in the billed harnesses hit denied shell commands
+
+**Status:** open
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+In experiments/sd-judge (E-047) every brain answer, and in
+experiments/company-test (E-035, E-036, E-046) every brain condition,
+recorded commands the CLI denied (`cd ...`, `L=<lookup path>; python3 $L
+...`, `cat` of saved tool output), because `--allowedTools Bash(python3:*)`
+matches only commands that start with python3. The sessions recovered by
+calling python3 directly, so the answers exist, but some turns and tokens
+went to retries and the brain conditions paid for them. For the next
+billed harness, either name the lookup path in the prompt as a single
+command to copy (already done) and add `Read` access to the session's own
+tool-output folder, or allow `Bash(cd:*)` alongside python3; then check
+that denials fall to near zero in a dry run with one brief. Not urgent:
+both conditions in each comparison were affected alike.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
