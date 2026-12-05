@@ -102,3 +102,23 @@ For each of the ten E-055 companies, an analysis was written from marketing page
 **What this says.** Marketing pages are enough to map what a company sells and the main capabilities behind it, which E-055 showed they are not for its technologies. To plan a build in full, add the docs or help centre: they list the supporting features a marketing page leaves out.
 
 **Limits.** One author wrote the analyses and marked the sections; the marks are listed per section in the local file `sources/docs-marks.json`. Docs list what customers integrate with or ask about, not everything a company runs. Seven companies checked.
+
+# E-057 results · capability map to system definition with both brains, one-company pilot (T-033)
+
+_2026-12-05. Design: [design-e057.md](design-e057.md), frozen in a1fe114; the 40-point brainstorm was hashed and pushed before any card was read ([frozen-brainstorm-e057.sha256](frozen-brainstorm-e057.sha256), 08d856c). Inline, no billed calls: $0. The system definition stays local (named company)._
+
+For co2 (the travel-selling API), 40 design points were brainstormed from its capability map and API scope, then checked against 34 system-design cards and 8 coding-styles cards opened after one full read of the system-design index (430 cards) and the coding index (38). Every card opened was used.
+
+| Mark | Points | Examples |
+|---|---|---|
+| Sharpened | 29 | webhooks must refuse customer URLs pointing into the platform's own network; card numbers arriving through the API mean the full PCI assessment; a balance debit needs serializable isolation; booking uptime cannot exceed the airlines'; only mock types you own |
+| Confirmed | 5 | modular monolith with two parts extracted early; saga instead of distributed transactions; typed results for expected supplier failures |
+| Changed | 1 | offers kept only in a cache → stored durably until expiry, since a booking refers to them and re-searching costs money and may change the price |
+| No matching card | 5 | reference-data sync, servicing flows, settlement, canary per connector, SDK generation |
+| **Added from cards** | **5** | airport-local flight times stored with their zone; a pending-order API for slow airline bookings; one retry layer with deadlines; purge jobs and a reporting store from release 1; a synchronous replica so a failover cannot lose a booking the airline holds |
+
+One first mark was reversed while working: the ledger point looked "changed" by the card on the core domain (buy generic parts), then the card on generic parts said that where a formal model exists (accounting) one implements its subset, which the brainstorm had proposed, so it was marked sharpened.
+
+**Prediction: between the two frozen branches.** One decision changed (the first branch's condition), but the cards added 5 points to 40, one per eight, below the bar of one per five and above the floor of one per ten. E-016 (a blank brief) had 11 added to 41. A possible reason, not tested: starting from a checked capability map and an API reference leaves fewer gaps for the cards to fill, so they sharpen more (29 of 40 here, 22 of 41 in E-016) and add less.
+
+**Limits.** One company; the same author brainstormed, chose the cards, marked and wrote, so this is not blind; the counts say what the cards did, not that the design is better. Reading the index and 42 cards cost roughly 40,000 tokens of context.

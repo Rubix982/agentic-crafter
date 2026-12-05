@@ -1656,7 +1656,7 @@ calls.
 
 ### E-057 · Capability map to system definition with both brains, one-company pilot (T-033)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1677,6 +1677,10 @@ point per five brainstormed and one changed decision. No billed calls.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e057.md, frozen-brainstorm-e057.sha256, results.md (E-057 section)
+- Local only: runs/system/duffel-brainstorm.md, runs/system/duffel.md (system definition)
+- agents/shared/findings.md → "[E-057]"
+- Result: 29 sharpened, 5 confirmed, 1 changed, 5 no card, 5 added; 34 system-design and 8 coding cards opened, all used; $0.
 
-**Closed:** —
+**Closed:** 2026-12-05

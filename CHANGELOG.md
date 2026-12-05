@@ -271,3 +271,4 @@
 - [E-054] Stacks scored against job postings: stopped by its rule, 2 of 60 young YC companies' postings name 8+ technologies; $0.05 — experiments/reverse-arch/results.md
 - [E-055] Stacks inferred from ten YC companies' pages, scored against their job postings: pages 0.31, generic template 0.48, name alone 0.43, brain 0.33; Limits and README updated; $16.97 — experiments/reverse-arch/results.md
 - [E-056] Business-level analyses of ten companies (local); capability maps from marketing pages cover 0.72 of their docs sections; $0 — experiments/reverse-arch/results.md
+- [E-057] System definition for one company with both brains (pilot): 40 points, 29 sharpened, 1 changed, 5 added; local output; $0 — experiments/reverse-arch/results.md

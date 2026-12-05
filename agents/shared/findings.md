@@ -26,3 +26,12 @@ Capability maps for ten YC companies, written from marketing pages only, covered
 - Set against [E-055]: the same pages recover a company's offering well and its technologies badly.
 - One business-model inference (a cloud-reselling "billing partner model") was confirmed by the docs.
 Confidence: medium (one author wrote and marked; seven companies).
+
+## [E-057] Finding: starting from a checked capability map, the cards mostly sharpen; they changed one decision and added one point per eight
+
+_Date: 2026-12-05_
+
+For one company (a travel-selling API), 40 design points brainstormed from its capability map and API scope were checked against 34 system-design and 8 coding-styles cards: 29 sharpened, 5 confirmed, 1 changed, 5 with no card, and 5 points added (experiments/reverse-arch/results.md).
+- The change (offers must be durable, not cached) and two additions (airport-local times with zones; a database failover losing bookings the airline holds) are errors that would have caused failed or wrong bookings.
+- Against E-016 (blank brief: 22 of 41 sharpened, 11 added), fewer additions and more sharpening; untested reason: a checked capability map leaves fewer gaps.
+Confidence: low (one company, not blind).

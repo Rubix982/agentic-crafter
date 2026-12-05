@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 209 · From a capability map to a system definition with both brains, one-company pilot (E-057, T-033) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 209 · From a capability map to a system definition with both brains, one-company pilot (E-057, T-033) · 2026-12-05
 
 1. **WHERE WE ARE.** Capability maps from marketing pages cover 0.72 of
    companies' own docs sections (E-056); ten analyses exist locally.
@@ -31,7 +37,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The ten companies stay at the
    capability level, with no system the user could build from.
 
-## Closed cards
+   **Result.** Between the branches: of 40 brainstormed points the cards
+   sharpened 29, confirmed 5, changed 1 (offers must be stored durably,
+   not only cached) and added 5 (one per eight; bar one per five, floor
+   one per ten). The change and two additions (airport-local times, a
+   failover losing bookings) would each have caused failed or wrong
+   bookings. $0.
 
 ### Card 208 · What ten funded companies sell and what we would need to build (E-056, T-032) · 2026-12-05
 
