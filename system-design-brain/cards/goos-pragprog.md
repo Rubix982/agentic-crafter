@@ -80,7 +80,7 @@ Page numbers are printed page numbers. In both PDFs, printed page = PDF page −
 
 ### pragprog.one-change-one-module
 - phase: boundaries
-- ask: If the requirement behind one feature changed completely, how many parts of the system would have to change? (orthogonality)
+- ask: If the requirement behind one feature changed completely, how many separate places (screens, back end, database, scripts) would you have to edit and keep in sync? (orthogonality)
 - drives: Where module and layer boundaries go (interface, business logic and data access kept independent of each other), and which outside products get wrapped.
 - branches:
   - if the answer is more than one -> the parts overlap and every change spreads, so there is no such thing as a local fix. The authors' picture is a helicopter, where every control disturbs all the others (p. 35, p. 38)
@@ -158,7 +158,7 @@ Page numbers are printed page numbers. In both PDFs, printed page = PDF page −
 
 ### pragprog.test-the-risky-parts-cheaply
 - phase: other
-- ask: Which parts of the plan have never been tried before, are unproven, or are critical to the final system, and what is the cheapest thing we could build to learn about each before committing to it?
+- ask: Which parts of the plan are new to us, unproven, or would sink the system if wrong, and what is the cheapest prototype or experiment that would show whether they work before we build on them?
 - drives: Which throwaway experiments run before the main build, and what each one may ignore. The authors list architecture, the structure or contents of outside data, third-party components, performance and interface design as candidates (p. 54).
 - branches:
   - if the risk is in how the major parts fit together -> mock up the architecture on a whiteboard or with sticky notes and check responsibilities, collaborations, coupling, duplication and interfaces, and whether each part can reach the data it needs at the moment it needs it. The authors say that last check produces the most surprises (p. 55–56)

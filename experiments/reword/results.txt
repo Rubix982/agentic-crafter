@@ -1,0 +1,4 @@
+development (E-064, fitted)  old: top-20 13/21; target links: ddia.clocks@24, ddia.isolation-level@28, cron.scheduled-jobs@22, pragprog.one-change-one-module@118, ddd.rule-as-object@34, cleanarch.data-shapes-across-boundaries@32, ddia.clocks@2, pragprog.test-the-risky-parts-cheaply@251, microservices.api-change-policy@96
+development (E-064, fitted)  new: top-20 18/21; target links: ddia.clocks@2, ddia.isolation-level@18, cron.scheduled-jobs@32, pragprog.one-change-one-module@58, ddd.rule-as-object@17, cleanarch.data-shapes-across-boundaries@18, ddia.clocks@2, pragprog.test-the-risky-parts-cheaply@268, microservices.api-change-policy@10
+hold-out                     old: top-20 13/21; target links: microservices.api-change-policy@1, pragprog.one-change-one-module@120
+hold-out                     new: top-20 13/21; target links: microservices.api-change-policy@2, pragprog.one-change-one-module@117

@@ -127,7 +127,7 @@ The local copy of Brikman's *Terraform: Up & Running* (1st ed., 2017) extracts a
 
 ### cron.scheduled-jobs
 - phase: operate
-- ask: For each job that runs on a schedule (nightly billing, reports, cleanups, syncs), what happens if the scheduler starts it twice, skips it, starts it late, or starts the next run while the last is still going; and who finds out when it did not run?
+- ask: For each job that runs on a schedule (nightly billing, reports, purging old data, syncs), what happens if it runs twice, is skipped, starts late or overlaps the previous run, and who notices when it did not run?
 - drives: Idempotent jobs keyed by the scheduled time; a no-overlap policy or a lock; a deadline after which a late run is skipped; the time zone of the schedule; an alert when an expected run does not happen ("dead man's switch"); not scheduling on the hour.
 - branches:
   - in every case -> make the job idempotent: Kubernetes creates a job approximately once per scheduled time, and in some circumstances two jobs or none (cron-k8s-cronjob).

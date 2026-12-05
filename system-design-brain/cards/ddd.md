@@ -311,7 +311,7 @@ Read: ch. 2, ch. 4, ch. 6 (Aggregates section, pdf pp. 116–125), ch. 14 and ch
 
 ### ddd.rule-as-object
 - phase: domain
-- ask: Are there business rules that decide whether something qualifies (this invoice is delinquent, this container is safe for this chemical) and that are needed in more than one place: to check an item, to select matching records, or to build something that satisfies the rule? (specification)
+- ask: Is there a business rule (is this invoice overdue, is this input valid for this account) that several places must apply the same way, when checking one item, selecting records or building something that passes it, and should it live in one place so the copies cannot drift apart? (specification)
 - drives: Whether the rule is one named object in the business layer or is copied across queries, screen checks and object methods; where the rule gets its policy data from.
 - branches:
   - if a rule is a truth test on an object -> pull it out into its own predicate-like value object that states what the rule means and can test any object (pdf p. 205).

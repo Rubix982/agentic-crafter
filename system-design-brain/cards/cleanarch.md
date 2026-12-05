@@ -153,7 +153,7 @@ Read: Part V, ch. 15–28 ("What Is Architecture?" through "The Test Boundary"),
 
 ### cleanarch.data-shapes-across-boundaries
 - phase: data
-- ask: When data moves between the screens, the business logic and storage, will each side get its own simple data shape, or will one object (a database row, a framework request) be passed all the way through?
+- ask: When data passes between the user interface, the business logic and the database, does each layer get its own simple shape, or does one object travel through all of them so that a change in one layer ripples into the others?
 - drives: Whether to define separate input, output and screen data structures and convert between them at each boundary.
 - branches:
   - if database rows or ORM objects are passed into the business logic or the interface -> the use cases, the business rules and even the interface become tied to the table structure.

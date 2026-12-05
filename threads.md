@@ -140,11 +140,11 @@ kept from going stale?
 
 ### T-013 · Reword the cards search finds worst
 
-**Status:** open
+**Status:** answered
 **Parent:** T-010
 **Opened:** 2026-11-28
 **Question:** In E-024, applied.hitl-and-risk never ranked and applied.eval-from-day-one ranked 94th for design points that bear on them. Would rewording their questions in a designer's words bring them into the top 20, without a test written after seeing the answer?
-**Answer:** —
+**Answer:** E-065 (findings [E-065]): on unseen questions, no: 13 of 21 before and after rewording 8 cards; on the questions used to write it, 13 → 18 (fitted). The rewording shipped because it did no harm.
 
 ### T-014 · Measure code quality as the cost of the next change
 

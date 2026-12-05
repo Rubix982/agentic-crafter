@@ -305,7 +305,7 @@ Notes: the Mythical Man-Month PDF supplied is the 1975 first edition (15 chapter
 
 ### microservices.api-change-policy
 - phase: integrations
-- ask: When the API has to change in a way that would break its callers, how will they find out, how long will the old version keep working, and is there one versioning scheme across the whole organisation?
+- ask: When an API or a stored value has to change in a way callers might not expect (a field renamed, a value that now means something else), how will callers find out, how long will the old behaviour keep working, and does the whole organisation version changes the same way?
 - drives: When a version number changes; the deprecation and removal process; the versioning mechanism (URL segment or header).
 - branches:
   - if the change only adds optional attributes or new endpoints -> no new version is needed, because nothing breaks; update the documentation (p. 121).

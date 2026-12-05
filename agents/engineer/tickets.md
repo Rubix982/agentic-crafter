@@ -1899,7 +1899,7 @@ No billed calls.
 
 ### E-065 · Reword the cards search finds worst, tested on a hold-out (T-013)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -1917,6 +1917,10 @@ if the hold-out is not worse. No billed calls.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reword/ (design.md, rewording.tsv, expected-holdout.tsv, frozen.sha256, run.py, results.txt, results.md)
+- system-design-brain/cards: new ask lines for the 8 targets (verified.tsv unchanged); skill reinstalled
+- experiments/search-public/results.md corrected (rank swap); agents/shared/findings.md → "[E-065]", "[E-064] correction"; T-013 answered
+- Result: hold-out 13 → 13, development 13 → 18 (fitted).
 
-**Closed:** —
+**Closed:** 2026-12-06

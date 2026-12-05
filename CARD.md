@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 217 · Rewording the cards search finds worst, with a hold-out test (E-065, T-013) · 2026-12-06
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 217 · Rewording the cards search finds worst, with a hold-out test (E-065, T-013) · 2026-12-06
 
 1. **WHERE WE ARE.** On public questions, 8 expected cards ranked below
    20 in search (E-064).
@@ -25,7 +31,10 @@
    Worse: revert and report.
 6. **CONSEQUENCE OF NOT DOING IT.** Cards that search misses stay missed.
 
-## Closed cards
+   **Result.** Shipped by the rule, no gain shown: the hold-out stayed at
+   13 of 21 (not worse); on the questions used to write the rewording,
+   13 → 18 (fitted). Rewording a few cards does not fix search on other
+   people's words.
 
 ### Card 216 · System-design search on questions someone else wrote (E-064, T-024) · 2026-12-06
 

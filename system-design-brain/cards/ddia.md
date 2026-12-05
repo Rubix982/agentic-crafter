@@ -393,7 +393,7 @@ Chapters read: ch. 1 (pp. 8, 10–22), ch. 2 (pp. 33–42, 63–64), ch. 5 (pp. 
 
 ### ddia.isolation-level
 - phase: data
-- ask: Which isolation level does the database actually run at, which race conditions does that leave to the application, and is serializable isolation affordable?
+- ask: When two requests change the same data at once (two bookings for one slot), which isolation level does the database really run at, which races does that leave to the application, and is serializable affordable?
 - drives: Database isolation setting, which anomalies application code must guard against, how transactions are scoped, and the choice among serializable implementations.
 - branches:
   - if running at read committed -> dirty reads and writes are prevented, but a transaction can see different parts of the database at different times (pp. 266–267).
@@ -425,7 +425,7 @@ Chapters read: ch. 1 (pp. 8, 10–22), ch. 2 (pp. 33–42, 63–64), ch. 5 (pp. 
 
 ### ddia.clocks
 - phase: data
-- ask: Where does the system rely on clocks (measuring durations, comparing timestamps across machines, ordering events, trusting a client device's time), and what happens when a clock is wrong?
+- ask: Where does the system depend on what time it is (message and event timestamps, durations, ordering, expiry), whose clock is it (the user's browser or device, one server, many servers), and what goes wrong when that clock is wrong or set on purpose?
 - drives: Monotonic vs time-of-day clock use, clock-offset monitoring, conflict resolution (last write wins vs logical clocks), and whether client timestamps are trusted.
 - branches:
   - if measuring elapsed time (timeouts, response times) -> use a monotonic clock; time-of-day clocks can jump backward when NTP resets them, and ignore leap seconds (pp. 288–289).

@@ -285,3 +285,4 @@
 
 - [E-063] Recall misses by claim class: no clustering by a mechanical measure (93.5% vs 93.3%), weak measure — experiments/recall-classes/results.md
 - [E-064] System-design search on public questions: 13 of 21 expected cards in the top 20 (author's wording 23 of 24); stemming and synonyms −2 — experiments/search-public/results.md
+- [E-065] Rewording of 8 worst-found cards: hold-out unchanged (13 of 21), development 13 → 18 (fitted); shipped as harmless; E-064 rank swap corrected — experiments/reword/results.md

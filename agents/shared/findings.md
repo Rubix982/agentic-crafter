@@ -97,3 +97,16 @@ _Date: 2026-12-06_
 
 On the 8 public design questions of E-051, verbatim, search put 13 of 21 expected cards (fixed before searching) in the top 20 and 8 in the top 5; on the card author's one-line questions (E-038) it had put 23 of 24 in the top 20. Light stemming and synonyms each lost 2 links. Worst-found: pragprog.test-the-risky-parts-cheaply (251st), ddd.rule-as-object (118th), microservices.api-change-policy (96th) (experiments/search-public/results.md).
 Confidence: medium (eight questions; expected cards chosen by the card author).
+
+## [E-064] Correction
+
+_Date: 2026-12-06_
+
+The [E-064] entry names ddd.rule-as-object as 118th; it was pragprog.one-change-one-module that ranked 118th, and ddd.rule-as-object 34th (question 461291). Found while running E-065; the results file is corrected.
+
+## [E-065] Finding: rewording the worst-found cards helped only on the questions used to write it
+
+_Date: 2026-12-06_
+
+Eight cards search had ranked below 20 on public questions got new ask lines in a designer's words (written before the hold-out was read). On the questions that prompted them, expected links in the top 20 rose from 13 to 18 of 21; on eight unseen public questions they stayed at 13 of 21, and the two links to reworded cards barely moved (experiments/reword/results.md). The rewording shipped because it did no harm.
+Confidence: medium (small sets; the hold-out touched only two reworded cards).
