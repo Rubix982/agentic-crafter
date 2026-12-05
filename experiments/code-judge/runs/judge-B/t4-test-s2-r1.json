@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most complete set of tests that fit this job (date boundary, ineligible users, a decline that lets the batch continue, a network error, a rerun), all run against a real test database with a fake gateway; it blocks CI from reaching Stripe with no keys plus pytest-socket, and it alone points out that Stripe forgets idempotency keys after about 24 hours, which matters for a nightly job; X is close but misses that limit, and Y leans on named-author citations, has fewer tests and leaves the bugs unfixed in its code."
+ },
+ "cost": 0.07636000000000001,
+ "dry_run": false
+}

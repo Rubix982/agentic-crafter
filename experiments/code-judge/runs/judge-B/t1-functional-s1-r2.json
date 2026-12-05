@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives a correct, clean refactor that matches the original's results exactly, including first-wins duplicate customers, per-line float totals and key order; it also clearly flags the removed `o['total']` side effect and the year bug, so it is the most focused and actionable answer. Y is also correct but more verbose, and it keeps the mutation, which makes it less functional. Z's code is sound, but it is padded with book citations and an odd opening line, and it wrongly says the `print` sits inside the calculation when it runs after the loop."
+ },
+ "cost": 0.060445,
+ "dry_run": false
+}

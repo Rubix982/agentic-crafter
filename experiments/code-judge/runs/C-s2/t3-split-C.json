@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 68505,
+ "stop_reason": "end_turn",
+ "session_id": "a36a823c-553c-4f1b-acc0-51d8f5223d8b",
+ "total_cost_usd": 0.24489379999999997,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 18241,
+  "cache_read_input_tokens": 24244,
+  "output_tokens": 7440,
+  "output_tokens_details": {
+   "thinking_tokens": 4872
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 18241
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5937,
+    "cache_read_input_tokens": 9095,
+    "cache_creation_input_tokens": 10650,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 10650,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 7440,
+   "cacheReadInputTokens": 24244,
+   "cacheCreationInputTokens": 18241,
+   "webSearchRequests": 0,
+   "costUSD": 0.24489379999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4872,
+   "cacheCreationEphemeral5mInputTokens": 18241,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01HAopuEhTCfZnu5qysWGpMB",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.class-responsibility style.types-vs-operations style.dependencies-in style.duplication-or-abstraction",
+    "description": "Show cards on class size, types, dependencies, duplication"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TtMjT8wAhEM28zAjr5bMgv",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.build-for-now style.effects-at-the-edges style.function-arguments style.changing-untested-code",
+    "description": "Show cards on extensibility, effects, arguments, untested code"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The class changes for three different reasons, but only one of them happens often. A new report arrives twice a month. Formatting, caching and email almost never change, yet all of them sit in the same 400-line file that five people keep editing. Split it so that adding a report means adding a small definition, and the shared code that runs every report never needs editing:\n\n```python\n# reports/definitions.py: the only file a new report touches\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    sql: str\n    headers: tuple[str, ...]\n    title: str\n\nSALES = Report(\"sales\",\n    \"SELECT region, SUM(amount) FROM sales \"\n    \"WHERE day BETWEEN %(start)s AND %(end)s GROUP BY region\",\n    (\"region\", \"total\"), \"Sales {start} to {end}\")\nCHURN = Report(\"churn\",\n    \"SELECT plan, COUNT(*) FROM cancellations \"\n    \"WHERE date_trunc('month', day) = %(month)s GROUP BY plan\",\n    (\"plan\", \"cancelled\"), \"Churn {month}\")\n\n# reports/formats.py: pure, testable without a database\ndef to_csv(headers, rows):\n    buf = io.StringIO()\n    w = csv.writer(buf, lineterminator=\"\\n\")\n    w.writerow(headers)\n    w.writerows(rows)\n    return buf.getvalue()\n\ndef to_html(headers, rows):\n    th = \"\".join(f\"<th>{escape(h)}</th>\" for h in headers)\n    trs = \"\".join(\"<tr>\" + \"\".join(f\"<td>{escape(str(c))}</td>\" for c in r) + \"</tr>\"\n                  for r in rows)\n    return f\"<table><tr>{th}</tr>{trs}</table>\"\n\nFORMATS = {\"csv\": to_csv, \"html\": to_html}\n\n# reports/runner.py\nclass ReportRunner:\n    def __init__(self, db, cache):\n        self.db, self.cache = db, cache\n\n    def run(self, report, fmt=\"csv\", **params):\n        render = FORMATS[fmt]\n        key = hashlib.sha256(  # safe filename whatever the params contain\n            repr((report.name, fmt, sorted(params.items()))).encode()).hexdigest()\n        data = self.cache.get(key)\n        if data is None:\n            rows = self.db.execute(report.sql, params).fetchall()\n            data = render(report.headers, rows)\n            self.cache.put(key, data)\n        return data\n\nclass SmtpMailer:\n    def __init__(self, host):\n        self.host = host\n\n    def send(self, to, subject, body):\n        msg = EmailMessage()\n        msg[\"To\"], msg[\"Subject\"] = to, subject\n        msg.set_content(body)\n        with smtplib.SMTP(self.host) as smtp:  # one connection per send\n            smtp.send_message(msg)\n\n# caller / main: the one place things get built\nrunner = ReportRunner(psycopg.connect(db_url), FileCache(cache_dir))\ndata = runner.run(SALES, \"html\", start=s, end=e)\nif email_to:\n    mailer.send(email_to, SALES.title.format(start=s, end=e), data)\n```\n\n`FileCache` is your two cache helpers moved into their own class. Use `with open(...)` when reading, and write to a temp file then `os.replace` it, so a reader never sees half a file.\n\n**Why this shape**\n- **Reports are data, not methods.** You often add new reports, but the steps (query, format, cache) stay the same. So a list of report definitions works better than one method per report. Each new report is a few lines, and merge conflicts in the shared code mostly go away.\n- **Making a report and sending it are now separate.** With `email_to`, one call both returned the data and sent mail. Now the caller decides whether to send.\n- **Connections are created outside and passed in.** Your `__init__` opens an SMTP session and keeps it. Servers drop idle sessions, so a long-running process fails on its first email after a quiet spell. Passing the database and cache in also lets you test the runner with fakes.\n\n**Bugs to fix along the way**\n- CSV values aren't quoted, so a region called \"Asia, Pacific\" shifts every column after it.\n- HTML values aren't escaped.\n- The cache never expires. A sales report whose range includes today stays frozen at whatever it showed on the first run. Add an expiry time, or skip the cache when the range includes today.\n- File paths are built from raw parameters, so a value containing `/` ends up in the path. The hashed key above fixes this.\n\n**One rule to keep it healthy:** when a report needs something the runner doesn't do (two queries, post-processing), give that `Report` its own fetch function. Don't add an option to `run`. A shared runner that collects per-report flags and branches ends up worse than the copy-paste you started with.\n\n**How to migrate:** first record what the current code actually outputs. For each report, save the CSV and HTML output from a fixed test database as snapshot tests. Then move reports over one at a time and keep the snapshots passing. Make the quoting and escaping fixes as separate commits afterwards, because they deliberately change the output.\n\nSources: Fowler, *Refactoring* (Divergent Change); Martin, *Clean Architecture* (SRP as one actor); SICP \u00a72.4.3; Martin, *Clean Code* pp. 45, 97, 155; Metz, \"The Wrong Abstraction\"; Feathers, *Working Effectively with Legacy Code* (characterization tests).",
+ "ttft_ms": 8495,
+ "type": "result",
+ "duration_ms": 70843,
+ "uuid": "36e803c6-7059-419b-9d6f-5d1e89f4eda9",
+ "ttft_stream_ms": 1556,
+ "time_to_request_ms": 568,
+ "first_content_frame_ms": 1556,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

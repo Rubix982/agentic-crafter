@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the same correct simplification, keeps the class name so the API is unchanged, warns that the constructor signature now differs (which affects tests that build the service directly), lists exactly what to delete and which behaviours change, and explains concretely why the current interface wouldn't fit SMS; X is nearly as good but opens with a long trade-offs preamble, and Z renames the exported class while saying nothing else changes, pushes a config restructure, and pads the end with citations."
+ },
+ "cost": 0.042745,
+ "dry_run": false
+}

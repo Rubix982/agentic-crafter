@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y is the most complete answer: it fixes the double-charge and stopped-run bugs in the code, tests them against a real database with a fake gateway, and covers the date boundary, card declines, network errors and reruns, plus stripe-mock, a guard against live keys and the 24-hour limit on idempotency keys; its one flaw is that pytest-socket's `--disable-socket` would also block the real test database unless you allow localhost. X has the cleanest design but only one test and leans on book citations, while Z leaves the global session in place and includes a test it admits will fail as written."
+ },
+ "cost": 0.083095,
+ "dry_run": false
+}

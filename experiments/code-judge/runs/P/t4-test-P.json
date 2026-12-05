@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 43969,
+ "stop_reason": "end_turn",
+ "session_id": "c45d3636-f092-4a6c-8a44-5f77ecb26868",
+ "total_cost_usd": 0.09524,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 445,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4635,
+  "output_tokens_details": {
+   "thinking_tokens": 2800
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 445
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4635,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 445,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 445,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4635,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 445,
+   "webSearchRequests": 0,
+   "costUSD": 0.09524,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2800,
+   "cacheCreationEphemeral5mInputTokens": 445,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Design decisions and trade-offs\n\n1. **The clock is read inside the function** (`date.today()`). This keeps the code simple, but tests then depend on the real date and the server's timezone. Passing `today` in as a parameter costs almost nothing and makes tests repeatable.\n\n2. **`stripe` and `session` are used as globals.** That means less setup code, but testing needs `mock.patch` on module paths, which breaks easily. Passing in a small `charge` function makes each test a plain function call.\n\n3. **Each user is charged, then committed, with no idempotency key.** Committing per user limits the damage if something fails mid-run. But Stripe and your DB aren't one transaction. If the commit fails or the process dies after a successful charge, the user stays `trial` and **gets charged again tomorrow**. There are two fixes:\n   - An idempotency key is cheap, but Stripe can drop keys after 24 hours, so it won't protect the next night's run.\n   - Writing a `charging` state before the call is safer, but you then need a way to sort out users stuck in that state.\n\n4. **Only `CardError` is caught.** A network error, a rate limit, or a user with no `stripe_id` crashes the loop, and everyone after that user is skipped. Failing fast makes problems visible. Isolating each user and alerting keeps the batch going. For billing, I'd isolate and alert.\n\n5. **`.all()` and the hardcoded amount** are fine at this scale. Revisit them when you have more users or prices change.\n\n## Testing\n\nYour normal CI doesn't need to reach Stripe at all. Use three layers.\n\n**1. Unit tests on every CI run, with a fake charge function and a real test database.** This needs a small refactor:\n\n```python\ndef charge_expired_trials(today=None, charge=None):\n    today = today or datetime.date.today()\n    charge = charge or _stripe_charge\n    users = session.query(User).filter(User.trial_ends <= today, User.plan == \"trial\").all()\n    for u in users:\n        try:\n            charge(u.stripe_id, idempotency_key=f\"trial-convert-{u.id}\")\n            u.plan = \"pro\"\n        except stripe.error.CardError:\n            u.plan = \"past_due\"\n        except stripe.error.StripeError:\n            log.exception(\"charge failed for user %s\", u.id)\n            continue\n        session.commit()\n\ndef _stripe_charge(customer_id, idempotency_key):\n    stripe.PaymentIntent.create(amount=2900, currency=\"usd\", customer=customer_id,\n                                off_session=True, confirm=True,\n                                idempotency_key=idempotency_key)\n```\n\n```python\nclass FakeCharge:\n    def __init__(self, decline=(), error=()):\n        self.calls, self.decline, self.error = [], set(decline), set(error)\n    def __call__(self, customer_id, idempotency_key):\n        self.calls.append(customer_id)\n        if customer_id in self.decline:\n            raise stripe.error.CardError(\"declined\", None, \"card_declined\")\n        if customer_id in self.error:\n            raise stripe.error.APIConnectionError(\"timeout\")\n\ndef test_only_expired_trials_charged(db):\n    make_user(\"cus_due\", trial_ends=D, plan=\"trial\")\n    make_user(\"cus_later\", trial_ends=D + timedelta(days=1), plan=\"trial\")\n    make_user(\"cus_pro\", trial_ends=D - timedelta(days=30), plan=\"pro\")\n    fake = FakeCharge()\n    charge_expired_trials(today=D, charge=fake)\n    assert fake.calls == [\"cus_due\"]\n```\n\nCases to cover:\n- `trial_ends == today` is charged; tomorrow is not.\n- A successful charge sets `pro`; a decline sets `past_due`.\n- A network error on user A still lets user B get charged.\n- A null `stripe_id` is handled.\n- **The commit fails after a successful charge.** Patch `session.commit` to raise, run the job twice, and check what happens. This test shows the double-charge gap.\n\nUse the same database engine as production (for example, Postgres in a container), not mocks. The query is half the logic, and SQLite can behave differently with date comparisons.\n\n**2. Contract test against stripe-mock**, Stripe's official mock server, which runs in Docker. Point `stripe.api_base` at it to check that your call's parameters match the real API. This needs no network access and no keys. It won't simulate declines realistically, so it only checks that the request is well-formed.\n\n**3. Test-mode smoke test**, run nightly or before deploys rather than on every PR. Test-mode `sk_test_` keys **can't move real money**, so hitting Stripe this way is safe, just slower and occasionally flaky. Useful test payment methods:\n- `pm_card_visa`: the charge succeeds.\n- Card `4000000000000341`: attaches to the customer, then is declined when charged.\n- Card `4000002760003184`: requires authentication, so with `off_session=True` the user should end up `past_due`.\n\nAdd a guard so a live key can never sneak in:\n\n```python\nassert stripe.api_key.startswith(\"sk_test_\"), \"refusing to run with live key\"\n```\n\n**Before you trust it in production,** add a `--dry-run` flag that logs who would be charged and how much. Run it against production data for a few nights before you switch it on. Also set up an alert if the job raises or charges an unusual number of users. The tests check the logic, but the dry run and alert are what will catch a bad query before you double-charge 3,000 people.",
+ "ttft_ms": 28882,
+ "type": "result",
+ "duration_ms": 44433,
+ "uuid": "1fa0c011-8425-44a1-b8d1-ad096d91198c",
+ "ttft_stream_ms": 1451,
+ "time_to_request_ms": 301,
+ "first_content_frame_ms": 1452,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

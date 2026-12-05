@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y makes the same correct cut as X and catches the per-call SesClient problem, and it also makes testing actually work: `Pick<SesClient, \"sendEmail\">` lets a plain object stand in for the client, and a short test fixes the title-to-subject rule in place; its citations add nothing, while X's fake would not type-check against a class with private fields and Z pads the answer with a long trade-off list before getting to the code."
+ },
+ "cost": 0.05022,
+ "dry_run": false
+}

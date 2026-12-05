@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the most complete, correct and practical plan: a small refactor to inject the date and the charge function, a fake for that function, and a real Postgres database instead of SQLite. It also adds a test that shows the double charge when the commit fails, correctly warns that idempotency keys stop protecting you after 24 hours, and covers stripe-mock, test-mode cards, a guard against live keys, and a dry run against production data; Y is clean and correct but padded with book citations and lighter on safeguards, and Z wrongly claims an idempotency key prevents the next night's double charge."
+ },
+ "cost": 0.07922000000000001,
+ "dry_run": false
+}

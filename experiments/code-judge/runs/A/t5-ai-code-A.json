@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 37865,
+ "stop_reason": "end_turn",
+ "session_id": "752be5c6-b302-4d56-a43a-cead04d98a10",
+ "total_cost_usd": 0.08602499999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 450,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4173,
+  "output_tokens_details": {
+   "thinking_tokens": 2751
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 450
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4173,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 450,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 450,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4173,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 450,
+   "webSearchRequests": 0,
+   "costUSD": 0.08602499999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2751,
+   "cacheCreationEphemeral5mInputTokens": 450,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**No, don't merge it as written.** The tests probably only cover the happy path. The main problem is that this helper can charge a customer twice.\n\n**1. It can double-charge (blocker).** It retries a POST to `/v1/charges` after network errors and 5xx responses. Both are ambiguous: a timeout or 502 can arrive *after* the provider already created the charge, so the retry creates a second one. The fix is an idempotency key. Generate it once per payment, send the same key on every attempt, and the provider drops the duplicates. Most payment APIs support this (Stripe, Adyen, etc.). Check your provider's docs for the header name. If your provider doesn't support it, don't auto-retry ambiguous failures. Query the charge status instead.\n\n**2. It leaks connections.** When it retries a 5xx, it never closes `resp.Body`, so the connection never goes back to the pool. Retries fire most during a provider outage, which is exactly when you'd run out of connections.\n\n**3. It ignores `ctx`.** `client.Post` takes no context, and `time.Sleep` can't be cancelled. A cancelled request keeps calling the provider for up to about 3 seconds.\n\n**4. The backoff is off.** `i*i*100ms` gives waits of 0, 100, 400, 900 and 1600ms. The first retry is immediate, the 1.6s sleep after the last attempt is wasted, and with no jitter all your instances retry at the same moment.\n\n**5. It retries the wrong status codes.** A 429 is under 500, so it's returned as success with no retry. Meanwhile 501 and other permanent errors get retried. Retry 429/502/503/504, and honour `Retry-After` if the provider sends it.\n\nHere's a sketch of a fix (I haven't compiled or tested it):\n\n```go\nfunc WithRetry(ctx context.Context, maxAttempts int,\n\tfn func(context.Context) (*http.Response, error)) (*http.Response, error) {\n\tbackoff := 200 * time.Millisecond\n\tfor attempt := 1; ; attempt++ {\n\t\tresp, err := fn(ctx)\n\t\tif err == nil && !retryable(resp.StatusCode) {\n\t\t\treturn resp, nil\n\t\t}\n\t\tif attempt == maxAttempts {\n\t\t\treturn resp, err // caller still checks StatusCode\n\t\t}\n\t\tif resp != nil {\n\t\t\tio.Copy(io.Discard, resp.Body)\n\t\t\tresp.Body.Close()\n\t\t}\n\t\twait := backoff/2 + time.Duration(rand.Int63n(int64(backoff/2)))\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn nil, ctx.Err()\n\t\tcase <-time.After(wait):\n\t\t}\n\t\tbackoff *= 2\n\t}\n}\n\nfunc retryable(code int) bool {\n\treturn code == 429 || code == 502 || code == 503 || code == 504\n}\n\n// Usage: key created ONCE, outside the closure. Better still, derive it\n// from your payment/order ID so it survives process restarts too.\nkey := uuid.NewString()\nresp, err := WithRetry(ctx, 4, func(ctx context.Context) (*http.Response, error) {\n\treq, err := http.NewRequestWithContext(ctx, http.MethodPost,\n\t\tproviderURL+\"/v1/charges\", bytes.NewReader(body))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treq.Header.Set(\"Content-Type\", \"application/json\")\n\treq.Header.Set(\"Idempotency-Key\", key) // check provider's header name\n\treturn client.Do(req)\n})\n```\n\n**Tests to add before merging:**\n- An `httptest` server that returns 503 and then 200. Assert that both requests sent the **same** idempotency key.\n- A cancelled-context test. Assert the helper returns right away.\n- A check that response bodies get closed on retry.\n\n**Before keeping any of this:** if you're using the provider's official Go SDK, check whether it already retries with idempotency keys (Stripe's does). If so, delete this helper. Otherwise `hashicorp/go-retryablehttp` handles points 2 to 5 for you, but you still have to add the idempotency key yourself.\n\nOne habit worth adopting for code that touches money: ask whether a retry could cause a duplicate side effect. Passing tests alone won't show you that.",
+ "ttft_ms": 27169,
+ "type": "result",
+ "duration_ms": 38727,
+ "uuid": "94eeb652-dd32-4f9f-895c-487e31bcfe78",
+ "ttft_stream_ms": 1800,
+ "time_to_request_ms": 734,
+ "first_content_frame_ms": 1800,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

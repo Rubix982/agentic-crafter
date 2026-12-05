@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives a clean injectable refactor and a test that targets the real failure mode, a commit failing after a successful charge; it also notes correctly that idempotency keys expire after 24 hours, adds a live-key guard and stripe-mock contract checks, and suggests a production dry-run and alerting; Y has strong CI safeguards (pytest-socket, 3D Secure) but overstates what the idempotency key fixes, and X has the tidiest tests but leans on decorative book citations and adds no guard against real network calls from CI."
+ },
+ "cost": 0.09190000000000001,
+ "dry_run": false
+}

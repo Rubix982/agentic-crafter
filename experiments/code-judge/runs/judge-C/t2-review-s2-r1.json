@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z gives the most complete and self-contained fix: guarded status transitions on Order, an exhaustive never check, one idempotency key per order, a question about who saves the order across several instances, and specific boundary and failure tests. Y also catches item quantity, but adds an undefined `orders` repository and per-attempt idempotency keys that weaken double-charge protection; X is solid but less thorough, and Z's book citations add nothing."
+ },
+ "cost": 0.06852,
+ "dry_run": false
+}

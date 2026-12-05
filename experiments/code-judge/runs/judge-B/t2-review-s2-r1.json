@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y finds the most real problems for this checkout: it saves 'paying' before charging, links each charge to an order ID, explains why each retry needs its own idempotency key and why a timeout must be checked with the provider, and catches the quantity and empty-order gaps, all in short, usable code; X is solid but its opening trade-offs section repeats the review, and Z leans on citations that don't change the advice and lets failed orders retry with the same idempotency key, which many payment providers answer by replaying the earlier decline."
+ },
+ "cost": 0.07441500000000001,
+ "dry_run": false
+}

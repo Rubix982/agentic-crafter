@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 64568,
+ "stop_reason": "end_turn",
+ "session_id": "df64b258-4cf5-4d50-8d44-5f4676720e2f",
+ "total_cost_usd": 0.2163552,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13632,
+  "cache_read_input_tokens": 20276,
+  "output_tokens": 7205,
+  "output_tokens_details": {
+   "thinking_tokens": 4731
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13632
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6410,
+    "cache_read_input_tokens": 7524,
+    "cache_creation_input_tokens": 7612,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7612,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 7205,
+   "cacheReadInputTokens": 20276,
+   "cacheCreationInputTokens": 13632,
+   "webSearchRequests": 0,
+   "costUSD": 0.2163552,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4731,
+   "cacheCreationEphemeral5mInputTokens": 13632,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01X9DPZ2xKLkcTsyyySvLjEF",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.changing-untested-code style.mocks-or-real style.third-party-boundaries",
+    "description": "Show cards on untested code, mocks, third-party boundaries"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01QAWHr3hS2djqazAMaZtuEX",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.dependencies-in style.effects-at-the-edges style.test-the-tests",
+    "description": "Show cards on dependency passing, effects, test quality"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Keep Stripe out of CI entirely. Put it behind a small wrapper class you own (an adapter). The fast tests use a fake of that wrapper and a real test database. A separate job checks the wrapper against Stripe's test mode.\n\n**1. Pass the outside dependencies in.** Feathers (*Working Effectively with Legacy Code*) defines legacy code as code without tests, and says you usually have to change it a little before you can test it. This function has three hidden inputs: Stripe, the clock and the global `session`. Pass them in as arguments, without changing what the code does:\n\n```python\n# billing/gateway.py: the only module that imports stripe\nclass StripeGateway:\n    def charge(self, customer_id):\n        try:\n            stripe.PaymentIntent.create(amount=2900, currency=\"usd\", customer=customer_id,\n                                        off_session=True, confirm=True)\n            return \"paid\"\n        except stripe.error.CardError:\n            return \"declined\"\n\n# billing/trials.py\ndef charge_expired_trials(session, gateway, today):\n    users = session.query(User).filter(User.trial_ends <= today, User.plan == \"trial\").all()\n    for u in users:\n        u.plan = \"pro\" if gateway.charge(u.stripe_id) == \"paid\" else \"past_due\"\n        session.commit()\n\n# cron entry point\ndef main():\n    charge_expired_trials(session, StripeGateway(), datetime.date.today())\n```\n\nWhy not just `mock.patch(\"stripe.PaymentIntent.create\")`? *Growing Object-Oriented Software* says to mock only types you own. A patched SDK behaves the way you guessed it does, and you have to recheck that guess on every SDK upgrade. Faking your own one-method interface is easy:\n\n```python\nclass FakeGateway:\n    def __init__(self, declines=(), errors=()):\n        self.declines, self.errors, self.charged = set(declines), set(errors), []\n    def charge(self, customer_id):\n        if customer_id in self.errors:\n            raise ConnectionError\n        self.charged.append(customer_id)\n        return \"declined\" if customer_id in self.declines else \"paid\"\n```\n\n**2. Unit tests: real database, fake Stripe.** Don't mock `session`, because the query filter is the logic you most need to test. Use a throwaway SQLite or Postgres database. *The Pragmatic Programmer* says to test states, not lines: due today (the `<=` boundary), overdue, due tomorrow, already pro, declined, and a second run.\n\n```python\ndef test_nightly_run(db):\n    today = date(2026, 12, 5)\n    db.add_all([User(stripe_id=\"due\", plan=\"trial\", trial_ends=today),\n                User(stripe_id=\"late\", plan=\"trial\", trial_ends=today - timedelta(3)),\n                User(stripe_id=\"tomorrow\", plan=\"trial\", trial_ends=today + timedelta(1)),\n                User(stripe_id=\"pro\", plan=\"pro\", trial_ends=today)])\n    gw = FakeGateway(declines={\"late\"})\n    charge_expired_trials(db, gw, today)\n    assert {u.stripe_id: u.plan for u in db.query(User)} == \\\n        {\"due\": \"pro\", \"late\": \"past_due\", \"tomorrow\": \"trial\", \"pro\": \"pro\"}\n    charge_expired_trials(db, gw, today)       # second run charges nobody\n    assert sorted(gw.charged) == [\"due\", \"late\"]\n```\n\nThen break the code on purpose once: change `<=` to `<` and confirm the test fails.\n\n**3. Pin down the risky behaviour before fixing it.** Use `FakeGateway(errors=...)` to write tests that record what the code does now. Then fix each problem as a separate, deliberate change:\n\n- **Other Stripe errors stop the run.** A timeout or rate limit isn't a `CardError`, so it escapes the loop. Everyone after that user waits until tomorrow.\n- **Customers can be charged twice.** If Stripe takes the money but the call times out or the commit fails, the user stays on `trial` and gets charged again the next night. Adding an `idempotency_key` isn't enough, because Stripe may delete keys after 24 hours. Also save a `charging` state before the call, and reconcile those rows afterwards.\n- **The date depends on the server.** `date.today()` uses the server's timezone, so check which day \"today\" should mean.\n\n**4. Test the wrapper against Stripe test mode, outside normal CI.** Mark these tests `@pytest.mark.stripe` and give them an `sk_test_` key. Run them nightly, and whenever `gateway.py` or the Stripe SDK version changes. Test mode can't move real money. Two tests are enough:\n\n- a customer with `pm_card_visa` should return `\"paid\"`;\n- a customer with `pm_card_chargeCustomerFail` should return `\"declined\"`.\n\nThese catch Stripe or SDK changes that your fake can't. *Clean Code* calls them \"learning tests\" and suggests rerunning them on each new release.\n\nIf retry or dunning rules grow, move the decision logic into a pure function that the database and Stripe code call. Then you can test it with plain values (Seemann's \"impure/pure/impure sandwich\"). Right now it's one line, so that isn't worth doing yet.",
+ "ttft_ms": 1832,
+ "type": "result",
+ "duration_ms": 66452,
+ "uuid": "f68dba4e-636e-4016-8c9b-0786ec0a30cb",
+ "ttft_stream_ms": 1496,
+ "time_to_request_ms": 603,
+ "first_content_frame_ms": 1496,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

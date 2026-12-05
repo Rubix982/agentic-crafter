@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 53972,
+ "stop_reason": "end_turn",
+ "session_id": "ae68f9b2-e3c0-4867-99e8-cecae2b38766",
+ "total_cost_usd": 0.11222499999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1130,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5313,
+  "output_tokens_details": {
+   "thinking_tokens": 3578
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1130
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5313,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 1130,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1130,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5313,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 1130,
+   "webSearchRequests": 0,
+   "costUSD": 0.11222499999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3578,
+   "cacheCreationEphemeral5mInputTokens": 1130,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Design decisions and trade-offs\n\n1. **How a report is defined.**\n   - **Methods on one class (current):** Simple, but every new report edits the same file. That causes merge conflicts and copy-paste.\n   - **One subclass per report:** Flexible, but the inheritance hides the overall flow.\n   - **A data object run by one shared pipeline:** A new report is about six lines and touches no shared code. You do need a fallback for reports that need Python logic.\n\n2. **Where caching, formatting and email live.** Right now they're repeated in every method, so a cache fix has to be applied N times. A single pipeline means one fix, but it has to stay generic.\n\n3. **Generating vs. sending.** Putting `email_to` in every report ties the two together. Splitting them lets you add Slack or S3 without touching any report. The cost is that callers make two calls.\n\n4. **Connection lifetime.** Connecting in `__init__` means tests need a live DB and SMTP server. Also, an SMTP connection held open for hours will time out (`SMTPServerDisconnected`). Passing the connections in adds a little setup code.\n\n5. **Caching.** Each report builds its key by hand, so keys can collide or drift. Nothing ever expires, so a date range that includes today stays stale forever. Building keys from report name + params fixes the drift. An expiry time (TTL) adds some complexity, but you need one.\n\n6. **Formatting.** An if/elif chain vs. a dict of formatters. There are also real bugs here: the CSV doesn't quote commas, and the HTML doesn't escape values, which is an injection risk.\n\n## Recommendation\n\nSplit along the line of change. Reports change twice a month; the plumbing almost never does. So make each report a piece of data, and turn the plumbing into three small classes. Stop there: abstract interfaces for each concern would be overkill for five people.\n\n```python\n# reports/definitions.py \u2014 the only file most PRs touch\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    sql: str\n    headers: list[str]\n    subject: str                      # formatted with params\n    transform: Callable | None = None # escape hatch for Python logic\n\nSALES = Report(\"sales\",\n    \"SELECT region, SUM(amount) FROM sales \"\n    \"WHERE day BETWEEN %(start)s AND %(end)s GROUP BY region\",\n    [\"region\", \"total\"], \"Sales {start} to {end}\")\n\nCHURN = Report(\"churn\",\n    \"SELECT plan, COUNT(*) FROM cancellations \"\n    \"WHERE date_trunc('month', day) = %(month)s GROUP BY plan\",\n    [\"plan\", \"cancelled\"], \"Churn {month}\")\n```\n\n```python\n# reports/formatting.py\ndef to_csv(rows, headers):\n    buf = io.StringIO()\n    w = csv.writer(buf); w.writerow(headers); w.writerows(rows)\n    return buf.getvalue()\n\ndef to_html(rows, headers): ...   # html.escape() every cell\n\nFORMATTERS = {\"csv\": to_csv, \"html\": to_html}\n```\n\n```python\n# reports/runner.py\nclass ReportRunner:\n    def __init__(self, db, cache):          # passed in; fakes in tests\n        self.db, self.cache = db, cache\n\n    def run(self, report, fmt=\"csv\", **params):\n        key = \"-\".join([report.name, fmt, *(f\"{k}={params[k]}\" for k in sorted(params))])\n        if (data := self.cache.get(key)) is None:\n            rows = self.db.execute(report.sql, params).fetchall()\n            if report.transform:\n                rows = report.transform(rows)\n            data = FORMATTERS[fmt](rows, report.headers)\n            self.cache.set(key, data)\n        return data\n\n# reports/mailer.py\nclass Mailer:\n    def __init__(self, host): self.host = host\n    def send(self, to, subject, body):\n        msg = EmailMessage(); msg[\"To\"], msg[\"Subject\"] = to, subject\n        msg.set_content(body)\n        with smtplib.SMTP(self.host) as s:   # new connection per send\n            s.send_message(msg)\n```\n\nCalling code:\n\n```python\ndata = runner.run(SALES, start=s, end=e)\nif email_to:\n    mailer.send(email_to, SALES.subject.format(start=s, end=e), data)\n```\n\n**Notes:**\n- **Fallback for complex reports:** Use `transform` before reaching for subclasses. If a report outgrows \"SQL + headers\", give `Report` an optional `fetch(db, **params)` function instead.\n- **Cache expiry:** Skip the cache or use a short expiry when the date range includes today. Consider caching the rows rather than the formatted output, so CSV and HTML share one entry.\n- **Migrate gradually:** Keep `ReportService.sales_report(...)` as a thin wrapper around the runner so callers don't break. Move one report per PR, then delete the wrappers.\n- **Tests:** Test the runner with a fake DB and a dict as the cache. The formatters are pure functions, so test them directly. Give each report one SQL test against a test database.\n\nResult: a new report is one definition and one test, and nobody edits shared code.",
+ "ttft_ms": 39101,
+ "type": "result",
+ "duration_ms": 54996,
+ "uuid": "c9748288-32ab-4c69-bb02-2e7bc1a049b8",
+ "ttft_stream_ms": 4446,
+ "time_to_request_ms": 518,
+ "first_content_frame_ms": 4447,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

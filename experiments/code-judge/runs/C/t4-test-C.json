@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 61238,
+ "stop_reason": "end_turn",
+ "session_id": "7d41f9a2-0f56-45d6-8f89-637e10d1051d",
+ "total_cost_usd": 0.214889,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 16765,
+  "cache_read_input_tokens": 22720,
+  "output_tokens": 6324,
+  "output_tokens_details": {
+   "thinking_tokens": 3706
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 16765
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4607,
+    "cache_read_input_tokens": 8623,
+    "cache_creation_input_tokens": 9646,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 9646,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 6324,
+   "cacheReadInputTokens": 22720,
+   "cacheCreationInputTokens": 16765,
+   "webSearchRequests": 0,
+   "costUSD": 0.214889,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3706,
+   "cacheCreationEphemeral5mInputTokens": 16765,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_018fQqxNCHnoampKVYUyJfws",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.mocks-or-real style.changing-untested-code style.third-party-boundaries style.dependencies-in style.effects-at-the-edges",
+    "description": "Show cards on mocking, legacy code, boundaries, dependencies, effects"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DbHVM7neRQ8n7AkZ1w9X7z",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.examples-or-properties style.test-the-tests style.errors",
+    "description": "Show cards on property tests, testing tests, errors"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**The short answer:** don't mock Stripe directly. Put it behind a small wrapper you own, test the job against a fake wrapper and a real test database, and test the wrapper against Stripe's test mode in a separate suite that doesn't run on every PR.\n\n**Three problems to fix while you're in there**\n\n1. **No idempotency key.** Suppose the charge succeeds but `commit()` fails, or two runs overlap. The user stays on `trial` and gets charged again next time.\n2. **Only `CardError` is caught.** A network error, a rate limit or a missing `stripe_id` ends the loop, so everyone after that user goes uncharged tonight.\n3. **Hidden dependencies.** The job reads `date.today()` and the global `stripe` module itself, so a test can't control either one.\n\n**Step 0: pin the current behaviour.** Before you restructure, write two or three throwaway tests that record what the code does today. Use pytest's `monkeypatch` on `stripe.PaymentIntent.create` and freeze the date. Include the case where a non-card error stops the loop. Then refactor with those tests running.\n\n**The new shape**\n\n```python\n# billing.py: the only module that imports stripe\n@dataclass\nclass ChargeResult:\n    ok: bool\n    reason: str | None = None\n\nclass StripeBilling:\n    def charge(self, customer_id: str, cents: int, key: str) -> ChargeResult:\n        try:\n            stripe.PaymentIntent.create(amount=cents, currency=\"usd\", customer=customer_id,\n                                        off_session=True, confirm=True, idempotency_key=key)\n            return ChargeResult(ok=True)\n        except stripe.error.CardError as e:\n            return ChargeResult(ok=False, reason=e.code)\n\n# jobs.py\ndef charge_expired_trials(session, billing, today):\n    users = session.query(User).filter(User.trial_ends <= today, User.plan == \"trial\").all()\n    for u in users:\n        try:\n            result = billing.charge(u.stripe_id, 2900, key=f\"trial-conversion-{u.id}\")\n        except Exception:\n            log.exception(\"charge failed for user %s; retrying next run\", u.id)\n            session.rollback()\n            continue\n        u.plan = \"pro\" if result.ok else \"past_due\"\n        session.commit()\n\nif __name__ == \"__main__\":\n    charge_expired_trials(session, StripeBilling(), datetime.date.today())\n```\n\n**Unit tests (every CI run, no network)**\n\nUse a fake that records calls, not a mock that checks call order. Run against a real test database (SQLite or a Postgres container) and assert on the users' plans afterwards.\n\n```python\nclass FakeBilling:\n    def __init__(self, declines=(), errors=()):\n        self.declines, self.errors, self.charges = set(declines), set(errors), []\n    def charge(self, customer_id, cents, key):\n        if customer_id in self.errors:\n            raise ConnectionError(\"boom\")\n        self.charges.append((customer_id, cents, key))\n        return ChargeResult(ok=customer_id not in self.declines, reason=\"card_declined\")\n\ndef test_charges_only_expired_trials(db):\n    db.add_all([User(id=1, stripe_id=\"cus_a\", plan=\"trial\", trial_ends=date(2026, 12, 5)),\n                User(id=2, stripe_id=\"cus_b\", plan=\"trial\", trial_ends=date(2026, 12, 6)),\n                User(id=3, stripe_id=\"cus_c\", plan=\"pro\",   trial_ends=date(2026, 12, 1))])\n    billing = FakeBilling()\n    charge_expired_trials(db, billing, today=date(2026, 12, 5))\n    assert billing.charges == [(\"cus_a\", 2900, \"trial-conversion-1\")]\n    assert db.get(User, 1).plan == \"pro\"\n```\n\nAlso cover:\n- a declined card ends up as `past_due`;\n- an error on one user doesn't stop the others, and that user stays on `trial`;\n- running the job twice charges nobody twice;\n- the idempotency key is the same for a given user on every run.\n\nAfter writing each test, break the code once (drop the key, catch the error outside the loop) and check the test fails.\n\n**Stripe contract tests (kept apart)**\n\nMark these `@pytest.mark.stripe`. They run only on a nightly schedule or when `billing.py` changes, and they skip unless `STRIPE_API_KEY` starts with `sk_test_`. Also fail loudly if a key starting with `sk_live_` ever shows up in CI. Test mode moves no real money, so the real danger is a live key in CI, not test-mode calls.\n\nUse test customers with `pm_card_visa` and `pm_card_chargeCustomerFail` attached, then check:\n- the first customer's charge returns `ok=True`;\n- the second returns `ok=False` with a decline code;\n- calling `charge` twice with the same key creates only one PaymentIntent.\n\nThat last check confirms the double-charge protection really works.\n\n**One caveat:** Stripe only remembers idempotency keys for about 24 hours, which is roughly one nightly cycle. If a network error hides a charge that actually went through, tomorrow's retry could charge again. If that matters, save the PaymentIntent ID on the user, or look it up by metadata before charging.\n\n*Sources: Feathers, Working Effectively with Legacy Code (pin behaviour before changing untested code; keep network tests apart); Freeman & Pryce, Growing Object-Oriented Software (only mock types you own); The Pragmatic Programmer (break the code to check the test fails).*",
+ "ttft_ms": 13047,
+ "type": "result",
+ "duration_ms": 64023,
+ "uuid": "bba30a3c-1dc7-48b7-904a-2a0a3bcbda09",
+ "ttft_stream_ms": 2542,
+ "time_to_request_ms": 1043,
+ "first_content_frame_ms": 2542,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

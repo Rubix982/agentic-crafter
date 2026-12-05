@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z gives the fullest set of working tests (boundary date, ineligible users, a decline that doesn't depend on user order, network error, rerun), fixes both bugs in its refactor, and alone points out that Stripe forgets idempotency keys after about 24 hours, proposing a stronger fix; its one flaw is that `--disable-socket` would also block a TCP connection to the real test database it recommends, while Y has the cleaner gateway design but thinner tests with undefined helpers and probably the wrong decline test card, and X's refactor never fixes the outage bug it tests for."
+ },
+ "cost": 0.111755,
+ "dry_run": false
+}

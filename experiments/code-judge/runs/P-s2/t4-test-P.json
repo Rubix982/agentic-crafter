@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 52434,
+ "stop_reason": "end_turn",
+ "session_id": "4619fad0-a597-49c4-a852-ce79f6497a08",
+ "total_cost_usd": 0.118015,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 444,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5774,
+  "output_tokens_details": {
+   "thinking_tokens": 3859
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 444
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5774,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 444,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 444,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5774,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 444,
+   "webSearchRequests": 0,
+   "costUSD": 0.118015,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3859,
+   "cacheCreationEphemeral5mInputTokens": 444,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and trade-offs\n\n1. **Hidden dependencies** (`date.today()`, the global `stripe` module and the global `session`). This is quick to write but hard to test, because you have to monkeypatch module globals. Passing in `today` and a `charge` function adds two parameters and makes the tests simple.\n\n2. **Committing after each user.** The upside is that one user's failure doesn't undo the others. The downside is that the charge and the database write aren't atomic. If the commit fails or the process dies after Stripe succeeds, the user stays on `trial` and **gets charged again the next night**. To fix this, pass a Stripe idempotency key built from the user and their trial period.\n\n3. **Catching only `CardError`.** Declined cards become `past_due`, which is correct. But `APIConnectionError`, `RateLimitError` or a missing `stripe_id` will crash the run and skip every user after that one. The alternative is to catch `StripeError` for each user, log it, and leave them on `trial` so they're retried. The trade-off is failing loudly versus finishing the batch. I'd isolate each user and add alerting.\n\n4. **`date.today()` uses the server's local time.** If `trial_ends` is meant to be UTC, you can be off by one day at the boundary. That's another reason to pass `today` in.\n\n5. **`.all()` and the hardcoded price.** Both are fine at your current size. Later you can process users in batches and make the price a parameter.\n\n## How to test it\n\nCI should never reach real Stripe. Use three layers:\n\n- **Most tests:** a real test database that rolls back after each test, with `app.db.session` pointed at it, plus a fake charge function.\n- **Optional request-format check:** run Stripe's official `stripe-mock` container in CI and point `stripe.api_base` at it. This checks that your requests are well-formed without touching the internet.\n- **Staging only:** Stripe test-mode keys with test cards. For example, `4000000000000341` attaches to the customer but declines when charged.\n\nFirst, make a small change so the date and the charge function can be passed in:\n\n```python\ndef charge_expired_trials(today=None, charge=None):\n    today = today or datetime.date.today()\n    charge = charge or stripe.PaymentIntent.create\n    users = session.query(User).filter(User.trial_ends <= today, User.plan == \"trial\").all()\n    for u in users:\n        try:\n            charge(amount=2900, currency=\"usd\", customer=u.stripe_id,\n                   off_session=True, confirm=True,\n                   idempotency_key=f\"trial-end-{u.id}-{u.trial_ends}\")\n            u.plan = \"pro\"\n        except stripe.error.CardError:\n            u.plan = \"past_due\"\n        session.commit()\n```\n\nTests (pytest; `db` and `make_user` are your own fixtures):\n\n```python\nimport datetime, pytest, stripe\nfrom unittest.mock import Mock\n\nTODAY = datetime.date(2026, 12, 5)\nDAY = datetime.timedelta(days=1)\n\n@pytest.fixture(autouse=True)\ndef no_real_stripe(monkeypatch):\n    def boom(*a, **k): raise AssertionError(\"real Stripe call in tests\")\n    monkeypatch.setattr(stripe.PaymentIntent, \"create\", boom)\n    monkeypatch.setattr(stripe, \"api_key\", None)\n\ndef test_charges_only_expired_trials(db, make_user):\n    due   = make_user(plan=\"trial\", trial_ends=TODAY)\n    late  = make_user(plan=\"trial\", trial_ends=TODAY - 3 * DAY)\n    early = make_user(plan=\"trial\", trial_ends=TODAY + DAY)\n    paid  = make_user(plan=\"pro\",   trial_ends=TODAY - 30 * DAY)\n    charge = Mock()\n    charge_expired_trials(today=TODAY, charge=charge)\n    charged = {c.kwargs[\"customer\"] for c in charge.call_args_list}\n    assert charged == {due.stripe_id, late.stripe_id}\n    assert (due.plan, early.plan, paid.plan) == (\"pro\", \"trial\", \"pro\")\n\ndef test_decline_marks_past_due(db, make_user):\n    u = make_user(plan=\"trial\", trial_ends=TODAY)\n    err = stripe.error.CardError(\"declined\", None, \"card_declined\")\n    charge_expired_trials(today=TODAY, charge=Mock(side_effect=err))\n    assert u.plan == \"past_due\"\n\ndef test_outage_does_not_skip_later_users(db, make_user):\n    a = make_user(plan=\"trial\", trial_ends=TODAY)\n    b = make_user(plan=\"trial\", trial_ends=TODAY)\n    charge = Mock(side_effect=[stripe.error.APIConnectionError(\"down\"), None])\n    charge_expired_trials(today=TODAY, charge=charge)\n    assert (a.plan, b.plan) == (\"trial\", \"pro\")  # fails today: you need to decide this behavior\n\ndef test_rerun_charges_nobody(db, make_user):\n    make_user(plan=\"trial\", trial_ends=TODAY)\n    charge_expired_trials(today=TODAY, charge=Mock())\n    second = Mock()\n    charge_expired_trials(today=TODAY, charge=second)\n    second.assert_not_called()\n```\n\nThe `autouse` fixture is your safety net: if any test forgets to pass in a fake, it fails right away instead of reaching Stripe. Setting `api_key = None` adds a second guard.\n\nAlso add tests that the idempotency key stays the same across runs, and that a failed `commit()` after a successful charge doesn't lead to a second charge. That second case is the one most likely to cost you money.",
+ "ttft_ms": 37359,
+ "type": "result",
+ "duration_ms": 53610,
+ "uuid": "f10570cd-4a1c-4ef3-9dbf-acb480b99f46",
+ "ttft_stream_ms": 991,
+ "time_to_request_ms": 242,
+ "first_content_frame_ms": 991,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

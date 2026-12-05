@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 40072,
+ "stop_reason": "end_turn",
+ "session_id": "56e93d15-f667-4e1c-bc60-ccedea86a237",
+ "total_cost_usd": 0.1641086,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 15327,
+  "cache_read_input_tokens": 20768,
+  "output_tokens": 4164,
+  "output_tokens_details": {
+   "thinking_tokens": 1909
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15327
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3268,
+    "cache_read_input_tokens": 7753,
+    "cache_creation_input_tokens": 9078,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 9078,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4164,
+   "cacheReadInputTokens": 20768,
+   "cacheCreationInputTokens": 15327,
+   "webSearchRequests": 0,
+   "costUSD": 0.1641086,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1909,
+   "cacheCreationEphemeral5mInputTokens": 15327,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01WBDXyhiHA6Zid9rLCTeeFQ",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.types-vs-operations style.where-state-lives style.data-or-objects style.fail-fast",
+    "description": "Show cards for switch, state, data, fail-fast"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_018Bd2bGRmcvxKzgnJd8hCES",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.effects-at-the-edges style.errors style.parse-at-the-boundary style.code-review",
+    "description": "Show cards for effects, errors, parsing, review"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Verdict: request changes.** There are two correctness bugs in the payment path. The rest is small.\n\n### Must fix\n\n**1. A double charge, and orders stuck in \"paying\".** `checkout` never checks the order's status before charging. If a user double-clicks or a job retries, the customer is charged twice. And if `charge` throws, the status stays `\"paying\"` forever, with nothing marking it as failed. Check the status first, record the failure, and pass an idempotency key if your payment provider supports one. The in-memory status won't stop two processes charging the same order. Only the key will.\n\n**2. Unknown item types ship free.** The `switch` has no `default`, so a new type like `\"grocery\"` silently adds 0. The Pragmatic Programmer's rule (\"Crash Early\") is that every switch needs a default so you find out when the impossible happens. In TypeScript, make `type` a union and add a `never` check. The compiler then flags every switch when someone adds a kind. If items arrive as JSON, check `type` once where the data enters the service, not deep inside pricing.\n\n**3. Money as a float.** `sum + i.price` with decimal prices will eventually be off by a cent. Store integer minor units (cents) if `price` isn't already.\n\n### Should fix\n\n**4. Getter chain.** `customer.getAccount().getMembership().getLevel()` ties shipping to three classes it shouldn't know about, and it throws if `getMembership()` can return null. Clean Code's Law of Demeter applies here because these are objects with accessors, not plain data. Add `customer.isPrime()`.\n\n**5. Status is a public `string` that anyone can set.** Make it `\"new\" | \"paying\" | \"paid\" | \"payment_failed\"` so invalid states can't be expressed. Better still, change it through methods on `Order` (Clean Code: change state in the object that owns it).\n\n**6. Separate the calculation from the payment call.** Compute the total in a pure function, then do the side effects. That's Seemann's \"impure/pure/impure sandwich\", and it makes the pricing testable without a payment mock. Passing `payments` in is already right.\n\n### Leave as is\n\n**The switch itself.** Don't turn the three item types into a class hierarchy. Fowler's own exception to \"replace conditional with polymorphism\" is a few cases that aren't expected to change. Revisit only if new kinds start arriving often.\n\n```ts\ntype ItemType = \"book\" | \"electronics\" | \"furniture\";\ntype OrderStatus = \"new\" | \"paying\" | \"paid\" | \"payment_failed\";\n\nfunction itemShipping(item: Item): number {\n  switch (item.type) {\n    case \"book\": return 2;\n    case \"electronics\": return item.weightKg > 2 ? 15 : 8;\n    case \"furniture\": return 40;\n    default: {\n      const unhandled: never = item.type;\n      throw new Error(`No shipping rule for item type: ${unhandled}`);\n    }\n  }\n}\n\nexport function shippingCost(order: Order): number {\n  if (order.customer.isPrime()) return 0;\n  return order.items.reduce((sum, i) => sum + itemShipping(i), 0);\n}\n\nexport function orderTotal(order: Order): number {   // pure, in cents\n  return order.items.reduce((sum, i) => sum + i.price, 0) + shippingCost(order);\n}\n\nexport async function checkout(order: Order, payments: PaymentClient) {\n  if (order.status !== \"new\") {\n    throw new Error(`Cannot check out order in status ${order.status}`);\n  }\n  const total = orderTotal(order);   // compute before changing any state\n  order.status = \"paying\";\n  try {\n    await payments.charge(order.customer.id, total /*, { idempotencyKey: order.id } */);\n  } catch (err) {\n    order.status = \"payment_failed\";\n    throw err;\n  }\n  order.status = \"paid\";\n}\n```\n\nIn the original, `status` is set to `\"paying\"` before `shippingCost` runs, so an exception there also leaves the order stuck. Computing the total first fixes that.\n\n### Tests before merging\n\n- Each item type, including electronics at exactly 2 kg. Confirm with the business whether 2 kg itself should cost 8 or 15.\n- Prime members pay no shipping.\n- A second `checkout` on a paid order throws and doesn't call `charge`.\n- When `charge` rejects, the status ends as `\"payment_failed\"` and the error is rethrown.\n\n**Nits:** `customer` could be `readonly`, and `items` probably shouldn't be publicly reassignable either.\n\nMost of this is small. Items 1 and 2 are the blockers, because both lose money quietly.",
+ "ttft_ms": 1317,
+ "type": "result",
+ "duration_ms": 41946,
+ "uuid": "2e08e8e6-52b2-4d59-9ab6-d2c54d2e1e9b",
+ "ttft_stream_ms": 990,
+ "time_to_request_ms": 417,
+ "first_content_frame_ms": 990,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

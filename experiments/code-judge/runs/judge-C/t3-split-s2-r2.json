@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three propose the same reports-as-data design, but Z also finds the most real problems (cache paths built from raw parameters, non-atomic cache writes, unquoted CSV and unescaped HTML), gives a clear rule against piling per-report options onto the runner, and has the safest migration plan: snapshot the current output first, then fix quoting and escaping in separate commits. Its trailing list of book citations adds nothing; X is close behind with one file per report but wrongly says a shared psycopg 3 connection isn't thread-safe, and Y spends space on trade-off lists, adds a transform hook before any report needs it, and doesn't warn that csv.writer's default \\r\\n line endings will change the output."
+ },
+ "cost": 0.06966,
+ "dry_run": false
+}

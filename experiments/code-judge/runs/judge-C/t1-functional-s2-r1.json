@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z keeps the old behaviour exactly, including the print, the first-match customer lookup and the o['total'] update, and pairs each order with its total so it never assumes order IDs are unique; it also suggests an old-vs-new comparison test and flags the year and float bugs without changing them. X is nearly as good but swaps print for logging and depends on unique order IDs, while Y changes the return type, lets the last duplicate customer win, and doesn't mention its own unique-order-ID assumption."
+ },
+ "cost": 0.07946500000000001,
+ "dry_run": false
+}

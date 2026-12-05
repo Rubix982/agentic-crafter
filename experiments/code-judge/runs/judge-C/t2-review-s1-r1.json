@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three answers find the same core blockers: an order stuck in \"paying\", double charges, money held as decimals, and unknown item types shipping free. Y is the only one to point out that one idempotency key per order can return a cached decline when the customer retries with a new card. Y and Z both work out the total before changing the status, while X's own example can still leave the order stuck in \"paying\" if the shipping calculation throws. Z repeats the per-order key as safe for retries and adds a list of book citations that changes nothing."
+ },
+ "cost": 0.057319999999999996,
+ "dry_run": false
+}

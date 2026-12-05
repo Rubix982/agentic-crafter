@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 46427,
+ "stop_reason": "end_turn",
+ "session_id": "902b89c2-cf6f-40e0-86b8-727b5f54d395",
+ "total_cost_usd": 0.10708999999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1095,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5065,
+  "output_tokens_details": {
+   "thinking_tokens": 3372
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1095
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5065,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 1095,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1095,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5065,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 1095,
+   "webSearchRequests": 0,
+   "costUSD": 0.10708999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3372,
+   "cacheCreationEphemeral5mInputTokens": 1095,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The real problem is copy-paste more than \"too many responsibilities.\" Every report method repeats the same steps: check cache, query, format, write cache, email. Only the SQL, headers and subject line change between reports. So split along that line: each report becomes a small piece of data, and the shared steps are written once.\n\n```python\n# reports/definitions.py: the only file a new report touches\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    title: str                 # \"Sales {start} to {end}\"\n    headers: tuple[str, ...]\n    sql: str                   # named params: %(start)s\n\n    def fetch(self, db, params):\n        return db.execute(self.sql, params).fetchall()\n\nSALES = Report(\"sales\", \"Sales {start} to {end}\", (\"region\", \"total\"),\n    \"SELECT region, SUM(amount) FROM sales \"\n    \"WHERE day BETWEEN %(start)s AND %(end)s GROUP BY region\")\n\nCHURN = Report(\"churn\", \"Churn {month}\", (\"plan\", \"cancelled\"),\n    \"SELECT plan, COUNT(*) FROM cancellations \"\n    \"WHERE date_trunc('month', day) = %(month)s GROUP BY plan\")\n\nREPORTS = {r.name: r for r in (SALES, CHURN)}\n```\n\n```python\n# reports/formatting.py: pure functions\ndef to_csv(headers, rows):\n    buf = io.StringIO()\n    w = csv.writer(buf)\n    w.writerow(headers)\n    w.writerows(rows)\n    return buf.getvalue()\n\ndef to_html(headers, rows): ...  # html.escape every cell\n\nFORMATTERS = {\"csv\": to_csv, \"html\": to_html}\n```\n\n```python\n# reports/runner.py\nclass FileCache:\n    def __init__(self, directory):\n        self.dir = Path(directory)\n    def get(self, key):\n        p = self.dir / key\n        return p.read_text() if p.exists() else None\n    def set(self, key, data):\n        (self.dir / key).write_text(data)\n\nclass ReportRunner:\n    def __init__(self, db, cache):\n        self.db, self.cache = db, cache\n\n    def run(self, report, params, fmt=\"csv\"):\n        formatter = FORMATTERS[fmt]  # fail before doing work\n        key = \"-\".join([report.name,\n                        *(f\"{k}={v}\" for k, v in sorted(params.items())), fmt])\n        data = self.cache.get(key)\n        if data is None:\n            data = formatter(report.headers, report.fetch(self.db, params))\n            self.cache.set(key, data)\n        return data\n\n# reports/delivery.py\ndef email_report(smtp_host, to, report, params, body):\n    msg = EmailMessage()\n    msg[\"To\"], msg[\"Subject\"] = to, report.title.format(**params)\n    msg.set_content(body)\n    with smtplib.SMTP(smtp_host) as s:  # connect per send\n        s.send_message(msg)\n```\n\n**Why this shape**\n\n- **A new report is one definition plus one registry entry.** Nobody edits shared code, so reports added twice a month stop causing merge conflicts.\n- **Emailing is separate from building the report.** Making a report and delivering it are different decisions, so the caller combines them. This also removes the `email_to=None` argument from every method.\n- **Dependencies are passed in, not created in `__init__`.** You can test the runner with a fake DB and a dict as the cache. The formatters need nothing at all to test.\n- **There's a way out for unusual reports.** If one needs several queries or some Python post-processing, subclass `Report` and override `fetch`. Don't build a plugin system, a report DSL or a `BaseReport` class hierarchy until you've hit that case several times. For a team of five, plain data covers most reports.\n\n**Bugs to fix along the way**\n\n- **CSV isn't quoted:** a comma in a region name breaks the file. **HTML isn't escaped**, so a cell containing `<script>` gets injected. The `csv` module and `html.escape` fix both.\n- **The cache never expires:** a sales report whose range includes today stays stale forever. Either skip the cache for periods that haven't ended, or add a time limit (TTL).\n- **The SMTP connection is opened once at startup:** the server will drop it after a while, and the next email fails. Connect for each send instead.\n- **Cache keys become filenames:** if params can come from users, validate them so nobody can sneak in a `../` path.\n\n**Migration: avoid a big rewrite**\n\n1. Merge the runner, cache and formatters first.\n2. Turn `ReportService.sales_report` into a one-line wrapper that calls `runner.run(SALES, {\"start\": start, \"end\": end}, fmt)`. Existing callers keep working.\n3. Move one report per PR. Compare the old and new output for each one before switching.\n4. Once callers use `runner.run(REPORTS[\"sales\"], ...)` directly, delete `ReportService`.\n\nThis leaves about 80 lines of shared code that rarely changes, plus a definitions file that grows by about 5 lines per report.",
+ "ttft_ms": 33541,
+ "type": "result",
+ "duration_ms": 47047,
+ "uuid": "109bad21-a110-4f74-b429-dd4a87b0f685",
+ "ttft_stream_ms": 1636,
+ "time_to_request_ms": 486,
+ "first_content_frame_ms": 1636,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

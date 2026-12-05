@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 41632,
+ "stop_reason": "end_turn",
+ "session_id": "815b838a-7b58-408e-b31f-2e649e8ac154",
+ "total_cost_usd": 0.098415,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 412,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4802,
+  "output_tokens_details": {
+   "thinking_tokens": 2746
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 412
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4802,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 412,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 412,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4802,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 412,
+   "webSearchRequests": 0,
+   "costUSD": 0.098415,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2746,
+   "cacheCreationEphemeral5mInputTokens": 412,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "You don't need to call Stripe at all in CI. Make two small changes so the job is easy to test, then test your own logic against a fake payment gateway and a real test database.\n\n## 1. Make the hidden inputs into parameters\n\nRight now the date and the Stripe client are fixed inside the function. Pass them in instead. While you're there, fix two real bugs that tests would catch:\n\n- **Double charging:** if the job crashes or reruns, the same customer can be charged twice. Fix: add an idempotency key, so Stripe treats a retried request as the same charge.\n- **One error stops the whole run:** any Stripe error other than a card decline (a network timeout, or a user with no `stripe_id`) crashes the loop, and everyone after that user is skipped.\n\n```python\nPRICE_CENTS = 2900\n\ndef charge_expired_trials(session, today=None, gateway=stripe.PaymentIntent):\n    today = today or datetime.date.today()\n    users = (session.query(User)\n             .filter(User.trial_ends <= today, User.plan == \"trial\")\n             .all())\n    for u in users:\n        try:\n            gateway.create(\n                amount=PRICE_CENTS, currency=\"usd\", customer=u.stripe_id,\n                off_session=True, confirm=True,\n                idempotency_key=f\"trial-convert-{u.id}\",\n            )\n            u.plan = \"pro\"\n        except stripe.error.CardError:\n            u.plan = \"past_due\"\n        except stripe.error.StripeError:\n            log.exception(\"charge failed for user %s\", u.id)\n            continue  # leave on trial; retry next run\n        session.commit()\n```\n\n## 2. Unit tests: fake gateway, real database\n\nDon't mock the database query. The filter is exactly the logic you want to check, so run it against a real test database (rolled back after each test). Fake only Stripe.\n\n```python\nimport datetime as dt\nfrom unittest.mock import Mock\nimport pytest, stripe\n\nTODAY = dt.date(2026, 12, 5)\n\n@pytest.fixture\ndef gateway():\n    return Mock()\n\ndef make_user(session, ends, plan=\"trial\", stripe_id=\"cus_1\"):\n    u = User(trial_ends=ends, plan=plan, stripe_id=stripe_id)\n    session.add(u); session.commit()\n    return u\n\ndef test_charges_expired_trial(session, gateway):\n    u = make_user(session, TODAY - dt.timedelta(days=1))\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    kw = gateway.create.call_args.kwargs\n    assert (kw[\"amount\"], kw[\"customer\"], kw[\"off_session\"]) == (2900, \"cus_1\", True)\n    assert u.plan == \"pro\"\n\ndef test_trial_ending_today_is_charged(session, gateway):  # boundary: is this intended?\n    make_user(session, TODAY)\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    gateway.create.assert_called_once()\n\n@pytest.mark.parametrize(\"ends,plan\", [\n    (TODAY + dt.timedelta(days=1), \"trial\"),  # trial not over yet\n    (TODAY - dt.timedelta(days=1), \"pro\"),    # already converted\n])\ndef test_skips_ineligible(session, gateway, ends, plan):\n    make_user(session, ends, plan)\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    gateway.create.assert_not_called()\n\ndef test_decline_marks_past_due_and_continues(session, gateway):\n    a = make_user(session, TODAY, stripe_id=\"cus_a\")\n    b = make_user(session, TODAY, stripe_id=\"cus_b\")\n    def fake_create(**kw):\n        if kw[\"customer\"] == \"cus_a\":\n            raise stripe.error.CardError(\"declined\", None, \"card_declined\")\n    gateway.create.side_effect = fake_create\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    assert (a.plan, b.plan) == (\"past_due\", \"pro\")\n\ndef test_network_error_leaves_user_on_trial(session, gateway):\n    u = make_user(session, TODAY)\n    gateway.create.side_effect = stripe.error.APIConnectionError(\"timeout\")\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    assert u.plan == \"trial\"\n\ndef test_second_run_does_not_recharge(session, gateway):\n    make_user(session, TODAY)\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    charge_expired_trials(session, today=TODAY, gateway=gateway)\n    gateway.create.assert_called_once()\n```\n\n## 3. Make it impossible to hit Stripe from CI\n\n- Don't put any Stripe key in the CI environment.\n- Add `pytest-socket` and run with `--disable-socket`. Any accidental network call then fails loudly instead of quietly charging someone.\n\n## 4. Optional: check the requests against Stripe's real API\n\nMocks only confirm what you *think* Stripe accepts. To check the actual request shape, choose one:\n\n- **stripe-mock:** Stripe's official mock server, run as a Docker container. Point `stripe.api_base` at it. It checks your parameters against the real API definition.\n- **A test-mode job:** run nightly or on demand, not on every PR. Use `sk_test_` keys and Stripe's test cards (e.g. `4000000000000341`: it can be saved to a customer, but charges fail). Add a guard so it can't run with a live key:\n  ```python\n  assert stripe.api_key.startswith(\"sk_test_\"), \"refusing to run with live key\"\n  ```\n\n## One gap tests won't fully close\n\nSuppose the charge succeeds but `session.commit()` fails. The user stays on `\"trial\"` and gets charged again on a later run. The idempotency key only protects you for about 24 hours, because that's how long Stripe keeps keys. The stronger fix is to save a \"charging\" state, or the PaymentIntent ID, *before* calling Stripe, and check it on the next run.",
+ "ttft_ms": 26434,
+ "type": "result",
+ "duration_ms": 42608,
+ "uuid": "d81f4832-8ca7-43c1-a14f-057376f2d362",
+ "ttft_stream_ms": 1783,
+ "time_to_request_ms": 976,
+ "first_content_frame_ms": 1783,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 18953,
+ "stop_reason": "end_turn",
+ "session_id": "d618a8ea-b4ae-4b85-ba37-4472d9c592aa",
+ "total_cost_usd": 0.040025,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 746,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 1799,
+  "output_tokens_details": {
+   "thinking_tokens": 715
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 746
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 1799,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 746,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 746,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 1799,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 746,
+   "webSearchRequests": 0,
+   "costUSD": 0.040025,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 715,
+   "cacheCreationEphemeral5mInputTokens": 746,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Yes, it's over-engineered. You have an interface, a factory interface, a factory, and a registry, all to support one implementation chosen by a config key that can only be `\"email\"`. And `notify(userEmail, \u2026)` already takes an email address, so the abstraction wouldn't actually make SMS a drop-in addition.\n\nThere's also a hidden cost: `registry.get()` calls `factory.create()` on every `notify()`, so **every notification builds a new `SesClient`**. Making the client once is the more efficient choice anyway.\n\n### Simplified\n\n```ts\nexport class NotificationService {\n  constructor(private ses: SesClient, private from: string) {}\n\n  async notify(to: string, msg: Message) {\n    await this.ses.sendEmail({ from: this.from, to, subject: msg.title, body: msg.body });\n  }\n}\n\nconst { region, from } = appConfig.channels.email;\nexport const notifications = new NotificationService(new SesClient(region), from);\n```\n\nThat's the whole thing. The export name and `notify()` signature are unchanged, so callers don't need to change.\n\n### What you keep\n- **Testability.** `SesClient` is still passed into the constructor, so tests can hand in a fake: `new NotificationService(fakeSes, \"test@x.com\")`. That's the one useful thing the old interfaces gave you, and you don't need them for it.\n- **A single place to change** if the provider or message format changes.\n\n### What you lose (on purpose)\n- `ChannelRegistry`, `ChannelFactory`, `NotificationChannel`, `EmailChannelFactory`\n- `config.defaultChannel`. Today this is a runtime failure waiting to happen: set it to anything other than `\"email\"` and `notify()` throws. If nothing else reads it, delete it from the config. You could also flatten `channels.email` to just `email`.\n\n### Behavior changes to check\n1. **One `SesClient` instead of one per call.** Almost certainly what you want, since it reuses connections. Just confirm nothing relied on a fresh client each time (for example, credentials that rotate).\n2. **Config is read once at startup, not on every call.** If `appConfig` is hot-reloaded at runtime, the old code would pick up a new `region`/`from` without a restart and this version won't. If that matters, read `appConfig` inside `notify()`. I'd guess it doesn't.\n\n### When SMS actually arrives\nPull out the interface then. You'll know the real requirements by that point: whether SMS takes a phone number or a user ID, whether it's per-user preference or a global setting, whether you send on both channels or fall back from one to the other. Each answer leads to a different design, and the current registry guesses at none of them. It would probably look something like this:\n\n```ts\ninterface Notifier { notify(user: User, msg: Message): Promise<void>; }\nclass EmailNotifier implements Notifier { /* the class above */ }\nclass SmsNotifier implements Notifier { /* ... */ }\n```\n\nThat's about ten minutes of refactoring when it's needed. A plain `if`/`switch` at the point where you build it will get you a long way before a registry is worth having.\n\n**Bottom line:** delete the registry and factories, keep one class that takes its client as a parameter, and add the abstraction when there's a second real implementation to shape it around.",
+ "ttft_ms": 8838,
+ "type": "result",
+ "duration_ms": 19840,
+ "uuid": "536fb39d-49bb-429c-8701-f5b6a1a86af0",
+ "ttft_stream_ms": 1733,
+ "time_to_request_ms": 883,
+ "first_content_frame_ms": 1733,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

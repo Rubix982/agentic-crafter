@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the most accurate and complete fix for the money-handling risks: it saves the 'paying' status before the charge, uses a fresh idempotency key for each attempt and warns that a timeout may mean the charge went through, and it also catches empty orders and item quantity, which the others miss. Y pads its advice with book citations and lets a failed order be retried with the same idempotency key, which many providers answer by replaying the original decline. Z is solid but spends space on a design-trade-offs preamble, and it says the idempotency key makes retries safe while its own status guard blocks any retry of a failed order."
+ },
+ "cost": 0.054419999999999996,
+ "dry_run": false
+}

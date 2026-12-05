@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the cleanest and most functional refactor: it keeps the numbers exactly the same, including first-wins for duplicate customer ids and float summation order, removes the mutation while saying how to check whether anything reads `o['total']`, and keeps the year bug and logging change as separate, flagged decisions. Z keeps the mutation and uses more loop-based helpers. X changes the signature, the return type and the money type all at once, assumes prices are already `Decimal`, and pads the answer with citations."
+ },
+ "cost": 0.069631,
+ "dry_run": false
+}

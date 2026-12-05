@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 49453,
+ "stop_reason": "end_turn",
+ "session_id": "297c3f09-7937-4de2-8325-f5c83d55d580",
+ "total_cost_usd": 0.097975,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 1096,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4609,
+  "output_tokens_details": {
+   "thinking_tokens": 2992
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1096
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4609,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 1096,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1096,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4609,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 1096,
+   "webSearchRequests": 0,
+   "costUSD": 0.097975,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2992,
+   "cacheCreationEphemeral5mInputTokens": 1096,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Every report repeats the same steps: cache lookup, query, format, cache write, email. Only the SQL, the headers and the email subject change. So split along that line. Write the pipeline once, and make each report a small definition that holds just those three things.\n\n```python\n# reports/core.py\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    sql: str          # named params: %(start)s\n    headers: list[str]\n    subject: str      # \"Sales {start} to {end}\"\n\n    def cache_key(self, params, fmt):\n        args = \"-\".join(f\"{k}={params[k]}\" for k in sorted(params))\n        return f\"{self.name}-{args}.{fmt}\"\n\ndef to_csv(rows, headers):\n    buf = io.StringIO()\n    w = csv.writer(buf, lineterminator=\"\\n\")\n    w.writerow(headers)\n    w.writerows(rows)\n    return buf.getvalue()\n\ndef to_html(rows, headers): ...  # as now, plus html.escape() per cell\n\nFORMATTERS = {\"csv\": to_csv, \"html\": to_html}\n\nclass FileCache:\n    def __init__(self, dir): self.dir = Path(dir)\n    def get(self, key):\n        p = self.dir / key\n        return p.read_text() if p.exists() else None\n    def set(self, key, data): (self.dir / key).write_text(data)\n\nclass ReportRunner:\n    def __init__(self, db, cache):\n        self.db, self.cache = db, cache\n\n    def run(self, report, params, fmt=\"csv\"):\n        key = report.cache_key(params, fmt)\n        data = self.cache.get(key)\n        if data is None:\n            rows = self.db.execute(report.sql, params).fetchall()\n            data = FORMATTERS[fmt](rows, report.headers)\n            self.cache.set(key, data)\n        return data\n\nclass Mailer:\n    def __init__(self, host): self.host = host\n    def send(self, to, subject, body):\n        msg = EmailMessage()\n        msg[\"To\"], msg[\"Subject\"] = to, subject\n        msg.set_content(body)\n        with smtplib.SMTP(self.host) as smtp:\n            smtp.send_message(msg)\n```\n\nAdding a report now means adding a new file that nobody else is editing:\n\n```python\n# reports/churn.py\nCHURN = Report(\n    name=\"churn\",\n    sql=\"SELECT plan, COUNT(*) FROM cancellations \"\n        \"WHERE date_trunc('month', day) = %(month)s GROUP BY plan\",\n    headers=[\"plan\", \"cancelled\"],\n    subject=\"Churn {month}\",\n)\n```\n\nEmail is no longer part of building a report. The caller handles it:\n\n```python\nparams = {\"month\": m}\ndata = runner.run(CHURN, params, \"html\")\nif email_to:\n    mailer.send(email_to, CHURN.subject.format(**params), data)\n```\n\n**Why this shape**\n- New reports stop causing merge conflicts. The core only changes when you add a format or change caching, which is rare.\n- Each piece can be tested on its own. Formatters take plain lists. The runner works with a fake DB and a dict as the cache. Tests never need an SMTP server.\n\n**Bugs to fix while you're in there**\n- **SMTP connection:** it's opened in `__init__`, and the server will drop it after it sits idle. Connect for each send instead, as `Mailer` does above.\n- **Stale cache:** entries never expire. A sales report whose range includes today keeps the numbers from its first run. Add a TTL, or don't cache ranges that are still open.\n- **Escaping:** the hand-rolled CSV breaks when a value contains a comma, and the HTML doesn't escape anything. The `csv` module and `html.escape` fix both.\n- **Threads:** one shared psycopg connection isn't safe across threads. If this runs inside a web app, use a pool.\n\n**Don't overbuild**\nAt two reports a month you don't need a base class with a template method or automatic plugin discovery. A plain dict, `REPORTS = {\"sales\": SALES, \"churn\": CHURN}`, is enough. Some report will eventually need two queries or some Python processing. When that happens, add an optional `fetch(db, params) -> rows` field to `Report` and have the runner call it instead of `sql`. Wait for that first real case before adding it.\n\n**Migration**\n1. Keep `ReportService` as a thin wrapper so callers don't change. For example, `sales_report` becomes a call to `runner.run(SALES, ...)` plus the optional email.\n2. Before moving each report, write a test that records its current output exactly.\n3. Move one report per PR.\n\nThat recorded-output test matters most for CSV. The `csv` module quotes values that need it, and by default ends lines with `\\r\\n`. Setting `lineterminator=\"\\n\"`, as above, keeps the output byte-for-byte the same for normal data.",
+ "ttft_ms": 37458,
+ "type": "result",
+ "duration_ms": 50267,
+ "uuid": "a7fff62a-b040-4588-b70c-2a2834106ebf",
+ "ttft_stream_ms": 10132,
+ "time_to_request_ms": 796,
+ "first_content_frame_ms": 10132,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

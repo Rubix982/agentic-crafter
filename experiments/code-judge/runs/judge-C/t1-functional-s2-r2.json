@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives a properly functional pure core and keeps the old wrapper's behaviour exactly, including first-match duplicate IDs, the float results, the print and the o['total'] update, and it flags the year and float bugs as separate PRs; X changes the return type to a NamedTuple without telling the developers to update callers and switches duplicate customer IDs to last-match, and Z's core is still mostly the original imperative loop and swaps print for logging."
+ },
+ "cost": 0.08812,
+ "dry_run": false
+}

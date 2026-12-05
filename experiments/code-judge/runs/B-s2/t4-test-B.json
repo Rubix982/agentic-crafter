@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 59425,
+ "stop_reason": "end_turn",
+ "session_id": "d6ac4121-72d9-4c08-944c-648f13966ca5",
+ "total_cost_usd": 0.2100022,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 15584,
+  "cache_read_input_tokens": 20211,
+  "output_tokens": 6400,
+  "output_tokens_details": {
+   "thinking_tokens": 4040
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15584
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5672,
+    "cache_read_input_tokens": 7457,
+    "cache_creation_input_tokens": 9631,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 9631,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 6400,
+   "cacheReadInputTokens": 20211,
+   "cacheCreationInputTokens": 15584,
+   "webSearchRequests": 0,
+   "costUSD": 0.2100022,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4040,
+   "cacheCreationEphemeral5mInputTokens": 15584,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_014Gt4AXAatXCRRajXwykMzZ",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.changing-untested-code style.mocks-or-real style.dependencies-in style.effects-at-the-edges style.third-party-boundaries",
+    "description": "Show cards on testing untested code and dependencies"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01KgC3MC9zcsJzru4oP7qCQU",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.test-the-tests style.errors style.examples-or-properties",
+    "description": "Show cards on test quality and error handling"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Don't mock Stripe in CI at all. Move the clock, the database session and the Stripe call out of the function and pass them in. Then CI can test the logic against a fake you own, and Stripe gets a few separate tests in test mode.\n\n**1. Put Stripe behind a thin wrapper you own**\n\nGOOS says \"Only mock types that you own.\" If you mock `stripe.PaymentIntent.create` directly, your tests depend on how the Stripe library is called, and you have to recheck them on every library upgrade.\n\n```python\n# billing.py: the only file that imports stripe\nclass StripeBilling:\n    def charge_trial_conversion(self, user) -> bool:\n        try:\n            stripe.PaymentIntent.create(amount=2900, currency=\"usd\", customer=user.stripe_id,\n                                        off_session=True, confirm=True)\n            return True\n        except stripe.error.CardError:\n            return False\n\n# job.py\ndef charge_expired_trials(session, charge, today):\n    users = session.query(User).filter(User.trial_ends <= today, User.plan == \"trial\").all()\n    for u in users:\n        u.plan = \"pro\" if charge(u) else \"past_due\"\n        session.commit()\n\ndef main():\n    charge_expired_trials(session, StripeBilling().charge_trial_conversion, datetime.date.today())\n```\n\n**2. Test the job with a fake billing class and a real test database**\n\nThe `<=` boundary is in the query, which is your own code, so don't mock the query chain. Use the same database engine as production, because SQLite handles dates differently.\n\n```python\nclass FakeBilling:\n    def __init__(self, declines=()):\n        self.declines, self.charged = set(declines), []\n    def charge(self, user):\n        self.charged.append(user.stripe_id)\n        return user.stripe_id not in self.declines\n\ndef test_charges_expired_trials(db_session):\n    db_session.add_all([\n        User(stripe_id=\"ok\",    plan=\"trial\", trial_ends=date(2026, 12, 5)),\n        User(stripe_id=\"bad\",   plan=\"trial\", trial_ends=date(2026, 12, 4)),\n        User(stripe_id=\"later\", plan=\"trial\", trial_ends=date(2026, 12, 6)),\n        User(stripe_id=\"paid\",  plan=\"pro\",   trial_ends=date(2026, 1, 1)),\n    ])\n    billing = FakeBilling(declines={\"bad\"})\n    charge_expired_trials(db_session, billing.charge, today=date(2026, 12, 5))\n\n    assert sorted(billing.charged) == [\"bad\", \"ok\"]\n    assert {u.stripe_id: u.plan for u in db_session.query(User)} == {\n        \"ok\": \"pro\", \"bad\": \"past_due\", \"later\": \"trial\", \"paid\": \"pro\"}\n```\n\nThe test data covers the risky cases, not just every line: a trial ending today, one that ended yesterday, one ending tomorrow, and a customer already on pro. Then check the test itself (The Pragmatic Programmer): change `<=` to `<` once and make sure the test fails.\n\nI check the final plans and who was charged rather than the exact calls made. That's Fowler's \"classical\" style, and those tests survive refactoring. A mockist would assert the exact calls, which ties the tests to the implementation.\n\n**3. Test the wrapper against Stripe test mode, separately**\n\n- Write a few tests using an `sk_test_` key and Stripe's test payment methods (`pm_card_visa`, `pm_card_chargeDeclined`). Test mode can't move real money.\n- Skip these tests unless the key is set, and add `assert key.startswith(\"sk_test_\")` as a guard.\n- Run them nightly or when `billing.py` or the Stripe library version changes, not on every PR.\n- Clean Code calls these \"learning tests\": after each library upgrade they show whether Stripe's behaviour changed.\n\n**What the tests will show you**\n\nFeathers' approach is to record what the code does now, then change behaviour as separate commits, each with its own test:\n\n- **Other Stripe errors stop the run.** Errors like `APIConnectionError` or `RateLimitError` stop the loop, so everyone after that user is skipped until the next night.\n- **A customer can be charged twice.** If the charge succeeds but the commit fails, or the job dies in between, the user is still on \"trial\" and gets charged again the next night. Fix this with `idempotency_key=f\"trial-conversion-{u.id}\"`.\n- **The date depends on the server.** `date.today()` uses the server's local timezone.\n- **Customers who need to re-authenticate become past_due.** An off-session charge that needs card authentication (SCA) fails with `CardError`, so those users are marked `past_due`. That may be what you want, but decide it on purpose.\n\nIf you'd rather not change any code before a test exists, start with one temporary test that monkeypatches `stripe.PaymentIntent.create`. Delete it once the wrapper is in place.",
+ "ttft_ms": 2525,
+ "type": "result",
+ "duration_ms": 61534,
+ "uuid": "810d2a3f-07a5-45de-84f0-9b24e7f62940",
+ "ttft_stream_ms": 2080,
+ "time_to_request_ms": 1009,
+ "first_content_frame_ms": 2080,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

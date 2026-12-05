@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "I checked the code by hand but couldn't run it (the sandbox blocked writing the test files), and all three refactors look correct; Y is the clearest and most actionable, keeping the original's numbers, first-match-wins rule and key order, flagging both behaviour changes (`o['total']` removed, `print` replaced by logging) and the year bug, and giving a concrete comparison test with no padding, while Z is safer because it keeps the `o['total']` write but is less functional and wordier, and X has a good pure-core structure but is weighed down by book and page citations and contradicts itself about keeping `o['total']` behaviour."
+ },
+ "cost": 0.1757204,
+ "dry_run": false
+}

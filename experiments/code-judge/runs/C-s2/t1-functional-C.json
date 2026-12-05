@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 61426,
+ "stop_reason": "end_turn",
+ "session_id": "1842fc67-9d7c-411a-ba88-96bcb34e37f6",
+ "total_cost_usd": 0.2087484,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 12960,
+  "cache_read_input_tokens": 33402,
+  "output_tokens": 6861,
+  "output_tokens_details": {
+   "thinking_tokens": 4920
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12960
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5799,
+    "cache_read_input_tokens": 11906,
+    "cache_creation_input_tokens": 2558,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2558,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 6861,
+   "cacheReadInputTokens": 33402,
+   "cacheCreationInputTokens": 12960,
+   "webSearchRequests": 0,
+   "costUSD": 0.2087484,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4920,
+   "cacheCreationEphemeral5mInputTokens": 12960,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Dd4LJjfFhz7EVMA4qoEkJA",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.where-state-lives style.effects-at-the-edges style.repetition-and-exits style.changing-untested-code",
+    "description": "Show cards on state, effects, loops, untested code"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I changed this in three steps. Nothing tests this function yet, and the refactor changes what callers can see.\n\n**1. Pin the current behaviour first.** Write one test with a small fixture: a gold customer and a regular one, a cancelled order, an order whose customer doesn't exist, two orders for the same customer, and one order from another month. Assert the dict the function returns today. Also search the code for `['total']`. The current function writes `o['total']` into the caller's orders, and a template or another function may read it.\n\n**2. Refactor into a pure core and move the side effects out:**\n\n```python\nfrom collections import defaultdict\nfrom typing import NamedTuple\n\nGOLD_RATE = 0.9\n\nclass MonthSummary(NamedTuple):\n    customers: dict      # customer_id -> {'name', 'orders', 'revenue'}\n    order_totals: dict   # order_id -> total\n    skipped: list        # order ids\n\ndef order_total(order, customer):\n    rate = GOLD_RATE if customer['tier'] == 'gold' else 1\n    return sum(line['unit_price'] * line['qty'] * rate for line in order['lines'])\n\ndef summarise_month(orders, customers, month):\n    by_id = {c['id']: c for c in customers}\n    in_month = [o for o in orders if o['date'].month == month]\n\n    def billable(o):\n        return o['status'] != 'cancelled' and o['customer_id'] in by_id\n\n    billed = [o for o in in_month if billable(o)]\n    totals = {o['id']: order_total(o, by_id[o['customer_id']]) for o in billed}\n\n    per_customer = defaultdict(list)\n    for o in billed:\n        per_customer[o['customer_id']].append(totals[o['id']])\n\n    return MonthSummary(\n        customers={cid: {'name': by_id[cid]['name'],\n                         'orders': len(ts),\n                         'revenue': sum(ts)}\n                   for cid, ts in per_customer.items()},\n        order_totals=totals,\n        skipped=[o['id'] for o in in_month if not billable(o)],\n    )\n```\n\nThe logging moves to the Flask view:\n\n```python\nsummary = summarise_month(orders, customers, month)\napp.logger.info(\"skipped %d orders\", len(summary.skipped))\n```\n\nWhat changed and why:\n- **Inputs are no longer changed.** Each order's total comes back in `order_totals` instead of being written into the caller's dicts. If step 1 found code reading `o['total']`, point it at `order_totals`.\n- **The print moved to the caller.** The core now only turns data into data, so tests don't have to capture stdout. Callers also get the skipped order ids, not just a count.\n- **Customer lookup is a dict**, so the work grows with the number of orders, not orders \u00d7 customers. One small difference: if customer ids can repeat, the old loop used the first match and this uses the last.\n- **The totals are worked out the same way.** The discount is still applied per line and revenue is added in the same order, so the float results match the step-1 test exactly.\n- **One loop stays.** The `defaultdict` loop only fills a local variable that no caller can see. I kept it rather than using recursion or `reduce` because Python doesn't optimise tail calls and the loop is easier to read.\n\n**3. Then fix two real bugs, each in its own commit, updating the pinned test on purpose:**\n- **The year is ignored.** `o['date'].month == month` puts January 2025 and January 2026 together as soon as you have more than a year of orders. Pass a `year` as well and compare both; the change is one line in `in_month`.\n- **Money is stored as floats.** Multiplying floats by `0.9` produces totals like `89.99999999`. Use `Decimal` prices (or integer cents) with `GOLD_RATE = Decimal(\"0.9\")`, and round once per invoice. The `else 1` rate already works with `Decimal`.\n\nKeeping these fixes out of the refactor means a failing test in step 2 always means you broke something, never that you fixed something.\n\nSources: Feathers, *Working Effectively with Legacy Code* (characterization tests, p. 186); Seemann, \"Impureim sandwich\" (side effects at the edges).",
+ "ttft_ms": 3603,
+ "type": "result",
+ "duration_ms": 64216,
+ "uuid": "a1e19b9c-d52e-4546-b37b-f2648f8013fe",
+ "ttft_stream_ms": 1431,
+ "time_to_request_ms": 525,
+ "first_content_frame_ms": 1431,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

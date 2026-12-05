@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y opens with the verdict and ranks the real bugs, worst first (double-charge, ignored ctx, body leak, backoff, status selection). It gives a correct fix with an idempotency key stored on the order, a fallback for providers without idempotency keys, and concrete tests plus the bodyclose linter. X has similar substance but hides the verdict behind a long trade-offs list and never flags that a final 5xx comes back with a nil error. Z fixes that final-failure bug but still retries 501, and pads the answer with citations, including an OWASP quote that is likely made up."
+ },
+ "cost": 0.07037500000000001,
+ "dry_run": false
+}

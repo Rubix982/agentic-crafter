@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 52312,
+ "stop_reason": "end_turn",
+ "session_id": "31a4c6f2-eefe-4513-b331-85de21236e1a",
+ "total_cost_usd": 0.18345499999999998,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 14738,
+  "cache_read_input_tokens": 22025,
+  "output_tokens": 5266,
+  "output_tokens_details": {
+   "thinking_tokens": 2854
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 14738
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4097,
+    "cache_read_input_tokens": 8234,
+    "cache_creation_input_tokens": 8008,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 8008,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5266,
+   "cacheReadInputTokens": 22025,
+   "cacheCreationInputTokens": 14738,
+   "webSearchRequests": 0,
+   "costUSD": 0.18345499999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2854,
+   "cacheCreationEphemeral5mInputTokens": 14738,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_011urCdU2VKBDZNkCXF8ptvg",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.types-vs-operations style.where-state-lives style.data-or-objects style.fail-fast",
+    "description": "Show cards on types, state, data and fail-fast"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Gf1bzKSukhe7wzR8wF81Tm",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.errors style.effects-at-the-edges style.code-review",
+    "description": "Show cards on errors, effects and code review"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Verdict: request changes.** Three of the problems below can cost money. The rest are smaller.\n\n**Must fix**\n\n1. **A failed charge leaves the order stuck in `\"paying\"`, and nothing stops a second charge.** If `charge` throws, the status never moves on. `checkout` also never checks the current status, and it sends no idempotency key. So a retry after a timeout, or a double-clicked button, can charge the customer twice.\n2. **Prices are floating-point numbers.** Adding them up gives totals like `0.30000000000000004`. Store money as integer cents, or whatever minor unit your payment provider expects.\n3. **An unknown item type ships free without any warning.** The `switch` has no `default`, so a new type like `\"grocery\"` adds 0. Make `type` a union and add a `never` default. The compiler then flags the switch when someone adds a type, and bad data that slips through at runtime throws instead of being sold at a loss.\n\n**Should fix**\n\n4. **`getAccount().getMembership().getLevel()`** ties shipping to how `Customer` is built inside, and it throws a `TypeError` for any customer with no account or membership (guest checkout?). Add one method, `customer.isPrime()`, and pass the result in as a flag. Then `shippingCost` only works on its inputs and changes nothing. You can test it with plain arrays, without mocking a customer.\n5. **`status: string` can be changed by any code from outside.** Make it a union type and let `Order` own its own status changes. Then invalid changes are rejected in one place.\n\n**Keep the `switch`.** You have three stable item types and one operation, so a class per type would be more structure than it's worth. Rethink that only if new types start arriving often.\n\n```ts\ntype OrderStatus = \"new\" | \"paying\" | \"paid\" | \"payment_failed\";\n\nexport function shippingCostCents(items: readonly Item[], isPrime: boolean): number {\n  if (isPrime) return 0;\n  let cost = 0;\n  for (const item of items) {\n    switch (item.type) {\n      case \"book\":        cost += 200; break;\n      case \"electronics\": cost += item.weightKg > 2 ? 1500 : 800; break;\n      case \"furniture\":   cost += 4000; break;\n      default: {\n        const unknown: never = item.type;\n        throw new Error(`No shipping rate for item type ${unknown}`);\n      }\n    }\n  }\n  return cost;\n}\n\nexport class Order {\n  private _status: OrderStatus = \"new\";\n  constructor(readonly id: string, readonly customer: Customer, public items: Item[] = []) {}\n  get status() { return this._status; }\n\n  startPayment() {\n    if (this._status !== \"new\" && this._status !== \"payment_failed\")\n      throw new Error(`Order ${this.id} cannot be paid from status ${this._status}`);\n    this._status = \"paying\";\n  }\n  markPaid()          { this._status = \"paid\"; }\n  markPaymentFailed() { this._status = \"payment_failed\"; }\n}\n\nexport async function checkout(order: Order, payments: PaymentClient): Promise<void> {\n  const total =\n    order.items.reduce((sum, i) => sum + i.priceCents, 0) +\n    shippingCostCents(order.items, order.customer.isPrime());\n\n  order.startPayment();\n  try {\n    await payments.charge(order.customer.id, total, { idempotencyKey: order.id });\n    order.markPaid();\n  } catch (err) {\n    order.markPaymentFailed();\n    throw err;\n  }\n}\n```\n\nThe total is now worked out before anything changes. A bad item type therefore fails before the order is touched or any money moves. The idempotency key makes retrying after `payment_failed` safe even when a timeout hid a charge that actually went through. Check your `PaymentClient` for the exact option name.\n\n**Two questions for the team**\n\n- **Is `status` saved anywhere?** The check in `startPayment` only protects one process's in-memory object. Two requests on two instances will both pass it. The real guard is a conditional update in the database (`UPDATE orders SET status='paying' WHERE id=$1 AND status IN ('new','payment_failed')`) that confirms exactly one row changed.\n- **Is a declined card an exception or a return value?** One view: return a result like `{ ok: false, reason: \"declined\" }`, because a decline is an expected outcome that the caller must handle and the compiler can make sure it does. The other: throw, because it matches how the rest of a Node service usually reports failures and keeps the stack trace. Either works if you use it consistently across the service. Pick one.\n\n**Tests** I'd want before merging: a prime customer, heavy versus light electronics, an unknown item type throwing, a failed charge leaving `payment_failed`, and a second `checkout` on a paid order being refused.\n\n*Sources:* The Pragmatic Programmer, \"Dead Programs Tell No Lies\" (a default in every switch); Clean Code ch. 3 and 6 (data versus objects, getter chains, functions changing their arguments); Refactoring p. 68 (keep a small, stable conditional); Wlaschin, \"Against Railway-Oriented Programming\" (when to return failures as values).",
+ "ttft_ms": 6676,
+ "type": "result",
+ "duration_ms": 54797,
+ "uuid": "26c29925-81d5-4aac-9516-7953f5a4fe5c",
+ "ttft_stream_ms": 2152,
+ "time_to_request_ms": 1319,
+ "first_content_frame_ms": 2152,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

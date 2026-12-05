@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 38456,
+ "stop_reason": "end_turn",
+ "session_id": "093e0bfc-4359-4d68-b501-e56d37f76415",
+ "total_cost_usd": 0.08624499999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 574,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 4153,
+  "output_tokens_details": {
+   "thinking_tokens": 2500
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 574
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 4153,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 574,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 574,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 4153,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 574,
+   "webSearchRequests": 0,
+   "costUSD": 0.08624499999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2500,
+   "cacheCreationEphemeral5mInputTokens": 574,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Design decisions and trade-offs\n\n1. **`Order` is a mutable class with public fields.** It's simple, but nothing protects it. Any code can set `status` to anything, or add items while payment is in progress. You could use private fields with methods, or immutable data with pure functions. For a team of four, a typed status gets you most of that protection at almost no cost.\n\n2. **`status` is a `string`.** That's flexible, but a typo still compiles, and there's no state for a failed payment. A union type fixes both for free.\n\n3. **Shipping uses a `switch` on `item.type`.** The alternatives are methods on each item type or a rate table. The `switch` keeps all shipping rules in one place, which is right because shipping is checkout policy, not item behavior. Methods on items would spread the rules across classes. A rate table is data-driven but handles the weight rule poorly. Keep the `switch`, but make it fail when a type isn't handled.\n\n4. **The prime check reaches through `customer.getAccount().getMembership().getLevel()`.** It's direct, but it ties shipping to the shape of three other objects and crashes if any of them is null. `customer.isPrime()` or an `isPrime` argument avoids that. Passing it in makes `shippingCost` a pure function that's easy to test.\n\n5. **Money is a plain `number`.** It's convenient, but decimals drift (`0.1 + 0.2 !== 0.3`). Storing whole cents is the cheap, standard fix. A money library adds currency safety but is one more dependency.\n\n6. **`PaymentClient` is passed in.** This is good and easy to test. Keep it.\n\n7. **Status changes in memory around the charge call.** It's simple, but there's no failure path and nothing stops the same order being charged twice.\n\n## Review: request changes\n\n**Blockers**\n- **A failed charge leaves the order stuck in `\"paying\"`.** Nothing catches the error, and there's no `\"failed\"` status.\n- **An order can be charged twice.** Nothing stops a double-click or a retry from charging again. Check the status before charging, and send an idempotency key to the payment provider (a key that makes repeat requests charge only once). A status check alone won't help across multiple server processes. The key also makes it safe to retry after a timeout where the charge actually went through. `Order` has no `id`, so it needs one.\n- **Unknown item types ship free.** The `switch` has no `default`. Add a check so that a new item type fails to compile until it has a rate.\n- **Money is stored as decimals.** Use whole cents, at least for the amount sent to the payment provider.\n\n**Should fix**\n- Replace the long `getAccount()...getLevel()` chain with `isPrime`, and decide on purpose what happens when there's no membership.\n- Make `status` a union type.\n- Name the magic numbers. Also check whether an item weighing exactly 2 kg is meant to get the cheaper rate.\n- If `Item` has a quantity field, both shipping and the total ignore it.\n- Confirm with product that prime members get free furniture shipping.\n\n**Suggested shape** (the `never` check only works if `Item.type` is a union of string literals, not a plain `string`):\n\n```ts\ntype OrderStatus = \"new\" | \"paying\" | \"paid\" | \"failed\";\n\nconst RATE_CENTS = { book: 200, light: 800, heavy: 1500, furniture: 4000 };\nconst HEAVY_KG = 2;\n\nexport function shippingCostCents(items: Item[], isPrime: boolean): number {\n  if (isPrime) return 0;\n  return items.reduce((sum, item) => sum + itemShipping(item), 0);\n}\n\nfunction itemShipping(item: Item): number {\n  switch (item.type) {\n    case \"book\": return RATE_CENTS.book;\n    case \"electronics\":\n      return item.weightKg > HEAVY_KG ? RATE_CENTS.heavy : RATE_CENTS.light;\n    case \"furniture\": return RATE_CENTS.furniture;\n    default: {\n      const unhandled: never = item.type;\n      throw new Error(`No shipping rate for ${unhandled}`);\n    }\n  }\n}\n\nexport async function checkout(order: Order, payments: PaymentClient) {\n  if (order.status !== \"new\" && order.status !== \"failed\") {\n    throw new Error(`Cannot check out order in status ${order.status}`);\n  }\n  order.status = \"paying\";\n  const total =\n    order.items.reduce((s, i) => s + i.priceCents, 0) +\n    shippingCostCents(order.items, order.customer.isPrime());\n  try {\n    await payments.charge(order.customer.id, total, { idempotencyKey: order.id });\n    order.status = \"paid\";\n  } catch (err) {\n    order.status = \"failed\";\n    throw err;\n  }\n}\n```\n\nOne more question: does `status` get saved anywhere? If it only lives in memory, a crash in the middle of a payment loses it. The idempotency key is what keeps a retry from charging the card twice.",
+ "ttft_ms": 25478,
+ "type": "result",
+ "duration_ms": 38650,
+ "uuid": "b6fd9151-867e-49c9-8c1c-5847f722e13b",
+ "ttft_stream_ms": 1275,
+ "time_to_request_ms": 169,
+ "first_content_frame_ms": 1277,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

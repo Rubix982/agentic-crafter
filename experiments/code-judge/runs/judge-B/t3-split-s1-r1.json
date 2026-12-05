@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the same sound design as X, a data-only Report plus an injected runner with email kept separate, and finishes the escaped HTML formatter, hashes cache keys to block path traversal, and catches that HTML reports are emailed as text/plain; X is nearly as good but leaves to_html as a stub, and Y spends much of its length on book citations and misses the CSV quoting and HTML escaping bugs, though its advice on characterization tests and keeping cache keys unchanged is useful."
+ },
+ "cost": 0.064875,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three suggest the same split (report definitions as data, one shared runner, separate cache and mailer, email moved out to the caller), but X is the most concrete and complete. It catches the CSV/HTML escaping, idle SMTP connection, stale cache and thread-safety bugs, and gives a safe migration plan that keeps CSV output byte-identical. Y adds a speculative `transform` option and doesn't notice that its default `csv.writer` changes line endings, while Z fills space with book citations and misses the escaping bugs, though Z alone flags path traversal and cache-key compatibility."
+ },
+ "cost": 0.062255000000000005,
+ "dry_run": false
+}

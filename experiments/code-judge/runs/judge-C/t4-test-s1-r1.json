@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X makes the job testable with an injected clock and fake charge function, and lays out three test layers: a fake plus a real database, stripe-mock, and a guarded test-mode run. It also adds a test where the commit fails, which shows that idempotency keys only last about 24 hours and so won't stop a double charge on the next night's run, and it suggests a dry-run flag before go-live. Y is nearly as strong but its double-run test passes trivially against a fake and it pads with citations, while Z wrongly says the idempotency key fixes crash-before-commit retries and leaves the non-card-error fix to the developer."
+ },
+ "cost": 0.09034,
+ "dry_run": false
+}

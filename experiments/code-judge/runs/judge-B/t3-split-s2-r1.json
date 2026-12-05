@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three propose the same sound design: report definitions as data, one shared runner, and separate cache and mailer classes. Y explains it most concisely and catches the most real bugs (CSV and HTML escaping, stale cache, idle SMTP connection, unsafe shared DB connection across threads), and its migration plan keeps CSV output nearly byte-identical (only a new trailing newline differs). X has useful unique points, such as path traversal through the cache key and keeping cache keys unchanged, but is padded with page citations and misses the escaping bugs. Z adds a speculative transform option before any report needs it and quietly changes CSV line endings."
+ },
+ "cost": 0.060755,
+ "dry_run": false
+}

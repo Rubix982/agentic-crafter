@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three suggest the same sound split (report definitions as data, pure formatters, a runner with injected dependencies, a separate mailer), but Y gives the most useful advice for safely changing code that is already in use: record the current outputs before refactoring, cache rows rather than formatted output, use atomic cache writes, and isolate the escaping fix in its own commit; it also catches the HTML being emailed as text/plain, which X misses, and it warns against piling flags onto the shared Report type."
+ },
+ "cost": 0.05865000000000001,
+ "dry_run": false
+}

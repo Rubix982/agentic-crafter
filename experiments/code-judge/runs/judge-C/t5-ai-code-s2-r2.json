@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X ranks the bugs clearly from double-charging down, provides correct context-aware jittered code with an idempotency key stored with the order, and adds practical merge steps such as targeted httptest cases, the bodyclose linter and checking for a provider SDK; Y is nearly as strong and usefully suggests a charge-specific client and checking that the tests can fail, but it ends with an unhelpful list of book citations, while Z puts its verdict after a long section on trade-offs."
+ },
+ "cost": 0.07234,
+ "dry_run": false
+}

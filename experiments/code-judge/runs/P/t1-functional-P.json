@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 47497,
+ "stop_reason": "end_turn",
+ "session_id": "7c452753-9744-414a-94e6-6b8645130058",
+ "total_cost_usd": 0.106645,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 578,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5172,
+  "output_tokens_details": {
+   "thinking_tokens": 3664
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 578
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5172,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 578,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 578,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5172,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 578,
+   "webSearchRequests": 0,
+   "costUSD": 0.106645,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3664,
+   "cacheCreationEphemeral5mInputTokens": 578,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and trade-offs\n\n1. **Changing the input (`o['total'] = total`).** Pure functions are easier to test, but some other code may read `order['total']` later. If I removed it without checking, something far away could break. I kept it in one marked line. Search for anything that reads `order['total']`, and if nothing does, delete it.\n2. **Reporting skipped orders.** The choices are `print`, `logging`, or returning the list. Returning it changes the function's signature, so every caller would need updating. `logging` keeps the signature and works with Flask's logger. The catch: your log config might hide INFO messages that `print` used to show on stdout.\n3. **Looking up customers.** The nested loop costs O(orders \u00d7 customers). A dict lookup costs O(1). One subtlety: if two customers share an ID, the loop picked the *first* one, while a dict comprehension picks the *last*. Using `setdefault` keeps first-wins.\n4. **How functional to go.** `functools.reduce` with immutable dict merges is the purist version, but it's harder for a two-person team to read than a short loop. I used small pure helpers and comprehensions for most of it, and a plain loop for the totals. Only local variables get changed, never shared data.\n5. **Discount per line or per order.** These are the same in maths, but with floats `sum(p*0.9)` and `sum(p)*0.9` can differ in the last digits. I kept the per-line discount so the output matches the old version exactly.\n6. **Dicts or dataclasses.** Dataclasses would be clearer, but switching would touch every caller. That's a separate change.\n\n## Refactor\n\n```python\nimport logging\n\nlog = logging.getLogger(__name__)\n\nGOLD_DISCOUNT = 0.9\n\n\ndef index_by_id(customers):\n    index = {}\n    for c in customers:\n        index.setdefault(c['id'], c)  # first match wins, like the old scan\n    return index\n\n\ndef line_price(line, customer):\n    price = line['unit_price'] * line['qty']\n    return price * GOLD_DISCOUNT if customer['tier'] == 'gold' else price\n\n\ndef order_total(order, customer):\n    return sum(line_price(line, customer) for line in order['lines'])\n\n\ndef partition_billable(orders, customers_by_id):\n    \"\"\"Split orders into (order, customer) pairs and skipped order ids.\"\"\"\n    billable, skipped = [], []\n    for o in orders:\n        cust = (None if o['status'] == 'cancelled'\n                else customers_by_id.get(o['customer_id']))\n        if cust is None:\n            skipped.append(o['id'])\n        else:\n            billable.append((o, cust))\n    return billable, skipped\n\n\ndef summarize(priced):\n    \"\"\"(customer, total) pairs -> {customer_id: {name, orders, revenue}}\"\"\"\n    result = {}\n    for cust, total in priced:\n        entry = result.setdefault(\n            cust['id'], {'name': cust['name'], 'orders': 0, 'revenue': 0})\n        entry['orders'] += 1\n        entry['revenue'] += total\n    return result\n\n\ndef monthly_summary(orders, customers, month):\n    in_month = [o for o in orders if o['date'].month == month]\n    billable, skipped = partition_billable(in_month, index_by_id(customers))\n\n    priced = [(o, cust, order_total(o, cust)) for o, cust in billable]\n    for o, _, total in priced:\n        o['total'] = total  # legacy side effect; delete once nothing reads it\n\n    log.info(\"skipped %d orders\", len(skipped))\n    return summarize((cust, total) for _, cust, total in priced)\n```\n\nThe signature, the result and its key order are all unchanged. Cancelled orders still skip the customer lookup, so a cancelled order with no `customer_id` won't raise an error. The pricing and grouping functions are now pure, so you can unit-test them without fixtures for the whole function.\n\n## Problems I left alone but you should fix\n\n- **The year is ignored.** `date.month == month` matches December of *every* year. You probably want a `year` parameter. That changes behaviour, so it should be its own commit.\n- **Money is stored as floats.** Multiplying floats by `0.9` gives amounts like `89.99999999`. Invoices should use `Decimal`, rounded once at a defined point.\n- **Write tests first.** Before merging, lock in the current output with a few test cases: a gold customer, a cancelled order, an unknown customer and an order from another month. Run them against both versions. I haven't run this code, so those tests are what show the behaviour is the same.",
+ "ttft_ms": 37307,
+ "type": "result",
+ "duration_ms": 49930,
+ "uuid": "0d80561b-60f0-4b7c-ac7c-ae15d5854e60",
+ "ttft_stream_ms": 5472,
+ "time_to_request_ms": 2395,
+ "first_content_frame_ms": 5475,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

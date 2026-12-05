@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "C",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three answers catch the double-charge risk, the unused ctx, the leaked response bodies and the backoff and 429 problems, but only Y also spots that the helper returns (resp, nil) after five failed 5xx attempts, so a caller checking only err treats a 503 as success; Y's rewrite fixes that by returning an error, and its tests, including breaking the code on purpose to check the tests catch it, are the easiest to act on."
+ },
+ "cost": 0.06568500000000001,
+ "dry_run": false
+}

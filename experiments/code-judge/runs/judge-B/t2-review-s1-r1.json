@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y finds every real blocker, including that `status` is set to \"paying\" before shipping is calculated, which X's code misses. Its fixed code is correct and uses consistent cents, and it adds useful caveats on idempotency-key and database race behaviour, while Z comments out the idempotency key, mixes dollar shipping rates with a cents total, and pads with book citations."
+ },
+ "cost": 0.049635,
+ "dry_run": false
+}

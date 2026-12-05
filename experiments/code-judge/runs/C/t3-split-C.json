@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 76876,
+ "stop_reason": "end_turn",
+ "session_id": "0b6a5d76-7cf8-4308-8a47-4a3f42ab6ccf",
+ "total_cost_usd": 0.272438,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 22309,
+  "cache_read_input_tokens": 24165,
+  "output_tokens": 7801,
+  "output_tokens_details": {
+   "thinking_tokens": 5387
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 22309
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6368,
+    "cache_read_input_tokens": 9010,
+    "cache_creation_input_tokens": 14803,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 14803,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 7801,
+   "cacheReadInputTokens": 24165,
+   "cacheCreationInputTokens": 22309,
+   "webSearchRequests": 0,
+   "costUSD": 0.272438,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5387,
+   "cacheCreationEphemeral5mInputTokens": 22309,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01KKgLLBSBkQqYXBv3Y1iXAw",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.class-responsibility style.duplication-or-abstraction style.dependencies-in style.effects-at-the-edges style.build-for-now style.inheritance-or-composition",
+    "description": "Show cards relevant to splitting the class"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XDY2NvCzBa83jHMBZaQ6Ls",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.data-or-objects style.rewrite-or-refactor style.changing-untested-code style.function-arguments style.third-party-boundaries",
+    "description": "Show further relevant cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "A report is a query, some column names and a subject line. Caching, formatting and email rarely change, but right now they sit inside every report method. That's why each new report means editing the class, and why two people adding reports end up with merge conflicts. Make each report a piece of data, and have one runner do the work:\n\n```python\n# definitions.py: the only file a new report touches\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    sql: str                  # named params, e.g. %(start)s\n    headers: tuple[str, ...]\n    subject: str              # formatted with the same params\n\nSALES = Report(\"sales\",\n    \"SELECT region, SUM(amount) FROM sales \"\n    \"WHERE day BETWEEN %(start)s AND %(end)s GROUP BY region\",\n    (\"region\", \"total\"), \"Sales {start} to {end}\")\n\n# formats.py: pure functions\ndef to_csv(headers, rows):\n    buf = io.StringIO()\n    w = csv.writer(buf)\n    w.writerow(headers); w.writerows(rows)\n    return buf.getvalue()\n\ndef to_html(headers, rows):\n    cell = lambda tag, v: f\"<{tag}>{html.escape(str(v))}</{tag}>\"\n    tr = lambda tag, vs: \"<tr>\" + \"\".join(cell(tag, v) for v in vs) + \"</tr>\"\n    return \"<table>\" + tr(\"th\", headers) + \"\".join(tr(\"td\", r) for r in rows) + \"</table>\"\n\nFORMATS = {\"csv\": to_csv, \"html\": to_html}\n\n# runner.py\nclass ReportRunner:\n    def __init__(self, conn, cache):          # passed in, not created here\n        self.conn, self.cache = conn, cache\n\n    def render(self, report, fmt, **params):\n        key = (report.name, tuple(sorted(params.items())))\n        rows = self.cache.get(key)\n        if rows is None:\n            rows = self.conn.execute(report.sql, params).fetchall()\n            self.cache.put(key, rows)\n        return FORMATS[fmt](report.headers, rows)\n\nclass Mailer:\n    def __init__(self, host): self.host = host\n    def send(self, to, subject, body, subtype=\"plain\"):\n        msg = EmailMessage()\n        msg[\"To\"], msg[\"Subject\"] = to, subject\n        msg.set_content(body, subtype=subtype)\n        with smtplib.SMTP(self.host) as smtp:  # connect per send\n            smtp.send_message(msg)\n```\n\nSending moves out to the caller, which renders the report and then calls `mailer.send(...)` if it needs to. Making a report and sending it are two jobs, and `email_to` was making every report method do both.\n\n**Bugs in the current code to fix while you're at it:**\n- **The CSV isn't escaped.** A region name with a comma in it splits into two columns.\n- **The HTML isn't escaped, and it's sent as plain text.** Plan names go into the email unescaped, and `set_content(body)` sends text/plain, so people see the raw tags.\n- **The SMTP connection opens in `__init__`.** Servers drop idle connections, so later sends from a long-running service will fail.\n- **The cache never expires, and its file names come from caller input.** A sales report ending today stays cached with partial data forever. A value like `start=\"../x\"` writes outside `cache_dir`. To fix this:\n  - Hash the key to get the file name.\n  - Cache the rows as JSON (with `default=str`), not the formatted output. CSV and HTML then share one query.\n  - Add a time limit, or don't cache ranges that include today.\n  - Write to a temp file and `os.replace` it, so nobody reads a half-written file.\n\n**Order of work.** Do it as a refactor, not a rewrite. Before you change anything, record each existing report's CSV and HTML output against a small test database. Then:\n1. Move the formatters out.\n2. Move out the mailer, then the cache.\n3. Convert the reports one at a time. Keep `sales_report()` as a thin wrapper around the runner until its callers have moved.\n4. Fix the escaping last, in its own commit, so the changed snapshots are clearly on purpose.\n\n**Two things to avoid:**\n- **A `BaseReport` with one subclass per report.** That's a class full of boilerplate for what is four fields.\n- **Adding options to `Report` or branches to the runner** when a report doesn't fit, say one with two queries or a pivot. Give that report its own small function that uses `FORMATS` and the cache directly. At two reports a month you'll hit this within the year. Shared code that keeps collecting flags for single callers is how this kind of design rots.\n\nSources: Fowler, *Refactoring* (divergent change); Metz, \"The Wrong Abstraction\"; Martin, *Clean Code* (command\u2013query separation, passing dependencies in); Feathers, *Working Effectively with Legacy Code* (characterization tests).",
+ "ttft_ms": 9643,
+ "type": "result",
+ "duration_ms": 78497,
+ "uuid": "7e0cc118-7ec2-4bd1-9d1f-a9a279d5b11b",
+ "ttft_stream_ms": 1500,
+ "time_to_request_ms": 531,
+ "first_content_frame_ms": 1500,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

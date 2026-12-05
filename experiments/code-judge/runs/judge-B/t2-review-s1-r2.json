@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X finds every real blocker. Its rewrite works out the total before changing status, adds a currency and an idempotency key, and uses a Record so a missing item type fails to compile, and it warns about the database race and about providers that save declines under a reused key. Y is also correct, but it relies on book citations, leaves the idempotency key commented out, and labels the total as cents while still adding up `i.price`. Z's rewrite sets the status to \"paying\" before calculating the total and outside the try, so if the shipping calculation throws, the order still gets stuck in \"paying\"."
+ },
+ "cost": 0.049185000000000006,
+ "dry_run": false
+}

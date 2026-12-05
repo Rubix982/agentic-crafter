@@ -1397,6 +1397,14 @@ tool-output folder, or allow `Bash(cd:*)` alongside python3; then check
 that denials fall to near zero in a dry run with one brief. Not urgent:
 both conditions in each comparison were affected alike.
 
+Update 2026-12-05 (E-050): adding `Bash(cd:*)` did not help. The coding
+brain's sessions still had 22 refusals in 12 answers, 23 of the 24 refused
+commands across all conditions being `cd`. The likely cause is Claude
+Code's rule against `cd` outside the session's working folder (a temporary
+folder here), which the allow list does not override. Next to try:
+`--add-dir <repo>/<brain>` so the brain's folder counts as a working folder,
+checked with one paid brief before a full run.
+
 **Blockers:** none
 
 **Artifacts:** —

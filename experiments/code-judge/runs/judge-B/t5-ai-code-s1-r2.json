@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three catch the double-charge risk, the unused ctx, the leaked response bodies, the poor backoff and the wrong status-code handling; Y does this most cleanly, with a correct sketch, a sensible idempotency-key pattern and the right tests, whereas X adds citation padding (including a doubtful OWASP quote) and its code retries the 501 it calls permanent, and Z buries the verdict under a long design section and proposes a test that mostly exercises the fake provider."
+ },
+ "cost": 0.06584999999999999,
+ "dry_run": false
+}

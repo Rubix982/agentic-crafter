@@ -1,0 +1,15 @@
+t1-functional C 0.2176276 6
+t2-review C 0.18345499999999998 6
+t3-split C 0.272438 6
+t4-test C 0.214889 6
+t5-ai-code C 0.23803839999999998 7
+t6-simplify C 0.14573540000000001 4
+total $7.67
+t1-functional C 0.2087484 5
+t2-review C 0.158153 4
+t3-split C 0.24489379999999997 6
+t4-test C 0.30064100000000005 6
+t5-ai-code C 0.2310876 6
+t6-simplify C 0.1482044 5
+total $8.97
+total $10.64

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 35771,
+ "stop_reason": "end_turn",
+ "session_id": "b7cf2801-f843-4492-b414-b775e9b942d7",
+ "total_cost_usd": 0.07930999999999999,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 779,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3755,
+  "output_tokens_details": {
+   "thinking_tokens": 2513
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 779
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3755,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 779,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 779,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3755,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 779,
+   "webSearchRequests": 0,
+   "costUSD": 0.07930999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2513,
+   "cacheCreationEphemeral5mInputTokens": 779,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Design decisions and trade-offs\n\n**1. Transport abstraction (`NotificationChannel` interface)**\n- *Interface:* you can swap transports and fake them in tests. The cost is an extra type and one more layer to read through.\n- *Concrete class:* simpler. Until a second transport exists, the interface does little.\n\n**2. A factory for each channel**\n- *Factory:* builds instances lazily from config. That helps when instances are created on the fly with different settings.\n- *Build once at startup:* simpler, and your config is static.\n- *Bug:* `registry.get()` calls `create()` on every `notify()`, so the code creates a **new `SesClient` for every email** and never reuses a connection.\n\n**3. String-keyed registry**\n- *Registry:* lets config or plugins choose a channel at runtime. The cost is that a typo only shows up as an error (`no channel \u2026`) when the code runs, and the call path is harder to follow.\n- *Direct wiring:* the compiler checks it, and the code reads plainly. A registry pays off with many channels or third-party plugins, not with one.\n\n**4. Channel chosen by `defaultChannel` in config**\n- *Config switch:* lets someone change the channel without a deploy.\n- *Problem:* the abstraction already has the wrong shape. `notify(userEmail, \u2026)` passes an email address to whichever channel is selected. If you set the config to SMS, the SMS channel would receive an email address. Real SMS support needs a different recipient model (user \u2192 contact preferences), so this scaffolding wouldn't survive SMS anyway.\n\n**5. Module-level singleton**\n- *Singleton:* convenient. *Full dependency injection:* more explicit. A singleton is fine here as long as the SES client is passed in through the constructor, which keeps it testable.\n\n## Answer\n\nYes, it's over-engineered. Replace it with one class that you build once:\n\n```ts\nexport class EmailNotifier {\n  constructor(private ses: SesClient, private from: string) {}\n\n  async notify(userEmail: string, msg: Message): Promise<void> {\n    await this.ses.sendEmail({\n      from: this.from,\n      to: userEmail,\n      subject: msg.title,\n      body: msg.body,\n    });\n  }\n}\n\nconst { region, from } = appConfig.channels.email;\nexport const notifications = new EmailNotifier(new SesClient(region), from);\n```\n\n**What changes:**\n- **Callers stay the same:** `notifications.notify(email, msg)` still works.\n- **One `SesClient` for the whole process** instead of one per send.\n- **Fails fast:** missing email config now causes an error at startup, not on the first notification.\n- **Less config:** the registry and `defaultChannel` go away. You can later simplify the config to `appConfig.email`.\n- **Testing:** `new EmailNotifier(stubSes, \"noreply@test\")`. If other code needs a fake notifier, have it depend on `Pick<EmailNotifier, \"notify\">` rather than `EmailNotifier`. Because the class has private fields, TypeScript won't accept a plain `{ notify }` object where the class type is expected.\n\n**When SMS actually ships**, design it then, around the real requirements. Each user will probably pick their own channel, so the signature becomes something like `notify(user: User, msg)`, because the recipient is no longer just an email address. At that point:\n- add a `Notifier` interface with `EmailNotifier` and `SmsNotifier` behind it;\n- pick between them with a small `switch` based on the user's preference;\n- add a registry or factory layer only if channels turn into plugins.\n\nGetting from this version to that one is a small refactor. Keeping the current abstraction for a year costs more, especially since it doesn't fit SMS anyway.",
+ "ttft_ms": 26063,
+ "type": "result",
+ "duration_ms": 36349,
+ "uuid": "35470453-f34e-48b9-a48e-3ec72490abd0",
+ "ttft_stream_ms": 932,
+ "time_to_request_ms": 391,
+ "first_content_frame_ms": 932,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

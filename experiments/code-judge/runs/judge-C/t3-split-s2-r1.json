@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "C",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three suggest the same sensible split, but Y fits this team best: one file per report so new reports don't cause merge conflicts, a thin ReportService wrapper so callers keep working while you move one report per PR, and a warning that the csv module's default line ending would change the output. X is close behind and is the only one to catch raw parameters ending up in cache file paths and to suggest atomic writes, but it skips the wrapper and ends with a padded list of sources; Z spends space on a long trade-off list, adds a transform hook before any report needs it, and its csv writer changes line endings to \\r\\n without saying so."
+ },
+ "cost": 0.06584000000000001,
+ "dry_run": false
+}

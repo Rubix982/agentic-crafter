@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X catches every money-losing bug, and its rewrite calculates the total before changing the status, so a pricing error can't leave the order stuck in 'paying'; it also gives practical caveats on idempotency keys, such as providers that save a declined charge under its key so a retry with a new card gets the old decline back. Y is nearly as strong but misses that idempotency caveat. Z's rewrite still sets 'paying' before the cost can throw, and its long design-decisions section is padding."
+ },
+ "cost": 0.04973999999999999,
+ "dry_run": false
+}

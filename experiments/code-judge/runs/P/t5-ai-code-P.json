@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 36738,
+ "stop_reason": "end_turn",
+ "session_id": "c8cba02b-2ac3-4f0d-9ef0-6ff87bbb86a5",
+ "total_cost_usd": 0.079595,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 484,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3843,
+  "output_tokens_details": {
+   "thinking_tokens": 2056
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 484
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3843,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 484,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 484,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3843,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 484,
+   "webSearchRequests": 0,
+   "costUSD": 0.079595,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2056,
+   "cacheCreationEphemeral5mInputTokens": 484,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Design decisions and trade-offs\n\n1. **Is it safe to retry a POST to `/v1/charges`?** You have three choices: retry blindly, never retry, or retry with an idempotency key. Retrying blindly brings back the most transient failures, but it can charge a customer twice. Say the provider processes the charge and then the connection drops or a 502 comes back. The retry creates a second charge. Never retrying is safe but fragile. An idempotency key gives you both safety and resilience, but only if the provider supports it. Without a key, this choice is what blocks the merge.\n2. **Which failures count as retryable?** Retrying \"all errors and all 5xx\" is simple but too broad. It retries 500 and 501, which are often permanent or ambiguous, and it retries canceled contexts. It's also too narrow: 429 is below 500, so it's treated as success and never retried. A tighter list (network errors, 429, 502, 503, 504) takes more code but is correct.\n3. **Backoff schedule.** The code sleeps i\u00b2\u00d7100ms: 0, 100, 400, 900, 1600ms. The first retry happens immediately, there's no jitter (so many clients retry in sync and pile onto the provider), and it sleeps 1.6s *after* the last attempt for no reason. Exponential backoff with jitter is standard and costs a few lines. Honoring `Retry-After` is better still but adds more code.\n4. **Cancellation.** The helper takes `ctx` but never uses it. `time.Sleep` ignores cancellation, and `client.Post` has no context. Honoring ctx means the closure has to accept it and you need a `select`. Ignoring it leaves requests hanging after the caller has given up.\n5. **Resource handling.** Each 5xx response that gets thrown away keeps its body open, which leaks connections. Draining and closing the body is cheap and required.\n6. **Abstraction.** A closure that rebuilds the request on each attempt is a good choice: the body reader is fresh every time. The alternative is not writing this at all: use the provider's official SDK (Stripe's, for example, has built-in retries with idempotency keys) or a library like `go-retryablehttp`. For a ten-person team, less custom payment code is usually better.\n\n## Answer\n\n**Don't merge it as is.** The tests pass because they almost certainly don't check for duplicate charges, connection leaks, or cancellation. The double-charge risk alone is a production incident waiting to happen. A corrected version:\n\n```go\nfunc WithRetry(ctx context.Context, do func(context.Context) (*http.Response, error)) (*http.Response, error) {\n\tconst maxAttempts = 4\n\tbackoff := 200 * time.Millisecond\n\tfor attempt := 1; ; attempt++ {\n\t\tresp, err := do(ctx)\n\t\tif attempt == maxAttempts || !retryable(resp, err) {\n\t\t\treturn resp, err\n\t\t}\n\t\tif resp != nil {\n\t\t\tio.Copy(io.Discard, resp.Body)\n\t\t\tresp.Body.Close()\n\t\t}\n\t\twait := backoff/2 + rand.N(backoff) // math/rand/v2, adds jitter\n\t\tbackoff *= 2\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn nil, ctx.Err()\n\t\tcase <-time.After(wait):\n\t\t}\n\t}\n}\n\nfunc retryable(resp *http.Response, err error) bool {\n\tif err != nil {\n\t\treturn !errors.Is(err, context.Canceled) &&\n\t\t\t!errors.Is(err, context.DeadlineExceeded)\n\t}\n\tswitch resp.StatusCode {\n\tcase http.StatusTooManyRequests, http.StatusBadGateway,\n\t\thttp.StatusServiceUnavailable, http.StatusGatewayTimeout:\n\t\treturn true\n\t}\n\treturn false\n}\n\n// Caller: one key per logical charge, reused on every attempt.\nresp, err := WithRetry(ctx, func(ctx context.Context) (*http.Response, error) {\n\treq, err := http.NewRequestWithContext(ctx, http.MethodPost,\n\t\tproviderURL+\"/v1/charges\", bytes.NewReader(body))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treq.Header.Set(\"Content-Type\", \"application/json\")\n\treq.Header.Set(\"Idempotency-Key\", order.ID+\":charge\")\n\treturn client.Do(req)\n})\n```\n\nBefore merging, also:\n\n- **Check the provider's docs for idempotency keys.** If they don't support them, don't retry charge POSTs after ambiguous failures at all. Only retry when you know the request never reached them, such as a failed dial. Treat everything else as \"status unknown\" and reconcile it against the provider later.\n- **Build the key from your own order ID**, not a random UUID. That way a retry at a higher level, like a job rerun or a restarted pod, reuses the same key.\n- **Add the tests that matter:** an `httptest` server that processes the charge and then returns a 502 or drops the connection, with an assertion that only one charge exists. Also test that a canceled ctx stops the retries promptly, and that response bodies get closed. Make the sleep injectable so the suite runs fast.\n- **Put a per-attempt timeout on `client`.** The default `http.Client` has none.\n\nHand-rolled retry loops like this are usually fine for reads. For anything that moves money, use the provider's SDK or get a careful review.",
+ "ttft_ms": 21880,
+ "type": "result",
+ "duration_ms": 37700,
+ "uuid": "bca48c6a-559c-4fb9-a6c6-b2b7230bf5a6",
+ "ttft_stream_ms": 2904,
+ "time_to_request_ms": 843,
+ "first_content_frame_ms": 2910,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

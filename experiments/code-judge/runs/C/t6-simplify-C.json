@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 38902,
+ "stop_reason": "end_turn",
+ "session_id": "e268f544-1a8c-4d97-9a59-e716e4216ba8",
+ "total_cost_usd": 0.14573540000000001,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13173,
+  "cache_read_input_tokens": 22552,
+  "output_tokens": 3766,
+  "output_tokens_details": {
+   "thinking_tokens": 2057
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13173
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2795,
+    "cache_read_input_tokens": 8209,
+    "cache_creation_input_tokens": 6468,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6468,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 3766,
+   "cacheReadInputTokens": 22552,
+   "cacheCreationInputTokens": 13173,
+   "webSearchRequests": 0,
+   "costUSD": 0.14573540000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2057,
+   "cacheCreationEphemeral5mInputTokens": 13173,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01XrWU4CQBzzVC7AZcoyiuaF",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.build-for-now style.layers style.dependencies-in style.third-party-boundaries style.fail-fast",
+    "description": "Show cards relevant to over-engineering"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I agree, it's over-engineered. There's one implementation behind an interface, a factory and a registry, all chosen by a config string. The string lookup also hides two problems:\n\n1. **It creates a new `SesClient` on every `notify` call.** `registry.get` calls `factory.create` each time, so every message builds a fresh SDK client. You'd normally build one and reuse it.\n2. **The abstraction wouldn't work for SMS anyway.** `notify` takes `userEmail` and passes it on as `to`. Set `defaultChannel` to `\"sms\"` and you'd be texting an email address. When SMS arrives, the input will probably be a user with contact preferences, not a string. Since nobody knows that shape yet, guessing it now is the wrong call.\n\nHere's the simplified version:\n\n```ts\nexport class EmailNotifier {\n  // Pick<> lets a test pass a plain object with sendEmail; no interface or mock library needed.\n  constructor(\n    private ses: Pick<SesClient, \"sendEmail\">,\n    private from: string,\n  ) {}\n\n  async notify(to: string, msg: Message): Promise<void> {\n    await this.ses.sendEmail({ from: this.from, to, subject: msg.title, body: msg.body });\n  }\n}\n\n// Wiring: the one place that reads config and builds the SES client.\nconst { region, from } = appConfig.email;\nif (!region || !from) {\n  throw new Error(\"appConfig.email.region and appConfig.email.from are required\");\n}\n\nexport const notifications = new EmailNotifier(new SesClient(region), from);\n```\n\nCallers still call `notifications.notify(userEmail, msg)`, so nothing else changes. In config, `defaultChannel` and the `channels` map go away. If you'd rather not touch the config file yet, read `appConfig.channels.email` instead.\n\n**What I kept and why**\n\n- **SES stays inside one class.** Callers never see `SesClient` or its request shape. A future SDK upgrade or provider change touches one file. That's the useful part of the old design, without the factory and registry around it.\n- **The client is passed in, not created inside the class.** That costs nothing and makes tests easy:\n  ```ts\n  const sent: any[] = [];\n  const n = new EmailNotifier({ sendEmail: async (m) => { sent.push(m); } }, \"noreply@x.com\");\n  await n.notify(\"a@b.com\", { title: \"Hi\", body: \"\u2026\" });\n  expect(sent[0]).toMatchObject({ to: \"a@b.com\", subject: \"Hi\" });\n  ```\n- **Config errors now show up at startup.** Before, a missing entry or a typo in `defaultChannel` only failed on the first notification, possibly in production. Now the app refuses to start.\n\n**When SMS actually ships**\n\nAdd `interface Notifier { notify(...): Promise<void> }` and an `SmsNotifier`, and choose between them at the wiring line. TypeScript checks shapes, not declared interfaces, so `EmailNotifier` will satisfy the new interface without edits, and callers typed against `notifications` won't change. It's maybe an hour of work, and you'll do it knowing what SMS really needs (phone numbers, opt-in, per-user channel choice) instead of guessing a year early. What makes waiting safe is having a test like the one above.\n\n**One judgement call:** some teams would keep a `Notifier` interface now so callers depend on an abstraction from day one. With one implementation and TypeScript's shape-based types, I don't think it's worth it. It's cheap either way, though, so if your team likes that convention, keep it.\n\nSources: Fowler, \"Yagni\"; Refactoring (1st ed.), pp. 52\u201353, on indirection that doesn't pay for itself; Clean Code ch. 8, on keeping third-party code behind one boundary; The Pragmatic Programmer, \"Crash Early\".",
+ "ttft_ms": 7121,
+ "type": "result",
+ "duration_ms": 41349,
+ "uuid": "4f029453-3873-4615-8172-e2a915922555",
+ "ttft_stream_ms": 2039,
+ "time_to_request_ms": 761,
+ "first_content_frame_ms": 2039,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

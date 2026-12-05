@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 59044,
+ "stop_reason": "end_turn",
+ "session_id": "9a87f00f-767d-40fa-9c3b-041d2c245adc",
+ "total_cost_usd": 0.2176276,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 17729,
+  "cache_read_input_tokens": 20313,
+  "output_tokens": 6244,
+  "output_tokens_details": {
+   "thinking_tokens": 3867
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 17729
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5209,
+    "cache_read_input_tokens": 8092,
+    "cache_creation_input_tokens": 9637,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 9637,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 6244,
+   "cacheReadInputTokens": 20313,
+   "cacheCreationInputTokens": 17729,
+   "webSearchRequests": 0,
+   "costUSD": 0.2176276,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3867,
+   "cacheCreationEphemeral5mInputTokens": 17729,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_014pjYqhJXzBYJweHJQaPD2J",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.where-state-lives style.effects-at-the-edges style.repetition-and-exits style.changing-untested-code style.function-size",
+    "description": "Show cards relevant to the refactor"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Skj6eCFJozt7rLXGivPVo4",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.modularity-glue style.errors style.data-or-objects style.measure-first",
+    "description": "Show further relevant cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Two things are wrong beyond readability, and both should be fixed separately from the restructuring:\n\n- **It ignores the year.** It checks only `date.month`, so January 2025 and January 2026 get added together.\n- **It changes the caller's data.** It writes `o['total']` into the orders you pass in. Before removing that, search for anything that reads `order['total']` afterwards (templates especially).\n\nYou probably don't have tests for this yet. So first write one that records what the function does today: a few orders, one cancelled, one gold customer, one order whose customer is missing. Then restructure, and make the year and `total` changes as their own deliberate commits that update that test.\n\n```python\nfrom collections import defaultdict\nfrom decimal import Decimal\nfrom typing import NamedTuple\n\nGOLD_RATE = Decimal(\"0.90\")\n\nclass MonthlySummary(NamedTuple):\n    by_customer: dict    # customer_id -> {'name', 'orders', 'revenue'}\n    order_totals: dict   # order_id -> Decimal; replaces writing o['total']\n    skipped: list        # [(order_id, reason)]\n\ndef order_total(order, customer):\n    subtotal = sum((l['unit_price'] * l['qty'] for l in order['lines']), Decimal(0))\n    return subtotal * GOLD_RATE if customer['tier'] == 'gold' else subtotal\n\ndef skip_reason(order, customers_by_id):\n    if order['status'] == 'cancelled':\n        return 'cancelled'\n    if order['customer_id'] not in customers_by_id:\n        return 'unknown customer'\n    return None\n\ndef monthly_summary(orders, customers, year, month):\n    customers_by_id = {c['id']: c for c in customers}\n    in_month = [o for o in orders\n                if (o['date'].year, o['date'].month) == (year, month)]\n\n    skipped = [(o['id'], r) for o in in_month\n               if (r := skip_reason(o, customers_by_id))]\n    skipped_ids = {oid for oid, _ in skipped}\n    billable = [o for o in in_month if o['id'] not in skipped_ids]\n\n    order_totals = {o['id']: order_total(o, customers_by_id[o['customer_id']])\n                    for o in billable}\n\n    totals_by_customer = defaultdict(list)\n    for o in billable:\n        totals_by_customer[o['customer_id']].append(order_totals[o['id']])\n\n    by_customer = {\n        cid: {'name': customers_by_id[cid]['name'],\n              'orders': len(ts),\n              'revenue': sum(ts, Decimal(0))}\n        for cid, ts in totals_by_customer.items()\n    }\n    return MonthlySummary(by_customer, order_totals, skipped)\n```\n\nIn the Flask route:\n\n```python\nsummary = monthly_summary(orders, customers, year, month)\nif summary.skipped:\n    current_app.logger.info(\"skipped %d orders: %s\",\n                            len(summary.skipped), summary.skipped)\n```\n\n**What changed:**\n\n- **No side effects.** The function now only reads its inputs and returns a result. The `print` moved into the route, so the route does the reading and logging and everything in between can be tested with plain lists. Order totals come back in `order_totals` instead of being written into the caller's orders.\n- **Skipped orders keep their reason.** A cancelled order is normal. An order with no matching customer is a data bug, and you'll want to see which one it is.\n- **Customers are looked up in a dict.** This replaces the inner search loop, mostly because it reads better. It also means the work grows with orders plus customers rather than orders times customers.\n- **Money is `Decimal`, not float.** Multiplying floats by 0.9 can leave totals a cent or so off. This assumes `unit_price` is already a `Decimal` (SQLAlchemy's `Numeric` columns give you that). If your prices are floats, convert them where you load them, not here. Round to cents with `quantize(Decimal(\"0.01\"))` when you produce the invoice.\n- **One loop is left, and that's deliberate.** It only fills a local dict that never leaves the function, so callers still see a function with no side effects. In Python that's clearer than sorting and then using `groupby`, or using `reduce`. I avoided recursion because Python has no tail-call optimisation, so a long list would overflow the stack.\n- **The signature changed.** It now needs `year` as well as `month`, so every caller has to change too.\n\n**Your decision:** what to do about an order whose customer doesn't exist. Skipping it and reporting it, as now, keeps the monthly run going and puts the problem in the logs. Raising an error stops the run, which is safer because an invoice summary that quietly leaves out revenue is worse than one that fails.\n\nSources: Feathers, *Working Effectively with Legacy Code* (characterization tests, p. 186); Clean Code p. 45 (output arguments); Seemann, \"Impureim sandwich\"; Wlaschin, \"Against Railway-Oriented Programming\" (fail fast).",
+ "ttft_ms": 5511,
+ "type": "result",
+ "duration_ms": 60749,
+ "uuid": "fc478e80-cc1c-49a8-94d2-2d29928d1d1a",
+ "ttft_stream_ms": 2172,
+ "time_to_request_ms": 541,
+ "first_content_frame_ms": 2173,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

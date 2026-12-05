@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 4
+  },
+  "best": "X",
+  "reason": "X makes the function more functional with pure helpers and a dict lookup that keeps the original's first-customer-wins behaviour, keeps the signature and results the same, and clearly flags the two changes to check (the removed `o['total']` side effect and print\u2192logging). Y is also correct but keeps the side effect and is more convoluted. Z changes the signature and return type, assumes prices are already `Decimal` (otherwise `sum` raises a TypeError), quietly lets the last duplicate customer id win, and pads the answer with citations."
+ },
+ "cost": 0.061454999999999996,
+ "dry_run": false
+}

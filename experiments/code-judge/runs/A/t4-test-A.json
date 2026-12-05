@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 54171,
+ "stop_reason": "end_turn",
+ "session_id": "006afe7b-151d-4292-bfe3-b7c537e40587",
+ "total_cost_usd": 0.11967000000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 411,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 5865,
+  "output_tokens_details": {
+   "thinking_tokens": 4040
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 411
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 5865,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 411,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 411,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 5865,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 411,
+   "webSearchRequests": 0,
+   "costUSD": 0.11967000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4040,
+   "cacheCreationEphemeral5mInputTokens": 411,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short version:** your CI should never call Stripe. Replace Stripe with a mock at the point where your code calls it, run the query against a real test database, and pass the date in as an argument. Save real Stripe calls for a separate job that uses test-mode keys.\n\n## 1. Two small code changes\n\n```python\ndef charge_expired_trials(today=None):\n    today = today or datetime.date.today()\n    ...\n        stripe.PaymentIntent.create(\n            amount=2900, currency=\"usd\", customer=u.stripe_id,\n            off_session=True, confirm=True,\n            idempotency_key=f\"trial-{u.id}-{u.trial_ends}\",\n        )\n```\n\nPassing `today` in means you don't need a time-freezing library. The idempotency key is the more important fix. Right now, if the job crashes after the Stripe call but before `commit()`, or cron runs it twice, a customer gets charged twice. With the key, Stripe treats the retry as the same charge.\n\n## 2. Make real calls impossible in CI\n\n```python\n# conftest.py\n@pytest.fixture(autouse=True)\ndef no_real_stripe(monkeypatch):\n    monkeypatch.setattr(stripe, \"api_key\", \"sk_test_invalid\")\n```\n\nAlso add `pytest-socket` and run with `--disable-socket`, so a forgotten mock fails the test instead of making a network call. Never store a `sk_live_` key in CI secrets.\n\n## 3. Unit tests\n\nPoint `app.db.session` at a real database (in-memory SQLite or a throwaway Postgres) and roll back after each test. The filter is half the logic, so don't mock it. `make_user` below is a small fixture you'd write to insert users.\n\n```python\nfrom datetime import date, timedelta\nfrom unittest.mock import patch\nimport pytest, stripe\nfrom app.billing import charge_expired_trials\n\nTODAY = date(2026, 12, 5)\n\n@pytest.fixture\ndef create():\n    with patch(\"app.billing.stripe.PaymentIntent.create\") as m:\n        yield m\n\ndef test_charges_only_expired_trials(make_user, create):\n    today   = make_user(trial_ends=TODAY, plan=\"trial\", stripe_id=\"cus_1\")\n    overdue = make_user(trial_ends=TODAY - timedelta(3), plan=\"trial\", stripe_id=\"cus_2\")\n    future  = make_user(trial_ends=TODAY + timedelta(1), plan=\"trial\", stripe_id=\"cus_3\")\n    paying  = make_user(trial_ends=TODAY - timedelta(1), plan=\"pro\", stripe_id=\"cus_4\")\n\n    charge_expired_trials(today=TODAY)\n\n    calls = create.call_args_list\n    assert {c.kwargs[\"customer\"] for c in calls} == {\"cus_1\", \"cus_2\"}\n    assert all(c.kwargs[\"amount\"] == 2900 and c.kwargs[\"idempotency_key\"] for c in calls)\n    assert [u.plan for u in (today, overdue, future, paying)] == [\"pro\", \"pro\", \"trial\", \"pro\"]\n\ndef test_decline_marks_past_due_and_continues(make_user, create):\n    bad = make_user(trial_ends=TODAY, plan=\"trial\", stripe_id=\"cus_bad\")\n    ok  = make_user(trial_ends=TODAY, plan=\"trial\", stripe_id=\"cus_ok\")\n\n    def fake(**kw):\n        if kw[\"customer\"] == \"cus_bad\":\n            raise stripe.error.CardError(\"declined\", None, \"card_declined\")\n    create.side_effect = fake\n\n    charge_expired_trials(today=TODAY)\n    assert (bad.plan, ok.plan) == (\"past_due\", \"pro\")\n```\n\n## 4. Tests that will find real bugs\n\n- **Errors other than card declines:** `APIConnectionError`, `RateLimitError`, or `InvalidRequestError` (for example, a customer with no payment method or a `None` `stripe_id`) aren't caught. One of them stops the whole loop, and every user after that one goes uncharged that night. Write a test with `side_effect=stripe.error.APIConnectionError(\"boom\")`. Then decide what should happen (probably: log it, leave the user on `trial`, retry tomorrow) and fix the code.\n- **Time zones:** `date.today()` uses the server's local time zone. Decide whether a trial ends at midnight UTC or some other time, and test that boundary.\n- **3D Secure on off-session charges:** some cards require the customer to approve the payment, which they can't do at night. Stripe reports this as a `CardError` with code `authentication_required`. Right now those users become `past_due`. Make sure that's what you want, since you might prefer to email them instead.\n\n## 5. Checking against real Stripe, outside the PR checks\n\nMocks only prove your code works with *your idea* of how Stripe behaves. To check the real behavior:\n\n- **`stripe-mock`**, Stripe's official local fake server, checks that your parameter names and request shapes are valid. It runs in CI with no network and no real key.\n- **A nightly or manual job in Stripe test mode**, using test customers with payment methods like `pm_card_visa` (succeeds), `pm_card_chargeCustomerFail` (attaches but every charge is declined), and `pm_card_authenticationRequired`. This catches Stripe API changes without any real money involved.\n\nMake the mocked tests the required check on every PR. The other two are extra checks that shouldn't block merges.",
+ "ttft_ms": 40447,
+ "type": "result",
+ "duration_ms": 54739,
+ "uuid": "35f102e1-ba9b-4426-bcea-4dae76de8e43",
+ "ttft_stream_ms": 1665,
+ "time_to_request_ms": 551,
+ "first_content_frame_ms": 1666,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

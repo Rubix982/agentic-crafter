@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 24378,
+ "stop_reason": "end_turn",
+ "session_id": "9fd1e62a-4475-47fd-8412-aa4b2e9efd31",
+ "total_cost_usd": 0.04918,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 745,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2257,
+  "output_tokens_details": {
+   "thinking_tokens": 1107
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 745
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2257,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 745,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 745,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2257,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 745,
+   "webSearchRequests": 0,
+   "costUSD": 0.04918,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1107,
+   "cacheCreationEphemeral5mInputTokens": 745,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Yes, it's over-engineered. You have one channel behind four abstractions: an interface, a factory interface, a factory, and a registry. Plus a config lookup that can only ever pick `\"email\"`. That collapses to one class:\n\n```ts\nexport class NotificationService {\n  constructor(private client: SesClient, private from: string) {}\n\n  async notify(userEmail: string, msg: Message): Promise<void> {\n    await this.client.sendEmail({\n      from: this.from,\n      to: userEmail,\n      subject: msg.title,\n      body: msg.body,\n    });\n  }\n}\n\nconst { region, from } = appConfig.channels.email;\nexport const notifications = new NotificationService(new SesClient(region), from);\n```\n\nThe exported `notifications` and `notify(userEmail, msg)` are unchanged, so call sites don't need to change. I haven't seen the rest of your codebase, so check for anything that builds `NotificationService` directly, like tests. Its constructor signature is different now.\n\n**What you can delete** (if nothing else uses them): `NotificationChannel`, `ChannelFactory`, `EmailChannelFactory`, `ChannelRegistry`, `ChannelConfig`, and `AppConfig.defaultChannel`. You could also flatten `appConfig.channels.email` to `appConfig.email`, but that's optional churn.\n\n**Behavior changes to know about:**\n\n1. **The SES client is now created once, not on every send.** The old code ran `registry.get()` \u2192 `factory.create()` \u2192 `new SesClient(...)` on every `notify` call. You were probably paying for a new client and losing connection reuse on each email, so this is likely a small bonus fix.\n2. **Config errors show up at startup.** Missing email config used to blow up on the first `notify` call. Now it fails when the module loads. That's usually what you want.\n3. **`defaultChannel` is ignored.** Before, setting it to anything other than `\"email\"` threw `no channel X` at runtime. That failure mode is gone.\n\n**Why not keep the interface \"for when SMS comes\"?** Because it's very likely the wrong interface. Notice that `NotificationService.notify` already takes a `userEmail`. The \"generic\" layer was email-shaped all along. SMS will need:\n\n- a phone number, not an email, so the caller has to resolve recipients differently\n- no subject line, so `msg.title` means nothing\n- length limits, maybe a different message template entirely\n- probably per-user channel preference, not a global `defaultChannel`\n\nSo `send(to: string, msg: Message)` would need a redesign anyway. An abstraction built before you have a second case usually encodes guesses about it, and those guesses tend to be wrong.\n\n**If SMS does arrive**, the refactor is small and you'll be doing it with real requirements:\n\n```ts\ninterface Notifier { notify(user: User, msg: Message): Promise<void>; }\nclass EmailNotifier implements Notifier { /* the class above */ }\nclass SmsNotifier implements Notifier { /* ... */ }\n\nfunction notifierFor(user: User): Notifier {\n  return user.prefersSms ? sms : email;\n}\n```\n\nThat's maybe an hour of work. A plain `switch` or ternary covers two or three channels fine. You'd only need a registry if channels were plugins loaded at runtime, and nothing here suggests that.\n\n**On testability:** you don't lose anything. You can still inject a fake `SesClient` through the constructor, which was the only useful seam the old design had.",
+ "ttft_ms": 13281,
+ "type": "result",
+ "duration_ms": 24796,
+ "uuid": "024762b6-73b6-4ba3-a0a8-5f4a2205ae6c",
+ "ttft_stream_ms": 1850,
+ "time_to_request_ms": 407,
+ "first_content_frame_ms": 1851,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

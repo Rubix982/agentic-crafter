@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 36082,
+ "stop_reason": "end_turn",
+ "session_id": "6ada6715-f6cf-4a46-b280-c1b56b34d269",
+ "total_cost_usd": 0.076585,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 574,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3670,
+  "output_tokens_details": {
+   "thinking_tokens": 2162
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 574
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3670,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 574,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 574,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3670,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 574,
+   "webSearchRequests": 0,
+   "costUSD": 0.076585,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2162,
+   "cacheCreationEphemeral5mInputTokens": 574,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Main design decisions and their trade-offs\n\n1. **Order is a class with public, changeable fields.** It's simple and easy to serialize. The downside is that any code can set `status` or add items in the middle of checkout. Private state with transition methods is safer but adds boilerplate.\n\n2. **Shipping is priced with a `switch` on `item.type`.** It's easy to read, and editing one function per new type is fine at your size. Giving each item its own `shippingCost()` method spreads pricing rules across your domain classes. A rate table keyed by a union type sits in between: it's data-driven, and the compiler checks that every type is covered.\n\n3. **Prime is found by chaining through `customer.getAccount().getMembership()`.** It needs no new API. But it ties shipping to three object shapes and crashes if any link is null. `customer.isPrime()` hides that chain.\n\n4. **Money is stored as `number`.** It's convenient, but floating-point maths drifts (0.1 + 0.2 \u2260 0.3). Integer cents costs very little. A decimal library is safer still but heavier.\n\n5. **Status is a plain `string`.** It's flexible, but typos still compile. A union type costs nothing.\n\n6. **The payment client is passed in and `charge` is awaited directly.** Passing the client in is good because it makes testing easy. But there's no failure handling or idempotency (making a retry safe so it can't charge twice). A full saga or outbox pattern would be overkill here. An idempotency key plus a failure status is enough.\n\n## Review: request changes\n\n**Blockers**\n- **Orders get stuck or charged twice.** If `charge` throws, the order stays `\"paying\"` forever. If it times out *after* the charge went through and someone retries, the customer pays twice. Pass the order ID as an idempotency key. Note that `Order` has no `id` yet, so you'll need to add one.\n- **Nothing stops a second checkout.** A double-click runs `checkout` twice. Check that status is `\"new\"` first. Across several processes you also need a conditional database update, because this in-memory check won't protect you.\n- **Unknown item types ship free.** There's no `default`, so adding `\"appliance\"` quietly costs 0.\n- **Prices are floats.** Totals will drift by fractions of a cent.\n\n**Should fix**\n- Replace the getter chain with `customer.isPrime()`.\n- Make status a union type, and move the magic numbers into a named table.\n- Ask product: should Prime really make furniture shipping free (40 per item)?\n- There are no tests. Cover each item type, Prime, and the failure path.\n\n```ts\ntype OrderStatus = \"new\" | \"paying\" | \"paid\" | \"payment_failed\";\ntype ItemType = \"book\" | \"electronics\" | \"furniture\";\n\nconst SHIPPING_CENTS: Record<ItemType, (i: Item) => number> = {\n  book: () => 200,\n  electronics: (i) => (i.weightKg > 2 ? 1500 : 800),\n  furniture: () => 4000,\n};\n\nexport function shippingCostCents(items: Item[], isPrime: boolean): number {\n  if (isPrime) return 0;\n  return items.reduce((sum, i) => sum + SHIPPING_CENTS[i.type](i), 0);\n}\n\nexport async function checkout(order: Order, payments: PaymentClient) {\n  if (order.status !== \"new\") {\n    throw new Error(`Cannot check out order in status ${order.status}`);\n  }\n  order.status = \"paying\";\n  const subtotal = order.items.reduce((s, i) => s + i.priceCents, 0);\n  const total = subtotal + shippingCostCents(order.items, order.customer.isPrime());\n  try {\n    await payments.charge(order.customer.id, total, { idempotencyKey: order.id });\n    order.status = \"paid\";\n  } catch (err) {\n    order.status = \"payment_failed\";\n    throw err;\n  }\n}\n```\n\n**Notes on the fix:**\n- Using `Record<ItemType, \u2026>` means a missing item type won't compile, as long as `Item.type` is typed as `ItemType`.\n- After a timeout, `payment_failed` really means \"unknown\". The idempotency key is what makes a retry safe. Better still, ask the payment provider for the real status before you mark the order failed.\n- Passing `isPrime` in as a boolean keeps `shippingCostCents` pure, so you can test it without building a customer.\n\nOverall the structure is reasonable for your team size. Fix the payment and money problems before merging, and leave bigger refactors for later.",
+ "ttft_ms": 24342,
+ "type": "result",
+ "duration_ms": 37238,
+ "uuid": "a4ac73eb-67c6-4870-ad3b-89430c7c754e",
+ "ttft_stream_ms": 1966,
+ "time_to_request_ms": 1109,
+ "first_content_frame_ms": 1967,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

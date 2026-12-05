@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X gives the cleanest correct simplification and keeps the class name and public API. It also warns that the constructor signature has changed for any tests that build NotificationService directly, and it lists the real behaviour changes. Z is nearly as good (its Pick<SesClient,'sendEmail'> typing is a nice touch) but front-loads a long trade-off section, while Y pads its advice with book citations and renames the class without flagging that this could break imports."
+ },
+ "cost": 0.046759999999999996,
+ "dry_run": false
+}

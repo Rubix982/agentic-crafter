@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "All three answers catch the double-charge risk, the unused ctx, the response-body leak, the bad backoff and the wrong status codes, but X's fix is correct and builds the idempotency key from the order ID. X also adds points the others miss: set a per-attempt timeout on the client, and without key support retry only failures where the request never reached the provider. Y loses points for citation padding, including a dubious OWASP quote, and for saying 501 shouldn't be retried while its own code still retries it."
+ },
+ "cost": 0.065015,
+ "dry_run": false
+}

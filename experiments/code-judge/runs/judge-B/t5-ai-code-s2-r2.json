@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X puts the double-charge blocker first and covers every real bug: ignored ctx, the body leak, backoff and status handling. It gives a correct fix with an idempotency key, reconciliation advice for providers without one, concrete tests and the bodyclose linter. Its only flaw is a small inconsistency: it criticises returning a final 5xx with a nil error, then does the same in its own version. Y's code is equally strong, but it adds book-and-guide name-dropping and an OWASP quote that looks invented. Z is accurate, but it buries the merge verdict under a long list of trade-offs and never addresses the final-5xx-as-success issue."
+ },
+ "cost": 0.09479,
+ "dry_run": false
+}

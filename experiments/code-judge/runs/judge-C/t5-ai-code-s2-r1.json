@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "C"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y answers the merge question up front, ranks the real bugs by severity (double charge, ignored ctx, unclosed response bodies, broken backoff, wrong status codes), and gives correct context-aware code that stores the idempotency key with the order, plus concrete httptest cases and the bodyclose linter. Z's points about putting retries inside the payment client and checking that the tests can fail are good, but it ends in source citations that add nothing, and X opens with a trade-off survey before giving the same fixes."
+ },
+ "cost": 0.063515,
+ "dry_run": false
+}

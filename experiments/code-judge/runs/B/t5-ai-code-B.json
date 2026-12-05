@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 58238,
+ "stop_reason": "end_turn",
+ "session_id": "a4d66bfc-2a22-4b88-9d49-f6e8c65ca648",
+ "total_cost_usd": 0.2350064,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 20898,
+  "cache_read_input_tokens": 38842,
+  "output_tokens": 6135,
+  "output_tokens_details": {
+   "thinking_tokens": 3624
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 20898
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1679,
+    "cache_read_input_tokens": 18502,
+    "cache_creation_input_tokens": 3900,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 3900,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 6135,
+   "cacheReadInputTokens": 38842,
+   "cacheCreationInputTokens": 20898,
+   "webSearchRequests": 0,
+   "costUSD": 0.2350064,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3624,
+   "cacheCreationEphemeral5mInputTokens": 20898,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01NzDpvXvdGVHZDKtsVwqUex",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.reviewing-generated-code style.know-why-it-works style.test-the-tests style.code-review",
+    "description": "Show cards on reviewing generated code and tests"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01S2ih2j6XjoDDUKE3dfVxRg",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.dependencies-in style.third-party-boundaries style.fail-fast style.errors",
+    "description": "Show cards on dependencies, boundaries, errors"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Not yet.** Passing tests prove less than they seem to here. If the same assistant wrote the tests, they check what the code does, not what a payment call needs. OWASP's guide on AI-written code says a suite written by the same agent \"provides no independent assurance.\"\n\n**Must fix before merging**\n\n1. **It can charge a customer twice.** It retries a POST to `/v1/charges` after network errors and 5xx responses. A timeout or a 502 often means the provider *did* create the charge and only the reply was lost, so each retry can be a new charge. The fix is an idempotency key: send the same key on every attempt, ideally built from your order ID so a re-run job is deduplicated too. Stripe calls the header `Idempotency-Key`; check your provider's docs for its name. If your provider has no such key, don't retry after a timeout or 5xx. Look up the charge's status instead.\n2. **`ctx` is never used.** `client.Post` takes no context and `time.Sleep` can't be cancelled, so a cancelled request keeps retrying for about 3 s. A parameter that looks right but does nothing is a typical sign that nobody traced through the generated code.\n3. **It leaks connections.** Each 5xx response is thrown away without closing its body. The net/http docs say the caller must close it.\n\n**Should fix**\n\n- The waits are 0, 100, 400, 900 and 1600 ms. The first retry is immediate, it sleeps 1.6 s *after* the last attempt, and there's no jitter.\n- A 429 counts as success because it's below 500, and `Retry-After` is ignored. A 501 gets retried, though it never will succeed.\n- `time.Sleep` is hard-coded, so tests are either slow or can't check timing. Pass the backoff in.\n\n**Design:** Whether a retry is safe depends on the request. A generic `WithRetry(fn)` invites people to wrap it around anything. Put the retries in the one client that talks to the provider, so only one place in the code depends on it. Also check whether the provider's Go SDK already handles this; stripe-go, for example, retries with idempotency keys.\n\n```go\n// The only code that calls the provider's charge endpoint.\nfunc (c *ProviderClient) CreateCharge(ctx context.Context, idemKey string, body []byte) (*http.Response, error) {\n\tvar lastErr error\n\tfor attempt := 0; attempt < 4; attempt++ {\n\t\tif attempt > 0 {\n\t\t\tselect {\n\t\t\tcase <-ctx.Done():\n\t\t\t\treturn nil, ctx.Err()\n\t\t\tcase <-time.After(c.backoff(attempt)): // exponential + jitter; injected\n\t\t\t}\n\t\t}\n\t\treq, err := http.NewRequestWithContext(ctx, http.MethodPost,\n\t\t\tc.baseURL+\"/v1/charges\", bytes.NewReader(body)) // fresh reader each attempt\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t\treq.Header.Set(\"Idempotency-Key\", idemKey) // same key every attempt\n\n\t\tresp, err := c.http.Do(req)\n\t\tif err != nil {\n\t\t\tif ctx.Err() != nil {\n\t\t\t\treturn nil, ctx.Err()\n\t\t\t}\n\t\t\tlastErr = err\n\t\t\tcontinue\n\t\t}\n\t\tif resp.StatusCode != http.StatusTooManyRequests && resp.StatusCode < 500 {\n\t\t\treturn resp, nil\n\t\t}\n\t\tio.Copy(io.Discard, resp.Body)\n\t\tresp.Body.Close()\n\t\tlastErr = fmt.Errorf(\"provider: %s\", resp.Status)\n\t}\n\treturn nil, fmt.Errorf(\"create charge: %w\", lastErr)\n}\n```\n\n(To keep this short, it doesn't read `Retry-After`. Add that if your provider sends it.)\n\nOne thing the original got right: it builds a new `bytes.NewReader` inside the closure. If someone moves that out of the loop, every retry sends an empty body. Add a test for that too.\n\n**Tests to add before merging.** Pick them by the cases that can go wrong, not by line coverage:\n- Use an `httptest.Server` that returns 502 once, then 200. Assert that it got two requests with the **same** key and the full body both times.\n- Cancel the context during a backoff wait. The call should return quickly with `context.Canceled`.\n- A 400 is not retried; a 429 is.\n- Break the code on purpose: delete the header line and make sure a test fails. If none does, the suite isn't protecting you.\n\n**Process:** Whoever prompted the assistant shouldn't be the only reviewer. A study (Perry et al., 2023) found that people using an AI assistant wrote less secure code and felt more confident that it was secure. That's worth a second reviewer on anything that moves money.\n\nGoogle's review guide approves a change once it clearly improves the code, even if it isn't perfect. This version adds a double-charge risk, so it doesn't meet that bar. With the key, context handling and body closing fixed, plus those tests, it would be a small change that's easy to approve.",
+ "ttft_ms": 1923,
+ "type": "result",
+ "duration_ms": 60739,
+ "uuid": "c6623a2e-0828-4312-86e4-17d34839f41d",
+ "ttft_stream_ms": 1587,
+ "time_to_request_ms": 817,
+ "first_content_frame_ms": 1588,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

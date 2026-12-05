@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X gives the most direct simplification: it keeps the export, the class name and the config shape, flags that every notify() builds a new SesClient, and lists the behaviour changes to check (credentials that rotate, config that reloads while running) without padding. Z is correct but opens with a long trade-off section that adds little. Y leans on book citations, its code reads `appConfig.email` even though it says to change the config separately, and it claims a plain `{ sendEmail }` object can stand in for `SesClient`, which may not type-check."
+ },
+ "cost": 0.049284999999999995,
+ "dry_run": false
+}

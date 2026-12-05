@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the same clean split into a side-effect-free core and a thin wrapper as X, without X's citation padding, and adds the most practical advice (deepcopy-based equivalence test, grep for `['total']` readers, logging, separate PRs for the year and float bugs), though like X and Z it wrongly promises identical float totals because `sum()` adds floats differently from the old loop on Python 3.12+, whereas Z is less functional, quietly drops the `print` output under default logging, and keys totals by order ID, which is fragile."
+ },
+ "cost": 0.09019,
+ "dry_run": false
+}

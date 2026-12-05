@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 30234,
+ "stop_reason": "end_turn",
+ "session_id": "ddebb08e-5530-4313-aa34-059deccf840a",
+ "total_cost_usd": 0.070925,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 450,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3418,
+  "output_tokens_details": {
+   "thinking_tokens": 1582
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 450
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3418,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 450,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 450,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3418,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 450,
+   "webSearchRequests": 0,
+   "costUSD": 0.070925,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1582,
+   "cacheCreationEphemeral5mInputTokens": 450,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Don't merge it yet.** The tests passing doesn't prove much here, because the bugs are in cases tests rarely cover. The most serious one is that this code can charge a customer twice.\n\n## Problems, worst first\n\n**1. It can double-charge (blocker).** It retries a `POST /v1/charges` after any network error or 5xx. A timeout or a 502 doesn't tell you the charge failed. The provider may have processed it and then lost the response. Retrying creates a second charge. Most payment providers support an `Idempotency-Key` header for exactly this reason. Generate the key **once per logical charge**, outside the retry loop, and send the same key on every attempt. If your provider doesn't support idempotency keys, don't automatically retry ambiguous failures at all. Only retry errors where the request clearly never got sent (e.g., the connection was refused), and handle everything else by checking the charge's status with the provider.\n\n**2. It ignores `ctx`.** `fn` never gets the context, `client.Post` doesn't use one, and `time.Sleep` can't be cancelled. If a request is cancelled or hits its deadline, this keeps going for up to about 3 seconds of sleeps plus 5 HTTP timeouts.\n\n**3. It leaks connections.** When it retries after a 5xx, it never closes or drains `resp.Body`. Under load, that uses up your connection pool.\n\n**4. The backoff is wrong.** `i*i*100ms` gives sleeps of 0, 100, 400, 900 and 1600ms:\n- The first retry happens immediately.\n- It sleeps 1.6s after the last attempt for no reason.\n- There's no jitter, so when the provider goes down, all your instances retry at the same moments.\n\n**5. It picks the wrong statuses.** It doesn't retry 429 (rate limited), which is one of the most common errors worth retrying. It does retry 501, which will never succeed. Also, if the final attempt returns a 5xx, it returns that response with a nil error, so callers have to check for that case themselves.\n\nOne thing it gets right: `bytes.NewReader(body)` is created inside the closure, so each attempt gets a fresh request body.\n\n## A safer version\n\n```go\nfunc WithRetry(ctx context.Context, do func(context.Context) (*http.Response, error)) (*http.Response, error) {\n\tconst maxAttempts = 4\n\tvar lastErr error\n\tfor attempt := 0; attempt < maxAttempts; attempt++ {\n\t\tif attempt > 0 {\n\t\t\tbackoff := (100 * time.Millisecond) << attempt         // 200ms, 400ms, 800ms\n\t\t\tbackoff += time.Duration(rand.Int63n(int64(backoff))) // jitter\n\t\t\tt := time.NewTimer(backoff)\n\t\t\tselect {\n\t\t\tcase <-ctx.Done():\n\t\t\t\tt.Stop()\n\t\t\t\treturn nil, ctx.Err()\n\t\t\tcase <-t.C:\n\t\t\t}\n\t\t}\n\t\tresp, err := do(ctx)\n\t\tif err != nil {\n\t\t\tlastErr = err\n\t\t\tcontinue\n\t\t}\n\t\tif !retryable(resp.StatusCode) || attempt == maxAttempts-1 {\n\t\t\treturn resp, nil // caller handles non-2xx\n\t\t}\n\t\tio.Copy(io.Discard, resp.Body)\n\t\tresp.Body.Close()\n\t\tlastErr = fmt.Errorf(\"provider returned %d\", resp.StatusCode)\n\t}\n\treturn nil, lastErr\n}\n\nfunc retryable(code int) bool {\n\treturn code == http.StatusTooManyRequests ||\n\t\tcode == http.StatusBadGateway ||\n\t\tcode == http.StatusServiceUnavailable ||\n\t\tcode == http.StatusGatewayTimeout ||\n\t\tcode == http.StatusInternalServerError // only safe with an idempotency key\n}\n```\n\nHow to call it:\n\n```go\nkey := order.IdempotencyKey // generated once and stored with the order\nresp, err := WithRetry(ctx, func(ctx context.Context) (*http.Response, error) {\n\treq, err := http.NewRequestWithContext(ctx, http.MethodPost,\n\t\tproviderURL+\"/v1/charges\", bytes.NewReader(body))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treq.Header.Set(\"Content-Type\", \"application/json\")\n\treq.Header.Set(\"Idempotency-Key\", key)\n\treturn client.Do(req)\n})\n```\n\nStore the key with the order rather than generating it in the request handler. That way, if your process crashes or a job gets re-queued, the next try reuses the same key and the provider recognizes it as the same charge. Also consider honoring the `Retry-After` header on 429s.\n\n## Before merging\n\n- **Check whether the provider has an official Go SDK.** Many (Stripe, Adyen, etc.) already handle retries with idempotency keys, and that's less code for ten engineers to maintain. For general-purpose retries elsewhere, `hashicorp/go-retryablehttp` is well tested.\n- **Add tests for the cases that matter**, using `httptest.Server`:\n  - It returns 503 then 200: assert that both requests carried the same `Idempotency-Key`.\n  - The context is cancelled during backoff: assert it returns quickly with `ctx.Err()`.\n  - It returns 400: assert there's no retry.\n  - It returns 429: assert it retries.\n- **Turn on the `bodyclose` linter** (it's in golangci-lint). It would have caught the leak.\n\nOnce the idempotency key is in place, this is a reasonable thing to merge. Without it, I'd block it.",
+ "ttft_ms": 15816,
+ "type": "result",
+ "duration_ms": 30833,
+ "uuid": "0978b4ff-2fbf-45a1-90e3-c9d59312262f",
+ "ttft_stream_ms": 1621,
+ "time_to_request_ms": 594,
+ "first_content_frame_ms": 1621,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

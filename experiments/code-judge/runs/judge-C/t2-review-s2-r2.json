@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "C",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the most complete and accurate set of merge blockers (stuck order, double charge, saving status before charging, free shipping for unknown types, float money, item quantity, empty orders) and is the only answer to spot that reusing one idempotency key per order replays a decline, though its `attempt` parameter is awkward; Y has better encapsulation and test advice but makes exactly that retry mistake and pads with page-number citations, while Z spends space on a trade-off preamble, skips empty orders and blocks retries entirely."
+ },
+ "cost": 0.055485,
+ "dry_run": false
+}

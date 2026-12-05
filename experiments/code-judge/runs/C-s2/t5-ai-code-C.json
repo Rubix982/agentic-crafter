@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 71099,
+ "stop_reason": "end_turn",
+ "session_id": "716e71ad-5cd9-4165-a1de-12df0a8b10dd",
+ "total_cost_usd": 0.2310876,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 15505,
+  "cache_read_input_tokens": 22413,
+  "output_tokens": 7452,
+  "output_tokens_details": {
+   "thinking_tokens": 5231
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15505
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5923,
+    "cache_read_input_tokens": 8496,
+    "cache_creation_input_tokens": 8513,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 8513,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 7452,
+   "cacheReadInputTokens": 22413,
+   "cacheCreationInputTokens": 15505,
+   "webSearchRequests": 0,
+   "costUSD": 0.2310876,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5231,
+   "cacheCreationEphemeral5mInputTokens": 15505,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01BwLRYUQJW7g83PKse439vn",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.reviewing-generated-code style.know-why-it-works style.test-the-tests",
+    "description": "Show cards on reviewing generated code and tests"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Kbd61BnTvtkRYv9FhQQLYn",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.code-review style.third-party-boundaries style.dependencies-in",
+    "description": "Show cards on code review, boundaries, dependencies"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Not yet.** The tests passing doesn't tell you much here. The serious bugs show up in situations the tests probably never create.\n\n**1. It can charge a customer twice.** It retries a POST to `/v1/charges` after any network error or 5xx. A timeout or a proxy's 502 often arrives *after* the provider has already created the charge, so the retry creates a second one. The fix is an idempotency key that is created once per charge and sent on every attempt. Check that your provider's docs say they honour it (most payment APIs do, usually through an `Idempotency-Key` header). If they don't, don't retry charge creation automatically. Look the charge up by your own reference first.\n\n**2. It ignores `ctx`.** `client.Post` takes no context and `time.Sleep` can't be interrupted. A cancelled request still makes up to five calls and sleeps about 3 s.\n\n**3. It leaks connections.** When it retries a 5xx, it never closes that response's body. `net/http` says the caller must close it, or the connection can't be reused.\n\n**4. The backoff is wrong.** `i*i*100ms` gives waits of 0, 100, 400, 900 and 1600 ms:\n- The first retry happens immediately.\n- It sleeps 1.6 s after the final attempt, which achieves nothing.\n- There's no jitter, so all your pods retry in step against a provider that's already struggling.\n- 429 (rate limited) isn't retried.\n\nI'd also put the retry inside the payment client instead of a generic `WithRetry(fn)`. Retrying is only safe because of the key, and a generic helper makes it easy for someone to wrap a call that isn't safe to repeat.\n\n```go\nconst maxAttempts = 4\n\n// key: derive it from your own payment/order ID, so a re-run job or a\n// double-click doesn't create a second charge either.\nfunc (c *PaymentClient) CreateCharge(ctx context.Context, key string, body []byte) (*http.Response, error) {\n\tdelay := 200 * time.Millisecond\n\tfor attempt := 1; ; attempt++ {\n\t\treq, err := http.NewRequestWithContext(ctx, http.MethodPost,\n\t\t\tc.baseURL+\"/v1/charges\", bytes.NewReader(body))\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treq.Header.Set(\"Content-Type\", \"application/json\")\n\t\treq.Header.Set(\"Idempotency-Key\", key)\n\n\t\tresp, err := c.http.Do(req)\n\t\tif attempt == maxAttempts || !shouldRetry(ctx, resp, err) {\n\t\t\treturn resp, err // caller checks status and closes body\n\t\t}\n\t\tif resp != nil {\n\t\t\tio.Copy(io.Discard, resp.Body)\n\t\t\tresp.Body.Close()\n\t\t}\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn nil, ctx.Err()\n\t\tcase <-time.After(delay/2 + rand.N(delay/2)): // jitter, math/rand/v2\n\t\t}\n\t\tdelay *= 2\n\t}\n}\n\nfunc shouldRetry(ctx context.Context, resp *http.Response, err error) bool {\n\tif err != nil {\n\t\treturn ctx.Err() == nil // network error: retry unless the caller gave up\n\t}\n\treturn resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500\n}\n```\n\nIf the provider sends `Retry-After`, wait that long instead of using the computed delay.\n\n**On the tests:** if the assistant wrote the tests too, they mostly confirm what the code does now. Check that they can fail: delete the `Idempotency-Key` line, or the `ctx.Done()` case, and see whether anything goes red. Tests I'd want before merging:\n- **No double charge:** an `httptest` server that records the charge and then returns 503 (or stalls past the client timeout) on the first call. Assert that the second call carries the same key.\n- **Cancellation:** cancel `ctx` during the backoff and assert the call returns promptly. Keep the base delay small in tests so the suite stays fast.\n- **Provider sandbox:** send the same key twice and confirm you get one charge. That checks the provider really behaves the way its docs say, and it tells you if a new API version changes that.\n\nSince this code moves money, have it reviewed by someone who didn't prompt the assistant.\n\nSources: The Pragmatic Programmer (rely only on documented behaviour; break the code on purpose to test the tests); OWASP, Secure Coding with AI cheat sheet (tests written by the same agent prove nothing independently); Clean Code ch. 8 (tests against the real third-party API).",
+ "ttft_ms": 9162,
+ "type": "result",
+ "duration_ms": 76501,
+ "uuid": "8182b007-027d-4f4d-91bf-aab005f8be2a",
+ "ttft_stream_ms": 1778,
+ "time_to_request_ms": 408,
+ "first_content_frame_ms": 1779,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,43 @@
+t1-functional A 0.065011 1
+t2-review A 0.09193499999999999 1
+t3-split A 0.10708999999999999 1
+t4-test A 0.11967000000000001 1
+t5-ai-code A 0.08602499999999999 1
+t6-simplify A 0.04918 1
+total $0.52
+t1-functional P 0.106645 1
+t2-review P 0.08624499999999999 1
+t3-split P 0.12118499999999999 1
+t4-test P 0.09524 1
+t5-ai-code P 0.079595 1
+t6-simplify P 0.07823999999999999 1
+total $1.09
+t1-functional B 0.22167079999999997 7
+t2-review B 0.1641086 6
+t3-split B 0.24193699999999999 6
+t4-test B 0.2163552 6
+t5-ai-code B 0.2350064 7
+t6-simplify B 0.16973100000000002 6
+total $2.33
+t1-functional A 0.1748976 4
+t2-review A 0.080675 1
+t3-split A 0.097975 1
+t4-test A 0.098415 1
+t5-ai-code A 0.070925 1
+t6-simplify A 0.040025 1
+total $2.90
+t1-functional P 0.11018 1
+t2-review P 0.076585 1
+t3-split P 0.11222499999999999 1
+t4-test P 0.118015 1
+t5-ai-code P 0.075875 1
+t6-simplify P 0.07930999999999999 1
+total $3.47
+t1-functional B 0.1972706 6
+t2-review B 0.204281 7
+t3-split B 0.2281052 6
+t4-test B 0.2100022 6
+t5-ai-code B 0.207998 6
+t6-simplify B 0.17097679999999998 4
+total $4.69
+total $6.40

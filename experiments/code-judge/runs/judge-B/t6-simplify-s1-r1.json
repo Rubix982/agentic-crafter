@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the cleanest collapse while keeping the existing names and config paths, warns that anything constructing `NotificationService` directly (such as tests) will break because the constructor changed, lists exactly what to delete, and spells out each behaviour change (one SES client instead of one per send, config errors at startup, `defaultChannel` gone); X is nearly as good, with a nice `Pick` seam for test stubs and a sensible caveat about switching email providers, but spends more words on analysis before the fix; Z renames the class, moves the config path, and pads its useful advice with dubious page-numbered book citations."
+ },
+ "cost": 0.046045,
+ "dry_run": false
+}
