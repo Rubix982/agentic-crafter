@@ -18,3 +18,5 @@
 **Cost.** About $5; the run stops if E-060's total passes $6.
 
 **Limits.** Two companies and 8 judgments; one sample per arm; Claude judges; the judge prompt states the stage, which both arms were also given.
+
+**Correction (before any call).** The second company was typed as co3 before the draw ran; `random.Random("E-060").choice` over the sorted list gives co10, which `rt_test.py` uses. The companies are co9 and co10.
