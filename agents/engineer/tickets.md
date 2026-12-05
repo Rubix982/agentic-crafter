@@ -1563,3 +1563,31 @@ without billing if fewer than five qualify; stop past $15 total.
 - Result: stop rule fired, at most 1 qualifying company; no billed calls ($0).
 
 **Closed:** 2026-12-05
+
+### E-054 · Infer funded companies' stacks from public pages, scored against their job postings (T-031)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 4h
+
+**Description:**
+Live card Card 206; the user chose job postings as ground truth after
+E-052 and E-053 stopped. Design in experiments/reverse-arch/design-e054.md
+(frozen before any fetch): companies from the yc-oss YC dataset (Winter
+2025 to Fall 2026, active, not developer-tools or infrastructure), seeded
+shuffle, first ten with engineering postings naming 8+ technologies on
+Ashby, Greenhouse, Lever or YC's jobs page and two more public pages. A
+Sonnet session extracts each stack checklist from the postings before any
+answer (two checked by hand). Conditions N, A, C (Opus 5.5) and the
+template T2; blind Opus scoring of recall and confirmed share. Stop
+without billing if fewer than six qualify in the first 60 drawn; stop past
+$15 total.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

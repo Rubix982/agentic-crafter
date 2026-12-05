@@ -11,9 +11,25 @@
 
 ---
 
-## Live card
+## Live card · Card 206 · Inferring funded companies' stacks from public pages, scored against their job postings (E-054, T-031) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** Published whole-system write-ups are too rare to
+   score inferred architectures against (E-052, E-053, both stopped at $0).
+2. **WHAT WE ARE DOING.** For ten YC companies from 2025–2026 batches,
+   drawn by a seeded shuffle, hide their engineering job postings, infer
+   the system from their other public pages (and from the name alone, and
+   with the brain), and score how much of the posted stack each inference
+   names, beside a fixed startup template.
+3. **WHY.** It is not known whether the boxes in an inferred diagram are
+   the company's real technologies or a startup default, nor whether the
+   brain changes that.
+4. **WHAT IS AFFECTED.** The system-design brain's Limits; README; memory's
+   note on the BuildOps impression; T-031.
+5. **CONCLUSION IF WE DO IT.** If pages beat the template by 0.10 recall or
+   more, inferred boxes carry information; if not, they are mostly a
+   template. Brain ±0.05 as before.
+6. **CONSEQUENCE OF NOT DOING IT.** Inferred diagrams of funded companies
+   stay unchecked guesses.
 
 ## Closed cards
 
