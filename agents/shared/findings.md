@@ -17,3 +17,12 @@ Ten YC companies (50+ staff, not infrastructure vendors); architecture inferred 
 - Reading the pages narrowed answers (18.6 technologies named against 27.7 from the name alone) without raising the share the postings confirm (0.21 against 0.25).
 - Untested reason: product pages show what a company sells and integrates with, not what it runs.
 Confidence: medium (ten companies, one answer each, Claude models throughout; postings are an incomplete record of a stack).
+
+## [E-056] Finding: marketing pages show what a company sells and the core capabilities behind it, but not its supporting features
+
+_Date: 2026-12-05_
+
+Capability maps for ten YC companies, written from marketing pages only, covered 0.72 of the product sections in the seven companies' own API references or help centres (median 0.69; bar 0.70, cleared by less than one marking call). Every core capability was in the maps; the misses were admin and supporting features, workflow features around the core, and side products absent from the main pages (experiments/reverse-arch/results.md).
+- Set against [E-055]: the same pages recover a company's offering well and its technologies badly.
+- One business-model inference (a cloud-reselling "billing partner model") was confirmed by the docs.
+Confidence: medium (one author wrote and marked; seven companies).

@@ -75,3 +75,30 @@ A possible reason, not tested: product pages show what a company offers and inte
 **Checks.** Two checklists were read against their postings by hand (8 and 14 items): every item is in the postings and no named technology was missed; 3 of the 22 items (REST twice, JSON) are styles or formats the rule would have left out. The name-only sessions made no web searches or fetches (24 refused shell commands). One pack held null bytes from a fetched page; they were stripped when sending, and the run resumed from that company.
 
 **Limits.** Ten companies, one answer each. Postings name what a company hires for, not everything it runs, so an answer can be right about technologies the postings omit (the low confirmed shares, 0.20 to 0.25, are a floor, not a precision). The scorer, extractor and answering model are all Claude models. Boxes only: services and data flows were not scored.
+
+# E-056 results · what ten funded companies sell, and the capabilities to build it (T-032)
+
+_2026-12-05. Design: [design-e056.md](design-e056.md), frozen in 489eaa6 before any analysis was written. Inline, no billed calls: $0. The analyses and the per-section marks stay local (named companies)._
+
+For each of the ten E-055 companies, an analysis was written from marketing pages only (docs pages held back by `marketing.py`): what it sells, who buys, how it earns, its edge, a capability map (Mermaid) with build, buy or partner and difficulty, and the view for a new entrant. Each map was then checked against the company's own docs: the API reference's resource groups where public, else the help centre's top-level categories, excluding pages about the docs themselves (authentication, errors, getting started).
+
+| Company | Source of sections | Sections | Covered by the map | Coverage |
+|---|---|---|---|---|
+| co1 | help centre | 5 | 4 | 0.80 |
+| co2 | API reference (seen before writing; not counted) | 6 | 4 | 0.67 |
+| co3 | help centre | 8 | 6 | 0.75 |
+| co4 | API reference | 8 | 5 | 0.62 |
+| co5 | API reference | 16 | 10 | 0.62 |
+| co6 | help centre (API docs behind a bot check) | 12 | 8 | 0.67 |
+| co7 | none public | – | – | unchecked |
+| co8 | API reference | 9 | 8 | 0.89 |
+| co9 | none public | – | – | unchecked |
+| co10 | API reference | 59 | 41 | 0.69 |
+
+**The prediction holds, narrowly.** Mean coverage over the seven checked companies is 0.72 (median 0.69), against a bar of 0.70. One section mark at one company moves the mean by about 0.03, so the margin is smaller than one judgment call.
+
+**What the maps missed.** Three kinds: supporting and admin features (forms, assets, custom fields, audit logs, templates, settings sections); workflow features around the core (tasks, calendars, reports, surveys, referrals, source tracking); and side products that the main marketing pages did not show (car rentals and a travel concierge for one company, cars and identity for another). The core capabilities each company sells were all in the maps. One inferred point was confirmed by the docs: a company that does not mention reselling on its marketing pages has a docs section on its "billing partner model" with each cloud provider, as its map had guessed.
+
+**What this says.** Marketing pages are enough to map what a company sells and the main capabilities behind it, which E-055 showed they are not for its technologies. To plan a build in full, add the docs or help centre: they list the supporting features a marketing page leaves out.
+
+**Limits.** One author wrote the analyses and marked the sections; the marks are listed per section in the local file `sources/docs-marks.json`. Docs list what customers integrate with or ask about, not everything a company runs. Seven companies checked.

@@ -1626,7 +1626,7 @@ fewer than six qualify in the first 60; stop past $15 total.
 
 ### E-056 · Business-level analyses of ten funded companies, checked against their docs (T-032)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1646,6 +1646,10 @@ calls.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e056.md, results.md (E-056 section), marketing.py
+- Local only: runs/business/<company>.md and ALL.md (ten analyses), sources/docs-marks.json (per-section marks)
+- agents/shared/findings.md → "[E-056]"
+- Result: coverage 0.72 over 7 checked companies (bar 0.70); $0.
 
-**Closed:** —
+**Closed:** 2026-12-05

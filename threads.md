@@ -293,8 +293,8 @@ kept from going stale?
 
 ### T-032 · From a funded company's public pages, what services does it sell, what is its edge, and what would we need to build to offer them?
 
-**Status:** active
+**Status:** answered
 **Parent:** T-031
 **Opened:** 2026-12-05
 **Question:** The user (2026-12-05): not technologies but business value, USP and the features companies sell, and the high-level capabilities we would need to develop to offer them; how to make that checkable is open.
-**Answer:** —
+**Answer:** E-056 (findings [E-056]): ten analyses written (local, experiments/reverse-arch/runs/business/); maps from marketing pages covered 0.72 of the companies' own docs sections, missing admin features and side products; add the docs to plan a full build.

@@ -270,3 +270,4 @@
 - [E-053] Older write-ups with name-stripped pages: stopped by its rule, at most 1 qualifying company in 548 HN stories since 2023; $0 — experiments/reverse-arch/results.md
 - [E-054] Stacks scored against job postings: stopped by its rule, 2 of 60 young YC companies' postings name 8+ technologies; $0.05 — experiments/reverse-arch/results.md
 - [E-055] Stacks inferred from ten YC companies' pages, scored against their job postings: pages 0.31, generic template 0.48, name alone 0.43, brain 0.33; Limits and README updated; $16.97 — experiments/reverse-arch/results.md
+- [E-056] Business-level analyses of ten companies (local); capability maps from marketing pages cover 0.72 of their docs sections; $0 — experiments/reverse-arch/results.md

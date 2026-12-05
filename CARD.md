@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 208 · What ten funded companies sell and what we would need to build (E-056, T-032) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 208 · What ten funded companies sell and what we would need to build (E-056, T-032) · 2026-12-05
 
 1. **WHERE WE ARE.** Public pages do not reveal a company's stack (E-055:
    0.31 recall against a template's 0.48); the user wants business value,
@@ -28,7 +34,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The user's question (what these
    companies sell and what it takes to build it) stays unanswered.
 
-## Closed cards
+   **Result.** First branch, narrowly: capability maps written from
+   marketing pages covered 0.72 of the product sections in seven
+   companies' own docs (bar 0.70; one mark moves it by 0.03). The misses
+   were admin and supporting features and side products, not the core.
+   $0 (inline).
 
 ### Card 207 · E-054 rerun on larger YC companies (E-055, T-031) · 2026-12-05
 
