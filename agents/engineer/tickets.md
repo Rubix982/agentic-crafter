@@ -1728,7 +1728,7 @@ least 1/8, changes at six or more companies).
 
 ### E-059 · Round trip through the three brains, one-company pilot (T-036)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1749,6 +1749,10 @@ in-scope [changed] decisions survive.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e059.md, results.md (E-059 section)
+- Local only: runs/roundtrip/wonderly/ (F2-coding.md, F3-company.md, B1-company-to-coding.md, B2-coding-to-system.md, B3-stage-sized-design.md, counts.json)
+- agents/shared/findings.md → "[E-059]"; threads T-036 (answered pending the user), T-037 (card gaps)
+- Result: P1 holds; P2 misses by one point (27.5% vs 30%); not shipped automatically; $0.
 
-**Closed:** —
+**Closed:** 2026-12-05

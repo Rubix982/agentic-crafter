@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 211 · Round trip through the three brains, one-company pilot (E-059, T-036) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 211 · Round trip through the three brains, one-company pilot (E-059, T-036) · 2026-12-05
 
 1. **WHERE WE ARE.** All ten companies have system definitions, but the
    company brain was never used (0 of 53 cards) and the restraint steps
@@ -32,7 +38,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The company brain stays unused on the
    question it was built for, and the designs stay maximal.
 
-## Closed cards
+   **Result.** Between the branches: the company pass used 9 cards,
+   dropped 9 capabilities and bought 3, and the first release shrank from
+   16 modules to 4; but 27.5% of brainstormed points left the first
+   release, one point under the 30% bar. Not shipped automatically; the
+   user decides. $0.
 
 ### Card 210 · System definitions for nine companies, paid sessions with both brains (E-058, T-033) · 2026-12-05
 

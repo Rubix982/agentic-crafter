@@ -44,3 +44,13 @@ Seven paid sessions (Opus 5.5, both brains) turned seven companies' capability m
 - The inline pilot (42 cards opened, 5 added) understated the cards' contribution.
 - Asking for each lookup as one plain python3 command removed every refused command (0 in seven sessions, against 28 in 24 in E-051).
 Confidence: medium (self-reported counts; changes checked at two companies; no plain comparison).
+
+## [E-059] Finding: a backward pass through the company brain cut the first release from 16 modules to 4, while the brainstorm-level deferral fell one point short of its bar
+
+_Date: 2026-12-05_
+
+One company's system definition went forward through the coding and company brains and back to a stage-sized design. The company pass (9 cards) found the unproven parts were demand and payback, not software, dropped 9 capabilities and bought 3; the stage-sized design built 4 modules of 16 and kept every in-scope forward change (experiments/reverse-arch/results.md).
+- 11 of 40 brainstormed points left the first release (27.5%, bar 30%); 9 of 16 card-added points did, so the forward maximalism sat mostly in the additions.
+- Two cards refused deferral by their own "skip when" (certificate automation, accessibility: never for a public product).
+- Four gaps for new cards (Stripe Connect liability, US telemarketing consent law, customer-funding businesses, off-platform leakage).
+Confidence: low (one company, not blind).

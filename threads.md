@@ -329,4 +329,12 @@ kept from going stale?
 **Parent:** T-033
 **Opened:** 2026-12-05
 **Question:** The user's proposal: forward system design → coding → company, backward company → coding → system design, so information reaches each part in terms it can use; pilot on one company (E-059).
+**Answer:** Pilot (E-059, findings [E-059]): company pass dropped 9 capabilities and bought 3; first release 16 → 4 modules; 27.5% of brainstormed points out of release (bar 30%). Shipping into crafter waits on the user.
+
+### T-037 · Which missing cards did the round trip expose?
+
+**Status:** open
+**Parent:** T-036
+**Opened:** 2026-12-05
+**Question:** E-059's gaps log: Stripe Connect platform liability and fees; US telemarketing and recording-consent law (TCPA); businesses that fund their customers' costs; revenue leakage when customers close deals off the platform. Each is a candidate card.
 **Answer:** —

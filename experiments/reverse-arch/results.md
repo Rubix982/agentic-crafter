@@ -150,3 +150,28 @@ Counts as reported by each session (one JSON line at the end of its output):
 **Limits.** Counts are self-reported; only the changes, at two companies, were checked. One session per company; no plain session to compare with, so this says what the cards did, not that the designs are better than they would have been without them.
 
 **Addendum (same day).** The user raised the cap to $16.50 and the last two sessions ran: co9 (40 brainstormed, 26 sharpened, 8 confirmed, 2 changed, 4 no card, 16 added, 82 cards opened, $1.59) and co10 (40, 32, 4, 2, 2, 28 added, 114 cards opened, $2.48, finished normally two cents under its per-session cap). Both had 0 refused commands. Over all nine sessions: 2 to 4 changes each, 7 to 28 additions (median 0.40 per brainstormed point). The run's total is $16.63: the cap is checked before each session starts, so the last one took it $0.13 past $16.50. All ten companies now have a system definition (co2 from the inline pilot).
+
+# E-059 results · round trip through the three brains, one-company pilot (T-036)
+
+_2026-12-05. Design: [design-e059.md](design-e059.md), frozen in 0e79e9f. Inline, no billed calls: $0. All six steps' outputs stay local (`runs/roundtrip/<company>/`)._
+
+Starting from co9's forward system definition (E-058: 16 modules, 40 brainstormed points plus 16 added from cards), the case went forward through the coding brain (F2) and the company brain (F3), then back through coding (B1, B2) to a stage-sized system design (B3), each step handing the next a note of at most 300 words in its terms.
+
+**What each pass did.**
+- **F2 coding** split the work in two: the money path (attribution, ledger, payments) written test-first with property tests, everything else simpler; it named the bought CRM "easy, not simple" and kept attribution evidence out of it, and gave rough effort and risk per capability.
+- **F3 company** (9 cards) found that the unproven parts are not software: whether contractors accept and pay a revenue share, and whether ads pay back per trade and metro. It proposed a hand-run test with five contractors, dropped 9 capabilities for now (site builder, coaching, direct mail, reviews, quoting, financing, the AI platform, provisioning and ad-API automation), moved 3 to buying (CRM and inbox, AI receptionist, e-signature), and said the funded ad spend needs a raise or a credit facility.
+- **B3 system design** built 4 modules instead of 16 (intake, attribution, ledger and exposure, payments). Of the 56 forward points: 34 kept, 2 bought, 4 done by hand, 16 deferred, each with its card's "skip when" line or a named company reason.
+
+**Predictions.**
+1. Holds: 9 company cards consulted (bar 5), 9 capabilities dropped and 3 bought (bar 1).
+2. Narrowly fails on its first half: 11 of the 40 brainstormed points are out of the first release (deferred or done by hand), 27.5% against a bar of 30%. Over all 56 forward points the share is 36%, and 33% if bought points count, but neither was the frozen measure. The second half holds: the forward change inside the slice was kept (a touch is its own term, not the CRM's lead), and the one outside it (receptionist fallbacks) moved to the choice of vendor, with the reason written down.
+
+By the frozen rule the workflow does not ship into crafter automatically: one condition holds, one misses by a single point, and neither branch's condition for not shipping (under 10% deferred, or no company effect) is met.
+
+**What the counts do not show.** The largest effect was not in the deferral share but in the first release's shape: 16 modules to 4, and most of the cards' own additions (9 of 16) deferred, against 11 of 40 brainstormed points. Where the forward pass was maximal, it was mostly the added points.
+
+**Two skip-when lines refused the deferral.** Certificate automation and accessibility say "never skip for a public product"; they are deferred only because the features that need them (tenant domains, the site builder) are out of the first release, and return in full when those do.
+
+**Gaps log (candidates for new cards).** Stripe Connect platform liability and fees; US telemarketing and recording-consent law; businesses that fund their customers' costs; revenue leakage when customers close deals off the platform.
+
+**Limits.** One company; the author wrote every step and every classification, so this is not blind, and the effort figures in F2 are the author's estimates.
