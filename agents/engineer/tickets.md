@@ -1870,3 +1870,26 @@ reports full-support rates by class. No billed calls.
 - Result: 93.5% vs 93.3%, no clustering by the frozen measure; limits stated.
 
 **Closed:** 2026-12-06
+
+### E-064 · System-design search on public questions (T-024)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 45m
+
+**Description:**
+Live card Card 216. Design in experiments/search-public/design.md, expected
+cards in expected.tsv (frozen before any search). run.py reuses E-038's
+BM25 harness and variants (base, S, SY) on the 8 E-051 questions read
+locally from experiments/public-briefs/sources/selected-system.json,
+title+body and title only; counts expected links in the top 20 and top 5.
+No billed calls.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

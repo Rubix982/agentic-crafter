@@ -11,9 +11,21 @@
 
 ---
 
-## Live card
+## Live card · Card 216 · System-design search on questions someone else wrote (E-064, T-024) · 2026-12-06
 
-None open.
+1. **WHERE WE ARE.** Search found 23 of 24 expected cards in the top 20
+   on questions written by the card author (E-038).
+2. **WHAT WE ARE DOING.** Search the 8 public design questions of E-051
+   verbatim and count how many of 21 expected cards, fixed before
+   searching, land in the top 20, with and without stemming and synonyms.
+3. **WHY.** It is not known whether search holds when the wording is not
+   the card author's.
+4. **WHAT IS AFFECTED.** T-024; whether T-013 (rewording cards) is worth
+   doing; system-design SKILL.md's search note.
+5. **CONCLUSION IF WE DO IT.** 17 or more of 21: search holds; T-013 is
+   polish. Fewer than 13: search is weak on others' words; reword.
+6. **CONSEQUENCE OF NOT DOING IT.** Search quality on real questions stays
+   assumed from the author's own.
 
 ## Closed cards
 

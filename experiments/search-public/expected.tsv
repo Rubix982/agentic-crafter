@@ -1,0 +1,9 @@
+question_id	expected_cards
+461400	ddia.clocks, sdi.message-storage-and-sync, ddia.event-time
+461532	ddia.check-then-write-race, ddia.prevent-or-apologize, ddia.isolation-level
+461005	releaseit.what-piles-up, cron.scheduled-jobs
+461291	pragprog.one-change-one-module, ddd.rule-as-object, cleanarch.data-shapes-across-boundaries
+461521	ddia.event-time, ddia.clocks, ddia.queue-or-log
+460949	ddd.plugin-framework-timing, cleanarch.framework-marriage
+461453	pragprog.test-the-risky-parts-cheaply, cleanarch.test-entry-point
+461474	aip.what-breaks-clients, ddia.compatibility-both-ways, microservices.api-change-policy
