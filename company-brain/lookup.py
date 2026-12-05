@@ -51,7 +51,7 @@ TEXT = {k: SRC / f"{k}.txt" for k in ("wiki-lovable", "wiki-anysphere", "lobster
                                          "pg-aord-2015", "pg-pinch-2014", "a16z-charts-2026-09",
                                          "pg-fr-2013", "wsgr-q1-2026", "pg-growth-2012",
                                          "yc-faq", "irs-corporations", "irs-llc", "irs-i5472-2024", "de-annual-report", "de-franchise-methods",
-                                         "pg-ramen-2009", "uscop-ai-part2-2025", "thaler-2025", "gu-technology-2021", "wonderly-pricing")}
+                                         "pg-ramen-2009", "uscop-ai-part2-2025", "thaler-2025", "gu-technology-2021", "wonderly-pricing", "cursor-spacex-2026", "cursor-home", "salesforce-fin-2026", "fin-pricing")}
 URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-anysphere": "https://en.wikipedia.org/wiki/Anysphere",
        "lobster-w26": "https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day",
        "gtm-polsia": "https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia",
@@ -90,6 +90,8 @@ URL = {"wiki-lovable": "https://en.wikipedia.org/wiki/Lovable_(company)", "wiki-
        "pg-growth-2012": "https://paulgraham.com/growth.html", "pg-ramen-2009": "https://paulgraham.com/ramenprofitable.html",
        "gu-technology-2021": "https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2021/03/Gu-Grace_Technology-and-Disintermediation-in-Online-Marketplaces.pdf",
        "wonderly-pricing": "https://www.wonderly.com/pricing",
+       "cursor-spacex-2026": "https://cursor.com/blog/joining-spacex", "cursor-home": "https://cursor.com/",
+       "salesforce-fin-2026": "https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/", "fin-pricing": "https://fin.ai/pricing",
        "uscop-ai-part2-2025": "https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf (29 January 2025)",
        "thaler-2025": "https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf (D.C. Cir., decided 18 March 2025)",
        "yc-faq": "https://www.ycombinator.com/faq", "irs-corporations": "https://www.irs.gov/businesses/small-businesses-self-employed/corporations",

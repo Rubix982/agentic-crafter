@@ -110,3 +110,10 @@ _Date: 2026-12-06_
 
 Eight cards search had ranked below 20 on public questions got new ask lines in a designer's words (written before the hold-out was read). On the questions that prompted them, expected links in the top 20 rose from 13 to 18 of 21; on eight unseen public questions they stayed at 13 of 21, and the two links to reworded cards barely moved (experiments/reword/results.md). The rewording shipped because it did no harm.
 Confidence: medium (small sets; the hold-out touched only two reworded cards).
+
+## [R-191] Finding: two case companies changed hands, confirmed by primary sources
+
+_Date: 2026-12-06_
+
+Cursor, the case in company.compete-or-avoid, announced on 14 August 2026 that SpaceX had completed its acquisition, and by December 2026 cursor.com presents the product as "Grok Build"; Fin, a case in company.pricing, was acquired by Salesforce (press release, 10 September 2026), and its pricing page still charges $0.99 per outcome. Both cards now carry the dated updates with checked quotes; the company skill's Limits now say to re-check cases when a card is edited and at least every six months.
+Confidence: high (primary sources, quotes audited).

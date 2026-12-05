@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 218 · Keep acquired companies' cases current (R-191, T-019) · 2026-12-06
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 218 · Keep acquired companies' cases current (R-191, T-019) · 2026-12-06
 
 1. **WHERE WE ARE.** Two cases may be out of date: cursor.com read "Cursor
    is now Grok Build" on 2026-12-04, and a secondary source said Salesforce
@@ -29,7 +35,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Answers keep citing Cursor and Fin as
    independent companies after they may not be.
 
-## Closed cards
+   **Result.** First branch: both changes confirmed by primary, dated
+   sources (Cursor's post of 14 August 2026; Salesforce's release of 10
+   September 2026), and both case lines now carry the update with checked
+   quotes; Fin's outcome pricing still stands. Re-check rule written into
+   the company skill's Limits.
 
 ### Card 217 · Rewording the cards search finds worst, with a hold-out test (E-065, T-013) · 2026-12-06
 

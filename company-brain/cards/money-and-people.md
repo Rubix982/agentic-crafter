@@ -3,6 +3,7 @@
 Sources (local only; quotes checked by `company_audit.py`, results in `verified.tsv`):
 - Books, cited by PDF page: lean, zero (as in core.md); pmba: Josh Kaufman, *The Personal MBA* (2010); hard: Ben Horowitz, *The Hard Thing About Hard Things* (2014). Both from the user's library.
 - Cases, fetched 2026-12-04, cited as whole articles:
+  - Added R-191, fetched 2026-12-06 (T-019): salesforce-fin-2026: Salesforce, "Salesforce Completes Acquisition of Fin" (press release, 10 September 2026), https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/; fin-pricing: Fin, pricing page (December 2026), https://fin.ai/pricing.
   - fin-facts: Fin (formerly Intercom), "Facts about Fin", the company's own fact page, https://fin.ai/ai-instructions. Self-reported.
   - cursor-pricing-2025: Cursor, "Clarifying our pricing" (Michael Truell, 4 July 2025), https://cursor.com/blog/june-2025-pricing.
   - tc-melius: TechCrunch, "Ex-Ramp engineers raise $20M for platform Melius after scrapping their first product" (6 October 2026), https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/.
@@ -27,7 +28,7 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - The Personal MBA (pdf pp. 127–129): four ways to support a price: replacement cost (cost plus a markup), market comparison, discounted cash flow, and value comparison (who is this especially valuable to?). Value comparison usually supports the highest price; the other three are baselines.
   - The Personal MBA (pdf pp. 174–175): pricing power can only be learned by changing the price and watching. A rule of thumb: if doubling the price would lose fewer than half the customers, it is probably a good move. Changes rarely last in customers' memory unless the prices are widely publicised and scrutinised.
 - 2026 cases:
-  - Fin (formerly Intercom, founded 2011): its AI agent is priced per outcome, "starting at $0.99 per resolution"; the company reports more than 12,000 customers, over 2 million resolutions a week and an average resolution rate of 76% (fin-facts, self-reported). The company took the name of the agent it prices by outcome. Fits value comparison: the buyer pays for the unit it already counts, a resolved conversation. [inferred]
+  - Fin (formerly Intercom, founded 2011): its AI agent is priced per outcome, "starting at $0.99 per resolution"; the company reports more than 12,000 customers, over 2 million resolutions a week and an average resolution rate of 76% (fin-facts, self-reported). The company took the name of the agent it prices by outcome. Salesforce completed its acquisition of Fin on 10 September 2026; in December 2026 Fin's pricing page still reads "$0.99 per outcome" (salesforce-fin-2026, fin-pricing). Fits value comparison: the buyer pays for the unit it already counts, a resolved conversation. [inferred]
   - Cursor (June–July 2025): moved Pro from 500 requests a month to $20 of model usage at API prices, because longer tasks mean "the hardest requests cost an order of magnitude more than simple ones"; the change was not explained clearly, and the company apologised and refunded three weeks of unexpected charges (cursor-pricing-2025). Fits Kaufman's caveat: a widely watched price cannot be changed quietly. [inferred]
 - then vs now: [inferred] The four methods still hold. What moved is the unit. A seat assumes cost and value both grow with the number of people. For an AI product, cost grows with the work the model does, which can vary tenfold between users, and value grows with outcomes. So prices move towards usage (cost as the floor) or outcomes (value as the ceiling), and flat "unlimited" plans become a bet on the mix of users.
 - choose when:
@@ -45,6 +46,8 @@ The warning in core.md applies to every case here: funding is a bet by investors
   - "Imagine doubling your current prices. If you’d lose less than half of your customers, it’s probably a good move." [pmba p. 174]
   - "changing your prices very rarely has permanent effects unless your prices are broadly publicized and scrutinized" [pmba p. 175]
   - "The Fin AI Agent uses outcome-based pricing, starting at $0.99 per resolution." [fin-facts]
+  - "today announced it has completed its acquisition of Fin" [salesforce-fin-2026]
+  - "Only pay for outcomes. Not conversations. Not answers." [fin-pricing]
   - "the hardest requests cost an order of magnitude more than simple ones" [cursor-pricing-2025]
   - "Our recent pricing changes for individual plans were not communicated clearly, and we take full responsibility." [cursor-pricing-2025]
 

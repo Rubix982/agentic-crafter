@@ -11,6 +11,7 @@ Books, from the user's library, cited by PDF page:
 Cases, fetched 2026-12-03, cited as whole articles:
 - wiki-lovable: Wikipedia, "Lovable (company)", https://en.wikipedia.org/wiki/Lovable_(company).
 - wiki-anysphere: Wikipedia, "Cursor (company)" (formerly Anysphere), https://en.wikipedia.org/wiki/Anysphere.
+- Added R-191, fetched 2026-12-06 (T-019, re-checking acquired companies): cursor-spacex-2026: Cursor, "Cursor is now a part of SpaceX" (14 August 2026), https://cursor.com/blog/joining-spacex; cursor-home: cursor.com home page (December 2026), https://cursor.com/.
 - lobster-w26: Lobster Capital, "YC's Record Breaking W26 Demo Day Recap" (28 March 2026), quoting YC's CEO Garry Tan, https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day.
 - gtm-polsia: GTMnow, interview with Ben Cera of Polsia (1 June 2026), https://thegtmnewsletter.substack.com/p/gtm-192-ai-operating-system-solo-founder-ben-cera-polsia.
 - Added R-188, fetched 2026-12-05, cited as whole documents: uscop-ai-part2-2025: US Copyright Office, "Copyright and Artificial Intelligence, Part 2: Copyrightability" (29 January 2025), https://www.copyright.gov/ai/; thaler-2025: Thaler v. Perlmutter, No. 23-5233 (D.C. Cir., decided 18 March 2025), https://media.cadc.uscourts.gov/opinions/docs/2025/03/23-5233.pdf.
@@ -53,7 +54,7 @@ Cases, fetched 2026-12-03, cited as whole articles:
   - Zero to One (pdf pp. 25, 33): aim for a monopoly by dominating a small market first. Beware the two lies of market definition: companies in competition call their market the intersection of small markets to look unique; monopolies call theirs the union of large markets to look small. "Rivalry causes us to overemphasize old opportunities and slavishly copy what has worked in the past."
   - The Innovator's Dilemma (pdf p. 117): incumbents rationally ignore products that start in markets too small for them, and such markets cannot be analysed in advance: "suppliers and customers must discover them together", so plans must be plans for learning.
 - 2026 cases:
-  - Cursor (formerly Anysphere): founded in 2022 by four MIT students and built an AI-centred code editor while GitHub Copilot, owned by Microsoft, already served the same developers; valued at $29.3B in November 2025, at $3B annualised revenue by April 2026; SpaceX agreed in June 2026 to buy it for $60B in stock, closing in August 2026 (wiki-anysphere). Breaks the letter of "avoid competition": it entered a market an incumbent already served, and won. [inferred]
+  - Cursor (formerly Anysphere): founded in 2022 by four MIT students and built an AI-centred code editor while GitHub Copilot, owned by Microsoft, already served the same developers; valued at $29.3B in November 2025, at $3B annualised revenue by April 2026; SpaceX agreed in June 2026 to buy it for $60B in stock, closing in August 2026 (wiki-anysphere). Cursor's own post of 14 August 2026 confirms the acquisition is complete, and in December 2026 cursor.com presents the product as "Grok Build" (cursor-spacex-2026, cursor-home). Breaks the letter of "avoid competition": it entered a market an incumbent already served, and won. [inferred]
 - then vs now: [inferred] When a capability jump (new models) changes what a product can be, a newcomer that rebuilds the whole workflow can win inside an incumbent's market faster than the incumbent rebuilds its own product. Christensen's lens fits better than Thiel's here: the incumbent added a feature to its existing editor, the newcomer built a different product for the same users. That reading is the card writer's, not the sources'.
 - choose when:
   - if your claim to be unique only holds as an intersection of small markets ("AI ∩ legal ∩ Brazil") -> you are probably in competition; apply Thiel's test (zero p. 25).
@@ -67,6 +68,8 @@ Cases, fetched 2026-12-03, cited as whole articles:
   - "Non-monopolists exaggerate their distinction by defining their market as the intersection of various smaller markets" [zero p. 25]
   - "Markets that do not exist cannot be analyzed: Suppliers and customers must discover them together." [innov p. 117]
   - "In June 2026, SpaceX agreed to buy the company for $60 billion in stock." [wiki-anysphere]
+  - "Cursor has officially been acquired by SpaceX." [cursor-spacex-2026]
+  - "Cursor is now Grok Build." [cursor-home]
 
 ### company.team-size-and-capital
 - dial: smallest possible team ↔ hire to build

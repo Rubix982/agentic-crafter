@@ -188,11 +188,11 @@ kept from going stale?
 
 ### T-019 · Keep acquired companies' cases current
 
-**Status:** open
+**Status:** answered
 **Parent:** T-013
 **Opened:** 2026-12-04
 **Question:** Cursor's site now reads "Cursor is now Grok Build" (seen 2026-12-04 on cursor.com), and one secondary source says Salesforce completed buying Fin in September 2026; should company.compete-or-avoid and company.pricing be updated once a dated primary source is saved, and how often should cases be re-checked?
-**Answer:** —
+**Answer:** R-191 (findings [R-191]): yes, once confirmed by a primary dated source, which both were (Cursor acquired by SpaceX, 14 August 2026, now Grok Build; Fin acquired by Salesforce, 10 September 2026); re-check cases when their card is edited and at least every six months (company SKILL.md Limits).
 
 ### T-020 · Revise how the brains are used so cards inform the answer instead of filling it
 

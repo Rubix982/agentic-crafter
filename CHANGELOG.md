@@ -287,3 +287,4 @@
 - [E-064] System-design search on public questions: 13 of 21 expected cards in the top 20 (author's wording 23 of 24); stemming and synonyms −2 — experiments/search-public/results.md
 - [E-065] Rewording of 8 worst-found cards: hold-out unchanged (13 of 21), development 13 → 18 (fitted); shipped as harmless; E-064 rank swap corrected — experiments/reword/results.md
 - [E-066] `lookup.py fetch DOC` with a per-card quote check on today's copy (T-011); T-012 dropped as moot — system-design-brain/lookup.py
+- [R-191] Cursor (SpaceX, now Grok Build) and Fin (Salesforce) cases updated from primary sources; re-check rule in company SKILL.md (T-019) — company-brain/cards/core.md, money-and-people.md

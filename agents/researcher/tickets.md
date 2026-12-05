@@ -5273,7 +5273,7 @@ are not legal advice.
 
 ### R-191 · Keep acquired companies' cases current: Cursor, Fin (T-019)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** low
 **Created:** 2026-12-06
@@ -5293,6 +5293,11 @@ Limits. Audit; reinstall; commit and push, chained with &&.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
 
-**Closed:** —
+- company-brain/cards/core.md (company.compete-or-avoid: Cursor update, two quotes), cards/money-and-people.md (company.pricing: Fin update, two quotes); headers list the new sources
+- company-brain/lookup.py TEXT and URL, company_audit.py TEXT, verified.tsv (all four new quotes found); SKILL.md Limits (re-check rule); skill reinstalled
+- Sources saved locally (batch11): cursor.com home, Cursor blog "joining SpaceX", Salesforce press release, fin.ai and its pricing page
+- agents/shared/findings.md → [R-191]; T-019 answered
+
+**Closed:** 2026-12-06

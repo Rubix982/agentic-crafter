@@ -1,191 +1,195 @@
-# Written by agents/researcher/findings/cite-audit/company_audit.py on 2026-12-05: where each card's evidence quote
+# Written by agents/researcher/findings/cite-audit/company_audit.py on 2026-12-06: where each card's evidence quote
 # was found when checked against the cited source. The sources are not shipped; this record is.
 card	source	cited	result	checked
-company.search-and-ai-answers	pew-ai-summaries-2025	whole article	in the article	2026-12-05
-company.search-and-ai-answers	google-ai-clicks-2025	whole article	in the article	2026-12-05
-company.search-and-ai-answers	pmba	p. 114	on page	2026-12-05
-company.first-sales	carnegie	p. 149	on page	2026-12-05
-company.first-sales	carnegie	p. 100	on page	2026-12-05
-company.first-sales	pmba	p. 130	on page	2026-12-05
-company.negotiating	pmba	p. 134	on page	2026-12-05
-company.negotiating	pmba	p. 134	on page	2026-12-05
-company.test-demand-first	lean	p. 109	on page	2026-12-05
-company.test-demand-first	sprint	p. 63	on page	2026-12-05
-company.test-demand-first	lobster-w26	whole article	in the article	2026-12-05
-company.test-demand-first	skeptic-polsia	whole article	in the article	2026-12-05
-company.compete-or-avoid	zero	p. 25	on page	2026-12-05
-company.compete-or-avoid	innov	p. 117	on page	2026-12-05
-company.compete-or-avoid	wiki-anysphere	whole article	in the article	2026-12-05
-company.team-size-and-capital	zero	p. 12	on page	2026-12-05
-company.team-size-and-capital	innov	p. 102	on page	2026-12-05
-company.team-size-and-capital	lobster-w26	whole article	in the article	2026-12-05
-company.team-size-and-capital	gtm-polsia	whole article	in the article	2026-12-05
-company.good-enough-and-cheaper	innov	p. 148	on page	2026-12-05
-company.good-enough-and-cheaper	innov	p. 153	on page	2026-12-05
-company.customer-interviews	sprint	p. 202	on page	2026-12-05
-company.customer-interviews	sprint	p. 218	on page	2026-12-05
-company.owning-ai-output	uscop-ai-part2-2025	whole article	in the article	2026-12-05
-company.owning-ai-output	thaler-2025	whole article	in the article	2026-12-05
-decide.trust-your-estimate	tfs	p. 240	on page	2026-12-05
-decide.trust-your-estimate	tfs	p. 249	on page	2026-12-05
-decide.trust-your-estimate	tfs	p. 257	on page	2026-12-05
-decide.trust-your-estimate	gmm	p. 167	on page	2026-12-05
-decide.trust-your-estimate	metr-2025	whole article	in the article	2026-12-05
-decide.trust-your-estimate	metr-2025	whole article	in the article	2026-12-05
-decide.trust-your-estimate	metr-2026	whole article	in the article	2026-12-05
-decide.feedback-and-delays	tis	p. 73	on page	2026-12-05
-decide.feedback-and-delays	tis	p. 152	on page	2026-12-05
-decide.feedback-and-delays	gmm	p. 124	on page	2026-12-05
-decide.feedback-and-delays	dora-2025	whole article	in the article	2026-12-05
-decide.feedback-and-delays	dora-2025	whole article	in the article	2026-12-05
-decide.circle-of-competence	gmm	p. 71	on page	2026-12-05
-decide.circle-of-competence	gmm	p. 77	on page	2026-12-05
-decide.circle-of-competence	tfs	p. 232	on page	2026-12-05
-decide.circle-of-competence	tfs	p. 237	on page	2026-12-05
-decide.circle-of-competence	wiz-moltbook	whole article	in the article	2026-12-05
-decide.circle-of-competence	wiz-moltbook	whole article	in the article	2026-12-05
-decide.circle-of-competence	nvd-lovable	whole article	in the article	2026-12-05
-decide.state-the-problem-first	ci	p. 44	on page	2026-12-05
-decide.state-the-problem-first	ci	p. 37	on page	2026-12-05
-decide.three-point-estimate	coder	p. 138	on page	2026-12-05
-decide.three-point-estimate	coder	p. 141	on page	2026-12-05
-decide.three-point-estimate	coder	p. 141	on page	2026-12-05
-decide.hear-the-brutal-facts	g2g	p. 82	on page	2026-12-05
-decide.hear-the-brutal-facts	g2g	p. 100	on page	2026-12-05
-decide.hear-the-brutal-facts	tc-ai-graveyard	whole article	in the article	2026-12-05
-decide.lead-bullets	hard	p. 78	on page	2026-12-05
-decide.lead-bullets	hard	p. 79	on page	2026-12-05
-decide.the-struggle	hard	p. 56	on page	2026-12-05
-decide.the-struggle	hard	p. 57	on page	2026-12-05
-decide.peacetime-or-wartime	hard	p. 185	on page	2026-12-05
-decide.peacetime-or-wartime	hard	p. 187	on page	2026-12-05
-decide.sunk-costs	tfs	p. 337	on page	2026-12-05
-decide.sunk-costs	tfs	p. 337	on page	2026-12-05
-decide.first-principles	gmm	p. 97	on page	2026-12-05
-decide.first-principles	gmm	p. 93	on page	2026-12-05
-decide.leverage-points	tis	p. 165	on page	2026-12-05
-decide.leverage-points	tis	p. 175	on page	2026-12-05
-decide.top-risks	sommerville	p. 597	on page	2026-12-05
-decide.top-risks	sommerville	p. 600	on page	2026-12-05
-decide.date-scope-or-people	cleanagile	p. 37	on page	2026-12-05
-decide.date-scope-or-people	cleanagile	p. 55	on page	2026-12-05
-decide.date-scope-or-people	cleanagile	p. 61	on page	2026-12-05
-decide.date-scope-or-people	mmm	p. 16	on page	2026-12-05
-decide.date-scope-or-people	mmm	p. 25	on page	2026-12-05
-decide.signal-or-noise	scholtes	p. 27	on page	2026-12-05
-decide.signal-or-noise	scholtes	p. 28	on page	2026-12-05
-decide.signal-or-noise	scholtes	p. 314	on page	2026-12-05
-decide.signal-or-noise	tfs	p. 173	on page	2026-12-05
-company.what-not-to-build	goal	p. 310	on page	2026-12-05
-company.what-not-to-build	goal	p. 317	on page	2026-12-05
-company.what-not-to-build	goal	p. 343	on page	2026-12-05
-company.what-not-to-build	koch	p. 104	on page	2026-12-05
-company.what-not-to-build	koch	p. 110	on page	2026-12-05
-company.what-not-to-build	tc-ai-graveyard	whole article	in the article	2026-12-05
-company.raise-or-bootstrap	pmba	p. 192	on page	2026-12-05
-company.raise-or-bootstrap	pmba	p. 196	on page	2026-12-05
-company.raise-or-bootstrap	zero	p. 67	on page	2026-12-05
-company.raise-or-bootstrap	hard	p. 23	on page	2026-12-05
-company.raise-or-bootstrap	hard	p. 24	on page	2026-12-05
-company.raise-or-bootstrap	tc-base44	whole article	in the article	2026-12-05
-company.raise-or-bootstrap	wix-base44	whole article	in the article	2026-12-05
-company.raise-or-bootstrap	wiki-thinking-machines	whole article	in the article	2026-12-05
-company.raising-with-safes	yc-safe-guide	whole article	in the article	2026-12-05
-company.raising-with-safes	yc-safe-guide	whole article	in the article	2026-12-05
-company.raising-with-safes	wsgr-q1-2026	whole article	in the article	2026-12-05
-company.sell-or-keep-going	hard	p. 213	on page	2026-12-05
-company.sell-or-keep-going	hard	p. 215	on page	2026-12-05
-company.sell-or-keep-going	tc-base44	whole article	in the article	2026-12-05
-company.hedgehog-concept	g2g	p. 107	on page	2026-12-05
-company.hedgehog-concept	g2g	p. 131	on page	2026-12-05
-company.default-alive	pg-aord-2015	whole article	in the article	2026-12-05
-company.default-alive	pg-aord-2015	whole article	in the article	2026-12-05
-company.default-alive	pg-pinch-2014	whole article	in the article	2026-12-05
-company.default-alive	a16z-charts-2026-09	whole article	in the article	2026-12-05
-company.default-alive	pg-ramen-2009	whole article	in the article	2026-12-05
-company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-05
-company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-05
-company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-05
-company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-05
-company.running-a-raise	wsgr-q1-2026	whole article	in the article	2026-12-05
-company.running-a-raise	wsgr-q1-2026	whole article	in the article	2026-12-05
-company.which-entity	yc-faq	whole article	in the article	2026-12-05
-company.which-entity	irs-corporations	whole article	in the article	2026-12-05
-company.which-entity	de-annual-report	whole article	in the article	2026-12-05
-company.which-entity	irs-i5472-2024	whole article	in the article	2026-12-05
-company.funding-customers	pmba	p. 186	on page	2026-12-05
-company.funding-customers	pmba	p. 186	on page	2026-12-05
-company.funding-customers	pmba	p. 191	on page	2026-12-05
-company.funding-customers	wonderly-pricing	whole article	in the article	2026-12-05
-company.first-customers	chasm	p. 26	on page	2026-12-05
-company.first-customers	zero	p. 44	on page	2026-12-05
-company.first-customers	wiki-harvey	whole article	in the article	2026-12-05
-company.distribution	zero	p. 107	on page	2026-12-05
-company.distribution	businesscloud-lovable	whole article	in the article	2026-12-05
-company.distribution	gtm-polsia	whole article	in the article	2026-12-05
-company.distribution	lean	p. 204	on page	2026-12-05
-company.do-things-that-dont-scale	pg-dont-scale-2013	whole article	in the article	2026-12-05
-company.do-things-that-dont-scale	lean	p. 103	on page	2026-12-05
-company.do-things-that-dont-scale	tc-fde-2026	whole article	in the article	2026-12-05
-company.positioning	chasm	p. 130	on page	2026-12-05
-company.positioning	chasm	p. 132	on page	2026-12-05
-company.off-platform-leakage	gu-technology-2021	whole article	in the article	2026-12-05
-company.off-platform-leakage	gu-technology-2021	whole article	in the article	2026-12-05
-company.off-platform-leakage	wonderly-pricing	whole article	in the article	2026-12-05
-company.pricing	pmba	p. 126	on page	2026-12-05
-company.pricing	pmba	p. 129	on page	2026-12-05
-company.pricing	pmba	p. 174	on page	2026-12-05
-company.pricing	pmba	p. 175	on page	2026-12-05
-company.pricing	fin-facts	whole article	in the article	2026-12-05
-company.pricing	cursor-pricing-2025	whole article	in the article	2026-12-05
-company.pricing	cursor-pricing-2025	whole article	in the article	2026-12-05
-company.free-or-paid	lean	p. 164	on page	2026-12-05
-company.free-or-paid	revenuecat-ai-retention-2026	whole article	in the article	2026-12-05
-company.pivot-or-persevere	lean	p. 158	on page	2026-12-05
-company.pivot-or-persevere	lean	p. 158	on page	2026-12-05
-company.pivot-or-persevere	lean	p. 161	on page	2026-12-05
-company.pivot-or-persevere	hard	p. 36	on page	2026-12-05
-company.pivot-or-persevere	tc-melius	whole article	in the article	2026-12-05
-company.first-hires	hard	p. 103	on page	2026-12-05
-company.first-hires	hard	p. 108	on page	2026-12-05
-company.first-hires	hard	p. 108	on page	2026-12-05
-company.first-hires	zero	p. 86	on page	2026-12-05
-company.first-hires	zero	p. 90	on page	2026-12-05
-company.first-hires	tc-fde-2026	whole article	in the article	2026-12-05
-company.interviewing-with-ai	ctci	p. 17	on page	2026-12-05
-company.interviewing-with-ai	lex-pichai-2025	whole article	in the article	2026-12-05
-company.is-it-working	lean	p. 124	on page	2026-12-05
-company.is-it-working	lean	p. 129	on page	2026-12-05
-company.is-it-working	pmarca-pmf-2007	whole article	in the article	2026-12-05
-company.is-it-working	vohra-superhuman-2018	whole article	in the article	2026-12-05
-company.is-it-working	revenuecat-ai-retention-2026	whole article	in the article	2026-12-05
-company.is-it-working	pg-growth-2012	whole article	in the article	2026-12-05
-company.foundations	zero	p. 85	on page	2026-12-05
-company.foundations	zero	p. 88	on page	2026-12-05
-company.foundations	irs-f15620-2025	whole article	in the article	2026-12-05
-company.foundations	usc-83	whole article	in the article	2026-12-05
-company.first-who-then-what	g2g	p. 66	on page	2026-12-05
-company.first-who-then-what	g2g	p. 68	on page	2026-12-05
-decide.flywheel-or-doom-loop	g2g	p. 189	on page	2026-12-05
-decide.flywheel-or-doom-loop	g2g	p. 203	on page	2026-12-05
-company.team-trust-and-conflict	five	p. 196	on page	2026-12-05
-company.team-trust-and-conflict	five	p. 207	on page	2026-12-05
-company.team-trust-and-conflict	gallup-2025	whole article	in the article	2026-12-05
-company.give-control	ship	p. 93	on page	2026-12-05
-company.give-control	ship	p. 131	on page	2026-12-05
-company.give-control	anthropic-agents	whole article	in the article	2026-12-05
-company.pay-and-motivation	drive	p. 42	on page	2026-12-05
-company.pay-and-motivation	drive	p. 32	on page	2026-12-05
-company.pay-and-motivation	kuvaas-2025	whole article	in the article	2026-12-05
-company.one-on-ones	lopp	p. 39	on page	2026-12-05
-company.one-on-ones	lopp	p. 40	on page	2026-12-05
-company.one-on-ones	gallup-2025	whole article	in the article	2026-12-05
-company.letting-people-go	hard	p. 63	on page	2026-12-05
-company.letting-people-go	hard	p. 62	on page	2026-12-05
-company.letting-people-go	hard	p. 70	on page	2026-12-05
-company.management-debt	hard	p. 115	on page	2026-12-05
-company.management-debt	hard	p. 129	on page	2026-12-05
-company.programming-culture	hard	p. 152	on page	2026-12-05
-company.programming-culture	hard	p. 153	on page	2026-12-05
-company.bored-people-quit	lopp	p. 156	on page	2026-12-05
-company.bored-people-quit	lopp	p. 158	on page	2026-12-05
+company.search-and-ai-answers	pew-ai-summaries-2025	whole article	in the article	2026-12-06
+company.search-and-ai-answers	google-ai-clicks-2025	whole article	in the article	2026-12-06
+company.search-and-ai-answers	pmba	p. 114	on page	2026-12-06
+company.first-sales	carnegie	p. 149	on page	2026-12-06
+company.first-sales	carnegie	p. 100	on page	2026-12-06
+company.first-sales	pmba	p. 130	on page	2026-12-06
+company.negotiating	pmba	p. 134	on page	2026-12-06
+company.negotiating	pmba	p. 134	on page	2026-12-06
+company.test-demand-first	lean	p. 109	on page	2026-12-06
+company.test-demand-first	sprint	p. 63	on page	2026-12-06
+company.test-demand-first	lobster-w26	whole article	in the article	2026-12-06
+company.test-demand-first	skeptic-polsia	whole article	in the article	2026-12-06
+company.compete-or-avoid	zero	p. 25	on page	2026-12-06
+company.compete-or-avoid	innov	p. 117	on page	2026-12-06
+company.compete-or-avoid	wiki-anysphere	whole article	in the article	2026-12-06
+company.compete-or-avoid	cursor-spacex-2026	whole article	in the article	2026-12-06
+company.compete-or-avoid	cursor-home	whole article	in the article	2026-12-06
+company.team-size-and-capital	zero	p. 12	on page	2026-12-06
+company.team-size-and-capital	innov	p. 102	on page	2026-12-06
+company.team-size-and-capital	lobster-w26	whole article	in the article	2026-12-06
+company.team-size-and-capital	gtm-polsia	whole article	in the article	2026-12-06
+company.good-enough-and-cheaper	innov	p. 148	on page	2026-12-06
+company.good-enough-and-cheaper	innov	p. 153	on page	2026-12-06
+company.customer-interviews	sprint	p. 202	on page	2026-12-06
+company.customer-interviews	sprint	p. 218	on page	2026-12-06
+company.owning-ai-output	uscop-ai-part2-2025	whole article	in the article	2026-12-06
+company.owning-ai-output	thaler-2025	whole article	in the article	2026-12-06
+decide.trust-your-estimate	tfs	p. 240	on page	2026-12-06
+decide.trust-your-estimate	tfs	p. 249	on page	2026-12-06
+decide.trust-your-estimate	tfs	p. 257	on page	2026-12-06
+decide.trust-your-estimate	gmm	p. 167	on page	2026-12-06
+decide.trust-your-estimate	metr-2025	whole article	in the article	2026-12-06
+decide.trust-your-estimate	metr-2025	whole article	in the article	2026-12-06
+decide.trust-your-estimate	metr-2026	whole article	in the article	2026-12-06
+decide.feedback-and-delays	tis	p. 73	on page	2026-12-06
+decide.feedback-and-delays	tis	p. 152	on page	2026-12-06
+decide.feedback-and-delays	gmm	p. 124	on page	2026-12-06
+decide.feedback-and-delays	dora-2025	whole article	in the article	2026-12-06
+decide.feedback-and-delays	dora-2025	whole article	in the article	2026-12-06
+decide.circle-of-competence	gmm	p. 71	on page	2026-12-06
+decide.circle-of-competence	gmm	p. 77	on page	2026-12-06
+decide.circle-of-competence	tfs	p. 232	on page	2026-12-06
+decide.circle-of-competence	tfs	p. 237	on page	2026-12-06
+decide.circle-of-competence	wiz-moltbook	whole article	in the article	2026-12-06
+decide.circle-of-competence	wiz-moltbook	whole article	in the article	2026-12-06
+decide.circle-of-competence	nvd-lovable	whole article	in the article	2026-12-06
+decide.state-the-problem-first	ci	p. 44	on page	2026-12-06
+decide.state-the-problem-first	ci	p. 37	on page	2026-12-06
+decide.three-point-estimate	coder	p. 138	on page	2026-12-06
+decide.three-point-estimate	coder	p. 141	on page	2026-12-06
+decide.three-point-estimate	coder	p. 141	on page	2026-12-06
+decide.hear-the-brutal-facts	g2g	p. 82	on page	2026-12-06
+decide.hear-the-brutal-facts	g2g	p. 100	on page	2026-12-06
+decide.hear-the-brutal-facts	tc-ai-graveyard	whole article	in the article	2026-12-06
+decide.lead-bullets	hard	p. 78	on page	2026-12-06
+decide.lead-bullets	hard	p. 79	on page	2026-12-06
+decide.the-struggle	hard	p. 56	on page	2026-12-06
+decide.the-struggle	hard	p. 57	on page	2026-12-06
+decide.peacetime-or-wartime	hard	p. 185	on page	2026-12-06
+decide.peacetime-or-wartime	hard	p. 187	on page	2026-12-06
+decide.sunk-costs	tfs	p. 337	on page	2026-12-06
+decide.sunk-costs	tfs	p. 337	on page	2026-12-06
+decide.first-principles	gmm	p. 97	on page	2026-12-06
+decide.first-principles	gmm	p. 93	on page	2026-12-06
+decide.leverage-points	tis	p. 165	on page	2026-12-06
+decide.leverage-points	tis	p. 175	on page	2026-12-06
+decide.top-risks	sommerville	p. 597	on page	2026-12-06
+decide.top-risks	sommerville	p. 600	on page	2026-12-06
+decide.date-scope-or-people	cleanagile	p. 37	on page	2026-12-06
+decide.date-scope-or-people	cleanagile	p. 55	on page	2026-12-06
+decide.date-scope-or-people	cleanagile	p. 61	on page	2026-12-06
+decide.date-scope-or-people	mmm	p. 16	on page	2026-12-06
+decide.date-scope-or-people	mmm	p. 25	on page	2026-12-06
+decide.signal-or-noise	scholtes	p. 27	on page	2026-12-06
+decide.signal-or-noise	scholtes	p. 28	on page	2026-12-06
+decide.signal-or-noise	scholtes	p. 314	on page	2026-12-06
+decide.signal-or-noise	tfs	p. 173	on page	2026-12-06
+company.what-not-to-build	goal	p. 310	on page	2026-12-06
+company.what-not-to-build	goal	p. 317	on page	2026-12-06
+company.what-not-to-build	goal	p. 343	on page	2026-12-06
+company.what-not-to-build	koch	p. 104	on page	2026-12-06
+company.what-not-to-build	koch	p. 110	on page	2026-12-06
+company.what-not-to-build	tc-ai-graveyard	whole article	in the article	2026-12-06
+company.raise-or-bootstrap	pmba	p. 192	on page	2026-12-06
+company.raise-or-bootstrap	pmba	p. 196	on page	2026-12-06
+company.raise-or-bootstrap	zero	p. 67	on page	2026-12-06
+company.raise-or-bootstrap	hard	p. 23	on page	2026-12-06
+company.raise-or-bootstrap	hard	p. 24	on page	2026-12-06
+company.raise-or-bootstrap	tc-base44	whole article	in the article	2026-12-06
+company.raise-or-bootstrap	wix-base44	whole article	in the article	2026-12-06
+company.raise-or-bootstrap	wiki-thinking-machines	whole article	in the article	2026-12-06
+company.raising-with-safes	yc-safe-guide	whole article	in the article	2026-12-06
+company.raising-with-safes	yc-safe-guide	whole article	in the article	2026-12-06
+company.raising-with-safes	wsgr-q1-2026	whole article	in the article	2026-12-06
+company.sell-or-keep-going	hard	p. 213	on page	2026-12-06
+company.sell-or-keep-going	hard	p. 215	on page	2026-12-06
+company.sell-or-keep-going	tc-base44	whole article	in the article	2026-12-06
+company.hedgehog-concept	g2g	p. 107	on page	2026-12-06
+company.hedgehog-concept	g2g	p. 131	on page	2026-12-06
+company.default-alive	pg-aord-2015	whole article	in the article	2026-12-06
+company.default-alive	pg-aord-2015	whole article	in the article	2026-12-06
+company.default-alive	pg-pinch-2014	whole article	in the article	2026-12-06
+company.default-alive	a16z-charts-2026-09	whole article	in the article	2026-12-06
+company.default-alive	pg-ramen-2009	whole article	in the article	2026-12-06
+company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-06
+company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-06
+company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-06
+company.running-a-raise	pg-fr-2013	whole article	in the article	2026-12-06
+company.running-a-raise	wsgr-q1-2026	whole article	in the article	2026-12-06
+company.running-a-raise	wsgr-q1-2026	whole article	in the article	2026-12-06
+company.which-entity	yc-faq	whole article	in the article	2026-12-06
+company.which-entity	irs-corporations	whole article	in the article	2026-12-06
+company.which-entity	de-annual-report	whole article	in the article	2026-12-06
+company.which-entity	irs-i5472-2024	whole article	in the article	2026-12-06
+company.funding-customers	pmba	p. 186	on page	2026-12-06
+company.funding-customers	pmba	p. 186	on page	2026-12-06
+company.funding-customers	pmba	p. 191	on page	2026-12-06
+company.funding-customers	wonderly-pricing	whole article	in the article	2026-12-06
+company.first-customers	chasm	p. 26	on page	2026-12-06
+company.first-customers	zero	p. 44	on page	2026-12-06
+company.first-customers	wiki-harvey	whole article	in the article	2026-12-06
+company.distribution	zero	p. 107	on page	2026-12-06
+company.distribution	businesscloud-lovable	whole article	in the article	2026-12-06
+company.distribution	gtm-polsia	whole article	in the article	2026-12-06
+company.distribution	lean	p. 204	on page	2026-12-06
+company.do-things-that-dont-scale	pg-dont-scale-2013	whole article	in the article	2026-12-06
+company.do-things-that-dont-scale	lean	p. 103	on page	2026-12-06
+company.do-things-that-dont-scale	tc-fde-2026	whole article	in the article	2026-12-06
+company.positioning	chasm	p. 130	on page	2026-12-06
+company.positioning	chasm	p. 132	on page	2026-12-06
+company.off-platform-leakage	gu-technology-2021	whole article	in the article	2026-12-06
+company.off-platform-leakage	gu-technology-2021	whole article	in the article	2026-12-06
+company.off-platform-leakage	wonderly-pricing	whole article	in the article	2026-12-06
+company.pricing	pmba	p. 126	on page	2026-12-06
+company.pricing	pmba	p. 129	on page	2026-12-06
+company.pricing	pmba	p. 174	on page	2026-12-06
+company.pricing	pmba	p. 175	on page	2026-12-06
+company.pricing	fin-facts	whole article	in the article	2026-12-06
+company.pricing	salesforce-fin-2026	whole article	in the article	2026-12-06
+company.pricing	fin-pricing	whole article	in the article	2026-12-06
+company.pricing	cursor-pricing-2025	whole article	in the article	2026-12-06
+company.pricing	cursor-pricing-2025	whole article	in the article	2026-12-06
+company.free-or-paid	lean	p. 164	on page	2026-12-06
+company.free-or-paid	revenuecat-ai-retention-2026	whole article	in the article	2026-12-06
+company.pivot-or-persevere	lean	p. 158	on page	2026-12-06
+company.pivot-or-persevere	lean	p. 158	on page	2026-12-06
+company.pivot-or-persevere	lean	p. 161	on page	2026-12-06
+company.pivot-or-persevere	hard	p. 36	on page	2026-12-06
+company.pivot-or-persevere	tc-melius	whole article	in the article	2026-12-06
+company.first-hires	hard	p. 103	on page	2026-12-06
+company.first-hires	hard	p. 108	on page	2026-12-06
+company.first-hires	hard	p. 108	on page	2026-12-06
+company.first-hires	zero	p. 86	on page	2026-12-06
+company.first-hires	zero	p. 90	on page	2026-12-06
+company.first-hires	tc-fde-2026	whole article	in the article	2026-12-06
+company.interviewing-with-ai	ctci	p. 17	on page	2026-12-06
+company.interviewing-with-ai	lex-pichai-2025	whole article	in the article	2026-12-06
+company.is-it-working	lean	p. 124	on page	2026-12-06
+company.is-it-working	lean	p. 129	on page	2026-12-06
+company.is-it-working	pmarca-pmf-2007	whole article	in the article	2026-12-06
+company.is-it-working	vohra-superhuman-2018	whole article	in the article	2026-12-06
+company.is-it-working	revenuecat-ai-retention-2026	whole article	in the article	2026-12-06
+company.is-it-working	pg-growth-2012	whole article	in the article	2026-12-06
+company.foundations	zero	p. 85	on page	2026-12-06
+company.foundations	zero	p. 88	on page	2026-12-06
+company.foundations	irs-f15620-2025	whole article	in the article	2026-12-06
+company.foundations	usc-83	whole article	in the article	2026-12-06
+company.first-who-then-what	g2g	p. 66	on page	2026-12-06
+company.first-who-then-what	g2g	p. 68	on page	2026-12-06
+decide.flywheel-or-doom-loop	g2g	p. 189	on page	2026-12-06
+decide.flywheel-or-doom-loop	g2g	p. 203	on page	2026-12-06
+company.team-trust-and-conflict	five	p. 196	on page	2026-12-06
+company.team-trust-and-conflict	five	p. 207	on page	2026-12-06
+company.team-trust-and-conflict	gallup-2025	whole article	in the article	2026-12-06
+company.give-control	ship	p. 93	on page	2026-12-06
+company.give-control	ship	p. 131	on page	2026-12-06
+company.give-control	anthropic-agents	whole article	in the article	2026-12-06
+company.pay-and-motivation	drive	p. 42	on page	2026-12-06
+company.pay-and-motivation	drive	p. 32	on page	2026-12-06
+company.pay-and-motivation	kuvaas-2025	whole article	in the article	2026-12-06
+company.one-on-ones	lopp	p. 39	on page	2026-12-06
+company.one-on-ones	lopp	p. 40	on page	2026-12-06
+company.one-on-ones	gallup-2025	whole article	in the article	2026-12-06
+company.letting-people-go	hard	p. 63	on page	2026-12-06
+company.letting-people-go	hard	p. 62	on page	2026-12-06
+company.letting-people-go	hard	p. 70	on page	2026-12-06
+company.management-debt	hard	p. 115	on page	2026-12-06
+company.management-debt	hard	p. 129	on page	2026-12-06
+company.programming-culture	hard	p. 152	on page	2026-12-06
+company.programming-culture	hard	p. 153	on page	2026-12-06
+company.bored-people-quit	lopp	p. 156	on page	2026-12-06
+company.bored-people-quit	lopp	p. 158	on page	2026-12-06
