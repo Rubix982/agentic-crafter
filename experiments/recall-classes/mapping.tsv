@@ -1,0 +1,123 @@
+file	status	reason	line
+agents-recall/memory-2.md	excluded	no claim IDs named and not N of N	- experiments/agents-recall/memory-2.md (hash appended to frozen.sha256): 7 of 8 supported, 1 partly
+agents-recall/memory-3.md	excluded	no claim IDs named and not N of N	- experiments/agents-recall/memory-3.md (hash appended to frozen.sha256): 5 of 7 fully supported, 2 partly
+agents-recall/memory-4.md	all	N of N, no qualifier	- experiments/agents-recall/memory-4.md (hash appended to frozen.sha256): 7 of 7 supported at heading level
+agents-recall/memory-5.md	excluded	no claim IDs named and not N of N	- experiments/agents-recall/memory-5.md (hash appended to frozen.sha256): 3 of 5 fully supported, 2 partly
+agents-recall/memory.md	named+counts	named failures, counts add up	- experiments/agents-recall/memory.md (frozen): 5 supported, 1 unchecked (AA3, PEAS)
+aiact-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/aiact-recall/memory.md (frozen): 7 of 9 supported, 2 partly (the Omnibus was adopted, not only proposed; Annex I high-risk moved from 2027 to 2028)
+apikeys-recall/memory.md	all	N of N, no qualifier	- experiments/apikeys-recall/memory.md (frozen): 4 of 4 supported
+appstore-recall/memory.md	named+counts	named failures, counts add up	- experiments/appstore-recall/memory.md (frozen): 4 supported, 2 partly (AS1 date and AS3 commission not on the page), 1 unchecked (GP2, Play billing page not fetched); missed Apple 5.1.2(i) on third-party AI
+children-recall/memory.md	all	N of N, no qualifier	- experiments/children-recall/memory.md (frozen): 7 of 7 supported; Ofcom's July 2025 enforcement date not verified, so not on the card
+company-recall/memory-10.md	all	N of N, no qualifier	- experiments/company-recall/memory-10.md (frozen, hash in frozen.sha256): 5 of 5 supported
+company-recall/memory-11.md	named+counts	named failures, counts add up	- experiments/company-recall/memory-11.md (frozen, hash in frozen.sha256): 5 supported, 1 partly (DR5: Atlassian's FedEx Days and 20 percent time confirmed; the "four Ts" and Google's 20 percent not checked)
+company-recall/memory-12.md	all	N of N, no qualifier	- experiments/company-recall/memory-12.md (frozen, hash in frozen.sha256): 5 of 5 supported
+company-recall/memory-13.md	named+counts	named failures, counts add up	- experiments/company-recall/memory-13.md (frozen, hash in frozen.sha256): 2 supported, 1 partly (CC3), 1 unchecked (CC4)
+company-recall/memory-14.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-14.md (frozen, frozen.sha256): 9 of 10 fully supported, 1 partly
+company-recall/memory-15.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-15.md (frozen, frozen.sha256): 7 of 11 fully supported, 2 partly, 2 unsupported
+company-recall/memory-16.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-16.md (frozen, frozen.sha256): 8 of 9 fully supported, 1 partly
+company-recall/memory-17.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-17.md (frozen, frozen.sha256): 5 of 8 fully supported, 3 partly
+company-recall/memory-18.md	all	N of N, no qualifier	- experiments/company-recall/memory-18.md (frozen, frozen.sha256): 10 of 10 supported
+company-recall/memory-19.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-19.md (frozen, frozen.sha256): 7 of 9 fully supported, 2 partly
+company-recall/memory-20.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-20.md (frozen, frozen.sha256): 5 of 6 fully supported, 1 partly
+company-recall/memory-21.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-21.md (frozen, frozen.sha256): 2 of 5 fully supported, 3 partly
+company-recall/memory-22.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-22.md (frozen, frozen.sha256): 4 of 7 fully supported, 2 partly, 1 unsupported
+company-recall/memory-23.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-23.md (frozen, frozen.sha256): 3 of 5 fully supported, 2 partly
+company-recall/memory-24.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-24.md (frozen, frozen.sha256): 3 of 5 fully supported, 2 partly
+company-recall/memory-25.md	all	N of N, no qualifier	- experiments/company-recall/memory-25.md (frozen, frozen.sha256): 6 of 6 supported
+company-recall/memory-26.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-26.md (frozen, frozen.sha256): 1 of 5 fully supported, 1 partly, 3 unsupported
+company-recall/memory-27.md	all	N of N, no qualifier	- experiments/company-recall/memory-27.md (frozen, frozen.sha256): 6 of 6 supported
+company-recall/memory-28.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-28.md (frozen, frozen.sha256): 4 of 7 fully supported, 2 partly, 1 unsupported
+company-recall/memory-29.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-29.md (frozen, frozen.sha256): 4 of 5 fully supported, 1 partly
+company-recall/memory-3.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-3.md (frozen, sha256 in frozen.sha256): 21/21 found
+company-recall/memory-30.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-30.md (frozen, frozen.sha256): 3 of 6 fully supported, 2 partly, 1 unsupported
+company-recall/memory-31.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-31.md (frozen, frozen.sha256): 7 of 8 fully supported, 1 partly
+company-recall/memory-32.md	all	N of N, no qualifier	- experiments/company-recall/memory-32.md (frozen, frozen.sha256): 6 of 6 supported
+company-recall/memory-33.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-33.md (frozen, frozen.sha256): 5 of 7 fully supported, 2 partly
+company-recall/memory-34.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-34.md (frozen, frozen.sha256): 5 of 6 fully supported, 1 partly
+company-recall/memory-35.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-35.md (frozen, frozen.sha256): 3 of 6 fully supported, 2 partly, 1 unsupported
+company-recall/memory-36.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-36.md (frozen, frozen.sha256): 5 of 6 fully supported, 1 partly
+company-recall/memory-37.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-37.md (frozen, frozen-37.sha256): 6 of 8 fully supported, 2 partly
+company-recall/memory-38.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-38.md (frozen, frozen-38.sha256): 8 of 11 fully supported, 3 partly
+company-recall/memory-39.md	all	N of N, no qualifier	- experiments/company-recall/memory-39.md (frozen, frozen-39.sha256): 11 of 11 supported
+company-recall/memory-4.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-4.md (frozen): 16/17 supported, 1 partly
+company-recall/memory-40.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-40.md (frozen, frozen-40.sha256): 4 of 8 fully supported, 3 partly, 1 not in the book
+company-recall/memory-41.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-41.md (frozen, frozen-41.sha256): 6 of 8 fully supported, 2 partly
+company-recall/memory-42.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-42.md (frozen, frozen-42.sha256): unread parts only; 4 fully supported, 1 partly, 1 not checkable
+company-recall/memory-43.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-43.md (frozen, frozen-43.sha256): 4 of 6 fully supported, 2 partly
+company-recall/memory-44.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-44.md (frozen, frozen-44.sha256): 5 of 5 checked items supported, 1 not checked
+company-recall/memory-45.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-45.md (frozen, frozen-45.sha256): 6 of 7 fully supported, 1 partly
+company-recall/memory-46.md	excluded	no result line	
+company-recall/memory-5.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-5.md (frozen): 23/23 found, most by topic
+company-recall/memory-6.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-6.md (frozen)
+company-recall/memory-7.md	excluded	no claim IDs named and not N of N	- experiments/company-recall/memory-7.md (frozen): TOSCA, confirmation bias in hypothesis-driven solving, "try" as commitment, PERT formula and Delphi found; 4S, MECE, pyramid and Problem Solving 101 claims not checked
+company-recall/memory-8.md	named+counts	named failures, counts add up	- experiments/company-recall/memory-8.md (frozen, hash appended to frozen.sha256): 5 supported, 2 partly (SE6: Search Console inclusion is now an extra requirement; SE8: the Godin credit is not on the page), 1 unchecked (SE7, Google-Extended)
+company-recall/memory-9.md	all	N of N, no qualifier	- experiments/company-recall/memory-9.md (frozen, hash in frozen.sha256): 9 of 9 supported
+company-recall/memory.md	excluded	no claim IDs named and not N of N	Recall claims already frozen in experiments/company-recall/memory.md.
+cookies-recall/memory.md	named+counts	named failures, counts add up	- experiments/cookies-recall/memory.md (frozen): 4 supported, 1 partly (CK2: pre-ticked boxes confirmed via GDPR recital 32 in the report, Planet49 not checked), 1 unchecked (CK5, CNIL exemption)
+cost-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/cost-recall/memory.md (frozen): 4 of 5 supported, 1 partly; missed Google's spend cap budgets and AWS AI budgets that block Bedrock
+cron-recall/memory.md	named+counts	named failures, counts add up	- experiments/cron-recall/memory.md (frozen): 6 supported, 1 wrong in detail (CJ3: past 100 missed schedules Kubernetes still starts the most recent run, it does not stop)
+db-recall/memory-4.md	named+counts	named failures, counts add up	- experiments/db-recall/memory-4.md (frozen, hash appended to frozen.sha256): 4 supported, 1 unchecked (NF3, normal-form definitions not read)
+db-recall/memory-5.md	excluded	no claim IDs named and not N of N	- experiments/db-recall/memory-5.md (frozen, frozen.sha256): 4 of 8 fully supported, 3 partly, 1 unsupported
+db-recall/memory-6.md	excluded	no claim IDs named and not N of N	- experiments/db-recall/memory-6.md (hash appended to frozen.sha256): 5 of 6 fully supported, 1 partly
+db-recall/memory-7.md	all	N of N, no qualifier	- experiments/db-recall/memory-7.md (hash appended to frozen.sha256): 8 of 8 supported; Django 6.1 fetch modes not recalled
+db-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/db-recall/memory.md (frozen): 11/12 checked found, 1 partly, 4 unchecked
+deps-recall/memory-2.md	excluded	no claim IDs named and not N of N	- experiments/deps-recall/memory-2.md (hash appended to frozen.sha256): 4 of 5 checkable items fully supported, 1 partly, 2 not checkable
+deps-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/deps-recall/memory.md (frozen): 9 of 11 fully supported, 2 partly
+flags-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/flags-recall/memory.md (frozen): 5 supported, 1 partly (loss: Wikipedia $440 million pre-tax, Hodgson $460 million), 2 unchecked (dead code since 2003; no second review and the $12 million fine, both in the SEC order)
+flow-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/flow-recall/memory.md (frozen): 15/16
+gdpr-recall/memory-2.md	excluded	no claim IDs named and not N of N	- experiments/gdpr-recall/memory-2.md (hash appended to frozen.sha256): 3 of 7 fully supported, 2 partly, 2 not checkable
+gdpr-recall/memory.md	all	N of N, no qualifier	- experiments/gdpr-recall/memory.md (frozen): 8 of 8 supported
+http-recall/memory.md	all	N of N, no qualifier	- experiments/http-recall/memory.md (frozen): 9 of 9 supported
+i18n-recall/memory.md	named+counts	named failures, counts add up	- experiments/i18n-recall/memory.md (frozen): 3 supported, 1 partly (IN4: six categories confirmed, per-language counts not on the page), 1 unchecked (IN5, MessageFormat not mentioned; the card marks that advice [inferred])
+infra-recall/memory-2.md	excluded	named some, counts do not add up	- experiments/infra-recall/memory-2.md (frozen): KU1, KU2, GH1, GH2, GH3, GH6 found; GH4 (pull_request_target) on a separate page, unchecked; GH5 (OIDC) named on the page; KU3, KU4 not checked
+infra-recall/memory-3.md	excluded	named some, counts do not add up	- experiments/infra-recall/memory-3.md (frozen): PC1 (shared responsibility, topic found) and the MFA points found; PC2's "root account" wording not in the excerpt; NG1–NG4 not checkable from these books
+infra-recall/memory-4.md	all	N of N, no qualifier	- experiments/infra-recall/memory-4.md (frozen, hash in frozen.sha256): 5 of 5 supported
+infra-recall/memory-5.md	all	N of N, no qualifier	- experiments/infra-recall/memory-5.md (frozen, hash in frozen.sha256): 6 of 6 supported; not recalled: Docker's iptables rules bypass UFW (rule 5a)
+infra-recall/memory-6.md	excluded	no claim IDs named and not N of N	- experiments/infra-recall/memory-6.md (frozen, frozen.sha256): 6 of 8 fully supported, 1 partly, 1 not in the sources
+infra-recall/memory-7.md	excluded	no claim IDs named and not N of N	- experiments/infra-recall/memory-7.md (frozen, frozen.sha256): 6 of 8 fully supported, 2 partly
+infra-recall/memory-8.md	excluded	no claim IDs named and not N of N	- experiments/infra-recall/memory-8.md (frozen, frozen.sha256): 4 of 6 fully supported, 2 partly
+infra-recall/memory-9.md	excluded	no claim IDs named and not N of N	- experiments/infra-recall/memory-9.md (frozen, frozen.sha256): 7 of 9 fully supported, 2 partly
+infra-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/infra-recall/memory.md (frozen): 6 of 8 checked found, 2 partly, 7 unchecked
+logging-recall/memory.md	named+counts	named failures, counts add up	- experiments/logging-recall/memory.md (frozen): 4 supported, 1 partly (LG2: the sheet now prefers structured formats such as JSON to sanitising)
+migrate-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/migrate-recall/memory.md (frozen): 7 of 7 supported
+ml-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/ml-recall/memory.md (frozen): 6 checked claims found (snooping, stratified, skew, rot, mismatch, edition); 3 unchecked
+net-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/net-recall/memory.md (frozen): 4 checked claims found; 3 unchecked
+nist-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/nist-recall/memory.md (frozen): 8 of 9 supported, 1 partly (passkeys at AAL2 not stated in the sections read)
+payments-recall/memory-2.md	excluded	no claim IDs named and not N of N	- experiments/payments-recall/memory-2.md (hash appended to frozen.sha256): 3 fully supported, 1 partly, 2 not checkable
+payments-recall/memory-3.md	excluded	no claim IDs named and not N of N	- experiments/payments-recall/memory-3.md (hash appended to frozen.sha256): 1 fully supported, 5 partly, 1 not checkable
+payments-recall/memory-4.md	excluded	no claim IDs named and not N of N	- experiments/payments-recall/memory-4.md (hash appended to frozen.sha256): 4 fully supported, 1 partly, 1 not checkable
+payments-recall/memory-5.md	excluded	no claim IDs named and not N of N	- experiments/payments-recall/memory-5.md (5 fully, 2 partly), sms-recall/memory-2.md (5 fully, 2 partly, 3 not checkable), company-recall/memory-46.md (5 fully, 1 partly, 3 not checkable); all hashed before reading
+payments-recall/memory.md	excluded	named some, counts do not add up	- experiments/payments-recall/memory.md (frozen with a contamination note): clean claims SW4, SI1, SI2, GS2 found; GS1 partly ("ideally below 0.1%" not on the page); SW1–SW3 not counted (seen before writing)
+pci-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/pci-recall/memory.md (frozen): 5 of 5 checkable claims supported; PC4 (raw card API must be enabled) not covered by the saved pages
+req-recall/memory-2.md	all	N of N, no qualifier	- experiments/req-recall/memory-2.md (frozen, frozen.sha256): 11 of 11 supported
+req-recall/memory-3.md	all	N of N, no qualifier	- experiments/req-recall/memory-3.md (frozen, frozen.sha256): 6 of 6 supported
+req-recall/memory-4.md	excluded	no claim IDs named and not N of N	- experiments/req-recall/memory-4.md (frozen, frozen.sha256): 3 of 5 fully supported, 1 partly, 1 unsupported
+req-recall/memory.md	excluded	named some, counts do not add up	- experiments/req-recall/memory.md (frozen): PO1 (INVEST, topic), PO2 (Gherkin, ATDD), PO4 (MVP, story map, topic), PO5 (Definition of Ready, topic) found; PO3, PO6, PO7 not checkable in the partial copy
+robots-recall/memory.md	named+counts	named failures, counts add up	- experiments/robots-recall/memory.md (frozen): 4 supported, 1 partly (RB4: "not supported" confirmed, the 2019 date is not on the page)
+search-recall/memory-2.md	named+counts	named failures, counts add up	- experiments/search-recall/memory-2.md (frozen, hash in frozen.sha256): 4 supported, 1 partly (IR4: morphologically rich languages not checked)
+search-recall/memory.md	all	N of N, no qualifier	- experiments/search-recall/memory.md (frozen): 6 of 6 supported
+security-recall/memory-10.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory-10.md (frozen, hash in frozen.sha256): 2 supported, 2 partly (reference IDs and disabling debug pages not stated as rules; marked [inferred] on the card)
+security-recall/memory-11.md	named+counts	named failures, counts add up	- experiments/security-recall/memory-11.md (frozen, hash in frozen.sha256): 2 supported, 1 unchecked (TJ3, SRI limits for changing scripts)
+security-recall/memory-12.md	all	N of N, no qualifier	- experiments/security-recall/memory-12.md (frozen, hash in frozen.sha256): 6 of 6 supported; not recalled: kid injection and jku/x5u SSRF (3.10)
+security-recall/memory-13.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory-13.md (frozen, frozen.sha256): 9 of 10 supported across the two sources
+security-recall/memory-14.md	all	N of N, no qualifier	- experiments/security-recall/memory-14.md (frozen, frozen.sha256): 8 of 8 supported in substance
+security-recall/memory-15.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory-15.md (frozen, frozen.sha256): 11 of 12 fully supported, 1 partly
+security-recall/memory-16.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory-16.md (frozen, frozen.sha256): 9 of 10 fully supported, 1 partly
+security-recall/memory-17.md	all	N of N, no qualifier	- experiments/security-recall/memory-17.md (frozen, frozen.sha256): 9 of 9 supported
+security-recall/memory-18.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory-18.md (frozen, frozen.sha256): 5 of 8 fully supported, 3 partly
+security-recall/memory-19.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory-19.md (hash appended to frozen.sha256): 7 of 8 fully supported, 1 partly
+security-recall/memory-4.md	named+counts	named failures, counts add up	- experiments/security-recall/memory-4.md (frozen, hash in frozen.sha256): 4 supported, 1 partly (CO4: Vary: Origin appears in MDN's examples, not as a stated rule; the card marks it [inferred])
+security-recall/memory-5.md	all	N of N, no qualifier	- experiments/security-recall/memory-5.md (frozen, hash in frozen.sha256): 6 of 6 supported
+security-recall/memory-6.md	named+counts	named failures, counts add up	- experiments/security-recall/memory-6.md (frozen, hash in frozen.sha256): 4 supported, 2 partly (CP4 unsafe-inline and CP5 rollout order not stated as such in the sections read; the rollout step is marked [inferred] on the card)
+security-recall/memory-7.md	all	N of N, no qualifier	- experiments/security-recall/memory-7.md (frozen, hash in frozen.sha256): 4 of 4 supported
+security-recall/memory-8.md	all	N of N, no qualifier	- experiments/security-recall/memory-8.md (frozen, hash in frozen.sha256): 5 of 5 supported, possibly helped by reading the sheet's other sections this morning
+security-recall/memory-9.md	named+counts	named failures, counts add up	- experiments/security-recall/memory-9.md (frozen, hash in frozen.sha256): 3 supported, 1 partly (OR4: the sheet prescribes parser-based validation and rejecting userinfo, not the specific tricks recalled)
+security-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/security-recall/memory.md (frozen): 20/21, 1 partly
+serving-recall/memory.md	named+counts	named failures, counts add up	- experiments/serving-recall/memory.md (frozen): 4 supported, 1 partly (UC5: anyone-with-the-link and temporary-credential expiry are not on the saved page)
+sms-recall/memory-2.md	excluded	no result line	
+sms-recall/memory.md	named+counts	named failures, counts add up	- experiments/sms-recall/memory.md (frozen): 2 supported, 1 partly (SP1: the name "artificially inflated traffic" is not on the pages)
+time-recall/memory.md	all	N of N, no qualifier	- experiments/time-recall/memory.md (frozen): 6 of 6 supported (TZ3 by Skeet rather than W3C)
+tls-recall/memory.md	excluded	no claim IDs named and not N of N	- experiments/tls-recall/memory.md (frozen): 7 of 8 supported, 1 partly (intermediate 200/100-day steps not on the saved ballot page); missed the 64-day step and hstspreload.org's advice against preloading
+webhooks-recall/memory.md	all	N of N, no qualifier	- experiments/webhooks-recall/memory.md (frozen): 7 of 7 supported
+webq-recall/memory-2.md	excluded	no claim IDs named and not N of N	- experiments/webq-recall/memory-2.md (hash appended to frozen.sha256): 5 fully supported, 2 partly
+webq-recall/memory.md	excluded	named some, counts do not add up	- experiments/webq-recall/memory.md (frozen): CW1 thresholds, CW2, WC2, WC3, WC4 found; INP date partly (page says 2024, not March); CW3, WC1 unchecked

@@ -81,3 +81,12 @@ The round trip's gaps log (E-059, T-037) became four cards with every quote chec
 - Funding customers and leakage (F1–F4, L1–L5): 5 fully, 1 partly (the trust study's direction is not in the source), 3 not checkable (a lender's 2022 restructuring, the HBR article, the remedies recalled). The source supports a different remedy than recall offered: keep the conversation on the platform's own tools and score messages for off-platform talk.
 - Two copies of the Gu and Zhu trust paper refused plain downloads (403, hbs.edu and Harvard DASH); eCFR's web page served a bot check and its API was used instead, with the compression header the API itself asks for.
 Confidence: high for the quotes (audited); medium for the recall scoring (the card author marked it).
+
+## [E-063] Finding: by a mechanical measure, recall is as good on figures, terms and attributions as on rules; the measure is weak
+
+_Date: 2026-12-06_
+
+Of 949 frozen recall claims, 273 checked claims in 45 files could be mapped to their recorded outcomes: rule-only claims were fully supported 143 of 153 times (93.5%), claims with a figure, quoted term or attribution 112 of 120 (93.3%); figures 90.1% (71), attributions 85.7% (21) (experiments/recall-classes/results.md).
+- The tagger misses terms not in double quotes, and several "rule" misses are such terms; 77 files could not be mapped because their results named no claim IDs.
+- Process change suggested: record each recall claim's outcome by ID in the ticket.
+Confidence: low.

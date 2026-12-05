@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 215 · Are recall misses concentrated in attributions, terms and figures? (E-063, T-025) · 2026-12-06
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 215 · Are recall misses concentrated in attributions, terms and figures? (E-063, T-025) · 2026-12-06
 
 1. **WHERE WE ARE.** About 150 frozen recall files exist; the impression
    that misses cluster in attributions, terms and figures came from
@@ -29,7 +35,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The card-writing rule rests on an
    impression.
 
-## Closed cards
+   **Result.** Second branch by the frozen measure: rule-only claims 93.5%
+   fully supported, claims with a figure, term or attribution 93.3% (273
+   checked claims, 45 of 122 files mappable). Not conclusive: the tagger
+   misses unquoted terms, and the files that could not be mapped probably
+   hold more of the misses.
 
 ### Card 214 · Four cards for the gaps the round trip exposed (R-190, T-037) · 2026-12-05
 

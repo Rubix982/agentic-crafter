@@ -1,0 +1,6 @@
+checked claims: 273
+rule only:                      143/153 = 0.935
+figure, term or attribution:    112/120 = 0.933
+  figure (any):                 64/71 = 0.901
+  term (any):                   49/51 = 0.961
+  attribution (any):            18/21 = 0.857

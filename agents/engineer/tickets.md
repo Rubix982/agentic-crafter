@@ -1845,7 +1845,7 @@ markers and finished normally; report costs and refusals.
 
 ### E-063 · Recall misses by claim class (T-025)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -1864,6 +1864,9 @@ reports full-support rates by class. No billed calls.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/recall-classes/ (design.md, tag.py, claims.tsv and frozen-claims.sha256, outcomes.py, outcomes.tsv, mapping.tsv, tally.py, result.txt, results.md)
+- agents/shared/findings.md → "[E-063]"; T-025 answered
+- Result: 93.5% vs 93.3%, no clustering by the frozen measure; limits stated.
 
-**Closed:** —
+**Closed:** 2026-12-06
