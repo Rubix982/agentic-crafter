@@ -5270,3 +5270,29 @@ are not legal advice.
 - agents/shared/findings.md → [R-190]; T-037 answered
 
 **Closed:** 2026-12-05
+
+### R-191 · Keep acquired companies' cases current: Cursor, Fin (T-019)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** low
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+
+**Description:**
+Live card in CARD.md (Card 218); the user asked to work on the free
+checks, T-019 among them. No recall test: the events are after the
+model's training cutoff. Fetch with plain curl, no workarounds: cursor.com
+(home page and any announcement it links), the acquirer's announcement if
+one is linked, fin.ai and Salesforce's newsroom for the Fin acquisition.
+Update the Cursor line in company.compete-or-avoid and the Fin line in
+company.pricing only where a primary, dated source confirms; register new
+keys in company_audit.py and company-brain/lookup.py; add evidence only if
+a quote is checked. Write a re-check rule in company-brain/SKILL.md
+Limits. Audit; reinstall; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

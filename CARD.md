@@ -11,9 +11,23 @@
 
 ---
 
-## Live card
+## Live card · Card 218 · Keep acquired companies' cases current (R-191, T-019) · 2026-12-06
 
-None open.
+1. **WHERE WE ARE.** Two cases may be out of date: cursor.com read "Cursor
+   is now Grok Build" on 2026-12-04, and a secondary source said Salesforce
+   completed buying Fin in September 2026 (T-019).
+2. **WHAT WE ARE DOING.** Fetch dated primary sources for both, update the
+   case lines in company.compete-or-avoid and company.pricing only where
+   they confirm a change, and write a rule for re-checking cases.
+3. **WHY.** It is not known whether the cards now describe companies that
+   no longer exist in that form.
+4. **WHAT IS AFFECTED.** core.md and money-and-people.md case lines and
+   headers; company_audit.py and lookup.py keys; company SKILL.md Limits.
+5. **CONCLUSION IF WE DO IT.** Confirmed by a primary source: the cases
+   carry a dated update. Not confirmed: the cases stay, with a note that a
+   change was reported but not confirmed.
+6. **CONSEQUENCE OF NOT DOING IT.** Answers keep citing Cursor and Fin as
+   independent companies after they may not be.
 
 ## Closed cards
 
