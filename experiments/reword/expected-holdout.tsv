@@ -1,0 +1,9 @@
+question_id	rank	screen	expected_cards
+461656	11	pass	ddia.source-of-truth, ddia.oltp-vs-analytics, ddia.raw-data-first
+460790	12	pass	ddd.database-role, ddd.stored-data-breaks-rules
+461600	13	pass	microservices.one-program-or-many, cleanarch.separate-running-pieces
+460656	14	pass	accelerate.release-independently, aip.what-breaks-clients, microservices.api-change-policy
+461165	15	pass	bl.queue-backlog, ddia.queue-or-log, releaseit.behaviour-when-overloaded
+461202	16	pass	fds.normalise-or-denormalise, hpm.many-queries-or-one, sdi.read-write-ratio
+461009	17	pass	net.what-the-internet-can-reach, bsrs.front-layer
+460678	18	pass	accelerate.test-in-isolation, accelerate.team-changes-alone, pragprog.one-change-one-module
