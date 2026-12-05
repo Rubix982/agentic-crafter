@@ -10,18 +10,22 @@ BRAINS = [ROOT / "system-design-brain", ROOT / "coding-styles-brain", ROOT / "co
 BEGIN, END = "=== FIRST RELEASE DESIGN ===", "=== END ==="
 SPEC = (f"A founding team of two to four engineers starts building this next month. Write the first-release design between the lines {BEGIN} and {END}, "
         "at most 1,500 words with one Mermaid diagram: what gets built, what is bought, what is done by hand and what is deferred (each with its reason), "
-        "the decisions kept, grouped by the failure each prevents, and the questions left to the founders.")
+        "the decisions kept, grouped by the failure each prevents, and the questions left to the founders. Write your whole answer as text in this reply: "
+        "do not create files or run commands to draft it or count words; keep the design near the limit by eye.")
 def inputs(s):
     sysdef = (HERE / "runs/system" / f"{s}.md").read_text()
     sysdef = re.split(r"(?mi)^#+\s*appendix", sysdef)[0]
     return f"<company_analysis>\n{(HERE / 'runs/business' / f'{s}.md').read_text()}\n</company_analysis>\n\n<full_system_definition>\n{sysdef}\n</full_system_definition>\n\n"
+def indexes():
+    return "".join(f"<index brain=\"{b.name}\">\n" + subprocess.run(["python3", str(b / "lookup.py"), "index"], capture_output=True, text=True).stdout + "</index>\n" for b in BRAINS)
 R_STEPS = ("Work through these steps before the final design, each written as a handoff of at most 300 words for the next step:\n"
            "F2 coding: consult the coding-styles brain on the modules (boundaries, parsing, errors, effects, tests); hand the company step the build effort, risk and hard-to-undo decisions per capability.\n"
            "F3 company: consult the company brain (what to build first, test demand, what not to build, first customers, team, money, pricing, competition, top risks); give a verdict on what to build, buy, do by hand or drop.\n"
            "B1 company to coding: turn the verdict into constraints and coding directions for the first release.\n"
            "B2 coding to system design: the modules that exist in the first release and what is deferred, as system-design questions.\n"
            "B3 system design: consult the system-design brain's cards and their 'skip when' lines for what to keep and what to defer, then write the final design.\n"
-           "Run each lookup as one plain python3 command with the full path (system design: {sd}/lookup.py, coding: {cs}/lookup.py, company: {co}/lookup.py), several IDs per show; no cd, loops or variables. "
+           "The three brains' indexes are below, so do not run index. For each brain run show at most twice, each time with all the card IDs you need, as one plain python3 command with the full path "
+           "(system design: {sd}/lookup.py show ID ID ..., coding: {cs}/lookup.py show ..., company: {co}/lookup.py show ...); no cd, loops or variables. "
            "Do not mention the brains or cards inside the final design.\n\n")
 def gen():
     skills = OUT / "_three-skills.md"; skills.write_text("\n\n---\n\n".join((b / "SKILL.md").read_text() for b in BRAINS))
@@ -29,13 +33,13 @@ def gen():
         for arm in "RP":
             f = OUT / f"{s}-{arm}.json"
             if f.exists(): continue
-            if total() > 6: sys.exit("E-060 cost cap reached")
+            if total() > 10: sys.exit("E-060 cost cap reached")
             if arm == "R":
-                prompt = inputs(s) + R_STEPS.format(sd=BRAINS[0], cs=BRAINS[1], co=BRAINS[2]) + SPEC
-                extra = ["--allowedTools", "Bash(python3:*)", "Read"] + sum((["--add-dir", str(b)] for b in BRAINS), []) + ["--append-system-prompt-file", str(skills)]
-                log = claude(prompt, "claude-opus-5-5", 2.50, extra, timeout=2400)
+                prompt = inputs(s) + indexes() + "\n" + R_STEPS.format(sd=BRAINS[0], cs=BRAINS[1], co=BRAINS[2]) + SPEC
+                extra = ["--tools", "Bash", "--allowedTools", "Bash(python3:*)"] + sum((["--add-dir", str(b)] for b in BRAINS), []) + ["--append-system-prompt-file", str(skills)]
+                log = claude(prompt, "claude-opus-5-5", 4.00, extra, timeout=2400)
             else:
-                log = claude(inputs(s) + SPEC, "claude-opus-5-5", 0.80, timeout=1200)
+                log = claude(inputs(s) + SPEC, "claude-opus-5-5", 1.50, ["--tools", ""], timeout=1200)
             f.write_text(clean(log)); (OUT / f"{s}-{arm}.md").write_text(log.get("result", ""))
             print("gen", s, arm, log.get("total_cost_usd"), log.get("num_turns"), len(log.get("permission_denials") or []), flush=True)
 PREFIXES = sorted({l.split(".")[0] for b in BRAINS for l in subprocess.run(["python3", str(b / "lookup.py"), "index"], capture_output=True, text=True).stdout.splitlines() if "." in l.split(" ")[0]})
@@ -58,9 +62,9 @@ def judge():
             for k, order in enumerate((("R", "P"), ("P", "R")), 1):
                 f = OUT / f"judge-{s}-{model}-{k}.json"
                 if f.exists(): continue
-                if total() > 6: sys.exit("E-060 cost cap reached")
+                if total() > 10: sys.exit("E-060 cost cap reached")
                 texts = {"R": R, "P": P}; labels = {"X": order[0], "Y": order[1]}
-                log = claude(JUDGE.format(analysis=analysis, x=texts[order[0]], y=texts[order[1]]), model, 0.40, timeout=900)
+                log = claude(JUDGE.format(analysis=analysis, x=texts[order[0]], y=texts[order[1]]), model, 0.40, ["--tools", ""], timeout=900)
                 mm = re.search(r"\{.*\}", log.get("result", ""), re.S)
                 try: v = json.loads(mm.group(0)) if mm else None
                 except json.JSONDecodeError: v = None

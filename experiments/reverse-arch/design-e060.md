@@ -22,3 +22,5 @@
 **Correction (before any call).** The second company was typed as co3 before the draw ran; `random.Random("E-060").choice` over the sorted list gives co10, which `rt_test.py` uses. The companies are co9 and co10.
 
 **Second correction (after the first run).** The earlier correction was also wrong: it came from drawing over an unsorted list typed by hand. `rt_test.py` draws over the sorted list, which gives co5, and co5 is what ran. The companies are co9 and co5.
+
+**Rerun (approved by the user after the failed first run; changes fixed before any new call).** Every prompt now says to write the whole answer as text in the reply, with no files and no word counting. The plain arm and the judges run with no tools at all (`--tools ""`). The round-trip arm gets the three brains' indexes in its prompt and may call `show` at most twice per brain, with only Bash allowed for `python3` lookups. Caps: round trip $4.00, plain cut $1.50, judge $0.40; the rerun stops if its own total passes $10 (first-run files moved to `runs/rt-test/run1/`). Companies, judging and the frozen bands are unchanged.
