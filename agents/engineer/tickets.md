@@ -1684,3 +1684,31 @@ point per five brainstormed and one changed decision. No billed calls.
 - Result: 29 sharpened, 5 confirmed, 1 changed, 5 no card, 5 added; 34 system-design and 8 coding cards opened, all used; $0.
 
 **Closed:** 2026-12-05
+
+### E-058 · System definitions for nine companies via paid sessions with both brains (T-033)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 2h
+
+**Description:**
+Live card Card 210; the user chose paid sessions with both brains for the
+nine companies after the E-057 pilot. Design in
+experiments/reverse-arch/design-e058.md (frozen before any call).
+sysdef.py runs one Opus 5.5 claude -p session per company with both
+SKILL.md files appended and both lookup tools allowed; input is the
+company's E-056 analysis plus its documented product sections; output is
+the nine-section system definition with an appendix of brainstorm marks
+and a JSON line of counts (runs/system/, local). Caps $2.50 per session,
+$12 total. Then spot-check two companies' [changed] points against the
+named cards, count refusals, and test the prediction (median adds at
+least 1/8, changes at six or more companies).
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

@@ -11,9 +11,23 @@
 
 ---
 
-## Live card
+## Live card · Card 210 · System definitions for nine companies, paid sessions with both brains (E-058, T-033) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** In the one-company pilot the cards sharpened 29 of 40
+   points, changed 1 and added 5 (E-057).
+2. **WHAT WE ARE DOING.** Run one paid session per remaining company with
+   both brains and the pilot's method, collect the nine system
+   definitions and their counts, and spot-check two companies' changes
+   against the cards.
+3. **WHY.** It is not known whether the pilot's pattern holds across
+   companies.
+4. **WHAT IS AFFECTED.** T-033; nine local system definitions; E-049
+   (refusals counted).
+5. **CONCLUSION IF WE DO IT.** Median adds of at least one per eight and
+   changes at six or more companies: the pattern holds. Otherwise the
+   pilot was atypical.
+6. **CONSEQUENCE OF NOT DOING IT.** Nine of the ten companies stay
+   without a system definition.
 
 ## Closed cards
 

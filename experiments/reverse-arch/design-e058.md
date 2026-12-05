@@ -1,0 +1,11 @@
+# E-058 · System definitions for nine companies, one paid session each with both brains (T-033)
+
+**Why.** The user chose to run the other nine companies of E-056 as paid sessions with the system-design and coding-styles brains, after the inline pilot (E-057). It is not known whether the pilot's pattern (cards mostly sharpen, change about one decision, add about one point per eight) holds across companies or was one company's accident.
+
+**Sessions** (`sysdef.py`). One `claude -p` session per company, Opus 5.5, in an empty temporary folder, with both brains' SKILL.md appended, tools `Bash(python3:*)`, `Bash(cd:*)`, `Read`, and `--add-dir` for both brain folders. Input: the company's E-056 analysis and the product sections its own docs list (none for the two without docs). The same method as E-057: (1) a numbered brainstorm of 30 to 40 design points before any card; (2) consult the cards (each lookup as one plain `python3 <path>/lookup.py ...` command, several IDs per `show`; no `cd`, loops or variables) and mark each point confirm, sharpen or change, then add points from cards that match none; (3) write the system definition in the pilot's nine sections, marking [changed] and [added], with the brainstorm and marking in an appendix, and end with one JSON line of counts. Caps: $2.50 per session; the run stops if E-058's total passes $12. Outputs stay local (named companies).
+
+**Checks.** Counts are self-reported by each session, parsed from its JSON line. The card author spot-checks two companies, drawn with `random.Random("E-058")`: every [changed] point is compared with the card the session names (opened with `show`); a change the card does not support is counted as a false claim. Refused commands are counted per session (E-049).
+
+**Prediction** (frozen with this file). Across the nine: the median of added ÷ brainstormed is at least 1/8, and at least six of the nine report one or more changed decisions. If both hold, the pilot's pattern holds across companies; if either fails, the pilot was atypical and the cards' contribution is smaller than it suggested.
+
+**Limits.** Self-reported counts (checked on two); one session per company; the sessions are Claude models judging their own points; no plain-session comparison.
