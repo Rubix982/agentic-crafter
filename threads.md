@@ -228,11 +228,11 @@ kept from going stale?
 
 ### T-024 · Does system-design search find the right cards for questions written by someone other than the card author?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-018
 **Opened:** 2026-12-04
 **Question:** E-038's 20 questions were written by the author of most expected cards, and the current search already found 23 of 24 in the top 20. Using questions written by the user or taken verbatim from real conversations (with expected cards fixed before searching), is recall still near the ceiling, and do stemming or synonyms then help?
-**Answer:** —
+**Answer:** E-064 (findings [E-064]): no; on 8 public questions search found 13 of 21 expected cards in the top 20 (author's wording: 23 of 24), and stemming or synonyms made it worse. The worst-found cards are T-013's targets.
 
 ### T-025 · Is Claude's recall of a source weaker on attributions, exact terms and figures than on its general rules?
 

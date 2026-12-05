@@ -9,3 +9,5 @@
 **Predictions** (frozen with this file). Primary, base search: at least 17 of 21 in the top 20 (0.80): search holds near its ceiling on others' wording, and T-013 is a polish. Fewer than 13 (0.60): search is weak on others' wording, and rewording the worst-found cards (T-013) is worth doing. Stemming or synonyms "help" if either finds 2 or more extra links over base.
 
 **Limits.** Eight questions; the expected cards are the card author's choice; long question bodies make long queries, unlike E-038's one-line questions.
+
+**Correction (before any search).** expected.tsv holds 21 links to 19 distinct cards, not 17 as written above.

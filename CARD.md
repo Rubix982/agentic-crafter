@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 216 · System-design search on questions someone else wrote (E-064, T-024) · 2026-12-06
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 216 · System-design search on questions someone else wrote (E-064, T-024) · 2026-12-06
 
 1. **WHERE WE ARE.** Search found 23 of 24 expected cards in the top 20
    on questions written by the card author (E-038).
@@ -27,7 +33,9 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Search quality on real questions stays
    assumed from the author's own.
 
-## Closed cards
+   **Result.** Between the bands, at the edge of "weak": 13 of 21 expected
+   cards in the top 20 (author's own wording: 23 of 24); stemming and
+   synonyms lost 2 each. The worst-found cards go to T-013.
 
 ### Card 215 · Are recall misses concentrated in attributions, terms and figures? (E-063, T-025) · 2026-12-06
 

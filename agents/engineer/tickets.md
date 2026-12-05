@@ -1873,7 +1873,7 @@ reports full-support rates by class. No billed calls.
 
 ### E-064 · System-design search on public questions (T-024)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -1890,6 +1890,9 @@ No billed calls.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/search-public/ (design.md, expected.tsv, frozen.sha256, run.py, results.txt, results.md)
+- system-design-brain/SKILL.md search note; agents/shared/findings.md → "[E-064]"; T-024 answered
+- Result: 13 of 21 in the top 20; stemming and synonyms −2.
 
-**Closed:** —
+**Closed:** 2026-12-06

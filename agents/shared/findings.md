@@ -90,3 +90,10 @@ Of 949 frozen recall claims, 273 checked claims in 45 files could be mapped to t
 - The tagger misses terms not in double quotes, and several "rule" misses are such terms; 77 files could not be mapped because their results named no claim IDs.
 - Process change suggested: record each recall claim's outcome by ID in the ticket.
 Confidence: low.
+
+## [E-064] Finding: system-design search is much weaker on other people's wording
+
+_Date: 2026-12-06_
+
+On the 8 public design questions of E-051, verbatim, search put 13 of 21 expected cards (fixed before searching) in the top 20 and 8 in the top 5; on the card author's one-line questions (E-038) it had put 23 of 24 in the top 20. Light stemming and synonyms each lost 2 links. Worst-found: pragprog.test-the-risky-parts-cheaply (251st), ddd.rule-as-object (118th), microservices.api-change-policy (96th) (experiments/search-public/results.md).
+Confidence: medium (eight questions; expected cards chosen by the card author).

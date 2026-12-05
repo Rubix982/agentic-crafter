@@ -284,3 +284,4 @@
 ## 2026-12-06 · Session (free checks: T-025, T-024, T-013, T-012, T-011, T-019)
 
 - [E-063] Recall misses by claim class: no clustering by a mechanical measure (93.5% vs 93.3%), weak measure — experiments/recall-classes/results.md
+- [E-064] System-design search on public questions: 13 of 21 expected cards in the top 20 (author's wording 23 of 24); stemming and synonyms −2 — experiments/search-public/results.md
