@@ -358,3 +358,12 @@ _Date: 2026-12-05_
 **Rationale:** E-061 fell in the first frozen band (at least +0.5 and 6 of 8).
 **Alternatives rejected:** naming the criteria as a cheaper equivalent (the control did not support it).
 **Revisit if:** other companies, other judges or a person reverse the result.
+
+## [E-066] Decision: the system-design brain can fetch its own web sources, with a quote check
+
+_Date: 2026-12-06_
+
+**Decision:** `lookup.py fetch DOC` downloads a cited web source into the user's sources/ folder and reports, card by card, whether the quote is still on today's copy.
+**Rationale:** Saved copies are not shipped (third-party material), so `page` could not show web sources on a fresh clone; E-028 deferred a fetch because pages change, and the per-card quote check turns that risk into a visible warning instead of a silent swap.
+**Alternatives rejected:** shipping the copies (the user keeps third-party material out of the public repo); fetching without a check (a changed page would look verified).
+**Revisit if:** many sources refuse scripted fetches, or pages change often enough that warnings become noise.

@@ -20,6 +20,7 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
   `[doc ...]` key in the source line: `page aws-isolation 12`,
   `page local-first 172`, or
   `page azure-tenant-lifecycle coordinate` (words from a section heading).
+- `fetch DOC`: download a web source the cards cite into `sources/` (saved copies are not shipped), then say whether each citing card's quote is still on today's copy; a page that answers with a refusal or a bot check is reported, not kept.
   The books and saved web pages are not shipped with the skill. When a source
   is missing, `page` prints the recorded check for that page instead (which
   card, where the quote was found, when) and, for web sources, the original

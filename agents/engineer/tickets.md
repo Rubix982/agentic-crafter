@@ -1924,3 +1924,34 @@ if the hold-out is not worse. No billed calls.
 - Result: hold-out 13 → 13, development 13 → 18 (fitted).
 
 **Closed:** 2026-12-06
+
+### E-066 · A fetch command for the system-design brain's web sources (T-011)
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+
+**Description:**
+The user asked to work on the free checks, T-011 among them. Add
+`lookup.py fetch DOC [--force]`: take the URL from source-urls.tsv (or the
+card header), download it with plain urllib (gzip accepted, as eCFR's API
+requires), strip HTML or convert a PDF to text, save it where `page`
+looks, then report for every card citing `[doc DOC]` whether its evidence
+quote is on today's copy, with the date the card was checked against. Do
+not overwrite an existing copy without --force; do not retry a refusal; do
+not keep a short copy that lacks a cited quote (a bot check or moved
+page). Point ecfr-64-1200 at the eCFR API URL its saved copy came from.
+
+**Process lapse:** the code was written and tested before this ticket was
+opened; the ticket records the work afterwards (as on R-050 and R-056).
+
+**Blockers:** none
+
+**Artifacts:**
+- system-design-brain/lookup.py (fetch), SKILL.md tool list, source-urls.tsv (ecfr-64-1200 → API URL)
+- Tested on a scratch copy without sources/: stripe-idempotency and stripe-destination-charges (HTML, quotes found), fcc-24-17 (PDF), ecfr-64-1200 (web page gave a 187-word bot check, which is why the short-copy rule exists; the API URL then gave the full text and the quote was found)
+- T-011 answered; T-012 dropped
+
+**Closed:** 2026-12-06

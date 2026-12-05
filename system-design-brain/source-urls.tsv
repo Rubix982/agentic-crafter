@@ -208,5 +208,5 @@ mail-pecr22	https://www.legislation.gov.uk/uksi/2003/2426/regulation/22
 stripe-connect-accounts	https://docs.stripe.com/connect/accounts
 stripe-destination-charges	https://docs.stripe.com/connect/destination-charges
 stripe-direct-charges	https://docs.stripe.com/connect/direct-charges
-ecfr-64-1200	https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200
+ecfr-64-1200	https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-47.xml?part=64&section=64.1200
 fcc-24-17	https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf

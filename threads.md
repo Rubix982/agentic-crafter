@@ -124,19 +124,19 @@ kept from going stale?
 
 ### T-011 · A fetch command for the web sources
 
-**Status:** open
+**Status:** answered
 **Parent:** T-010
 **Opened:** 2026-11-28
 **Question:** Should `lookup.py fetch DOC` download a web source from source-urls.tsv into the user's own sources/ folder? Deferred in E-028 because some provider pages have changed since they were cited, so a fresh copy may not contain the quote; verified.tsv says which version was checked.
-**Answer:** —
+**Answer:** E-066: yes; `lookup.py fetch DOC` downloads from source-urls.tsv into sources/, then reports for each citing card whether its quote is on today's copy, so a changed page shows up instead of silently replacing the checked one; a short page without the quote (a bot check) is not kept.
 
 ### T-012 · What did the `show` bug cost the earlier design sessions?
 
-**Status:** open
+**Status:** dropped
 **Parent:** T-010
 **Opened:** 2026-11-28
 **Question:** Before E-028, `show` dropped 18% of branch lines (88 cards, mostly web-source cards). Rerunning one E-020 design with the fixed `show` would measure how much the hidden branches changed the result.
-**Answer:** —
+**Answer:** Dropped 2026-12-06: the bug was fixed in E-028, every design since uses the fixed `show`, and no decision depends on what it cost before; field 6 of a card came out as 'nothing changes'.
 
 ### T-013 · Reword the cards search finds worst
 

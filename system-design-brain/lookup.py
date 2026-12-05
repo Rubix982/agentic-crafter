@@ -7,6 +7,8 @@
   lookup.py page BOOK PAGE         text of the cited page from the PDF (needs pdftotext); without the
                                    book, the recorded checks for that page
   lookup.py page DOC [PAGE|WORDS]  a web source's saved copy (the [doc ...] key in a card's source line)
+  lookup.py fetch DOC [--force]    download a web source from its original URL into sources/, then say
+                                   whether each citing card's quote is still on today's copy (T-011)
 
 BOOK is the id prefix: ddia ddd cleanarch releaseit sre bsrs sdi goos pragprog
 accelerate mmm microservices ir. PAGE is the page number exactly as the card cites it.
@@ -332,6 +334,60 @@ def unavailable(key, what, keep):
     if not rows: print("no recorded check matches; rely on the card's quote and say it was not re-read")
 
 
+def _text_from_html(h):
+    h = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer)[^>]*>.*?</\1>", " ", h)
+    h = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h[1-6]|tr|section|pre)>", "\n", h)
+    import html as _h
+    t = _h.unescape(re.sub(r"<[^>]+>", " ", h))
+    return "\n".join(l for l in (re.sub(r"[ \t]+", " ", x).strip() for x in t.splitlines()) if l)
+
+
+def _norm(s):
+    s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"').replace("\u2014", "-").replace("\u2013", "-")
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def fetch(key, force, cs):
+    """T-011: fetch a web source the cards cite, save it where `page` looks, and check each citing card's quote on it."""
+    import urllib.request, urllib.error
+    if key not in WEB: print(f"unknown DOC {key}; see the [doc ...] keys in the cards' source lines"); return
+    rel, off = WEB[key]; dest = HERE / "sources" / rel
+    url = source_url(key)
+    if not url: print(f"{key}: no URL recorded in source-urls.tsv or the card headers"); return
+    if dest.exists() and not force: print(f"{key}: a saved copy already exists ({dest}); use --force to replace it"); return
+    req = urllib.request.Request(url, headers={"User-Agent": "system-design-brain lookup.py (fetch)", "Accept-Encoding": "gzip"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            body, ctype = r.read(), r.headers.get("Content-Type", "")
+            if r.headers.get("Content-Encoding", "") == "gzip":
+                import gzip; body = gzip.decompress(body)
+    except urllib.error.HTTPError as e:
+        print(f"{key}: the site answered {e.code} for {url}; not retried (some sites refuse scripts)"); return
+    except Exception as e:
+        print(f"{key}: could not fetch {url} ({e})"); return
+    dest.parent.mkdir(exist_ok=True)
+    if "pdf" in ctype or url.lower().endswith(".pdf") or body[:4] == b"%PDF":
+        pdf = dest.with_suffix(".pdf"); pdf.write_bytes(body)
+        if rel.endswith(".pdf"): text = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True).stdout
+        else:
+            text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+            dest.write_text(text)
+    else:
+        text = _text_from_html(body.decode("utf-8", errors="replace")) if "<" in body[:2000].decode("utf-8", "replace") else body.decode("utf-8", errors="replace")
+        dest.write_text(text)
+    print(f"{key}: saved {url} -> {dest} ({len(text.split())} words)")
+    rows = {r[0]: r for r in record()}; page = _norm(text); missing = 0
+    for cid, b in cs.items():
+        if f"[doc {key}]" not in field(b, "source"): continue
+        q = field(b, "evidence").strip().strip('"\u201c\u201d')
+        found = _norm(q) in page; missing += not found
+        when = rows.get(cid, [None] * 5)[4] or "no recorded date"
+        print(f"  {cid}: quote {'found on today' + chr(39) + 's copy' if found else 'NOT found on today' + chr(39) + 's copy; the card was checked against the copy of ' + when + ' (verified.tsv)'}")
+    if missing and len(text.split()) < 400:
+        dest.unlink(missing_ok=True)
+        print(f"  today's copy is only {len(text.split())} words and lacks a cited quote: probably a bot check or a moved page; not kept. Open {url} in a browser.")
+
+
 def field(block, name):
     m = re.search(rf"^- {name}: (.+)$", block, re.M)
     return m.group(1).strip() if m else ""
@@ -382,6 +438,8 @@ def main(argv):
                     lines.append(s)
             lines += ["source: " + field(b, "source"), "evidence: " + field(b, "evidence"), checked_line(cid, rows)]
             print("\n".join(lines) + "\n")
+    elif cmd == "fetch" and args:
+        fetch(args[0], "--force" in args[1:], cs)
     elif cmd == "page" and args and args[0] in WEB:
         rel, off = WEB[args[0]]
         src = HERE / "sources" / rel
