@@ -16,6 +16,7 @@ Cards on everyday coding decisions where programming schools give different advi
 38 cards as of 2026-12-05; `index` lists them all. Of the first seventeen, four are on testing (cards/testing.md): test first or after, mocks or real collaborators, changing untested code, examples or properties, from Clean Code ch. 9, GOOS, Working Effectively with Legacy Code, the QuickCheck paper and Fowler's "Mocks Aren't Stubs". The first thirteen, as of 2026-11-28: six from SICP (2nd ed.), Clean Code (2008) and Refactoring (1st ed., 1999), and four that add functional voices: Hughes, "Why Functional Programming Matters"; Moseley & Marks, "Out of the Tar Pit"; King, "Parse, don't validate"; Minsky, "Effective ML Revisited"; Wlaschin, "Against Railway-Oriented Programming"; Seemann, "Impureim sandwich". Three more (and a fourth voice on function size) form a simplicity dial: Hickey, "Simple Made Easy"; Metz, "The Wrong Abstraction"; Fowler, "Yagni"; Carmack on inlined code; tef, "Write code that is easy to delete, not easy to extend".
 
 Tool: `python3 <this skill's folder>/lookup.py`
+Run each lookup as one plain `python3` command with the full path, several IDs per `show`; restricted sessions refuse `cd`, loops and shell variables (E-049).
 - `index`: one line per card (short; read it whole).
 - `search TEXT...`: top 10 cards for a coding decision.
 - `show ID...`: the whole card, then a `checked:` line per quote saying where it was found when audited.

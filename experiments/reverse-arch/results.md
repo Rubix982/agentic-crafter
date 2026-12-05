@@ -122,3 +122,29 @@ One first mark was reversed while working: the ledger point looked "changed" by 
 **Prediction: between the two frozen branches.** One decision changed (the first branch's condition), but the cards added 5 points to 40, one per eight, below the bar of one per five and above the floor of one per ten. E-016 (a blank brief) had 11 added to 41. A possible reason, not tested: starting from a checked capability map and an API reference leaves fewer gaps for the cards to fill, so they sharpen more (29 of 40 here, 22 of 41 in E-016) and add less.
 
 **Limits.** One company; the same author brainstormed, chose the cards, marked and wrote, so this is not blind; the counts say what the cards did, not that the design is better. Reading the index and 42 cards cost roughly 40,000 tokens of context.
+
+# E-058 results · system definitions for nine companies, paid sessions with both brains (T-033)
+
+_2026-12-05. Design: [design-e058.md](design-e058.md), frozen in 08481c0. Seven of nine sessions ran before the $12 cap stopped the run (sessions cost $1.54 to $2.00, above the $1 to $1.50 expected); total $12.56. Two companies (co9, co10) are not done. Outputs stay local._
+
+Counts as reported by each session (one JSON line at the end of its output):
+
+| Company | Brainstormed | Sharpened | Confirmed | Changed | No card | Added | Cards opened | Cost |
+|---|---|---|---|---|---|---|---|---|
+| co1 | 40 | 32 | 5 | 2 | 1 | 25 | 80 | $1.67 |
+| co3 | 40 | 31 | 5 | 4 | 0 | 11 | 80 | $1.95 |
+| co4 | 40 | 30 | 5 | 2 | 3 | 12 | 90 | $1.54 |
+| co5 | 40 | 32 | 4 | 2 | 2 | 19 | 94 | $2.00 |
+| co6 | 40 | 31 | 2 | 2 | 5 | 20 | 102 | $1.98 |
+| co7 | 40 | 29 | 7 | 3 | 1 | 7 | 87 | $1.71 |
+| co8 | 38 | 26 | 7 | 4 | 1 | 14 | 95 | $1.71 |
+
+**Prediction holds, and the last two companies cannot change it.** Median added per point brainstormed is 0.37 (14 of 38), against a bar of 1/8; the lowest is 0.175. Every one of the seven reports at least one changed decision (bar: six of nine).
+
+**Spot check** (two companies drawn with `random.Random("E-058")`: co5 and co3). All six changed decisions were compared with the cards the sessions named, and every one is supported by its card: checkout pages kept free of customers' custom code and third-party tags, with user content on separate domains; an A/B-testing visitor identifier that needs consent in the EU (the card also carries the UK statistics exception of 5 February 2026, which the output cites correctly); private guest pages kept out of the CDN; buying a commerce platform behind a translation layer, with Evans's warning on integration cost; in-app purchase, in-app account deletion and a private login for the mobile apps; and accepting a race on a registry's last requested unit and apologising with credit, never losing or double-counting an order. No false claims.
+
+**Against the pilot.** The sessions opened 80 to 102 cards each, against 42 in the inline pilot (E-057), and added 7 to 25 points against 5. The pilot's lower count came at least partly from opening fewer cards to save context, so it understated what the cards add.
+
+**Refused commands: none.** With each lookup asked for as one plain `python3` command, the seven sessions had 0 refusals, against 28 in 24 brain answers in E-051 and 88 in E-047. E-049 is closed with that line added to all four SKILL.md files.
+
+**Limits.** Counts are self-reported; only the changes, at two companies, were checked. One session per company; no plain session to compare with, so this says what the cards did, not that the designs are better than they would have been without them.

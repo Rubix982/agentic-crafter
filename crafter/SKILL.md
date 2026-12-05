@@ -8,6 +8,7 @@ description: One entry point to every brain in this project (system design, codi
 One lookup across all brains. Each brain keeps its own cards, rules and checked quotes; this skill only finds and opens them.
 
 Tool: `python3 <this skill's folder>/lookup.py`
+Run each lookup as one plain `python3` command with the full path, several IDs per `show`; restricted sessions refuse `cd`, loops and shell variables (E-049).
 - `brains`: each brain, how many cards it has, what it covers.
 - `search TEXT...`: the top cards in each brain for the task, ranked within each brain so the large system-design brain does not drown the small ones. A question that mixes several concerns is also searched clause by clause.
 - `show ID...`: the full card from the brain that owns it, with its `checked:` lines.

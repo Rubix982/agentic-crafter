@@ -9,7 +9,7 @@ Cards on founder decisions. Each card has: the decision and its **dial**; what e
 
 Cards by file (53 as of 2026-12-05; `index | wc -l` for the current count): testing demand, competing or avoiding, team size and capital, cheaper good-enough products, customer interviews, owning AI output (core.md); first customers, distribution, doing things that don't scale, positioning (market.md); search and AI answers, first sales, negotiating (channels.md); pricing, free or paid, pivot or persevere, first hires, interviews, is it working, founder foundations (money-and-people.md); what not to build, raising or bootstrapping, SAFEs, selling, default alive, running a raise, which entity (focus-and-money.md); estimates, feedback and delays, circle of competence, risks, sunk costs and other decisions under uncertainty (deciding.md, ids decide.*, backed by measured evidence rather than funded companies where any exists); trust and conflict, control, pay, one-on-ones, letting people go, management debt (team.md). In the first batch, two of ten pieces of classic advice broke against 2026 cases (company.compete-or-avoid, company.team-size-and-capital); the rest held, often in a changed form.
 
-Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `page`), the same commands as the other brains.
+Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `page`), the same commands as the other brains. Run each lookup as one plain `python3` command with the full path, several IDs per `show`; restricted sessions refuse `cd`, loops and shell variables (E-049).
 
 ## Workflow
 

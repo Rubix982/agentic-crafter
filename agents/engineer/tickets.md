@@ -1377,7 +1377,7 @@ as E-045.
 
 ### E-049 · Brain sessions in the billed harnesses hit denied shell commands
 
-**Status:** open
+**Status:** closed
 **Type:** implement
 **Priority:** low
 **Created:** 2026-12-05
@@ -1416,11 +1416,19 @@ saying `show` takes several IDs in one plain `python3 <path>/lookup.py
 show A B C` command, with no `cd`, loops or variables; check with one
 paid brief.
 
+Update 2026-12-05 (E-058): asking each session to run every lookup as one
+plain `python3 <path>/lookup.py ...` command, with several IDs per `show`
+and no `cd`, loops or variables, gave 0 refusals in seven sessions (against
+28 in 24 brain answers in E-051). The line is now in all four SKILL.md
+files. Closed.
+
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/results.md (E-058 refusals); the tool line in system-design-brain, coding-styles-brain, company-brain and crafter SKILL.md
+- agents/shared/decisions.md → "[E-049]"
 
-**Closed:** —
+**Closed:** 2026-12-05
 
 ### E-050 · Judge the coding-styles brain blind against plain answers (T-026)
 
@@ -1687,7 +1695,7 @@ point per five brainstormed and one changed decision. No billed calls.
 
 ### E-058 · System definitions for nine companies via paid sessions with both brains (T-033)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2026-12-05
@@ -1709,6 +1717,11 @@ least 1/8, changes at six or more companies).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e058.md, sysdef.py, results.md (E-058 section)
+- Local only: runs/system/<company>.md and .json (seven), runs/system/log.txt
+- agents/shared/findings.md → "[E-058]"; decisions.md → "[E-049]"
+- Result: 7 of 9 done at the $12 cap ($12.56); prediction holds; 6 of 6 spot-checked changes supported; 0 refusals.
+- Not done: co9, co10 (the cap stopped the run; about $3.60 to finish, needs the user's approval).
 
-**Closed:** —
+**Closed:** 2026-12-05

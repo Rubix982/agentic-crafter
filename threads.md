@@ -305,4 +305,4 @@ kept from going stale?
 **Parent:** T-032
 **Opened:** 2026-12-05
 **Question:** The user (2026-12-05): from the capability maps, break down the system to define and build, using both brains' cards; pilot on one company first (E-057).
-**Answer:** Pilot done (E-057, findings [E-057]): one system definition (local, runs/system/); cards sharpened 29 of 40 points, changed 1, added 5. The other nine companies wait on the user's choice of how to run them.
+**Answer:** Eight of ten companies have a system definition (E-057 pilot, E-058 seven paid sessions; local, runs/system/); cards changed 2 to 4 decisions and added 7 to 25 points per company, spot-checked changes all supported. Two companies (co9, co10) await the user's approval for about $3.60.

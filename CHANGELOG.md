@@ -272,3 +272,5 @@
 - [E-055] Stacks inferred from ten YC companies' pages, scored against their job postings: pages 0.31, generic template 0.48, name alone 0.43, brain 0.33; Limits and README updated; $16.97 — experiments/reverse-arch/results.md
 - [E-056] Business-level analyses of ten companies (local); capability maps from marketing pages cover 0.72 of their docs sections; $0 — experiments/reverse-arch/results.md
 - [E-057] System definition for one company with both brains (pilot): 40 points, 29 sharpened, 1 changed, 5 added; local output; $0 — experiments/reverse-arch/results.md
+- [E-058] System definitions for seven companies via paid sessions with both brains: 2–4 changes, 7–25 additions each, spot-checked changes supported; two left at the $12 cap; $12.56 — experiments/reverse-arch/results.md
+- [E-049] Refused commands in brain sessions fixed by asking for one plain python3 command per lookup (0 refusals in seven sessions); line added to all four skills — agents/shared/decisions.md

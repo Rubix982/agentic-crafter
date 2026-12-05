@@ -331,3 +331,12 @@ _Date: 2026-12-05_
 **Rationale:** E-055: inference from public pages recovered less of a company's posted stack than a generic template.
 **Alternatives rejected:** naming technologies with confidence levels as if informative (the confidence did not track the postings; not measured further).
 **Revisit if:** a source that shows internals more directly (API references, status-page components, subprocessor lists alone) is tested and beats the template.
+
+## [E-049] Decision: each brain tells its reader to run lookups as one plain command
+
+_Date: 2026-12-05_
+
+**Decision:** The tool line of every SKILL.md (system design, coding styles, company, crafter) now says to run each lookup as one plain `python3` command with the full path and several IDs per `show`, because restricted sessions refuse `cd`, loops and shell variables.
+**Rationale:** E-058: 0 refused commands in seven sessions given that instruction, against 28 in 24 brain answers in E-051 and 88 in E-047, where most refusals were look-ups wrapped in `cd ... && for ...`.
+**Alternatives rejected:** more allow-list entries (`Bash(cd:*)`, E-050) and `--add-dir` (E-051), neither of which stopped the refusals.
+**Revisit if:** a session with the SKILL.md line but without the prompt instruction still writes compound commands.

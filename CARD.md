@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 210 · System definitions for nine companies, paid sessions with both brains (E-058, T-033) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 210 · System definitions for nine companies, paid sessions with both brains (E-058, T-033) · 2026-12-05
 
 1. **WHERE WE ARE.** In the one-company pilot the cards sharpened 29 of 40
    points, changed 1 and added 5 (E-057).
@@ -29,7 +35,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Nine of the ten companies stay
    without a system definition.
 
-## Closed cards
+   **Result.** First branch, on seven of nine (the $12 cap stopped two):
+   median 0.37 added points per brainstormed point and 2 to 4 changes per
+   company; all six spot-checked changes are supported by their cards.
+   The pilot understated the cards' contribution (it opened 42 cards to
+   their 80 to 102). Zero refused commands closed E-049. $12.56.
 
 ### Card 209 · From a capability map to a system definition with both brains, one-company pilot (E-057, T-033) · 2026-12-05
 

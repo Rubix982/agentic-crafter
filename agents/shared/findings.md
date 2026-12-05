@@ -35,3 +35,12 @@ For one company (a travel-selling API), 40 design points brainstormed from its c
 - The change (offers must be durable, not cached) and two additions (airport-local times with zones; a database failover losing bookings the airline holds) are errors that would have caused failed or wrong bookings.
 - Against E-016 (blank brief: 22 of 41 sharpened, 11 added), fewer additions and more sharpening; untested reason: a checked capability map leaves fewer gaps.
 Confidence: low (one company, not blind).
+
+## [E-058] Finding: with more cards read, the brains changed 2 to 4 decisions and added 7 to 25 points per company design
+
+_Date: 2026-12-05_
+
+Seven paid sessions (Opus 5.5, both brains) turned seven companies' capability maps into system definitions with the E-057 method. Self-reported: 38 to 40 points brainstormed, 2 to 4 changed, 7 to 25 added (median 0.37 per point), 80 to 102 cards opened each. All six changes at two drawn companies are supported by the cards named (experiments/reverse-arch/results.md).
+- The inline pilot (42 cards opened, 5 added) understated the cards' contribution.
+- Asking for each lookup as one plain python3 command removed every refused command (0 in seven sessions, against 28 in 24 in E-051).
+Confidence: medium (self-reported counts; changes checked at two companies; no plain comparison).
