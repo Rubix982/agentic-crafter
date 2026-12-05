@@ -5233,3 +5233,34 @@ commit and push, chained with &&.
 
 **Closed:** 2026-12-05
 
+### R-190 · Four cards for the round trip's gaps: Connect liability, TCPA consent, funding customers, off-platform leakage (T-037)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+Live card in CARD.md (Card 214); the user asked for it ("continue with
+these"). Freeze recall before reading anything: payments-recall
+memory-5.md (Connect), sms-recall memory-N.md (TCPA), company-recall
+memory-46.md (the two company cards), each hashed. Then, with plain curl
+and no workarounds: Stripe Connect docs (account types and liability,
+destination and direct charges, application fees and refunds); eCFR 47 CFR
+64.1200 and the FCC's 2024 ruling on AI-generated voices; for the company
+cards, local books first (The Personal MBA on the cash flow cycle) and a
+free academic source on disintermediation (Gu and Zhu, "Trust and
+Disintermediation"). Register doc keys (system-design lookup.py WEB and
+source-urls.tsv; company_audit.py and company-brain lookup.py). Read the
+ask lines of every card in the target files and confirm each new ID is
+unused. Write pay.connect-platform-liability, a privacy card on US calls
+and texts, and two company cards; audit; SKILL.md bodies; BRANCHES.md;
+README counts; reinstall; commit and push, chained with &&. US law cards
+are not legal advice.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

@@ -11,9 +11,25 @@
 
 ---
 
-## Live card
+## Live card · Card 214 · Four cards for the gaps the round trip exposed (R-190, T-037) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** The round trip on one company logged four points no
+   card in any brain covers (E-059): Stripe Connect platform liability,
+   US telemarketing consent law, businesses that fund their customers'
+   costs, and customers closing deals off the platform.
+2. **WHAT WE ARE DOING.** Write one card for each from primary or
+   authoritative sources, with every quote checked, after freezing what
+   Claude recalls about each.
+3. **WHY.** It is not known how much of each the model already gets right
+   from memory, and the brains are silent on all four.
+4. **WHAT IS AFFECTED.** system-design-brain (pay, privacy files,
+   verified.tsv, source-urls.tsv, lookup.py WEB); company-brain (cards,
+   company_audit.py, lookup.py); SKILL.md files; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is fully supported for most
+   claims, the cards add sources and branches rather than knowledge; if
+   recall misses or is wrong on several, the cards close real gaps.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs for marketplaces, call-heavy
+   products and capital-backed models keep missing the same four points.
 
 ## Closed cards
 
