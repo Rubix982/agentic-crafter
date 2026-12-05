@@ -1896,3 +1896,27 @@ No billed calls.
 - Result: 13 of 21 in the top 20; stemming and synonyms −2.
 
 **Closed:** 2026-12-06
+
+### E-065 · Reword the cards search finds worst, tested on a hold-out (T-013)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h
+
+**Description:**
+Live card Card 217. Design in experiments/reword/design.md (frozen before
+rewording). Write rewording.tsv (old and new ask lines for the 8
+E-064 misses) and push it; then select.py screens E-051's system
+candidates at ranks 11–25 by E-051's rule, takes eight, and the expected
+cards are fixed and pushed; then run.py compares old and new wording
+(development and hold-out). Ship the new ask lines into the cards only
+if the hold-out is not worse. No billed calls.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

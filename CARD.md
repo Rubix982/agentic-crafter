@@ -11,9 +11,19 @@
 
 ---
 
-## Live card
+## Live card · Card 217 · Rewording the cards search finds worst, with a hold-out test (E-065, T-013) · 2026-12-06
 
-None open.
+1. **WHERE WE ARE.** On public questions, 8 expected cards ranked below
+   20 in search (E-064).
+2. **WHAT WE ARE DOING.** Reword those 8 cards' questions in a designer's
+   words, then compare search with old and new wording on the E-064
+   questions and on eight unseen public questions.
+3. **WHY.** It is not known whether rewording helps on questions not used
+   to write it.
+4. **WHAT IS AFFECTED.** The 8 cards' ask lines; system-design search.
+5. **CONCLUSION IF WE DO IT.** Hold-out not worse: ship the rewording.
+   Worse: revert and report.
+6. **CONSEQUENCE OF NOT DOING IT.** Cards that search misses stay missed.
 
 ## Closed cards
 
