@@ -282,3 +282,11 @@ kept from going stale?
 **Opened:** 2026-12-05
 **Question:** In E-051 brain sessions could run python3, and 5 of 8 coding answers said they ran or checked the code (plain 1 of 8); Sonnet doubted the claim in 3 losing judgments while Opus scored the same answers above plain. Whether showing the run's output helps, or the bare claim hurts, is untested.
 **Answer:** —
+
+### T-031 · How much of a funded company's architecture can be inferred from its public pages?
+
+**Status:** active
+**Parent:** T-027
+**Opened:** 2026-12-05
+**Question:** The user asked for diagrams of what VC-funded companies probably run, worked backwards from public pages; scored against companies' own post-cutoff architecture write-ups, does inference beat a generic template, and does the system-design brain help (E-052)?
+**Answer:** —

@@ -1495,3 +1495,37 @@ passes $30.
 - Result: held in 5 of 6 brain-and-judge cells (mean +0.04); coding under Sonnet 7.31 against 8.06. $15.10.
 
 **Closed:** 2026-12-05
+
+### E-052 · Infer funded companies' architectures from public pages, scored against their own write-ups (T-031)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 4h
+
+**Description:**
+Live card in CARD.md (Card 204); the user asked for it and chose the
+scored design, a $15 cap and local-only company material. New folder
+experiments/reverse-arch/; design.md (frozen before any search) fixes the
+selection rule (VC round since 2025; own architecture write-up dated
+2026-07-01 or later naming at least 8 components; an application, not an
+infrastructure vendor; two fetchable signal sources), the search queries,
+the template baseline and three predictions. build_pack.py fetches each
+company's public pages (product, docs, status components, subprocessors,
+job postings; never the write-up) with plain curl into sources/. A
+checklist of up to 25 items is taken from each write-up before any answer
+and hashed. run.py answers under N (name only), A (pack) and C (pack and
+system-design brain), Opus 5.5; score.py has a blind Opus session mark each
+checklist item 1/0.5/0 and list contradicted claims, for the three
+conditions and the template. Stop without billing if fewer than five
+companies qualify; stop if the total passes $15. Company names, packs,
+write-ups, checklists and diagrams stay gitignored; the repo keeps labels
+co1 to co6, hashes and scores.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

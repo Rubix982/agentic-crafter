@@ -17,3 +17,8 @@ experiments/public-briefs/sources/
 experiments/public-briefs/runs/*/A/
 experiments/public-briefs/runs/*/P/
 experiments/public-briefs/runs/*/C/
+
+# E-052 company-specific material (user: local only)
+experiments/reverse-arch/sources/
+experiments/reverse-arch/runs/
+experiments/reverse-arch/selection.json

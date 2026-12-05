@@ -11,9 +11,32 @@
 
 ---
 
-## Live card
+## Live card · Card 204 · Inferring a funded company's architecture from its public pages (E-052, T-031) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** The system-design brain has only been judged by a
+   Claude judge's taste (E-047, E-051: level with plain on public
+   questions). The one claim that it improved an architecture sketch
+   (BuildOps, 2026-11-28) is the user's impression, never checked against
+   what a company actually built.
+2. **WHAT WE ARE DOING.** For six VC-funded companies that published how
+   their system is built after June 2026, hide the write-up, infer the
+   architecture from their other public pages (name only, pages, pages and
+   brain), and score each inference against a checklist taken from the
+   write-up, beside a fixed generic-SaaS template.
+3. **WHY.** It is not known whether working backwards from public pages
+   recovers a company's real architecture or draws a plausible template,
+   nor whether the brain changes that.
+4. **WHAT IS AFFECTED.** The system-design brain's Limits; README; memory's
+   note on the BuildOps impression; threads T-031; a new
+   experiments/reverse-arch/ (company material local only).
+5. **CONCLUSION IF WE DO IT.** If pages beat the template by 0.10 recall or
+   more, inferred diagrams carry information and are worth drawing with
+   their confidence; if not, they are mostly a template. If the brain adds
+   0.05 or more without more contradictions, it helped against ground
+   truth; within ±0.05, the BuildOps impression stays an impression.
+6. **CONSEQUENCE OF NOT DOING IT.** Diagrams of other companies stay
+   unchecked guesses, and the brain's value for design stays a matter of
+   one judge's taste.
 
 ## Closed cards
 
