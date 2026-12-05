@@ -262,3 +262,4 @@
 ## 2026-12-05 · Session (T-020)
 
 - [E-046] Company brain: revised workflow (answer from the founder's situation first, cards only to change it) closes the blind-judged quality gap, 7.92 against plain 7.96, while the old workflow stays 2.4 below; shipped in company-brain/SKILL.md; $7.36 — experiments/company-test/results.md, findings [E-046]
+- [E-048] Company brain: stale card counts in its SKILL.md body replaced by a per-file map — ticket E-048

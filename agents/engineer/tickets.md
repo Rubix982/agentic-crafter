@@ -1343,3 +1343,28 @@ stop if the total passes $25.
 **Artifacts:** —
 
 **Closed:** —
+
+### E-048 · Company brain states stale card counts in its body
+
+**Status:** closed
+**Type:** implement
+**Priority:** low
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+
+**Description:**
+company-brain/SKILL.md's body said "As of 2026-12-04 ... Seventeen cards in
+all" and, under Limits, "Thirteen decisions, twelve books, about a dozen
+companies"; the brain has 53 cards in seven files and the Sources section
+lists about 24 books. Replace the first with a per-file topic map dated
+2026-12-05 that points to `index | wc -l`, and the second with a pointer to
+"Sources covered". Too small for a card (two lines, no question to answer),
+as E-045.
+
+**Blockers:** none
+
+**Artifacts:**
+
+- company-brain/SKILL.md (body map and Limits line); skill reinstalled
+
+**Closed:** 2026-12-05
