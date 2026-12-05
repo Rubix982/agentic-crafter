@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 212 · Round trip vs a plain first-release cut, judged blind (E-060, T-036) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 212 · Round trip vs a plain first-release cut, judged blind (E-060, T-036) · 2026-12-05
 
 1. **WHERE WE ARE.** The round trip cut one company's first release from
    16 modules to 4 (E-059), with no control.
@@ -32,7 +38,10 @@
    before answering; $6.78 spent of about $5 approved. Rerun needs the
    user's approval (RCA on E-060).
 
-## Closed cards
+   **Result.** First branch: the round trip beat the plain cut in 8 of 8
+   blind judgments (+1.06 of 10; co5 +1.5, co9 +0.6), in both orders, and
+   ships as crafter's round-trip workflow. The first run produced nothing
+   (caps and prompts, RCA on E-060); total $10.94.
 
 ### Card 211 · Round trip through the three brains, one-company pilot (E-059, T-036) · 2026-12-05
 

@@ -74,11 +74,12 @@ def judge():
 def total():
     return sum((json.loads(f.read_text()).get("total_cost_usd") or 0) for f in OUT.glob("*.json"))
 def summary():
+    # scores keep only X and Y: two Sonnet replies nested "better" inside scores
     d, wins, rows = [], 0, []
     for f in sorted(OUT.glob("judge-*.json")):
         j = json.loads(f.read_text()); v = j["verdict"]
         if not v: continue
-        sc = {j["labels"][k]: s for k, s in v["scores"].items()}; d.append(sc["R"] - sc["P"]); wins += j["labels"][v["better"]] == "R"
+        sc = {j["labels"][k]: s for k, s in v["scores"].items() if k in ("X", "Y")}; d.append(sc["R"] - sc["P"]); wins += j["labels"][v["better"]] == "R"
         rows.append(f"{j['company']:10} {j['model']:18} {j['rep']}  R {sc['R']}  P {sc['P']}  better {j['labels'][v['better']]}  words R {j['words']['R']} P {j['words']['P']}  | {v['reason'][:150]}")
     print("\n".join(rows)); print(f"R-P mean {statistics.mean(d):+.2f} over {len(d)}; R picked {wins}/{len(d)}; total ${total():.2f}")
 {"gen": gen, "judge": judge, "summary": summary}[sys.argv[1]]()

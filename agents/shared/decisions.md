@@ -340,3 +340,12 @@ _Date: 2026-12-05_
 **Rationale:** E-058: 0 refused commands in seven sessions given that instruction, against 28 in 24 brain answers in E-051 and 88 in E-047, where most refusals were look-ups wrapped in `cd ... && for ...`.
 **Alternatives rejected:** more allow-list entries (`Bash(cd:*)`, E-050) and `--add-dir` (E-051), neither of which stopped the refusals.
 **Revisit if:** a session with the SKILL.md line but without the prompt instruction still writes compound commands.
+
+## [E-060] Decision: crafter carries the round trip as a documented workflow
+
+_Date: 2026-12-05_
+
+**Decision:** crafter/SKILL.md gains a "Round trip" section: forward system design → coding → company, backward company → coding → system design, handoffs of at most 300 words in each brain's terms, a gaps log, and the lookup budget (indexes once, `show` at most twice per brain).
+**Rationale:** E-060: first releases written this way beat a plain first-release cut in 8 of 8 blind judgments (+1.06), meeting the bar frozen before the run.
+**Alternatives rejected:** shipping only the stage question (the result was above the band for that); making the round trip the default for every design question (it costs about three times as much and was tested only on company cases with a full design).
+**Revisit if:** a plain session given the judges' criteria matches it, or a test on other companies or judges reverses it.

@@ -1,6 +1,6 @@
 ---
 name: crafter
-description: One entry point to every brain in this project (system design, coding styles, company and product). Use when a task touches several areas at once, for example building a product end to end (what to build, how to architect it, how to write and test the code, how to find customers), or when it is not clear which brain applies. Searches all brains together and reports the best cards from each, then shows any card from the brain that owns it, with its checked quotes.
+description: One entry point to every brain in this project (system design, coding styles, company and product). Use when a task touches several areas at once, for example building a product end to end (what to build, how to architect it, how to write and test the code, how to find customers), or when it is not clear which brain applies; and to cut a full system design for a product down to what a small team should build first (the round trip below). Searches all brains together and reports the best cards from each, then shows any card from the brain that owns it, with its checked quotes.
 ---
 
 # Crafter
@@ -19,6 +19,15 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 2. **For the system-design brain, do not rely on search alone.** In a check fixed before running (E-034), search found the expected card from the two small brains every time, but missed the expected system-design card in two of three mixed questions, because the question's words differed from the cards' ("customer's data separate" against "tenant isolation", "retry" against "retries"). Either rephrase each clause in that brain's vocabulary (tenant, isolation, retries, idempotent, quota) and search again, or read its index, as that brain's own skill requires for design work.
 3. `show` the cards that bear on the task, then follow the owning brain's own workflow and limits (its SKILL.md): in all three brains the cards are for checking an answer written from the user's situation, not for writing it: in blind tests, answers written from the cards with citations or schools in the body were judged worse than plain answers in each brain, and answers written first and then checked against the cards were judged level with or better than them (E-036, E-046, E-047, E-050). Coding cards' tune lines check a direction the user named.
 4. Put the sources of the points the cards changed in one closing line; do not name the brains or the cards in the answer.
+
+## Round trip: from a full design to a first release
+
+When a product or company case has a full system design (or is about to get one) and a small team will build it, pass it through the brains twice. Each step reads the previous one's handoff, consults its own brain, and hands the next step at most 300 words in that brain's terms.
+1. **Forward.** System design → **coding** (per module: boundaries, parsing at the edge, errors, effects, tests; hand on build effort, risk and what is hard to undo per capability) → **company** (what is unproven, testing demand first, what not to build, first customers, team, money, pricing, competition, top risks; a verdict to build, buy, do by hand or drop for each capability).
+2. **Backward.** Company → **coding** (the verdict as constraints: stage, team, what is in and out of the first release, where failure would be fatal; rigour there, "build for now" elsewhere) → **system design** (keep each decision with the failure it prevents; defer the rest with its card's "skip when" line or a named company reason; leave disagreements to the user).
+3. Log the points no card covers; they are candidates for new cards.
+
+In a blind test (E-060: two companies, Opus and Sonnet judges, both orders), first releases written this way beat a plain "cut this to a first release for a small team" in 8 of 8 judgments (+1.06 out of 10), mostly by aiming the first work at what is unproven. In a single session, read the three indexes once (or have them in the prompt) and call `show` at most twice per brain, several IDs each; sessions that looked cards up one at a time ran out of budget before answering.
 
 ## Limits
 

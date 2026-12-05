@@ -54,3 +54,12 @@ One company's system definition went forward through the coding and company brai
 - Two cards refused deferral by their own "skip when" (certificate automation, accessibility: never for a public product).
 - Four gaps for new cards (Stripe Connect liability, US telemarketing consent law, customer-funding businesses, off-platform leakage).
 Confidence: low (one company, not blind).
+
+## [E-060] Finding: a round trip through the three brains beat a plain first-release cut in 8 of 8 blind judgments
+
+_Date: 2026-12-05_
+
+For two companies, a session that passed the full system design forward through the coding and company brains and back wrote a first-release design that Opus and Sonnet, judging blind in both orders, preferred to a plain session's "cut this to a first release for a small team" every time: +1.06 out of 10 on average (co5 +1.5, co9 +0.6) (experiments/reverse-arch/results.md).
+- The judges' reasons point to the company pass: the round-trip design aimed its first work at what was unproven (will one vertical pay?) and had founders do it by hand.
+- It costs about three times as much per design, and the judging criteria share the company brain's emphasis on the most uncertain thing first; a plain session given those criteria was not tried.
+Confidence: medium (two companies, one sample per arm, Claude judges).

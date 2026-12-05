@@ -309,27 +309,27 @@ kept from going stale?
 
 ### T-034 · Should the company brain shape the business-level analyses?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-032
 **Opened:** 2026-12-05
 **Question:** None of the company brain's 53 cards (compete or avoid, what not to build, pricing, distribution, first customers) were consulted in E-056's ten analyses or E-057/E-058's system definitions; the "entrant view" sections are the author's unaided judgment.
-**Answer:** —
+**Answer:** Yes: in the round trip the company brain decides what to build, buy, do by hand or drop (E-059), and that pass is where the round trip's blind-test edge came from (E-060).
 
 ### T-035 · Did the system definitions skip the brains' restraint steps?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-033
 **Opened:** 2026-12-05
 **Question:** The nine sessions added 7 to 28 points each and wrote 4,000 to 7,100 words, but cited "skip when" or "not needed yet" once in total, never re-read a source page for a changed decision, and named a disagreement between sources at most once each (workflow steps 5 to 7); whether a stage-sized cut (first slice for a small team) would keep the changes and drop the maximalism is untested.
-**Answer:** —
+**Answer:** Partly: the round trip's backward pass applies the skip-when lines and cut one first release from 16 modules to 4 (E-059); first releases written that way beat a plain cut blind (E-060).
 
 ### T-036 · Does a forward and backward pass through the three brains make each part's output usable by the next?
 
-**Status:** active
+**Status:** answered
 **Parent:** T-033
 **Opened:** 2026-12-05
 **Question:** The user's proposal: forward system design → coding → company, backward company → coding → system design, so information reaches each part in terms it can use; pilot on one company (E-059).
-**Answer:** Pilot (E-059, findings [E-059]): company pass dropped 9 capabilities and bought 3; first release 16 → 4 modules; 27.5% of brainstormed points out of release (bar 30%). Shipping into crafter waits on the user.
+**Answer:** E-060 (findings [E-060]): in a blind test on two companies the round trip beat a plain first-release cut in 8 of 8 judgments (+1.06); shipped in crafter/SKILL.md.
 
 ### T-037 · Which missing cards did the round trip expose?
 

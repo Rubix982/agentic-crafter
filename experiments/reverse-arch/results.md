@@ -183,3 +183,24 @@ _2026-12-05. $6.78 spent of about $5 approved; nothing to judge._
 All four generation sessions stopped at their budget caps before writing their answer (`error_max_budget_usd`, empty result): round trips at $2.55 and $2.52 (cap $2.50), plain cuts at $0.88 and $0.83 (cap $0.80). Judging never started because generation had already passed the $6 stop, which is checked before each call.
 
 **Why.** (1) The plain sessions drafted the design, then tried to save it to a file to count words against the 1,500-word limit; with no tools allowed this was refused, and they drafted again (24,000 to 27,000 output tokens). (2) The round-trip sessions made 31 to 37 tool turns, re-reading a growing context about 2.4 million times in cache, and ran out before the final design. (3) The caps were set from earlier sessions that did less work, and an answer arrives only at the end, so a session that hits its cap returns nothing. (4) The prompts did not say to answer in text without files.
+
+# E-060 results · round trip vs a plain first-release cut, judged blind (rerun)
+
+_2026-12-05. Rerun with the fixes recorded in design-e060.md before any new call; $4.16 (first, failed run $6.78; E-060 total $10.94). Companies co9 and co5. All four sessions finished with the markers (final designs of 1,583 to 1,846 words; both arms ran past the 1,500-word limit)._
+
+| Company | Judge | Order | Round trip | Plain cut | Picked |
+|---|---|---|---|---|---|
+| co5 | Opus 5.5 | R first | 8 | 6 | R |
+| co5 | Opus 5.5 | P first | 8 | 7 | R |
+| co5 | Sonnet 5.5 | R first | 8 | 6 | R |
+| co5 | Sonnet 5.5 | P first | 8 | 7 | R |
+| co9 | Opus 5.5 | R first | 8 | 7 | R |
+| co9 | Opus 5.5 | P first | 9 | 8 | R |
+| co9 | Sonnet 5.5 | R first | 8 | 8 | R |
+| co9 | Sonnet 5.5 | P first | 8.5 | 8 | R |
+
+**First branch.** Round trip minus plain cut: +1.06 out of 10 over 8 judgments, and the round trip picked in 8 of 8 (bars +0.5 and 6 of 8), in both orders. By company: co5 +1.5, co9 +0.6. The judges' reasons for co5: the round-trip design "aims its first work at the biggest unknown: will one vertical pay for this?", with founders hand-building the first sites and charging from day one; for co9 both designs built the same evidence chain and the round trip was preferred narrowly. Length does not explain it: co5's round-trip design was the shorter of the two.
+
+The round trip ships as a workflow in crafter/SKILL.md.
+
+**Limits.** Two companies, one sample per arm, Claude judges. The round trip cost about three times as much per design ($1.38 to $1.41 against $0.43 to $0.49). The judging criteria include "builds first what is most uncertain", which is the company brain's own advice; a plain session given the same criteria might close part of the gap, and that control was not run. Two Sonnet replies nested their pick inside the scores object; the parser was fixed to read only X and Y scores, and the picks agree with the scores.
