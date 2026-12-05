@@ -34,7 +34,7 @@ for c in selected():
     s = c["slug"]
     if s == "duffel": continue
     if (OUT / f"{s}.md").exists() and (OUT / f"{s}.md").read_text().strip(): continue
-    if total() > 12: sys.exit("E-058 cost cap reached")
+    if total() > 16.5: sys.exit("E-058 cost cap reached")  # the user raised the cap from $12 to $16.50 for the last two companies
     secs = MARKS[s]["marks"]
     prompt = TASK.format(sd=SD, cs=CS, analysis=(HERE / "runs/business" / f"{s}.md").read_text(),
                          sections=", ".join(secs) if secs else "(none public)")

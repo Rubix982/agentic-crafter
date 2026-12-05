@@ -301,8 +301,8 @@ kept from going stale?
 
 ### T-033 · What system would one define and build for each company's capabilities, using the system-design and coding brains?
 
-**Status:** active
+**Status:** answered
 **Parent:** T-032
 **Opened:** 2026-12-05
 **Question:** The user (2026-12-05): from the capability maps, break down the system to define and build, using both brains' cards; pilot on one company first (E-057).
-**Answer:** Eight of ten companies have a system definition (E-057 pilot, E-058 seven paid sessions; local, runs/system/); cards changed 2 to 4 decisions and added 7 to 25 points per company, spot-checked changes all supported. Two companies (co9, co10) await the user's approval for about $3.60.
+**Answer:** All ten companies have a system definition (E-057 pilot, E-058 nine paid sessions; local, experiments/reverse-arch/runs/system/). The cards changed 2 to 4 decisions and added 7 to 28 points per company; every spot-checked change was supported by its card.

@@ -1722,6 +1722,6 @@ least 1/8, changes at six or more companies).
 - Local only: runs/system/<company>.md and .json (seven), runs/system/log.txt
 - agents/shared/findings.md → "[E-058]"; decisions.md → "[E-049]"
 - Result: 7 of 9 done at the $12 cap ($12.56); prediction holds; 6 of 6 spot-checked changes supported; 0 refusals.
-- Not done: co9, co10 (the cap stopped the run; about $3.60 to finish, needs the user's approval).
+- co9 and co10 done after the user raised the cap to $16.50 ($1.59, $2.48); all nine done; total $16.63 (the last session took it $0.13 past the cap, which is checked before each session).
 
 **Closed:** 2026-12-05

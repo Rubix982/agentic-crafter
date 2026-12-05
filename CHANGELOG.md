@@ -274,3 +274,4 @@
 - [E-057] System definition for one company with both brains (pilot): 40 points, 29 sharpened, 1 changed, 5 added; local output; $0 — experiments/reverse-arch/results.md
 - [E-058] System definitions for seven companies via paid sessions with both brains: 2–4 changes, 7–25 additions each, spot-checked changes supported; two left at the $12 cap; $12.56 — experiments/reverse-arch/results.md
 - [E-049] Refused commands in brain sessions fixed by asking for one plain python3 command per lookup (0 refusals in seven sessions); line added to all four skills — agents/shared/decisions.md
+- [E-058] Addendum: last two companies done (cap raised by the user to $16.50); all ten companies have system definitions; $16.63 total — experiments/reverse-arch/results.md
