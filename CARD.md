@@ -11,9 +11,22 @@
 
 ---
 
-## Live card
+## Live card · Card 208 · What ten funded companies sell and what we would need to build (E-056, T-032) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** Public pages do not reveal a company's stack (E-055:
+   0.31 recall against a template's 0.48); the user wants business value,
+   edge and the capabilities to build instead.
+2. **WHAT WE ARE DOING.** For the ten E-055 companies, write from marketing
+   pages only what each sells, its edge, how it earns and a capability map,
+   then score each map against the company's own docs sections.
+3. **WHY.** It is not known whether a capability map drawn from marketing
+   pages matches how a company divides its own product.
+4. **WHAT IS AFFECTED.** T-032; local analyses for the user; possibly a
+   note in the company brain's or crafter's Limits.
+5. **CONCLUSION IF WE DO IT.** Coverage 0.70 or more: marketing pages are
+   enough to plan what to build at this level. Below 0.50: they are not.
+6. **CONSEQUENCE OF NOT DOING IT.** The user's question (what these
+   companies sell and what it takes to build it) stays unanswered.
 
 ## Closed cards
 

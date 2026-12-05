@@ -1623,3 +1623,29 @@ fewer than six qualify in the first 60; stop past $15 total.
 - Process: run.py crashed on null bytes in one pack (stripped at send, resumed); the $15 cap was reached with 14 scorings left because brain answers cost about twice the estimate.
 
 **Closed:** 2026-12-05
+
+### E-056 · Business-level analyses of ten funded companies, checked against their docs (T-032)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 3h
+
+**Description:**
+Live card Card 208; the user chose the ten E-055 companies, inline work and
+a docs check. Design in experiments/reverse-arch/design-e056.md (frozen
+before any analysis): from marketing pages only (docs held back), write
+for each company what it sells, who buys, how it earns, its edge, a
+capability map with build/buy/partner and difficulty, and the entrant
+view, saved to runs/business/ (local). Then read the docs' top-level
+sections (API reference, else help centre) and score map coverage;
+prediction: mean at least 0.70 (Duffel excluded, seen early). No billed
+calls.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

@@ -293,7 +293,7 @@ kept from going stale?
 
 ### T-032 · From a funded company's public pages, what services does it sell, what is its edge, and what would we need to build to offer them?
 
-**Status:** open
+**Status:** active
 **Parent:** T-031
 **Opened:** 2026-12-05
 **Question:** The user (2026-12-05): not technologies but business value, USP and the features companies sell, and the high-level capabilities we would need to develop to offer them; how to make that checkable is open.
