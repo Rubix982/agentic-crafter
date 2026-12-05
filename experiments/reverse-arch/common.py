@@ -34,3 +34,14 @@ def total():
         except Exception: continue
         t += d.get("total_cost_usd") or 0
     return t
+
+def capped(eng, cap=15000):
+    """Engineering postings as text, first `cap` words in board order, cut at a posting boundary when one fits (E-055 deviation)."""
+    out, n = [], 0
+    for t, x in eng:
+        w = len(x.split())
+        if n + w > cap:
+            if not out: out.append(f"## {t}\n" + " ".join(x.split()[:cap]))
+            break
+        out.append(f"## {t}\n{x}"); n += w
+    return "\n\n".join(out)

@@ -2,7 +2,7 @@
 """E-054 scoring: a fresh Opus 5.5 session per answer, blind to the condition, marks each checklist item and the answer's
 named technologies against the postings (design-e054.md). score.py --conds N A C T  |  score.py --summary"""
 import argparse, json, re, statistics, sys
-from common import CO, HERE, T2, claude, clean, selected, total
+from common import CO, HERE, T2, capped, claude, clean, selected, total
 PROMPT = ("You are checking a guess about a company's technology stack against the technologies named in the company's own "
           "engineering job postings.\n\nChecklist (from the postings):\n{items}\n\n<postings>\n{postings}\n</postings>\n\n"
           "<answer>\n{answer}\n</answer>\n\nFor each checklist item give a mark: 1 if the answer names that technology (or an "
@@ -21,7 +21,7 @@ def run(conds):
             post = json.loads((d / "postings.json").read_text())["eng"]
             ans = T2 if cond == "T" else (HERE / "runs" / cond / f"{c['slug']}.md").read_text()
             prompt = PROMPT.format(items="\n".join(f"{i}. {x['tech']}" for i, x in enumerate(items, 1)),
-                                   postings="\n\n".join(f"## {t}\n{x}" for t, x in post), answer=ans)
+                                   postings=capped(post), answer=ans)
             log = claude(prompt, "claude-opus-5-5", 0.40, timeout=900)
             m = re.search(r"\{.*\}", log.get("result", ""), re.S)
             try: v = json.loads(m.group(0)) if m else None

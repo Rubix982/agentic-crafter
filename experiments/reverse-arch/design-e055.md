@@ -9,3 +9,5 @@
 - **Stop rule:** fewer than six qualify among the first 60 drawn.
 
 **Added limit.** These companies are older and better known, so the model is more likely to have read about their stacks; condition N measures how much of each score memory alone reaches.
+
+**Deviation (2026-12-05, after the screen, before any extraction).** Some boards are very large (one company's engineering postings run to 162,000 words), past what the $0.10 extraction call can read. Extraction and scoring therefore see the first 15,000 words of engineering postings, in the board's order, cut at a posting boundary where one falls within the cap. The checklist is the technologies named in that text.
