@@ -1789,3 +1789,26 @@ bands on R − P.
 - Result: +1.06, 8 of 8 for the round trip; $4.16 rerun, $10.94 in all.
 
 **Closed:** 2026-12-05
+
+### E-061 · Control: plain session told the judges' criteria vs the round trip (T-036)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 30m
+
+**Description:**
+Live card Card 213; the user approved it ("continue with these").
+Design in experiments/reverse-arch/design-e061.md (frozen before any
+call). control.py gen writes a plain design (no brains, no tools, cap
+$1.50) for co9 and co5 with the four judging criteria stated;
+control.py judge compares it with the E-060 round-trip design, Opus and
+Sonnet, both orders; stop past $3. Bands on R − C as frozen.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

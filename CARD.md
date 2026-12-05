@@ -11,9 +11,22 @@
 
 ---
 
-## Live card
+## Live card · Card 213 · Control: a plain session told the judges' criteria, against the round trip (E-061, T-036) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** The round trip beat a plain first-release cut in 8 of
+   8 blind judgments (+1.06), but the plain arm was not told the judges'
+   criteria, one of which is the company brain's own advice (E-060).
+2. **WHAT WE ARE DOING.** Write one plain design per company with the
+   criteria stated, and judge it blind against the E-060 round-trip
+   designs, as in E-060.
+3. **WHY.** It is not known how much of the gain came from the brains and
+   how much from knowing what the design would be judged on.
+4. **WHAT IS AFFECTED.** crafter/SKILL.md round-trip section; T-036.
+5. **CONCLUSION IF WE DO IT.** R − C at least +0.5 and 6 of 8: the brains
+   add beyond the criteria. Within ±0.5: the criteria are the cheap path.
+   −0.5 or worse: lead with the criteria.
+6. **CONSEQUENCE OF NOT DOING IT.** The shipped claim may credit the brains
+   for what a sentence of instructions does.
 
 ## Closed cards
 
