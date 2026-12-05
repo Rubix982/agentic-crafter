@@ -264,3 +264,4 @@
 - [E-046] Company brain: revised workflow (answer from the founder's situation first, cards only to change it) closes the blind-judged quality gap, 7.92 against plain 7.96, while the old workflow stays 2.4 below; shipped in company-brain/SKILL.md; $7.36 — experiments/company-test/results.md, findings [E-046]
 - [E-048] Company brain: stale card counts in its SKILL.md body replaced by a per-file map — ticket E-048
 - [E-047] System-design brain judged blind: earlier workflow 6.00 vs plain 8.46 (crowd-out, as the company brain); revised workflow 8.58 vs 7.62, best in 21 of 24; shipped; T-026, T-027 opened; $19.29 — experiments/sd-judge/results.md, findings [E-047]
+- [E-050] Coding-styles brain judged blind: earlier workflow 6.54 vs plain 8.62 (crowd-out); revised 7.71 vs 8.04, level not better; shipped; T-028 opened; $10.64 — experiments/code-judge/results.md, findings [E-050]

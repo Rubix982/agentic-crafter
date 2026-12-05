@@ -2666,3 +2666,12 @@ Six greenfield design briefs (E-001), two samples each, judged blind with E-036'
 - A brainstorm-first step was not enough: what the answer is asked to show (citations in the body) decided the loss.
 - The revised workflow now ships in system-design-brain/SKILL.md; crafter's routing note says the same for both brains and no longer asks to name the brain behind each point.
 Confidence: medium-high for this judge (large, consistent effect on every brief); one judge model, the card author's briefs, no LLM features exercised.
+
+## [E-050] Finding: the coding-styles brain crowded out answers too; the revision brings it level, not ahead
+
+_Date: 2026-12-05_
+
+Six coding requests (refactor, review, split a class, test, review AI-written code, simplify), two samples each, judged blind with E-047's prompt worded for code. Under its earlier workflow (name the school behind each change, both schools where they differ, bring in niche points) the brain's answers scored 6.54 against plain's 8.62, below plain in 23 of 24. Under the revised workflow (write the change first, then check it against the cards, sources in one closing line) they scored 7.71 against 8.04, best in 8 of 24 against plain's 14, below in 13, and all 12 still named the brain's sources. All three frozen predictions held (closed under the −0.5 bar, credited by 1.75, cards still used); the revision ships.
+- Most of the remaining gap is one request: asked to make code "more functional", revised answers also changed its behaviour (signature, return type, money type) and lost all four judgments to plain answers that kept behaviour and flagged bugs separately.
+- Across all three brains, the same pattern: sources or schools in the body lost by about 2 to 3 points out of 10; the answer written first and then checked was level or better.
+Confidence: medium (one judge, the card author's requests; the "level" reading rests mostly on one request).

@@ -245,11 +245,11 @@ kept from going stale?
 
 ### T-026 · Does the coding-styles brain's workflow crowd out code the same way?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-022
 **Opened:** 2026-12-05
 **Question:** Both prose brains lost to plain answers when citations filled the body and won or tied when the answer came first (E-046, E-047); the coding-styles brain's output is code plus schools and tune lines, and E-030 to E-033 measured only change cost at a ceiling, so would a blind judge of code reviews or refactors find the same pattern?
-**Answer:** —
+**Answer:** Yes (E-050, findings [E-050]): 6.54 against plain 8.62, below in 23 of 24. The revised workflow brought it level (7.71 against 8.04), not ahead; shipped.
 
 ### T-027 · Do the revised workflows hold on briefs and judges the card author did not write?
 
@@ -257,4 +257,12 @@ kept from going stale?
 **Parent:** T-020
 **Opened:** 2026-12-05
 **Question:** E-046 and E-047 used the card author's briefs and one Claude judge; briefs written by the user or taken from a public set, and a second judge (another model family or a person), would show whether the revised workflows' gains are this judge's taste.
+**Answer:** —
+
+### T-028 · Should a refactoring answer keep behaviour and flag bugs separately?
+
+**Status:** open
+**Parent:** T-026
+**Opened:** 2026-12-05
+**Question:** In E-050 the revised coding answers lost all four judgments on a "make it more functional" request because they also changed signature, return type and money type, while plain answers kept behaviour and flagged the bugs as separate changes; would a workflow line "when refactoring, keep behaviour unless asked; list bugs as separate changes" close the rest of the gap?
 **Answer:** —

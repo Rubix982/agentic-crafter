@@ -11,7 +11,11 @@
 
 ---
 
-## Live card · Card 202 · Coding-styles brain, blind-judged against plain answers (E-050, T-026) · 2026-12-05
+## Live card · none open
+
+## Closed cards
+
+### Card 202 · Coding-styles brain, blind-judged against plain answers (E-050, T-026) · 2026-12-05
 
 1. **WHERE WE ARE.** Both prose brains lost to plain answers under a blind
    judge when citations filled the body (company −2.87, system design
@@ -38,7 +42,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The third brain keeps a workflow of the
    kind that lost in both other tests, with no evidence either way.
 
-## Closed cards
+   **Result.** It crowded out answers as the other two did: 6.54 against
+   plain's 8.62, below plain in 23 of 24. The revised workflow scored 7.71
+   against 8.04 (inside the frozen −0.5 bar), best in 8 of 24 against
+   plain's 14, with all 12 answers still naming sources; it ships. Level,
+   not better: it lost every judgment on a refactor where it also changed
+   behaviour (T-028). $10.64.
 
 ### Card 201 · System-design brain, blind-judged against plain answers (E-047, T-022) · 2026-12-05
 

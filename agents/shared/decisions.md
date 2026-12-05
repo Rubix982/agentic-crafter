@@ -304,3 +304,12 @@ _Date: 2026-12-05_
 **Rationale:** Under a blind judge the earlier output rules lost to plain answers in 23 of 24 judgments (6.00 against 8.46); the revision won 21 of 24 (8.58 against 7.62) and still cited the books in every answer (E-047).
 **Alternatives rejected:** keeping citations in the body (they took the space plain answers used for the team's own hard cases); dropping sources (the closing line keeps points checkable at little cost).
 **Revisit if:** briefs written by someone else, or a different judge, put the revised answers below plain; or a multi-turn test shows the open-questions list was what users valued.
+
+## [E-050] Decision: the coding-styles brain also checks a change written first
+
+_Date: 2026-12-05_
+
+**Decision:** coding-styles-brain/SKILL.md's Workflow is replaced by the E-046/E-047 pattern adapted to code (write the change from the code and situation first; move it in any direction the user named; check it against the cards with tune and choose-when lines; change only where a card changes what to do; schools in a sentence each only where they disagree on a choice that matters; one closing line of sources; never mention the brain). Limits adds: when refactoring, keep behaviour unless asked. Crafter's routing note now covers all three brains.
+**Rationale:** E-050: the earlier workflow lost to plain answers in 23 of 24 judgments (6.54 against 8.62); the revision scored 7.71 against 8.04 and still named its sources.
+**Alternatives rejected:** keeping the earlier workflow (it lost to plain on every request); adding a behaviour-preserving rule to the workflow now (untested; left as T-028).
+**Revisit if:** T-028 or T-027 show the revised coding answers still trail plain ones.

@@ -1413,7 +1413,7 @@ checked with one paid brief before a full run.
 
 ### E-050 · Judge the coding-styles brain blind against plain answers (T-026)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1438,6 +1438,13 @@ stage 1 and $5 for stage 2; stop if the total passes $20.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1.5h; $10.64 billed
 
-**Closed:** —
+**Artifacts:**
+
+- experiments/code-judge/ (tasks/, briefs.json, design.md, frozen.sha256 pushed in 38a32ce before any call; run.py, judge.py, score.py, skill-c.md; runs/; results.md)
+- findings [E-050]; decisions [E-050]; threads T-026 answered, T-028 opened; E-049 updated (the `cd` fix did not work)
+- coding-styles-brain/SKILL.md (Workflow, Limits); crafter/SKILL.md; README.md; both reinstalled
+- Process slip: the first close-out script stopped on a README match, and the commands after it were not chained, so 28afb6f was pushed with only the SKILL.md, crafter and run files; the rest followed in the next commit.
+
+**Closed:** 2026-12-05
