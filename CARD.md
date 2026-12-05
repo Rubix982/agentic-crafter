@@ -11,9 +11,22 @@
 
 ---
 
-## Live card
+## Live card · Card 212 · Round trip vs a plain first-release cut, judged blind (E-060, T-036) · 2026-12-05
 
-None open.
+1. **WHERE WE ARE.** The round trip cut one company's first release from
+   16 modules to 4 (E-059), with no control.
+2. **WHAT WE ARE DOING.** For two companies, write the first-release
+   design once by a round-trip session with all three brains and once by
+   a plain session asked only to cut to a first release for a small team;
+   have Opus and Sonnet judge them blind, twice each.
+3. **WHY.** It is not known whether the round trip adds anything beyond
+   asking the stage question.
+4. **WHAT IS AFFECTED.** crafter/SKILL.md (what ships); T-036.
+5. **CONCLUSION IF WE DO IT.** R − P at least +0.5 and R picked 6 of 8:
+   ship the round trip. Within ±0.5: ship only the stage question. −0.5 or
+   worse: ship nothing.
+6. **CONSEQUENCE OF NOT DOING IT.** The workflow ships or not on the card
+   author's own judgment of one company.
 
 ## Closed cards
 

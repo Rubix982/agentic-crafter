@@ -1756,3 +1756,28 @@ in-scope [changed] decisions survive.
 - Result: P1 holds; P2 misses by one point (27.5% vs 30%); not shipped automatically; $0.
 
 **Closed:** 2026-12-05
+
+### E-060 · Round trip vs a plain first-release cut, judged blind (T-036)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-05
+**Updated:** 2026-12-05
+**Estimated:** 1h
+
+**Description:**
+Live card Card 212; the user approved about $5. Design in
+experiments/reverse-arch/design-e060.md (frozen before any call).
+rt_test.py gen writes, for co9 and one seeded company, a round-trip
+design (R: three brains, E-059 steps, cap $2.50) and a plain cut (P: no
+brains, cap $0.80) from the same inputs and output spec; rt_test.py judge
+has Opus 5.5 and Sonnet 5.5 compare the two final designs blind, both
+orders (cap $0.40 each); stop past $6 total. Ship decision by the frozen
+bands on R − P.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
