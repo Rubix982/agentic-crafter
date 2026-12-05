@@ -277,3 +277,4 @@
 - [E-058] Addendum: last two companies done (cap raised by the user to $16.50); all ten companies have system definitions; $16.63 total — experiments/reverse-arch/results.md
 - [E-059] Round trip through the three brains on one company: first release 16 → 4 modules, 9 capabilities dropped; deferral 27.5% (bar 30%), not shipped automatically; $0 — experiments/reverse-arch/results.md
 - [E-060] Round trip vs plain first-release cut, judged blind: round trip 8 of 8 (+1.06); shipped as crafter's round-trip workflow; first run failed on caps (RCA); $10.94 — experiments/reverse-arch/results.md
+- [E-061] Control: a plain session told the judges' criteria still lost to the round trip 8 of 8 (+1.00); crafter section updated; $1.54 — experiments/reverse-arch/results.md

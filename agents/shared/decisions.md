@@ -349,3 +349,12 @@ _Date: 2026-12-05_
 **Rationale:** E-060: first releases written this way beat a plain first-release cut in 8 of 8 blind judgments (+1.06), meeting the bar frozen before the run.
 **Alternatives rejected:** shipping only the stage question (the result was above the band for that); making the round trip the default for every design question (it costs about three times as much and was tested only on company cases with a full design).
 **Revisit if:** a plain session given the judges' criteria matches it, or a test on other companies or judges reverses it.
+
+## [E-061] Decision: keep crafter's round-trip section, with the control stated
+
+_Date: 2026-12-05_
+
+**Decision:** The section keeps the round trip as written and adds that a plain session told the judges' criteria also lost 8 of 8 (+1.00).
+**Rationale:** E-061 fell in the first frozen band (at least +0.5 and 6 of 8).
+**Alternatives rejected:** naming the criteria as a cheaper equivalent (the control did not support it).
+**Revisit if:** other companies, other judges or a person reverse the result.

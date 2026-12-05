@@ -63,3 +63,10 @@ For two companies, a session that passed the full system design forward through 
 - The judges' reasons point to the company pass: the round-trip design aimed its first work at what was unproven (will one vertical pay?) and had founders do it by hand.
 - It costs about three times as much per design, and the judging criteria share the company brain's emphasis on the most uncertain thing first; a plain session given those criteria was not tried.
 Confidence: medium (two companies, one sample per arm, Claude judges).
+
+## [E-061] Finding: telling a plain session the judges' criteria did not close the round trip's lead
+
+_Date: 2026-12-05_
+
+A plain session given the four judging criteria word for word still lost to the round-trip design in 8 of 8 blind judgments (+1.00, against +1.06 without the criteria in E-060), on the same two companies (experiments/reverse-arch/results.md). The judges again credited the round trip's first move of testing whether anyone pays, by hand, before building.
+Confidence: medium (two companies, one sample per arm, Claude judges).

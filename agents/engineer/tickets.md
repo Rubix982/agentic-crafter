@@ -1792,7 +1792,7 @@ bands on R − P.
 
 ### E-061 · Control: plain session told the judges' criteria vs the round trip (T-036)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-05
@@ -1809,9 +1809,12 @@ Sonnet, both orders; stop past $3. Bands on R − C as frozen.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/reverse-arch/design-e061.md, control.py, results.md (E-061 section); local runs/rt-test/*-C.*, e061-judge-*, e061-log.txt
+- crafter/SKILL.md round-trip section (control added); agents/shared/findings.md → "[E-061]"; decisions.md → "[E-061]"
+- Result: R − C +1.00, 8 of 8; $1.54.
 
-**Closed:** —
+**Closed:** 2026-12-05
 
 ### E-062 · Round trip for the eight companies without one (T-036)
 

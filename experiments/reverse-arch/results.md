@@ -204,3 +204,22 @@ _2026-12-05. Rerun with the fixes recorded in design-e060.md before any new call
 The round trip ships as a workflow in crafter/SKILL.md.
 
 **Limits.** Two companies, one sample per arm, Claude judges. The round trip cost about three times as much per design ($1.38 to $1.41 against $0.43 to $0.49). The judging criteria include "builds first what is most uncertain", which is the company brain's own advice; a plain session given the same criteria might close part of the gap, and that control was not run. Two Sonnet replies nested their pick inside the scores object; the parser was fixed to read only X and Y scores, and the picks agree with the scores.
+
+# E-061 results · control: a plain session told the judges' criteria
+
+_2026-12-05. Design: [design-e061.md](design-e061.md), frozen before any call. $1.54. Both plain designs finished normally with the markers (1,764 and 1,584 words)._
+
+| Company | Judge | Order | Round trip | Plain, told the criteria | Picked |
+|---|---|---|---|---|---|
+| co5 | Opus 5.5 | R first | 8 | 6 | R |
+| co5 | Opus 5.5 | C first | 8 | 7 | R |
+| co5 | Sonnet 5.5 | R first | 8 | 7 | R |
+| co5 | Sonnet 5.5 | C first | 8 | 7 | R |
+| co9 | Opus 5.5 | R first | 8 | 7 | R |
+| co9 | Opus 5.5 | C first | 8 | 7 | R |
+| co9 | Sonnet 5.5 | R first | 8 | 8 | R |
+| co9 | Sonnet 5.5 | C first | 8 | 7 | R |
+
+**First branch.** Round trip minus the criteria-told plain cut: +1.00 over 8 judgments, round trip picked 8 of 8 in both orders (E-060 without the criteria: +1.06). Stating the criteria barely moved the plain arm. For co5 the judges again named the round trip's first move, founders hand-running the generator for the first paying sites in one vertical to test whether anyone pays, which the plain design lacked; for co9 both designs built the same core and the round trip was preferred narrowly. crafter's round-trip section stands, with this control added.
+
+**Limits.** Two companies, one sample per arm, Claude judges; the round-trip designs are the same two from E-060.

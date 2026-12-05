@@ -11,7 +11,13 @@
 
 ---
 
-## Live card · Card 213 · Control: a plain session told the judges' criteria, against the round trip (E-061, T-036) · 2026-12-05
+## Live card
+
+None open.
+
+## Closed cards
+
+### Card 213 · Control: a plain session told the judges' criteria, against the round trip (E-061, T-036) · 2026-12-05
 
 1. **WHERE WE ARE.** The round trip beat a plain first-release cut in 8 of
    8 blind judgments (+1.06), but the plain arm was not told the judges'
@@ -28,7 +34,9 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The shipped claim may credit the brains
    for what a sentence of instructions does.
 
-## Closed cards
+   **Result.** First branch: the round trip beat the criteria-told plain
+   cut in 8 of 8 (+1.00), as it beat the untold one (+1.06); the gain is
+   not just knowing the criteria. $1.54.
 
 ### Card 212 · Round trip vs a plain first-release cut, judged blind (E-060, T-036) · 2026-12-05
 
