@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 29675,
+ "stop_reason": "end_turn",
+ "session_id": "86d63f4c-d059-45e7-8803-d6cae8e2000b",
+ "total_cost_usd": 0.06057460000000001,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 862,
+  "cache_read_input_tokens": 3503,
+  "output_tokens": 2777,
+  "output_tokens_details": {
+   "thinking_tokens": 1681
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 862
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2523,
+    "cache_read_input_tokens": 2008,
+    "cache_creation_input_tokens": 349,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 349,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 2777,
+   "cacheReadInputTokens": 3503,
+   "cacheCreationInputTokens": 862,
+   "webSearchRequests": 0,
+   "costUSD": 0.06057460000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1681,
+   "cacheCreationEphemeral5mInputTokens": 862,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I reviewed only the diff: the working directory is empty, so I couldn't check callers or the `Address` type.\n\n**Overall:** It works for normal input, but the truncation breaks on some edge cases, and the if/else chain is getting harder to maintain.\n\n**Correctness**\n\n1. **Truncation can break Unicode.** `slice(0, 37)` counts UTF-16 code units, not characters. It can cut an emoji or some CJK characters in half and leave a broken character behind. Some SMS gateways reject that or show `?`. Cut on whole characters with `Array.from(short)` or `Intl.Segmenter`.\n2. **The city can disappear.** A long `line1` uses up the 37 characters, giving something like `\"Flat 4B, The Old Mill Building, Stati...\"` with no city. If the city is the point of the short form, shorten `line1` and keep the city whole.\n3. **No postcode.** In many countries the postcode says more than the city. That's a product decision, but it should be made on purpose.\n4. **Rough edges in the output.** If both fields are missing you get `\"\"`; check whether callers can handle that. The cut can also land mid-word or leave `\"Main St,...\"`. Cut at a word boundary and trim trailing `\", \"` before adding `...`.\n\n**Design**\n\n5. **Magic numbers.** Make `40` and `37` a named constant. It's also unclear whether the address formatter should decide the length at all. The code that builds the SMS knows the full message length and the segment limits (160 GSM-7 characters, or 70 if any character is outside GSM-7). One accented or non-Latin character in an address halves the segment size, so a fixed 40 guarantees nothing. Consider passing `maxLength` in, or truncating where the message is built.\n6. **Use an exhaustive `switch`.** Typed callers can never reach the final `return`, and it hides missing cases. A `switch` with this default makes the compiler catch the next new kind:\n   ```ts\n   default: { const _exhaustive: never = kind; throw new Error(`Unhandled ${kind}`); }\n   ```\n   Also pull the union out as `export type AddressFormat = \"label\" | \"invoice\" | \"email\" | \"sms\"`. A `Record<AddressFormat, (a: Address) => string>` would work too.\n\n**Tests:** The diff has none. Add cases for:\n- exactly 40 characters (not truncated)\n- 41 characters\n- missing `line1`\n- missing city\n- emoji or non-Latin text\n- a long `line1` (the city should survive)\n\n**Privacy:** SMS isn't encrypted, and carriers and gateways often log message content. Check that sending even part of an address meets your data-minimisation and GDPR rules.\n\n**Verdict:** Approve once points 1, 2 and 6 are fixed and tests are added. The rest can be follow-ups or product decisions.",
+ "ttft_ms": 2500,
+ "type": "result",
+ "duration_ms": 30962,
+ "uuid": "63399d21-95f8-4943-a844-3dfd07994a6c",
+ "ttft_stream_ms": 1302,
+ "time_to_request_ms": 252,
+ "first_content_frame_ms": 1302,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

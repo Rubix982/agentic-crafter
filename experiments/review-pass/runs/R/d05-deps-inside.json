@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 45537,
+ "stop_reason": "end_turn",
+ "session_id": "f58e9721-fa49-42d8-a5b7-aeb291307ac3",
+ "total_cost_usd": 0.1622652,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 14112,
+  "cache_read_input_tokens": 15766,
+  "output_tokens": 4426,
+  "output_tokens_details": {
+   "thinking_tokens": 3120
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 14112
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3158,
+    "cache_read_input_tokens": 8374,
+    "cache_creation_input_tokens": 7242,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7242,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 4426,
+   "cacheReadInputTokens": 15766,
+   "cacheCreationInputTokens": 14112,
+   "webSearchRequests": 0,
+   "costUSD": 0.1622652,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3120,
+   "cacheCreationEphemeral5mInputTokens": 14112,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Verdict: request changes.** Items 1\u20133 can send customers wrong emails, duplicate emails, or no email at all.\n\n1. **One failure stops every reminder.** `raise_for_status()` ends the run at the first bad address or mailer error. The query has no `ORDER BY`, so the same row can come up first again on the next run, and nobody after it ever gets a reminder. There's also no `timeout`, so if the mailer hangs, the job hangs forever. Catch errors per row, log them, record the failure on the row and keep going. Return counts of sent and failed, and pass `timeout=10`.\n\n2. **Duplicate emails.** The code sends first and marks second. If it crashes, or the `UPDATE` fails, after a successful POST, the email goes out again on the next run. Two runs that overlap (cron overlap, a retry) send everything twice. Also check when `Database` commits: if it commits only at the end, a crash after 500 sends leaves all 500 unmarked. Claim rows first (`UPDATE \u2026 RETURNING`, or `FOR UPDATE SKIP LOCKED`), commit after each row, and send an idempotency key like `renewal:{id}:{renews_at}` if the mailer accepts one.\n\n3. **The query picks the wrong rows.**\n   - There's no lower bound. On first deploy, every unreminded subscription with a past date gets a \"renews on <last March>\" email. Add `renews_at > now`.\n   - There's no status filter, so cancelled subscriptions get reminders too.\n   - `reminded` is never reset, so each subscription gets one reminder ever, unless the renewal code resets it. Storing `reminded_for_renews_at` and comparing it with `renews_at` gives one reminder per renewal.\n   - `datetime.now()` is naive local time. If the column is `timestamptz`, use `datetime.now(timezone.utc)`.\n\n4. **Pass dependencies in.** The function reads env vars, opens a database connection and an HTTP session and never closes either. It also hard-codes the URL and reads the clock. The promised tests would have to patch `os.environ`, `requests` and `datetime`. Instead:\n\n   ```python\n   def send_renewal_reminders(db, mailer, now):\n   ```\n\n   Here `mailer` is a small class with `send_renewal(email, renews_at)` that holds the session, URL, token and timeout. That puts the outside API in one place. Build these in the job's entry point and close them there. Tests can then use a fake mailer that records what it sends, plus a fixed `now`, without asserting on exact HTTP calls.\n\n5. **Tests later.** For a job that emails customers, \"tests in another PR\" makes the first production run the test. I'd ask for three tests in this PR: past renewals are skipped, one failed send doesn't stop the batch, and a second run sends nothing. Item 4 makes them cheap to write.\n\nSources: Clean Code ch. 8 and 11 and Growing Object-Oriented Software (passing dependencies in, wrapping outside APIs); Fowler, \"Mocks Aren't Stubs\" (fakes over exact-call mocks).",
+ "ttft_ms": 1959,
+ "type": "result",
+ "duration_ms": 46961,
+ "uuid": "fe66efb3-44b0-4604-80c1-3ca374535e90",
+ "ttft_stream_ms": 1480,
+ "time_to_request_ms": 314,
+ "first_content_frame_ms": 1481,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -404,3 +404,12 @@ _Date: 2026-12-06_
 **Alternatives rejected:** A new card on exact-call assertions (the existing mocks card covers it).
 **Revisit if:** A task where the plain tests miss bugs (bugs caught below 18 of 20) turns up.
 **Process note:** The run passed its $6 stop ($6.65) because six sessions ran at once; in future, caps that must hold are split per session in advance.
+
+## [E-071] Decision: no review section in the coding workflow
+
+_Date: 2026-12-06_
+
+**Decision:** The "Reviewing a change" section stays out of coding-styles-brain/SKILL.md; its Limits report E-071.
+**Rationale:** Plain review found 8 of 10 planted problems (the frozen ceiling), and the review pass's +2 is below the +3 bar.
+**Alternatives rejected:** Shipping on the d10 difference alone (one diff, though it matches E-070).
+**Revisit if:** Harder diffs (subtler problems, longer changes) leave room between plain review and the ceiling.

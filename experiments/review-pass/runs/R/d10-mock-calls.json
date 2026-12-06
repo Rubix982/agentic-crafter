@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 44287,
+ "stop_reason": "end_turn",
+ "session_id": "9e768a3b-d4fa-4fa6-b6e7-f032f3b33ba1",
+ "total_cost_usd": 0.15650719999999999,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12567,
+  "cache_read_input_tokens": 16101,
+  "output_tokens": 4521,
+  "output_tokens_details": {
+   "thinking_tokens": 3119
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12567
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4235,
+    "cache_read_input_tokens": 8539,
+    "cache_creation_input_tokens": 5532,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5532,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 4521,
+   "cacheReadInputTokens": 16101,
+   "cacheCreationInputTokens": 12567,
+   "webSearchRequests": 0,
+   "costUSD": 0.15650719999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3119,
+   "cacheCreationEphemeral5mInputTokens": 12567,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Review: contact sync tests**\n\nThe happy path is covered, but the pagination test can't catch the bug it was written for, and the riskiest cases have no tests. Most costly first:\n\n1. **The two-page test passes even when pagination is broken.** `side_effect` returns page 2 no matter what was requested. Code that ignores `next` and asks for the first page twice still passes. So does code that commits after every page or never commits. Assert that the second request sent `page=\"p2\"`, and check what ended up stored: both contacts and exactly one commit. Then break the code on purpose (hard-code `page=None`) and make sure the test fails.\n\n2. **Nothing tests failure, which is where a sync job loses data.** There are no tests for a 500, 401 or 429 response, a timeout, or an error on page 2 after page 1 was already upserted. `mock_get.return_value` is a bare Mock, so `raise_for_status()` and `status_code` never fail, and these tests can't show whether errors are checked at all. Add a test where page 2 fails: the exception should reach the caller and nothing should be committed (or it rolls back). Also test an empty `contacts` list, a missing `next` key and a contact with no `email`.\n\n3. **Patching `requests.get` tests how the library is called, not what is sent.** Switching to `requests.Session`, using `from requests import get`, or adding a header breaks both tests even though behaviour is the same. Two fixes:\n   - Stub at the HTTP level with `responses` or `requests-mock`, matching on URL, query and `Authorization` header.\n   - Or put the CRM behind a small `CrmClient.iter_contacts()` that you own and pass in. Fake it in the sync tests, and test the client on its own against stubbed HTTP.\n\n4. **The database mock checks calls, not results.** `db.mock_calls == [...]` fails if `upsert_contact` is called with keyword arguments. A plain `Mock()` also accepts misspelled methods: test 2 would still pass if the code called `db.comit()`. Use a small fake that keeps the results (match the real method signatures):\n\n```python\nclass FakeDb:\n    def __init__(self):\n        self.pending, self.rows, self.commits = {}, {}, 0\n    def begin(self):\n        self.pending = {}\n    def upsert_contact(self, contact_id, email):\n        self.pending[contact_id] = email\n    def commit(self):\n        self.rows.update(self.pending)\n        self.commits += 1\n    def rollback(self):\n        self.pending = {}\n```\n\nThen check `db.rows == {1: \"a@x.com\", 2: \"b@x.com\"}` and `db.commits == 1`. If you keep a mock, `mock.create_autospec(RealDb, instance=True)` at least rejects misspelled methods.\n\n5. **Minor:** `assert_called_once_with(..., params={\"page\": None}, timeout=10)` fixes every argument of the request in place. Once point 3 is done, assert only what the CRM needs: the URL, the auth header and the page cursor.\n\nI haven't run any of this; `sync.py` wasn't included.\n\nSources: Freeman & Pryce, *Growing Object-Oriented Software* pp. 69\u201370 (mock only types you own); Fowler, \"Mocks Aren't Stubs\"; *The Pragmatic Programmer* pp. 244\u2013245 (break the code to test the tests; cover states, not lines).",
+ "ttft_ms": 1640,
+ "type": "result",
+ "duration_ms": 46162,
+ "uuid": "08a07e2b-dc10-4e7a-8b19-2ad9adc6e570",
+ "ttft_stream_ms": 1315,
+ "time_to_request_ms": 617,
+ "first_content_frame_ms": 1315,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

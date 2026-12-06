@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 55848,
+ "stop_reason": "end_turn",
+ "session_id": "4e7c22c8-69e0-4f5a-91e7-641ccf199aa2",
+ "total_cost_usd": 0.1818608,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12937,
+  "cache_read_input_tokens": 16619,
+  "output_tokens": 5691,
+  "output_tokens_details": {
+   "thinking_tokens": 4132
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12937
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4573,
+    "cache_read_input_tokens": 9221,
+    "cache_creation_input_tokens": 5220,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5220,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 5691,
+   "cacheReadInputTokens": 16619,
+   "cacheCreationInputTokens": 12937,
+   "webSearchRequests": 0,
+   "costUSD": 0.1818608,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4132,
+   "cacheCreationEphemeral5mInputTokens": 12937,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd ask for changes before merging. The SMS branch works for plain ASCII addresses but has edge-case bugs, and the way it's added lets a missing format compile without error.\n\n**Bugs in the SMS branch**\n\n1. **The cut can break a character.** `length` and `slice` count UTF-16 units, so cutting at 37 can split a character in two and send garbage. Cut by whole characters with `Array.from`. Also, 40 isn't really how SMS limits work: a single character outside the basic SMS alphabet (\u0142, \u015f, Cyrillic) switches the whole message to 70-character segments. Give 40 a name and note where it comes from. Keep `\"...\"` rather than `\"\u2026\"`, because `\"\u2026\"` is outside the basic SMS alphabet and would trigger that switch.\n2. **The cut can end on punctuation**, giving \"12 High Street,...\". Trim trailing commas and spaces before adding the dots.\n3. **It can return `\"\"`.** With no `line1` and no `city`, the SMS goes out with a blank address. Decide whether that should be an error. Also ask product whether dropping the postcode is intended; couriers often need it most.\n\n**Design**\n\n4. **A forgotten format still compiles.** The type means the final `return` can never run, and it hides mistakes. If this PR had added `\"sms\"` to the type but forgotten the branch, SMS would get the full multi-line address and still compile. A `Record` keyed by a named type turns a missing format into a compile error. It keeps the call signature and the current output for label, invoice and email, and the next channel becomes one line. The only change in behaviour: an untyped JavaScript caller that passes an unknown kind now gets a `TypeError` instead of the newline format.\n\n```ts\nexport type AddressFormat = \"label\" | \"invoice\" | \"email\" | \"sms\";\nconst SMS_ADDRESS_MAX = 40; // where does this limit come from?\n\nconst baseLines = (a: Address) =>\n  [a.line1, a.line2, `${a.city} ${a.postcode}`, a.country]\n    .filter((l): l is string => Boolean(l));\n\nconst formatters: Record<AddressFormat, (a: Address) => string> = {\n  label: (a) => baseLines(a).map((l) => l.toUpperCase()).join(\"\\n\"),\n  invoice: (a) => [a.company, ...baseLines(a)].filter(Boolean).join(\"\\n\"),\n  email: (a) => baseLines(a).join(\", \"),\n  sms: (a) => truncate([a.line1, a.city].filter(Boolean).join(\", \"), SMS_ADDRESS_MAX),\n};\n\nexport function formatAddress(a: Address, kind: AddressFormat): string {\n  return formatters[kind](a);\n}\n\nfunction truncate(s: string, max: number): string {\n  const chars = Array.from(s); // whole characters, not UTF-16 units\n  if (chars.length <= max) return s;\n  return chars.slice(0, max - 3).join(\"\").replace(/[\\s,]+$/, \"\") + \"...\";\n}\n```\n\nIf every caller passes a fixed string, separate functions like `formatAddressForSms(a)` would be simpler still. With four formats that rarely change, either approach is fine.\n\n5. **Older bug, fix separately.** `` `${a.city} ${a.postcode}` `` is never empty, so a missing city or postcode leaves a `\" \"` line (or the text `\"undefined\"`), which `filter(Boolean)` keeps.\n\n**Tests:** the diff includes none. Add SMS cases for exactly 40 and 41 characters, a cut that lands on \", \", missing `line1` and/or `city`, and an emoji or rare character next to the cut.\n\nSources: SICP \u00a72.4.3 and Refactoring p. 68 (lookup table versus conditional for a small fixed set of cases); The Pragmatic Programmer p. 121 (fail loudly on cases that \"can't happen\").",
+ "ttft_ms": 10288,
+ "type": "result",
+ "duration_ms": 59558,
+ "uuid": "1897ec08-70ed-471b-85b6-4b466e95d4ab",
+ "ttft_stream_ms": 1695,
+ "time_to_request_ms": 278,
+ "first_content_frame_ms": 1696,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

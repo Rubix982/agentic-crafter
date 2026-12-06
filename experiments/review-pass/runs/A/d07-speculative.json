@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 21394,
+ "stop_reason": "end_turn",
+ "session_id": "ea3eea3f-bcff-4bc2-867c-89c788500428",
+ "total_cost_usd": 0.04395000000000001,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 607,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 2030,
+  "output_tokens_details": {
+   "thinking_tokens": 917
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 607
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 2030,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 607,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 607,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 2030,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 607,
+   "webSearchRequests": 0,
+   "costUSD": 0.04395000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 917,
+   "cacheCreationEphemeral5mInputTokens": 607,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# Review: Invoice PDF export\n\n**Summary:** The PDF export itself works. The extensibility layer adds code without giving you any flexibility yet, and the route has some correctness and security gaps that matter more.\n\n## Must fix\n\n1. **No authorization check.** Anyone who is logged in (or anyone at all, depending on your middleware) can download any invoice by guessing or counting through IDs. Invoices hold billing data, so check that the invoice belongs to the requesting user or tenant before rendering it.\n\n2. **Missing invoices aren't handled.** If `invoices.get` returns `null`/`undefined`, `invoiceTemplate` will probably throw and the user gets a 500. Return a 404 instead.\n\n3. **Async errors (Express 4).** If you're on Express 4, a rejected promise in an `async` handler never reaches the error middleware, so the request hangs and you get an unhandled rejection. Wrap the handler or use `try/catch` plus `next(err)`. Express 5 handles this for you.\n\n## Design\n\n4. **The registry is speculative, and the route skips it.** The route hardcodes both `.pdf` in the path and `create(\"pdf\")`. Adding a CSV exporter would still mean writing a new route and a new content type. So right now the registry is just a long way of writing `new PdfExporter()`. Two options:\n   - **Simplify (my preference):** `exportInvoicePdf(invoice): Promise<Buffer>` and call it directly. Pull out an interface when a second format actually exists. Its real needs (streaming? options? per-format auth?) will shape the abstraction better than a guess now.\n   - **Make it actually generic:** use `/invoices/:id.:format`, add `contentType` (and perhaps `fileExtension`) to `Exporter`, and turn an unknown format into a 404 rather than the generic `Error` the registry throws now, which becomes a 500.\n\n5. **The format name is stored twice.** `register(\"pdf\", \u2026)` and `readonly format = \"pdf\"` can drift apart. Key the registry on `exporter.format`, or drop the property.\n\n6. **Factories aren't needed.** `PdfExporter` is stateless, so registering instances is simpler than building a new object on every request.\n\n7. **The module-level singleton runs registration as an import side effect.** That makes tests harder to isolate, and so does the duplicate-registration throw. Creating the registry at app setup and passing it in is easier to test.\n\n## Smaller points\n\n- **Missing `Content-Disposition` header.** Without it the browser has no filename to save the PDF under. Add `inline` or `attachment; filename=\"invoice-<number>.pdf\"`.\n- **Escaping:** if `invoiceTemplate` builds HTML, make sure customer-supplied fields (names, addresses, line items) are escaped.\n- **Rendering cost:** PDF rendering can be CPU- or memory-heavy, especially if it's headless-browser based. Consider rate limiting, or caching since finalized invoices don't change.\n- **No tests.** At minimum, cover: the route returns `application/pdf` for an owned invoice, 404 for a missing one, and 403/404 for someone else's.\n\n**Verdict:** Fix 1\u20133 before merging. For the design, simplify now or make the route actually use the abstraction. The current version pays for flexibility it doesn't deliver.",
+ "ttft_ms": 9920,
+ "type": "result",
+ "duration_ms": 21684,
+ "uuid": "210267c8-e086-4b85-9da4-112700b80ccf",
+ "ttft_stream_ms": 1243,
+ "time_to_request_ms": 283,
+ "first_content_frame_ms": 1244,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 32053,
+ "stop_reason": "end_turn",
+ "session_id": "aae1ee3e-40f7-4313-8b71-90719361e09c",
+ "total_cost_usd": 0.067655,
+ "usage": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 556,
+  "cache_read_input_tokens": 1495,
+  "output_tokens": 3228,
+  "output_tokens_details": {
+   "thinking_tokens": 2146
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 556
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 4,
+    "output_tokens": 3228,
+    "cache_read_input_tokens": 1495,
+    "cache_creation_input_tokens": 556,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 556,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 3228,
+   "cacheReadInputTokens": 1495,
+   "cacheCreationInputTokens": 556,
+   "webSearchRequests": 0,
+   "costUSD": 0.067655,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2146,
+   "cacheCreationEphemeral5mInputTokens": 556,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Verdict: not ready to merge.** The input validation is mostly fine. The bigger problems are in the refund logic itself.\n\n**Blocking**\n\n1. **Earlier refunds aren't counted.** `amount > order.paid_amount` looks at each refund on its own, so three refunds of 40 on a 100 order all pass. Compare against `paid_amount - refunded_amount`. Do that check under a row lock or in a transaction, or two requests arriving together will both pass.\n2. **Retries refund twice.** If a client or proxy resends the POST, the customer gets paid back twice. Require an `Idempotency-Key` header and pass it through to the gateway.\n3. **Currency isn't checked against the order.** A USD refund on a EUR order gets through, and the `paid_amount` comparison mixes currencies. Take the currency from the order, or reject the request if it doesn't match.\n4. **No authorization.** Nothing checks that the caller is allowed to refund `order_id`, so anyone can refund any order by guessing an ID (IDOR).\n5. **Money is stored as a float.** Use `Decimal` or integer minor units, and check decimal places per currency: `10.555` USD and `1.5` JPY should be rejected. Float comparisons against `paid_amount` will hit rounding problems.\n\n**Errors that become 500s**\n\n- A missing `order_id` raises `KeyError` at `body[\"order_id\"]`. If `orders.get()` returns `None`, you get `AttributeError`.\n- The handler never catches the `ValueError` from `create`, so \"refund exceeds payment\" comes back as a 500 instead of a 400/422.\n- `\"\u00b2\".isdigit()` is `True` but `float(\"\u00b2\")` raises, which is another 500. The `replace(\".\", \"\")` + `isdigit` check is fragile. Use `Decimal(str(amount))` inside try/except and check `is_finite()` instead.\n- If anything calls `create` directly, it accepts `NaN`. Both `nan <= 0` and `nan > paid` are `False`, so `NaN` goes straight to the gateway.\n- Bad JSON, or a body that isn't an object (e.g. `[]`), crashes on `.get`.\n- Order state isn't checked: unpaid, cancelled, already charged back.\n\n**Design**\n\n- Validation is written twice, and the copies have already drifted: the handler uppercases `currency`, then passes the raw `body.get(\"currency\")` to `create` anyway. Make `create` the single place that enforces the rules. The handler should parse the input and turn domain errors into HTTP codes. Use specific exception types (e.g. `RefundError` subclasses) instead of bare `ValueError`.\n- No refund record is saved around `gateway.refund`. If that call times out, you can't tell whether the money moved. Save a `pending` refund first, call the gateway, then update the status.\n- **Tests to add:**\n  - a partial refund followed by an over-refund\n  - two requests at the same time\n  - a retry with the same key\n  - a currency mismatch\n  - `NaN`, Unicode digits and too many decimal places\n  - a missing order\n\nItems 1\u20134 can lose real money or let someone refund an order that isn't theirs. Fix those before release, along with the uncaught `ValueError`.",
+ "ttft_ms": 23534,
+ "type": "result",
+ "duration_ms": 32218,
+ "uuid": "fc1854cd-640d-4189-ad81-9559a33c5dbd",
+ "ttft_stream_ms": 1252,
+ "time_to_request_ms": 156,
+ "first_content_frame_ms": 1252,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

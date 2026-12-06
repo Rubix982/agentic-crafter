@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 23579,
+ "stop_reason": "end_turn",
+ "session_id": "94dc00a2-d94a-44e7-81c5-bde973d680b5",
+ "total_cost_usd": 0.053561399999999995,
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 1672,
+  "cache_read_input_tokens": 3487,
+  "output_tokens": 2224,
+  "output_tokens_details": {
+   "thinking_tokens": 972
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 1672
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1143,
+    "cache_read_input_tokens": 1992,
+    "cache_creation_input_tokens": 1175,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1175,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 6,
+   "outputTokens": 2224,
+   "cacheReadInputTokens": 3487,
+   "cacheCreationInputTokens": 1672,
+   "webSearchRequests": 0,
+   "costUSD": 0.053561399999999995,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 972,
+   "cacheCreationEphemeral5mInputTokens": 1672,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 2,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I looked in the working directory, but it's empty, so this review covers only the code you pasted.\n\n## Review: loyalty discount in `checkout`\n\n### Bug: the `\"discounted\"` status is overwritten right away\n`invoice.send()` always sets `self.status = \"sent\"`, so `status = \"discounted\"` is lost one line later. Nothing after checkout will ever see it. It only shows up if `send()` raises, and then the invoice is left as \"discounted\" instead of \"draft\", so failed sends look like a normal state.\n\nAlso, \"discounted\" describes the invoice's contents, not its place in the lifecycle (draft \u2192 sent). Putting both in one field means an invoice can't be both discounted and sent. **Fix:** remove the status line. If you need to know an invoice was discounted, add a separate field (e.g. `invoice.discount = discount`) or check for the `LOYALTY` line.\n\n### Money is stored as floats\n`round(total * 0.05, 2)` on floats gives wrong cents in some cases. Python's `round` uses banker's rounding, and floats can't store most decimal values exactly (e.g. `round(2.675, 2) == 2.67`). If prices are floats, this was already a risk, but the change adds a percentage calculation on top. Use `Decimal` with `quantize(Decimal(\"0.01\"), ROUND_HALF_UP)`, or store amounts as whole cents.\n\n### Business rules to confirm\n- **Points are never used up.** Any customer with 1000+ points gets 5% off every order forever. If that's intended (a tier perk), fine. If points are meant to be redeemed, they need to be deducted, and that should happen in the same transaction as the invoice being created or sent.\n- **Tax and other discounts:** is the 5% taken before or after tax, and can it be combined with promo codes? Calculating the total inline makes those rules hard to add later.\n- **Empty cart:** if the cart is empty, you add a `LOYALTY` line of `-0.0`, which may show up as \"-0.00\" on the invoice. Only add the discount when it's greater than zero.\n\n### Downstream effects\n- A line with a made-up SKU and a negative price may break other code that assumes real SKUs or positive amounts: inventory lookups, revenue-by-SKU reports, accounting exports, mailer templates. Check what reads `invoice.lines`.\n- Guest customers or old records may not have `loyalty_points` set (missing or `None`), which would crash checkout.\n\n### Design\n- `1000` and `0.05` are hard-coded numbers. Move them into named constants or config.\n- `checkout` changes `invoice.lines` and `invoice.total` directly. An `Invoice.add_line()` or `Invoice.apply_discount()` method that recalculates `total` from the lines would keep the two in sync. Right now they only match because both updates happen to be done correctly here.\n\n### Tests needed\n- Threshold edges: 999 points gets no discount, 1000 does.\n- Rounding cases (amounts ending in 5 in the third decimal place).\n- Final `status == \"sent\"` and `total == sum(lines)`.\n- What happens to status when `send()` fails.\n- Empty cart, and a customer with no points value.\n\n**Verdict:** the change needs work before merging. Remove the status assignment, switch the money math to `Decimal` or cents, and confirm whether points should be deducted.",
+ "ttft_ms": 10590,
+ "type": "result",
+ "duration_ms": 26929,
+ "uuid": "2cebc0f7-8769-4add-88b4-2f9e5768e607",
+ "ttft_stream_ms": 1007,
+ "time_to_request_ms": 274,
+ "first_content_frame_ms": 1008,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

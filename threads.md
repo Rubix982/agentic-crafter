@@ -160,7 +160,7 @@ kept from going stale?
 **Parent:** T-006
 **Opened:** 2026-11-28
 **Question:** Would a small per-project file recording the chosen setting on each dial (for example: functional core, parse at the boundary, Result for domain errors, tolerate duplication until a third use), plus a review step that asks each relevant card's question of a diff, make generated code consistent and catch the niche failures (flag arguments, hybrids, scattered checks, wrong abstractions)?
-**Answer:** —
+**Answer:** Partly, [E-071] (the review half): on ten diffs with one planted design problem each, plain review found 8 and a card-by-card review pass 10; near the ceiling, so no effect was detected. Plain review's stable miss was approving call-asserting mock tests (as E-070). The style-profile half is untested.
 
 ### T-016 · Worked before-and-after examples on each card
 

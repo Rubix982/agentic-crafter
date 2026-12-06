@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 224 · Does a card-by-card review pass catch planted design problems? (E-071, T-015) · 2026-12-06
 
 1. **WHERE WE ARE.** Judged comparisons of coding answers are too noisy to
@@ -34,7 +38,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Whether the coding brain helps in
    review, a main use of it, stays measured only by noisy judges.
 
-## Closed cards
+   **Result.** Second branch. Plain review found 8 of 10 planted problems,
+   the review pass 10 of 10, graded blind: near the ceiling and below the
+   +3 bar, so nothing ships. The stable miss was plain review approving
+   call-asserting mock tests, as in E-070.
 
 ### Card 223 · Are Claude's unit tests shallow or brittle in the hard case? (E-070, T-017) · 2026-12-06
 

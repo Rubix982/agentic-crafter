@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 41648,
+ "stop_reason": "end_turn",
+ "session_id": "123d1bbb-4949-4fc6-a261-4e8c4f6c691a",
+ "total_cost_usd": 0.15012379999999997,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12103,
+  "cache_read_input_tokens": 15684,
+  "output_tokens": 4322,
+  "output_tokens_details": {
+   "thinking_tokens": 2880
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12103
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3858,
+    "cache_read_input_tokens": 8332,
+    "cache_creation_input_tokens": 5275,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5275,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 4322,
+   "cacheReadInputTokens": 15684,
+   "cacheCreationInputTokens": 12103,
+   "webSearchRequests": 0,
+   "costUSD": 0.15012379999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2880,
+   "cacheCreationEphemeral5mInputTokens": 12103,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Request changes.** The discount math is mostly fine. The problem is where the side effects run.\n\n1. **The effects fire on every quote, not on every discount.** `calculate_quote` runs on every cart change, every PDF and at checkout. A customer with a cart over 5000 who edits quantities sends an analytics event, writes an audit row and may email sales on each edit. The audit table fills with discounts nobody received (abandoned carts). `volume_discount_applied` ends up counting page views, not orders. Sales get the same email many times.\n\n2. **Pricing now breaks when mail or the database does.** If `db.save` or `email.send` raises or is slow, the quote page fails or hangs, and so does checkout. Computing a price shouldn't depend on the mail server being up.\n\n3. **Money arithmetic.** If `price` is a `Decimal`, `subtotal * 0.1` raises `TypeError`. If it's a `float`, amounts like `500.00000000001` flow into tax and the audit. Use `Decimal(\"0.10\")` and round to cents.\n\n4. **Price cliff.** A 5000.00 cart totals 5000, but a 5000.01 cart totals 4500.01 (before tax), so adding a cheap item cuts the bill by about 500. If that's not intended, discount only the amount above 5000, or use tiers. Also confirm with product whether exactly 5000 qualifies (`>` vs `>=`).\n\n5. **No tests.** Pin 5000 and 5000.01, check that tax is charged on the discounted amount, and check that computing a quote sends and saves nothing.\n\n**Suggested shape:** keep `calculate_quote` a calculation that only returns a result. Record the discount once, at checkout, after the order is saved, and pass the collaborators in rather than using module globals:\n\n```python\nVOLUME_THRESHOLD = Decimal(\"5000\")\nVOLUME_RATE = Decimal(\"0.10\")\nALERT_ABOVE = Decimal(\"1000\")\nCENT = Decimal(\"0.01\")\n\ndef calculate_quote(cart, customer):\n    subtotal = sum(i.price * i.qty for i in cart.items)\n    discount = Decimal(\"0\")\n    if subtotal > VOLUME_THRESHOLD:\n        discount = (subtotal * VOLUME_RATE).quantize(CENT)\n    tax = (subtotal - discount) * customer.tax_rate\n    return Quote(subtotal=subtotal, discount=discount, tax=tax,\n                 total=subtotal - discount + tax)\n\n# checkout, after the order is saved\ndef record_volume_discount(order, quote, customer, audit, analytics, notifier):\n    if not quote.discount:\n        return\n    audit.save(DiscountAudit(order_id=order.id, customer_id=customer.id,\n                             amount=quote.discount))\n    analytics.track(\"volume_discount_applied\",\n                    customer_id=customer.id, amount=quote.discount)\n    if quote.discount > ALERT_ABOVE:\n        notifier.enqueue(...)  # queued: a mail outage can't block checkout\n```\n\nKeying the audit row on `order_id` means a retried checkout writes one row, not two. Because the calculation has no side effects, it can be tested with plain values and no mocks. The recording step can be tested with simple fakes that collect what was saved and sent.\n\nSources: Seemann, \"Impureim sandwich\"; Clean Code pp. 44\u201345 (no side effects, command\u2013query separation) and p. 157 (passing dependencies in).",
+ "ttft_ms": 2159,
+ "type": "result",
+ "duration_ms": 46302,
+ "uuid": "a30e9954-2536-4d1b-9c20-8baa609328bd",
+ "ttft_stream_ms": 1692,
+ "time_to_request_ms": 649,
+ "first_content_frame_ms": 1693,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

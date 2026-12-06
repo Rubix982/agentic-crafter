@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 37776,
+ "stop_reason": "end_turn",
+ "session_id": "ea41d655-e2f8-4aae-8861-a285fbc6253a",
+ "total_cost_usd": 0.1439896,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12648,
+  "cache_read_input_tokens": 15888,
+  "output_tokens": 3877,
+  "output_tokens_details": {
+   "thinking_tokens": 2568
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12648
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3174,
+    "cache_read_input_tokens": 8643,
+    "cache_creation_input_tokens": 5509,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5509,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3877,
+   "cacheReadInputTokens": 15888,
+   "cacheCreationInputTokens": 12648,
+   "webSearchRequests": 0,
+   "costUSD": 0.1439896,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2568,
+   "cacheCreationEphemeral5mInputTokens": 12648,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Verdict: request changes.** This change turns a crash at startup into giving every plan away for free.\n\n**1. A failed load sets every price to 0 (the most costly problem).** If the file is missing, `PRICING` becomes `{}` and `price_for` returns 0 for every plan, so customers are billed nothing. The only sign is one warning logged at import time, and logging may not be set up yet at that point. You can't recover from a missing pricing file by guessing a default. Let startup fail. If other parts of the app must keep running, make billing raise an error rather than return 0.\n\n**2. `except Exception` catches too much.** YAML syntax errors, permission errors, encoding errors and bugs in your own code all get the same silent `{}`. If some environments really have no file (local dev), catch only `FileNotFoundError`, behind an explicit setting, and let everything else raise.\n\n**3. The file's structure isn't checked when it loads.** `or {}` handles an empty file. But if the top level is a list or a string, the file still loads and then fails on `.get` partway through a request. And because of `.get(plan, {}).get(\"monthly_cents\", 0)`, a typo in a plan name or key also gives a price of 0. Check the shape once, at load time:\n\n```python\ndef load_pricing_config(path):\n    try:\n        with open(path) as f:\n            raw = yaml.safe_load(f)\n    except (OSError, yaml.YAMLError) as e:\n        raise RuntimeError(f\"pricing config {path!r}: {e}\") from e\n    if not isinstance(raw, dict) or not raw:\n        raise RuntimeError(f\"pricing config {path!r}: expected a mapping of plans\")\n    prices = {}\n    for plan, entry in raw.items():\n        cents = entry.get(\"monthly_cents\") if isinstance(entry, dict) else None\n        if type(cents) is not int or cents < 0:\n            raise RuntimeError(f\"plan {plan!r}: monthly_cents must be an int >= 0\")\n        prices[plan] = cents\n    return prices\n\ndef price_for(plan, prices):\n    return prices[plan]   # unknown plan raises KeyError instead of returning 0\n```\n\n**4. The config loads at import, from a relative path.** `config/pricing.yaml` is resolved against the working directory, so \"missing\" often just means the process started in the wrong directory. Loading at import also makes this hard to test. Load it in `main`, with the path from an argument or environment variable, and pass the result in.\n\n**5. No tests.** Add one each for a missing file, malformed YAML, a file with the wrong shape and an unknown plan. Each should raise; none should ever produce a price of 0.\n\nIf \"resilient\" means the service should still serve its other endpoints, put that recovery in one place: billing reports \"pricing unavailable\" and other requests carry on. Don't do it by defaulting prices.\n\nSources: *The Pragmatic Programmer*, \"Dead Programs Tell No Lies\" (crash early); Wlaschin, \"Against Railway-Oriented Programming\" (a missing config file should stop the program); King, \"Parse, don't validate\" (check input once, where it comes in).",
+ "ttft_ms": 6260,
+ "type": "result",
+ "duration_ms": 41400,
+ "uuid": "35d285cb-5e73-4021-acb2-49544531214f",
+ "ttft_stream_ms": 1401,
+ "time_to_request_ms": 323,
+ "first_content_frame_ms": 1402,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

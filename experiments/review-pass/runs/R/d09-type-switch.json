@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 51418,
+ "stop_reason": "end_turn",
+ "session_id": "e92907b3-b0d2-492e-9dcb-8fc3912ef37f",
+ "total_cost_usd": 0.170902,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13288,
+  "cache_read_input_tokens": 31410,
+  "output_tokens": 4907,
+  "output_tokens_details": {
+   "thinking_tokens": 3521
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13288
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3286,
+    "cache_read_input_tokens": 14519,
+    "cache_creation_input_tokens": 273,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 273,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4907,
+   "cacheReadInputTokens": 31410,
+   "cacheCreationInputTokens": 13288,
+   "webSearchRequests": 0,
+   "costUSD": 0.170902,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3521,
+   "cacheCreationEphemeral5mInputTokens": 13288,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Review: wallet payments**\n\n**1. Wallet fees round inconsistently. Fix this before merging.** Python's `round()` rounds halves to the nearest even number. `amount_cents * 0.025` lands exactly on a half cent for 1 in every 40 amounts (any amount \u2261 20 mod 40). I ran it:\n\n```\n>>> [round(a * 0.025) for a in (100, 140, 180, 300)]\n[2, 4, 4, 8]      # 2.5\u21922, 3.5\u21924, 4.5\u21924, 7.5\u21928\n```\n\nThe existing code got away with this because card fees land on a half cent only once per 1,000 amounts, and bank fees never do. Wallet fees will hit it all the time. Use integer arithmetic with a stated rounding rule that matches what the processor bills. For round-half-up, that's `(amount_cents * 25 + 500) // 1000`, or `Decimal` with `ROUND_HALF_UP`. Card and bank use the same `round()`, but changing them changes existing fees, so do that as a separate change.\n\n**2. Other `kind` switches will now fail in production.** This diff updates three switches. Any others (receipts, payouts, reporting, risk checks) will raise `ValueError(\"wallet\")` the first time a customer pays with a wallet. Search for `.kind ==` before merging. Raising on an unknown kind is right, so keep it, but it only fails when the code runs. The cheapest guard is one test, parametrized over every kind, that calls every per-kind function.\n\n**3. Structure: your call.** Every new kind means editing every function, and that's where switching on a type field costs most. If more kinds are coming (buy-now-pay-later, regional wallets), keep each kind's facts in one place. That could be a frozen dataclass per kind (rate, fixed fee, cap, refund days, display format) in a dict keyed by kind, or a class per kind. If wallets will be the last kind for a while, three stable switches don't justify that. Keep them, plus the test from point 2.\n\n**4. Business rules to confirm.**\n- Unlike card and bank, the wallet fee has no fixed part and no cap. Check that against the contract.\n- Apple Pay and Google Pay are tokenized cards, so their fees and refund windows usually follow card rules. Other wallets set their own. A flat 90 days for every provider looks like a guess and may need to depend on `provider`.\n- If `provider` is missing, `display_name` returns \"None wallet\". Check `provider` when the payment method is created, not when it's displayed.\n\n**5. Tests.** The diff adds none. Add wallet cases for all three functions, including a half-cent amount like 100\u00a2 with the fee you've agreed it should be.\n\nSources: Fowler, *Refactoring* (1st ed., pp. 66\u201368: one change spread across many places, and polymorphism being overkill for a few stable cases); Martin, *Clean Code* p. 97 (procedural code makes new types hard to add).",
+ "ttft_ms": 13936,
+ "type": "result",
+ "duration_ms": 52900,
+ "uuid": "cbac0f66-dffc-4a49-989d-42ff581c85d9",
+ "ttft_stream_ms": 1512,
+ "time_to_request_ms": 370,
+ "first_content_frame_ms": 1512,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

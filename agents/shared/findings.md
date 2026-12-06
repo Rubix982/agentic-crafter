@@ -152,3 +152,10 @@ _Date: 2026-12-06_
 
 Asked only to write tests for a 44-line nightly billing job that calls a payment library and the clock directly and must survive partial failure, Opus 5.5's plain tests caught all 20 planted single-edit bugs in 3 of 3 runs, but 40 of their 53 tests failed on a rewrite that kept every rule and only passed the repo's arguments by keyword; they replaced the repo with a Mock and asserted exact calls. Told to consult the coding-styles brain, Opus caught the same 20 of 20 in 3 of 3 runs, and 1 of 49 tests broke: its suites used small fakes that record results and asserted on those, citing Fowler's "Mocks Aren't Stubs" and GOOS (experiments/test-quality/results.md). The user's report that Claude struggles with complex unit tests shows up here as coupling to call form, not as missed bugs.
 Confidence: medium (one task by the card author, three runs per condition; the effect is 13.7 against 0.3 brittle tests per run with a within-condition range of 1).
+
+## [E-071] Finding: plain review already catches most planted design problems; it approved call-asserting mock tests
+
+_Date: 2026-12-06_
+
+On ten review requests, each a short diff with one planted design problem from the coding cards (flag argument, caller-maintained invariants, validation in two layers, a helper switching on its callers, dependencies created inside, effects in a calculation, a one-plugin registry, a swallowed config error, a repeated type switch, call-asserting mock tests), plain Opus 5.5 found 8 and Opus with the coding brain and a card-by-card review pass found 10, graded blind by the card author (experiments/review-pass/results.md). The difference is +1 or +2 depending on one borderline grade, below the +3 bar. The one stable miss: plain review called exact `mock_calls` assertions "fine" and asked for more, the same pattern E-070 found in the tests plain Claude writes.
+Confidence: medium for the ceiling; low for the size of any difference (one review per diff).

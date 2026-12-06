@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 53582,
+ "stop_reason": "end_turn",
+ "session_id": "5ab254a2-d442-4072-aac6-2ffdaff738a6",
+ "total_cost_usd": 0.17562899999999998,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 13105,
+  "cache_read_input_tokens": 15960,
+  "output_tokens": 5344,
+  "output_tokens_details": {
+   "thinking_tokens": 4084
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13105
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3873,
+    "cache_read_input_tokens": 8468,
+    "cache_creation_input_tokens": 6141,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6141,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 5344,
+   "cacheReadInputTokens": 15960,
+   "cacheCreationInputTokens": 13105,
+   "webSearchRequests": 0,
+   "costUSD": 0.17562899999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4084,
+   "cacheCreationEphemeral5mInputTokens": 13105,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd hold this until the three bugs are fixed, and I'd remove the registry until a second format actually exists.\n\n**Bugs**\n\n1. **An unknown id returns a 500.** If `invoices.get` returns `undefined`, `invoiceTemplate` crashes. It should return a 404.\n2. **Async errors are lost on Express 4.** If the `async` handler throws, the error never reaches `next`. The request hangs and Node logs an unhandled rejection. Either catch the error and call `next(e)`, or confirm you're on Express 5.\n3. **Nothing checks who is asking.** The route doesn't check that the caller is allowed to see this invoice, so anyone who can guess ids can download any customer's invoice. If middleware already handles this, ignore it. If not, it's the most serious problem here.\n\n**Design**\n\n1. **The extension point isn't used yet.** The route hardcodes `.pdf`, `\"pdf\"` and `application/pdf`, so adding CSV would still mean writing a new route. The interface, registry and factory add three concepts that do nothing today. They also swap a call the compiler checks for a string lookup: `create(\"pfd\")` passes type-checking and only fails when a request comes in. Until a second format exists, I'd delete them:\n\n```ts\napp.get(\"/invoices/:id.pdf\", async (req, res, next) => {\n  try {\n    const invoice = await invoices.get(req.params.id);\n    if (!invoice) { res.sendStatus(404); return; }\n    res.type(\"application/pdf\").send(await renderPdf(invoiceTemplate(invoice)));\n  } catch (e) { next(e); }\n});\n```\n\n   Adding the abstraction when CSV arrives costs no more than adding it now, and CSV will show what it really needs.\n\n2. **If a second format is definitely coming soon, make the registry do real work:**\n   - Use one route, `/invoices/:id.:format`.\n   - Add a `contentType` field to `Exporter`.\n   - Register each exporter under its own `exporter.format`. Right now the format is written twice and nothing checks that the two match.\n   - Return a 404 for an unknown format instead of throwing, which gives a 500.\n   - Drop the factory and register an instance, since `PdfExporter` keeps no state.\n\n3. **The registry is a global, filled in when the module is imported.** The route reads it directly, so tests can't swap in a fake renderer. The duplicate check even stops a test from re-registering `\"pdf\"`. Create the registry in `main` and pass it to whatever builds the router.\n\n4. **There are no tests in the change.** Test over HTTP:\n   - a valid request returns 200, `application/pdf`, and a body starting with `%PDF`\n   - an unknown id returns 404\n   - another customer's invoice returns 403\n\nSources: Fowler, \"Yagni\"; Beck on indirection in *Refactoring* ch. 2; *Clean Code* p. 157 and *Growing Object-Oriented Software* p. 54 on passing dependencies in.",
+ "ttft_ms": 2011,
+ "type": "result",
+ "duration_ms": 57823,
+ "uuid": "b2553d94-ba46-4d6c-9eea-c5e204af4c17",
+ "ttft_stream_ms": 1658,
+ "time_to_request_ms": 439,
+ "first_content_frame_ms": 1659,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

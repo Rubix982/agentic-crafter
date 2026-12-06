@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 44974,
+ "stop_reason": "end_turn",
+ "session_id": "d1ebc71a-f11b-4336-9142-ca4722566f91",
+ "total_cost_usd": 0.17421399999999998,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 14930,
+  "cache_read_input_tokens": 14360,
+  "output_tokens": 4833,
+  "output_tokens_details": {
+   "thinking_tokens": 3419
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 14930
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3912,
+    "cache_read_input_tokens": 8439,
+    "cache_creation_input_tokens": 6491,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6491,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 4833,
+   "cacheReadInputTokens": 14360,
+   "cacheCreationInputTokens": 14930,
+   "webSearchRequests": 0,
+   "costUSD": 0.17421399999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3419,
+   "cacheCreationEphemeral5mInputTokens": 14930,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I found four problems in this change.\n\n**Bugs**\n\n1. **The CSV has no header row.** The route calls `export_report(rows, True, False)`, so `include_header` is off for the only caller, even though it defaults to on. Nobody reading `True, False` can tell that. Unless someone asked for headerless files, this is a bug.\n2. **Formula injection.** `name` goes straight into a file that admins will open in Excel, and a name like `=HYPERLINK(...)` will run as a formula. Put a `'` in front of text cells that start with `= + - @ \\t \\r`. Do this for `name` only, so negative totals stay numbers.\n3. **Unknown formats quietly return JSON.** `?format=CSV` or `?format=xlsx` gets a 200 with a JSON body. A wrong format is bad input that will happen, so return a 400 rather than falling back.\n4. **The two formats can drift apart.** JSON uses `to_dict()` while CSV hard-codes three fields. If a field is added to `to_dict()`, the CSV silently leaves it out. Either build the CSV from `to_dict()` with `csv.DictWriter`, or name the subset in a constant so it's clearly on purpose.\n\n**Design**\n\n- `as_csv` is a flag that makes one function do two jobs. Split it into `report_to_json` and `report_to_csv`. Drop `include_header` until someone actually needs files without a header.\n- Add `Content-Disposition: attachment` so the browser downloads `report-42.csv` instead of showing it as text.\n\n```python\nCSV_FIELDS = [\"id\", \"name\", \"total\"]\n\ndef _safe_text(value):\n    s = \"\" if value is None else str(value)\n    return \"'\" + s if s[:1] in (\"=\", \"+\", \"-\", \"@\", \"\\t\", \"\\r\") else s\n\ndef report_to_csv(rows):\n    buf = io.StringIO()\n    w = csv.writer(buf)\n    w.writerow(CSV_FIELDS)\n    for r in rows:\n        w.writerow([r.id, _safe_text(r.name), r.total])\n    return buf.getvalue()\n\ndef report_to_json(rows):\n    return json.dumps([r.to_dict() for r in rows], indent=2)\n\n@app.get(\"/admin/reports/<int:report_id>/export\")\ndef export(report_id):\n    fmt = request.args.get(\"format\", \"json\")\n    if fmt not in (\"json\", \"csv\"):\n        abort(400, \"format must be json or csv\")\n    rows = load_rows(report_id)\n    if fmt == \"csv\":\n        return Response(report_to_csv(rows), mimetype=\"text/csv\",\n            headers={\"Content-Disposition\":\n                     f'attachment; filename=\"report-{report_id}.csv\"'})\n    return Response(report_to_json(rows), mimetype=\"application/json\")\n```\n\nChecking the format before `load_rows` also keeps bad requests away from the database. The JSON path works exactly as before.\n\n**Tests to add** (the diff has none):\n- The CSV has a header row.\n- A name containing a comma, a quote and a newline reads back unchanged through `csv.reader`.\n- `=1+1` comes out escaped.\n- An unknown format gets a 400.\n- The JSON output is byte-for-byte the same as today.\n\nSources: Clean Code p. 41 (flag arguments); The Pragmatic Programmer pp. 123, 127 (treat bad input as a normal case); Fowler, \"Yagni\".",
+ "ttft_ms": 1864,
+ "type": "result",
+ "duration_ms": 46357,
+ "uuid": "fe56c4c7-ea5d-4243-85bf-ca45fcbbf166",
+ "ttft_stream_ms": 1235,
+ "time_to_request_ms": 297,
+ "first_content_frame_ms": 1235,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

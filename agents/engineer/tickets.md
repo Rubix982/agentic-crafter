@@ -2084,7 +2084,7 @@ predictions; stop if the total passes $6.
 
 ### E-071 · A card-by-card review pass against plain review, on planted design problems (T-015)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-06
@@ -2104,6 +2104,11 @@ decide the predictions in design.md.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1.5h; $2.19 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/review-pass/ (design.md, make_briefs.py, briefs.json, skill-r.md, run.py, blind.py, frozen.sha256 pushed in 1d8c476 before any call; runs/A, runs/R; grade/ with key.json; grades.tsv committed before the key was opened; results.md)
+- coding-styles-brain/SKILL.md Limits (E-071 line); findings and decisions [E-071]; T-015 partly answered (review half), T-014 parked
+- Result: A 8 of 10, R 10 of 10; ceiling reached, no effect detected; not shipped. Stable difference: d10 (call-asserting mock tests).
+
+**Closed:** 2026-12-06
