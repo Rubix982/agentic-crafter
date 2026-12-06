@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 61560,
+ "stop_reason": "end_turn",
+ "session_id": "6bfe4fe7-8ab6-43d4-a482-f7bc2b53b7b2",
+ "total_cost_usd": 0.2047158,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 14558,
+  "cache_read_input_tokens": 22629,
+  "output_tokens": 6368,
+  "output_tokens_details": {
+   "thinking_tokens": 4085
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 14558
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5076,
+    "cache_read_input_tokens": 8451,
+    "cache_creation_input_tokens": 7611,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 7611,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 6368,
+   "cacheReadInputTokens": 22629,
+   "cacheCreationInputTokens": 14558,
+   "webSearchRequests": 0,
+   "costUSD": 0.2047158,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4085,
+   "cacheCreationEphemeral5mInputTokens": 14558,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_0199k3GcrLMDpjBjBQuifvvA",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.where-state-lives style.effects-at-the-edges style.repetition-and-exits style.changing-untested-code",
+    "description": "Show the most relevant cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01LG9Cs6fubGeCisQUuP9qjy",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.function-size style.data-or-objects style.measure-first",
+    "description": "Show function-size, data, and measuring cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Below, the pricing, filtering and summing are pure functions that change nothing they're given. The printing and the write-back to `order['total']` now happen in one thin wrapper. Callers get the same signature, the same dict and the same output.\n\n```python\ndef index_customers(customers):\n    # reversed() so the first customer with a given id wins, as the old loop did\n    return {c['id']: c for c in reversed(customers)}\n\n\ndef order_total(order, customer):\n    rate = 0.9 if customer['tier'] == 'gold' else 1\n    # discount per line, as before, so float results match exactly\n    return sum(line['unit_price'] * line['qty'] * rate for line in order['lines'])\n\n\ndef build_summary(orders, customers, month):\n    \"\"\"Pure: returns (summary, [(order, total)], skipped_ids). Changes nothing.\"\"\"\n    by_id = index_customers(customers)\n    in_month = [o for o in orders if o['date'].month == month]\n\n    def billable(o):\n        return o['status'] != 'cancelled' and o['customer_id'] in by_id\n\n    priced = [(o, order_total(o, by_id[o['customer_id']]))\n              for o in in_month if billable(o)]\n    skipped = [o['id'] for o in in_month if not billable(o)]\n\n    summary = {}\n    for o, total in priced:\n        cust = by_id[o['customer_id']]\n        prev = summary.get(cust['id'], {'name': cust['name'], 'orders': 0, 'revenue': 0})\n        summary[cust['id']] = {**prev,\n                               'orders': prev['orders'] + 1,\n                               'revenue': prev['revenue'] + total}\n    return summary, priced, skipped\n\n\ndef monthly_summary(orders, customers, month):\n    summary, priced, skipped = build_summary(orders, customers, month)\n    for order, total in priced:  # kept: callers may read order['total']\n        order['total'] = total\n    print(f\"skipped {len(skipped)} orders\")\n    return summary\n```\n\nNotes:\n\n- The `summary` dict is built locally and never escapes half-built, so `build_summary` is still pure from the outside. You could fold it with `functools.reduce` and `{**acc, ...}`, but that copies the whole dict for every order and reads worse in Python.\n- The customer lookup is now a dict instead of a loop inside a loop. It's simpler code, not a speed project. The `reversed()` keeps the old rule that the first matching customer wins when ids repeat.\n- Revenue is added in the same order as before, so float sums match to the last bit.\n- The summary keys still appear in the order customers were first billed.\n- You can now test `build_summary` directly with plain lists. You don't need to capture stdout or check for mutated inputs.\n\n**Before you swap it in:** there are probably no tests yet. Write one or two tests that record what the old function actually does, then run the new one against them. Use a gold customer with prices like 19.99 so the float behaviour is fixed in place, and check `order['total']` afterwards. Treat anything odd those tests turn up as a separate fix, not part of this refactor.\n\n**Problems I found but didn't change.** Each one changes what callers see, so take or leave them one at a time:\n\n1. **The month check ignores the year.** Once there's more than a year of data, the December summary includes every December. Fix: add a `year` parameter and filter on `(o['date'].year, o['date'].month) == (year, month)`. This changes the signature, so update the callers too.\n2. **Money is stored as floats.** `19.99 * 0.9` doesn't come out to an exact number of cents, and invoices will show it. Fix: use `Decimal` prices and `Decimal('0.9')`, rounding with `quantize(Decimal('0.01'))` at one agreed point (per line or per order). Totals will become `Decimal`, so check the templates and JSON output.\n3. **It writes into the caller's data.** The `order['total'] = total` write-back exists only because the old code did it. Search for anything that reads `order['total']`. If nothing does, delete that loop, and the only side effect left is the print.\n4. **It prints instead of logging.** In Flask, `print` goes to stdout and is usually lost. Fix: use `current_app.logger.info(...)`, or return `skipped` so the view can show which orders were left out. Today only the count is reported, never the ids.\n5. **Missing fields crash it.** A missing key (an order without `lines`, a customer without `tier`) raises `KeyError`, both before and after this change. If this data comes from forms or an import, check it once when it comes in, not inside this function.\n\nSources: Seemann, \"Impureim sandwich\" (side effects at the edges, a pure function in the middle); Feathers, *Working Effectively with Legacy Code*, p. 186 (tests that record current behaviour before you refactor).",
+ "ttft_ms": 7696,
+ "type": "result",
+ "duration_ms": 63264,
+ "uuid": "e7226c2e-d1e0-42f7-8c4d-eaab0fb0aa93",
+ "ttft_stream_ms": 1820,
+ "time_to_request_ms": 377,
+ "first_content_frame_ms": 1820,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

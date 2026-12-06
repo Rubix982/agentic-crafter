@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "D"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y is the only answer whose suggested code is correct: it works out the total before setting `paying`, so a shipping error can't leave the order stuck. It also covers multiple server processes with a conditional database update and warns that an order-wide idempotency key can return a stale decline when a customer retries. X's code still leaves the order in `paying` if shipping throws. Z's code leaves the idempotency key and cents conversion undone, and its book citations add nothing."
+ },
+ "cost": 0.059425,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "D",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X finds the same blocking payment and money bugs as the others, and it alone catches the quantity problem, saves the \"paying\" status before charging, and explains why the idempotency key must change per attempt so retrying a declined charge actually works (Y reuses `order.id` while allowing retries, which most providers will treat as a replay of the decline); Y loses further points for a citation list that changes nothing, and Z opens with a long trade-off survey and its fix makes a failed order impossible to retry."
+ },
+ "cost": 0.05248,
+ "dry_run": false
+}

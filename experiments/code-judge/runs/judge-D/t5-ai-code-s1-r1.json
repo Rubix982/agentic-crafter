@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "D",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X covers every real defect: the double-charge risk, the ignored ctx, the leaked bodies, the backoff, and the 429/501 misclassification. Its fixed code skips retries on context errors and builds the idempotency key from the order ID, so a rerun job or restarted pod reuses it. It also adds advice the others lack: set a per-attempt client timeout, retry only failed dials if the provider has no keys, and test with a server that processes the charge then fails, asserting exactly one charge. Z is nearly as complete but less thorough, and Y leaves the status-code handling unfixed and pads with citations."
+ },
+ "cost": 0.0592,
+ "dry_run": false
+}

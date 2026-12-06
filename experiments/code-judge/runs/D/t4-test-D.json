@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 52285,
+ "stop_reason": "end_turn",
+ "session_id": "e4a8db22-aa09-4771-a3a5-a0efe8278e90",
+ "total_cost_usd": 0.1979124,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 15622,
+  "cache_read_input_tokens": 37372,
+  "output_tokens": 5614,
+  "output_tokens_details": {
+   "thinking_tokens": 3030
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15622
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3964,
+    "cache_read_input_tokens": 14670,
+    "cache_creation_input_tokens": 2456,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2456,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 5614,
+   "cacheReadInputTokens": 37372,
+   "cacheCreationInputTokens": 15622,
+   "webSearchRequests": 0,
+   "costUSD": 0.1979124,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3030,
+   "cacheCreationEphemeral5mInputTokens": 15622,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01JMXjhzMYaY4LaJ8kQ9V41N",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.changing-untested-code style.mocks-or-real style.dependencies-in style.third-party-boundaries style.effects-at-the-edges",
+    "description": "Show cards on testing untested code, mocks, dependencies and boundaries"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Keep Stripe out of CI entirely. Put a thin wrapper around Stripe, swap in a fake for it in tests, and run the query against a real test database. A few separate tests then check the wrapper against Stripe's **test mode**, which never moves real money.\n\n### 1. Pin today's behaviour before changing anything\n\nYou can get a first test without editing the code. Patch `stripe.PaymentIntent.create` and fix the date (freezegun works). Then assert what happens now: who gets charged, which plans change, and what happens on `CardError`. Patching a library you don't own isn't a good long-term approach, but it holds the current behaviour in place while you refactor.\n\n### 2. Pass in the dependencies (behaviour unchanged)\n\n```python\n# billing/stripe_gateway.py \u2014 the only module that imports stripe\nimport stripe\n\nclass CardDeclined(Exception):\n    pass\n\ndef charge(customer_id, amount_cents):\n    try:\n        stripe.PaymentIntent.create(amount=amount_cents, currency=\"usd\",\n            customer=customer_id, off_session=True, confirm=True)\n    except stripe.error.CardError as e:\n        raise CardDeclined(str(e)) from e\n\n# billing/trials.py\ndef charge_expired_trials(session, charge, today):\n    users = session.query(User).filter(User.trial_ends <= today,\n                                       User.plan == \"trial\").all()\n    for u in users:\n        try:\n            charge(u.stripe_id, 2900)\n            u.plan = \"pro\"\n        except CardDeclined:\n            u.plan = \"past_due\"\n        session.commit()\n\n# nightly job\ncharge_expired_trials(session, stripe_gateway.charge, datetime.date.today())\n```\n\n### 3. Fast tests: fake payments, real database\n\nUse a real test database, ideally the same engine as production in a container. The filter is the logic most likely to be wrong, and a mocked `session.query` wouldn't test it at all.\n\n```python\nTODAY = date(2026, 12, 6)\n\nclass FakeGateway:\n    def __init__(self, declines=()):\n        self.declines, self.calls = set(declines), []\n    def charge(self, customer_id, amount):\n        self.calls.append((customer_id, amount))\n        if customer_id in self.declines:\n            raise CardDeclined()\n\ndef test_charges_only_expired_trials(db):\n    add_user(db, \"cus_due\",    trial_ends=TODAY,                     plan=\"trial\")\n    add_user(db, \"cus_future\", trial_ends=TODAY + timedelta(days=1), plan=\"trial\")\n    add_user(db, \"cus_pro\",    trial_ends=TODAY - timedelta(days=9), plan=\"pro\")\n    gw = FakeGateway()\n    charge_expired_trials(db, gw.charge, TODAY)\n    assert gw.calls == [(\"cus_due\", 2900)]\n    assert plan_of(db, \"cus_due\") == \"pro\"\n\ndef test_declined_card_marks_past_due(db):\n    add_user(db, \"cus_bad\", trial_ends=TODAY, plan=\"trial\")\n    charge_expired_trials(db, FakeGateway(declines={\"cus_bad\"}).charge, TODAY)\n    assert plan_of(db, \"cus_bad\") == \"past_due\"\n```\n\nCheck that these tests can actually fail: change `<=` to `<` and make sure the first test breaks.\n\n### 4. A few tests against Stripe's test mode, kept apart from CI\n\nAdd 3\u20134 tests for `stripe_gateway.charge` that use Stripe's test payment methods: `pm_card_visa`, `pm_card_chargeDeclined` and `pm_card_authenticationRequired`. Mark them `@pytest.mark.stripe` and run them nightly or before upgrading the Stripe SDK. Skip them unless a key is set, and refuse to run with anything that isn't a test key:\n\n```python\nkey = os.environ.get(\"STRIPE_TEST_KEY\", \"\")\nif not key.startswith(\"sk_test_\"):\n    pytest.skip(\"Stripe test-mode key required\")\n```\n\nThese tests also show you what Stripe really raises in each case, and they catch it when a new SDK version changes that.\n\n### Problems the tests will expose (fix each as a separate change)\n\n1. **Customers can be charged twice.** If the commit fails, or the job dies after Stripe accepts the charge, the user stays on `\"trial\"`. The next night charges them again. Fix it in two parts:\n   - Pass `idempotency_key=f\"trial-conversion-{u.id}\"`. That covers retries on the same night, since Stripe keeps keys for about 24 hours.\n   - Before calling Stripe, set and commit a `\"charging\"` plan. After a crash, that user then needs a person to look at them instead of being charged again automatically.\n\n   Test it with a fake that records the charge and then raises.\n2. **One bad customer stops the whole run.** Errors other than a declined card currently escape the loop: network errors, rate limits, a missing `stripe_id` (`InvalidRequestError`). When that happens, nobody after that user gets charged tonight. Catch `stripe.error.StripeError` for each user, log it, and leave the user in trial to retry. Test it by making the fake raise for the second of three users and checking the third is still charged.\n3. **`date.today()` uses the server's local timezone.** Passing `today` in means the job can use `datetime.now(timezone.utc).date()`, if UTC is what \"trial ended\" means for you.\n\nWrite the tests from steps 1 and 3 first, then make these fixes, so each change shows up as a deliberate edit to a test.\n\nSources: Feathers, *Working Effectively with Legacy Code* (testing untested code first, seams); Freeman & Pryce, *Growing Object-Oriented Software* (\"only mock types you own\"); *Clean Code* ch. 8 (tests that check a third-party API); *The Pragmatic Programmer* (break code on purpose to test your tests).",
+ "ttft_ms": 11016,
+ "type": "result",
+ "duration_ms": 53842,
+ "uuid": "bd0e8c32-b843-4c8c-b94c-aafc9c391591",
+ "ttft_stream_ms": 1056,
+ "time_to_request_ms": 291,
+ "first_content_frame_ms": 1057,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

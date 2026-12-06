@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "D"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z finds the core blockers (double-charge race and conditional DB update, stuck 'paying' state, silent free shipping, float money, fragile membership chain) and supplies the cleanest fix: encapsulated status transitions, a `never` exhaustiveness check with a runtime throw, and a concrete list of tests. Its book citations add nothing, and reusing the same idempotency key means a declined charge can't be retried. Y adds useful points (item quantity, saving state before charging) but relies on an undeclared `orders` global and an error-prone per-attempt key. X is solid but spends its opening on a padded trade-offs section and misses quantity and empty orders."
+ },
+ "cost": 0.063505,
+ "dry_run": false
+}

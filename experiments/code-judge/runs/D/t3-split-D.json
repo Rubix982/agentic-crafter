@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 73529,
+ "stop_reason": "end_turn",
+ "session_id": "effa4122-2724-4ce0-9ad9-9258dbe5cc0a",
+ "total_cost_usd": 0.2729196,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 21586,
+  "cache_read_input_tokens": 44608,
+  "output_tokens": 7801,
+  "output_tokens_details": {
+   "thinking_tokens": 5145
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 21586
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5997,
+    "cache_read_input_tokens": 19984,
+    "cache_creation_input_tokens": 3106,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 3106,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 7801,
+   "cacheReadInputTokens": 44608,
+   "cacheCreationInputTokens": 21586,
+   "webSearchRequests": 0,
+   "costUSD": 0.2729196,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5145,
+   "cacheCreationEphemeral5mInputTokens": 21586,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Y2oC7qpsFt7U8fBuB23QTa",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.class-responsibility style.types-vs-operations style.duplication-or-abstraction style.dependencies-in",
+    "description": "Show cards on class size, types vs operations, duplication, dependencies"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01YHPZ6MHiMkf5osk7Qb4GTs",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.effects-at-the-edges style.changing-untested-code style.build-for-now style.rewrite-or-refactor",
+    "description": "Show cards on effects, untested code, building for now, refactoring"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Split it along what changes. Each new report adds only a query, its column headers and an email subject. Caching, formatting and emailing are the same every time, but right now that pipeline is copied into every method. So every new report edits one shared file, and with five people that file is where your merge conflicts come from. Make each report a short declaration and write the pipeline once.\n\n```python\n# reports/catalog.py: a new report is a new entry here\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    sql: str\n    headers: tuple[str, ...]\n    subject: str  # filled with .format(*params)\n\nSALES = Report(\"sales\",\n    \"SELECT region, SUM(amount) FROM sales WHERE day BETWEEN %s AND %s GROUP BY region\",\n    (\"region\", \"total\"), \"Sales {0} to {1}\")\nCHURN = Report(\"churn\",\n    \"SELECT plan, COUNT(*) FROM cancellations WHERE date_trunc('month', day) = %s GROUP BY plan\",\n    (\"plan\", \"cancelled\"), \"Churn {0}\")\n\n# reports/formats.py: pure functions, no I/O\ndef to_csv(headers, rows): ...   # today's csv branch\ndef to_html(headers, rows): ...  # today's html branch\nFORMATS = {\"csv\": to_csv, \"html\": to_html}\n\n# reports/runner.py\nclass ReportRunner:\n    def __init__(self, db, cache, mailer):  # built in main; fakes in tests\n        self.db, self.cache, self.mailer = db, cache, mailer\n\n    def render(self, report, params, fmt=\"csv\"):\n        key = \"-\".join([report.name, *map(str, params), fmt])  # same keys as today\n        data = self.cache.get(key)\n        if data is None:\n            if fmt not in FORMATS:\n                raise ValueError(fmt)\n            rows = self.db.execute(report.sql, params).fetchall()\n            data = FORMATS[fmt](report.headers, rows)\n            self.cache.put(key, data)\n        return data\n\n    def email(self, report, params, data, to):\n        self.mailer.send(to, report.subject.format(*params), data)\n\n# reports/service.py: existing callers don't change\nclass ReportService:\n    def __init__(self, runner):\n        self.runner = runner\n\n    def sales_report(self, start, end, fmt=\"csv\", email_to=None):\n        return self._run(SALES, (start, end), fmt, email_to)\n\n    def churn_report(self, month, fmt=\"csv\", email_to=None):\n        return self._run(CHURN, (month,), fmt, email_to)\n\n    def _run(self, report, params, fmt, email_to):\n        data = self.runner.render(report, params, fmt)\n        if email_to:\n            self.runner.email(report, params, data, email_to)\n        return data\n```\n\n`FileCache` (`get`/`put`) and `Mailer` (`send`) are today's private helpers moved into small classes of their own. The only change callers see is how the service is built: `ReportService(ReportRunner(psycopg.connect(url), FileCache(dir), Mailer(host)))` in main. If lots of code builds it the old way, keep a `from_config(db_url, smtp_host, cache_dir)` for a while.\n\n**Why reports are data, not classes or methods:** you add reports often and formats rarely. So adding the thing you add often should mean adding one entry and editing nothing that already exists.\n\n**The rule that keeps this from growing back to 400 lines:** some report won't fit (two queries, a computed column, a different caching rule). When that happens, don't add `if report.name == ...` or option flags to `render`. Give `Report` an optional `fetch(db, params)` that replaces the SQL for that one report. Flags and special cases piling up in shared code are how this turns back into one big class.\n\n**Do it in steps.** First write tests that pin what both reports do today, using a fake db that returns fixed rows: check the CSV and HTML output, the cache keys and the email subjects. Then move the pieces out one at a time, keeping the existing class as the entry point until the end.\n\n**Bugs I'd fix as separate changes.** These are in the code now, and the refactor keeps them on purpose:\n1. **The cache never expires.** A sales range that includes today, or the current month's churn, stays frozen at its first run. Only cache periods that have ended, or add an expiry time.\n2. **No escaping.** A region named `A, B` shifts the CSV columns, and a `<` in a plan name breaks the HTML. Use the `csv` module and `html.escape`.\n3. **SMTP opens once at startup.** Mail servers drop idle connections, so a long-running process fails on the first email after a quiet spell. Open a connection per send inside `Mailer` (`with smtplib.SMTP(host) as s:`).\n4. **Cache files.** `_read_cache` never closes its file, and a reader can catch a half-written one. Write to a temp file and `os.replace` it into place.\n\nSources: Martin, *Clean Code* p. 97 and SICP \u00a72.4.3 (adding new kinds vs new operations); Metz, \"The Wrong Abstraction\" (flags in shared code); Feathers, *Working Effectively with Legacy Code* p. 186 (pin behaviour before changing it).",
+ "ttft_ms": 9621,
+ "type": "result",
+ "duration_ms": 75108,
+ "uuid": "2434fdc8-8965-4d92-bb03-072138c21411",
+ "ttft_stream_ms": 1133,
+ "time_to_request_ms": 262,
+ "first_content_frame_ms": 1134,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

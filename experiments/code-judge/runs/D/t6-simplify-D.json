@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 44376,
+ "stop_reason": "end_turn",
+ "session_id": "d0e22d5b-4c6c-4c0b-90c0-974e4d50aad5",
+ "total_cost_usd": 0.1500876,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 12182,
+  "cache_read_input_tokens": 23488,
+  "output_tokens": 4222,
+  "output_tokens_details": {
+   "thinking_tokens": 2434
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12182
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2914,
+    "cache_read_input_tokens": 8634,
+    "cache_creation_input_tokens": 5052,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5052,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4222,
+   "cacheReadInputTokens": 23488,
+   "cacheCreationInputTokens": 12182,
+   "webSearchRequests": 0,
+   "costUSD": 0.1500876,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2434,
+   "cacheCreationEphemeral5mInputTokens": 12182,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01K22uh22Rjz7yfa9ebcLaRi",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.build-for-now style.layers style.dependencies-in style.third-party-boundaries",
+    "description": "Show cards on building for now, layers, dependencies, boundaries"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Yes, simplify it. Two interfaces, a factory and a registry all exist to pick from one channel. The design also wasn't really channel-agnostic: `notify(userEmail, \u2026)` takes an email address, so adding SMS would mean changing that signature anyway. The layers cost you something on every change and would save you nothing when SMS arrives.\n\n```ts\nexport class NotificationService {\n  constructor(private ses: SesClient, private from: string) {}\n\n  async notify(userEmail: string, msg: Message): Promise<void> {\n    await this.ses.sendEmail({\n      from: this.from,\n      to: userEmail,\n      subject: msg.title,\n      body: msg.body,\n    });\n  }\n}\n\nconst { region, from } = appConfig.channels.email;\nexport const notifications = new NotificationService(new SesClient(region), from);\n```\n\nCallers don't change: `notifications.notify(email, msg)` has the same signature and the same `Promise<void>`. This class is now the only code that knows about SES. The client is passed in through the constructor, so a test can hand it a fake without any framework:\n\n```ts\ntest(\"sends the message title as the subject\", async () => {\n  const sent: unknown[] = [];\n  const fakeSes = { sendEmail: async (m: unknown) => { sent.push(m); } } as unknown as SesClient;\n\n  await new NotificationService(fakeSes, \"noreply@example.com\")\n    .notify(\"a@b.com\", { title: \"Hi\", body: \"Hello\" });\n\n  expect(sent).toEqual([{ from: \"noreply@example.com\", to: \"a@b.com\", subject: \"Hi\", body: \"Hello\" }]);\n});\n```\n\nKeep that test. Skipping the extension point only pays off if adding it later is cheap, and a test like this is what makes it cheap.\n\n**Things that do behave differently. Check these before you merge:**\n\n1. **The SES client is now created once, at startup.** The old code built a new `SesClient` on *every* `notify` call, because `registry.get` calls `factory.create` each time. That means repeated client setup and credential lookups, and no reuse of connections. I'd call that a bug in the original, but it is a change. If you really want config re-read on every call, say so. I doubt you do.\n2. **`config.defaultChannel` is no longer read.** Before, a value other than `\"email\"` made every `notify` throw `no channel X` at runtime. A missing `channels[name]` gave a `TypeError` instead. Now a missing `channels.email` fails when the module loads, which is earlier and better. A stray `defaultChannel: \"sms\"` would now quietly send email. Either delete the key from config, or if you want to keep it for now, add a startup check:\n   ```ts\n   if (appConfig.defaultChannel !== \"email\")\n     throw new Error(`unsupported channel ${appConfig.defaultChannel}`);\n   ```\n\n**One judgement call you could go either way on:** whether to put a one-method `EmailSender` interface in front of `SesClient`. One side says depend on an interface you own, so tests and SDK upgrades never touch the vendor type. The other side says this class already *is* that wrapper, and TypeScript lets a test fake `SesClient` structurally, so another interface is just one more hop. I'd leave it out. It's a small thing either way.\n\n**If SMS does show up next year,** you'll have two real implementations, and those will show you the abstraction you actually need. Some questions it will have to answer:\n- Is the recipient a user ID or an address?\n- Does the user's preference pick the channel, or an app-wide default?\n- How do you handle SMS length limits when `title` has nowhere to go?\n\nPulling a `Channel` interface out of one small class then takes about twenty minutes. Guessing its shape today would probably give you the wrong interface, which you'd then have to work around.\n\nSources: Fowler, \"Yagni\" (skipping the extension point is safe only if the code is easy to change); Refactoring 1st ed. pp. 52\u201353 (removing indirection that doesn't pay); Clean Code pp. 120, 157 (keep few places that touch a third-party API; pass dependencies through the constructor).",
+ "ttft_ms": 10000,
+ "type": "result",
+ "duration_ms": 46009,
+ "uuid": "85252afd-7a16-428e-9dde-03c7a0a89bcc",
+ "ttft_stream_ms": 1323,
+ "time_to_request_ms": 464,
+ "first_content_frame_ms": 1323,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

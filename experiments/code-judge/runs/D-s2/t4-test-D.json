@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 73431,
+ "stop_reason": "end_turn",
+ "session_id": "7a597b76-cb8a-41ab-8fb7-f99b7747d2e4",
+ "total_cost_usd": 0.2352974,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 13370,
+  "cache_read_input_tokens": 23137,
+  "output_tokens": 8189,
+  "output_tokens_details": {
+   "thinking_tokens": 6016
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13370
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6536,
+    "cache_read_input_tokens": 8632,
+    "cache_creation_input_tokens": 6242,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6242,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 8189,
+   "cacheReadInputTokens": 23137,
+   "cacheCreationInputTokens": 13370,
+   "webSearchRequests": 0,
+   "costUSD": 0.2352974,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6016,
+   "cacheCreationEphemeral5mInputTokens": 13370,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01GhLJrAe6fdVyD5CLroMg41",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.changing-untested-code style.mocks-or-real style.third-party-boundaries style.dependencies-in style.effects-at-the-edges",
+    "description": "Show cards on testing untested code and boundaries"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short version:** add two seams to the job, the clock and billing. Test the job against a fake billing object and a real test database. Keep the few real-Stripe tests out of the normal CI run.\n\n**1. Add the seams without changing behaviour.** Put Stripe behind a small adapter that you own, and let the job take the date and the billing object as arguments. The defaults mean the cron call doesn't change.\n\n```python\n# billing.py: the only module that imports stripe\nclass StripeBilling:\n    def charge_trial_conversion(self, user) -> bool:\n        \"\"\"True if charged, False if the card was declined.\"\"\"\n        try:\n            stripe.PaymentIntent.create(amount=2900, currency=\"usd\", customer=user.stripe_id,\n                                        off_session=True, confirm=True)\n            return True\n        except stripe.error.CardError:\n            return False\n\ndef charge_expired_trials(today=None, billing=None, db=session):\n    today = today or datetime.date.today()\n    billing = billing or StripeBilling()\n    users = db.query(User).filter(User.trial_ends <= today, User.plan == \"trial\").all()\n    for u in users:\n        u.plan = \"pro\" if billing.charge_trial_conversion(u) else \"past_due\"\n        db.commit()\n```\n\nIt behaves exactly as before, including letting non-card errors through.\n\n**2. Job tests: fake billing, real database.** Don't mock `stripe` or the query. The filter holds most of the logic, so run it against a test database (in-memory SQLite or a throwaway Postgres).\n\n```python\nclass FakeBilling:\n    def __init__(self, declined=()):\n        self.declined, self.charged = set(declined), []\n    def charge_trial_conversion(self, user):\n        self.charged.append(user.id)\n        return user.id not in self.declined\n\nTODAY = date(2026, 12, 6)\n\ndef test_charges_only_due_trials(db):\n    due = make_user(db, plan=\"trial\", trial_ends=TODAY)  # boundary of <=\n    early = make_user(db, plan=\"trial\", trial_ends=TODAY + timedelta(days=1))\n    paid = make_user(db, plan=\"pro\", trial_ends=TODAY - timedelta(days=30))\n    billing = FakeBilling()\n    charge_expired_trials(today=TODAY, billing=billing, db=db)\n    assert billing.charged == [due.id]\n    assert (due.plan, early.plan, paid.plan) == (\"pro\", \"trial\", \"pro\")\n\ndef test_declined_card_marks_past_due(db):\n    u = make_user(db, plan=\"trial\", trial_ends=TODAY)\n    charge_expired_trials(today=TODAY, billing=FakeBilling(declined={u.id}), db=db)\n    assert u.plan == \"past_due\"\n```\n\nThese tests record what the code does today. Write them before fixing anything in step 4. Then make sure each one can fail: change `<=` to `<` and check that the first test breaks.\n\n**3. Test Stripe itself with a few adapter tests, outside normal CI.**\n- Mark them `@pytest.mark.stripe` and run PRs with `-m \"not stripe\"`.\n- Run them nightly, or when `billing.py` changes.\n- Use a `sk_test_` key. Add a fixture that fails if the key has any other prefix, so a live key can never be used.\n- Use Stripe's test payment methods: `pm_card_visa` should return `True`. `pm_card_chargeCustomerFail` should return `False`, because it attaches to a customer fine and then declines the charge.\n\nTest mode moves no money. The real cost is flaky network calls, which is why these run separately.\n\nThese tests also show what Stripe actually does. For example, I'm not sure a PaymentIntent uses the customer's default payment method when you don't pass `payment_method=`. If it doesn't, every charge raises `InvalidRequestError`, not `CardError`, and these tests will show it.\n\n**4. Bugs to fix, each as a separate change once the tests are in place:**\n- **Double charges.** The charge happens before the commit. If the commit fails or the process dies between the two, the user is still `trial` and gets charged again the next night.\n  - Pass `idempotency_key=f\"trial-conversion-{user.id}\"`. Stripe only keeps keys for about 24 hours, so this covers retries on the same day.\n  - For crashes, also commit a `\"charging\"` state before calling Stripe, and alert on rows that stay in that state.\n- **One bad user stops the run.** Any non-card error (network failure, rate limit, missing `stripe_id`) ends the loop and skips everyone after that user. Catch `stripe.error.StripeError` for each user, log it and carry on. Test this with a fake that raises.\n- **Time zone.** `date.today()` gives the server's local date. If `trial_ends` is stored in UTC, pass in `today` from a UTC clock.\n\nSources: Feathers, *Working Effectively with Legacy Code* (seams, tests that record current behaviour); Freeman & Pryce, *Growing Object-Oriented Software* (\"only mock types that you own\"); Martin, *Clean Code* ch. 8 (tests at third-party boundaries).",
+ "ttft_ms": 13131,
+ "type": "result",
+ "duration_ms": 75753,
+ "uuid": "bf3e6b3d-895f-4128-b4bd-374d0eda9d3d",
+ "ttft_stream_ms": 1113,
+ "time_to_request_ms": 220,
+ "first_content_frame_ms": 1113,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

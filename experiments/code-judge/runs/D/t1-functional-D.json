@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 75642,
+ "stop_reason": "end_turn",
+ "session_id": "7cc17ef5-abe8-4bfb-8f91-125e863b1985",
+ "total_cost_usd": 0.24185459999999998,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 15560,
+  "cache_read_input_tokens": 22173,
+  "output_tokens": 7979,
+  "output_tokens_details": {
+   "thinking_tokens": 5834
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15560
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6124,
+    "cache_read_input_tokens": 9015,
+    "cache_creation_input_tokens": 6545,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6545,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 7979,
+   "cacheReadInputTokens": 22173,
+   "cacheCreationInputTokens": 15560,
+   "webSearchRequests": 0,
+   "costUSD": 0.24185459999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5834,
+   "cacheCreationEphemeral5mInputTokens": 15560,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01UP6D6V1UzB5ojVe7D9Cqu8",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.effects-at-the-edges style.where-state-lives style.repetition-and-exits style.changing-untested-code",
+    "description": "Show four relevant cards"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_019UvwvxGQobKBXiD52bSfjk",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.function-size style.data-or-objects",
+    "description": "Show function-size and data-or-objects cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've pulled the logic into a pure core and left the two side effects in a thin wrapper that keeps the old signature. The side effects are writing `o['total']` back onto the caller's orders and printing. Behaviour is deliberately unchanged, bugs included. The fixes are listed separately below.\n\n```python\ndef line_price(line, tier):\n    price = line['unit_price'] * line['qty']\n    return price * 0.9 if tier == 'gold' else price\n\ndef bill(order, customers_by_id):\n    \"\"\"(customer, total) for a billable order, or None if skipped.\"\"\"\n    if order['status'] == 'cancelled':\n        return None\n    cust = customers_by_id.get(order['customer_id'])\n    if cust is None:\n        return None\n    return cust, sum(line_price(l, cust['tier']) for l in order['lines'])\n\ndef per_customer(billed):\n    groups = {}  # fresh and local: nobody else can see it change\n    for _, cust, total in billed:\n        groups.setdefault(cust['id'], (cust['name'], []))[1].append(total)\n    return {cid: {'name': name, 'orders': len(ts), 'revenue': sum(ts)}\n            for cid, (name, ts) in groups.items()}\n\ndef summarize(orders, customers, month):\n    \"\"\"Pure: no I/O, mutates nothing.\"\"\"\n    by_id = {c['id']: c for c in reversed(customers)}  # first match wins, as before\n    outcomes = [(o, bill(o, by_id)) for o in orders if o['date'].month == month]\n    skipped = [o['id'] for o, r in outcomes if r is None]\n    billed = [(o, *r) for o, r in outcomes if r is not None]\n    return per_customer(billed), billed, skipped\n\ndef monthly_summary(orders, customers, month):\n    summary, billed, skipped = summarize(orders, customers, month)\n    for order, _, total in billed:\n        order['total'] = total  # callers may rely on this\n    print(f\"skipped {len(skipped)} orders\")\n    return summary\n```\n\n**Notes**\n- Customers are now looked up in a dict, so the work grows with orders plus customers, not orders times customers.\n- The discount is still applied per line, and each total is still a sum from 0 in the same order. That keeps the float results identical to the old loop.\n- `per_customer` fills a local dict rather than using `reduce` with dict copies. In Python, copying on every step gets slow as orders grow, and it's harder to read. Since the dict never leaves the function, the change can't leak. That's my judgement; a stricter functional style would use the fold anyway.\n\n**Before you swap it in:** there are no tests, so record what the old code does first. Run the old function on a fixture with:\n- gold and non-gold customers\n- a cancelled order\n- an order whose customer doesn't exist\n- an order from another month\n- a duplicate customer id\n\nSave the summary, each `o['total']` and the printed count. Then check the new version gives the same results. After that, `summarize` can be tested directly, without capturing stdout or checking whether the inputs were changed.\n\n**Separate fixes (take or leave each one):**\n\n1. **The month check ignores the year.** March 2025 orders show up in the March 2026 summary. Pass `year` as well and filter on `(o['date'].year, o['date'].month)`. This changes the signature, so callers need updating.\n2. **Money is stored as floats.** Multiplying floats by 0.9 can leave totals a cent off on invoices. Use `Decimal` and round to cents with a clear rule. Check with whoever owns billing whether rounding happens per line or per order.\n3. **It changes the caller's `orders`.** Search the code for reads of `['total']`. If nothing reads it, delete that loop and `monthly_summary` has no side effects left except logging. If something does read it, have that code use the totals in `billed` instead.\n4. **`print`.** Under gunicorn this goes to stdout and is easy to lose. Use `current_app.logger.info` instead.\n5. **Two kinds of skip are lumped together.** Cancelled orders are normal. An order pointing at a customer who doesn't exist means bad data. Log those separately as warnings with their ids; `bill` already returns None for them, so it's a small change.\n\nSources: Seemann, \"Impureim sandwich\" (pure core, side effects at the edges); Feathers, *Working Effectively with Legacy Code* (recording current behaviour before a refactor).",
+ "ttft_ms": 12862,
+ "type": "result",
+ "duration_ms": 77799,
+ "uuid": "025c65fd-5d77-4f4f-9d88-8af563716058",
+ "ttft_stream_ms": 1066,
+ "time_to_request_ms": 160,
+ "first_content_frame_ms": 1066,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

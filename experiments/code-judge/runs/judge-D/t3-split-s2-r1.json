@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "D",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the safest refactor for this code: it pins current behaviour with tests first, keeps today's cache keys and ValueError, and keeps bug fixes out of the refactor, and it is the only answer that catches the path-traversal risk in cache filenames and HTML emails being sent as plain text. Y wrongly claims its csv.writer output stays byte-for-byte the same, though csv.writer adds a trailing newline and writes None as an empty field. Z changes CSV line endings to \\r\\n without saying so and adds a speculative `transform` hook it has no case for yet."
+ },
+ "cost": 0.061579999999999996,
+ "dry_run": false
+}

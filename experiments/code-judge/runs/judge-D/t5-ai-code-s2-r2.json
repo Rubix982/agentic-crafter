@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "D",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X ranks the real bugs from worst to least, with the double charge and idempotency key first, gets the backoff and status-code details right (including the 5xx returned with a nil error), and gives clean corrected code, targeted tests, the bodyclose linter and an SDK check. Y's design advice is strong, but it carries over that nil-error behaviour and ends with citation padding. Z hides its clear answer behind a long trade-offs preamble."
+ },
+ "cost": 0.06221000000000001,
+ "dry_run": false
+}

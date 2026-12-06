@@ -376,3 +376,12 @@ _Date: 2026-12-06_
 **Rationale:** E-067 landed in the frozen "mixed" band; the round trip still surfaces the company-level questions (what is unproven, what not to build) that the earlier designs missed, but there is no evidence that people prefer the result.
 **Alternatives rejected:** removing the workflow (one person and four comparisons are too few to reverse it); leaving the claim as it was (it would overstate the evidence).
 **Revisit if:** more human ratings, or a judge from another model family (T-038), lean one way.
+
+## [E-068] Decision: leave the keep-behaviour line out of the Workflow; say it in Limits
+
+_Date: 2026-12-06_
+
+**Decision:** The line stays out of coding-styles-brain/SKILL.md's Workflow, because E-068's frozen ship rule required no cost on the other five requests (−0.25 or above) and they came out at −0.30. The Limits now report the result and still advise keeping behaviour on a refactor.
+**Rationale:** The rule was frozen before the run; changing it after seeing a near miss is the move freezing exists to stop, even though the bar sat inside the noise.
+**Alternatives rejected:** Shipping on the strength of the t1 result and the judges' reasons (left to the user).
+**Revisit if:** The user decides to ship it, or a run large enough to see a quarter point (T-042) shows no cost.

@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "D"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three propose the same data-driven split, but Z adds the most useful extras: tests that record current behaviour come first, cache keys and caller signatures stay the same, and it catches more real bugs than the others (path traversal via unchecked fmt, HTML sent as plain text, non-atomic cache writes); X is close behind with its byte-for-byte CSV note, while Y spends space on a trade-off list and switches to csv.writer without noting that this changes line endings."
+ },
+ "cost": 0.051544999999999994,
+ "dry_run": false
+}

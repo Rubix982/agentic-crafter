@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "D",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z splits the function into small, clearly named pure helpers and a thin wrapper that keeps the original print, the o['total'] write-back and float results exactly, says plainly what stays the same, and flags real bugs such as the ignored year and float money without changing them; Y is nearly as good but adds citation padding and a more awkward immutable-update loop, while X switches print to log.info (likely silent under default logging) and keys totals by order ID, which only works if IDs are unique."
+ },
+ "cost": 0.07654,
+ "dry_run": false
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "D",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X separates a fully pure `summarize` from a thin wrapper that keeps every existing behaviour, including the `o['total']` writes and the `print`, with identical floats and first-match customer lookup; it then lists the real fixes as separate optional changes (year bug, Decimal money, removing the mutation, logging, separating bad-data skips) and says how to record current behaviour first, while Z is close but quietly swaps `print` for logging, and Y drops the mutation outright and never mentions the float-money problem."
+ },
+ "cost": 0.079191,
+ "dry_run": false
+}

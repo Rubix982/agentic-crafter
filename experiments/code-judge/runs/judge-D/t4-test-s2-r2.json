@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "D",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X puts Stripe behind an adapter the developer owns, writes tests that record current behaviour before fixing bugs, and runs real test-mode calls outside normal CI with an sk_test_ guard; it also correctly notes that idempotency keys last only about 24 hours and raises a real risk that is easy to miss: a charge with no payment_method may raise InvalidRequestError, not CardError. Y is close, with more tests and a stronger CI guard (pytest-socket), but it changes behaviour while refactoring, before any tests exist. Z claims an idempotency key stops next-night double charges without mentioning the 24-hour limit, and its code does not catch the errors it says should be caught."
+ },
+ "cost": 0.10527500000000001,
+ "dry_run": false
+}

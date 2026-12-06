@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "D",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three suggest the same sound design: each report becomes a small data entry, with one shared pipeline for caching, formatting and emailing. Y gives the safest way to get there: pin current behaviour with tests first, keep today's cache keys and the existing `ReportService` entry point, fix bugs in separate changes, and avoid adding per-report flags to shared code. X is nearly as good and more concise, while Z catches HTML being emailed as plain text but spends a lot of space on an upfront trade-off survey and gives less guidance on doing the migration safely."
+ },
+ "cost": 0.07087500000000001,
+ "dry_run": false
+}

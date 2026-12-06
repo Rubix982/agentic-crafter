@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "D",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives a fake charge function with a real database, stripe-mock, and test-mode cards that work for a saved card charged off-session, correctly notes that Stripe's 24-hour idempotency window won't stop a repeat charge the next night, and adds a dry run against production data plus alerts; X is nearly as strong with its pin-current-behaviour-first plan, but pm_card_chargeDeclined likely can't be attached to a customer and its sources list adds nothing, while Y wrongly implies an idempotency key alone prevents the double charge."
+ },
+ "cost": 0.106125,
+ "dry_run": false
+}

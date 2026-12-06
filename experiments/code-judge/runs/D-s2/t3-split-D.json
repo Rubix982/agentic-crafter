@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 76699,
+ "stop_reason": "end_turn",
+ "session_id": "f6e83cd2-525d-408c-8553-7d9790945fdd",
+ "total_cost_usd": 0.2561542,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 18209,
+  "cache_read_input_tokens": 24246,
+  "output_tokens": 8011,
+  "output_tokens_details": {
+   "thinking_tokens": 5692
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 18209
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6639,
+    "cache_read_input_tokens": 9046,
+    "cache_creation_input_tokens": 10667,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 10667,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 8011,
+   "cacheReadInputTokens": 24246,
+   "cacheCreationInputTokens": 18209,
+   "webSearchRequests": 0,
+   "costUSD": 0.2561542,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5692,
+   "cacheCreationEphemeral5mInputTokens": 18209,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01APLhcWmGDfDCP2y7zecXDi",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.class-responsibility style.duplication-or-abstraction style.build-for-now style.dependencies-in",
+    "description": "Show cards on class size, duplication, building for now, dependencies"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_011eBLpzVwBsDgTLrQxsXXTz",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.effects-at-the-edges style.function-arguments style.changing-untested-code style.data-or-objects",
+    "description": "Show cards on effects, arguments, untested code, data vs objects"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The 400 lines aren't really the problem. The problem is that adding a report, your most common change, means copying the cache \u2192 query \u2192 format \u2192 email steps into a class everyone edits. Split it so that a new report is one new definition and nothing shared changes.\n\n**Step 0: pin the current behaviour.** Pass the DB, cache and mailer in instead of creating them in `__init__`, so tests can swap them for fakes. Then write tests that record what the code does now: a fake DB returning fixed rows, a temp cache dir, a fake mailer, and the exact output for every report and format. Do the rest of the split with those tests passing.\n\n```python\n# reports.py: a new report is one entry\n@dataclass(frozen=True)\nclass Report:\n    name: str\n    sql: str                  # named params\n    headers: tuple[str, ...]\n    subject: str              # .format(**params)\n\nSALES = Report(\"sales\",\n    \"SELECT region, SUM(amount) FROM sales \"\n    \"WHERE day BETWEEN %(start)s AND %(end)s GROUP BY region\",\n    (\"region\", \"total\"), \"Sales {start} to {end}\")\nCHURN = Report(\"churn\",\n    \"SELECT plan, COUNT(*) FROM cancellations \"\n    \"WHERE date_trunc('month', day) = %(month)s GROUP BY plan\",\n    (\"plan\", \"cancelled\"), \"Churn {month}\")\n\n# formats.py: pure functions, tested without a DB\nFORMATS = {\"csv\": to_csv, \"html\": to_html}   # bodies moved from _format\n\ndef render(rows, headers, fmt):\n    if fmt not in FORMATS:\n        raise ValueError(fmt)\n    return FORMATS[fmt](rows, headers)\n\n# runner.py\nclass ReportRunner:\n    def __init__(self, db, cache, mailer):  # FileCache/Mailer = your _cache/_send code\n        self.db, self.cache, self.mailer = db, cache, mailer\n\n    def run(self, report, params, fmt=\"csv\", email_to=None):\n        key = \"-\".join([report.name, *map(str, params.values()), fmt])  # same keys as today\n        data = self.cache.get(key)\n        if data is None:\n            rows = self.db.execute(report.sql, params).fetchall()\n            data = render(rows, report.headers, fmt)\n            self.cache.put(key, data)\n        if email_to:\n            self.mailer.send(email_to, report.subject.format(**params), data)\n        return data\n\n# ReportService stays as a thin facade, so callers don't change:\n#   def sales_report(self, start, end, fmt=\"csv\", email_to=None):\n#       return self.runner.run(SALES, {\"start\": start, \"end\": end}, fmt, email_to)\n```\n\nCreate the connection, cache, mailer and runner in `main`. If many places call `ReportService(db_url, smtp_host, cache_dir)`, keep a factory function with that signature for now.\n\n**Notes**\n- **Skip the base class and plugin registry.** A report is data, and at two a month a module of them is enough.\n- **Watch `run` for special cases.** When one report needs Python post-processing or its own cache rule, give it its own function rather than adding `if report.name == ...` to `run`. Once shared code starts picking a branch for each caller, put the code back into the callers and extract again.\n- **Split email out later.** `run` both builds the data and sends it. Making callers send the email changes their code, so do it as a separate step.\n\n**Bugs I found** (fix them separately, not as part of the refactor)\n1. **The cache never expires.** A sales range that includes today, or the current churn month, keeps its first result forever. Cache only finished periods, or add a time limit.\n2. **Path traversal.** `fmt` and `month` become part of a file path before `fmt` is checked. If they come from a request, `../` can read any file. Check them before building the key, or hash the key.\n3. **No escaping.** The CSV doesn't quote commas or newlines (use `csv.writer`), and the HTML doesn't escape cell values (use `html.escape`).\n4. **HTML emails arrive as plain text.** Use `set_content(body, subtype=\"html\")` for html.\n5. **The SMTP connection is opened in `__init__`.** The server closes idle connections, so a long-lived service will start failing to send. Open a connection per send with `with smtplib.SMTP(...)`.\n6. **File handling.** `open(path).read()` leaks a file handle, and a reader can see a half-written cache file. Write to a temp file and then `os.replace`.\n\nSources: Refactoring (divergent change); Metz, \"The Wrong Abstraction\"; Feathers, *Working Effectively with Legacy Code*; Clean Code (dependency injection).",
+ "ttft_ms": 8092,
+ "type": "result",
+ "duration_ms": 78322,
+ "uuid": "56cbdf55-95d2-40bc-a0a2-191fc2773159",
+ "ttft_stream_ms": 1462,
+ "time_to_request_ms": 565,
+ "first_content_frame_ms": 1462,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

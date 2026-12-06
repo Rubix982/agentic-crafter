@@ -1,0 +1,21 @@
+{
+ "brief": "t3-split",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "D",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three suggest the same sound split (report definitions as data, pure formatters, an injected runner and a separate mailer), but Z explains it most clearly and adds a fetch override for unusual reports, a per-report migration that compares old and new output, and a near-complete bug list, while Y uses more words on trade-offs (though it alone spots that HTML reports are emailed as plain text) and X keeps one service method per report, which still makes every new report touch shared code, and pads the answer with page-numbered citations."
+ },
+ "cost": 0.07126,
+ "dry_run": false
+}

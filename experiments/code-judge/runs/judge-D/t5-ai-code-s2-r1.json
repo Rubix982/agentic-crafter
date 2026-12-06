@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "D"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y opens with a clear no and lists the bugs worst first: the double charge, the ignored ctx, the body leak, the backoff, and returning a final 5xx with a nil error. It gives correct fixed code that uses an idempotency key stored with the order, and practical next steps (specific httptest cases, the bodyclose linter, checking for an official SDK). Z is nearly as strong and makes a good case for putting the retry inside the provider client, but it skips the SDK option and adds a decorative sources list. X is correct, but its long trade-offs preamble delays the verdict."
+ },
+ "cost": 0.065265,
+ "dry_run": false
+}

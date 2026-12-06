@@ -1,0 +1,21 @@
+{
+ "brief": "t2-review",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "D",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X catches every blocking issue. Its suggested code works the total out before it sets the status to \"paying\", uses integer cents and sends a real idempotency key, and its caveats are useful: the status check only protects one process, a timeout can look like a failure when the charge went through, and some providers replay a declined result for the same key. Y is nearly as strong and also catches empty orders and items being changed during payment, but it leaves the idempotency key as a comment and pads the answer with citations. Z's suggested checkout sets \"paying\" before it works out shipping, so an unknown item type still leaves the order stuck, which is the bug Z itself flags."
+ },
+ "cost": 0.061875000000000006,
+ "dry_run": false
+}

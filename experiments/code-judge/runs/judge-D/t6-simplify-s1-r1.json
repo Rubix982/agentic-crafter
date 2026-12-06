@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "D"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the same correct one-class simplification as the others and covers the most useful practical points: it warns that the constructor signature changes for tests, lists what can be deleted, names the behaviour changes (one SES client instead of one per send, config errors at startup, defaultChannel ignored), and explains concretely why the current interface wouldn't fit SMS, all without X's long preamble or Z's citation padding and clumsy `as unknown as SesClient` test cast."
+ },
+ "cost": 0.041115,
+ "dry_run": false
+}

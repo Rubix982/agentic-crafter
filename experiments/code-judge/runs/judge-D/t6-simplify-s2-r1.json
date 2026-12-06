@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "D",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the same correct simplification as the others and catches the new SesClient being built on every send, the email-only `userEmail` parameter and the `defaultChannel` runtime failure, with no padding; Y is slightly more thorough but ends with citations whose page numbers look made up, and Z opens with a long trade-off section and renames the exported class, which could break imports."
+ },
+ "cost": 0.043609999999999996,
+ "dry_run": false
+}

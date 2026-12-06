@@ -131,3 +131,10 @@ _Date: 2026-12-06_
 
 Six cards on qualitative diagrams (which diagram and level, one point per picture, labelling, leading the eye, sets of diagrams, Mermaid in practice) from the C4 model's site, Google's technical-writing unit on illustrations and Mermaid's flowchart documentation; 15 quotes checked. Recall frozen before reading: 10 of 13 claims fully supported, 2 partly (Mermaid now lays flowcharts out with ELK and offers a grid layout for fixed placement; "one entry point" is not in the sources), 1 not checkable. Specifics recall lacked: no more than one paragraph's worth per diagram (or five bullets to explain it), the caption under the figure, avoiding single-word arrow labels such as "Uses", component diagrams only if they add value.
 Confidence: high for the quotes; untested whether the cards improve diagrams.
+
+## [E-068] Finding: a keep-behaviour line fixed the refactoring request; its cost elsewhere is inside the noise
+
+_Date: 2026-12-06_
+
+Adding one Workflow line to the coding brain ("a refactor keeps what callers see, bugs included; list each bug as a separate change") made both answers to "make this more functional" keep the function's signature, return value and side effects (E-050's version: 0 of 2), and the blind Opus judge went from preferring plain answers on that request by 2.75 points to preferring these by 0.75 (experiments/code-judge/results-e068.md). On the other five requests the answers scored 0.30 below plain (E-050: 0.15 above); the standard error of that difference is 0.55, so the test cannot say whether the line costs anything there. The frozen bar (−0.25) was set without checking the noise.
+Confidence: medium for the refactoring request (four judgments, every reason names the kept behaviour); low for the cost elsewhere.

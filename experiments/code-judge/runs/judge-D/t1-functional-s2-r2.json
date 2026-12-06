@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "D",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X keeps the old behaviour exactly while making the core more functional than the others do: it uses comprehensions, avoids mutation and returns (order, total) pairs, and it gives practical advice to record current behaviour in tests before swapping it in, plus a clear list of problems left unchanged; Y is nearly as good but splits the code into too many helpers and adds sandbox and workspace commentary, while Z changes the print to logging, stays mostly imperative, and writes totals back by order ID, which is weaker."
+ },
+ "cost": 0.07374,
+ "dry_run": false
+}

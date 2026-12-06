@@ -1986,7 +1986,7 @@ crafter's round-trip section per the frozen branches.
 
 ### E-068 · A "keep behaviour" line for refactoring requests in the coding brain (T-028)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-06
@@ -2008,6 +2008,11 @@ the total passes $6.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1h; $4.34 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/code-judge/ (design-e068.md, skill-d.md, run.py, frozen-e068.sha256 pushed in 8921d4e before any call; runs/D, runs/D-s2, runs/judge-D; results-e068.md)
+- coding-styles-brain/SKILL.md Limits (E-068 line; Workflow unchanged); findings and decisions [E-068]; T-028 answered, T-042 opened
+- Result: t1 closed (+0.75, behaviour kept 2 of 2); other five −0.30 against a −0.25 bar, inside the noise; not shipped by the frozen rule.
+
+**Closed:** 2026-12-06

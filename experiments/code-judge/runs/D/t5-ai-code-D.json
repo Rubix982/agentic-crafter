@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 60319,
+ "stop_reason": "end_turn",
+ "session_id": "7d1a96c6-72be-4cd9-8539-2edf76010555",
+ "total_cost_usd": 0.21769280000000002,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 16522,
+  "cache_read_input_tokens": 22514,
+  "output_tokens": 6527,
+  "output_tokens_details": {
+   "thinking_tokens": 4219
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 16522
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5131,
+    "cache_read_input_tokens": 8446,
+    "cache_creation_input_tokens": 9580,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 9580,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 6527,
+   "cacheReadInputTokens": 22514,
+   "cacheCreationInputTokens": 16522,
+   "webSearchRequests": 0,
+   "costUSD": 0.21769280000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4219,
+   "cacheCreationEphemeral5mInputTokens": 16522,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01TozJo8uQMAxydhyoWVWLEn",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.reviewing-generated-code style.know-why-it-works style.test-the-tests style.code-review",
+    "description": "Show cards on reviewing generated code and tests"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01FSVNhQCh5HyAAyubokcXjN",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.dependencies-in style.third-party-boundaries style.errors",
+    "description": "Show cards on dependencies, third-party boundaries, errors"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Not yet.** For a payment call, passing tests don't tell you much here. They probably only check \"500, then 200\", and the bugs are in other cases. Worst first:\n\n1. **It can charge a customer twice.** It retries a POST that creates a charge. A 5xx, a timeout or a dropped connection after the request went out doesn't mean the charge failed. The provider may have created it and lost the response. Every attempt needs the same idempotency key, made once per charge and not once per attempt, sent in whatever header your provider documents. Check their docs for how long they keep keys and what a replay returns; don't rely on what a test happens to show. If they don't support keys, don't retry charge creation automatically.\n2. **`ctx` is ignored.** `client.Post` has no context and `time.Sleep` can't be interrupted. So after a cancel or timeout it keeps going for about 3 seconds and can send more charge requests.\n3. **Response bodies leak.** Each 5xx response is dropped without `Body.Close()`, which leaks connections. That happens during a provider outage, which is exactly when you can least afford it.\n4. **The backoff is off.** The first retry is immediate (`0*0`). It sleeps 1.6 s after the last attempt for no reason. There's no jitter, so all your instances retry at the same moment.\n\n```go\nfunc WithRetry(ctx context.Context, do func(context.Context) (*http.Response, error)) (*http.Response, error) {\n\tconst attempts = 5\n\tbackoff := 100 * time.Millisecond\n\tfor i := 1; ; i++ {\n\t\tresp, err := do(ctx)\n\t\tif err == nil && resp.StatusCode < 500 {\n\t\t\treturn resp, nil\n\t\t}\n\t\tif i == attempts || ctx.Err() != nil {\n\t\t\treturn resp, err // caller owns resp; a final 5xx still comes back with nil err\n\t\t}\n\t\tif resp != nil {\n\t\t\tio.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))\n\t\t\tresp.Body.Close()\n\t\t}\n\t\twait := backoff + time.Duration(rand.Int63n(int64(backoff)))\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn nil, ctx.Err()\n\t\tcase <-time.After(wait):\n\t\t}\n\t\tbackoff *= 2\n\t}\n}\n\n// One key per charge, reused on every attempt.\nkey := uuid.NewString()\nresp, err := WithRetry(ctx, func(ctx context.Context) (*http.Response, error) {\n\treq, err := http.NewRequestWithContext(ctx, http.MethodPost,\n\t\tproviderURL+\"/v1/charges\", bytes.NewReader(body))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treq.Header.Set(\"Content-Type\", \"application/json\")\n\treq.Header.Set(\"Idempotency-Key\", key) // use your provider's documented header\n\treturn client.Do(req)\n})\n```\n\n**What stays the same:** callers get the same results. A final 5xx still comes back as `resp, nil`, so callers must keep checking the status code. **What changes:** `fn` now takes a `ctx`, and the backoff is now about 100\u2013200 ms, doubling each time, with jitter. The original already did one thing right: it builds a fresh `bytes.NewReader` inside the closure, so each retry sends the full body again.\n\n**The tests.** If the assistant also wrote the tests, they mostly confirm what the code already does, so passing them proves little. Add tests for the cases that cost money:\n- A fake provider that records the charge and then returns 503 or drops the connection. Assert there is exactly one charge, and the same key on every attempt.\n- Cancel `ctx` during a backoff wait. Assert it returns quickly with `ctx.Err()`.\n- Check that each discarded response's body is closed.\n- Inject the wait function so these tests don't really sleep for seconds.\n\nThen remove each fix once (the header, the `Close`, the `select`) and check that the matching test fails. A test you've never seen fail hasn't proven anything.\n\n**Two smaller points:**\n- 429s come back without a retry, and `Retry-After` is ignored. That's acceptable, but decide it on purpose.\n- I'd put this inside your payment-provider client, not in a shared utility package. A generic `WithRetry` invites someone to wrap the next charge-like POST that has no idempotency key.\n\n**Verdict:** don't merge until item 1 is fixed. Items 2\u20134 are small changes. Since this moves money, have someone who didn't prompt the assistant review it.\n\n*Sources: The Pragmatic Programmer, pp. 174 and 244\u2013245 (rely only on documented behaviour; break the code on purpose to check the tests catch it). OWASP Secure Coding with AI cheat sheet (tests written by the same agent as the code give no independent assurance).*",
+ "ttft_ms": 7721,
+ "type": "result",
+ "duration_ms": 61986,
+ "uuid": "7ed4474d-f8ad-46d4-9681-8f4fc8c43829",
+ "ttft_stream_ms": 979,
+ "time_to_request_ms": 376,
+ "first_content_frame_ms": 979,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -261,11 +261,11 @@ kept from going stale?
 
 ### T-028 · Should a refactoring answer keep behaviour and flag bugs separately?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-026
 **Opened:** 2026-12-05
 **Question:** In E-050 the revised coding answers lost all four judgments on a "make it more functional" request because they also changed signature, return type and money type, while plain answers kept behaviour and flagged the bugs as separate changes; would a workflow line "when refactoring, keep behaviour unless asked; list bugs as separate changes" close the rest of the gap?
-**Answer:** —
+**Answer:** Partly, [E-068]: the line made both refactoring answers keep behaviour and won that request (+0.75, from −2.75); the other five fell to −0.30, inside the noise, so it did not ship under the frozen rule.
 
 ### T-029 · Does a judge outside the Claude family, or a person, rank brain answers as the Claude judges did?
 
@@ -369,4 +369,12 @@ kept from going stale?
 **Parent:** T-039
 **Opened:** 2026-12-06
 **Question:** The user found the designs "dive in too fast", a volley of points before the reader knows what the product is. Would an opening rule (what this is and for whom, the one idea everything hangs on, then detail in the order a reader asks) make designs easier to read, judged by the user blind?
+**Answer:** —
+
+### T-042 · Can the coding judge see a quarter-point change at all?
+
+**Status:** open
+**Parent:** T-028
+**Opened:** 2026-12-06
+**Question:** With two samples of six requests, the standard error of a five-request mean is about 0.4 points, so E-068's −0.25 bar could not be told from zero; should future bars be set from the measured noise, and is there a cheaper design (judging C and D side by side, more samples on fewer requests) that can see a quarter point?
 **Answer:** —

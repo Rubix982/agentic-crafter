@@ -1,0 +1,21 @@
+{
+ "brief": "t5-ai-code",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "D",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives a clear no-merge verdict and covers every real defect: double-charging without an idempotency key, leaked bodies, ignored ctx, bad backoff, and retrying the wrong status codes (429 not retried, 501 retried). Its sketch is correct, its tests are concrete, and it suggests swapping in the provider's SDK or go-retryablehttp. Z is about as accurate and adds a client timeout and order-ID keys, but its long trade-offs section delays the verdict. X is solid but treats the status-code issue as minor, skips the SDK alternative, and pads with citations."
+ },
+ "cost": 0.07447000000000001,
+ "dry_run": false
+}

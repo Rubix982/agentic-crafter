@@ -1,0 +1,110 @@
+{
+ "duration_api_ms": 46465,
+ "stop_reason": "end_turn",
+ "session_id": "992c67f0-e2cd-4de9-b9c1-bd66021bf434",
+ "total_cost_usd": 0.164196,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 12664,
+  "cache_read_input_tokens": 22480,
+  "output_tokens": 4817,
+  "output_tokens_details": {
+   "thinking_tokens": 2799
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12664
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3677,
+    "cache_read_input_tokens": 8263,
+    "cache_creation_input_tokens": 5905,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5905,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4817,
+   "cacheReadInputTokens": 22480,
+   "cacheCreationInputTokens": 12664,
+   "webSearchRequests": 0,
+   "costUSD": 0.164196,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2799,
+   "cacheCreationEphemeral5mInputTokens": 12664,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01F466h5c4pYjwhvVzwjgVRV",
+   "tool_input": {
+    "command": "cd <repo>/coding-styles-brain && python3 lookup.py show style.types-vs-operations style.where-state-lives style.data-or-objects style.fail-fast style.code-review",
+    "description": "Show five relevant style cards"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd hold the merge. Two bugs can charge a customer wrongly, and one gives free shipping by mistake. The rest are smaller.\n\n**Fix before merging**\n\n1. **A customer can be charged twice.** Nothing stops `checkout` running twice on the same order (a double click, a retry after a timeout). Allow checkout only from `\"new\"`, and pass an idempotency key to the payment provider. If orders are stored in a database, the status check should be a conditional update there. A check in memory only protects one process.\n2. **A failed charge leaves the order stuck.** If `charge` throws, the status stays `\"paying\"` forever and nothing can retry it. You need a failed state.\n3. **New item types ship free without any error.** The switch has no `default`, so a type it doesn't know adds 0 to shipping. That should be an error, both at compile time and at runtime.\n4. **Money is stored as floating point.** If `price` is in dollars, adding 19.99s will go wrong in the cents. Use integer cents.\n5. **The membership chain can crash.** `getAccount().getMembership().getLevel()` throws if a customer has no membership. Callers also have to know how `Customer` is built inside. Use `customer.isPrime()`.\n\n**Should fix**\n\n- `status: string` is public, so any code can set `\"payed\"`. Use a union type. Let `Order` change its own status through methods, rather than `checkout` changing an object it was passed. Then the allowed status changes are all in one place.\n- An empty order is charged 0. Confirm that's intended, or reject it.\n- Keep the switch. Three item types that rarely change don't justify a class hierarchy. A rate table is worth it only if the rates change often.\n- `checkout` needs an explicit `Promise<void>` return type.\n\n```ts\ntype OrderStatus = \"new\" | \"paying\" | \"paid\" | \"payment_failed\";\n\nexport class Order {\n  public items: Item[] = [];\n  private _status: OrderStatus = \"new\";\n  constructor(public readonly id: string, public readonly customer: Customer) {}\n\n  get status(): OrderStatus { return this._status; }\n\n  startPayment(): void {\n    if (this._status !== \"new\" && this._status !== \"payment_failed\") {\n      throw new Error(`Order ${this.id} cannot be paid from status \"${this._status}\"`);\n    }\n    this._status = \"paying\";\n  }\n  markPaid(): void { this._status = \"paid\"; }\n  markPaymentFailed(): void { this._status = \"payment_failed\"; }\n}\n\nfunction itemShippingCents(item: Item): number {\n  switch (item.type) {\n    case \"book\":        return 200;\n    case \"electronics\": return item.weightKg > 2 ? 1500 : 800;\n    case \"furniture\":   return 4000;\n    default: {\n      const unknown: never = item.type; // compile error if a new type is added\n      throw new Error(`No shipping rate for item type \"${unknown}\"`);\n    }\n  }\n}\n\nexport function shippingCents(order: Order): number {\n  if (order.customer.isPrime()) return 0;\n  return order.items.reduce((sum, i) => sum + itemShippingCents(i), 0);\n}\n\nexport async function checkout(order: Order, payments: PaymentClient): Promise<void> {\n  order.startPayment();\n  const total =\n    order.items.reduce((sum, i) => sum + i.priceCents, 0) + shippingCents(order);\n  try {\n    await payments.charge(order.customer.id, total, { idempotencyKey: order.id });\n  } catch (err) {\n    order.markPaymentFailed();\n    throw err;\n  }\n  order.markPaid();\n}\n```\n\nNotes on this version:\n- The `never` check only works if `Item.type` is a union, not `string`. The `throw` also catches bad values from JSON at runtime.\n- A timeout doesn't prove the charge failed; the provider may have taken the money. The idempotency key is what makes a retry from `payment_failed` safe. Check that your provider supports one, and change `PaymentClient` to accept it.\n- `Order` now needs an `id`.\n- Two things to confirm with the business:\n  - Prime members get free shipping on furniture too. The original code does the same; it may or may not be intended.\n  - An electronics item weighing exactly 2 kg costs 8. Check that's the right side of the limit.\n\n**Tests to add with the change:** an unknown item type, a 2 kg item, a Prime customer, `charge` throwing (the status should become `payment_failed`), and calling `checkout` twice (the second call should throw before charging).\n\nSources: The Pragmatic Programmer, \"Dead Programs Tell No Lies\" (every switch gets a default); Clean Code pp. 45, 98 (state changed by its owner; chained getters); Refactoring p. 68 (a few stable cases don't need polymorphism).",
+ "ttft_ms": 7725,
+ "type": "result",
+ "duration_ms": 47852,
+ "uuid": "c1e751fc-e039-4e19-8883-46744fed412a",
+ "ttft_stream_ms": 1053,
+ "time_to_request_ms": 300,
+ "first_content_frame_ms": 1053,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

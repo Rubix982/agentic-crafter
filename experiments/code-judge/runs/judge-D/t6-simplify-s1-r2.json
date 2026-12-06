@@ -1,0 +1,21 @@
+{
+ "brief": "t6-simplify",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "D",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three collapse the code to the same single class, but Y adds the most practical safeguards: a ready-to-use fake-SES test, and a warning that a leftover `defaultChannel: \"sms\"` would now silently send email, with a startup check to catch it. X is clean and close but less precise about that risk, and Z's typed `Pick<SesClient, \"sendEmail\">` is a nice touch, but its long trade-offs preamble pads the answer."
+ },
+ "cost": 0.042594999999999994,
+ "dry_run": false
+}

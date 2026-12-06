@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 221 · Does a "keep behaviour" line close the refactoring gap? (E-068, T-028) · 2026-12-06
 
 1. **WHERE WE ARE.** The revised coding workflow is level with plain
@@ -32,7 +36,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Refactoring requests, a common use of
    the coding brain, keep losing to plain answers by changing behaviour.
 
-## Closed cards
+   **Result.** Split. The line closed the refactoring gap (t1: −2.75 to
+   +0.75; behaviour kept in 2 of 2 answers, before 0 of 2), but the other
+   five came out at −0.30 against the −0.25 bar, so by the frozen rule the
+   line does not ship. The bar sat inside the noise (standard error 0.55 on
+   the change), which the design did not check.
 
 ### Card 220 · Diagrams brain, batch 1: what makes a qualitative diagram clear (R-192, T-040) · 2026-12-06
 

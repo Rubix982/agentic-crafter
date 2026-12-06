@@ -1,0 +1,21 @@
+{
+ "brief": "t1-functional",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "D"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three refactors give the same summary numbers. Z puts the logic in a pure, testable `summarize` and leaves only the `o['total']` write-back and the `print` in a thin wrapper, so nothing about the function's behaviour changes. It also lists the most useful follow-up fixes: the month check ignores the year, money is stored as floats, the side effects, the `print`, and cancelled orders being counted together with orders whose customer doesn't exist. X has clean code but drops the `o['total']` write-back in the refactor itself, although it does say so. Y is correct but wordier, with a long section of design notes before any code."
+ },
+ "cost": 0.23615139999999996,
+ "dry_run": false
+}

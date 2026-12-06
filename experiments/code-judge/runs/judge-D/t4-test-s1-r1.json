@@ -1,0 +1,21 @@
+{
+ "brief": "t4-test",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "D",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X fits this billing job best: it passes in the date and the charge function, tests the query against a real database, and adds a test where the commit fails, which exposes the double-charge risk. It correctly notes that an idempotency key may not last until the next nightly run, uses accurate test cards for declined and authentication-required off-session charges, and adds stripe-mock, a live-key guard, a dry run and alerts. Y has sound refactoring discipline, but its `pm_card_chargeDeclined` is a weaker choice for customer-based off-session charges and its source list is padding. Z wrongly suggests the idempotency key alone stops the next night's double charge."
+ },
+ "cost": 0.081805,
+ "dry_run": false
+}
