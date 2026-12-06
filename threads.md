@@ -341,11 +341,11 @@ kept from going stale?
 
 ### T-038 · Does a judge from another model family agree with the Claude judges?
 
-**Status:** open
+**Status:** parked
 **Parent:** T-029
 **Opened:** 2026-12-06
 **Question:** E-067 used a person; no model outside the Claude family has judged any of the blind comparisons. Needs the user's account and key with another provider.
-**Answer:** —
+**Answer:** Parked 2026-12-06 by the user: no money to OpenAI or Google. Resume if a free route without data reuse turns up (an open-weights model run locally would answer the same question: does a judge outside the Claude family track the user's ratings better than Claude judges, which agreed 8 of 16 with and without a readability clause, E-074).
 
 ### T-039 · Do the Claude judges' criteria reward what readers don't value?
 
