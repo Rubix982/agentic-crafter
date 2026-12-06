@@ -1,0 +1,20 @@
+{
+ "id": 301627,
+ "rep": 1,
+ "labels": {
+  "X": "S",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three find the 0\u20135 gap and recommend unpacking, early return and separating logic from I/O, but Z gives the clearest recommendation (if-chain with a night fallback) plus a correct table alternative. Y is similar but a bit more scattered, though its bisect example is correct. X is solid but has a redundant night branch, a fabricated sandbox remark, and citations that add nothing."
+ },
+ "cost": 0.018610500000000002,
+ "dry_run": false
+}

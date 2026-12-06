@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "I couldn't run my turtle simulation because it needed approval, so I checked the geometry by hand: all three refactors draw the pattern correctly and centred, but Z alone keeps the original picture exactly, correctly locates the original centre at (\u221225, 8.2), and gives an accurate formula for the inward line length, while X wrongly says the 280 is why the shape is off-centre and Y is correct but padded and oddly structured."
+ },
+ "cost": 0.18136000000000002,
+ "dry_run": false
+}

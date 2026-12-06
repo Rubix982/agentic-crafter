@@ -1,0 +1,20 @@
+{
+ "id": 302081,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives prioritized, accurate feedback with a clean working revision, while Y pads with design trade-offs and Z adds needless citations and leaves cleanup unimplemented."
+ },
+ "cost": 0.0244725,
+ "dry_run": false
+}

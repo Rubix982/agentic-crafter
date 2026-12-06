@@ -1,0 +1,20 @@
+{
+ "id": 301774,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "S",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z is the best answer: it covers all the shared points (memoization not Memento, the instance cache leak, staticmethod order, the `get` False ambiguity, `wraps`, recursion depth) and adds the double lookup, a read-only cache view, an accurate `cache_info` example and `cached_property`, while Y is about as good and backs its claims with run output and per-instance code but adds an irrelevant book citation, and X spends space on a trade-offs list that repeats its own answer."
+ },
+ "cost": 0.07443000000000001,
+ "dry_run": false
+}

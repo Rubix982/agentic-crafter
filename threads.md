@@ -277,11 +277,11 @@ kept from going stale?
 
 ### T-030 · Should a coding brain session run the code, and say so?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-027
 **Opened:** 2026-12-05
 **Question:** In E-051 brain sessions could run python3, and 5 of 8 coding answers said they ran or checked the code (plain 1 of 8); Sonnet doubted the claim in 3 losing judgments while Opus scored the same answers above plain. Whether showing the run's output helps, or the bare claim hurts, is untested.
-**Answer:** —
+**Answer:** [E-069]: showing the run made claims checkable (7 of 7 shown) but did not lower Sonnet's doubt (4 of 16, as before); it raised refused commands from 8 to 32 and cost 50% more; not shipped.
 
 ### T-031 · How much of a funded company's architecture can be inferred from its public pages?
 
@@ -377,4 +377,12 @@ kept from going stale?
 **Parent:** T-028
 **Opened:** 2026-12-06
 **Question:** With two samples of six requests, the standard error of a five-request mean is about 0.4 points, so E-068's −0.25 bar could not be told from zero; should future bars be set from the measured noise, and is there a cheaper design (judging C and D side by side, more samples on fewer requests) that can see a quarter point?
+**Answer:** —
+
+### T-043 · How can an answer make a check believable to a judge who cannot run it?
+
+**Status:** open
+**Parent:** T-030
+**Opened:** 2026-12-06
+**Question:** In E-069 Sonnet doubted shown run output as often as bare claims, while Opus checked one result by hand; would giving the reader a check they can do themselves (a small worked case, an assert with its expected value, a hand trace) earn the credit that "I ran it" does not?
 **Answer:** —

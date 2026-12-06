@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three correctly favour returning over printing, catch the islower() bug with digits and underscores, and say per-character print is slowest; Z also gives plausible timings showing join is not faster at this size, includes a pytest example that checks the bug case, and flags real edge cases (a leading capital, acronyms), though its closing citations add nothing, while X spends space on its failed attempt to run a benchmark and Y, though clean, lacks Z's measured nuance."
+ },
+ "cost": 0.0641902,
+ "dry_run": false
+}

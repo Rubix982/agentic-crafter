@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 222 · Should a coding brain session show the code it ran? (E-069, T-030) · 2026-12-06
 
 1. **WHERE WE ARE.** In E-051, 2 of 8 coding brain answers said they ran
@@ -31,7 +35,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The brain keeps making claims a reader
    cannot check, which one judge already holds against it.
 
-## Closed cards
+   **Result.** Second branch. Every answer that said it ran code showed
+   the run (7 of 7, before 0 of 2), but Sonnet doubted the runs in 4 of 16
+   judgments, as before, so the step does not ship. It also tripled
+   refused commands (32 against 8) and cost 50% more.
 
 ### Card 221 · Does a "keep behaviour" line close the refactoring gap? (E-068, T-028) · 2026-12-06
 

@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z backs the efficiency answer with timings and gives a concrete test file, and it also covers the islower bug, the join caveat and edge cases, while X and Y give the same conclusions without measurements."
+ },
+ "cost": 0.0173125,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": 301774,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "S",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three correctly say this is memoization rather than Memento, and each flags the staticmethod decorator order, the shared-cache leak on instance methods, the `get` returning `False` bug, and the no-op try/except; Y edges ahead by running the code to confirm the failures and by giving a per-instance cache fix, though its closing book citation is padding and a few of its claims (e.g. 3.14 run output) are unverified here."
+ },
+ "cost": 0.0165,
+ "dry_run": false
+}

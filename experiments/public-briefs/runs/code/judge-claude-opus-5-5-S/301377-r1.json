@@ -1,0 +1,20 @@
+{
+ "id": 301377,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "S",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "X and Y both find the real off-by-one bug in `remove` and the late null check in `insertTail`, and both give a correct, simpler rewrite, but Y also gives a working random test that checks the list against `ArrayList` and targets exactly the index range where the bug was (I traced Y's code and test by hand because I couldn't run Java here), while Z's rewrite leaves out the `toString` it recommends, so the student loses any way to see the list, and Z pads with general trade-off talk."
+ },
+ "cost": 0.1226948,
+ "dry_run": false
+}

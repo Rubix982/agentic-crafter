@@ -1,0 +1,20 @@
+{
+ "id": 302081,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X spots the main bugs correctly: it flags the swallowed pip errors, the requirements.txt lookup that depends on the current folder, the misleading package count, the success exit code on failure, the placeholder path and the missing name check. Its rewrite is short and correct, checks inputs before creating anything, and leaves failure cleanup as a clear next step. Y's code is the most robust because it cleans up after a failure, but its trade-offs section repeats points from its own feedback list. Z's content is good but includes a stray local path in its test output and some unnecessary citations."
+ },
+ "cost": 0.1051426,
+ "dry_run": false
+}

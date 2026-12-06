@@ -1,0 +1,21 @@
+{
+ "id": 301774,
+ "rep": 2,
+ "labels": {
+  "X": "S",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three correctly say it's memoization rather than Memento, that the technique is idiomatic, that a shared cache on instance methods is the real problem, and that the staticmethod order is wrong; X also ran the code to confirm this and gives a per-instance fix, while Y is slightly more polished but untested and Z's code has small flaws.",
+  "notes": "X offers a per-instance alternative, Y has the cleanest explanation and the best stdlib pointer, and Z's cleaned-up code keeps the lambdas, drops a direct view of the cache, and the claim that a bound method passes on attributes is correct but less explained. X's 'Sources: The Pragmatic Programer' line is padding."
+ },
+ "cost": 0.0173425,
+ "dry_run": false
+}

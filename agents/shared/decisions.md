@@ -385,3 +385,12 @@ _Date: 2026-12-06_
 **Rationale:** The rule was frozen before the run; changing it after seeing a near miss is the move freezing exists to stop, even though the bar sat inside the noise.
 **Alternatives rejected:** Shipping on the strength of the t1 result and the judges' reasons (left to the user).
 **Revisit if:** The user decides to ship it, or a run large enough to see a quarter point (T-042) shows no cost.
+
+## [E-069] Decision: no "show what you ran" step in the coding workflow
+
+_Date: 2026-12-06_
+
+**Decision:** Step 7 stays out of coding-styles-brain/SKILL.md; its Limits report the result and keep the advice (show a run if you made one, never claim one you did not, keep the environment out of the answer).
+**Rationale:** The frozen rule required Sonnet's doubts to fall to 1 or fewer; they stayed at 4. The step also cost refused commands and money.
+**Alternatives rejected:** Shipping on prediction 1 alone (the step made claims checkable but did not change how the judge read them).
+**Revisit if:** A way of showing checks that a judge can verify itself (T-043) lowers the doubt.

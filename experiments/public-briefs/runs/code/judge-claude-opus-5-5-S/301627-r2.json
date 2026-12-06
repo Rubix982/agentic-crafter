@@ -1,0 +1,20 @@
+{
+ "id": 301627,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X spots the 0\u20135 gap and the input-handling bugs, gives correct code for a dict with `range` objects, an `if` chain and `bisect`, and explains when each one fits, all without filler; Y repeats the same points across two sections, and Z adds a stray sandbox remark and citations that don't change the advice, despite its useful point about writing each boundary once."
+ },
+ "cost": 0.04403,
+ "dry_run": false
+}

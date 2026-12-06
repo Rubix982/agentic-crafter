@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 1,
+ "labels": {
+  "X": "S",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X explains the boundary bug precisely, backs it with concrete test values, gives clean function-based code with a staged generator progression, and has only a minor padding line of citations."
+ },
+ "cost": 0.022082499999999998,
+ "dry_run": false
+}

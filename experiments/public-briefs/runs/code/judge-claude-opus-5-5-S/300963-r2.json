@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "S",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gets every point right, including the actual off-centre position (\u221225, 8.2), and its geometry check backs that up; its refactor is correct and keeps the developer's picture exactly the same apart from centring it; Z is just as thorough but wrongly says the 280 length is why the shape is off-centre, and X is correct but padded with a 'trade-offs' list and wrongly says the original spokes end exactly on the opposite corners."
+ },
+ "cost": 0.1544698,
+ "dry_run": false
+}

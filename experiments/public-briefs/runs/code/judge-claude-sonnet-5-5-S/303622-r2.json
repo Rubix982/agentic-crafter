@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X is correct and honest, and it gives a progression from a simple fix to a generator, tests and the math. Z includes an unverifiable 'what I ran' output and padding citations, while Y spends space on a trade-off preamble."
+ },
+ "cost": 0.0211625,
+ "dry_run": false
+}

@@ -138,3 +138,10 @@ _Date: 2026-12-06_
 
 Adding one Workflow line to the coding brain ("a refactor keeps what callers see, bugs included; list each bug as a separate change") made both answers to "make this more functional" keep the function's signature, return value and side effects (E-050's version: 0 of 2), and the blind Opus judge went from preferring plain answers on that request by 2.75 points to preferring these by 0.75 (experiments/code-judge/results-e068.md). On the other five requests the answers scored 0.30 below plain (E-050: 0.15 above); the standard error of that difference is 0.55, so the test cannot say whether the line costs anything there. The frozen bar (−0.25) was set without checking the noise.
 Confidence: medium for the refactoring request (four judgments, every reason names the kept behaviour); low for the cost elsewhere.
+
+## [E-069] Finding: showing the code that was run did not reduce a judge's doubt
+
+_Date: 2026-12-06_
+
+Told to show the command and output of any code it ran, the coding brain did so in all 7 of 8 answers that said they ran something (E-051's version: 0 of 2 claims showed both). Sonnet 5.5, judging blind, still doubted the brain answer's runs in 4 of 16 judgments, the same count as before, calling shown output "unverifiable" and one sandbox remark "fabricated"; Opus 5.5 credited the shown runs and checked one count by hand (experiments/public-briefs/results-e069.md). The instruction tripled refused commands (32 against 8) and raised cost by 50%. Scores moved within the noise under both judges.
+Confidence: medium (eight questions, doubts counted by hand).

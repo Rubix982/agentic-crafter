@@ -1,0 +1,20 @@
+{
+ "id": 301627,
+ "rep": 1,
+ "labels": {
+  "X": "S",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y catches the bug where hours 0\u20135 print nothing, the crash on non-numeric input and the tuple-indexing issue, and gives a correct, tidy rewrite that keeps the developer's dictionary with 'night' as the fallback; it also shows when a plain if chain or bisect is the better choice, whereas Z first lists trade-offs and then repeats them, and X adds an odd sandbox note and source citations that don't change the advice."
+ },
+ "cost": 0.058126,
+ "dry_run": false
+}

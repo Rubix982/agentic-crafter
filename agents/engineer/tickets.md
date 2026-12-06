@@ -2019,7 +2019,7 @@ the total passes $6.
 
 ### E-069 · Should a coding brain session show the code it ran? (T-030)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-06
@@ -2041,6 +2041,11 @@ $6.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1h; $4.50 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/public-briefs/ (design-e069.md, skill-s.md, run.py, judge.py, frozen-e069.sha256 pushed in c38f262 before any call; rejudge-e069.py for two unparsed verdicts; answers-e069.sha256; results-e069.md; verdicts in runs/code/judge-*-S/; answers local)
+- coding-styles-brain/SKILL.md Limits (E-069 line; Workflow unchanged); findings and decisions [E-069]; T-030 answered, T-043 opened
+- Result: shown when claimed 7 of 7; Sonnet doubts 4 of 16 (unchanged); scores within noise; not shipped.
+
+**Closed:** 2026-12-06

@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 1,
+ "labels": {
+  "X": "S",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three correctly prefer version 1, spot the isupper/islower bug, and recommend join and the __main__ guard; Y is the most accurate and complete, and it openly says it couldn't run a benchmark. X gives specific timings and a test file but claims it ran a benchmark with 'Python 3.14' and cites Seemann and Pike. Those claims are unverifiable and add padding, and X's own numbers show join is slower than the loop. Z is clear and correct but a bit less thorough than Y."
+ },
+ "cost": 0.013260000000000001,
+ "dry_run": false
+}

@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 1,
+ "labels": {
+  "X": "S",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three answers find the same limit bug and give correct code using a generator and functions, but X is the most concise and precise: its tests (limit 150 should give 188, the original gives 44) catch the bug where limit 100 does not, and its count of 30,348 failing limits matches my hand check (5 + 89 + 1,597 + 28,657), while Y is good but longer and Z opens with a padded trade-offs section."
+ },
+ "cost": 0.10564020000000002,
+ "dry_run": false
+}

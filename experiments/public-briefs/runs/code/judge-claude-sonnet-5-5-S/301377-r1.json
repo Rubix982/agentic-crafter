@@ -1,0 +1,20 @@
+{
+ "id": 301377,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "S",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "X and Y both find the real remove-bounds bug and the late null check in insertTail, and both give a correct, compact rewrite; Y adds a randomized ArrayList comparison test that would catch this kind of bug, while X is slightly more thorough on encapsulation and walks through the failure clearly. Z's rewrite drops toString and display despite recommending them, and it opens with generic trade-off padding. Y's closing citations add nothing to the advice, but its content is strong."
+ },
+ "cost": 0.019915000000000002,
+ "dry_run": false
+}

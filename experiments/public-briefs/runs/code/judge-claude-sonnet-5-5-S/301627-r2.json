@@ -1,0 +1,21 @@
+{
+ "id": 301627,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X and Y both find the 0\u20135 gap and give correct, runnable fixes, and X also covers the dict, `range` and `bisect` options and an if-chain, while Z's test-run claim and citations add padding and Z's `next(...)` snippet has no default for a hour outside 0\u201323.",
+  "notes": "Z's claim about running a sandbox test cannot be verified, and the name-dropped sources do not change what the developer should do. Y has a strong summary but has the same coverage as X with less breadth."
+ },
+ "cost": 0.015355,
+ "dry_run": false
+}

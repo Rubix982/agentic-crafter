@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three give correct, centred refactors and explain why the inner circle appears. Z stands out for keeping the original picture and checking its geometry numerically, while X is slightly more thorough on general advice but muddles one point, and Z's book citations are unneeded padding."
+ },
+ "cost": 0.0227,
+ "dry_run": false
+}

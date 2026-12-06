@@ -1,0 +1,20 @@
+{
+ "id": 301234,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "S"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three find the same real bugs (split outside the try, KeyError that can never happen, year never checked, comma accepted anywhere) and give correct rewrites, but Y explains the single-ValueError idea most clearly and adds advice that fits this course (`if __name__ == \"__main__\"` for later pytest work, the Python 3.9 requirement for removesuffix, how strict split(\" \") is) without filler, while X opens with a long trade-offs section and Z ends with book citations that add nothing."
+ },
+ "cost": 0.08253,
+ "dry_run": false
+}

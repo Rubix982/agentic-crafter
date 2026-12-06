@@ -1,0 +1,20 @@
+{
+ "id": 301234,
+ "rep": 1,
+ "labels": {
+  "X": "S",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "All three answers find the real bug, which is that the unpacking `split` runs outside the `try` and crashes on input like `1/2`, and all three give working, cleaner code; Z explains the single-`ValueError` approach most clearly for a beginner, adds useful practical notes (`split()` strictness, `removesuffix` version, `__main__` guard for later pytest work) without padding, whereas X closes with book citations that add nothing and Y's design-trade-offs section is heavier than needed."
+ },
+ "cost": 0.07799,
+ "dry_run": false
+}
