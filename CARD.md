@@ -13,7 +13,21 @@
 
 ## Live card
 
-None open.
+### Card 231 · Do source links and dates stop a judge doubting post-cutoff cases? (E-077, T-021) · 2026-12-06
+
+1. **WHERE WE ARE.** 5 of 24 blind judgments in E-036 called the brain's
+   recent cases doubtful; several are from after the judge's cutoff.
+2. **WHAT WE ARE DOING.** Rerun the same 24 judgments with a block listing
+   each recent case's publisher, title, date and link.
+3. **WHY.** It is not known whether the doubt comes from missing sources
+   or from the cases being unfamiliar.
+4. **WHAT IS AFFECTED.** company-brain Workflow (dates and sources with
+   recent cases) or Limits; T-021.
+5. **CONCLUSION IF WE DO IT.** If doubting reasons fall to 1 or fewer,
+   the brain gives dates and sources with recent cases. If 4 or more
+   remain, its Limits say sources did not help.
+6. **CONSEQUENCE OF NOT DOING IT.** Every judge-based test of the company
+   brain keeps an unknown penalty for citing anything recent.
 
 ## Closed cards
 

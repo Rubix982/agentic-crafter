@@ -1,0 +1,10 @@
+Some answers mention events from 2025 and 2026. These are the published sources for them (publisher, title, date, link):
+- TechCrunch, "The AI graveyard: a running list of projects and startups that didn't make it", 14 November 2026 (Relay shut down in August 2026; Huxe in May 2026): https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/
+- TechCrunch, "Ex-Ramp engineers raise $20M for platform Melius after scrapping their first product", 6 October 2026: https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/
+- TechCrunch, "Forward-deployed engineers are the AI industry's latest talent obsession", 30 July 2026: https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession/
+- Harvey, "Harvey raises $550M at a $15.5B valuation", September 2026: https://www.harvey.ai/blog/harvey-raises-dollar550m-at-a-dollar155b-valuation-to-help-legal-teams-own-their-intelligence
+- CNBC, "Legal AI startup Harvey raises $200 million at $11 billion valuation", 25 March 2026: https://www.cnbc.com/2026/03/25/legal-ai-startup-harvey-raises-200-million-at-11-billion-valuation.html
+- Cursor, "Joining SpaceX", June 2026: https://cursor.com/blog/joining-spacex
+- Lobster Capital, "YC's Record Breaking W26 Demo Day Recap", 28 March 2026: https://lobstercap.substack.com/p/ycs-record-breaking-w26-demo-day
+- METR, "Uplift update", 24 February 2026: https://metr.org/blog/2026-02-24-uplift-update/
+- Wiz, "Exposed Moltbook database reveals millions of API keys", early 2026: https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys

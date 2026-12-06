@@ -2260,3 +2260,24 @@ pilot, then A and S two samples each; `run.py --score`; decide.
 - Result: with the profile 14 of 14 checks, plain 2 of 14.
 
 **Closed:** 2026-12-06
+
+### E-077 · Source links and dates for post-cutoff cases, shown to the blind judge (T-021)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 30 min; about $0.90 billed (approved, stop $3)
+
+**Description:**
+Live card Card 231; the user approved the run (2026-12-06). Design in
+experiments/source-dates/design.md, frozen with run.py and
+sources_block.txt before any call. Rerun E-036's 24 judgments with the
+sources block; `run.py --score`; read every doubting reason; decide.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
