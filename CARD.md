@@ -13,7 +13,22 @@
 
 ## Live card
 
-None open.
+### Card 227 · Do Claude judges told to weigh readability agree with the user? (E-074, T-039) · 2026-12-06
+
+1. **WHERE WE ARE.** Claude judges picked the round-trip design in 16 of 16
+   judgments; the user agreed on one company and not the other (8 of 16),
+   citing readability, which the judges' criteria never named.
+2. **WHAT WE ARE DOING.** Rerun the same 16 judgments with one clause on
+   readability added to the criteria and count agreement with the user.
+3. **WHY.** It is not known whether the gap is the criteria or the judges.
+4. **WHAT IS AFFECTED.** The judge prompt for future design tests;
+   crafter's round-trip evidence line; T-039.
+5. **CONCLUSION IF WE DO IT.** If the judges now pick against the round
+   trip where the user did (4+ of 8) and still for it where the user did
+   (6+ of 8), the clause joins the judge prompt. If not, Claude judges do
+   not track this reader even when told what the reader values.
+6. **CONSEQUENCE OF NOT DOING IT.** Every judge-based result keeps
+   rewarding what this reader marked down.
 
 ## Closed cards
 

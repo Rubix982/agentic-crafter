@@ -2178,3 +2178,25 @@ rates; score.py decides the predictions.
 - Result: R′ above R on diagrams 2 of 2 (10 vs 5, 10 vs 6) and on the opening 2 of 2 (8 vs 5, 10 vs 5); overall 9 vs 5 and 8 vs 8; R′ handed over for both.
 
 **Closed:** 2026-12-06
+
+### E-074 · Claude judges with a readability criterion, against the user's E-067 ratings (T-039)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 30 min; about $0.90 billed
+
+**Description:**
+Live card Card 227; the user chose to continue T-039 (about $1). Design in
+experiments/judge-criteria/design.md, frozen with run.py before any call.
+`run.py` reruns E-060/E-061's pairwise judge with one readability clause
+added (16 judgments, stop at $2); `run.py --score` counts agreement with
+the user's four E-067 outcomes before and after. Verdicts local only.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
