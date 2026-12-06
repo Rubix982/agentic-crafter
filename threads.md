@@ -148,11 +148,11 @@ kept from going stale?
 
 ### T-014 · Measure code quality as the cost of the next change
 
-**Status:** open
+**Status:** parked
 **Parent:** T-006
 **Opened:** 2026-11-28
 **Question:** Would a benchmark that gives Claude a small task, then a scripted second requirement, and measures how much of the first solution the change touches (files, lines, tests broken), show whether the coding-styles brain produces code that is cheaper to change than Claude's default? Most code evaluations stop at first-pass correctness.
-**Answer:** —
+**Answer:** Parked 2026-12-06 with the pilots' answer: E-031 (pricing) hit a ceiling, and in E-033 (sync, three steps, A/P/B two samples each) every trajectory passed every acceptance test while lines changed (24 to 74 added per step) and old tests broken (10 to 36) overlapped across conditions, so no effect was detected at pilot size. A run that could separate conditions (about 36 trajectories) would cost about $40–50; it needs the user's go-ahead. E-070 found the brain's clearest coding effect in test brittleness, which a re-run could measure with its rewrite method.
 
 ### T-015 · A project style profile and a review pass that applies the cards to a diff
 

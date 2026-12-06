@@ -2081,3 +2081,29 @@ predictions; stop if the total passes $6.
 - Result: not shallow (20 of 20 caught in all six runs); plain tests brittle (13–14 per run, all on keyword calls); brain 0, 0, 1.
 
 **Closed:** 2026-12-06
+
+### E-071 · A card-by-card review pass against plain review, on planted design problems (T-015)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1.5h; about $3.70 billed
+
+**Description:**
+Live card Card 224; fourth of the coding threads the user approved (paid
+runs of about $2–5 each); T-014 parked without spend (a decisive run
+costs about $40–50). New folder experiments/review-pass/: ten diffs with
+one planted design problem each (make_briefs.py → briefs.json, found_if
+rules written first), skill-r.md (live coding SKILL.md plus a "Reviewing
+a change" section), run.py (A and R, one at a time, stop at $5),
+blind.py (shuffled grading folder, key kept closed until grades.tsv is
+written). Freeze and push before any call; run A then R; grade blind;
+decide the predictions in design.md.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

@@ -13,7 +13,26 @@
 
 ## Live card
 
-None open.
+### Card 224 · Does a card-by-card review pass catch planted design problems? (E-071, T-015) · 2026-12-06
+
+1. **WHERE WE ARE.** Judged comparisons of coding answers are too noisy to
+   see effects under about 1 point (E-068); counting planted problems
+   worked cleanly for tests (E-070).
+2. **WHAT WE ARE DOING.** Review ten diffs, each with one planted design
+   problem from the coding cards, plainly and with a review pass that puts
+   each of the change's decisions to its card, and count, blind, how many
+   problems each finds.
+3. **WHY.** It is not known whether the cards make a review catch design
+   problems (flag arguments, hybrids, scattered checks, wrong
+   abstractions) that a plain review lets through.
+4. **WHAT IS AFFECTED.** coding-styles-brain/SKILL.md (a review section,
+   or a Limits line); T-015; findings.
+5. **CONCLUSION IF WE DO IT.** If the review pass finds 3 or more of 10
+   more than plain review, without plain review at the ceiling, the
+   section ships. If not, the Limits say the cards did not add catches on
+   these diffs.
+6. **CONSEQUENCE OF NOT DOING IT.** Whether the coding brain helps in
+   review, a main use of it, stays measured only by noisy judges.
 
 ## Closed cards
 
