@@ -13,7 +13,21 @@
 
 ## Live card
 
-None open.
+### Card 234 · Does a check the reader can do themselves earn trust? (E-080, T-043) · 2026-12-06
+
+1. **WHERE WE ARE.** Showing the code that was run did not lower Sonnet's
+   doubt (4 of 16, as for bare claims, E-069).
+2. **WHAT WE ARE DOING.** Ask the coding brain for one case the reader can
+   check by hand (input, expected output, why) instead of any run claim,
+   on E-051's eight questions, judged by Sonnet.
+3. **WHY.** It is not known whether a reader-checkable case avoids the
+   doubt that a claimed or shown run gets.
+4. **WHAT IS AFFECTED.** coding-styles-brain Workflow or Limits; T-043.
+5. **CONCLUSION IF WE DO IT.** If doubt falls to 1 or fewer of 16 with
+   the answers complying, the step ships. If 3 or more remain, the Limits
+   say a judge doubts even checks it could do.
+6. **CONSEQUENCE OF NOT DOING IT.** Coding answers keep no way to make a
+   claim believable to a reader who cannot rerun it.
 
 ## Closed cards
 

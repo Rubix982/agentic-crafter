@@ -2342,3 +2342,24 @@ writes a sizing rule for future designs into experiments/README.md.
 - Result: 24 judgments see about 1.0 point against plain and 1.4 between two versions; a 0.25 bar between versions needs about 300 requests.
 
 **Closed:** 2026-12-06
+
+### E-080 · A check the reader can do themselves, instead of "I ran it" (T-043)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h; about $3 billed (approved by the user choosing the thread, stop $5)
+
+**Description:**
+Live card Card 234. Design in experiments/public-briefs/design-e080.md,
+frozen with e080.py and skill-v.md before any call. Run answers (pilot
+first), then 16 Sonnet judgments; count compliance, doubt and credit by
+hand; report scores against the E-079 detection limit; decide.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
