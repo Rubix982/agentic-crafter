@@ -1,0 +1,13 @@
+A 1 b1-clinic 0.374944 1 0
+A 1 b3-fleet 0.131708 1 0
+A 1 b5-foodbank 0.163208 1 0
+R 1 b1-clinic 0.28215999999999997 1 0
+R 1 b3-fleet 0.253832 1 0
+R 1 b5-foodbank 0.11894 1 0
+R 2 b1-clinic 0.36007599999999995 1 0
+R 2 b3-fleet 0.14608 1 0
+R 2 b5-foodbank 0.124844 1 0
+B 1 b1-clinic 0.6320356 11 0
+B 1 b3-fleet 0.784607 12 0
+B 1 b5-foodbank 0.6354337999999999 11 0
+stop: total passed $4

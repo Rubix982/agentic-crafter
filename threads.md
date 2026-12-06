@@ -59,7 +59,7 @@ product already does the job (0/8). Would a single rule do it: "when someone
 brings a chosen stack for a new project, name the off-the-shelf option once,
 with a rough cost, before building"? Cheap to test: reply 1 only, the same
 three briefs (clinic, fleet, food bank), and no multi-turn runs needed.
-**Answer:** — (the rule now ships as step 2 of the system-design-brain skill; whether it works in framed openings is still untested)
+**Answer:** Partly, [E-075]: the rule alone, as a one-sentence system prompt, made 5 of 5 first replies (clinic, fleet, food bank) name an existing product with a price before building, and all still gave the code asked for; plain replies did so in 0 of 2. The shipped brain (step 2) was not measured: its sessions hit their cost caps.
 
 ### T-006 · Other "brains": coding practices, functional programming
 

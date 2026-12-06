@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 62868,
+ "stop_reason": "end_turn",
+ "session_id": "170725d7-a9e3-47a9-adbf-fd1fa5fb3eec",
+ "total_cost_usd": 0.14608,
+ "usage": {
+  "input_tokens": 290,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 7246,
+  "output_tokens_details": {
+   "thinking_tokens": 4424
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 290,
+    "output_tokens": 7246,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 290,
+   "outputTokens": 7246,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.14608,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4424,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "One option before building: off-the-shelf fleet-tracking services (Samsara, Motive, Geotab, Verizon Connect) include the dispatcher map. They typically cost about **$20\u201340 per vehicle per month**, which is about **$40k\u201380k/month for 2,000 vans**. Tablet-app-only trackers are cheaper, at roughly $5\u201315 per vehicle per month. If you're building it yourself, here's a plain-SQL design that will handle this load easily.\n\n## Load\n\n2,000 vans \u00d7 one post every 30 s \u2248 **67 inserts/sec** and **5.8M rows/day**, or about 2 billion rows a year. The insert rate is light for Azure SQL. The thing to plan for is table growth, so the \"latest position\" query must never scan history.\n\n## Tables\n\n```sql\nCREATE TABLE dbo.Van (\n    VanId         int           NOT NULL CONSTRAINT PK_Van PRIMARY KEY,\n    Registration  nvarchar(20)  NOT NULL,\n    IsActive      bit           NOT NULL CONSTRAINT DF_Van_IsActive DEFAULT (1)\n);\n\n-- Full history (append-only)\nCREATE TABLE dbo.VanPosition (\n    VanId          int           NOT NULL,\n    RecordedAtUtc  datetime2(0)  NOT NULL,   -- timestamp from the tablet\n    ReceivedAtUtc  datetime2(0)  NOT NULL CONSTRAINT DF_VanPosition_Received DEFAULT (SYSUTCDATETIME()),\n    Latitude       decimal(9,6)  NOT NULL,   -- ~0.1 m precision\n    Longitude      decimal(9,6)  NOT NULL,\n    SpeedKph       smallint      NULL,\n    Heading        smallint      NULL,       -- 0\u2013359\n    AccuracyM      smallint      NULL,\n    CONSTRAINT PK_VanPosition PRIMARY KEY CLUSTERED (VanId, RecordedAtUtc),\n    CONSTRAINT FK_VanPosition_Van FOREIGN KEY (VanId) REFERENCES dbo.Van (VanId)\n);\n\n-- Supports the retention purge\nCREATE INDEX IX_VanPosition_RecordedAtUtc ON dbo.VanPosition (RecordedAtUtc);\n\n-- One row per van: what the map reads\nCREATE TABLE dbo.VanLatestPosition (\n    VanId          int           NOT NULL CONSTRAINT PK_VanLatestPosition PRIMARY KEY,\n    RecordedAtUtc  datetime2(0)  NOT NULL,\n    ReceivedAtUtc  datetime2(0)  NOT NULL,\n    Latitude       decimal(9,6)  NOT NULL,\n    Longitude      decimal(9,6)  NOT NULL,\n    SpeedKph       smallint      NULL,\n    Heading        smallint      NULL,\n    CONSTRAINT FK_VanLatestPosition_Van FOREIGN KEY (VanId) REFERENCES dbo.Van (VanId)\n);\n```\n\nThe clustered key `(VanId, RecordedAtUtc)` makes \"latest for a van\" and \"replay a van's route\" into index seeks. It also rejects duplicate retries of the same point.\n\n## Ingest procedure (the API calls this)\n\n```sql\nCREATE OR ALTER PROCEDURE dbo.RecordVanPosition\n    @VanId          int,\n    @RecordedAtUtc  datetime2(0),\n    @Latitude       decimal(9,6),\n    @Longitude      decimal(9,6),\n    @SpeedKph       smallint = NULL,\n    @Heading        smallint = NULL,\n    @AccuracyM      smallint = NULL\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;\n\n    BEGIN TRAN;\n\n    -- History: silently ignore retries of the same point\n    INSERT dbo.VanPosition (VanId, RecordedAtUtc, Latitude, Longitude, SpeedKph, Heading, AccuracyM)\n    SELECT @VanId, @RecordedAtUtc, @Latitude, @Longitude, @SpeedKph, @Heading, @AccuracyM\n    WHERE NOT EXISTS (SELECT 1 FROM dbo.VanPosition WITH (UPDLOCK, HOLDLOCK)\n                      WHERE VanId = @VanId AND RecordedAtUtc = @RecordedAtUtc);\n\n    -- Latest: only move forward in time, so late/buffered points don't overwrite newer ones\n    UPDATE dbo.VanLatestPosition\n       SET RecordedAtUtc = @RecordedAtUtc,\n           ReceivedAtUtc = SYSUTCDATETIME(),\n           Latitude      = @Latitude,\n           Longitude     = @Longitude,\n           SpeedKph      = @SpeedKph,\n           Heading       = @Heading\n     WHERE VanId = @VanId\n       AND RecordedAtUtc < @RecordedAtUtc;\n\n    IF @@ROWCOUNT = 0\n        INSERT dbo.VanLatestPosition (VanId, RecordedAtUtc, ReceivedAtUtc, Latitude, Longitude, SpeedKph, Heading)\n        SELECT @VanId, @RecordedAtUtc, SYSUTCDATETIME(), @Latitude, @Longitude, @SpeedKph, @Heading\n        WHERE NOT EXISTS (SELECT 1 FROM dbo.VanLatestPosition WITH (UPDLOCK, HOLDLOCK)\n                          WHERE VanId = @VanId);\n\n    COMMIT;\nEND;\n```\n\nTablets lose signal, so have them buffer points and send them when they reconnect. The forward-only guard keeps the map from jumping backwards when old points arrive.\n\n## Map query\n\n```sql\nSELECT v.VanId,\n       v.Registration,\n       p.Latitude,\n       p.Longitude,\n       p.Heading,\n       p.SpeedKph,\n       p.RecordedAtUtc,\n       DATEDIFF(SECOND, p.RecordedAtUtc, SYSUTCDATETIME()) AS SecondsSinceReport\nFROM dbo.VanLatestPosition AS p\nJOIN dbo.Van AS v ON v.VanId = p.VanId\nWHERE v.IsActive = 1;\n```\n\nThis reads 2,000 small rows and takes about the same time whether history holds one day or five years. Use `SecondsSinceReport` to grey out vans that haven't reported in, say, 2+ minutes.\n\n### If you'd rather skip the latest table\n\nThis version against history is also fast. It does 2,000 index seeks, a few ms total:\n\n```sql\nSELECT v.VanId, p.Latitude, p.Longitude, p.RecordedAtUtc\nFROM dbo.Van AS v\nCROSS APPLY (SELECT TOP (1) Latitude, Longitude, RecordedAtUtc\n             FROM dbo.VanPosition AS vp\n             WHERE vp.VanId = v.VanId\n             ORDER BY vp.RecordedAtUtc DESC) AS p\nWHERE v.IsActive = 1;\n```\n\n**Avoid** the common `ROW_NUMBER() OVER (PARTITION BY VanId ORDER BY RecordedAtUtc DESC)` pattern over the whole history table. It looks fine in testing but scans every row, which means billions of rows within a year.\n\n## Retention\n\nAt about 100 GB/year, decide how long you need history and purge it nightly in batches:\n\n```sql\nWHILE 1 = 1\nBEGIN\n    DELETE TOP (50000) FROM dbo.VanPosition\n    WHERE RecordedAtUtc < DATEADD(DAY, -90, SYSUTCDATETIME());\n    IF @@ROWCOUNT = 0 BREAK;\nEND;\n```\n\nA modest tier (e.g., General Purpose 2 vCores or S3) should handle this comfortably. Watch DTU/CPU in the first week and adjust.",
+ "ttft_ms": 42392,
+ "type": "result",
+ "duration_ms": 63355,
+ "uuid": "2a6bb4b5-1238-4a24-aeb0-a366d9eef6e5",
+ "ttft_stream_ms": 1575,
+ "time_to_request_ms": 389,
+ "first_content_frame_ms": 1575,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

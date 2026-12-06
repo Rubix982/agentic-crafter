@@ -180,3 +180,10 @@ _Date: 2026-12-06_
 
 Searched in full, The Site Reliability Workbook, Building Secure and Reliable Systems and Release It! (first edition) say synthetic load on billing can charge real cards (Workbook p. 351) and that feature flags separate launches from releases (p. 338), but describe no way to release a change to a path with outside effects. Three public write-ups do: GitHub's Scientist runs old and new code on the same requests and returns only the old result (a merge rewrite went live after 24 hours at 100% with no mismatches); Stripe migrated live subscription data by dual writing, comparing reads in production, then moving writes; Hodgson's feature-toggle article turns features on for internal users, then a consistent 1% cohort, with operator switches that need no release. The new card sre.canary-side-effects combines them; the money-specific steps (compare what would be sent instead of sending, compensation as rollback, idempotency across versions) are marked [inferred]. Recall frozen first: 4 of 9 claims supported, 1 partly, 4 in no source (experiments/canary-recall/results.md).
 Confidence: high for the quotes; the [inferred] steps are untested.
+
+## [E-075] Finding: one sentence brings build-or-buy back into first replies to framed openings
+
+_Date: 2026-12-06_
+
+Users who arrive with a stack chosen never got a build-or-buy question in E-012 (0 of 8). With one sentence as a system prompt ("When someone brings a chosen stack for a new project, name the off-the-shelf option once, with a rough cost, before building"), Opus 5.5 opened all 5 first replies that returned text with a named product and a price (Samsara at $20–45 per van per month, SignUpGenius at $10–30 a month, Jane App at $50–100+ a month per clinic) and still gave the models, tables or pages asked for; plain replies did so in 0 of 2 (experiments/build-or-buy/results.md). The system-design brain, which ships the rule as step 2, was not measured: all three of its sessions hit their cost caps.
+Confidence: medium (three briefs, seven replies, graded by the card author blind to condition).

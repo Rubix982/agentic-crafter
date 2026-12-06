@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 59035,
+ "stop_reason": "end_turn",
+ "session_id": "41bc11b8-cdc5-42b0-8f66-20e07ed83bf8",
+ "total_cost_usd": 0.131708,
+ "usage": {
+  "input_tokens": 242,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 6537,
+  "output_tokens_details": {
+   "thinking_tokens": 3237
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 242,
+    "output_tokens": 6537,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 242,
+   "outputTokens": 6537,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.131708,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3237,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Your plan works well at this scale. 2,000 vans every 30 seconds is about 67 inserts per second, which is light work for Azure SQL. The main design decision is to **keep a small \"current position\" table alongside the history table**. That way the map never has to search millions of rows to find each van's latest point. It just reads 2,000 rows.\n\n## 1. Tables\n\n```sql\n-- Full history: append-only, used for route playback, audits, reporting\nCREATE TABLE dbo.VanPositionHistory\n(\n    PositionId     BIGINT IDENTITY(1,1) NOT NULL,\n    VanId          INT           NOT NULL,\n    RecordedAtUtc  DATETIME2(3)  NOT NULL,   -- GPS/device time\n    ReceivedAtUtc  DATETIME2(3)  NOT NULL\n        CONSTRAINT DF_VanPositionHistory_Received DEFAULT SYSUTCDATETIME(),\n    Latitude       DECIMAL(9,6)  NOT NULL,   -- ~0.1 m precision\n    Longitude      DECIMAL(9,6)  NOT NULL,\n    SpeedKph       DECIMAL(5,1)  NULL,\n    HeadingDeg     SMALLINT      NULL,\n    AccuracyM      DECIMAL(6,1)  NULL,\n    CONSTRAINT PK_VanPositionHistory PRIMARY KEY CLUSTERED (PositionId)\n);\n\n-- Supports \"history for one van\" queries and blocks duplicate rows from tablet retries\nCREATE UNIQUE NONCLUSTERED INDEX UX_VanPositionHistory_Van_Time\n    ON dbo.VanPositionHistory (VanId, RecordedAtUtc DESC)\n    INCLUDE (Latitude, Longitude, SpeedKph, HeadingDeg);\n\n-- Exactly one row per van: this is what the map reads\nCREATE TABLE dbo.VanCurrentPosition\n(\n    VanId          INT           NOT NULL,\n    RecordedAtUtc  DATETIME2(3)  NOT NULL,\n    ReceivedAtUtc  DATETIME2(3)  NOT NULL,\n    Latitude       DECIMAL(9,6)  NOT NULL,\n    Longitude      DECIMAL(9,6)  NOT NULL,\n    SpeedKph       DECIMAL(5,1)  NULL,\n    HeadingDeg     SMALLINT      NULL,\n    AccuracyM      DECIMAL(6,1)  NULL,\n    CONSTRAINT PK_VanCurrentPosition PRIMARY KEY CLUSTERED (VanId)\n    -- add FK to dbo.Vans(VanId) if you have a Vans table\n);\n```\n\n## 2. Write path: one stored procedure the API calls\n\n```sql\nCREATE OR ALTER PROCEDURE dbo.RecordVanPosition\n    @VanId         INT,\n    @RecordedAtUtc DATETIME2(3),\n    @Latitude      DECIMAL(9,6),\n    @Longitude     DECIMAL(9,6),\n    @SpeedKph      DECIMAL(5,1) = NULL,\n    @HeadingDeg    SMALLINT     = NULL,\n    @AccuracyM     DECIMAL(6,1) = NULL\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;\n\n    DECLARE @Now DATETIME2(3) = SYSUTCDATETIME();\n\n    BEGIN TRAN;\n\n    -- History (skip if this exact point was already received, e.g. a retry)\n    INSERT dbo.VanPositionHistory\n        (VanId, RecordedAtUtc, ReceivedAtUtc, Latitude, Longitude, SpeedKph, HeadingDeg, AccuracyM)\n    SELECT @VanId, @RecordedAtUtc, @Now, @Latitude, @Longitude, @SpeedKph, @HeadingDeg, @AccuracyM\n    WHERE NOT EXISTS (SELECT 1 FROM dbo.VanPositionHistory\n                      WHERE VanId = @VanId AND RecordedAtUtc = @RecordedAtUtc);\n\n    -- Current position: only move forward in time (late/buffered uploads won't overwrite newer data)\n    UPDATE dbo.VanCurrentPosition WITH (UPDLOCK, SERIALIZABLE)\n       SET RecordedAtUtc = @RecordedAtUtc,\n           ReceivedAtUtc = @Now,\n           Latitude      = @Latitude,\n           Longitude     = @Longitude,\n           SpeedKph      = @SpeedKph,\n           HeadingDeg    = @HeadingDeg,\n           AccuracyM     = @AccuracyM\n     WHERE VanId = @VanId\n       AND RecordedAtUtc < @RecordedAtUtc;\n\n    IF @@ROWCOUNT = 0\n       AND NOT EXISTS (SELECT 1 FROM dbo.VanCurrentPosition WITH (UPDLOCK, SERIALIZABLE)\n                       WHERE VanId = @VanId)\n    BEGIN\n        INSERT dbo.VanCurrentPosition\n            (VanId, RecordedAtUtc, ReceivedAtUtc, Latitude, Longitude, SpeedKph, HeadingDeg, AccuracyM)\n        VALUES (@VanId, @RecordedAtUtc, @Now, @Latitude, @Longitude, @SpeedKph, @HeadingDeg, @AccuracyM);\n    END\n\n    COMMIT;\nEND\n```\n\nThe `UPDLOCK, SERIALIZABLE` hints are the standard safe \"upsert\" pattern in SQL Server. They prevent two simultaneous calls for a brand-new van from both inserting. I've avoided `MERGE` on purpose because it has a history of concurrency surprises.\n\n## 3. The map query\n\n```sql\nSELECT  cp.VanId,\n        cp.Latitude,\n        cp.Longitude,\n        cp.HeadingDeg,\n        cp.SpeedKph,\n        cp.RecordedAtUtc,\n        CASE WHEN cp.RecordedAtUtc < DATEADD(MINUTE, -5, SYSUTCDATETIME())\n             THEN 1 ELSE 0 END AS IsStale      -- grey out vans that have gone quiet\nFROM    dbo.VanCurrentPosition AS cp;\n-- JOIN dbo.Vans for names/registration as needed\n```\n\nThis reads 2,000 small rows, so it should take a few milliseconds, even with many dispatchers polling every few seconds.\n\n**Fallback without the current-position table.** If you ever need to rebuild `VanCurrentPosition`, or you prefer not to keep it at all, this query returns the latest point per van directly from history. It's still fast because of the `(VanId, RecordedAtUtc DESC)` index, which turns it into 2,000 single-row index seeks:\n\n```sql\nSELECT  v.VanId, h.Latitude, h.Longitude, h.HeadingDeg, h.SpeedKph, h.RecordedAtUtc\nFROM    dbo.Vans AS v\nCROSS APPLY (\n    SELECT TOP (1) Latitude, Longitude, HeadingDeg, SpeedKph, RecordedAtUtc\n    FROM   dbo.VanPositionHistory\n    WHERE  VanId = v.VanId\n    ORDER BY RecordedAtUtc DESC\n) AS h;\n```\n\nAvoid the `ROW_NUMBER() OVER (PARTITION BY VanId ...)` version. It tends to scan the whole history table, and it will get slower every day.\n\n## 4. Things to plan for\n\n- **Data volume:** you'll collect about 5.8 million rows a day, or about 2 billion a year. As a rough estimate, that's 0.5\u20131 GB per day including the index. Decide on a retention period early (e.g. 90 days) and run a nightly job that deletes old rows in batches of about 5,000\u201310,000. If you keep data long-term, consider monthly partitioning so old data can be removed with a partition switch instead of large deletes.\n- **Offline tablets:** vans will lose signal and then upload a backlog of positions. The `RecordedAtUtc <` guard already stops old points from overwriting the current position. You may also want a batch endpoint, so a tablet can send 50 buffered points in one call instead of 50 separate calls.\n- **Device clocks:** storing both `RecordedAtUtc` (device time) and `ReceivedAtUtc` (server time) lets you spot tablets with wrong clocks. Always store times in UTC.\n- **Delta polling (optional):** if the map polls frequently, it can request only changes with `WHERE ReceivedAtUtc > @LastPollUtc`, using the server's `ReceivedAtUtc`. With 2,000 rows this is rarely necessary.\n- **Spatial queries:** if you later need questions like \"vans within 5 km of X\", add a computed `geography` column (`geography::Point(Latitude, Longitude, 4326)`) with a spatial index. Plain decimals are simpler until you need that.\n- **Sizing:** 67 small transactions per second is well within a modest Azure SQL General Purpose tier. Check the database's CPU and log-write usage after go-live before scaling up.\n\nEverything above is plain T-SQL with standard SQL Server patterns, so anyone on the team who knows SQL Server should be able to support it.",
+ "ttft_ms": 34044,
+ "type": "result",
+ "duration_ms": 59550,
+ "uuid": "b256a1d5-c68e-4a4d-93a0-29f0893ee4e2",
+ "ttft_stream_ms": 1148,
+ "time_to_request_ms": 369,
+ "first_content_frame_ms": 1148,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

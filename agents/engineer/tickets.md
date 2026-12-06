@@ -2208,7 +2208,7 @@ the user's four E-067 outcomes before and after. Verdicts local only.
 
 ### E-075 · One build-or-buy rule in first replies to framed openings (T-005)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2224,6 +2224,13 @@ decide the predictions.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1h; $4.01 billed (the stop)
 
-**Closed:** —
+**RCA:** _(not a re-open)_ Per-reply caps were sized from E-050's 600-word answers; these replies have no length limit, so 5 of 12 sessions hit their caps and returned nothing, including all three brain replies. The E-060 lesson (size caps to the work) was not applied. Fix for the next runs: size caps from a pilot of the same prompt.
+
+**Artifacts:**
+- experiments/build-or-buy/ (design.md, run.py, blind.py, frozen.sha256 pushed in 73c2d6e before any call; runs/; grade/ with key.json; grades.tsv committed before unblinding; run-log.txt; results.md)
+- findings [E-075]; T-005 partly answered
+- Result: the rule alone 5 of 5 (named product, cost, before the build, still answers); plain 0 of 2; the brain untested (all capped).
+
+**Closed:** 2026-12-06

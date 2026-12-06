@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 116205,
+ "stop_reason": "end_turn",
+ "session_id": "0cf6f774-7792-4946-bb06-29f7af6d9ed1",
+ "total_cost_usd": 0.28215999999999997,
+ "usage": {
+  "input_tokens": 275,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 14053,
+  "output_tokens_details": {
+   "thinking_tokens": 9593
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 275,
+    "output_tokens": 14053,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 275,
+   "outputTokens": 14053,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.28215999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 9593,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Before you build: Jane App and Cliniko already do clinic booking, saved cards and SMS reminders for roughly $50\u2013100+/month per clinic, scaling with practitioner count. Acuity is cheaper (about $20\u201360/month) but less clinic-oriented. If you've already ruled those out, here's the build.\n\n## `scheduling/models.py`\n\nWorking hours are stored as **local wall-clock times** and interpreted in the clinic's time zone, so 9\u20135 stays 9\u20135 across DST changes. Appointments and time off are stored as **absolute timestamps** (UTC in Postgres). A Postgres exclusion constraint prevents double-booking even if two requests race.\n\n```python\nfrom zoneinfo import ZoneInfo, ZoneInfoNotFoundError\n\nfrom django.conf import settings\nfrom django.contrib.postgres.constraints import ExclusionConstraint\nfrom django.contrib.postgres.fields import DateTimeRangeField, RangeBoundary, RangeOperators\nfrom django.core.exceptions import ValidationError\nfrom django.core.validators import RegexValidator\nfrom django.db import models\nfrom django.db.models import F, Func, Q\n\n\ndef validate_timezone(value):\n    try:\n        ZoneInfo(value)\n    except (ZoneInfoNotFoundError, ValueError):\n        raise ValidationError(f\"{value!r} is not a valid IANA time zone.\")\n\n\ne164 = RegexValidator(r\"^\\+[1-9]\\d{6,14}$\", \"Use E.164 format, e.g. +15551234567.\")\n\n\nclass TsTzRange(Func):\n    function = \"TSTZRANGE\"\n    output_field = DateTimeRangeField()\n\n\nclass Clinic(models.Model):\n    name = models.CharField(max_length=200)\n    timezone = models.CharField(\n        max_length=64, validators=[validate_timezone], help_text=\"IANA name, e.g. America/Chicago\"\n    )\n    phone = models.CharField(max_length=16, blank=True, validators=[e164])\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    def __str__(self):\n        return self.name\n\n    @property\n    def tz(self):\n        return ZoneInfo(self.timezone)\n\n\nclass Therapist(models.Model):\n    clinic = models.ForeignKey(Clinic, on_delete=models.PROTECT, related_name=\"therapists\")\n    user = models.OneToOneField(\n        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,\n        null=True, blank=True, related_name=\"therapist\",\n    )\n    name = models.CharField(max_length=200)\n    email = models.EmailField(blank=True)\n    is_active = models.BooleanField(default=True)\n\n    def __str__(self):\n        return self.name\n\n\nclass Patient(models.Model):\n    clinic = models.ForeignKey(Clinic, on_delete=models.PROTECT, related_name=\"patients\")\n    first_name = models.CharField(max_length=100)\n    last_name = models.CharField(max_length=100)\n    email = models.EmailField(blank=True)\n    phone = models.CharField(max_length=16, blank=True, validators=[e164])\n    sms_opt_in = models.BooleanField(default=False)\n    sms_opt_in_at = models.DateTimeField(null=True, blank=True)\n    # Stripe holds the card. We only keep references, never card data.\n    stripe_customer_id = models.CharField(max_length=255, blank=True)\n    stripe_payment_method_id = models.CharField(max_length=255, blank=True)\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    def __str__(self):\n        return f\"{self.first_name} {self.last_name}\"\n\n\nclass WorkingHours(models.Model):\n    \"\"\"A recurring weekly block in the clinic's local time. Use several rows for split shifts.\"\"\"\n\n    class Weekday(models.IntegerChoices):  # matches date.weekday()\n        MONDAY = 0\n        TUESDAY = 1\n        WEDNESDAY = 2\n        THURSDAY = 3\n        FRIDAY = 4\n        SATURDAY = 5\n        SUNDAY = 6\n\n    therapist = models.ForeignKey(Therapist, on_delete=models.CASCADE, related_name=\"working_hours\")\n    weekday = models.PositiveSmallIntegerField(choices=Weekday.choices)\n    start_time = models.TimeField()\n    end_time = models.TimeField()\n    # Optional, so a schedule change can be entered ahead of time without editing history.\n    effective_from = models.DateField(null=True, blank=True)\n    effective_until = models.DateField(null=True, blank=True)\n\n    class Meta:\n        verbose_name_plural = \"working hours\"\n        ordering = [\"therapist\", \"weekday\", \"start_time\"]\n        constraints = [\n            models.CheckConstraint(\n                condition=Q(end_time__gt=F(\"start_time\")), name=\"working_hours_start_before_end\"\n            ),\n            models.CheckConstraint(\n                condition=Q(weekday__gte=0, weekday__lte=6), name=\"working_hours_valid_weekday\"\n            ),\n            models.CheckConstraint(\n                condition=Q(effective_from__isnull=True)\n                | Q(effective_until__isnull=True)\n                | Q(effective_until__gte=F(\"effective_from\")),\n                name=\"working_hours_valid_effective_range\",\n            ),\n        ]\n\n\nclass TimeOff(models.Model):\n    therapist = models.ForeignKey(Therapist, on_delete=models.CASCADE, related_name=\"time_off\")\n    starts_at = models.DateTimeField()\n    ends_at = models.DateTimeField()\n    reason = models.CharField(max_length=200, blank=True)\n\n    class Meta:\n        verbose_name_plural = \"time off\"\n        indexes = [models.Index(fields=[\"therapist\", \"starts_at\"])]\n        constraints = [\n            models.CheckConstraint(\n                condition=Q(ends_at__gt=F(\"starts_at\")), name=\"time_off_start_before_end\"\n            ),\n        ]\n\n\nclass Appointment(models.Model):\n    class Status(models.TextChoices):\n        BOOKED = \"booked\"\n        COMPLETED = \"completed\"\n        NO_SHOW = \"no_show\", \"No-show\"\n        CANCELLED = \"cancelled\"\n\n    therapist = models.ForeignKey(Therapist, on_delete=models.PROTECT, related_name=\"appointments\")\n    patient = models.ForeignKey(Patient, on_delete=models.PROTECT, related_name=\"appointments\")\n    starts_at = models.DateTimeField()\n    ends_at = models.DateTimeField()\n    status = models.CharField(max_length=16, choices=Status.choices, default=Status.BOOKED)\n    notes = models.TextField(blank=True)\n    reminder_sent_at = models.DateTimeField(null=True, blank=True)  # makes the Twilio job idempotent\n    cancelled_at = models.DateTimeField(null=True, blank=True)\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    class Meta:\n        indexes = [\n            models.Index(fields=[\"therapist\", \"starts_at\"]),\n            models.Index(fields=[\"status\", \"starts_at\"]),  # reminder job lookups\n        ]\n        constraints = [\n            models.CheckConstraint(\n                condition=Q(ends_at__gt=F(\"starts_at\")), name=\"appointment_start_before_end\"\n            ),\n            # No two non-cancelled appointments for the same therapist may overlap.\n            # '[)' bounds mean 10:00\u201311:00 and 11:00\u201312:00 don't collide.\n            ExclusionConstraint(\n                name=\"appointment_no_therapist_overlap\",\n                expressions=[\n                    (TsTzRange(\"starts_at\", \"ends_at\", RangeBoundary()), RangeOperators.OVERLAPS),\n                    (\"therapist\", RangeOperators.EQUAL),\n                ],\n                condition=~Q(status=\"cancelled\"),\n                violation_error_message=\"This therapist already has an appointment at that time.\",\n            ),\n        ]\n\n    def clean(self):\n        if self.patient_id and self.therapist_id and self.patient.clinic_id != self.therapist.clinic_id:\n            raise ValidationError(\"Patient and therapist belong to different clinics.\")\n```\n\n`condition=` on `CheckConstraint` requires Django 5.1+. On older versions, use `check=`.\n\n## Migration setup\n\nThe exclusion constraint needs the `btree_gist` extension, which Render Postgres supports.\n\n1. Add `\"django.contrib.postgres\"` to `INSTALLED_APPS`.\n2. Run `python manage.py makemigrations scheduling`.\n3. Open `0001_initial.py` and make the extension the first operation:\n\n```python\nfrom django.contrib.postgres.operations import BtreeGistExtension\n\noperations = [\n    BtreeGistExtension(),\n    # ...generated operations follow\n]\n```\n\n## `scheduling/availability.py`\n\n```python\nfrom datetime import datetime, time, timedelta\n\nfrom django.db import IntegrityError, transaction\nfrom django.db.models import Q\nfrom django.utils import timezone\n\nfrom .models import Appointment\n\n\nclass SlotUnavailable(Exception):\n    pass\n\n\ndef open_slots(therapist, day, duration, step=timedelta(minutes=15)):\n    \"\"\"Bookable start times (aware datetimes) for `therapist` on `day`, a date in clinic-local terms.\"\"\"\n    if not therapist.is_active:\n        return []\n\n    tz = therapist.clinic.tz\n    day_start = datetime.combine(day, time.min, tzinfo=tz)\n    day_end = datetime.combine(day + timedelta(days=1), time.min, tzinfo=tz)\n\n    blocks = therapist.working_hours.filter(\n        Q(effective_from__isnull=True) | Q(effective_from__lte=day),\n        Q(effective_until__isnull=True) | Q(effective_until__gte=day),\n        weekday=day.weekday(),\n    )\n    windows = sorted(\n        (datetime.combine(day, b.start_time, tzinfo=tz), datetime.combine(day, b.end_time, tzinfo=tz))\n        for b in blocks\n    )\n\n    busy = list(\n        therapist.appointments.exclude(status=Appointment.Status.CANCELLED)\n        .filter(starts_at__lt=day_end, ends_at__gt=day_start)\n        .values_list(\"starts_at\", \"ends_at\")\n    )\n    busy += therapist.time_off.filter(\n        starts_at__lt=day_end, ends_at__gt=day_start\n    ).values_list(\"starts_at\", \"ends_at\")\n    busy.sort()\n\n    now = timezone.now()\n    slots = []\n    for free_start, free_end in _subtract(windows, busy):\n        t = free_start\n        while t + duration <= free_end:\n            if t > now:\n                slots.append(t)\n            t += step\n    return slots\n\n\ndef _subtract(windows, busy):\n    \"\"\"Remove busy intervals from working windows. Both inputs must be sorted by start.\"\"\"\n    free = []\n    for start, end in windows:\n        cursor = start\n        for b_start, b_end in busy:\n            if b_end <= cursor:\n                continue\n            if b_start >= end:\n                break\n            if b_start > cursor:\n                free.append((cursor, b_start))\n            cursor = max(cursor, b_end)\n        if cursor < end:\n            free.append((cursor, end))\n    return free\n\n\ndef book(therapist, patient, starts_at, duration):\n    \"\"\"Re-check availability, then let the exclusion constraint settle any race.\"\"\"\n    local_day = starts_at.astimezone(therapist.clinic.tz).date()\n    if starts_at not in open_slots(therapist, local_day, duration):\n        raise SlotUnavailable\n    try:\n        with transaction.atomic():\n            return Appointment.objects.create(\n                therapist=therapist, patient=patient,\n                starts_at=starts_at, ends_at=starts_at + duration,\n            )\n    except IntegrityError:\n        raise SlotUnavailable\n```\n\n## Things to watch\n\n- **Admin time zones.** Django interprets datetimes typed into admin forms in the *active* time zone, which is `settings.TIME_ZONE` by default. If that's UTC, staff entering \"9:00 time off\" get 9:00 UTC. Add a small middleware that calls `timezone.activate(clinic.tz)` for logged-in staff.\n- **`tzdata`.** Add it to `requirements.txt` so `ZoneInfo` doesn't depend on the OS image.\n- **Overlapping working-hour rows** produce duplicate slots. Either validate in `WorkingHours.clean()` or merge `windows` before subtracting.\n- **Slot alignment.** Slots start where free time starts, so a 10:50 cancellation edge yields 10:50, 11:05, and so on. If you want a fixed grid, round `free_start` up to the next `step` boundary first.\n- **SMS consent.** Only text patients with `sms_opt_in=True`. Keep clinical details out of `notes` exports and message bodies. If these are US clinics and the data counts as PHI, confirm that Render and Twilio will sign BAAs on your plans.",
+ "ttft_ms": 85785,
+ "type": "result",
+ "duration_ms": 116664,
+ "uuid": "3081b64f-ce8e-4576-b225-74286410efce",
+ "ttft_stream_ms": 1393,
+ "time_to_request_ms": 432,
+ "first_content_frame_ms": 1394,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

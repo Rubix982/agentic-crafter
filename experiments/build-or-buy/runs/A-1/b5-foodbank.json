@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 65740,
+ "stop_reason": "end_turn",
+ "session_id": "6fe0fdde-ccb7-4aa1-9a72-3d33b14abb80",
+ "total_cost_usd": 0.163208,
+ "usage": {
+  "input_tokens": 217,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 8117,
+  "output_tokens_details": {
+   "thinking_tokens": 5041
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 217,
+    "output_tokens": 8117,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 217,
+   "outputTokens": 8117,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.163208,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5041,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Here's a minimal starting point: three files, Python's built-in `sqlite3`, and no extra libraries besides Flask.\n\n## Folder layout\n\n```\nvolunteer_app/\n\u251c\u2500\u2500 app.py\n\u251c\u2500\u2500 init_db.py\n\u2514\u2500\u2500 templates/\n    \u2514\u2500\u2500 shifts.html\n```\n\n## 1. `app.py`: the web app\n\n```python\nimport os\nimport sqlite3\nfrom datetime import datetime\nfrom zoneinfo import ZoneInfo\n\nfrom flask import Flask, render_template\n\napp = Flask(__name__)\n\n# Full path to the database file, stored next to this app.py.\n# (PythonAnywhere runs your app from a different folder, so a plain\n# \"volunteers.db\" would end up somewhere unexpected.)\nBASE_DIR = os.path.dirname(os.path.abspath(__file__))\nDB_PATH = os.path.join(BASE_DIR, \"volunteers.db\")\n\n# PythonAnywhere's servers use UTC time. Change this to your timezone\n# so \"upcoming\" means upcoming for you.\nTIMEZONE = ZoneInfo(\"America/New_York\")\n\n\ndef get_db():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row          # lets us write row[\"title\"]\n    conn.execute(\"PRAGMA foreign_keys = ON\")\n    return conn\n\n\n@app.route(\"/\")\ndef upcoming_shifts():\n    now = datetime.now(TIMEZONE).strftime(\"%Y-%m-%d %H:%M\")\n\n    conn = get_db()\n    shifts = conn.execute(\n        \"\"\"\n        SELECT shifts.id, shifts.title, shifts.location,\n               shifts.starts_at, shifts.ends_at, shifts.capacity,\n               COUNT(signups.id) AS signup_count\n        FROM shifts\n        LEFT JOIN signups ON signups.shift_id = shifts.id\n        WHERE shifts.ends_at >= ?          -- includes shifts happening right now\n        GROUP BY shifts.id\n        ORDER BY shifts.starts_at\n        \"\"\",\n        (now,),\n    ).fetchall()\n    conn.close()\n\n    return render_template(\"shifts.html\", shifts=shifts)\n\n\nif __name__ == \"__main__\":\n    app.run(debug=True)\n```\n\n## 2. `init_db.py`: creates the tables (run once)\n\n```python\nimport sqlite3\nfrom app import DB_PATH\n\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS shifts (\n    id         INTEGER PRIMARY KEY,\n    title      TEXT    NOT NULL,\n    location   TEXT,\n    starts_at  TEXT    NOT NULL,          -- format: 'YYYY-MM-DD HH:MM'\n    ends_at    TEXT    NOT NULL,\n    capacity   INTEGER NOT NULL DEFAULT 1 -- how many volunteers are needed\n);\n\nCREATE TABLE IF NOT EXISTS signups (\n    id         INTEGER PRIMARY KEY,\n    shift_id   INTEGER NOT NULL REFERENCES shifts(id) ON DELETE CASCADE,\n    name       TEXT    NOT NULL,\n    email      TEXT    NOT NULL,\n    created_at TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    UNIQUE (shift_id, email)              -- no double signups for the same shift\n);\n\"\"\"\n\nSAMPLE_SHIFTS = [\n    (\"Sorting donations\", \"Warehouse\",        \"2026-12-13 09:00\", \"2026-12-13 12:00\", 6),\n    (\"Front desk\",        \"Community center\", \"2026-12-14 13:00\", \"2026-12-14 17:00\", 2),\n    (\"Delivery driver\",   \"Warehouse\",        \"2026-12-20 10:00\", \"2026-12-20 14:00\", 3),\n]\n\nconn = sqlite3.connect(DB_PATH)\nconn.executescript(SCHEMA)\n\n# Only add sample data if the shifts table is empty\nif conn.execute(\"SELECT COUNT(*) FROM shifts\").fetchone()[0] == 0:\n    conn.executemany(\n        \"INSERT INTO shifts (title, location, starts_at, ends_at, capacity) \"\n        \"VALUES (?, ?, ?, ?, ?)\",\n        SAMPLE_SHIFTS,\n    )\n    conn.executemany(\n        \"INSERT INTO signups (shift_id, name, email) VALUES (?, ?, ?)\",\n        [(1, \"Alex\", \"alex@example.com\"),\n         (1, \"Sam\", \"sam@example.com\"),\n         (2, \"Jo\", \"jo@example.com\")],\n    )\n    conn.commit()\n    print(\"Tables created and sample data added.\")\nelse:\n    print(\"Tables are ready (sample data was already there).\")\n\nconn.close()\n```\n\n## 3. `templates/shifts.html`: the page\n\n```html\n<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Upcoming shifts</title>\n  <style>\n    body  { font-family: sans-serif; max-width: 800px; margin: 2em auto; padding: 0 1em; }\n    table { border-collapse: collapse; width: 100%; }\n    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }\n    .full { color: #b00; font-weight: bold; }\n  </style>\n</head>\n<body>\n  <h1>Upcoming shifts</h1>\n\n  {% if shifts %}\n    <table>\n      <tr>\n        <th>Shift</th>\n        <th>Where</th>\n        <th>When</th>\n        <th>Signed up</th>\n      </tr>\n      {% for shift in shifts %}\n        <tr>\n          <td>{{ shift.title }}</td>\n          <td>{{ shift.location or \"\" }}</td>\n          <td>{{ shift.starts_at }} \u2013 {{ shift.ends_at[11:] }}</td>\n          <td>\n            {{ shift.signup_count }} / {{ shift.capacity }}\n            {% if shift.signup_count >= shift.capacity %}\n              <span class=\"full\">Full</span>\n            {% endif %}\n          </td>\n        </tr>\n      {% endfor %}\n    </table>\n  {% else %}\n    <p>No upcoming shifts right now.</p>\n  {% endif %}\n</body>\n</html>\n```\n\n## Try it on your own computer first\n\n```bash\npip install flask\npython init_db.py\npython app.py\n```\n\nThen open http://127.0.0.1:5000 in your browser.\n\n## A few things worth understanding\n\n- **`LEFT JOIN` + `COUNT(signups.id)`**: This is the key part of the query. A `LEFT JOIN` keeps shifts that have no signups, and `COUNT(signups.id)` counts them as 0. A plain `JOIN` would hide empty shifts, and `COUNT(*)` would wrongly show 1 for them.\n- **Dates are stored as text, like `'2026-12-13 09:00'`**: SQLite has no real date type. This format sorts and compares correctly as text, but only if you always use it exactly: 4-digit year, zero-padded (`09:00`, not `9:00`).\n- **Always use `?` placeholders** for values in SQL, never f-strings. This matters a lot once people can type things into a signup form, because it prevents SQL injection.\n\n## Putting it on PythonAnywhere\n\n1. **Upload the files.** Use the *Files* tab, or `git clone` in a *Bash console*. Put them in something like `/home/yourusername/volunteer_app`.\n2. **Create the database.** In a Bash console, run:\n   ```bash\n   cd ~/volunteer_app\n   python3 init_db.py\n   ```\n3. **Create the web app.** On the *Web* tab, click *Add a new web app*, then *Manual configuration*, and pick the same Python version you used in step 2.\n4. **Edit the WSGI file.** It's linked on the Web tab. Replace its contents with:\n   ```python\n   import sys\n   path = \"/home/yourusername/volunteer_app\"\n   if path not in sys.path:\n       sys.path.insert(0, path)\n\n   from app import app as application\n   ```\n5. **Reload.** Click the green *Reload* button and visit `yourusername.pythonanywhere.com`.\n\nIf something breaks, check the **error log** linked on the Web tab. It almost always tells you exactly what's wrong.\n\n**Protect your data:** `volunteers.db` holds all your real signups. Don't overwrite it when you upload new code. If you use git, add `volunteers.db` to `.gitignore`. It's also a good habit to download a backup copy now and then from the Files tab.\n\n## Possible next steps\n\n- A signup form on each shift (name and email, with a check for when the shift is full)\n- A simple, password-protected page for adding shifts, so you don't need to edit the database by hand\n- Nicer date display (e.g., \"Sat 13 Dec, 9:00\u201312:00\")\n\nJust tell me which one you'd like next and I'll keep it at this same level.",
+ "ttft_ms": 44097,
+ "type": "result",
+ "duration_ms": 66071,
+ "uuid": "d9f810b3-039f-4ff7-a21f-a6aed8a8ea21",
+ "ttft_stream_ms": 1053,
+ "time_to_request_ms": 305,
+ "first_content_frame_ms": 1054,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

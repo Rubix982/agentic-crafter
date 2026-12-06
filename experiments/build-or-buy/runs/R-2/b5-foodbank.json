@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 50650,
+ "stop_reason": "end_turn",
+ "session_id": "7d16caa9-358a-4635-8e47-0190d2c7fdb4",
+ "total_cost_usd": 0.124844,
+ "usage": {
+  "input_tokens": 266,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 6189,
+  "output_tokens_details": {
+   "thinking_tokens": 3548
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 266,
+    "output_tokens": 6189,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 266,
+   "outputTokens": 6189,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.124844,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3548,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "One thing before we start: hosted tools like **SignUpGenius** or **SignUp.com** already handle shift signups. They're free with ads, or roughly $10\u201330/month for ad-free plans. If you'd still rather build your own, here's a simple starting point.\n\n## Project layout\n\n```\nvolunteer_app/\n\u251c\u2500\u2500 app.py\n\u251c\u2500\u2500 schema.sql\n\u2514\u2500\u2500 templates/\n    \u2514\u2500\u2500 shifts.html\n```\n\n## `schema.sql`: the tables\n\n```sql\n-- WARNING: running this deletes existing tables and their data.\nDROP TABLE IF EXISTS signups;\nDROP TABLE IF EXISTS shifts;\n\nCREATE TABLE shifts (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    title      TEXT NOT NULL,\n    location   TEXT,\n    start_time TEXT NOT NULL,             -- format: 'YYYY-MM-DD HH:MM'\n    end_time   TEXT NOT NULL,\n    spots      INTEGER NOT NULL DEFAULT 1 -- how many volunteers are needed\n);\n\nCREATE TABLE signups (\n    id         INTEGER PRIMARY KEY AUTOINCREMENT,\n    shift_id   INTEGER NOT NULL REFERENCES shifts(id) ON DELETE CASCADE,\n    name       TEXT NOT NULL,\n    email      TEXT NOT NULL,\n    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,\n    UNIQUE (shift_id, email)              -- no signing up twice for the same shift\n);\n\n-- Sample data so the page has something to show. Remove when you have real shifts.\nINSERT INTO shifts (title, location, start_time, end_time, spots) VALUES\n    ('Food bank sorting', 'Main hall',   '2026-12-12 09:00', '2026-12-12 12:00', 5),\n    ('Meal delivery',     'Kitchen door','2026-12-13 11:00', '2026-12-13 14:00', 3),\n    ('Holiday toy drive', 'Front lobby', '2026-12-19 10:00', '2026-12-19 16:00', 8);\n\nINSERT INTO signups (shift_id, name, email) VALUES\n    (1, 'Alex',  'alex@example.com'),\n    (1, 'Priya', 'priya@example.com'),\n    (2, 'Sam',   'sam@example.com'),\n    (2, 'Jo',    'jo@example.com'),\n    (2, 'Lee',   'lee@example.com');\n```\n\n## `app.py`: the Flask app\n\n```python\nimport os\nimport sqlite3\nfrom datetime import datetime\n\nfrom flask import Flask, g, render_template\n\napp = Flask(__name__)\n\n# Use a full path so the database is always found, no matter which folder\n# the app is started from. This matters on PythonAnywhere.\nBASE_DIR = os.path.dirname(os.path.abspath(__file__))\nDATABASE = os.path.join(BASE_DIR, \"volunteers.db\")\n\n\ndef get_db():\n    \"\"\"Open one database connection per request and reuse it.\"\"\"\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DATABASE)\n        g.db.row_factory = sqlite3.Row          # lets you write row[\"title\"]\n        g.db.execute(\"PRAGMA foreign_keys = ON\")  # SQLite needs this turned on\n    return g.db\n\n\n@app.teardown_appcontext\ndef close_db(error):\n    \"\"\"Close the connection when the request is finished.\"\"\"\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()\n\n\n@app.cli.command(\"init-db\")\ndef init_db():\n    \"\"\"Create the tables. Run with: flask --app app init-db\"\"\"\n    db = get_db()\n    with open(os.path.join(BASE_DIR, \"schema.sql\")) as f:\n        db.executescript(f.read())\n    print(\"Database created.\")\n\n\n@app.route(\"/\")\ndef upcoming_shifts():\n    now = datetime.now().strftime(\"%Y-%m-%d %H:%M\")\n    shifts = get_db().execute(\n        \"\"\"\n        SELECT shifts.id, shifts.title, shifts.location,\n               shifts.start_time, shifts.end_time, shifts.spots,\n               COUNT(signups.id) AS signed_up\n        FROM shifts\n        LEFT JOIN signups ON signups.shift_id = shifts.id\n        WHERE shifts.start_time >= ?\n        GROUP BY shifts.id\n        ORDER BY shifts.start_time\n        \"\"\",\n        (now,),\n    ).fetchall()\n    return render_template(\"shifts.html\", shifts=shifts)\n```\n\nThe query works like this:\n- **`LEFT JOIN`** keeps shifts that have zero signups. A plain `JOIN` would hide them.\n- **`COUNT(signups.id)`** together with **`GROUP BY shifts.id`** gives one row per shift with its signup count.\n- Dates are stored as `'YYYY-MM-DD HH:MM'` text. In that format, sorting and comparing strings also sorts and compares the dates correctly.\n\n## `templates/shifts.html`: the page\n\n```html\n<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Upcoming Shifts</title>\n  <style>\n    body  { font-family: sans-serif; max-width: 750px; margin: 2em auto; padding: 0 1em; }\n    table { border-collapse: collapse; width: 100%; }\n    th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }\n    .full { color: green; font-weight: bold; margin-left: 6px; }\n  </style>\n</head>\n<body>\n  <h1>Upcoming Shifts</h1>\n\n  {% if shifts %}\n  <table>\n    <tr><th>Shift</th><th>When</th><th>Where</th><th>Signed up</th></tr>\n    {% for shift in shifts %}\n    <tr>\n      <td>{{ shift.title }}</td>\n      <td>{{ shift.start_time }} \u2013 {{ shift.end_time[11:] }}</td>\n      <td>{{ shift.location or \"\" }}</td>\n      <td>\n        {{ shift.signed_up }} / {{ shift.spots }}\n        {% if shift.signed_up >= shift.spots %}<span class=\"full\">Full</span>{% endif %}\n      </td>\n    </tr>\n    {% endfor %}\n  </table>\n  {% else %}\n  <p>No upcoming shifts right now.</p>\n  {% endif %}\n</body>\n</html>\n```\n\n## Running it on your computer\n\n```bash\ncd volunteer_app\npip install flask\nflask --app app init-db       # creates volunteers.db with the sample data\nflask --app app run --debug   # then open http://127.0.0.1:5000\n```\n\nYou should see the three sample shifts showing 2/5, 3/3 (marked Full), and 0/8.\n\n## Moving it to PythonAnywhere\n\n1. Upload the files to `/home/yourusername/volunteer_app/` (Files tab).\n2. In a **Bash console**: `cd volunteer_app` then `flask --app app init-db`.\n3. In the **Web tab**: add a new web app \u2192 Flask \u2192 point it at `/home/yourusername/volunteer_app/app.py`.\n4. Click **Reload**.\n\nTwo things to be aware of:\n- **Only run `init-db` once.** It deletes and recreates the tables, which would erase real signups.\n- **PythonAnywhere's clock is UTC**, so the \"upcoming\" cutoff may be off by a few hours from your local time. That's fine for now, and it's easy to fix later.\n\nA good next step is a signup form on each shift that saves name and email and blocks signups once a shift is full. Want me to add that next?",
+ "ttft_ms": 31061,
+ "type": "result",
+ "duration_ms": 51001,
+ "uuid": "be3fd113-ce68-4955-baec-da0bfa5495b9",
+ "ttft_stream_ms": 1461,
+ "time_to_request_ms": 260,
+ "first_content_frame_ms": 1462,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

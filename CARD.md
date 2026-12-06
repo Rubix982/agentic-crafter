@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 229 · Does one rule bring build-or-buy into first replies? (E-075, T-005) · 2026-12-06
 
 1. **WHERE WE ARE.** Users who arrive with a stack chosen got no
@@ -31,7 +35,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The brain ships a step whose effect is
    unknown in exactly the case it was written for.
 
-## Closed cards
+   **Result.** First branch for the rule alone: 5 of 5 replies with text
+   named a product with a price before building and still answered (plain:
+   0 of 2). The brain was not measured: its three sessions hit their cost
+   caps and returned nothing (caps sized from capped answers; RCA on E-075).
 
 ### Card 228 · How do you canary a path that moves money or sends email? (R-193, T-007) · 2026-12-06
 
