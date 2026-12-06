@@ -17,9 +17,10 @@ def prompt_for(domain):
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m.PROMPT
 
 def run(o):
+    CONDS = ["A", "P", o.third]  # E-069: --third S puts S in C's seeded slot
     P = prompt_for(o.domain)
     qs = json.loads((HERE / "sources" / f"selected-{o.domain}.json").read_text())
-    out = HERE / "runs" / o.domain / f"judge-{o.model}"; out.mkdir(parents=True, exist_ok=True)
+    out = HERE / "runs" / o.domain / (f"judge-{o.model}" if o.third == "C" else f"judge-{o.model}-{o.third}"); out.mkdir(parents=True, exist_ok=True)
     for q in qs:
         order = CONDS[:]; random.Random(f"{q['id']}-1").shuffle(order)
         for rep, perm in ((1, order), (2, order[1:] + order[:1])):
@@ -62,5 +63,6 @@ def summary():
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--domain", choices=list(EXP)); a.add_argument("--model", default="claude-opus-5-5")
     a.add_argument("--budget", type=float, default=0.3); a.add_argument("--dry-run", action="store_true"); a.add_argument("--summary", action="store_true")
+    a.add_argument("--third", default="C", choices=["C", "S"])
     o = a.parse_args()
     summary() if o.summary else run(o)

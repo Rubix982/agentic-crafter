@@ -2016,3 +2016,31 @@ the total passes $6.
 - Result: t1 closed (+0.75, behaviour kept 2 of 2); other five −0.30 against a −0.25 bar, inside the noise; not shipped by the frozen rule.
 
 **Closed:** 2026-12-06
+
+### E-069 · Should a coding brain session show the code it ran? (T-030)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h; about $3.50 billed
+
+**Description:**
+Live card Card 222; second of the coding threads the user approved
+(paid runs of about $2–5 each). Design in
+experiments/public-briefs/design-e069.md, frozen with skill-s.md, run.py
+and judge.py in frozen-e069.sha256 and pushed before any call. skill-s.md
+is the coding SKILL.md at 28afb6f (as E-051 ran it) plus Workflow step 7
+(show the code run and its output; never claim an unrun check). Run
+`run.py --domain code --cond S` (8 answers), then `judge.py --domain code
+--third S` under Opus 5.5 and Sonnet 5.5 (32 judgments), count claims and
+Sonnet doubts by hand under the design's rules, decide the three
+predictions, ship step 7 only if all three hold. Stop if the total passes
+$6.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

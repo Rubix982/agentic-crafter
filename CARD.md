@@ -13,7 +13,23 @@
 
 ## Live card
 
-None open.
+### Card 222 · Should a coding brain session show the code it ran? (E-069, T-030) · 2026-12-06
+
+1. **WHERE WE ARE.** In E-051, 2 of 8 coding brain answers said they ran
+   or timed code without showing it, and Sonnet doubted the brain answer
+   in 4 of 16 judgments.
+2. **WHAT WE ARE DOING.** Rerun E-051's eight coding questions with one
+   added Workflow step (show what was run and its output; never claim an
+   unrun check) and judge them blind under Opus and Sonnet.
+3. **WHY.** It is not known whether showing the run removes the judge's
+   doubt or whether the judge then distrusts the output too.
+4. **WHAT IS AFFECTED.** coding-styles-brain/SKILL.md Workflow and Limits;
+   findings; T-030.
+5. **CONCLUSION IF WE DO IT.** If claims come with output, Sonnet's doubts
+   fall to 1 or fewer, and no score drops by 1.0 or more, the step ships.
+   If not, the Limits say how the judges read run claims.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain keeps making claims a reader
+   cannot check, which one judge already holds against it.
 
 ## Closed cards
 
