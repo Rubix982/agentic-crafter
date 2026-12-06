@@ -297,5 +297,5 @@
 - [E-069] Showing code that was run: 7 of 7 claims shown, Sonnet doubts unchanged (4 of 16); not shipped — experiments/public-briefs/results-e069.md; T-043 opened
 - [E-070] Unit tests in the hard case: plain 20 of 20 bugs caught, 40 of 53 tests brittle; brain 20 of 20 and 1 of 49 — experiments/test-quality/results.md; T-017 answered; $6.65, over the $6 stop
 - [E-071] Review pass on planted design problems: plain 8 of 10, review pass 10 of 10 (blind); ceiling, not shipped — experiments/review-pass/results.md; T-015 partly answered
-- [O-] T-014 parked (a decisive change-cost run costs about $40–50); T-016 parked unstarted at field 6
+- Threads: T-014 parked (a decisive change-cost run costs about $40–50); T-016 parked unstarted at field 6
 - Billed this session: $17.68
