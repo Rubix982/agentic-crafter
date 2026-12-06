@@ -164,11 +164,11 @@ kept from going stale?
 
 ### T-016 · Worked before-and-after examples on each card
 
-**Status:** open
+**Status:** parked
 **Parent:** T-006
 **Opened:** 2026-11-28
 **Question:** Would a short before-and-after code pair on each card, written for this project rather than copied from the books, make the tune lines concrete enough to change what Claude writes?
-**Answer:** —
+**Answer:** Parked 2026-12-06 at the card's field 6, unstarted: plain Claude already recognises most of the classic design problems the cards name (E-071: 8 of 10 planted problems found without the brain), and where the cards did change behaviour (test brittleness, E-070: 40 of 53 brittle tests to 1 of 49) they did so without examples. Writing 38 example pairs and testing them (hours and about $5) has no result in hand that predicts a gain. Resume if a task turns up where plain Claude misses a card's point and the card alone does not fix it.
 
 ### T-017 · Claude's unit tests: brittle, shallow, or hard to write for complex code
 

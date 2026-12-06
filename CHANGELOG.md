@@ -290,3 +290,12 @@
 - [R-191] Cursor (SpaceX, now Grok Build) and Fin (Salesforce) cases updated from primary sources; re-check rule in company SKILL.md (T-019) — company-brain/cards/core.md, money-and-people.md
 - [E-067] A person judging blind split 2 of 4 on the round-trip designs (Claude judges: 4 of 4); crafter and README claims narrowed; T-038, T-039 opened — experiments/human-judge/results.md
 - [R-192] New diagrams brain: six cards on clear qualitative diagrams (C4, Google technical writing, Mermaid), 15 quotes checked; in crafter — diagrams-brain/
+
+## 2026-12-06 · Session (coding-brain threads)
+
+- [E-068] Keep-behaviour line for refactoring: t1 from −2.75 to +0.75, other five −0.30 against a −0.25 bar inside the noise; not shipped — experiments/code-judge/results-e068.md; T-042 opened
+- [E-069] Showing code that was run: 7 of 7 claims shown, Sonnet doubts unchanged (4 of 16); not shipped — experiments/public-briefs/results-e069.md; T-043 opened
+- [E-070] Unit tests in the hard case: plain 20 of 20 bugs caught, 40 of 53 tests brittle; brain 20 of 20 and 1 of 49 — experiments/test-quality/results.md; T-017 answered; $6.65, over the $6 stop
+- [E-071] Review pass on planted design problems: plain 8 of 10, review pass 10 of 10 (blind); ceiling, not shipped — experiments/review-pass/results.md; T-015 partly answered
+- [O-] T-014 parked (a decisive change-cost run costs about $40–50); T-016 parked unstarted at field 6
+- Billed this session: $17.68
