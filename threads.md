@@ -51,7 +51,7 @@ this: show a few write-ups to 2–3 engineers and ask what they would act on.
 
 ### T-005 · Does one targeted rule bring build-or-buy back into framed openings?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-001
 **Opened:** 2026-11-27
 **Question:** The 35-question ledger did not make first replies ask whether a
@@ -59,7 +59,7 @@ product already does the job (0/8). Would a single rule do it: "when someone
 brings a chosen stack for a new project, name the off-the-shelf option once,
 with a rough cost, before building"? Cheap to test: reply 1 only, the same
 three briefs (clinic, fleet, food bank), and no multi-turn runs needed.
-**Answer:** Partly, [E-075]: the rule alone, as a one-sentence system prompt, made 5 of 5 first replies (clinic, fleet, food bank) name an existing product with a price before building, and all still gave the code asked for; plain replies did so in 0 of 2. The shipped brain (step 2) was not measured: its sessions hit their cost caps.
+**Answer:** Yes, [E-075] and [E-078]: the one-sentence rule made 5 of 5 first replies name an existing product with a price before building (plain 0 of 2), and the system-design brain, which ships it as step 2, did so in 3 of 3, adding when building still makes sense for this user, at three to five times the cost.
 
 ### T-006 · Other "brains": coding practices, functional programming
 

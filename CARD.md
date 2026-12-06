@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 232 · Does the brain's own build-or-buy step work in first replies? (E-078, T-005) · 2026-12-06
 
 1. **WHERE WE ARE.** The one-sentence rule works (5 of 5, E-075); the
@@ -30,7 +34,9 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The step the brain ships for this case
    stays unmeasured.
 
-## Closed cards
+   **Result.** First branch: 3 of 3 brain replies named a product and its
+   price before building and still answered, and said when building still
+   made sense for this user. With pilot-sized caps no session was lost.
 
 ### Card 231 · Do source links and dates stop a judge doubting post-cutoff cases? (E-077, T-021) · 2026-12-06
 

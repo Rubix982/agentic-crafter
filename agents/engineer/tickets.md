@@ -2289,7 +2289,7 @@ sources block; `run.py --score`; read every doubting reason; decide.
 
 ### E-078 · The system-design brain's build-or-buy step in first replies (T-005, after E-075)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2303,6 +2303,12 @@ pilot-sized cap; grade the four items; decide.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 30 min; $2.96 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/build-or-buy/ (design-e078.md, run_b.py, frozen-e078.sha256 pushed in 6c29a4e before any call; runs/B2-1/; run-b-log.txt; results-e078.md)
+- system-design-brain/SKILL.md step 2 evidence line; findings [E-078]; T-005 answered
+- Result: 3 of 3 (product, price, before the build, still answers).
+- Process note: the first close-out commit (d8ad20b) carried only the run files because the editing script stopped on a line-wrap mismatch; the records followed in the next commit.
+
+**Closed:** 2026-12-06

@@ -37,7 +37,9 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
    is build-or-buy.** Name the off-the-shelf option (a product, a SaaS or a
    managed service) once, with a rough cost, before designing the build. In
    tests this was the one question that disappeared when the user opened
-   with their own plan.
+   with their own plan. With this step, first replies to three such openings named an
+   existing product and its price before building in 3 of 3 (E-078; the
+   rule alone, 5 of 5, E-075).
 3. **Then check the design against the cards.** Run `index` (use `search`
    only for a quick look-up mid-discussion), then `show` the cards that bear
    on the design, including ones for points you did not think of. They are

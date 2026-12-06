@@ -201,3 +201,10 @@ _Date: 2026-12-06_
 
 E-036's 24 blind judgments, rerun with one block listing the publisher, title, date and link of each recent case the answers mention, had no reasons doubting a case (before: 6 by hand, 5 by the frozen pattern: "doubtful company examples", "unverifiable comparison case", "doubtful facts like the SpaceX–Cursor deal"). One reason now called Relay's 2026 shutdown "the most relevant evidence". Brain-minus-plain scores moved from −2.88 to −2.17, within the noise. In 2 judgments the judge marked the brain's "$25M" for Melius as a misreport because the headline said $20M; the article says $25M in total including a $20M Series A (experiments/source-dates/results.md).
 Confidence: medium (24 judgments, one judge model; the doubt result is large, the headline effect is two judgments).
+
+## [E-078] Finding: the system-design brain's step 2 brings build-or-buy into first replies
+
+_Date: 2026-12-06_
+
+With caps sized from a pilot, the system-design brain answered E-075's three framed openings (clinic, fleet, food bank): all three first replies named existing products with a price (Jane App and Cliniko at about US$50–200 a month; Samsara, Geotab and Verizon Connect at $20–40 per vehicle per month; SignUp.com, SignUpGenius's free plan or a Google Sheet, free) before the build, said when building still made sense for this user, and gave the code asked for (experiments/build-or-buy/results-e078.md). The rule alone did the same in 5 of 5 (E-075) at a third to a fifth of the cost.
+Confidence: medium (three replies, graded by the card author).
