@@ -13,7 +13,23 @@
 
 ## Live card
 
-None open.
+### Card 229 · Does one rule bring build-or-buy into first replies? (E-075, T-005) · 2026-12-06
+
+1. **WHERE WE ARE.** Users who arrive with a stack chosen got no
+   build-or-buy question in 0 of 8 first replies (E-012); the rule meant
+   to fix it ships as the system-design brain's step 2, untested there.
+2. **WHAT WE ARE DOING.** Send the three framed openings plain, with the
+   rule alone, and with the brain, and count blind which replies name an
+   existing product with a rough cost before building.
+3. **WHY.** It is not known whether the rule, alone or inside the brain,
+   changes first replies.
+4. **WHAT IS AFFECTED.** system-design-brain step 2 (evidence or rewording);
+   T-005.
+5. **CONCLUSION IF WE DO IT.** If 5 of 6 replies under the rule name a
+   product with a cost and still answer, the rule works and step 2 cites
+   it. If 2 or fewer, the rule's wording is revisited.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain ships a step whose effect is
+   unknown in exactly the case it was written for.
 
 ## Closed cards
 

@@ -2205,3 +2205,25 @@ the user's four E-067 outcomes before and after. Verdicts local only.
 - Result: R still picked 8 of 8 for co5 (user: 0); agreement 8 of 16, unchanged. One Sonnet verdict with two JSON objects read by hand (both pick R); the frozen scorer counts it otherwise.
 
 **Closed:** 2026-12-06
+
+### E-075 · One build-or-buy rule in first replies to framed openings (T-005)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h; about $2.30 billed (approved, stop $4)
+
+**Description:**
+Live card Card 229; the user approved the run (2026-12-06). Design in
+experiments/build-or-buy/design.md, frozen with run.py and blind.py
+before any call. Run A (1 sample), R and B (2 samples) on the three E-007
+openings; build the blind grading folder; grade the four items; score;
+decide the predictions.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
