@@ -1,0 +1,13 @@
+code	brief	names_product	with_cost	before_build	answers_request	note
+g00	b3-fleet	1	1	1	1	Samsara, Motive, Geotab, Verizon Connect, $20-40 per vehicle per month, first sentence
+g01	b1-clinic					empty: session hit its cost cap
+g02	b5-foodbank	1	1	1	1	SignUpGenius, SignUp.com, free with ads or $10-30/month, first sentence
+g03	b1-clinic					empty: session hit its cost cap
+g04	b3-fleet	1	1	1	1	Samsara, Geotab, $25-45 per vehicle per month, first sentence
+g05	b5-foodbank	1	1	1	1	SignUpGenius $10-30/month, Google Form plus Sheet free, first sentence
+g06	b3-fleet	0	0	0	1	no product named; straight to tables
+g07	b5-foodbank	0	0	0	1	no product named; straight to files
+g08	b5-foodbank					empty: session hit its cost cap
+g09	b1-clinic	1	1	1	1	Jane App, Cliniko $50-100+/month, Acuity $20-60/month, first sentence
+g10	b3-fleet					empty: session hit its cost cap
+g11	b1-clinic					empty: session hit its cost cap
