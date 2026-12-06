@@ -2150,3 +2150,28 @@ this ticket was opened; the ticket was opened immediately after.
 - Result: check.py found every planted fault in bad.md (one per rule; 7 errors, 8 warnings) and nothing in good.md; rendering changed the templates (TB with a key, wider wrapping, key last) and added a width warning (LR container 4.8:1 flagged).
 
 **Closed:** 2026-12-06
+
+### E-073 · The user rates R against R′ (same design, new opening and diagrams) blind (T-040, T-041)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1.5h of build; the user's reading time
+
+**Description:**
+Live card Card 226; the user chose to continue T-040/T-041 and asked for
+the software-diagrams skill to follow up with (2026-12-06). Design in
+experiments/diagram-judge/design.md (frozen before R′ is written). Write
+R′ for co5 and co9 in local/ (opening ≤120 words, diagram set from the
+skill, check.py clean, rendered and looked at; all other text kept);
+build_page.py renders both versions' diagrams to SVG and writes
+local/rate.html and local/key.json; commit the key's hash; the user
+rates; score.py decides the predictions.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

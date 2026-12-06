@@ -13,7 +13,25 @@
 
 ## Live card
 
-None open.
+### Card 226 · Do the diagrams skill and a gentle opening read better to the user? (E-073, T-040, T-041) · 2026-12-06
+
+1. **WHERE WE ARE.** The software-diagrams skill passes its own checks
+   (E-072); no person has read its output, and in E-067 the user saw the
+   designs' diagrams only as Mermaid source.
+2. **WHAT WE ARE DOING.** Rewrite the two E-067 round-trip designs with a
+   plain opening and diagrams from the skill, leaving every other word,
+   and have the user score old against new, blind, on overall use,
+   ease of following, and diagram clarity.
+3. **WHY.** It is not known whether the skill's diagrams or a gentle
+   opening make a design easier for this reader to follow.
+4. **WHAT IS AFFECTED.** software-diagrams Limits; crafter step 4; the
+   gentle-opening rule (T-041) for the other brains.
+5. **CONCLUSION IF WE DO IT.** If the new version wins on diagrams (or the
+   opening) for both designs, that change is kept and claimed with one
+   reader's check. If it wins for neither, the user's notes say what to
+   change.
+6. **CONSEQUENCE OF NOT DOING IT.** The skill and the opening rule stay
+   untested by the only reader whose complaint produced them.
 
 ## Closed cards
 

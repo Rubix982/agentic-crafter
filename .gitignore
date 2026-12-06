@@ -28,3 +28,4 @@ experiments/human-judge/local/
 diagrams-brain/sources/
 experiments/public-briefs/runs/*/S/
 tools/mermaid/
+experiments/diagram-judge/local/
