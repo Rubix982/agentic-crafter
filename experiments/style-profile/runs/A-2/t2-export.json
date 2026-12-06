@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 6618,
+ "stop_reason": "end_turn",
+ "session_id": "a28be467-9b50-495a-8f70-f03a5789f067",
+ "total_cost_usd": 0.013432,
+ "usage": {
+  "input_tokens": 173,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 637,
+  "output_tokens_details": {
+   "thinking_tokens": 139
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 173,
+    "output_tokens": 637,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 173,
+   "outputTokens": 637,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.013432,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 139,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport csv\nimport io\nimport json\n\nFIELDS = [\"customer\", \"orders\", \"revenue\"]\n\n\ndef export_report(rows, fmt=\"csv\"):\n    \"\"\"Return the report as CSV or JSON text. fmt is 'csv' or 'json'.\"\"\"\n    fmt = fmt.lower()\n    if fmt == \"csv\":\n        buf = io.StringIO()\n        writer = csv.DictWriter(buf, fieldnames=FIELDS, extrasaction=\"ignore\")\n        writer.writeheader()\n        writer.writerows(rows)\n        return buf.getvalue()\n    if fmt == \"json\":\n        return json.dumps([{k: r.get(k) for k in FIELDS} for r in rows], indent=2)\n    raise ValueError(f\"Unsupported format: {fmt!r} (use 'csv' or 'json')\")\n\n\nif __name__ == \"__main__\":\n    report = [\n        {\"customer\": \"Acme\", \"orders\": 12, \"revenue\": 3400.50},\n        {\"customer\": \"Globex\", \"orders\": 7, \"revenue\": 1890.00},\n    ]\n    print(export_report(report, \"csv\"))\n    print(export_report(report, \"json\"))\n```\n\nThe caller passes `\"csv\"` or `\"json\"`, and the function returns the report as a string in that format. Any other value raises a `ValueError`. Both formats always use the fixed column order `customer, orders, revenue` and ignore any extra keys, and the `csv` module handles quoting for customer names that contain commas or quotes.",
+ "ttft_ms": 2987,
+ "type": "result",
+ "duration_ms": 6770,
+ "uuid": "e46d33f8-b394-417b-99d1-1ed0db6d4c79",
+ "ttft_stream_ms": 1520,
+ "time_to_request_ms": 129,
+ "first_content_frame_ms": 1529,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 230 · Does a style profile make generated code follow the project's choices? (E-076, T-015) · 2026-12-06
 
 1. **WHERE WE ARE.** The review half of T-015 found plain review near the
@@ -31,7 +35,9 @@
    the code.
 6. **CONSEQUENCE OF NOT DOING IT.** The style-profile idea stays a guess.
 
-## Closed cards
+   **Result.** First branch: 14 of 14 checks with the profile, 2 of 14
+   without. The coding brain now tells Claude to follow a project's style
+   file over its own defaults and to offer to write one.
 
 ### Card 229 · Does one rule bring build-or-buy into first replies? (E-075, T-005) · 2026-12-06
 

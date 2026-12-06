@@ -50,6 +50,10 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
    the points you took from cards. Do not mention the brain, the cards or
    this workflow.
 
+## A project style profile
+
+If the project keeps a style file (STYLE.md, or house rules in CLAUDE.md), follow it over the cards' defaults: it records the setting this team chose on each dial. If the user wants code to come out the same way every time, offer to write one: one line per dial they have decided (for example: parse input once at the boundary into dataclasses; expected failures as `Ok`/`Err`; no boolean or switch parameters; the clock and clients passed in; tolerate duplication until the third use). In a test (experiments/style-profile, E-076), a five-line profile took Claude's code from 2 of 14 to 14 of 14 checks on four tasks.
+
 ## Limits
 
 - **Judged blind (experiments/code-judge, E-050, 2026-12-05).** On six coding requests, answers that named the school and book behind each change scored 6.5 of 10 against 8.6 for plain answers, below plain in 23 of 24 judgments. With the workflow above they scored 7.7 against 8.0, best in 8 of 24 (plain 14), and every one still named the sources. Level, not better: on a request to make code more functional, answers that changed its behaviour (signature, return type, money type) lost every judgment to plain answers that kept behaviour and flagged the bugs separately. When refactoring, keep behaviour unless asked. One judge model; requests written by the card author.

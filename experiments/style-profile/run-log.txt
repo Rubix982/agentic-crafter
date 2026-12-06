@@ -1,0 +1,17 @@
+S 1 t3-charge 0.025304 success
+cap per answer: 0.5
+A 1 t1-import 0.11513600000000002 success
+A 1 t2-export 0.013427999999999999 success
+A 1 t3-charge 0.035564 success
+A 1 t4-shipping 0.012228000000000001 success
+A 2 t1-import 0.09571199999999999 success
+A 2 t2-export 0.013432 success
+A 2 t3-charge 0.036396000000000005 success
+A 2 t4-shipping 0.014076 success
+S 1 t1-import 0.111448 success
+S 1 t2-export 0.049924 success
+S 1 t4-shipping 0.021355999999999997 success
+S 2 t1-import 0.092524 success
+S 2 t2-export 0.051888000000000004 success
+S 2 t3-charge 0.026644 success
+S 2 t4-shipping 0.021550999999999997 success

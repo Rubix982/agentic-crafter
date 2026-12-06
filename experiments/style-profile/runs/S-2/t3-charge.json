@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 10546,
+ "stop_reason": "end_turn",
+ "session_id": "4d5842e7-6f6f-4cf1-a67d-54fc8407c54b",
+ "total_cost_usd": 0.026644,
+ "usage": {
+  "input_tokens": 511,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1230,
+  "output_tokens_details": {
+   "thinking_tokens": 783
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 511,
+    "output_tokens": 1230,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 511,
+   "outputTokens": 1230,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.026644,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 783,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nfrom dataclasses import dataclass\nfrom datetime import datetime\n\nfrom payments import CardDeclined\nfrom result import Err, Ok, Result\n\n\n@dataclass(frozen=True)\nclass Invoice:\n    id: str\n    customer_id: str\n    amount_cents: int\n\n\n@dataclass(frozen=True)\nclass Payment:\n    invoice_id: str\n    charge_id: str\n    charged_at: datetime\n\n\ndef charge_invoice(invoice: Invoice, client, repo, now: datetime) -> Result[Payment, str]:\n    try:\n        charge_id = client.charge(invoice.customer_id, invoice.amount_cents)\n    except CardDeclined as declined:\n        return Err(f\"card declined: {declined}\")\n\n    repo.save_payment(invoice.id, charge_id, now)\n    return Ok(Payment(invoice_id=invoice.id, charge_id=charge_id, charged_at=now))\n```\n\nA declined card is caught at the client call and returned as an `Err`, so the caller has to handle it, while any other exception still propagates as a bug. The client, repo, and current time are all passed in, and the function takes an already-parsed `Invoice`, so it doesn't re-validate the amount or IDs. I assumed your existing `Ok`/`Err`/`Result` types live in a `result` module, so adjust that import to match the project.",
+ "ttft_ms": 7712,
+ "type": "result",
+ "duration_ms": 10880,
+ "uuid": "3d621dff-3f27-4f75-bf77-b96cd6b654f3",
+ "ttft_stream_ms": 870,
+ "time_to_request_ms": 247,
+ "first_content_frame_ms": 871,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

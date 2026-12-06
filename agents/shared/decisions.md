@@ -430,3 +430,11 @@ _Date: 2026-12-06_
 **Decision:** The readability clause does not join the judge prompt; claims about how well a design reads rest on the user's blind ratings (E-067, E-073).
 **Rationale:** With the clause, the judges' agreement with the user did not move (8 of 16), and they kept the round trip where the user rejected it.
 **Revisit if:** A judge from another model family (T-038) tracks the user more closely.
+
+## [E-076] Decision: the coding brain follows a project's style file and offers to write one
+
+_Date: 2026-12-06_
+
+**Decision:** coding-styles-brain/SKILL.md gains "A project style profile": follow a project's STYLE.md (or house rules in CLAUDE.md) over the cards' defaults, and offer to write one, one line per dial the team has decided.
+**Rationale:** E-076: 14 of 14 checks with a profile against 2 of 14 without.
+**Revisit if:** A long session with many changes drifts from the profile.

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 46863,
+ "stop_reason": "end_turn",
+ "session_id": "2dc2b687-dd31-4669-8078-fa826f632eb7",
+ "total_cost_usd": 0.111448,
+ "usage": {
+  "input_tokens": 472,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 5478,
+  "output_tokens_details": {
+   "thinking_tokens": 4052
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 472,
+    "output_tokens": 5478,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 472,
+   "outputTokens": 5478,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.111448,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4052,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport csv\nimport re\nfrom dataclasses import dataclass\nfrom datetime import date\nfrom decimal import Decimal, InvalidOperation\nfrom typing import Generic, TextIO, TypeVar, Union\n\nT = TypeVar(\"T\")\nE = TypeVar(\"E\")\n\n\n# Replace with the project's Result type if one already exists.\n@dataclass(frozen=True)\nclass Ok(Generic[T]):\n    value: T\n\n\n@dataclass(frozen=True)\nclass Err(Generic[E]):\n    reason: E\n\n\nResult = Union[Ok[T], Err[E]]\n\n\n@dataclass(frozen=True)\nclass Order:\n    id: str\n    email: str\n    amount: Decimal\n    date: date\n\n\n@dataclass(frozen=True)\nclass RowError:\n    row_number: int\n    problems: tuple[str, ...]\n\n\n@dataclass(frozen=True)\nclass OrderImport:\n    orders: list[Order]\n    errors: list[RowError]\n\n\nREQUIRED_COLUMNS = (\"id\", \"email\", \"amount\", \"date\")\n_EMAIL = re.compile(r\"[^@\\s]+@[^@\\s]+\\.[^@\\s]+\")\n_ISO_DATE = re.compile(r\"\\d{4}-\\d{2}-\\d{2}\")\n\n\ndef import_orders(csv_file: TextIO) -> Result[OrderImport, str]:\n    reader = csv.DictReader(csv_file)\n    if reader.fieldnames is None:\n        return Err(\"file is empty\")\n    missing = [name for name in REQUIRED_COLUMNS if name not in reader.fieldnames]\n    if missing:\n        return Err(f\"missing column(s): {', '.join(missing)}\")\n\n    orders: list[Order] = []\n    errors: list[RowError] = []\n    for row in reader:\n        match parse_order(row):\n            case Ok(order):\n                orders.append(order)\n            case Err(problems):\n                errors.append(RowError(reader.line_num, problems))\n    return Ok(OrderImport(orders, errors))\n\n\ndef parse_order(row: dict[str | None, str | None]) -> Result[Order, tuple[str, ...]]:\n    if None in row:\n        return Err((\"row has more fields than the header\",))\n    fields = {name: (row.get(name) or \"\").strip() for name in REQUIRED_COLUMNS}\n\n    results = (\n        parse_id(fields[\"id\"]),\n        parse_email(fields[\"email\"]),\n        parse_amount(fields[\"amount\"]),\n        parse_date(fields[\"date\"]),\n    )\n    match results:\n        case (Ok(order_id), Ok(email), Ok(amount), Ok(order_date)):\n            return Ok(Order(order_id, email, amount, order_date))\n        case _:\n            return Err(tuple(r.reason for r in results if isinstance(r, Err)))\n\n\ndef parse_id(text: str) -> Result[str, str]:\n    return Ok(text) if text else Err(\"id is empty\")\n\n\ndef parse_email(text: str) -> Result[str, str]:\n    if _EMAIL.fullmatch(text):\n        return Ok(text)\n    return Err(f\"email {text!r} is not a valid address\")\n\n\ndef parse_amount(text: str) -> Result[Decimal, str]:\n    try:\n        amount = Decimal(text)\n    except InvalidOperation:\n        return Err(f\"amount {text!r} is not a number\")\n    if not amount.is_finite() or amount <= 0:\n        return Err(f\"amount {text!r} must be a positive number\")\n    return Ok(amount)\n\n\ndef parse_date(text: str) -> Result[date, str]:\n    if _ISO_DATE.fullmatch(text):\n        try:\n            return Ok(date.fromisoformat(text))\n        except ValueError:\n            pass\n    return Err(f\"date {text!r} is not a real date in YYYY-MM-DD format\")\n```\n\n`import_orders` takes a file the caller has already opened (e.g. `open(path, newline=\"\", encoding=\"utf-8\")`) and returns `Err` only when the whole file is unusable; otherwise it returns `Ok` with typed `Order`s plus one `RowError` per bad row. Each bad row lists all of its problems at once. Row numbers come from `reader.line_num`, with the header as line 1, so they match the file even if it contains blank lines.",
+ "ttft_ms": 37640,
+ "type": "result",
+ "duration_ms": 47677,
+ "uuid": "009fc524-7fb9-40dc-9541-8ef5ee411d86",
+ "ttft_stream_ms": 2557,
+ "time_to_request_ms": 442,
+ "first_content_frame_ms": 2564,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

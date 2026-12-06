@@ -2237,7 +2237,7 @@ decide the predictions.
 
 ### E-076 · A per-project style profile: does generated code follow it? (T-015)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2252,6 +2252,11 @@ pilot, then A and S two samples each; `run.py --score`; decide.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1h; $0.74 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/style-profile/ (design.md, STYLE.md, tasks.json, check.py, validate/, run.py, frozen.sha256 pushed in 596c803 before any call; runs/; run-log.txt; results.md)
+- coding-styles-brain/SKILL.md "A project style profile" section; findings and decisions [E-076]; T-015 answered
+- Result: with the profile 14 of 14 checks, plain 2 of 14.
+
+**Closed:** 2026-12-06

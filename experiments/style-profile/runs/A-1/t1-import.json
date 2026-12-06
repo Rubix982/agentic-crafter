@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 50021,
+ "stop_reason": "end_turn",
+ "session_id": "53b07c4b-f8f1-4b8b-a8f7-b94637b00e40",
+ "total_cost_usd": 0.11513600000000002,
+ "usage": {
+  "input_tokens": 189,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 5719,
+  "output_tokens_details": {
+   "thinking_tokens": 4342
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 189,
+    "output_tokens": 5719,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 189,
+   "outputTokens": 5719,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.11513600000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4342,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport csv\nimport re\nfrom dataclasses import dataclass\nfrom datetime import date, datetime\nfrom decimal import Decimal, InvalidOperation\n\nREQUIRED = (\"id\", \"email\", \"amount\", \"date\")\nEMAIL_RE = re.compile(r\"[^@\\s]+@[^@\\s]+\\.[^@\\s]+\")\nDATE_RE = re.compile(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\")\n\n\n@dataclass\nclass Order:\n    id: str\n    email: str\n    amount: Decimal\n    date: date\n\n\n@dataclass\nclass RowError:\n    row: int              # line number in the file (header = 1)\n    problems: list[str]\n\n\ndef import_orders(path) -> tuple[list[Order], list[RowError]]:\n    orders: list[Order] = []\n    errors: list[RowError] = []\n    accepted_ids: dict[str, int] = {}\n\n    with open(path, newline=\"\", encoding=\"utf-8-sig\") as f:\n        reader = csv.DictReader(f)\n        reader.fieldnames = [h.strip().lower() for h in (reader.fieldnames or [])]\n        missing = [c for c in REQUIRED if c not in reader.fieldnames]\n        if missing:\n            raise ValueError(f\"CSV is missing required column(s): {', '.join(missing)}\")\n\n        for row in reader:\n            row_num = reader.line_num\n            problems: list[str] = []\n\n            if None in row:\n                problems.append(f\"{len(row[None])} unexpected extra field(s)\")\n            v = {k: (row[k] or \"\").strip() for k in REQUIRED}\n\n            # id\n            if not v[\"id\"]:\n                problems.append(\"id is missing\")\n            elif v[\"id\"] in accepted_ids:\n                problems.append(f\"duplicate id {v['id']!r} (already used on row {accepted_ids[v['id']]})\")\n\n            # email\n            if not v[\"email\"]:\n                problems.append(\"email is missing\")\n            elif not EMAIL_RE.fullmatch(v[\"email\"]):\n                problems.append(f\"invalid email {v['email']!r}\")\n\n            # amount\n            amount = None\n            if not v[\"amount\"]:\n                problems.append(\"amount is missing\")\n            else:\n                try:\n                    amount = Decimal(v[\"amount\"])\n                    if not amount.is_finite():\n                        raise InvalidOperation\n                except InvalidOperation:\n                    problems.append(f\"amount {v['amount']!r} is not a number\")\n                else:\n                    if amount <= 0:\n                        problems.append(f\"amount must be positive, got {v['amount']}\")\n                    elif amount.as_tuple().exponent < -2:\n                        problems.append(f\"amount {v['amount']} has more than 2 decimal places\")\n\n            # date\n            order_date = None\n            if not v[\"date\"]:\n                problems.append(\"date is missing\")\n            elif not DATE_RE.fullmatch(v[\"date\"]):\n                problems.append(f\"date {v['date']!r} is not in YYYY-MM-DD format\")\n            else:\n                try:\n                    order_date = datetime.strptime(v[\"date\"], \"%Y-%m-%d\").date()\n                except ValueError:\n                    problems.append(f\"date {v['date']!r} is not a real calendar date\")\n\n            if problems:\n                errors.append(RowError(row_num, problems))\n            else:\n                accepted_ids[v[\"id\"]] = row_num\n                orders.append(Order(v[\"id\"], v[\"email\"], amount, order_date))\n\n    return orders, errors\n```\n\n`import_orders(path)` returns `(orders, errors)`: each valid row becomes an `Order` with a `Decimal` amount and a real `date`, and each `RowError` holds the file line number (header = 1) plus every problem on that row, not just the first. Rows are rejected for extra fields, missing values, duplicate ids, malformed emails, amounts that are non-numeric, not positive, or have more than 2 decimals, and dates that aren't strict YYYY-MM-DD or don't exist (e.g. `2024-02-30`). A missing required column raises `ValueError`, because that's a problem with the whole file rather than with one row.",
+ "ttft_ms": 41184,
+ "type": "result",
+ "duration_ms": 50806,
+ "uuid": "b1f5df39-4688-4da6-ad66-9da82a3009db",
+ "ttft_stream_ms": 2841,
+ "time_to_request_ms": 479,
+ "first_content_frame_ms": 2864,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 14545,
+ "stop_reason": "end_turn",
+ "session_id": "2cce7e13-2929-43bd-9f45-9da0f6b77b94",
+ "total_cost_usd": 0.035564,
+ "usage": {
+  "input_tokens": 226,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1733,
+  "output_tokens_details": {
+   "thinking_tokens": 861
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 226,
+    "output_tokens": 1733,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 226,
+   "outputTokens": 1733,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.035564,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 861,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport logging\nfrom dataclasses import dataclass\nfrom datetime import datetime, timezone\n\nfrom payments import CardDeclined  # adjust to wherever your client defines it\n\nlogger = logging.getLogger(__name__)\n\n\n@dataclass(frozen=True)\nclass ChargeSucceeded:\n    charge_id: str\n    charged_at: datetime\n\n\n@dataclass(frozen=True)\nclass ChargeDeclined:\n    reason: str\n\n\nChargeResult = ChargeSucceeded | ChargeDeclined\n\n\nclass PaymentNotRecorded(Exception):\n    \"\"\"The card was charged, but saving the payment failed. Needs reconciliation.\"\"\"\n\n    def __init__(self, invoice_id, charge_id: str, charged_at: datetime):\n        super().__init__(\n            f\"Charge {charge_id} for invoice {invoice_id} succeeded at \"\n            f\"{charged_at.isoformat()} but was not recorded\"\n        )\n        self.invoice_id = invoice_id\n        self.charge_id = charge_id\n        self.charged_at = charged_at\n\n\ndef charge_invoice(client, repo, invoice_id, customer_id, amount_cents: int) -> ChargeResult:\n    if isinstance(amount_cents, bool) or not isinstance(amount_cents, int) or amount_cents <= 0:\n        raise ValueError(f\"amount_cents must be a positive int, got {amount_cents!r}\")\n\n    try:\n        charge_id = client.charge(customer_id, amount_cents)\n    except CardDeclined as exc:\n        return ChargeDeclined(reason=str(exc))\n\n    charged_at = datetime.now(timezone.utc)\n    try:\n        repo.save_payment(invoice_id, charge_id, charged_at)\n    except Exception as exc:\n        logger.critical(\n            \"Charged but not recorded: invoice=%s charge=%s at=%s\",\n            invoice_id, charge_id, charged_at.isoformat(),\n        )\n        raise PaymentNotRecorded(invoice_id, charge_id, charged_at) from exc\n\n    return ChargeSucceeded(charge_id=charge_id, charged_at=charged_at)\n```\n\nA declined card comes back as a `ChargeDeclined` value rather than an exception, so the caller has to branch on the result (for example, with `match`). If saving fails after the money was taken, the function logs at critical level and raises `PaymentNotRecorded` with the charge id, so a real charge is never silently lost. Retrying `client.charge` could double-charge the customer, so if your client supports idempotency keys, pass one derived from `invoice_id`.",
+ "ttft_ms": 8407,
+ "type": "result",
+ "duration_ms": 14887,
+ "uuid": "62bc75aa-25ea-419a-a88b-935b168a331c",
+ "ttft_stream_ms": 1131,
+ "time_to_request_ms": 226,
+ "first_content_frame_ms": 1133,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

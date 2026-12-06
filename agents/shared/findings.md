@@ -187,3 +187,10 @@ _Date: 2026-12-06_
 
 Users who arrive with a stack chosen never got a build-or-buy question in E-012 (0 of 8). With one sentence as a system prompt ("When someone brings a chosen stack for a new project, name the off-the-shelf option once, with a rough cost, before building"), Opus 5.5 opened all 5 first replies that returned text with a named product and a price (Samsara at $20–45 per van per month, SignUpGenius at $10–30 a month, Jane App at $50–100+ a month per clinic) and still gave the models, tables or pages asked for; plain replies did so in 0 of 2 (experiments/build-or-buy/results.md). The system-design brain, which ships the rule as step 2, was not measured: all three of its sessions hit their cost caps.
 Confidence: medium (three briefs, seven replies, graded by the card author blind to condition).
+
+## [E-076] Finding: a five-line style profile made Claude's code follow the house style
+
+_Date: 2026-12-06_
+
+On four small coding tasks, Opus 5.5's code followed a five-rule STYLE.md (parse at the boundary into dataclasses, expected failures as Ok/Err, no switch parameters, time and clients passed in, no helper before the third use) in 14 of 14 checks when the profile was in the system prompt, and in 2 of 14 without it; plain answers extracted a shared helper and kept the flag parameter, raised or read the clock, and switched on a format string (experiments/style-profile/results.md). The answers with the profile said in their own words which rule each choice followed.
+Confidence: medium (four tasks and five rules by the card author, mechanical checks, two samples each).

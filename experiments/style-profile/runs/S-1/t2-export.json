@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20400,
+ "stop_reason": "end_turn",
+ "session_id": "143214e6-049f-4ed7-9a27-93cf5d171502",
+ "total_cost_usd": 0.049924,
+ "usage": {
+  "input_tokens": 456,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2405,
+  "output_tokens_details": {
+   "thinking_tokens": 1346
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 456,
+    "output_tokens": 2405,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 456,
+   "outputTokens": 2405,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.049924,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1346,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nfrom __future__ import annotations\n\nimport csv\nimport io\nimport json\nfrom dataclasses import dataclass\nfrom typing import Generic, TypeVar, Union\n\nT = TypeVar(\"T\")\nE = TypeVar(\"E\")\n\n\n@dataclass(frozen=True)\nclass Ok(Generic[T]):\n    value: T\n\n\n@dataclass(frozen=True)\nclass Err(Generic[E]):\n    reason: E\n\n\nResult = Union[Ok[T], Err[E]]\n\n\n@dataclass(frozen=True)\nclass ReportRow:\n    customer: str\n    orders: int\n    revenue: float\n\n\ndef parse_report(raw: object) -> Result[list[ReportRow], str]:\n    \"\"\"Boundary: validate the untrusted list of dicts once, into typed rows.\"\"\"\n    if not isinstance(raw, list):\n        return Err(\"report must be a list\")\n    rows: list[ReportRow] = []\n    for i, item in enumerate(raw):\n        if not isinstance(item, dict):\n            return Err(f\"row {i}: expected a dict, got {type(item).__name__}\")\n        missing = {\"customer\", \"orders\", \"revenue\"} - item.keys()\n        if missing:\n            return Err(f\"row {i}: missing keys {sorted(missing)}\")\n        customer, orders, revenue = item[\"customer\"], item[\"orders\"], item[\"revenue\"]\n        if not isinstance(customer, str):\n            return Err(f\"row {i}: customer must be a string\")\n        if isinstance(orders, bool) or not isinstance(orders, int):\n            return Err(f\"row {i}: orders must be an integer\")\n        if isinstance(revenue, bool) or not isinstance(revenue, (int, float)):\n            return Err(f\"row {i}: revenue must be a number\")\n        rows.append(ReportRow(customer=customer, orders=orders, revenue=float(revenue)))\n    return Ok(rows)\n\n\ndef export_csv(rows: list[ReportRow]) -> str:\n    buffer = io.StringIO()\n    writer = csv.writer(buffer)\n    writer.writerow([\"customer\", \"orders\", \"revenue\"])\n    for row in rows:\n        writer.writerow([row.customer, row.orders, row.revenue])\n    return buffer.getvalue()\n\n\ndef export_json(rows: list[ReportRow]) -> str:\n    return json.dumps(\n        [{\"customer\": r.customer, \"orders\": r.orders, \"revenue\": r.revenue} for r in rows],\n        indent=2,\n    )\n\n\n# Caller decides the format by choosing the function:\n# match parse_report(monthly_report):\n#     case Ok(rows):  text = export_csv(rows)   # or export_json(rows)\n#     case Err(reason): log.warning(\"bad report: %s\", reason)\n```\n\n`parse_report` validates the raw dicts once at the boundary and returns `Ok(rows)` or `Err(reason)`, so the exporters can trust their typed input and never fail on bad data. The caller picks the format by calling `export_csv` or `export_json`; there is no `format=` flag. Both exporters return text and write no files, and the repeated field list stays inline because it only has two uses so far (swap in the project's own `Result` type if one already exists).",
+ "ttft_ms": 12467,
+ "type": "result",
+ "duration_ms": 21300,
+ "uuid": "9d0465d2-bb23-4fcb-a489-b1bb885750a7",
+ "ttft_stream_ms": 4207,
+ "time_to_request_ms": 199,
+ "first_content_frame_ms": 4324,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

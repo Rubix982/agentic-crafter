@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 19833,
+ "stop_reason": "end_turn",
+ "session_id": "6666bfb2-b6d0-4b5c-b9d4-19898e929968",
+ "total_cost_usd": 0.051888000000000004,
+ "usage": {
+  "input_tokens": 457,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2503,
+  "output_tokens_details": {
+   "thinking_tokens": 1694
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 457,
+    "output_tokens": 2503,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 457,
+   "outputTokens": 2503,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.051888000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1694,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport csv\nimport io\nimport json\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Generic, TypeVar, Union\n\nT = TypeVar(\"T\")\n\n\n@dataclass(frozen=True)\nclass Ok(Generic[T]):\n    value: T\n\n\n@dataclass(frozen=True)\nclass Err:\n    reason: str\n\n\nResult = Union[Ok[T], Err]\n\nFIELDS = (\"customer\", \"orders\", \"revenue\")\n\n\n@dataclass(frozen=True)\nclass ReportRow:\n    customer: str\n    orders: int\n    revenue: float\n\n\ndef parse_report(raw: list[dict[str, Any]]) -> Result[list[ReportRow]]:\n    rows = []\n    for i, item in enumerate(raw):\n        missing = [key for key in FIELDS if key not in item]\n        if missing:\n            return Err(f\"row {i}: missing {', '.join(missing)}\")\n        customer, orders, revenue = item[\"customer\"], item[\"orders\"], item[\"revenue\"]\n        if not isinstance(customer, str):\n            return Err(f\"row {i}: customer must be a string\")\n        if isinstance(orders, bool) or not isinstance(orders, int):\n            return Err(f\"row {i}: orders must be an integer\")\n        if isinstance(revenue, bool) or not isinstance(revenue, (int, float)):\n            return Err(f\"row {i}: revenue must be a number\")\n        rows.append(ReportRow(customer, orders, float(revenue)))\n    return Ok(rows)\n\n\ndef export_csv(rows: list[ReportRow]) -> str:\n    buffer = io.StringIO()\n    writer = csv.writer(buffer)\n    writer.writerow(FIELDS)\n    for row in rows:\n        writer.writerow((row.customer, row.orders, row.revenue))\n    return buffer.getvalue()\n\n\ndef export_json(rows: list[ReportRow]) -> str:\n    return json.dumps([asdict(row) for row in rows], indent=2)\n```\n\n`parse_report` validates the raw dicts once and returns `Ok(rows)` or `Err(reason)`, so the exporters work on typed `ReportRow`s without checking anything again. Instead of a format flag there are two functions, `export_csv` and `export_json`, and the caller decides by choosing which one to call. `Ok` and `Err` are minimal stand-ins, so use the project's own `Result` type instead if it already has one.",
+ "ttft_ms": 14357,
+ "type": "result",
+ "duration_ms": 20094,
+ "uuid": "daafa8d8-8ccb-47ee-ad61-2ed2e86e95df",
+ "ttft_stream_ms": 796,
+ "time_to_request_ms": 187,
+ "first_content_frame_ms": 797,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
