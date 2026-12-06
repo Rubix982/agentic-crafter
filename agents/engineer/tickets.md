@@ -2181,7 +2181,7 @@ rates; score.py decides the predictions.
 
 ### E-074 · Claude judges with a readability criterion, against the user's E-067 ratings (T-039)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2197,6 +2197,11 @@ the user's four E-067 outcomes before and after. Verdicts local only.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 30 min; $0.91 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/judge-criteria/ (design.md, run.py, frozen.sha256 pushed in c8c8921 before any call; run-log.txt; results.md); verdicts local (runs/, gitignored)
+- findings and decisions [E-074]; T-039 answered
+- Result: R still picked 8 of 8 for co5 (user: 0); agreement 8 of 16, unchanged. One Sonnet verdict with two JSON objects read by hand (both pick R); the frozen scorer counts it otherwise.
+
+**Closed:** 2026-12-06

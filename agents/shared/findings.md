@@ -166,3 +166,10 @@ _Date: 2026-12-06_
 
 The user rated two versions of each of two first-release designs blind: as rated in E-067, and the same text with a plain opening of about 100 words and its one dense diagram replaced by two diagrams from the software-diagrams skill (context first, then the core path, titled, keyed, captioned). The new versions scored 10 and 10 against 5 and 6 for their diagrams, 8 and 10 against 5 and 5 for ease of following from the start, and 9 against 5 and 8 against 8 overall; the user would hand over the new version of both (experiments/diagram-judge/results.md). The notes say why: the old diagrams showed internal flows before what the product is for. They also name what is left: the body sections are too compressed to read like a story.
 Confidence: medium for this reader (two designs, large margins); low beyond this reader, who knew what had been built.
+
+## [E-074] Finding: Claude judges told to weigh readability still did not agree with the user
+
+_Date: 2026-12-06_
+
+E-060/E-061's pairwise judge (Opus 5.5, Sonnet 5.5) was rerun on the same first-release designs with one clause added to its criteria ("whether it is easy to read: it says what the product is and for whom before the details, in plain words, at a pace the team can follow"). For co5, where the user preferred both plain designs as easier to read (E-067), the judges still picked the round-trip design in 8 of 8 judgments (before: 8 of 8); for co9 they picked it 8 of 8, as the user did. Agreement with the user stayed at 8 of 16 (experiments/judge-criteria/results.md). One verdict noted the plain design's diagram "is easier to scan" and picked the round trip anyway.
+Confidence: medium (16 judgments, one reader as reference, one wording).

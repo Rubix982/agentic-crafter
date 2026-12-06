@@ -422,3 +422,11 @@ _Date: 2026-12-06_
 **Rationale:** Both frozen predictions held: the user scored the new presentation above the same text without it on both designs, for the opening and for the diagrams.
 **Alternatives rejected:** Adding the rule to the coding brain (its answers are code changes, not tested here).
 **Revisit if:** Another reader, or the same reader on other documents, scores the plain opening no better; and T-044 (the body as a story) comes back.
+
+## [E-074] Decision: readability is judged by a person, not by a Claude judge with a readability clause
+
+_Date: 2026-12-06_
+
+**Decision:** The readability clause does not join the judge prompt; claims about how well a design reads rest on the user's blind ratings (E-067, E-073).
+**Rationale:** With the clause, the judges' agreement with the user did not move (8 of 16), and they kept the round trip where the user rejected it.
+**Revisit if:** A judge from another model family (T-038) tracks the user more closely.

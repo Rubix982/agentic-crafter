@@ -1,0 +1,16 @@
+wonderly-RP-claude-opus-5-5-1.json R 0.08419600000000001
+wonderly-RP-claude-opus-5-5-2.json R 0.089556
+wonderly-RP-claude-sonnet-5-5-1.json None 0.0302255
+wonderly-RP-claude-sonnet-5-5-2.json R 0.0304955
+wonderly-RC-claude-opus-5-5-1.json R 0.096626
+wonderly-RC-claude-opus-5-5-2.json R 0.100411
+wonderly-RC-claude-sonnet-5-5-1.json R 0.030915500000000002
+wonderly-RC-claude-sonnet-5-5-2.json R 0.031420500000000004
+webflow-RP-claude-opus-5-5-1.json R 0.07956099999999999
+webflow-RP-claude-opus-5-5-2.json R 0.08027100000000001
+webflow-RP-claude-sonnet-5-5-1.json R 0.0295155
+webflow-RP-claude-sonnet-5-5-2.json R 0.0286755
+webflow-RC-claude-opus-5-5-1.json R 0.069546
+webflow-RC-claude-opus-5-5-2.json R 0.070751
+webflow-RC-claude-sonnet-5-5-1.json R 0.030278
+webflow-RC-claude-sonnet-5-5-2.json R 0.0290005

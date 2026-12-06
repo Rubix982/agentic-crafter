@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 227 · Do Claude judges told to weigh readability agree with the user? (E-074, T-039) · 2026-12-06
 
 1. **WHERE WE ARE.** Claude judges picked the round-trip design in 16 of 16
@@ -30,7 +34,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Every judge-based result keeps
    rewarding what this reader marked down.
 
-## Closed cards
+   **Result.** Second branch. With the clause, the judges still picked the
+   round trip 8 of 8 times for the company where the user preferred the
+   others; agreement stayed 8 of 16. They named readability and outweighed
+   it. The clause does not join the judge prompt.
 
 ### Card 226 · Do the diagrams skill and a gentle opening read better to the user? (E-073, T-040, T-041) · 2026-12-06
 

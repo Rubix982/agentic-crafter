@@ -349,11 +349,11 @@ kept from going stale?
 
 ### T-039 · Do the Claude judges' criteria reward what readers don't value?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-029
 **Opened:** 2026-12-06
 **Question:** In E-067 the person chose the most readable design and marked down the one that started with "the hardest things first", the behaviour a judging criterion asked for; would adding readability to the judges' criteria, or judging by a person's criteria, change the earlier blind results?
-**Answer:** —
+**Answer:** [E-074]: not by changing the criteria: told to weigh readability, Opus and Sonnet still picked the round trip 8 of 8 times where the user preferred the easier-to-read designs; agreement with the user stayed 8 of 16. A person stays the check for readability.
 
 ### T-040 · A diagrams brain: exceptional expertise at clear qualitative diagrams
 
