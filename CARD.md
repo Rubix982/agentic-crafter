@@ -17,6 +17,32 @@ None open.
 
 ## Closed cards
 
+### Card 225 · A skill that draws, checks and renders software diagrams (E-072, T-040) · 2026-12-06
+
+1. **WHERE WE ARE.** The diagrams brain has six cards that say how a clear
+   diagram is drawn; nothing draws, checks or renders one, and the user
+   asked for a skill that produces high-quality software diagrams.
+2. **WHAT WE ARE DOING.** Build a software-diagrams skill (workflow,
+   Mermaid templates, a checker for the cards' rules, a renderer to look
+   at the result) and validate the checker on planted faults.
+3. **WHY.** It is not known whether the cards' rules can be checked
+   mechanically, which the skill needs to hold its quality without a
+   person looking.
+4. **WHAT IS AFFECTED.** New software-diagrams/; tools/mermaid (local);
+   crafter's description; README; the T-040 rating that follows.
+5. **CONCLUSION IF WE DO IT.** If the checker flags every planted fault
+   and passes a good set, the skill ships and the T-040 rating tests
+   whether its diagrams read better. If it misses faults, they are listed
+   and fixed, or stated as limits, before the rating.
+6. **CONSEQUENCE OF NOT DOING IT.** The user's request stays unmet, and
+   diagrams stay as drawn: unchecked and never looked at.
+
+   **Result.** First branch. The checker found every planted fault (one
+   per rule) and nothing in the clean set; looking at the renders found
+   what the checker cannot (key placed first, narrow wrapping, a 4.8:1
+   container diagram) and changed the templates. The skill is installed;
+   the user's blind rating (T-040) is next.
+
 ### Card 224 · Does a card-by-card review pass catch planted design problems? (E-071, T-015) · 2026-12-06
 
 1. **WHERE WE ARE.** Judged comparisons of coding answers are too noisy to

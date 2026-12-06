@@ -233,6 +233,13 @@ cp -R agentic-crafter/coding-styles-brain ~/.claude/skills/coding-styles-brain
 cp -R agentic-crafter/diagrams-brain ~/.claude/skills/diagrams-brain
 ```
 
+[`software-diagrams/`](software-diagrams/) is the skill that draws with those cards. It writes a short set in Mermaid, overview first (system context, then containers, then one step-by-step flow where a flow is risky), with a plain opening paragraph before the first diagram and a caption under each. Its `check.py` turns the cards' rules into errors and warnings (title, reading direction, unlabelled or two-way arrows, more than 12 elements, colours without a key, missing captions, one element under two names): on a set with one planted fault per rule it found all of them, and on a clean set it found nothing. Its `render.mjs` renders each diagram to an image through a local browser so the layout itself gets looked at. The first round of looking changed the templates: diagrams with a key go top to bottom (left to right came out almost five times wider than tall), labels wrap wider, and the key goes last so the eye starts at the users. Whether diagrams drawn this way read better to a person is the next test (T-040).
+
+```sh
+cp -R agentic-crafter/software-diagrams ~/.claude/skills/software-diagrams
+# rendering (optional): mermaid and puppeteer-core in a tools folder, see software-diagrams/SKILL.md
+```
+
 ## Repository layout
 
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).

@@ -14,6 +14,8 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 - `show ID...`: the whole card, then where each quote was checked.
 - `page DOC`: the saved source, if it is on this machine; otherwise its URL and the recorded checks.
 
+To draw a set of diagrams rather than consult the cards, use the `software-diagrams` skill: templates, a checker for these cards' rules and a renderer to look at the result.
+
 ## Workflow
 
 1. **Write the caption first**: one sentence saying what the reader should take away. Draw what shows it.

@@ -27,3 +27,4 @@ experiments/reverse-arch/selection.json
 experiments/human-judge/local/
 diagrams-brain/sources/
 experiments/public-briefs/runs/*/S/
+tools/mermaid/

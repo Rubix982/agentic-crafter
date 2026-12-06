@@ -2112,3 +2112,41 @@ decide the predictions in design.md.
 - Result: A 8 of 10, R 10 of 10; ceiling reached, no effect detected; not shipped. Stable difference: d10 (call-asserting mock tests).
 
 **Closed:** 2026-12-06
+
+### E-072 · A software-diagrams skill: draw, check and render diagrams by the diagrams brain's rules (T-040)
+
+**Status:** closed
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 2h
+
+**Description:**
+Live card Card 225. The user asked for "a special skill in this project
+that would produce high quality software diagrams" (2026-12-06). Build
+software-diagrams/: SKILL.md (workflow: caption first, context diagram
+first, a set read from the overview inward, a gentle opening around each
+diagram per T-041), templates.md (Mermaid patterns for context,
+container and one-flow diagrams with a key, C4 colours and shapes),
+check.py (no dependencies: the cards' checklist as errors and warnings
+on .md or .mmd), render.mjs (Mermaid rendered through a local Chromium
+browser, Dia by default, to SVG and PNG so the result can be looked at).
+Validate check.py on a good set and a bad set with planted faults; render
+the good set and inspect it. Mermaid and puppeteer-core live in
+tools/mermaid/ (gitignored, installed with --ignore-scripts; mmdc's own
+renderer fails under Dia because its request interception returns 404s).
+
+**Blockers:** none
+
+**RCA:** _(process slip, not a re-open)_ render.mjs was written before
+this ticket was opened; the ticket was opened immediately after.
+
+**Spent:** 2h
+
+**Artifacts:**
+- software-diagrams/ (SKILL.md, templates.md, check.py, render.mjs, examples/good.md, examples/bad.md); installed to ~/.claude/skills/software-diagrams with a tools link to tools/mermaid (local, gitignored)
+- crafter/SKILL.md round-trip step 4 and Limits; diagrams-brain/SKILL.md pointer; README; BRANCHES.md
+- Result: check.py found every planted fault in bad.md (one per rule; 7 errors, 8 warnings) and nothing in good.md; rendering changed the templates (TB with a key, wider wrapping, key last) and added a width warning (LR container 4.8:1 flagged).
+
+**Closed:** 2026-12-06
