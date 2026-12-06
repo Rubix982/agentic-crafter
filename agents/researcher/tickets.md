@@ -5338,7 +5338,7 @@ and push, chained with &&.
 
 ### R-193 · Canarying a path that acts on the outside world (payments, email) (T-007)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** medium
 **Created:** 2026-12-06
@@ -5358,6 +5358,10 @@ recall against what the books say.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- system-design-brain/cards/sre.md → sre.canary-side-effects; lookup.py WEB keys and source-urls.tsv rows for fowler-feature-toggles, github-scientist, stripe-online-migrations (saved copies local); verified.tsv (433 of 433)
+- experiments/canary-recall/ (memory.md, frozen.sha256 pushed in bcdcadd before reading; results.md)
+- findings [R-193]; T-007 answered; crafter and SKILL.md counts (433)
+- Result: the three books give the danger and flags, not a recipe; recall 4 of 9 supported, 1 partly, 4 in no source.
 
-**Closed:** —
+**Closed:** 2026-12-06

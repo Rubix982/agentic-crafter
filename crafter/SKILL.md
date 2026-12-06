@@ -32,5 +32,5 @@ In a blind test (E-060: two companies, Opus and Sonnet judges, both orders), fir
 
 ## Limits
 
-- Four brains as of 2026-12-06: system design (432 cards), coding styles (38), company (55), diagrams (6), plus the software-diagrams skill that draws, checks and renders diagrams by the diagrams brain's cards; `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
+- Four brains as of 2026-12-06: system design (433 cards), coding styles (38), company (55), diagrams (6), plus the software-diagrams skill that draws, checks and renders diagrams by the diagrams brain's cards; `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
 - Search is word-based; it does not know synonyms or word forms (thread T-018).

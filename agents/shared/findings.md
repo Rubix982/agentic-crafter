@@ -173,3 +173,10 @@ _Date: 2026-12-06_
 
 E-060/E-061's pairwise judge (Opus 5.5, Sonnet 5.5) was rerun on the same first-release designs with one clause added to its criteria ("whether it is easy to read: it says what the product is and for whom before the details, in plain words, at a pace the team can follow"). For co5, where the user preferred both plain designs as easier to read (E-067), the judges still picked the round-trip design in 8 of 8 judgments (before: 8 of 8); for co9 they picked it 8 of 8, as the user did. Agreement with the user stayed at 8 of 16 (experiments/judge-criteria/results.md). One verdict noted the plain design's diagram "is easier to scan" and picked the round trip anyway.
 Confidence: medium (16 judgments, one reader as reference, one wording).
+
+## [R-193] Finding: the books name the danger of canarying payment paths but not the recipe; public write-ups supply it
+
+_Date: 2026-12-06_
+
+Searched in full, The Site Reliability Workbook, Building Secure and Reliable Systems and Release It! (first edition) say synthetic load on billing can charge real cards (Workbook p. 351) and that feature flags separate launches from releases (p. 338), but describe no way to release a change to a path with outside effects. Three public write-ups do: GitHub's Scientist runs old and new code on the same requests and returns only the old result (a merge rewrite went live after 24 hours at 100% with no mismatches); Stripe migrated live subscription data by dual writing, comparing reads in production, then moving writes; Hodgson's feature-toggle article turns features on for internal users, then a consistent 1% cohort, with operator switches that need no release. The new card sre.canary-side-effects combines them; the money-specific steps (compare what would be sent instead of sending, compensation as rollback, idempotency across versions) are marked [inferred]. Recall frozen first: 4 of 9 claims supported, 1 partly, 4 in no source (experiments/canary-recall/results.md).
+Confidence: high for the quotes; the [inferred] steps are untested.

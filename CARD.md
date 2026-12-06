@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 228 · How do you canary a path that moves money or sends email? (R-193, T-007) · 2026-12-06
 
 1. **WHERE WE ARE.** The brain has five canary cards and one that names
@@ -31,7 +35,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Designs with payment or email paths
    keep a canary step that cannot be followed safely as written.
 
-## Closed cards
+   **Result.** Second branch, partly. The books give the danger and flags
+   but no recipe; three public write-ups (GitHub's Scientist, Stripe's
+   online migrations, Hodgson on feature toggles) give one, and the
+   money-specific steps are marked [inferred] on the new card
+   sre.canary-side-effects.
 
 ### Card 227 · Do Claude judges told to weigh readability agree with the user? (E-074, T-039) · 2026-12-06
 

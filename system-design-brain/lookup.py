@@ -98,6 +98,9 @@ WEB = {
     "stripe-idempotency": ("stripe-idempotency.txt", None),
     "stripe-connect-accounts": ("stripe-connect-accounts.txt", None),        # Stripe Docs, Connected account types (legacy) (R-190)
     "stripe-destination-charges": ("stripe-destination-charges.txt", None),  # Stripe Docs, Create destination charges (R-190)
+    "fowler-feature-toggles": ("fowler-feature-toggles.txt", None),  # Hodgson, "Feature Toggles (aka Feature Flags)", martinfowler.com (R-193)
+    "github-scientist": ("github-scientist.txt", None),  # GitHub Blog, "Move Fast and Fix Things" (2015) (R-193)
+    "stripe-online-migrations": ("stripe-online-migrations.txt", None),  # Stripe Blog, "Online migrations at scale" (2017) (R-193)
     "stripe-direct-charges": ("stripe-direct-charges.txt", None),            # Stripe Docs, Create direct charges (R-190)
     "ecfr-64-1200": ("ecfr-64-1200.txt", None),                              # 47 CFR 64.1200, eCFR current to 2026-11-30 (R-190)
     "fcc-24-17": ("fcc-24-17.txt", None),                                    # FCC Declaratory Ruling FCC 24-17, AI voices (R-190)

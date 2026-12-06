@@ -893,3 +893,23 @@ Read: ch. 2 "Implementing SLOs" (pp. 17–42, full); ch. 3 "SLO Engineering Case
 - skip when: [inferred] A team that builds and runs everything itself, with no separate operations group.
 - source: Beyer et al., The Site Reliability Workbook, ch. 1 "How SRE Relates to DevOps", p. 9 (also pp. 10–12)
 - evidence: "if there is a numeric measure, people will find a way to game it to bad effect"
+
+## Added 2026-12-06 (R-193): canarying a path that acts on the outside world
+
+The books give the danger (SRE Workbook p. 351) and feature flags (p. 338) but no recipe; the recipe comes from three public write-ups, fetched 2026-12-06 and saved in the skill's sources/ folder (not shipped): Pete Hodgson, "Feature Toggles (aka Feature Flags)", martinfowler.com [fowler-feature-toggles]; GitHub Blog, "Move Fast and Fix Things" (2015) [github-scientist]; Stripe Blog, "Online migrations at scale" (2017) [stripe-online-migrations]. Recall before reading: experiments/canary-recall/memory.md.
+
+### sre.canary-side-effects
+- phase: operate
+- ask: When a change touches a path that acts on the outside world (charging a card, moving money, sending an email or a text), how will it meet real traffic before everyone gets it, given that its effects can be compensated but not rolled back?
+- drives: Whether the new code first runs beside the old and is compared, or is switched on for internal users and then a small, consistent slice; where the flag and the operator's off switch sit; what "rollback" means for money already moved or messages already sent.
+- branches:
+  - if tempted to load-test it or copy live traffic into it -> do not: artificial load on a billing system can make it call card providers and charge real customers (p. 351; sre.test-with-copies).
+  - if the new code can compute its result without acting on it -> run old and new on the same requests, return only the old result, record mismatches, and widen slowly: GitHub ran a rewritten merge path on 1% of requests, fixed every mismatch, and switched only after 24 hours at 100% with none (github-scientist).
+  - if the new code's work is the outside call itself (the charge, the send) -> [inferred] a side-by-side run would act twice; compare what it would send (amount, recipient, idempotency key) without sending it, or point the candidate at the provider's test mode.
+  - if the change moves money data to a new model -> dual write to old and new, backfill, move reads only after comparing old and new results in production, then move writes, then remove the old store; Stripe migrated live subscription data this way (stripe-online-migrations).
+  - when real users get it -> put the change behind a flag, separate from the binary release (p. 338): on for internal users first, then a cohort of about 1% that consistently sees the new path, with an operator's switch that works without a new release (fowler-feature-toggles).
+  - in every case -> [inferred] write the rollback plan as a compensation plan (refunds, a correcting message) and keep idempotency keys valid across old and new code, so a retry that lands on the other version does not act again.
+- skip when: Read-only or internal-only paths, where synthetic load and copied traffic are safe (sre.test-with-copies).
+- story: GitHub's rewrite of pull-request merges: the first mismatches were the old code timing out, then merge commits whose timestamps came from the file server's clock; after four days of fixes, tens of millions of merges matched and the new path went live (github-scientist).
+- source: GitHub Blog, "Move Fast and Fix Things" (2015) (also Hodgson, "Feature Toggles", doc fowler-feature-toggles; Stripe, "Online migrations at scale", doc stripe-online-migrations; Beyer et al., The Site Reliability Workbook, pp. 338, 351) [doc github-scientist]
+- evidence: "The core concept of Scientist experiments is that even if the new code path crashes, or gives a bad result, this will not affect users, because they always receive the result of the old code."

@@ -401,6 +401,7 @@ sre.safe-automation	sre	p. 104	on page	2026-12-06
 sre.automation-pragmatics	sre	p. 119	on page	2026-12-06
 sre.burn-rate-alerting	sre	p. 85	on page	2026-12-06
 sre.reliability-incentives	sre	p. 9	on page	2026-12-06
+sre.canary-side-effects	github-scientist	whole document	in the saved copy	2026-12-06
 tls.automate-certificate-renewal	tls-le-64	whole document	in the saved copy	2026-12-06
 tls.https-only	tls-hsts-preload	whole document	in the saved copy	2026-12-06
 webq.core-web-vitals	webdev-vitals	section "Core Web Vitals"	in the saved copy	2026-12-06

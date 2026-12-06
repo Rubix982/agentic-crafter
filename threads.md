@@ -74,7 +74,7 @@ code-level books (Refactoring, Clean Code, FP texts)?
 
 ### T-007 · How do you canary a path that acts on the outside world (payments, emails)?
 
-**Status:** open
+**Status:** answered
 **Parent:** R-004
 **Opened:** 2026-11-27
 **Question:** SRE Workbook p. 351 warns that synthetic load on a billing
@@ -82,7 +82,7 @@ system can charge real cards, and teeing interferes in stateful systems. For
 the wallet ([E-016]), what does a canary of the transfer path look like: real
 users on a small slice, shadow-mode ledger writes, or something else? Other
 books (Release It!, BSRS) may answer this.
-**Answer:** —
+**Answer:** [R-193]: the books name the danger (SRE Workbook p. 351) and flags (p. 338) but give no recipe. From GitHub, Stripe and Hodgson: run old and new side by side and return only the old result where the new code can compute without acting; dual write, compare reads, then move writes for money data; flags on for internal users, then a consistent ~1% cohort, with an off switch that needs no release. [inferred]: where the new code's work is the charge or send itself, compare what it would send instead of sending; rollback is compensation. Card sre.canary-side-effects.
 
 ### T-008 · Prompts and model settings as configuration
 
