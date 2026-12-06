@@ -1,6 +1,6 @@
 # Project: agentic-crafter
 
-_Last updated: 2026-11-28 (session closed)_
+_Last updated: 2026-12-06 (session closed)_
 
 ## Objective
 
@@ -10,12 +10,12 @@ starting by measuring whether it does at all.
 
 ## Current Phase
 
-Phase 4: grow and harden the brain. As of 2026-11-28 it has 327 cards from
-13 books and 48 public web sources, lives at `system-design-brain/` at the
-top of the public repo https://github.com/Rubix982/agentic-crafter, and works
-without the books: check results ship in `verified.tsv`, source URLs in
-`source-urls.tsv`. The user builds and maintains it; books and saved web
-pages stay local and are never published.
+Phase 5: test the brains on real readers and keep what survives. As of
+2026-12-06 there are four brains (system design 433 cards, coding styles 38,
+company 55, diagrams 6), the crafter router with the round trip, and the
+software-diagrams skill, all in the public repo
+https://github.com/Rubix982/agentic-crafter. Books, saved web pages and
+company-specific material stay local and are never published.
 
 ## Active Tickets
 
@@ -40,21 +40,21 @@ pages stay local and are never published.
 
 ## Next Orchestrator Action
 
-Session closed 2026-11-28 (second close). State: two brains, system-design
-(327 cards) and coding-styles (13 cards, 39 quotes); change-cost benchmark
-built with two tasks (pricing, sync) and two pilots run ($3.50 and $11.19,
-both approved by the user). Both pilots hit a ceiling: every run correct, and
-on sync every run's own tests caught all 20 seeded bugs.
+Session closed 2026-12-06 at the user's request. No live card (CARD.md);
+the user chooses the next thread. Today closed E-068 to E-081 and R-193;
+billed $29.38 in all. Findings that stood: the coding brain's clearest win
+is test brittleness (E-070); counts separate conditions where judge scores
+cannot (E-079: the usual design sees about 1 point); the user, rating blind,
+preferred plain openings, context-first diagrams and story-form bodies
+(E-073, E-081), and Claude judges do not track their sense of readability
+(E-074).
 
-Resume points:
-- Next proposed: a third benchmark task that combines a library the code
-  calls directly (tests must patch it), time and clocks (TTL cache), and a
-  multi-step flow with partial failure; dry-run first, then a pilot with the
-  user's approval (T-014, T-017).
-- Then: project style profile plus review pass (T-015); before/after
-  examples on cards (T-016).
-- Still open: E-022 blind test (needs the user's design points); T-011 to
-  T-013; T-003 to T-007.
-- After adding system-design cards, rerun the audit with the record path; after
-  adding coding-styles cards, run agents/researcher/findings/cite-audit/style_audit.py
-  coding-styles-brain/verified.tsv.
+Resume points (threads.md):
+- Waiting on the user: T-028, whether to ship the keep-behaviour line for
+  refactoring (its miss was inside the noise, so the test says nothing).
+- Active: T-006 (other brains).
+- Parked: T-003, T-004, T-014 (decisive run about $40–50), T-016, T-038
+  (needs a non-Claude judge; the user will not pay OpenAI or Google).
+- Still blocked: E-022 (needs the user's design points).
+- Before any judged comparison, size it with experiments/noise/noise.py and
+  size caps from a pilot reply.
