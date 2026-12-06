@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 5,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X runs the VC's return math, sets concrete growth and channel tests, compares the bootstrapped exit (about $15\u201330M, nearly all to the founder) with the venture path, and gives the most detailed term checklist (option pool, protective provisions, founder secondary) plus named middle-path funders; Z is close and adds useful next steps, while Y is padded with page-number citations, overstates the exit the VC needs at ~$1B, and leans on recent cases that don't change the decision."
+ },
+ "cost": 0.052016,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 5, \"Z\": 7}, \"best\": \"X\", \"reason\": \"X runs the VC's return math, sets concrete growth and channel tests, compares the bootstrapped exit (about $15\u201330M, nearly all to the founder) with the venture path, and gives the most detailed term checklist (option pool, protective provisions, founder secondary) plus named middle-path funders; Z is close and adds useful next steps, while Y is padded with page-number citations, overstates the exit the VC needs at ~$1B, and leans on recent cases that don't change the decision.\"}"
+}

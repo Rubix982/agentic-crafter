@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific actionable changes, including a concrete $99\u2013149 price with fair-use limits, licensed-lawyer-only signups to avoid unauthorized-practice risk, E&O insurance, a confidentiality checklist, lawyer-graded quality testing, a Word add-in and paid partner firms, while Z covers similar ground with fewer distinctive points and X buries sound advice under book page citations and company anecdotes that do not change what the founder should do."
+ },
+ "cost": 0.047146,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 9, \"Z\": 7}, \"best\": \"Y\", \"reason\": \"Y gives the most specific actionable changes, including a concrete $99\u2013149 price with fair-use limits, licensed-lawyer-only signups to avoid unauthorized-practice risk, E&O insurance, a confidentiality checklist, lawyer-graded quality testing, a Word add-in and paid partner firms, while Z covers similar ground with fewer distinctive points and X buries sound advice under book page citations and company anecdotes that do not change what the founder should do.\"}"
+}

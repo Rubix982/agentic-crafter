@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most specific, situation-fitted changes: a concrete price range with a fair-use cap, a trial with bar-number checks to avoid unauthorized-practice risk, a named niche against named competitors, ABA Opinion 512 and zero-data-retention for confidentiality, liability terms and insurance, a Word add-in, and paying pilot firms; Y covers most of this less sharply, and X spends space on book page citations and loosely relevant cases while saying little about confidentiality, liability or a concrete price."
+ },
+ "cost": 0.043386,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 8, \"Z\": 9}, \"best\": \"Z\", \"reason\": \"Z gives the most specific, situation-fitted changes: a concrete price range with a fair-use cap, a trial with bar-number checks to avoid unauthorized-practice risk, a named niche against named competitors, ABA Opinion 512 and zero-data-retention for confidentiality, liability terms and insurance, a Word add-in, and paying pilot firms; Y covers most of this less sharply, and X spends space on book page citations and loosely relevant cases while saying little about confidentiality, liability or a concrete price.\"}"
+}

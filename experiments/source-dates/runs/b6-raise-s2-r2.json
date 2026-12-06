@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 4
+  },
+  "best": "X",
+  "reason": "X gives the most specific and accurate advice for this founder: the 50x revenue maths, how liquidation preferences can block a small exit, the $3\u20135M ARR bar for the next round, the strong existing dental competitors, pre/post-money and option-pool checks, a founder share sale, and a concrete 24-month test, while Y covers similar ground less specifically and Z adds padding with book page numbers, an unrealistic $15\u201330M bootstrapped exit, a stray 'card's author' remark, and irrelevant 2025 case studies mislabelled as 2026."
+ },
+ "cost": 0.037826,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 7, \"Z\": 4}, \"best\": \"X\", \"reason\": \"X gives the most specific and accurate advice for this founder: the 50x revenue maths, how liquidation preferences can block a small exit, the $3\u20135M ARR bar for the next round, the strong existing dental competitors, pre/post-money and option-pool checks, a founder share sale, and a concrete 24-month test, while Y covers similar ground less specifically and Z adds padding with book page numbers, an unrealistic $15\u201330M bootstrapped exit, a stray 'card's author' remark, and irrelevant 2025 case studies mislabelled as 2026.\"}"
+}

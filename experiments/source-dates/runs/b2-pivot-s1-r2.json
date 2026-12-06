@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the clearest plan for this founder: diagnose the 38 non-payers, prove measurable ad-spend returns, sell by hand to a narrow customer type, freeze features, and pin the angel to a written milestone while noting her offer is not a term sheet. Z covers much the same ground with a less essential trade-offs preamble. Y makes the valuable point that Meta and Google already offer this optimisation free, but it leans on book citations, misstates Melius's raise as $25M when the source says $20M, and is less concrete on execution."
+ },
+ "cost": 0.040011000000000005,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 6, \"Z\": 7}, \"best\": \"X\", \"reason\": \"X gives the clearest plan for this founder: diagnose the 38 non-payers, prove measurable ad-spend returns, sell by hand to a narrow customer type, freeze features, and pin the angel to a written milestone while noting her offer is not a term sheet. Z covers much the same ground with a less essential trade-offs preamble. Y makes the valuable point that Meta and Google already offer this optimisation free, but it leans on book citations, misstates Melius's raise as $25M when the source says $20M, and is less concrete on execution.\"}"
+}

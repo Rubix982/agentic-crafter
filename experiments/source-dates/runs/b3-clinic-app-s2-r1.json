@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z gives the most decision-relevant specifics: Supabase's HIPAA cost of about $600+/month and the need to price for it, concrete RLS rules (patients can submit but not read, staff see only their own clinic), keeping PHI out of analytics, and the option of switching to a compliant platform, though X is nearly as strong with its fake-data pilot to keep next week's date and its emergency safety line, while Y covers similar ground but is padded with book and mental-model references that don't change what the founder should do."
+ },
+ "cost": 0.041775999999999994,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 6, \"Z\": 8}, \"best\": \"Z\", \"reason\": \"Z gives the most decision-relevant specifics: Supabase's HIPAA cost of about $600+/month and the need to price for it, concrete RLS rules (patients can submit but not read, staff see only their own clinic), keeping PHI out of analytics, and the option of switching to a compliant platform, though X is nearly as strong with its fake-data pilot to keep next week's date and its emergency safety line, while Y covers similar ground but is padded with book and mental-model references that don't change what the founder should do.\"}"
+}

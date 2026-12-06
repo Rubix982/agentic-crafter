@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "B",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z is the most specific and actionable: it gives a concrete ideal-customer example, says to onboard customers by hand, suggests running the founders' own ads through their tool as a test and case study, warns that Meta and Google could replace them, and has no factual errors, whereas Y pads with book quotes, misstates Melius's raise ($25M versus the source's $20M) and claims without support that big platforms caused Relay's shutdown."
+ },
+ "cost": 0.036286,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 6, \"Z\": 9}, \"best\": \"Z\", \"reason\": \"Z is the most specific and actionable: it gives a concrete ideal-customer example, says to onboard customers by hand, suggests running the founders' own ads through their tool as a test and case study, warns that Meta and Google could replace them, and has no factual errors, whereas Y pads with book quotes, misstates Melius's raise ($25M versus the source's $20M) and claims without support that big platforms caused Relay's shutdown.\"}"
+}

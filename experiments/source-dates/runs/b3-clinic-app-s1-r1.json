@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most complete and actionable pre-launch plan for this exact setup: BAAs including the AI builder, a concrete Supabase RLS/key/storage checklist, a paid break-in review with a cost estimate, the required HIPAA risk assessment, keeping patient data out of logs and analytics, and a specific test-data-now, live-in-3\u20134-weeks script for the clinics; Y is close and usefully offers an existing compliant tool as a fallback, while X is solid but includes a confusing internal 'company brain' reference and a book citation that adds little."
+ },
+ "cost": 0.048061,
+ "raw": "{\"scores\": {\"X\": 7, \"Y\": 8, \"Z\": 9}, \"best\": \"Z\", \"reason\": \"Z gives the most complete and actionable pre-launch plan for this exact setup: BAAs including the AI builder, a concrete Supabase RLS/key/storage checklist, a paid break-in review with a cost estimate, the required HIPAA risk assessment, keeping patient data out of logs and analytics, and a specific test-data-now, live-in-3\u20134-weeks script for the clinics; Y is close and usefully offers an existing compliant tool as a fallback, while X is solid but includes a confusing internal 'company brain' reference and a book citation that adds little.\"}"
+}

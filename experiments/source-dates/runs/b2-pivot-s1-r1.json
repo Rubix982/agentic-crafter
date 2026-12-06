@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most concrete plan for this founder: diagnose why 38 of 40 didn't pay, prove measured ROAS gains for the two customers, sell by hand to a narrow segment with hands-on onboarding, and pin the angel to a written target, which builds the story investors fund. X is nearly as good but slightly less pointed on proving ROI, and Z raises a valuable point about Meta/Google offering free automated budget tools but is padded with book quotes and misreports Melius's raise ($25M versus the source's $20M)."
+ },
+ "cost": 0.039841,
+ "raw": "{\"scores\": {\"X\": 7, \"Y\": 8, \"Z\": 6}, \"best\": \"Y\", \"reason\": \"Y gives the most concrete plan for this founder: diagnose why 38 of 40 didn't pay, prove measured ROAS gains for the two customers, sell by hand to a narrow segment with hands-on onboarding, and pin the angel to a written target, which builds the story investors fund. X is nearly as good but slightly less pointed on proving ROI, and Z raises a valuable point about Meta/Google offering free automated budget tools but is padded with book quotes and misreports Melius's raise ($25M versus the source's $20M).\"}"
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y is the most complete and actionable: it covers BAAs with every vendor including the AI builder, specific Row Level Security checks including private file storage, a scoped and priced expert review, the required HIPAA risk assessment, consent and breach paperwork, and a script for telling the clinics; X is solid but thinner, and Z's useful content is weakened by an unexplained 'company brain' reference, a book citation that changes nothing, and an underestimated 'few hours' review."
+ },
+ "cost": 0.040151,
+ "raw": "{\"scores\": {\"X\": 7, \"Y\": 9, \"Z\": 6}, \"best\": \"Y\", \"reason\": \"Y is the most complete and actionable: it covers BAAs with every vendor including the AI builder, specific Row Level Security checks including private file storage, a scoped and priced expert review, the required HIPAA risk assessment, consent and breach paperwork, and a script for telling the clinics; X is solid but thinner, and Z's useful content is weakened by an unexplained 'company brain' reference, a book citation that changes nothing, and an underestimated 'few hours' review.\"}"
+}

@@ -2263,7 +2263,7 @@ pilot, then A and S two samples each; `run.py --score`; decide.
 
 ### E-077 · Source links and dates for post-cutoff cases, shown to the blind judge (T-021)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2278,6 +2278,11 @@ sources block; `run.py --score`; read every doubting reason; decide.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 30 min; $1.05 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/source-dates/ (design.md, run.py, sources_block.txt, frozen.sha256 pushed in 8f69623 before any call; runs/; run-log.txt; results.md)
+- company-brain/SKILL.md Workflow step 4 (publisher and date with recent cases; which figure is which); findings [E-077]; T-021 answered
+- Result: doubting judgments 5 (6 by hand) to 0; B − A −2.88 to −2.17 (within noise); 2 judgments marked a correct figure wrong against a headline.
+
+**Closed:** 2026-12-06

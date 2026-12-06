@@ -194,3 +194,10 @@ _Date: 2026-12-06_
 
 On four small coding tasks, Opus 5.5's code followed a five-rule STYLE.md (parse at the boundary into dataclasses, expected failures as Ok/Err, no switch parameters, time and clients passed in, no helper before the third use) in 14 of 14 checks when the profile was in the system prompt, and in 2 of 14 without it; plain answers extracted a shared helper and kept the flag parameter, raised or read the clock, and switched on a format string (experiments/style-profile/results.md). The answers with the profile said in their own words which rule each choice followed.
 Confidence: medium (four tasks and five rules by the card author, mechanical checks, two samples each).
+
+## [E-077] Finding: dated sources stopped the judge doubting post-cutoff cases, and invited checking against headlines
+
+_Date: 2026-12-06_
+
+E-036's 24 blind judgments, rerun with one block listing the publisher, title, date and link of each recent case the answers mention, had no reasons doubting a case (before: 6 by hand, 5 by the frozen pattern: "doubtful company examples", "unverifiable comparison case", "doubtful facts like the SpaceX–Cursor deal"). One reason now called Relay's 2026 shutdown "the most relevant evidence". Brain-minus-plain scores moved from −2.88 to −2.17, within the noise. In 2 judgments the judge marked the brain's "$25M" for Melius as a misreport because the headline said $20M; the article says $25M in total including a $20M Series A (experiments/source-dates/results.md).
+Confidence: medium (24 judgments, one judge model; the doubt result is large, the headline effect is two judgments).

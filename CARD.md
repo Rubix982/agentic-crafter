@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 231 · Do source links and dates stop a judge doubting post-cutoff cases? (E-077, T-021) · 2026-12-06
 
 1. **WHERE WE ARE.** 5 of 24 blind judgments in E-036 called the brain's
@@ -29,7 +33,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Every judge-based test of the company
    brain keeps an unknown penalty for citing anything recent.
 
-## Closed cards
+   **Result.** First branch: doubting judgments fell from 6 to 0 with dated
+   sources. Side effect: given headlines only, the judge marked a correct
+   figure wrong twice. The company brain now gives publisher and date with
+   recent cases and says which figure is which.
 
 ### Card 230 · Does a style profile make generated code follow the project's choices? (E-076, T-015) · 2026-12-06
 

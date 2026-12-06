@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "X answers both parts of the plan correctly and clearly, and it alone points out that invoicing's typical $50\u2013500/month price may never support a sales team, which could change the whole go-to-market toward self-serve or accountant partnerships; Z's security-review and estimate-calibration points are valuable but buried in citations, and Y covers similar ground less sharply after a padded trade-off list."
+ },
+ "cost": 0.039406,
+ "raw": "{\"scores\": {\"X\": 9, \"Y\": 7, \"Z\": 8}, \"best\": \"X\", \"reason\": \"X answers both parts of the plan correctly and clearly, and it alone points out that invoicing's typical $50\u2013500/month price may never support a sales team, which could change the whole go-to-market toward self-serve or accountant partnerships; Z's security-review and estimate-calibration points are valuable but buried in citations, and Y covers similar ground less sharply after a padded trade-off list.\"}"
+}

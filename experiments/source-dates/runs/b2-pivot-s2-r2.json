@@ -1,0 +1,21 @@
+{
+ "brief": "b2-pivot",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific, practical plan: interview the non-payers, profile the two payers to define a niche, turn their results into case studies, get the angel's growth target in writing, and test the tool on its own ads. X leans on book quotes and misstates Melius's raise as $25M when the source says $20M, and Z is solid but slightly less concrete than Y."
+ },
+ "cost": 0.032421000000000005,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 9, \"Z\": 8}, \"best\": \"Y\", \"reason\": \"Y gives the most specific, practical plan: interview the non-payers, profile the two payers to define a niche, turn their results into case studies, get the angel's growth target in writing, and test the tool on its own ads. X leans on book quotes and misstates Melius's raise as $25M when the source says $20M, and Z is solid but slightly less concrete than Y.\"}"
+}

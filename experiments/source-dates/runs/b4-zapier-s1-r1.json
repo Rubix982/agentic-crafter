@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X uses the most relevant evidence, Relay's shutdown as a Zapier alternative squeezed by OpenAI and Google, to point the founder at the real threat: platforms building automation into their own products. It then gives a concrete plan that puts paying customers, kill criteria and distribution ahead of a feature roadmap, though it carries some book-citation padding and lacks Y's and Z's useful trust-feature specifics."
+ },
+ "cost": 0.043396000000000004,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 7, \"Z\": 6}, \"best\": \"X\", \"reason\": \"X uses the most relevant evidence, Relay's shutdown as a Zapier alternative squeezed by OpenAI and Google, to point the founder at the real threat: platforms building automation into their own products. It then gives a concrete plan that puts paying customers, kill criteria and distribution ahead of a feature roadmap, though it carries some book-citation padding and lacks Y's and Z's useful trust-feature specifics.\"}"
+}

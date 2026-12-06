@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 6,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X gives the clearest plan for this founder: validate one industry with 30+ interviews before building, perfect one workflow, add trust features, cut setup to under 10 minutes, then reach customers through industry software marketplaces; Z gives similar product advice with better pricing nuance but skips validation, and Y raises the real Gmail/Outlook platform risk but buries it in book citations and a thin plan."
+ },
+ "cost": 0.054061,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 6, \"Z\": 7}, \"best\": \"X\", \"reason\": \"X gives the clearest plan for this founder: validate one industry with 30+ interviews before building, perfect one workflow, add trust features, cut setup to under 10 minutes, then reach customers through industry software marketplaces; Z gives similar product advice with better pricing nuance but skips validation, and Y raises the real Gmail/Outlook platform risk but buries it in book citations and a thin plan.\"}"
+}

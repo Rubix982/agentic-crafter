@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "B",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y is the only answer that tests both of the founder's assumptions: it questions the AI-driven four-week estimate and offers concrete checks (timing tasks with and without AI, a premortem, an outside security and billing review for a money-handling product), and it also covers demand validation with stop criteria and a well-argued case against hiring the Salesforce VP. X gives an equally clear VP critique and roadmap but accepts the timeline too readily, and Z repeats X's advice with less focus and pads it with a trade-off list."
+ },
+ "cost": 0.06189600000000001,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 9, \"Z\": 6}, \"best\": \"Y\", \"reason\": \"Y is the only answer that tests both of the founder's assumptions: it questions the AI-driven four-week estimate and offers concrete checks (timing tasks with and without AI, a premortem, an outside security and billing review for a money-handling product), and it also covers demand validation with stop criteria and a well-argued case against hiring the Salesforce VP. X gives an equally clear VP critique and roadmap but accepts the timeline too readily, and Z repeats X's advice with less focus and pads it with a trade-off list.\"}"
+}

@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z gives the most decision-relevant specifics: the VC's exit math, the ARR the next round would need, monthly growth thresholds, a concrete comparison with the bootstrapped outcome, a full term-sheet checklist and middle paths suited to profitable SaaS, while Y is clean but less specific and X is padded with book citations and weak recent cases that don't change the decision."
+ },
+ "cost": 0.050756,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 8, \"Z\": 9}, \"best\": \"Z\", \"reason\": \"Z gives the most decision-relevant specifics: the VC's exit math, the ARR the next round would need, monthly growth thresholds, a concrete comparison with the bootstrapped outcome, a full term-sheet checklist and middle paths suited to profitable SaaS, while Y is clean but less specific and X is padded with book citations and weak recent cases that don't change the decision.\"}"
+}

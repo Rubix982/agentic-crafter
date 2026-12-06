@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y gives the most actionable plan for this founder: interview 30+ owners in one industry first, nail one end-to-end email-to-CRM workflow with early trust features (approval queue, activity log, undo), remove setup, and sell through industry software marketplaces. X covers similar ground with less customer discovery. Z rightly flags the risk of Gmail and Outlook building this in, but pads with book page citations and gives little guidance on features or the trust that email agents need."
+ },
+ "cost": 0.035560999999999995,
+ "raw": "{\"scores\": {\"X\": 7, \"Y\": 8, \"Z\": 6}, \"best\": \"Y\", \"reason\": \"Y gives the most actionable plan for this founder: interview 30+ owners in one industry first, nail one end-to-end email-to-CRM workflow with early trust features (approval queue, activity log, undo), remove setup, and sell through industry software marketplaces. X covers similar ground with less customer discovery. Z rightly flags the risk of Gmail and Outlook building this in, but pads with book page citations and gives little guidance on features or the trust that email agents need.\"}"
+}

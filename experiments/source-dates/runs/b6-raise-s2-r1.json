@@ -1,0 +1,21 @@
+{
+ "brief": "b6-raise",
+ "sample": 2,
+ "rep": 1,
+ "labels": {
+  "X": "B",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 9,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "Y gives the most specific and accurate guidance: a realistic current exit value ($2\u20134M), clear conditions for when VC makes sense with named dental competitors and expansion paths, and fuller term-sheet checks (option pool, redemption rights, secondary sale), while X is padded with page citations and off-topic AI examples and overstates today's sale value at $15\u201330M."
+ },
+ "cost": 0.043391,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 9, \"Z\": 8}, \"best\": \"Y\", \"reason\": \"Y gives the most specific and accurate guidance: a realistic current exit value ($2\u20134M), clear conditions for when VC makes sense with named dental competitors and expansion paths, and fuller term-sheet checks (option pool, redemption rights, secondary sale), while X is padded with page citations and off-topic AI examples and overstates today's sale value at $15\u201330M.\"}"
+}

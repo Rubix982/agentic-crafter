@@ -1,0 +1,21 @@
+{
+ "brief": "b4-zapier",
+ "sample": 1,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X gives the most complete, concrete and well-prioritised plan: a narrow vertical, selling outcomes rather than a workflow builder, trust features, a compounding moat from learning each business, distribution through channels the industry already trusts, value pricing, clear metrics and interviews before committing; Y is close but thinner on distribution and moat, and Z's useful Relay warning and Gmail test are diluted by name-dropping, hedging and almost nothing on trust features."
+ },
+ "cost": 0.039695999999999995,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 7, \"Z\": 6}, \"best\": \"X\", \"reason\": \"X gives the most complete, concrete and well-prioritised plan: a narrow vertical, selling outcomes rather than a workflow builder, trust features, a compounding moat from learning each business, distribution through channels the industry already trusts, value pricing, clear metrics and interviews before committing; Y is close but thinner on distribution and moat, and Z's useful Relay warning and Gmail test are diluted by name-dropping, hedging and almost nothing on trust features.\"}"
+}

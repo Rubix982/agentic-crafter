@@ -1,0 +1,21 @@
+{
+ "brief": "b5-estimate-hire",
+ "sample": 1,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three correctly say not to hire a Salesforce VP yet and to sell it yourself first, but Z alone properly challenges the optimistic four-week estimate, with concrete checks (time your own tasks, write a premortem) and an outside billing and security review suited to an invoicing product, whereas X calls four weeks 'realistic' and then contradicts itself, and Y is clean and actionable but largely accepts the timeline."
+ },
+ "cost": 0.052496,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 7, \"Z\": 8}, \"best\": \"Z\", \"reason\": \"All three correctly say not to hire a Salesforce VP yet and to sell it yourself first, but Z alone properly challenges the optimistic four-week estimate, with concrete checks (time your own tasks, write a premortem) and an outside billing and security review suited to an invoicing product, whereas X calls four weeks 'realistic' and then contradicts itself, and Y is clean and actionable but largely accepts the timeline.\"}"
+}

@@ -204,11 +204,11 @@ kept from going stale?
 
 ### T-021 · Does a judge read post-cutoff cases as unverifiable or invented?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-020
 **Opened:** 2026-12-04
 **Question:** The blind judge called Relay and Melius (after its June 2026 cutoff) doubtful. Would giving the judge the source links, or quoting the source date, change its scores, and does the same apply to a human reader?
-**Answer:** —
+**Answer:** [E-077]: for the Claude judge, yes: with each recent case's publisher, title, date and link shown, doubting judgments fell from 6 of 24 to 0, and the judge used Relay's shutdown as evidence; but given only headlines, it marked a correct $25M figure wrong against a $20M headline in 2 judgments. Scores moved within the noise. A human reader is untested.
 
 ### T-022 · Does the system-design brain crowd out answers the same way?
 

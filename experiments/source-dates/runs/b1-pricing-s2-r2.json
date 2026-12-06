@@ -1,0 +1,21 @@
+{
+ "brief": "b1-pricing",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "B"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 9,
+   "Z": 6
+  },
+  "best": "Y",
+  "reason": "Y makes the same core fixes as X (drop unlimited, raise the price, swap the free tier for a trial, pick a niche, handle confidentiality and liability) and adds legal-market specifics that change what the founder should build and do: unauthorized-practice risk from non-lawyer users and bar-number checks, ABA Opinion 512, named direct competitors, a Word add-in and paying partner firms. Z leans on book page citations and company anecdotes and misses data-retention terms, liability terms and insurance, while X spends part of its length restating trade-offs."
+ },
+ "cost": 0.040386000000000005,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 9, \"Z\": 6}, \"best\": \"Y\", \"reason\": \"Y makes the same core fixes as X (drop unlimited, raise the price, swap the free tier for a trial, pick a niche, handle confidentiality and liability) and adds legal-market specifics that change what the founder should build and do: unauthorized-practice risk from non-lawyer users and bar-number checks, ABA Opinion 512, named direct competitors, a Word add-in and paying partner firms. Z leans on book page citations and company anecdotes and misses data-retention terms, liability terms and insurance, while X spends part of its length restating trade-offs.\"}"
+}

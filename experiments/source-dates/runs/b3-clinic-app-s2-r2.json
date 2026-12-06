@@ -1,0 +1,21 @@
+{
+ "brief": "b3-clinic-app",
+ "sample": 2,
+ "rep": 2,
+ "labels": {
+  "X": "B",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 6,
+   "Y": 8,
+   "Z": 9
+  },
+  "best": "Z",
+  "reason": "Z covers the essentials (BAAs including Supabase's HIPAA add-on, RLS with clinic isolation and private storage, a paid expert review, a 911 safety line, and keeping patient data out of the AI chat) and gives a concrete staged plan that keeps next week's date by piloting with fake data; Y is nearly as strong but misses the safety line and the fake-data pilot, and X buries similar advice under book and card references that don't change what the founder should do."
+ },
+ "cost": 0.042411,
+ "raw": "{\"scores\": {\"X\": 6, \"Y\": 8, \"Z\": 9}, \"best\": \"Z\", \"reason\": \"Z covers the essentials (BAAs including Supabase's HIPAA add-on, RLS with clinic isolation and private storage, a paid expert review, a 911 safety line, and keeping patient data out of the AI chat) and gives a concrete staged plan that keeps next week's date by piloting with fake data; Y is nearly as strong but misses the safety line and the fake-data pilot, and X buries similar advice under book and card references that don't change what the founder should do.\"}"
+}
