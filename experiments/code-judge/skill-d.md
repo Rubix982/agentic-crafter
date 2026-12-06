@@ -1,0 +1,64 @@
+---
+name: coding-styles-brain
+description: How programming schools answer everyday coding decisions: types versus operations, where state lives, inheritance or composition, data versus objects, layers of abstraction, function and class size, arguments, recursion and early exits, errors as values or exceptions, fail fast or defend, parsing at the boundary, passing dependencies in, wrapping third-party code, effects at the edges, modularity, duplication versus abstraction, simple versus easy, building for today, measuring first, comments, names, formatting, concurrency, static or dynamic types; and testing: test first, mocks or real collaborators, changing untested code, example or property tests, testing the tests, code review, reviewing generated code, code smells, broken windows, knowing why code works, debugging, pairing, rewrite or refactor. From SICP, Clean Code, Refactoring, The Pragmatic Programmer and other books and writers listed in the body, with how to tune code toward simpler, more abstract, more functional or more OO, every quote checked. Use when writing, reviewing or refactoring code and the user wants a particular style or direction ("make this more functional", "simpler", "less abstraction", "more OO", "fewer comments", "better names"), asks what a school or book says about a coding choice, asks to compare paradigms on concrete code, or is deciding how to test code, including code an AI wrote.
+---
+
+# Coding-styles brain
+
+Cards on everyday coding decisions where programming schools give different advice. Each card has:
+- **dial**: the direction it tunes (for example functional ↔ object-oriented);
+- **schools**: what each book recommends, with section or page;
+- **tune**: what to do to move the code in each direction;
+- **choose when**: conditions that favour each choice;
+- **niche**: less-known points from the books, ones Claude did not bring up from memory when tested (experiments/coding-recall);
+- **evidence**: one verbatim quote per book, checked at its page or section.
+
+38 cards as of 2026-12-05; `index` lists them all. Of the first seventeen, four are on testing (cards/testing.md): test first or after, mocks or real collaborators, changing untested code, examples or properties, from Clean Code ch. 9, GOOS, Working Effectively with Legacy Code, the QuickCheck paper and Fowler's "Mocks Aren't Stubs". The first thirteen, as of 2026-11-28: six from SICP (2nd ed.), Clean Code (2008) and Refactoring (1st ed., 1999), and four that add functional voices: Hughes, "Why Functional Programming Matters"; Moseley & Marks, "Out of the Tar Pit"; King, "Parse, don't validate"; Minsky, "Effective ML Revisited"; Wlaschin, "Against Railway-Oriented Programming"; Seemann, "Impureim sandwich". Three more (and a fourth voice on function size) form a simplicity dial: Hickey, "Simple Made Easy"; Metz, "The Wrong Abstraction"; Fowler, "Yagni"; Carmack on inlined code; tef, "Write code that is easy to delete, not easy to extend".
+
+Tool: `python3 <this skill's folder>/lookup.py`
+- `index`: one line per card (short; read it whole).
+- `search TEXT...`: top 10 cards for a coding decision.
+- `show ID...`: the whole card, then a `checked:` line per quote saying where it was found when audited.
+- `page sicp 2.4.3`, `page cleancode 97`, `page hughes 9`, `page king practice`: the cited text, if the source is on this machine; otherwise the recorded check and the source's URL. The sources are not shipped.
+
+## Workflow
+
+1. **Write the change from the developer's code and situation first,
+   without the cards.** Work out what this code must do and what is wrong
+   with it: bugs, the cases it gets wrong, their language and conventions,
+   their team and constraints. Prefer concrete code to general principles.
+2. **If the user named a direction** (simpler, more functional, more
+   abstraction, more object-oriented), move the code that way.
+   **A refactor keeps behaviour:** keep what callers see (signature,
+   return value, results, bugs included) unless the user asked for a
+   change, and list each bug or risk you found after the refactor as a
+   separate change with its fix, for the developer to take or leave.
+3. **Then check your change against the cards.** Read the index once and
+   open the cards that bear on the decisions in this code (a switch on a
+   type field is `style.types-vs-operations`, a setter called from outside
+   is `style.where-state-lives`, a getter chain is `style.data-or-objects`,
+   and so on). Use a card's **tune** line to check the direction the user
+   named, and its **choose when** conditions where they named none.
+4. **Change the code only where a card changes what to do:** a bug or risk
+   you missed, a structure that fits this case better, a niche point that
+   applies here. Put it in the code, or in one sentence beside it, in your
+   own words. A card that agrees with your change adds nothing; leave it
+   out.
+5. **Where schools disagree on a choice that matters for this code,** give
+   each side in one sentence and leave the choice to the user. Lines marked
+   [inferred] are the card writer's reasoning; if one decides a change, say
+   it is a judgement.
+6. **Keep books, authors and school names out of the body** unless one is
+   the reason for a change; then a clause. End with one line of sources for
+   the points you took from cards. Do not mention the brain, the cards or
+   this workflow.
+
+## Limits
+
+- Thirteen decisions. The functional and simplicity sources are short essays and posts by individual practitioners; they argue a position, and two of them (Wlaschin, King) qualify their own advice, which the cards keep.
+- Refactoring is cited from the first edition (Java); the second edition (2018, JavaScript) renames several refactorings.
+- Clean Code and Refactoring are written for object-oriented, mostly Java code; SICP for Scheme. Translate the advice to the language at hand, and say when a recommendation depends on a language feature (tail calls, for example).
+
+## Sources covered
+
+Books and papers cited on the cards: SICP; Clean Code; Refactoring; Growing Object-Oriented Software; Working Effectively with Legacy Code; The Pragmatic Programmer; Software Engineering: A Practitioner's Approach (Pressman & Maxim, 8th ed.); Software Engineering (Sommerville, 9th ed., Lehman's laws); The Clean Coder (Martin); Clean Architecture (Martin, the SRP chapter); The Costs and Benefits of Pair Programming (Cockburn & Williams); Peng et al. on GitHub Copilot (2023); METR's 2025 trial and 2026 update; Spolsky, "Things You Should Never Do, Part I" (2000); Pearce et al., "Asleep at the Keyboard?" (IEEE S&P 2022); Perry et al., "Do Users Write More Insecure Code with AI Assistants?" (CCS 2023); OWASP, "Secure Coding with AI Cheat Sheet"; QuickCheck (Claessen & Hughes); Mocks Aren't Stubs (Fowler); Literate Programming (Knuth); Notes on Programming in C (Pike); Effective Go; Armstrong's Erlang thesis; Type Systems (Cardelli); To Type or Not to Type (Gao, Bird & Barr); Google's code review guide; functional writers Hughes (Why Functional Programming Matters), Moseley & Marks (Out of the Tar Pit), King, Minsky, Wlaschin, Seemann; simplicity writers Hickey, Metz, Fowler (Yagni), Carmack, tef.

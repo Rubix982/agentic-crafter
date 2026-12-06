@@ -13,7 +13,24 @@
 
 ## Live card
 
-None open.
+### Card 221 · Does a "keep behaviour" line close the refactoring gap? (E-068, T-028) · 2026-12-06
+
+1. **WHERE WE ARE.** The revised coding workflow is level with plain
+   answers overall (C − A = −0.33, E-050) but lost all four judgments on
+   the "make it more functional" request (−2.75), where it changed what
+   callers see.
+2. **WHAT WE ARE DOING.** Rerun E-050's six requests with one added
+   Workflow passage (a refactor keeps behaviour; bugs listed as separate
+   changes) and judge the answers blind against the saved plain answers.
+3. **WHY.** It is not known whether one line closes the refactoring gap
+   without costing the other five requests.
+4. **WHAT IS AFFECTED.** coding-styles-brain/SKILL.md Workflow step 2 and
+   Limits; findings; T-028.
+5. **CONCLUSION IF WE DO IT.** If t1 rises to −0.5 or above and the other
+   five hold at −0.25 or above, the line ships. If not, SKILL.md stays and
+   its Limits say refactoring requests still lose.
+6. **CONSEQUENCE OF NOT DOING IT.** Refactoring requests, a common use of
+   the coding brain, keep losing to plain answers by changing behaviour.
 
 ## Closed cards
 

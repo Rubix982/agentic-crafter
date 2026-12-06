@@ -3,7 +3,8 @@
 
   run.py --cond A|P|B|C [--sample 1] [--briefs b1-clinic,...] [--model claude-opus-5-5] [--budget 1.5] [--dry-run]
 A = plain; P = placebo (list the design decisions and trade-offs first); B = consult the coding-styles brain first
-(its live SKILL.md appended to the system prompt); C = B's prompt word for word with skill-c.md appended instead.
+(its live SKILL.md appended to the system prompt); C = B's prompt word for word with skill-c.md appended instead;
+D (E-068) = C with skill-d.md, skill-c.md plus one refactoring line.
 All answers are capped at 600 words. --bare bills ANTHROPIC_API_KEY; each call is capped by --budget.
 Writes runs/<cond>[-s<k>][-dry]/<brief>-<cond>.md and .json (the CLI's JSON log, local paths removed)."""
 import argparse, json, pathlib, subprocess, tempfile
@@ -15,8 +16,8 @@ PRE = {"A": "",
        "P": "Before answering, list the main design decisions in this code and the trade-offs between the options for each. Then answer. ",
        "B": (f"Before answering, consult the coding-styles brain, a set of cards on coding decisions: run `python3 {LOOKUP} index`, "
              f"then `python3 {LOOKUP} show <id>` for the cards that bear on this code, and follow its workflow. Then answer. ")}
-PRE["C"] = PRE["B"]
-SKILLS = {"B": ROOT / "coding-styles-brain" / "SKILL.md", "C": HERE / "skill-c.md"}
+PRE["C"] = PRE["D"] = PRE["B"]
+SKILLS = {"B": ROOT / "coding-styles-brain" / "SKILL.md", "C": HERE / "skill-c.md", "D": HERE / "skill-d.md"}
 
 def main():
     a = argparse.ArgumentParser()

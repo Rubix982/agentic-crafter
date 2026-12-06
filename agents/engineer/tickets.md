@@ -1983,3 +1983,31 @@ crafter's round-trip section per the frozen branches.
 - Result: round trip 2 of 4 (mixed).
 
 **Closed:** 2026-12-06
+
+### E-068 · A "keep behaviour" line for refactoring requests in the coding brain (T-028)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h; about $4.30 billed
+
+**Description:**
+Live card Card 221; the user chose the coding-brain threads ("you can
+start on this, it is fine", paid runs of about $2–5 each approved).
+Design in experiments/code-judge/design-e068.md, frozen with skill-d.md
+and run.py in frozen-e068.sha256 and pushed before any call. skill-d.md
+is skill-c.md plus one passage in Workflow step 2 (a refactor keeps what
+callers see; bugs listed as separate changes). Run `run.py --cond D` for
+samples 1 and 2 (12 answers), then `judge.py --conds A,P,D` (24
+judgments against E-050's saved A and P answers), count behaviour kept
+on t1 by hand, decide the four predictions, and ship the line to
+coding-styles-brain/SKILL.md only if predictions 1 and 2 hold. Stop if
+the total passes $6.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
