@@ -5335,3 +5335,29 @@ and push, chained with &&.
 - agents/shared/findings.md → [R-192]
 
 **Closed:** 2026-12-06
+
+### R-193 · Canarying a path that acts on the outside world (payments, email) (T-007)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1.5h
+
+**Description:**
+Live card Card 228; the user chose to address the older threads. The
+brain's sre.test-with-copies card states the problem (SRE Workbook p. 351:
+synthetic load on billing can charge real cards) but no card answers what
+to do instead. Recall frozen first (experiments/canary-recall/memory.md,
+CR1–CR9). Then search the SRE Workbook, Building Secure and Reliable
+Systems and Release It! for dark launches, shadow traffic, canaries of
+stateful or side-effecting paths, and rollback of irreversible actions;
+write one or two system-design cards with checked page quotes; score the
+recall against what the books say.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

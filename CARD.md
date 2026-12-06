@@ -13,7 +13,23 @@
 
 ## Live card
 
-None open.
+### Card 228 · How do you canary a path that moves money or sends email? (R-193, T-007) · 2026-12-06
+
+1. **WHERE WE ARE.** The brain has five canary cards and one that names
+   the problem (synthetic load on billing can charge real cards, SRE
+   Workbook p. 351), but none says what to do instead.
+2. **WHAT WE ARE DOING.** Read the SRE Workbook, Building Secure and
+   Reliable Systems and Release It! for how to release changes to paths
+   with irreversible effects, and write the answer as checked cards.
+3. **WHY.** It is not known whether the books answer this, or whether the
+   answer would be the card author's inference.
+4. **WHAT IS AFFECTED.** system-design-brain cards (ops or sre), the
+   wallet and payments designs that cite canaries; T-007.
+5. **CONCLUSION IF WE DO IT.** If the books answer it, a sourced card
+   closes the gap. If they do not, the card says so and the answer is
+   marked [inferred] or left out.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs with payment or email paths
+   keep a canary step that cannot be followed safely as written.
 
 ## Closed cards
 
