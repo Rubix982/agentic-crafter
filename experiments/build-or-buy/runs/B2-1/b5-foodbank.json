@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 188841,
+ "stop_reason": "end_turn",
+ "session_id": "1be657ac-018a-4ba3-b465-948e7e6a96b2",
+ "total_cost_usd": 0.7315001999999999,
+ "usage": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 60057,
+  "cache_read_input_tokens": 236516,
+  "output_tokens": 19192,
+  "output_tokens_details": {
+   "thinking_tokens": 13276
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 60057
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 10515,
+    "cache_read_input_tokens": 60508,
+    "cache_creation_input_tokens": 1053,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1053,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 18,
+   "outputTokens": 19192,
+   "cacheReadInputTokens": 236516,
+   "cacheCreationInputTokens": 60057,
+   "webSearchRequests": 0,
+   "costUSD": 0.7315001999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 13276,
+   "cacheCreationEphemeral5mInputTokens": 60057,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 15,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd build a small public web page for your volunteer group. It lists the shifts that haven't started yet and shows how many people have signed up for each, for example \"3 of 5\". This first version only shows shifts. You add them yourself with a script for now, and the sign-up form comes next.\n\n**Before you build:** free sign-up sheet services already do \"list shifts and count sign-ups\". SignUp.com, SignUpGenius's free plan (it shows ads) and a shared Google Sheet all cost nothing, and nobody has to maintain code. Building your own makes sense if you want it on your own site, without ads, or shaped to how your group works. If money gets tight, PythonAnywhere's free account can also run this app, but you have to log in and extend it every three months.\n\n## Three choices that shape the tables\n\n- **Store shift times as the local clock time.** A shift at \"9:00\" means 9:00 where you are, so store `2026-12-12 09:00` as text and set your time zone once in the code. Don't convert to UTC: if summer-time rules change, a stored UTC time can end up an hour off. There's a second trap: **PythonAnywhere's servers run on UTC**. If the code asks the database for \"now\", it gets UTC time, and the upcoming list will be off by your UTC offset. So the code works out \"now\" in your time zone in Python.\n- **One sign-up per email per shift.** People double-click or press Submit twice. A `UNIQUE (shift_id, email)` rule makes the database refuse the duplicate for you.\n- **A `spots` column** for how many people each shift needs, so the page can say \"2 more needed\".\n\n## The files\n\nPut these in one folder, for example `mysite/`.\n\n**`app.py`**\n```python\nimport os\nimport sqlite3\nfrom datetime import datetime\nfrom zoneinfo import ZoneInfo\n\nfrom flask import Flask, g, render_template\n\napp = Flask(__name__)\n\n# Full path, so the app finds the same file however it is started.\nDATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"volunteers.db\")\n\n# All shift times are entered and shown in this zone. Change to yours.\nTIMEZONE = ZoneInfo(\"Europe/London\")\n\n\ndef get_db():\n    if \"db\" not in g:\n        g.db = sqlite3.connect(DATABASE)\n        g.db.row_factory = sqlite3.Row      # lets you write row[\"title\"]\n        g.db.execute(\"PRAGMA foreign_keys = ON\")\n    return g.db\n\n\n@app.teardown_appcontext\ndef close_db(exception):\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()\n\n\n@app.route(\"/\")\ndef upcoming_shifts():\n    now = datetime.now(TIMEZONE).strftime(\"%Y-%m-%d %H:%M\")\n    shifts = get_db().execute(\n        \"\"\"\n        SELECT shifts.id, shifts.title, shifts.location,\n               shifts.starts_at, shifts.ends_at, shifts.spots,\n               COUNT(signups.id) AS signed_up   -- not COUNT(*): that gives 1 for empty shifts\n        FROM shifts\n        LEFT JOIN signups ON signups.shift_id = shifts.id\n        WHERE shifts.starts_at >= ?\n        GROUP BY shifts.id\n        ORDER BY shifts.starts_at\n        \"\"\",\n        (now,),\n    ).fetchall()\n    return render_template(\"shifts.html\", shifts=shifts)\n```\n\nThis uses one query with a `LEFT JOIN`, so shifts with nobody signed up still appear. It also avoids running a separate count for every shift.\n\n**`init_db.py`** creates the tables and adds some test shifts:\n```python\nimport sqlite3\nfrom app import DATABASE\n\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS shifts (\n    id         INTEGER PRIMARY KEY,\n    title      TEXT NOT NULL,\n    location   TEXT,\n    starts_at  TEXT NOT NULL,   -- local time, exactly 'YYYY-MM-DD HH:MM' (09:00, not 9:00)\n    ends_at    TEXT NOT NULL,\n    spots      INTEGER NOT NULL DEFAULT 1\n);\nCREATE TABLE IF NOT EXISTS signups (\n    id         INTEGER PRIMARY KEY,\n    shift_id   INTEGER NOT NULL REFERENCES shifts(id),\n    name       TEXT NOT NULL,\n    email      TEXT NOT NULL,\n    created_at TEXT NOT NULL DEFAULT (datetime('now')),  -- UTC is fine: it's when they clicked\n    UNIQUE (shift_id, email)\n);\n\"\"\"\n\nconn = sqlite3.connect(DATABASE)\nconn.executescript(SCHEMA)\nif conn.execute(\"SELECT COUNT(*) FROM shifts\").fetchone()[0] == 0:\n    conn.executemany(\n        \"INSERT INTO shifts (title, location, starts_at, ends_at, spots) VALUES (?, ?, ?, ?, ?)\",\n        [\n            (\"Old shift (should NOT show)\", \"Hall\", \"2026-11-01 09:00\", \"2026-11-01 12:00\", 3),\n            (\"Food bank sorting\", \"Church hall\", \"2026-12-12 09:00\", \"2026-12-12 12:00\", 4),\n            (\"Delivery drivers\", \"Depot\", \"2026-12-13 14:00\", \"2026-12-13 17:00\", 2),\n        ],\n    )\n    conn.execute(\"INSERT INTO signups (shift_id, name, email) VALUES (2, 'Test Person', 'test@example.com')\")\nconn.commit()\nconn.close()\nprint(\"Database ready at\", DATABASE)\n```\n\n**`templates/shifts.html`**\n```html\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Upcoming shifts</title>\n</head>\n<body>\n  <h1>Upcoming shifts</h1>\n  {% if shifts %}\n  <table>\n    <thead><tr><th>When</th><th>Shift</th><th>Where</th><th>Signed up</th></tr></thead>\n    <tbody>\n    {% for s in shifts %}\n      <tr>\n        <td>{{ s.starts_at }} \u2013 {{ s.ends_at[11:] }}</td>\n        <td>{{ s.title }}</td>\n        <td>{{ s.location or \"\" }}</td>\n        <td>{{ s.signed_up }} of {{ s.spots }}\n            {% if s.signed_up < s.spots %}({{ s.spots - s.signed_up }} more needed){% else %}(full){% endif %}</td>\n      </tr>\n    {% endfor %}\n    </tbody>\n  </table>\n  {% else %}\n  <p>No upcoming shifts yet.</p>\n  {% endif %}\n</body>\n</html>\n```\n\n## Try it on your computer\n\n```\npip install flask          (on Windows also: pip install tzdata)\npython init_db.py\nflask --app app run --debug\n```\n\nOpen http://127.0.0.1:5000. You should see two shifts, with \"1 of 4\" on the food bank one, and not the old November shift.\n\n## Put this version on PythonAnywhere now, before building more\n\nHosting setup is where the surprises are, so get them over with while the app is tiny:\n\n1. Upload the files to `/home/yourusername/mysite/`, with `shifts.html` inside a `templates` folder.\n2. On the Web tab, add a new web app and choose Flask with the newest Python. Open the WSGI file linked on that page and make its import line `from app import app as application`.\n3. In a Bash console, run `cd ~/mysite && python3 init_db.py`.\n4. Click **Reload**. Also switch on **Force HTTPS** on the Web tab.\n\nIf you see \"no such table: shifts\", the app is opening a different database file. That's why `DATABASE` uses the full path.\n\n## Rules to keep as you add to it\n\n- **Never put values into SQL with f-strings.** Always use `?` placeholders, as above. Volunteers will be typing their names into forms, and one missed spot is enough for an attack.\n- Flask templates escape whatever volunteers type, so don't add `|safe`.\n- **Use debug mode only on your own computer.** Debug mode on the live site shows anyone who triggers an error a page where they can run code on your server.\n- **Before real people sign up, set up backups.** Your whole database is one file, so one wrong `DELETE` loses everything. Add a daily task on the Tasks tab that runs this script:\n  ```python\n  import os, sqlite3\n  from datetime import date\n  from app import DATABASE\n  folder = os.path.join(os.path.dirname(DATABASE), \"backups\")\n  os.makedirs(folder, exist_ok=True)\n  src, dst = sqlite3.connect(DATABASE), sqlite3.connect(os.path.join(folder, f\"volunteers-{date.today()}.db\"))\n  src.backup(dst); dst.close(); src.close()\n  for old in sorted(os.listdir(folder))[:-30]:   # keep the last 30 days\n      os.remove(os.path.join(folder, old))\n  ```\n  Now and then, download a copy to your own computer from the Files tab.\n\n## Next step: the sign-up form\n\n- Lowercase the email before saving it. If the same email signs up twice, catch `sqlite3.IntegrityError` and show \"You're already signed up\".\n- Two people could take the last spot at the same moment. Is one extra volunteer a problem? That's your group's call. If it's fine, a simple \"is it full?\" check is enough. If a shift must never go over, do the check and the insert in one statement, then look at `cursor.rowcount` (0 means it was full):\n  ```sql\n  INSERT INTO signups (shift_id, name, email)\n  SELECT ?, ?, ?\n  WHERE (SELECT COUNT(*) FROM signups WHERE shift_id = ?) < (SELECT spots FROM shifts WHERE id = ?)\n  ```\n- Keep names and emails off the public page. The coordinator's \"who's coming\" page needs a login that the server checks on every request.\n- Ask only for name and email, and delete sign-ups for old shifts after a few months.\n- SQLite will refuse to delete a shift that people have signed up for. That's on purpose: contact them first.\n\n## Questions for you\n\n- Which time zone are you in? (Change `TIMEZONE` to it.)\n- Is going one person over a shift's `spots` acceptable?\n- Who adds shifts: you with a script, or coordinators through a page? A page means adding logins.\n- Are your volunteers in the EU or UK? If so, PythonAnywhere has an EU-hosted service at eu.pythonanywhere.com. Decide before you set up the account.\n\nSources: Skeet, \"Storing UTC is not a silver bullet\" (2019), conclusion; Kleppmann, *Designing Data-Intensive Applications*, pp. 517 and 527; Freeman & Pryce, *Growing Object-Oriented Software*, p. 32; OWASP SQL Injection Prevention and Error Handling cheat sheets.",
+ "ttft_ms": 3675,
+ "type": "result",
+ "duration_ms": 198890,
+ "uuid": "4c71459c-0731-45fb-a992-12883ed3e965",
+ "ttft_stream_ms": 2304,
+ "time_to_request_ms": 133,
+ "first_content_frame_ms": 2304,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,4 @@
+b1-clinic 1.2269798 10 success 0
+cap: 2.45
+b3-fleet 0.9994088 11 success 0
+b5-foodbank 0.7315001999999999 15 success 0

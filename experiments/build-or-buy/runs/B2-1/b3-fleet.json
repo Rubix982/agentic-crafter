@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 297738,
+ "stop_reason": "end_turn",
+ "session_id": "4c2f10d3-7ce7-4e6f-8fdc-eef4bf0af5dd",
+ "total_cost_usd": 0.9994088,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 67303,
+  "cache_read_input_tokens": 172289,
+  "output_tokens": 31419,
+  "output_tokens_details": {
+   "thinking_tokens": 25704
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 67303
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 17550,
+    "cache_read_input_tokens": 63081,
+    "cache_creation_input_tokens": 5726,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 5726,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 31419,
+   "cacheReadInputTokens": 172289,
+   "cacheCreationInputTokens": 67303,
+   "webSearchRequests": 0,
+   "costUSD": 0.9994088,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 25704,
+   "cacheCreationEphemeral5mInputTokens": 67303,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 11,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd use two tables. Every position goes into a history table. In the same transaction, a 2,000-row \"current position\" table is updated, and the map reads only that small table. It all stays in plain T-SQL.\n\nThe system takes a GPS position from the tablet in each of your 2,000 vans every 30 seconds and shows dispatchers a map of where every van is now. This release needs three things: store the positions reliably, show the latest one per van quickly, and keep the history from growing without limit.\n\n**Build or buy, briefly.** Fleet-tracking services like Samsara, Geotab or Verizon Connect are usually quoted at roughly $20\u201340 per vehicle per month, so about $40k\u201380k a month for 2,000 vans. In exchange, a wired-in box tracks the van even when the tablet is flat, switched off or left at the depot. You already have tablets and a dispatcher map, and this build is small, so building makes sense. Buy only if you also want ignition, engine or driving-behaviour data.\n\n## Rough numbers\n- **Writes:** 2,000 vans every 30 seconds is about 67 inserts a second. That's light work; a 2-vCore General Purpose Azure SQL database is plenty.\n- **History growth:** each van sends 2,880 positions a day if it runs 24 hours.\n  - On 10-hour shifts that's about 2.4 million rows a day; 24/7 it's 5.8 million.\n  - At roughly 100 bytes a row including the index, that's 7\u201317 GB a month.\n- **So deleting old rows has to be in the first release.** If it's left for \"after launch\", it tends not to happen until the database is already slow.\n\n## Three things a plain insert gets wrong\n1. **Late positions.** Tablets lose signal and send their saved positions when they reconnect. \"Latest\" has to mean the latest GPS time, not the latest to arrive. The current-position row only moves forward in time. Store both the GPS time and the time the server received it.\n2. **Retries.** If a request times out, the tablet sends it again. The key is (van, GPS time), so a repeated batch inserts nothing.\n3. **Wrong tablet clocks.** Tablet clocks can't be trusted. One set a day ahead would freeze its van on the map, because no correct position would ever count as newer. The procedure rejects positions more than 2 minutes in the future or more than 7 days old.\n\n## SQL\n\n```sql\n-- Every position. Time is the first key column, so inserts go at the end and old rows are deleted from the front.\nCREATE TABLE dbo.VanPosition (\n    RecordedAtUtc  datetime2(3)  NOT NULL,  -- GPS fix time from the tablet\n    VanId          int           NOT NULL,\n    ReceivedAtUtc  datetime2(3)  NOT NULL,  -- server clock\n    Latitude       decimal(9,6)  NOT NULL,\n    Longitude      decimal(9,6)  NOT NULL,\n    SpeedKmh       smallint      NULL,\n    HeadingDeg     smallint      NULL,\n    CONSTRAINT PK_VanPosition PRIMARY KEY CLUSTERED (RecordedAtUtc, VanId)\n);\nCREATE INDEX IX_VanPosition_Van_Time\n    ON dbo.VanPosition (VanId, RecordedAtUtc DESC)\n    INCLUDE (Latitude, Longitude, SpeedKmh, HeadingDeg);   -- route replay, duplicate check\n\n-- One row per van; this is what the map reads.\nCREATE TABLE dbo.VanCurrentPosition (\n    VanId          int           NOT NULL PRIMARY KEY REFERENCES dbo.Van (VanId),\n    RecordedAtUtc  datetime2(3)  NULL,\n    ReceivedAtUtc  datetime2(3)  NULL,\n    Latitude       decimal(9,6)  NULL,\n    Longitude      decimal(9,6)  NULL,\n    SpeedKmh       smallint      NULL,\n    HeadingDeg     smallint      NULL\n);\n\nCREATE TYPE dbo.PositionList AS TABLE (\n    RecordedAtUtc  datetime2(3)  NOT NULL PRIMARY KEY,  -- API drops duplicate times within a batch\n    Latitude       decimal(9,6)  NOT NULL,\n    Longitude      decimal(9,6)  NOT NULL,\n    SpeedKmh       smallint      NULL,\n    HeadingDeg     smallint      NULL\n);\nGO\nCREATE PROCEDURE dbo.RecordVanPositions\n    @VanId  int,                        -- from the tablet's credential, never the request body\n    @Points dbo.PositionList READONLY   -- API caps a batch at ~500\nAS\nBEGIN\n    SET NOCOUNT ON; SET XACT_ABORT ON;\n    DECLARE @now datetime2(3) = SYSUTCDATETIME();\n\n    DECLARE @ok dbo.PositionList;       -- drop bad positions instead of failing the whole batch\n    INSERT @ok (RecordedAtUtc, Latitude, Longitude, SpeedKmh, HeadingDeg)\n    SELECT RecordedAtUtc, Latitude, Longitude, SpeedKmh, HeadingDeg\n    FROM @Points\n    WHERE RecordedAtUtc <= DATEADD(minute, 2, @now)\n      AND RecordedAtUtc >= DATEADD(day, -7, @now)\n      AND Latitude BETWEEN -90 AND 90 AND Longitude BETWEEN -180 AND 180;\n\n    BEGIN TRANSACTION;\n\n    INSERT dbo.VanPosition (RecordedAtUtc, VanId, ReceivedAtUtc, Latitude, Longitude, SpeedKmh, HeadingDeg)\n    SELECT p.RecordedAtUtc, @VanId, @now, p.Latitude, p.Longitude, p.SpeedKmh, p.HeadingDeg\n    FROM @ok p\n    WHERE NOT EXISTS (SELECT 1 FROM dbo.VanPosition v\n                      WHERE v.VanId = @VanId AND v.RecordedAtUtc = p.RecordedAtUtc);\n    -- If two copies of one batch arrive at the same moment, the PK rejects the second; the tablet's next retry finds nothing new.\n\n    INSERT dbo.VanCurrentPosition (VanId)          -- new vans get a row automatically\n    SELECT @VanId\n    WHERE NOT EXISTS (SELECT 1 FROM dbo.VanCurrentPosition WITH (UPDLOCK, HOLDLOCK)\n                      WHERE VanId = @VanId);\n\n    UPDATE c\n    SET RecordedAtUtc = p.RecordedAtUtc, ReceivedAtUtc = @now,\n        Latitude = p.Latitude, Longitude = p.Longitude,\n        SpeedKmh = p.SpeedKmh, HeadingDeg = p.HeadingDeg\n    FROM dbo.VanCurrentPosition c\n    CROSS APPLY (SELECT TOP (1) * FROM @ok ORDER BY RecordedAtUtc DESC) p\n    WHERE c.VanId = @VanId\n      AND (c.RecordedAtUtc IS NULL OR c.RecordedAtUtc < p.RecordedAtUtc);  -- never move backwards\n\n    COMMIT;\nEND\n```\n\n**Map query.** It reads 2,000 rows (about 15 pages), and its cost stays the same however much history you keep:\n\n```sql\nSELECT v.VanId, v.Registration, c.Latitude, c.Longitude, c.HeadingDeg, c.SpeedKmh,\n       c.RecordedAtUtc,\n       DATEDIFF(second, c.RecordedAtUtc, SYSUTCDATETIME()) AS AgeSeconds\nFROM dbo.Van v\nLEFT JOIN dbo.VanCurrentPosition c ON c.VanId = v.VanId\nWHERE v.IsActive = 1;          -- adjust to your Van table's columns\n```\n\n**If you'd rather have only one table,** this query does 2,000 index seeks and also works well. It can also rebuild the current table from history if that table ever goes wrong:\n\n```sql\nSELECT v.VanId, p.*\nFROM dbo.Van v\nCROSS APPLY (SELECT TOP (1) RecordedAtUtc, Latitude, Longitude, HeadingDeg, SpeedKmh\n             FROM dbo.VanPosition p WHERE p.VanId = v.VanId\n             ORDER BY p.RecordedAtUtc DESC) p;\n```\n\nAvoid the obvious versions: `ROW_NUMBER() OVER (PARTITION BY VanId \u2026) = 1`, or joining to `GROUP BY VanId, MAX(...)`. Both read every stored row. They're fast in testing and take minutes after a few months.\n\n**Deleting old history:**\n\n```sql\nCREATE PROCEDURE dbo.PurgeVanPositions @KeepDays int = 90 AS\nBEGIN\n    SET NOCOUNT ON;\n    DECLARE @cutoff datetime2(3) = DATEADD(day, -@KeepDays, SYSUTCDATETIME()), @n int = 1;\n    WHILE @n > 0\n    BEGIN\n        DELETE TOP (4000) FROM dbo.VanPosition WHERE RecordedAtUtc < @cutoff;  -- under the 5,000-lock escalation threshold\n        SET @n = @@ROWCOUNT;\n        WAITFOR DELAY '00:00:00.200';\n    END\nEND\n```\n\nAzure SQL Database has no SQL Agent, so schedule this nightly with Elastic Jobs or an Azure Functions timer. The job is safe to run twice. Add one alert: if `MIN(RecordedAtUtc)` is older than the retention period plus 2 days, the job has stopped running.\n\n## API, tablet and map\n- **Van ID:** the API looks up the van from the tablet's credential. If it trusted a van ID in the request body, any tablet could move any van on the map.\n- **Batches:** the tablet saves positions while offline and sends them oldest first, up to 500 per request.\n- **Retries:** use exponential backoff with random delay. Otherwise, after a short App Service or database outage, all 2,000 tablets retry at the same instant.\n- **Background tracking:** make sure the app keeps reporting when it's in the background (on Android that means a foreground service). In practice this is the most common reason vans drop off the map.\n- **Map polling:** poll every 10\u201315 seconds and fetch all 2,000 rows, about 200 KB of JSON and much less compressed. Positions are only 30 seconds fresh anyway, so you don't need SignalR or \"changes since\" polling.\n- **Staleness:** grey out vans whose `AgeSeconds` is over about 2 minutes. That way \"parked\" and \"not reporting\" look different.\n- **One health number:** the share of vans on shift with a position under 2 minutes old. Alert when it drops. It catches a broken API, an expired certificate or a bug in the tablet app. Server error logs miss these because the requests never arrive.\n\n## Open questions\n- **Retention and off-shift tracking:** how long must history be kept, and should tracking stop when a shift ends? Driver location is employees' personal data in most countries, so agree this with HR or legal. The number goes into `@KeepDays`.\n- **Tablet swaps:** does each tablet stay in one van, or do they get swapped? That decides how the API maps a credential to a van.\n\nSources: Kleppmann, *Designing Data-Intensive Applications* pp. 290, 471, 517; Nygard, *Release It!* pp. 124\u2013125; Schwartz et al., *High Performance MySQL* p. 208; Beyer et al., *The Site Reliability Workbook* pp. 21, 233; OWASP Authorization Cheat Sheet.",
+ "ttft_ms": 2449,
+ "type": "result",
+ "duration_ms": 314831,
+ "uuid": "79db9e87-e427-4bf3-b387-cdbb03989e68",
+ "ttft_stream_ms": 1976,
+ "time_to_request_ms": 1045,
+ "first_content_frame_ms": 1977,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
