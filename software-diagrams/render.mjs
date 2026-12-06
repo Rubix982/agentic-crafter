@@ -27,8 +27,9 @@ const mermaidJs = require.resolve("mermaid/dist/mermaid.min.js");
 function headlessShell(dir) {
   const root = path.join(dir, "browsers", "chrome-headless-shell");
   if (!fs.existsSync(root)) return null;
-  for (const ver of fs.readdirSync(root).sort().reverse()) {
-    for (const sub of fs.readdirSync(path.join(root, ver))) {
+  const dirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  for (const ver of dirs(root).sort().reverse()) {   // skips the installer's .metadata file
+    for (const sub of dirs(path.join(root, ver))) {
       for (const exe of ["chrome-headless-shell", "chrome-headless-shell.exe"]) {
         const p = path.join(root, ver, sub, exe);
         if (fs.existsSync(p)) return p;

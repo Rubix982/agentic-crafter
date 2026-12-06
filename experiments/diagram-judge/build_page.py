@@ -44,7 +44,7 @@ def md(text, images=None):
             lang = l.strip()[3:].strip(); i += 1; buf = []
             while i < len(lines) and not lines[i].strip().startswith("```"): buf.append(lines[i]); i += 1
             if lang == "mermaid" and images:
-                out.append(f'<figure><img src="{images.pop(0)}" alt="diagram"></figure>'); i += 1; continue
+                im = images.pop(0); out.append(f'<figure><a href="{im}" target="_blank" title="Open full size"><img src="{im}" alt="diagram"></a></figure>'); i += 1; continue
             out.append("<pre>" + html.escape("\n".join(buf)) + "</pre>"); i += 1; continue
         if l.strip().startswith("|"):
             rows = []
@@ -71,58 +71,73 @@ def md(text, images=None):
         while i < len(lines) and lines[i].strip() and not re.match(r"^\s*([-*]|\d+\.)\s+|^\s*\||^#|^\s*```", lines[i]): buf.append(lines[i].strip()); i += 1
         out.append(f"<p>{inline(' '.join(buf))}</p>")
     return "\n".join(out)
-key, sections = {}, []
-for slug, name in COS:
+key, sections, tabs = {}, [], []
+for n, (slug, name) in enumerate(COS):
     r, rp = assemble(slug)
     arms = ["R", "Rp"]; random.Random(f"E-073-{slug}").shuffle(arms)
     labels = dict(zip("AB", arms)); key[slug] = labels
     texts = {"R": r, "Rp": rp}
     imgs = {a: render(slug, a, texts[a]) for a in texts}
-    designs = "".join(f'<article class="design" id="{slug}-{lab}"><h2>{name} · Version {lab}</h2><div class="words">{len(re.sub(r"```mermaid.*?```", "", texts[a], flags=re.S).split())} words</div>{md(texts[a], imgs[a])}</article>'
-                      for lab, a in labels.items())
-    nav = " · ".join(f'<a href="#{slug}-{lab}">Version {lab}</a>' for lab in "AB")
-    form = f'<div class="rate"><h3>Your rating · {name}</h3>'
+    panels = "".join(
+        f'<div class="panel"><div class="ph">{name} · Version {lab} <span>{len(re.sub(r"```mermaid.*?```", "", texts[a], flags=re.S).split())} words</span></div>'
+        f'<div class="doc">{md(texts[a], imgs[a])}</div></div>' for lab, a in labels.items())
+    form = f'<div class="panel rate"><div class="ph">Your rating · {name}</div><div class="doc">'
+    form += '<p class="hint">Score each version from 1 (poor) to 10 (excellent). Click a diagram to open it full size.</p>'
     for q, text in QS:
-        form += f'<p class="crit">{html.escape(text)}</p>' + "".join(
-            f'<label>Version {lab}: <select name="{slug}-{q}-{lab}"><option value="">score</option>' + "".join(f"<option>{n}</option>" for n in range(1, 11)) + "</select></label> " for lab in "AB")
-    form += ('<div class="best">Which would you hand over? ' + "".join(f'<label><input type="radio" name="{slug}-prefer" value="{lab}"> {lab}</label> ' for lab in "AB") + "</div>"
-             + f'<textarea name="{slug}-notes" rows="3" placeholder="Notes (optional): what made the difference"></textarea></div>')
-    sections.append(f'<section class="company"><h1>{name}</h1><p class="nav">{nav} · <a href="#{slug}-rate">Rate</a></p>{designs}<div id="{slug}-rate">{form}</div></section>')
-page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blind rating · first-release designs</title>
+        form += (f'<div class="q"><p>{html.escape(text)}</p><div class="pair">'
+                 + "".join(f'<label>{lab} <select name="{slug}-{q}-{lab}"><option value=""></option>' + "".join(f"<option>{k}</option>" for k in range(1, 11)) + "</select></label>" for lab in "AB")
+                 + "</div></div>")
+    form += ('<div class="q"><p>4. Which would you hand over?</p><div class="pair">'
+             + "".join(f'<label><input type="radio" name="{slug}-prefer" value="{lab}"> {lab}</label>' for lab in "AB") + "</div></div>"
+             + f'<textarea name="{slug}-notes" rows="5" placeholder="Notes (optional): what made the difference"></textarea>'
+             + (f'<p class="next"><button data-tab="{COS[n + 1][0]}">Next: {COS[n + 1][1]} →</button></p>' if n + 1 < len(COS) else '<p class="next"><button id="show2">Done: show results</button></p>')
+             + "</div></div>")
+    sections.append(f'<section class="co" id="co-{slug}"{"" if n == 0 else " hidden"}>{panels}{form}</section>')
+    tabs.append(f'<button class="tab{" on" if n == 0 else ""}" data-tab="{slug}">{name}</button>')
+page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Blind rating, round 2</title>
 <style>
-body{{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1d1f;background:#fafaf8;margin:0}}
-main{{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 6rem}}
-h1{{font-size:1.7rem;margin:3rem 0 .3rem}} h2{{font-size:1.25rem;margin:0 0 .2rem}} h3{{font-size:1.05rem}} h4,h5,h6{{font-size:1rem}}
-.intro{{background:#fff;border:1px solid #e4e2dc;border-radius:10px;padding:1rem 1.25rem}}
-.design{{background:#fff;border:1px solid #e4e2dc;border-radius:10px;padding:1.25rem 1.5rem;margin:1.5rem 0}}
-.words{{color:#6b6b6b;font-size:.85rem;margin-bottom:.8rem}} .nav{{font-size:.9rem}}
-table{{border-collapse:collapse;width:100%;font-size:.9rem;margin:.8rem 0}} th,td{{border:1px solid #e4e2dc;padding:.35rem .5rem;text-align:left;vertical-align:top}} th{{background:#f3f2ee}}
-pre{{background:#f3f2ee;padding:.75rem;border-radius:6px;overflow-x:auto;font-size:.8rem;line-height:1.4}} code{{font-size:.88em}}
-.codelabel{{font-size:.78rem;color:#6b6b6b;margin-top:.8rem}}
-details{{background:#fff;border:1px dashed #cfcac0;border-radius:10px;padding:.6rem 1rem;margin:1rem 0}} summary{{cursor:pointer;color:#4a4a4a}}
-.rate{{background:#fffbea;border:1px solid #e8d98a;border-radius:10px;padding:1rem 1.25rem;margin:1.5rem 0}} .crit{{font-size:.9rem;color:#4a4a4a}}
-select,textarea{{font:inherit}} textarea{{width:100%;box-sizing:border-box;margin-top:.6rem}} .best{{margin-top:.6rem}}
-#out{{width:100%;height:9rem;font:13px monospace}} button{{font:inherit;padding:.45rem .9rem;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}}
-figure{{margin:1rem 0}} figure img{{max-width:100%;height:auto;border:1px solid #eee;border-radius:6px;background:#fff}}
-</style></head><body><main>
-<div class="intro"><h1 style="margin-top:0">Blind rating, round 2</h1>
-<p>The same two companies as last time. For each, two versions of one first-release design, labelled A and B in a random order. Read both, then answer the three questions for each version and say which you would hand over. Your answers are kept in this browser as you go.</p>
-<p>When both companies are rated, press <strong>Show results</strong> at the bottom and paste the text into the chat.</p></div>
+*{{box-sizing:border-box}} html,body{{height:100%;margin:0}}
+body{{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1d1f;background:#f3f2ee;display:flex;flex-direction:column}}
+header{{display:flex;align-items:center;gap:.75rem;padding:.55rem 1rem;background:#fff;border-bottom:1px solid #e0ddd5;flex:0 0 auto}}
+header h1{{font-size:1rem;margin:0 1rem 0 0;font-weight:600}} header .sp{{flex:1}} header small{{color:#6b6b6b}}
+.tab{{font:inherit;padding:.35rem .9rem;border:1px solid #d4d0c6;border-radius:999px;background:#fff;cursor:pointer}} .tab.on{{background:#1d1d1f;color:#fff;border-color:#1d1d1f}}
+button{{font:inherit;padding:.4rem .85rem;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}}
+.co{{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr 20rem;gap:.75rem;padding:.75rem;min-height:0}} .co[hidden]{{display:none}}
+.panel{{background:#fff;border:1px solid #e0ddd5;border-radius:10px;display:flex;flex-direction:column;min-height:0}}
+.ph{{flex:0 0 auto;padding:.55rem 1rem;border-bottom:1px solid #eee;font-weight:600;background:#faf9f6;border-radius:10px 10px 0 0}} .ph span{{font-weight:400;color:#6b6b6b;font-size:.85rem;margin-left:.4rem}}
+.doc{{flex:1 1 auto;overflow-y:auto;padding:.4rem 1.1rem 2rem}}
+.doc h3{{font-size:1.15rem}} .doc h4,.doc h5{{font-size:1rem}}
+table{{border-collapse:collapse;width:100%;font-size:.85rem;margin:.6rem 0}} th,td{{border:1px solid #e4e2dc;padding:.3rem .45rem;text-align:left;vertical-align:top}} th{{background:#f3f2ee}}
+pre{{background:#f3f2ee;padding:.6rem;border-radius:6px;overflow-x:auto;font-size:.78rem}} code{{font-size:.88em}}
+figure{{margin:.8rem 0}} figure img{{max-width:100%;height:auto;border:1px solid #eee;border-radius:6px;background:#fff;cursor:zoom-in}}
+.rate .doc{{padding-top:.6rem}} .hint{{font-size:.85rem;color:#6b6b6b}} .q{{border-top:1px solid #f0eee8;padding:.5rem 0}} .q p{{margin:.2rem 0 .45rem;font-size:.88rem}}
+.pair{{display:flex;gap:1.2rem}} select{{font:inherit;padding:.15rem .3rem}} textarea{{width:100%;font:inherit;margin-top:.5rem}}
+.next{{margin-top:.8rem}}
+#res{{position:fixed;inset:auto 1rem 1rem auto;width:28rem;background:#fff;border:1px solid #ccc;border-radius:10px;padding:1rem;box-shadow:0 6px 30px rgba(0,0,0,.15)}} #res[hidden]{{display:none}}
+#out{{width:100%;height:8rem;font:12px monospace}}
+@media (max-width:1100px){{.co{{grid-template-columns:1fr;overflow-y:auto}} .panel{{min-height:70vh}}}}
+</style></head><body>
+<header><h1>Blind rating, round 2</h1>{''.join(tabs)}<small>Two versions of one design, A and B in a random order. Read side by side, then rate on the right.</small><span class="sp"></span><button id="show">Show results</button></header>
 {''.join(sections)}
-<h1>Results</h1><p><button id="show">Show results</button> <button id="copy">Copy</button></p><textarea id="out" readonly></textarea>
-</main><script>
+<div id="res" hidden><p style="margin-top:0">Copy this and paste it into the chat.</p><textarea id="out" readonly></textarea><p><button id="copy">Copy</button> <button id="close">Close</button></p></div>
+<script>
 const KEY='e073-ratings';const st=JSON.parse(localStorage.getItem(KEY)||'{{}}');
 document.querySelectorAll('select,textarea[name],input[type=radio]').forEach(el=>{{
   const v=st[el.name]; if(v!==undefined){{ if(el.type==='radio') el.checked=(el.value===v); else el.value=v; }}
   el.addEventListener('change',()=>{{ st[el.name]=el.value; localStorage.setItem(KEY,JSON.stringify(st)); }});
   if(el.tagName==='TEXTAREA') el.addEventListener('input',()=>{{ st[el.name]=el.value; localStorage.setItem(KEY,JSON.stringify(st)); }});
 }});
-document.getElementById('show').onclick=()=>{{ const r={{experiment:'E-073'}};
-  ['wonderly','webflow'].forEach(c=>{{ r[c]={{prefer:st[c+'-prefer']||null,notes:st[c+'-notes']||''}};
+function tab(slug){{ document.querySelectorAll('.co').forEach(s=>s.hidden=(s.id!=='co-'+slug));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===slug)); }}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function results(){{ const r={{experiment:'E-073'}};
+  {json.dumps([s for s, _ in COS])}.forEach(c=>{{ r[c]={{prefer:st[c+'-prefer']||null,notes:st[c+'-notes']||''}};
     ['overall','opening','diagrams'].forEach(q=>{{ r[c][q]={{}}; ['A','B'].forEach(l=>r[c][q][l]=st[c+'-'+q+'-'+l]?Number(st[c+'-'+q+'-'+l]):null); }}); }});
-  document.getElementById('out').value=JSON.stringify(r); }};
+  document.getElementById('out').value=JSON.stringify(r); document.getElementById('res').hidden=false; }}
+document.getElementById('show').onclick=results; const s2=document.getElementById('show2'); if(s2) s2.onclick=results;
 document.getElementById('copy').onclick=()=>{{ const o=document.getElementById('out'); o.select(); document.execCommand('copy'); }};
+document.getElementById('close').onclick=()=>document.getElementById('res').hidden=true;
 </script></body></html>"""
 L.mkdir(exist_ok=True)
 (L / "rate.html").write_text(page); (L / "key.json").write_text(json.dumps(key))
-print("page written; words per version:", {s: [len(t.split()) for t in assemble(s)] for s, _ in COS})
+print("page written")
