@@ -6,7 +6,8 @@
 // Writes OUTDIR/<name>-<n>.svg and .png, and prints one line per diagram: ok, or the Mermaid error.
 //
 // Needs mermaid and puppeteer-core installed in a folder ($MERMAID_TOOLS, <this folder>/tools, or <repo>/tools/mermaid),
-// and a Chromium-based browser ($DIAGRAM_BROWSER, default Dia). It loads mermaid.min.js from disk; no network.
+// and a Chromium browser: $DIAGRAM_BROWSER, or Chrome's headless shell under <tools>/browsers. It loads mermaid.min.js
+// from disk; no network.
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -22,7 +23,25 @@ if (!tools) {
 const require = createRequire(path.join(tools, "package.json"));
 const puppeteer = require("puppeteer-core");
 const mermaidJs = require.resolve("mermaid/dist/mermaid.min.js");
-const browserPath = process.env.DIAGRAM_BROWSER || "/Applications/Dia.app/Contents/MacOS/Dia";
+// Default: Chrome's headless shell installed in the tools folder (never opens a window). Find the newest one.
+function headlessShell(dir) {
+  const root = path.join(dir, "browsers", "chrome-headless-shell");
+  if (!fs.existsSync(root)) return null;
+  for (const ver of fs.readdirSync(root).sort().reverse()) {
+    for (const sub of fs.readdirSync(path.join(root, ver))) {
+      for (const exe of ["chrome-headless-shell", "chrome-headless-shell.exe"]) {
+        const p = path.join(root, ver, sub, exe);
+        if (fs.existsSync(p)) return p;
+      }
+    }
+  }
+  return null;
+}
+const browserPath = process.env.DIAGRAM_BROWSER || headlessShell(tools);
+if (!browserPath) {
+  console.error("no browser: install Chrome's headless shell into the tools folder (see Setup in SKILL.md) or set DIAGRAM_BROWSER");
+  process.exit(3);
+}
 
 const [input, outdir] = process.argv.slice(2);
 if (!input || !outdir) { console.error("usage: node render.mjs INPUT(.mmd|.md) OUTDIR"); process.exit(2); }

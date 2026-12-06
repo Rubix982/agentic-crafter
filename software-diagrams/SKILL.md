@@ -37,9 +37,10 @@ Once per machine, in a tools folder (this project uses `tools/mermaid/`, gitigno
 mkdir -p tools/mermaid && cd tools/mermaid
 echo '{"private":true}' > package.json
 PUPPETEER_SKIP_DOWNLOAD=1 npm install --ignore-scripts mermaid puppeteer-core
+node_modules/.bin/browsers install chrome-headless-shell@stable --path "$PWD/browsers"   # about 100 MB, never opens a window
 ```
 
-`render.mjs` looks for the tools in `$MERMAID_TOOLS`, then `<this folder>/tools`, then `../tools/mermaid`; it drives the browser in `$DIAGRAM_BROWSER` (default `/Applications/Dia.app/Contents/MacOS/Dia`; any Chromium-based browser works). It loads `mermaid.min.js` from disk and makes no network calls. Mermaid's own `mmdc` command did not work with Dia (its request interception returned 404s), which is why this renderer exists.
+`render.mjs` looks for the tools in `$MERMAID_TOOLS`, then `<this folder>/tools`, then `../tools/mermaid`, and drives Chrome's headless shell from `<tools>/browsers`, or the browser in `$DIAGRAM_BROWSER`. It loads `mermaid.min.js` from disk and makes no network calls. Desktop browsers were tried first: Dia worked but opened a visible demo window on every run, and Arc never answered the browser-control handshake. Mermaid's own `mmdc` command failed under Dia (its request interception returned 404s), which is why this renderer exists.
 
 ## Limits
 
