@@ -1,0 +1,6 @@
+wonderly | R'''=A | overall R''' 10 vs R' 10 | reasons R''' 9 vs R' 6 | effort R''' 9 vs R' 6 | hand over: R'''
+webflow | R'''=B | overall R''' 10 vs R' 10 | reasons R''' 9 vs R' 6 | effort R''' 9 vs R' 9 | hand over: R'''
+overall: R''' above R' in 0 of 2, tied in 2
+reasons: R''' above R' in 2 of 2, tied in 0
+effort: R''' above R' in 1 of 2, tied in 1
+prediction 1: holds (both)

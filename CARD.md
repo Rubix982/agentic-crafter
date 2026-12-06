@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 235 · Does the body of a design read better as a story? (E-081, T-044) · 2026-12-06
 
 1. **WHERE WE ARE.** A plain opening and context-first diagrams won the
@@ -32,7 +36,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The most valuable parts of every design
    stay the hardest to read.
 
-## Closed cards
+   **Result.** First branch: the rewrite scored 9 against 6 on following
+   the reasons for both designs, and the user would hand over the
+   rewritten version of both (effort 9 vs 6 and 9 vs 9; overall tied at
+   10). The brains now write those parts as short paragraphs.
 
 ### Card 234 · Does a check the reader can do themselves earn trust? (E-080, T-043) · 2026-12-06
 

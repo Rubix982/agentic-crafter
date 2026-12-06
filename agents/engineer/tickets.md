@@ -2371,7 +2371,7 @@ hand; report scores against the E-079 detection limit; decide.
 
 ### E-081 · The body of a design as a story, rated by the user (T-044)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2388,6 +2388,13 @@ user rates; score.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- experiments/story-judge/ (design.md, build_page.py, keep_terms.json, ratings.json, score.py, result.txt, results.md; rewrites, page and key in local/, gitignored)
+- system-design-brain/SKILL.md → Output, story-form bullet
+- crafter/SKILL.md → round trip step 4
+- agents/shared/findings.md → [E-081]; agents/shared/decisions.md → [E-081]
+
+**Closed:** 2026-12-06
 
 **Closed:** —

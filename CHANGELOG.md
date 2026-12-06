@@ -311,3 +311,11 @@
 - [E-077] Dated sources: judge doubt of post-cutoff cases 6 of 24 to 0; headline-only sources caused 2 false "misreports"; company brain gives publisher and date — experiments/source-dates/; T-021 answered
 - Threads: T-038 parked (the user will not pay OpenAI or Google)
 - Billed this stretch: $6.71 (session total $24.39)
+
+## 2026-12-06 · Session (noise, reader checks, story body)
+
+- [E-078] System-design brain with pilot-sized caps: 3 of 3 framed first replies named products with prices before the build — experiments/build-or-buy/results-e078.md; T-005 answered
+- [E-079] The blind-judge tests see about 1.0 point against plain and 1.4 between versions at 24 judgments; bars now come from noise.py — experiments/noise/; T-042 answered
+- [E-080] A check the reader can do instead of run claims: 8 of 8 complied, Sonnet doubts 4 of 16 to 0; coding brain step 7 — experiments/public-briefs/results-e080.md; T-043 answered
+- [E-081] The user, blind: deferred and failure sections as short paragraphs scored 9/9 vs 6/6 for following the reasons, handed over for both; rule in the system-design brain's Output and crafter — experiments/story-judge/; T-044 answered
+- Billed this stretch: $4.99 (E-078 $2.96, E-080 $2.03); session total $29.38

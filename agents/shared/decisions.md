@@ -454,3 +454,11 @@ _Date: 2026-12-06_
 **Decision:** coding-styles-brain/SKILL.md Workflow gains step 7: include one small case the reader can work through or run (input, expected output, why); never say code was run, tested or timed.
 **Rationale:** E-080: doubt fell from 4 of 16 to 0 with all answers complying; E-069's "show the run" step had left it at 4.
 **Revisit if:** A judge or person doubts the checks themselves, or answers start padding with asserts that do not bear on the change.
+
+## [E-081] Decision: designs write the deferred and failure parts as short paragraphs
+
+_Date: 2026-12-06_
+
+**Decision:** system-design-brain/SKILL.md Output and crafter's round trip (step 4) say to write what is deferred and the decisions that prevent failures as short chains in paragraphs (what is at stake, what goes wrong in this system, then the decisions; for deferred items, what and why it can wait), expecting those parts to run about two thirds longer.
+**Rationale:** E-081: 9 and 9 against 6 and 6 for following the reasons, and the user would hand over the rewrite for both designs.
+**Revisit if:** Another reader, or the same reader on longer designs, finds the extra length costs more than the paragraphs give, or a test that holds length fixed shows the gain is the words, not the form.

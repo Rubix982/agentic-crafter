@@ -222,3 +222,10 @@ _Date: 2026-12-06_
 
 On E-051's eight Code Review questions, the coding brain told to include one case the reader can check by hand (an input, the expected output, and why) and never to say code was run put asserts or an expected output in all eight answers. The Sonnet judge, which had doubted the brain's runs in 4 of 16 judgments both when they were claimed (E-051) and when they were shown (E-069), doubted none, and credited the checks in 6 ("its asserts and walk-through are concrete", "a runnable check"). Scores moved within the 1.1 points this design can detect (experiments/public-briefs/results-e080.md).
 Confidence: medium (eight questions, one judge model, counts read by the card author).
+
+## [E-081] Finding: the deferred and failure sections read better to this reader as short paragraphs
+
+_Date: 2026-12-06_
+
+The user rated, side by side and blind, the two first-release designs they preferred in E-073 against the same text with only two sections rewritten as short paragraphs: what is deferred, and the decisions grouped by the failure each prevents (what is at stake, what goes wrong without the decision, then the decisions; every decision's terms checked present by script). For following why each decision is there, the rewrite scored 9 and 9 against 6 and 6; for reading without going back, 9 against 6 and 9 against 9; overall tied at 10. The user would hand over the rewrite for both: "not as a bullet point, but actual explanations and talking points"; "more content written properly as paragraphs". The two sections grew by 71% and 62% (experiments/story-judge/results.md).
+Confidence: medium (one reader, two designs; form and length changed together; the reader asked for the change and could tell the versions apart).

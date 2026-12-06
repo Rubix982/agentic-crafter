@@ -389,8 +389,8 @@ kept from going stale?
 
 ### T-044 · Should the body of a design read like a story, not a list?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-041
 **Opened:** 2026-12-06
 **Question:** In E-073 the user found the deferred and failure-prevention sections ("losing capital", "trust") valuable but "written so succinctly, they don't read like a story" and "mentally taxing"; would rewriting those sections as short chains (the situation, what goes wrong, the decision that prevents it) score higher with the same reader, and at what cost in length?
-**Answer:** —
+**Answer:** Yes, for this reader, [E-081]: with every decision kept, the deferred and failure sections rewritten as short paragraphs (what is at stake, what goes wrong, then the decision) scored 9 and 9 against 6 and 6 for following the reasons, and the user would hand over that version of both; those sections ran about two thirds longer (+71%, +62%). Shipped in the system-design brain's Output and crafter's round trip.

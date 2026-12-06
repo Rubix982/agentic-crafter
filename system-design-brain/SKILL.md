@@ -65,6 +65,15 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
   software-diagrams skill, starting from the system's context, not its
   internals. (A reader rated the same design text opened this way 8 and 10
   against 5 and 5, and its diagrams 10 and 10 against 5 and 6, E-073.)
+- Write the parts on what is deferred and on the decisions that prevent
+  failures as short chains in paragraphs, not bullet lists. For each
+  failure: what is at stake, what goes wrong without the decision (one
+  case in this system), then the decisions. For each deferred item: what
+  it is and why it can wait. Expect these parts to run about two thirds
+  longer. (The same reader scored designs with these parts rewritten this
+  way 9 and 9 for following why each decision is there, against 6 and 6
+  for the compressed text, and would hand over the rewritten version of
+  both, E-081.)
 - The design, written for this team, with a card's point folded in only
   where it changed the design. Keep books, pages and failure stories out of
   the body unless one is the reason for a decision; then a clause.
