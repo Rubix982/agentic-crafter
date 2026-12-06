@@ -13,7 +13,25 @@
 
 ## Live card
 
-None open.
+### Card 223 · Are Claude's unit tests shallow or brittle in the hard case? (E-070, T-017) · 2026-12-06
+
+1. **WHERE WE ARE.** With collaborators passed in, Opus's tests caught 20
+   of 20 seeded bugs in 6 of 6 runs (E-033); the hard cases (a library
+   called directly, the clock, partial failure) are untested.
+2. **WHAT WE ARE DOING.** Give Opus a 44-line billing job that calls the
+   payment library and the clock directly, ask it only for unit tests, and
+   run those tests against 20 seeded bugs and 3 behaviour-preserving
+   rewrites, plain and with the coding brain, three runs each.
+3. **WHY.** It is not known whether the user's report (Claude struggles to
+   write complex unit tests) shows up as missed bugs, as brittle tests, or
+   not at all on code like this.
+4. **WHAT IS AFFECTED.** T-017; the coding brain's testing cards and
+   Limits; findings.
+5. **CONCLUSION IF WE DO IT.** If the plain tests miss bugs or break on
+   rewrites, the misses are named and become the next card's target. If
+   not, the complaint is not reproduced on this task, and T-017 says so.
+6. **CONSEQUENCE OF NOT DOING IT.** The user's complaint stays untested in
+   the cases where it is most likely to be true.
 
 ## Closed cards
 

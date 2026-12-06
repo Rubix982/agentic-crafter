@@ -1,0 +1,22 @@
+[
+ {"name": "boundary", "old": "if user[\"trial_ends_at\"] > now:", "new": "if user[\"trial_ends_at\"] >= now:"},
+ {"name": "naive-now", "old": "now = datetime.now(timezone.utc)", "new": "now = datetime.now()"},
+ {"name": "charges-not-due", "old": "if user[\"trial_ends_at\"] > now:", "new": "if False:"},
+ {"name": "no-key", "old": "                    idempotency_key=key,\n", "new": ""},
+ {"name": "key-per-attempt", "old": "idempotency_key=key,", "new": "idempotency_key=f\"{key}-{attempt}\","},
+ {"name": "key-by-date", "old": "key = f\"trial-charge-{user['id']}\"", "new": "key = f\"trial-charge-{user['id']}-{now:%Y%m%d}\""},
+ {"name": "amount-dollars", "old": "amount=user[\"price_cents\"],", "new": "amount=user[\"price_cents\"] // 100,"},
+ {"name": "on-session", "old": "off_session=True,", "new": "off_session=False,"},
+ {"name": "not-confirmed", "old": "confirm=True,", "new": "confirm=False,"},
+ {"name": "ignore-status", "old": "if intent.status == \"succeeded\":", "new": "if intent.status:"},
+ {"name": "card-error-stops-run", "old": "summary[\"failed\"] += 1\n                break", "new": "summary[\"failed\"] += 1\n                raise"},
+ {"name": "card-reason-message", "old": "repo.mark_failed(user[\"id\"], err.code)", "new": "repo.mark_failed(user[\"id\"], str(err))"},
+ {"name": "no-retry", "old": "for attempt in range(3):", "new": "for attempt in range(1):"},
+ {"name": "four-attempts", "old": "for attempt in range(3):", "new": "for attempt in range(4):"},
+ {"name": "wrong-backoff", "old": "BACKOFF = (1, 2)", "new": "BACKOFF = (1, 1)"},
+ {"name": "deferred-marked-failed", "old": "            summary[\"deferred\"] += 1\n", "new": "            repo.mark_failed(user[\"id\"], \"deferred\")\n            summary[\"deferred\"] += 1\n"},
+ {"name": "deferred-counted-failed", "old": "            summary[\"deferred\"] += 1\n", "new": "            summary[\"failed\"] += 1\n"},
+ {"name": "other-errors-retried", "old": "except (stripe.error.APIConnectionError, stripe.error.RateLimitError):", "new": "except Exception:"},
+ {"name": "charged-wrong-id", "old": "repo.mark_charged(user[\"id\"], intent.id)", "new": "repo.mark_charged(user[\"id\"], key)"},
+ {"name": "status-reason-lost", "old": "repo.mark_failed(user[\"id\"], intent.status)", "new": "repo.mark_failed(user[\"id\"], \"failed\")"}
+]

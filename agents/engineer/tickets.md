@@ -2049,3 +2049,30 @@ $6.
 - Result: shown when claimed 7 of 7; Sonnet doubts 4 of 16 (unchanged); scores within noise; not shipped.
 
 **Closed:** 2026-12-06
+
+### E-070 · Claude's unit tests where the code calls a library, reads the clock and fails part way (T-017)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** high
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 2h; about $4.20 billed
+
+**Description:**
+Live card Card 223; third of the coding threads the user approved (paid
+runs of about $2–5 each). New folder experiments/test-quality/: task/
+(trial_billing.py with rules in its docstring, a stripe stand-in, 20
+mutants, 3 behaviour-preserving rewrites, reference tests, a deliberately
+coupled suite), testwrite.py (one session writes test_trial_billing.py;
+then wrong tests, bugs caught and brittle tests are measured outside the
+session), design.md with predictions. Validity checks pass at $0. Freeze
+design, task and harness in frozen.sha256 and push before any call; run
+A and B, samples 1–3, in parallel with --budget 1.5; decide the three
+predictions; stop if the total passes $6.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
