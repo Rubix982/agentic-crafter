@@ -373,11 +373,11 @@ kept from going stale?
 
 ### T-042 · Can the coding judge see a quarter-point change at all?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-028
 **Opened:** 2026-12-06
 **Question:** With two samples of six requests, the standard error of a five-request mean is about 0.4 points, so E-068's −0.25 bar could not be told from zero; should future bars be set from the measured noise, and is there a cheaper design (judging C and D side by side, more samples on fewer requests) that can see a quarter point?
-**Answer:** —
+**Answer:** No, [E-079]: from 336 saved judgments, 6 requests × 2 samples × 2 orders can see about 1.0 point against plain and 1.4 between two versions; a quarter point between versions would need about 300 requests. Bars now come from noise.py; smaller effects are measured by counts, which separated conditions this session where scores could not.
 
 ### T-043 · How can an answer make a check believable to a judge who cannot run it?
 

@@ -20,6 +20,11 @@ In order of when they were run:
 | [`code-judge/`](code-judge/) | E-050 (Card 202) | Does the coding-styles brain crowd out code answers, judged blind as in E-047, and does the same revision fix it? Six coding requests. | Yes, then partly: the brain's answers scored 6.54 against plain 8.62 (below in 23 of 24); revised 7.71 against 8.04, best in 8 of 24 against plain's 14, still naming sources. Lost where a refactor changed behaviour. $10.64. |
 | [`public-briefs/`](public-briefs/) | E-051 (Card 203) | Do the revised workflows hold on questions the card author did not write (eight 2026 posts per brain from Ask HN, Software Engineering and Code Review Stack Exchange), under a second judge? | Yes, as level rather than better: within 0.5 of plain or above in 5 of 6 brain-and-judge cells (mean +0.04); the exception is coding under Sonnet, 7.31 against 8.06. |
 
+
+## Sizing a judged comparison (E-079)
+
+At the sizes used so far (6 to 8 requests, 16 to 24 judgments), a blind Claude judge can tell a condition from plain answers only when they differ by about 1 point out of 10, and two conditions from each other only at about 1.4 ([`noise/`](noise/)). Before freezing a judged test, run `noise/noise.py` for its design (or a pilot) and set no bar below the smallest difference it can detect. If the effect worth knowing is smaller, count something instead (planted faults found, checks passed, a named product present, a doubting reason), or grow the number of requests; more orders or samples help less.
+
 Scripts that only read saved data were rerun after the move here on 2026-11-28 and gave identical output: `crowdout.py`, `xu.py`, `greenfield-cue-test/analyze.py`, `retrieval-test/rtest3.py`. Scripts that call a model were not rerun.
 
 The folders moved here from `agents/engineer/workspace/` on 2026-11-28 (E-027). Notes inside them, and older tickets and findings, still give the old paths.

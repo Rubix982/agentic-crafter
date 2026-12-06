@@ -438,3 +438,11 @@ _Date: 2026-12-06_
 **Decision:** coding-styles-brain/SKILL.md gains "A project style profile": follow a project's STYLE.md (or house rules in CLAUDE.md) over the cards' defaults, and offer to write one, one line per dial the team has decided.
 **Rationale:** E-076: 14 of 14 checks with a profile against 2 of 14 without.
 **Revisit if:** A long session with many changes drifts from the profile.
+
+## [E-079] Decision: judged tests set bars from measured noise; smaller effects are counted
+
+_Date: 2026-12-06_
+
+**Decision:** Before freezing a judged comparison, compute its smallest detectable difference with experiments/noise/noise.py and set no bar below it; for effects smaller than about a point, measure a count instead or add requests (experiments/README.md, "Sizing a judged comparison").
+**Rationale:** E-079: the usual design sees about 1.0 point; E-068's 0.25 bar could not be told from zero.
+**Revisit if:** A side-by-side design (two versions in one judgment) is tested and turns out much more precise.

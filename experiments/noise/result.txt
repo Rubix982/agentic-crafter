@@ -1,0 +1,34 @@
+set                            n items    X-A    SE detect | variance: item  sample  order
+E-050 code B                  24     6  -2.08  0.29   0.82 |           0.04   0.54   0.83
+E-050 code C                  24     6  -0.33  0.55   1.55 |           0.86   1.50   0.92
+E-068 code D                  24     6  -0.12  0.40   1.13 |           0.48   0.17   1.62
+E-047 system design B         24     6  -2.46  0.25   0.71 |           0.00   0.67   0.46
+E-047 system design C         24     6  +0.96  0.10   0.28 |           0.00   0.08   0.38
+E-036 company B               24     6  -2.88  0.24   0.67 |           0.17   0.13   0.46
+E-046 company C               24     6  -0.04  0.34   0.95 |           0.24   0.79   0.21
+E-077 company B + sources     24     6  -2.17  0.44   1.22 |           0.62   0.71   0.67
+E-051 code, Opus              16     8  +0.44  0.36   1.01 |           0.81    -     0.44
+E-051 code, Sonnet            16     8  -0.75  0.30   0.84 |           0.28    -     0.88
+E-051 system, Opus            16     8  -0.06  0.33   0.93 |           0.23    -     1.31
+E-051 system, Sonnet          16     8  +0.31  0.21   0.59 |           0.20    -     0.31
+E-051 company, Opus           16     8  +0.19  0.31   0.88 |           0.44    -     0.69
+E-051 company, Sonnet         16     8  +0.09  0.31   0.88 |           0.15    -     1.27
+E-069 code S, Opus            16     8  +0.06  0.49   1.36 |           1.86    -     0.06
+E-069 code S, Sonnet          16     8  -0.50  0.19   0.53 |           0.00    -     1.50
+
+pooled over sets with two samples: {'item': 0.3, 'sample': 0.57, 'order': 0.69}
+
+smallest detectable difference (80% power, 5%), pooled variance, X vs plain | two conditions vs each other:
+    6 items x 2 samples x 2 orders (  24 judgments): 1.00 | 1.41
+    6 items x 2 samples x 4 orders (  48 judgments): 0.94 | 1.33
+    8 items x 1 samples x 2 orders (  16 judgments): 1.09 | 1.55
+    8 items x 1 samples x 4 orders (  32 judgments): 1.01 | 1.43
+    8 items x 2 samples x 2 orders (  32 judgments): 0.86 | 1.22
+   12 items x 2 samples x 2 orders (  48 judgments): 0.70 | 1.00
+   20 items x 1 samples x 2 orders (  40 judgments): 0.69 | 0.98
+   20 items x 1 samples x 4 orders (  80 judgments): 0.64 | 0.91
+   20 items x 2 samples x 2 orders (  80 judgments): 0.55 | 0.77
+   40 items x 1 samples x 2 orders (  80 judgments): 0.49 | 0.69
+   60 items x 1 samples x 2 orders ( 120 judgments): 0.40 | 0.56
+  100 items x 1 samples x 2 orders ( 200 judgments): 0.31 | 0.44
+  300 items x 1 samples x 2 orders ( 600 judgments): 0.18 | 0.25

@@ -2312,3 +2312,33 @@ pilot-sized cap; grade the four items; decide.
 - Process note: the first close-out commit (d8ad20b) carried only the run files because the editing script stopped on a line-wrap mismatch; the records followed in the next commit.
 
 **Closed:** 2026-12-06
+
+### E-079 · How big a change can the blind-judge tests see? (T-042)
+
+**Status:** closed
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h; no billed calls
+
+**Description:**
+Live card Card 233; the user chose T-042 (2026-12-06). New folder
+experiments/noise/: noise.py reads saved verdict files (code-judge,
+sd-judge, company-test, public-briefs, source-dates), splits the
+variance of each condition-minus-plain score difference into item,
+sample and judge-order parts, and reports the standard error and the
+smallest difference each design could detect (80% power, two-sided 5%).
+Then projects the sizes needed to detect 0.25, 0.5 and 1.0 points, and
+writes a sizing rule for future designs into experiments/README.md.
+
+**Blockers:** none
+
+**Spent:** 1h; no billed calls
+
+**Artifacts:**
+- experiments/noise/ (noise.py, result.txt, results.md); experiments/README.md "Sizing a judged comparison"
+- findings and decisions [E-079]; T-042 answered
+- Result: 24 judgments see about 1.0 point against plain and 1.4 between two versions; a 0.25 bar between versions needs about 300 requests.
+
+**Closed:** 2026-12-06

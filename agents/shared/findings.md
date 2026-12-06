@@ -208,3 +208,10 @@ _Date: 2026-12-06_
 
 With caps sized from a pilot, the system-design brain answered E-075's three framed openings (clinic, fleet, food bank): all three first replies named existing products with a price (Jane App and Cliniko at about US$50–200 a month; Samsara, Geotab and Verizon Connect at $20–40 per vehicle per month; SignUp.com, SignUpGenius's free plan or a Google Sheet, free) before the build, said when building still made sense for this user, and gave the code asked for (experiments/build-or-buy/results-e078.md). The rule alone did the same in 5 of 5 (E-075) at a third to a fifth of the cost.
 Confidence: medium (three replies, graded by the card author).
+
+## [E-079] Finding: the blind-judge tests can see about one point, not a quarter
+
+_Date: 2026-12-06_
+
+Across 16 saved sets of three-way blind judgments (336 judgments, E-036 to E-077), the variance of a condition-minus-plain score splits into requests 0.30, a second answer 0.57 and the judge's order 0.69 per judgment. At the usual size (6 requests × 2 samples × 2 orders) the smallest difference detectable at 80% power is about 1.0 point against plain and 1.4 between two versions; 0.25 between versions would need about 300 requests (experiments/noise/results.md). The large effects in this project stand; "level with plain" means within about a point; E-068's 0.25 bar was unreachable.
+Confidence: medium (components estimated from small sets and pooled; rough to a factor of about two).

@@ -17,6 +17,28 @@ None open.
 
 ## Closed cards
 
+### Card 233 · How big a change can the blind-judge tests see? (E-079, T-042) · 2026-12-06
+
+1. **WHERE WE ARE.** E-068 set a bar of 0.25 points on a comparison whose
+   standard error was about 0.55, so the bar could not be told from zero.
+2. **WHAT WE ARE DOING.** Measure, from the verdicts already saved, how
+   much of each score difference is item, sample and judge noise, and the
+   smallest difference each past design could detect.
+3. **WHY.** It is not known how many items, samples and orders a judged
+   comparison needs to see a given effect, so bars have been set by feel.
+4. **WHAT IS AFFECTED.** experiments/README.md (a sizing rule); the
+   designs of T-043 and later judged tests; how past near-misses read.
+5. **CONCLUSION IF WE DO IT.** If the smallest detectable difference is
+   near 1 point, bars below that are dropped from designs and counts are
+   preferred; if it is near 0.25, past null results deserve a second look.
+6. **CONSEQUENCE OF NOT DOING IT.** Designs keep setting bars that their
+   size cannot reach, as E-068 did.
+
+   **Result.** First branch: the usual 24-judgment design sees about 1.0
+   point against plain and 1.4 between versions; 0.25 between versions
+   needs about 300 requests. Bars now come from noise.py, and counts are
+   preferred for smaller effects.
+
 ### Card 232 · Does the brain's own build-or-buy step work in first replies? (E-078, T-005) · 2026-12-06
 
 1. **WHERE WE ARE.** The one-sentence rule works (5 of 5, E-075); the
