@@ -1,0 +1,21 @@
+{
+ "id": 301067,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "V"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "All three correctly say version 1 is better, find the islower bug, and recommend returning the result and using join. Y is the cleanest and has no errors. X adds a claim about an attempted benchmark that wasn't needed. Z has a small error: it says 'item2Name' becomes 'item_2_name' in version 2, but version 2 would give 'item_2_name' only because the digit is treated as non-lower, and that example is fine. Z also ends with a padded citation list, which pulls its score down slightly. The 'CamelCase' leading-underscore note in Z is useful, though.",
+  "best_note": "Y"
+ },
+ "cost": 0.01371,
+ "raw": "{\"scores\":{\"X\":8,\"Y\":8,\"Z\":7},\"best\":\"Y\",\"reason\":\"All three correctly say version 1 is better, find the islower bug, and recommend returning the result and using join. Y is the cleanest and has no errors. X adds a claim about an attempted benchmark that wasn't needed. Z has a small error: it says 'item2Name' becomes 'item_2_name' in version 2, but version 2 would give 'item_2_name' only because the digit is treated as non-lower, and that example is fine. Z also ends with a padded citation list, which pulls its score down slightly. The 'CamelCase' leading-underscore note in Z is useful, though.\",\"best_note\":\"Y\"}"
+}

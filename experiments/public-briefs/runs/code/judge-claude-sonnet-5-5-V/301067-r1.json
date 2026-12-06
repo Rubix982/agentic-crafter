@@ -1,0 +1,20 @@
+{
+ "id": 301067,
+ "rep": 1,
+ "labels": {
+  "X": "V",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "All three correctly identify the isupper/islower bug, the value of returning instead of printing, and the join idiom, and they differ only in small details. X is slightly better because its asserts and walk-through are concrete and it notes the leading-capital edge case. Y has a minor flaw: it lists the dropped output label as a difference, but the label is printed in main in both versions, so the point is weak. It also includes a remark about being unable to run a benchmark. Z is solid but has no assert-style check of its own, and it only mentions `__main__` in passing."
+ },
+ "cost": 0.013542499999999999,
+ "raw": "{\"scores\":{\"X\":8,\"Y\":8,\"Z\":8},\"best\":\"X\",\"reason\":\"All three correctly identify the isupper/islower bug, the value of returning instead of printing, and the join idiom, and they differ only in small details. X is slightly better because its asserts and walk-through are concrete and it notes the leading-capital edge case. Y has a minor flaw: it lists the dropped output label as a difference, but the label is printed in main in both versions, so the point is weak. It also includes a remark about being unable to run a benchmark. Z is solid but has no assert-style check of its own, and it only mentions `__main__` in passing.\",\"best\":\"X\"}"
+}

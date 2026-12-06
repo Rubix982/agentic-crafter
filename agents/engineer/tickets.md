@@ -2345,7 +2345,7 @@ writes a sizing rule for future designs into experiments/README.md.
 
 ### E-080 · A check the reader can do themselves, instead of "I ran it" (T-043)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-06
@@ -2360,6 +2360,11 @@ hand; report scores against the E-079 detection limit; decide.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 1h; $2.03 billed
 
-**Closed:** —
+**Artifacts:**
+- experiments/public-briefs/ (design-e080.md, e080.py, skill-v.md, frozen-e080.sha256 pushed in dcfb5fb before any call; e080-log.txt; results-e080.md; verdicts in runs/code/judge-claude-sonnet-5-5-V/; answers local)
+- coding-styles-brain/SKILL.md Workflow step 7 and Limits; findings and decisions [E-080]; T-043 answered
+- Result: compliance 8 of 8; Sonnet doubts 0 of 16 (before 4); credits 6; scores within the detection limit.
+
+**Closed:** 2026-12-06

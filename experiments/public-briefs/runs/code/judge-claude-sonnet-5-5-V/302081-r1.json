@@ -1,0 +1,21 @@
+{
+ "id": 302081,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "V"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z keeps the user's input() workflow and template-requirements intent, validates the name strictly, cleans up on failure, and includes a concrete way to reproduce the bug; X and Y give good feedback but X's revised code lacks cleanup, and Y's has no requirements check and a lot of design-trade-off padding.",
+  "notes": "Z's tiny flaw is the citation line, which is harmless. Z's __file__-relative template path is a reasonable reading of the original, which looked in the cwd."
+ },
+ "cost": 0.01907,
+ "raw": "{\"scores\":{\"X\":7,\"Y\":7,\"Z\":8},\"best\":\"Z\",\"reason\":\"Z keeps the user's input() workflow and template-requirements intent, validates the name strictly, cleans up on failure, and includes a concrete way to reproduce the bug; X and Y give good feedback but X's revised code lacks cleanup, and Y's has no requirements check and a lot of design-trade-off padding.\",\"notes\":\"Z's tiny flaw is the citation line, which is harmless. Z's __file__-relative template path is a reasonable reading of the original, which looked in the cwd.\"}"
+}

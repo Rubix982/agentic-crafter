@@ -381,11 +381,11 @@ kept from going stale?
 
 ### T-043 · How can an answer make a check believable to a judge who cannot run it?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-030
 **Opened:** 2026-12-06
 **Question:** In E-069 Sonnet doubted shown run output as often as bare claims, while Opus checked one result by hand; would giving the reader a check they can do themselves (a small worked case, an assert with its expected value, a hand trace) earn the credit that "I ran it" does not?
-**Answer:** —
+**Answer:** Yes, [E-080]: asked for one case the reader can check by hand (asserts with their values, or an expected output) and no run claims, the coding brain complied in 8 of 8, and Sonnet doubted none of the answers (claimed or shown runs: 4 of 16) and credited the checks in 6. Shipped as step 7 of the coding brain.
 
 ### T-044 · Should the body of a design read like a story, not a list?
 

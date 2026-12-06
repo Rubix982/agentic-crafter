@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "V"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "All three correctly find the limit-10 bug and give the same generator and takewhile refactor. X gives the clearest progression: a simple fix, then the generator version, then tests, then the maths trick. Its opening note about not running code is harmless. Y's trade-off list is somewhat padded, and its fast version is placed alongside the clear one without any trace. Z is solid but ends with citations (Hughes, Seemann) that change nothing the developer should do, so I scored it lower."
+ },
+ "cost": 0.016059999999999998,
+ "raw": "{\"scores\":{\"X\":8,\"Y\":8,\"Z\":7},\"best\":\"X\",\"reason\":\"All three correctly find the limit-10 bug and give the same generator and takewhile refactor. X gives the clearest progression: a simple fix, then the generator version, then tests, then the maths trick. Its opening note about not running code is harmless. Y's trade-off list is somewhat padded, and its fast version is placed alongside the clear one without any trace. Z is solid but ends with citations (Hughes, Seemann) that change nothing the developer should do, so I scored it lower.\"}"
+}

@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 234 · Does a check the reader can do themselves earn trust? (E-080, T-043) · 2026-12-06
 
 1. **WHERE WE ARE.** Showing the code that was run did not lower Sonnet's
@@ -29,7 +33,9 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Coding answers keep no way to make a
    claim believable to a reader who cannot rerun it.
 
-## Closed cards
+   **Result.** First branch: all 8 answers gave a check the reader can do,
+   and Sonnet doubted none of them (before: 4 of 16) and credited the
+   checks in 6. Step 7 ships in the coding brain.
 
 ### Card 233 · How big a change can the blind-judge tests see? (E-079, T-042) · 2026-12-06
 

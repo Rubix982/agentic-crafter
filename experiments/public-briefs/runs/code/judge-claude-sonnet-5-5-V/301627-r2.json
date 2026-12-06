@@ -1,0 +1,21 @@
+{
+ "id": 301627,
+ "rep": 2,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "V"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "X",
+  "reason": "All three catch the 0\u20135 gap and give similar fixes, and X adds the most useful extras: `range` objects, `bisect`, and a clear comparison of the dict and `if` approaches. Y is slightly more roundabout, with a design-notes section before the answer. Z is solid and includes asserts, but its closing citations add nothing and it keeps inclusive tuples.",
+  "best_note": "X is marginally ahead."
+ },
+ "cost": 0.015080000000000001,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 8, \"Z\": 8}, \"best\": \"X\", \"reason\": \"All three catch the 0\u20135 gap and give similar fixes, and X adds the most useful extras: `range` objects, `bisect`, and a clear comparison of the dict and `if` approaches. Y is slightly more roundabout, with a design-notes section before the answer. Z is solid and includes asserts, but its closing citations add nothing and it keeps inclusive tuples.\", \"best_note\": \"X is marginally ahead.\"}"
+}

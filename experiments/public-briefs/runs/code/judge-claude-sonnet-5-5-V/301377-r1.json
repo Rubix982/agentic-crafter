@@ -1,0 +1,20 @@
+{
+ "id": 301377,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "V",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "X",
+  "reason": "X correctly finds the remove-bound and insertTail bugs, explains the resulting hang, and gives a correct, complete 0-based rewrite with toString and sensible next steps."
+ },
+ "cost": 0.0246325,
+ "raw": "Checking the bugs: all three identify the remove bound bug and the insertTail null-order bug.\n\nBug accuracy: X says remove(4) on 3 elements wraps to head, unlinks it, head still points to it, so loops hang. Correct. Y says the same. Z says \"with two or more elements,\" which is fine.\n\nCode correctness:\n- X's code: nodeAt walking backward: for i=size; i>index; i-- n = n.prev. For index = size-1, one step back gives the tail, which is right. The insert uses nodeAt(index) only when index < size, so it is fine. The code is correct and 0-based, and it includes toString. It drops the display and main methods, but that is fine.\n- Y's code keeps 1-based indexing, which is consistent with the original. The nodeAt loop is correct. It includes toString and a test snippet. It cites sources (\"Pragmatic Programmer\", \"Impureim sandwich\"), which is padding. The assert example: after inserting 1..5 and inserting 12 at 1, the list is [12,1,2,3,4,5]. remove(2) returns 1, and the list is [12,2,3,4,5]. Correct. c.remove(6) with size 5 throws, and the snippet says so. Good.\n- Z's code: the Node constructor sets prev = next = this, so a single node is circular. The code is correct. It has no toString or display, although it recommends replacing display and the revised version omits it. Z's opening section on trade-offs is somewhat padded. The final claim that \"that's why the 1-based checks ... are gone\" is a muddled sentence.\n\nOverall, X is thorough and correct, with a complete revised class and good next steps. Y is also good, keeps the student's 1-based convention so the change is smaller, and gives tests, but the citations are noise. Z is a bit weaker because the revised version has no way to view the list and the prose is less focused.\n\nX is slightly better than Y on completeness. Y has the runnable test, though.\n\n{\"scores\": {\"X\": 9, \"Y\": 8, \"Z\": 7}, \"best\": \"X\", \"reason\": \"X correctly finds the remove-bound and insertTail bugs, explains the resulting hang, and gives a correct, complete 0-based rewrite with toString and sensible next steps.\"}"
+}

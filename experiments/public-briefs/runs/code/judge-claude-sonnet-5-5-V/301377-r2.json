@@ -1,0 +1,20 @@
+{
+ "id": 301377,
+ "rep": 2,
+ "labels": {
+  "X": "V",
+  "Y": "P",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 7,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "Z finds both real bugs, explains the hang clearly, and gives a correct, complete rewrite with toString, a shorter-way walk and next steps, though X is nearly as good and adds runnable asserts."
+ },
+ "cost": 0.0256075,
+ "raw": "Checking the code in each answer:\n\n**X**\n- It finds the remove bug and the insertTail null-check issue.\n- Its revised code keeps 1-based indexes, matching the original.\n- `nodeAt` is correct, and `insert` with index==size+1 uses head. Correct.\n- The asserts: after 5 inserts and `insert(1,12)`, the list is [12,1,2,3,4,5]. `remove(2)` removes the 1, and the result is [12,2,3,4,5]. Correct.\n- The comment `c.remove(6)` is \"now throws\" because the size is 5 and index 6 is out of range. Correct.\n- It includes a runnable check and a sentinel suggestion.\n- The \"Sources\" line is mildly padding.\n- It doesn't implement the walk-the-shorter-way idea, which is optional.\n\n**Y**\n- It lists design trade-offs, then bugs, then the revised code.\n- The Node constructor links the node to itself, but `add` then overwrites the links, so it works.\n- In the empty case, head=n and the node is already self-linked. Correct.\n- `nodeAt` backward: for index > size/2, it starts at head and goes prev from i=size down to index. Going prev (size-index) times from head gives node index. Correct.\n- It has no toString or Iterable in the code, even though it recommends them, and it has no display replacement.\n- It claims \"That's why the 1-based checks ... are gone\", which is a bit muddled.\n- It is more verbose up front.\n\n**Z**\n- It finds the same two bugs and gives 8 design points.\n- Its code includes toString and isEmpty, and it uses 0-based indexes.\n- The code is correct.\n- It gives next steps and notes the inconsistent access modifiers.\n- It lacks a runnable test, but it suggests edge-case tests.\n\nZ and X are close. Z is a complete code replacement with toString and a clear structure. X keeps the student's 1-based indexing, so the student can compare more directly, and it provides concrete asserts. Z is slightly more comprehensive (modifier inconsistency, shorter walk). Y is weaker because it has no toString in the code.\n\nI give Z a slight edge for completeness. X is nearly equal.\n\n{\"scores\": {\"X\": 8, \"Y\": 7, \"Z\": 8}, \"best\": \"Z\", \"reason\": \"Z finds both real bugs, explains the hang clearly, and gives a correct, complete rewrite with toString, a shorter-way walk and next steps, though X is nearly as good and adds runnable asserts.\"}"
+}

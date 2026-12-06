@@ -1,0 +1,20 @@
+{
+ "id": 301234,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "A",
+  "Z": "V"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three correctly funnel every failure into one ValueError with a parse function, but Z is the most concise and adds a worked trace and asserts, while X and Y are slightly longer."
+ },
+ "cost": 0.0215375,
+ "raw": "Checking the code of each answer:\n\nX: The parse function splits on \" \" and checks that day ends with \",\". The input \"September 8, 1636\" gives [\"September\", \"8,\", \"1636\"], so that works. Bad input raises ValueError, and the loop re-prompts. It is correct. The extra design-tradeoffs section is somewhat padded, but it is useful. It says `%B` depends on the locale, which is true. It also catches the comma-position bug.\n\nY: This is similar to X and correct. It uses removesuffix, adds an `if __name__` guard, and includes notes on the edge cases. One problem is that the \"break\" sits inside the try, which is fine. The padding is moderate.\n\nZ: Splitting on \",\" gives \"September 8\" and \" 1636\". The month_day split() gives 2 parts. In the \"/\" branch, `month = int(month)` is done before the range check, which is fine. Does the \"September 8, 1636\" case work? Yes. Does \"September, 8 1636\" work? split(\",\") gives [\"September\", \" 8 1636\"], and month_day.split() gives [\"September\"], which can't unpack, so it is rejected. Good. What about \"9/8/1636\" in the \"/\" branch? Here `day` stays a string and is converted by `year, day = int(year), int(day)`, which works. The code is more concise. The docstring is good, and the trace and asserts are useful. The final \"Sources\" line cites names for their own sake, which is a minor flaw, and \"Parse, don't validate\" is attributed to King, which is right. A quirk: \"September 8, 1636\" with the comma would also accept \"September 8 , 1636\". That is trivial. Z's claim that strip isn't needed is right. Z's example for point 3, \"10 December, 1815\", would have split(\",\") give \"10 December\", then split gives [\"10\", \"December\"], so month = \"10\", and index raises ValueError. That is correct.\n\nZ is the most concise and the most beginner-friendly, and it includes a self-test. X and Y are also good. Z's citation line is a small negative.\n\n{\"scores\": {\"X\": 8, \"Y\": 8, \"Z\": 8}, \"best\": \"Z\", \"reason\": \"All three correctly funnel every failure into one ValueError with a parse function, but Z is the most concise and adds a worked trace and asserts, while X and Y are slightly longer.\"}"
+}

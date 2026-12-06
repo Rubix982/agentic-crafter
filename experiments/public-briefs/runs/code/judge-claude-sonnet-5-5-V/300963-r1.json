@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 1,
+ "labels": {
+  "X": "A",
+  "Y": "P",
+  "Z": "V"
+ },
+ "verdict": {
+  "scores": {
+   "X": 9,
+   "Y": 8,
+   "Z": 6
+  },
+  "best": "X",
+  "reason": "X's refactor is correct, centred and fully parameterised, with the apothem used for the inward line length. It also explains why the inner circle appears. Y is nearly as good but more verbose. Z leaves 280 hard-coded and adds book citations that don't change what the developer should do."
+ },
+ "cost": 0.024785,
+ "raw": "{\"scores\":{\"X\":9,\"Y\":8,\"Z\":6},\"best\":\"X\",\"reason\":\"X's refactor is correct, centred and fully parameterised, with the apothem used for the inward line length. It also explains why the inner circle appears. Y is nearly as good but more verbose. Z leaves 280 hard-coded and adds book citations that don't change what the developer should do.\"}"
+}

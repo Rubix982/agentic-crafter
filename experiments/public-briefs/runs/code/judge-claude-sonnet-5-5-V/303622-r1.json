@@ -1,0 +1,20 @@
+{
+ "id": 303622,
+ "rep": 1,
+ "labels": {
+  "X": "V",
+  "Y": "A",
+  "Z": "P"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 7
+  },
+  "best": "Y",
+  "reason": "Y diagnoses the limit bug correctly and gives a minimal single-loop fix, the generator refactor, the math shortcut and practical habits, which covers the question most completely."
+ },
+ "cost": 0.01999,
+ "raw": "All three answers find the same real bug: with a limit of 10, the original code returns 2 instead of 10. All three give the same generator-based refactor. They differ in accuracy, in how well they answer the question, and in extras.\n\n**X:** The bug explanation is correct, and so is the refactor. The asserts are good, including the edge case `sum_even_fibonacci(2) == 0`. The math section is correct. It ends with a \"Sources\" line citing Hughes and Seemann, which adds nothing. It is concise and well organized.\n\n**Y:** It opens with \"I couldn't run code here\", which is a bit odd but honest. It adds a simple fix with a single `while` loop, which suits a beginner. The explanation of the last pair at 4M, (2178309, 3524578), is correct. Both the simple and generator versions are shown, plus the math version, but the math version reuses the name `sum_even_fibs`, which could be confusing. The habits list is useful. It is longer than X but more complete, and it covers the \"how to utilize functions\" question.\n\n**Z:** It opens with a design trade-offs section, which is somewhat padded. The code is correct. The asserts sit inside `__main__`, which is fine. Its advice to pick the clear version first is good judgment. It is less specific in places, for example listing `any()` and `all()` without context.\n\nY has the best pedagogy because it includes the simple fix. X is tighter and has better tests. I give Y a slight edge for completeness, with X close behind.\n\n{\"scores\": {\"X\": 8, \"Y\": 8, \"Z\": 7}, \"best\": \"Y\", \"reason\": \"Y diagnoses the limit bug correctly and gives a minimal single-loop fix, the generator refactor, the math shortcut and practical habits, which covers the question most completely.\"}"
+}

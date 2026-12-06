@@ -446,3 +446,11 @@ _Date: 2026-12-06_
 **Decision:** Before freezing a judged comparison, compute its smallest detectable difference with experiments/noise/noise.py and set no bar below it; for effects smaller than about a point, measure a count instead or add requests (experiments/README.md, "Sizing a judged comparison").
 **Rationale:** E-079: the usual design sees about 1.0 point; E-068's 0.25 bar could not be told from zero.
 **Revisit if:** A side-by-side design (two versions in one judgment) is tested and turns out much more precise.
+
+## [E-080] Decision: the coding brain gives the reader a check, not a run claim
+
+_Date: 2026-12-06_
+
+**Decision:** coding-styles-brain/SKILL.md Workflow gains step 7: include one small case the reader can work through or run (input, expected output, why); never say code was run, tested or timed.
+**Rationale:** E-080: doubt fell from 4 of 16 to 0 with all answers complying; E-069's "show the run" step had left it at 4.
+**Revisit if:** A judge or person doubts the checks themselves, or answers start padding with asserts that do not bear on the change.

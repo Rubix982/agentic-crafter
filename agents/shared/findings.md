@@ -215,3 +215,10 @@ _Date: 2026-12-06_
 
 Across 16 saved sets of three-way blind judgments (336 judgments, E-036 to E-077), the variance of a condition-minus-plain score splits into requests 0.30, a second answer 0.57 and the judge's order 0.69 per judgment. At the usual size (6 requests × 2 samples × 2 orders) the smallest difference detectable at 80% power is about 1.0 point against plain and 1.4 between two versions; 0.25 between versions would need about 300 requests (experiments/noise/results.md). The large effects in this project stand; "level with plain" means within about a point; E-068's 0.25 bar was unreachable.
 Confidence: medium (components estimated from small sets and pooled; rough to a factor of about two).
+
+## [E-080] Finding: a check the reader can do earns the trust that "I ran it" did not
+
+_Date: 2026-12-06_
+
+On E-051's eight Code Review questions, the coding brain told to include one case the reader can check by hand (an input, the expected output, and why) and never to say code was run put asserts or an expected output in all eight answers. The Sonnet judge, which had doubted the brain's runs in 4 of 16 judgments both when they were claimed (E-051) and when they were shown (E-069), doubted none, and credited the checks in 6 ("its asserts and walk-through are concrete", "a runnable check"). Scores moved within the 1.1 points this design can detect (experiments/public-briefs/results-e080.md).
+Confidence: medium (eight questions, one judge model, counts read by the card author).

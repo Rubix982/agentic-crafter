@@ -1,0 +1,20 @@
+{
+ "id": 300963,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "V",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 7,
+   "Y": 6,
+   "Z": 8
+  },
+  "best": "Z",
+  "reason": "All three refactors trace correctly and keep the same drawing, but Z is the most complete: it fixes the hidden problems, derives the numbers from the geometry, centres the shape exactly, and suggests variations to try. X is correct but more verbose. Y keeps the hand-tuned 280 and adds book citations that don't change what the developer should do."
+ },
+ "cost": 0.025752499999999998,
+ "raw": "{\"scores\":{\"X\":7,\"Y\":6,\"Z\":8},\"best\":\"Z\",\"reason\":\"All three refactors trace correctly and keep the same drawing, but Z is the most complete: it fixes the hidden problems, derives the numbers from the geometry, centres the shape exactly, and suggests variations to try. X is correct but more verbose. Y keeps the hand-tuned 280 and adds book citations that don't change what the developer should do.\"}"
+}

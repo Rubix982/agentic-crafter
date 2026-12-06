@@ -1,0 +1,21 @@
+{
+ "id": 301774,
+ "rep": 1,
+ "labels": {
+  "X": "P",
+  "Y": "V",
+  "Z": "A"
+ },
+ "verdict": {
+  "scores": {
+   "X": 8,
+   "Y": 8,
+   "Z": 8
+  },
+  "best": "Y",
+  "reason": "All three correctly call this memoization, explain why attribute reads reach the wrapper through a bound method, flag the shared per-function cache on methods and the wrong decorator order, and suggest functools.cache; Y edges ahead with a concrete shared-cache demo, a per-instance alternative, and a runnable check, though its closing book citations add nothing and Y's 'fibo(1000)' RecursionError claim is slightly off (the real default limit would be hit around 500 levels, which is close enough).",
+  "note": "X's `wrapper.cache_get` takes `*args` which is a changed interface, and Z's 'cache_info' output example is accurate; differences are small."
+ },
+ "cost": 0.0173075,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 8, \"Z\": 8}, \"best\": \"Y\", \"reason\": \"All three correctly call this memoization, explain why attribute reads reach the wrapper through a bound method, flag the shared per-function cache on methods and the wrong decorator order, and suggest functools.cache; Y edges ahead with a concrete shared-cache demo, a per-instance alternative, and a runnable check, though its closing book citations add nothing and Y's 'fibo(1000)' RecursionError claim is slightly off (the real default limit would be hit around 500 levels, which is close enough).\", \"note\": \"X's `wrapper.cache_get` takes `*args` which is a changed interface, and Z's 'cache_info' output example is accurate; differences are small.\"}"
+}

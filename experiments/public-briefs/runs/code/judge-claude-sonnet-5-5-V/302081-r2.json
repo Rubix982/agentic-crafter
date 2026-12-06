@@ -1,0 +1,12 @@
+{
+ "id": 302081,
+ "rep": 2,
+ "labels": {
+  "X": "P",
+  "Y": "V",
+  "Z": "A"
+ },
+ "verdict": null,
+ "cost": 0.01961,
+ "raw": "{\"scores\": {\"X\": 8, \"Y\": 7, \"Z\": 7}, \"best\": \"X\", \"reason\": \"X covers every important bug (swallowed errors, cwd-relative requirements path, exit code 0, name validation, race, half-built folder), and its revised script cleans up after a failure and exits non-zero; Y and Z each fall short in one way.\", \"notes\": {\"Y\": \"Y's script is good, but it expects the template requirements.txt beside the script, which changes how the user works. It also ends with citations that add nothing, and the tests it suggests are only partly useful.\", \"Z\": \"Z's list of issues is accurate, but its revised script leaves a half-built folder on failure. It names that problem only as a later idea, so the code it gives still has the bug.\"}}"
+}
