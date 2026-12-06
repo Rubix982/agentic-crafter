@@ -2286,3 +2286,23 @@ sources block; `run.py --score`; read every doubting reason; decide.
 - Result: doubting judgments 5 (6 by hand) to 0; B − A −2.88 to −2.17 (within noise); 2 judgments marked a correct figure wrong against a headline.
 
 **Closed:** 2026-12-06
+
+### E-078 · The system-design brain's build-or-buy step in first replies (T-005, after E-075)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 30 min; about $2.50 billed (approved by the user choosing the thread, stop $4)
+
+**Description:**
+Live card Card 232. Design in experiments/build-or-buy/design-e078.md,
+frozen with run_b.py before any call. Run B on the three briefs with a
+pilot-sized cap; grade the four items; decide.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

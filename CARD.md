@@ -13,7 +13,22 @@
 
 ## Live card
 
-None open.
+### Card 232 · Does the brain's own build-or-buy step work in first replies? (E-078, T-005) · 2026-12-06
+
+1. **WHERE WE ARE.** The one-sentence rule works (5 of 5, E-075); the
+   brain, which ships it as step 2, was not measured because its
+   sessions hit their caps.
+2. **WHAT WE ARE DOING.** Rerun the brain on the three openings with caps
+   sized from a pilot and grade the same four items.
+3. **WHY.** It is not known whether the rest of the brain's instructions
+   crowd out its own step 2.
+4. **WHAT IS AFFECTED.** system-design-brain Workflow step 2 (evidence, or
+   a rewrite); T-005.
+5. **CONCLUSION IF WE DO IT.** 3 of 3: the shipped step works and T-005 is
+   answered. 0 or 1: something in the Workflow crowds it out and is
+   found.
+6. **CONSEQUENCE OF NOT DOING IT.** The step the brain ships for this case
+   stays unmeasured.
 
 ## Closed cards
 
