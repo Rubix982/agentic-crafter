@@ -394,3 +394,13 @@ _Date: 2026-12-06_
 **Rationale:** The frozen rule required Sonnet's doubts to fall to 1 or fewer; they stayed at 4. The step also cost refused commands and money.
 **Alternatives rejected:** Shipping on prediction 1 alone (the step made claims checkable but did not change how the judge read them).
 **Revisit if:** A way of showing checks that a judge can verify itself (T-043) lowers the doubt.
+
+## [E-070] Decision: no workflow change; report the testing result in the coding brain and README
+
+_Date: 2026-12-06_
+
+**Decision:** The coding brain's existing cards (`style.mocks-or-real`, `style.test-the-tests`) already produced the better tests, so nothing in its Workflow changes; its Limits and the README now report E-070.
+**Rationale:** The brain removed the brittleness at the same bug-catching rate; there is no gap for a new card to fill on this task.
+**Alternatives rejected:** A new card on exact-call assertions (the existing mocks card covers it).
+**Revisit if:** A task where the plain tests miss bugs (bugs caught below 18 of 20) turns up.
+**Process note:** The run passed its $6 stop ($6.65) because six sessions ran at once; in future, caps that must hold are split per session in advance.

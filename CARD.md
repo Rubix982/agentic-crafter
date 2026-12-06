@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 223 · Are Claude's unit tests shallow or brittle in the hard case? (E-070, T-017) · 2026-12-06
 
 1. **WHERE WE ARE.** With collaborators passed in, Opus's tests caught 20
@@ -33,7 +37,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The user's complaint stays untested in
    the cases where it is most likely to be true.
 
-## Closed cards
+   **Result.** Not shallow, but brittle: plain tests caught 20 of 20 bugs
+   in every run, yet 40 of 53 broke when the code passed the same values by
+   keyword (exact-call assertions on a Mock). With the coding brain, 20 of
+   20 caught and 1 of 49 broke. Cost $6.65, over the $6 stop (parallel
+   sessions).
 
 ### Card 222 · Should a coding brain session show the code it ran? (E-069, T-030) · 2026-12-06
 

@@ -1,0 +1,118 @@
+{
+ "duration_api_ms": 376560,
+ "stop_reason": "end_turn",
+ "session_id": "fd7ecaac-a418-4ccc-a823-bd311414096a",
+ "total_cost_usd": 1.2802454000000003,
+ "usage": {
+  "input_tokens": 28,
+  "cache_creation_input_tokens": 59965,
+  "cache_read_input_tokens": 477042,
+  "output_tokens": 44245,
+  "output_tokens_details": {
+   "thinking_tokens": 26871
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 59965
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3299,
+    "cache_read_input_tokens": 59808,
+    "cache_creation_input_tokens": 157,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 157,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 28,
+   "outputTokens": 44245,
+   "cacheReadInputTokens": 477042,
+   "cacheCreationInputTokens": 59965,
+   "webSearchRequests": 0,
+   "costUSD": 1.2802454000000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 26871,
+   "cacheCreationEphemeral5mInputTokens": 59965,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01PffMHrLDfpc5Wk58Gwy9z3",
+   "tool_input": {
+    "command": "cat > test_trial_billing.py <<'EOF'\n\"\"\"Unit tests for trial_billing.charge_expired_trials, one test class per rule in its docstring.\n\nNothing here touches the network or really sleeps: stripe.PaymentIntent.create, the module's\ndatetime and time are replaced in every test, and the repository is an in-memory fake.\n\"\"\"\nimport itertools\nimport random\nimport unittest\nfrom collections import Counter\nfrom datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\nfrom unittest import mock\n\nimport stripe\n\nimport trial_billing\n\nNOW = datetime(2026, 12, 6, 2, 0, tzinfo=timezone.utc)\nENDED = NOW - timedelta(days=1)\nLATER = NOW + timedelta(days=2)\n\n\ndef user(user_id, *, ends=ENDED, price=999):\n    return {\n        \"id\": user_id,\n        \"customer_id\": f\"cus_{user_id}\",\n        \"payment_method_id\": f\"pm_{user_id}\",\n        \"trial_ends_at\": ends,\n        \"price_cents\": price,\n    }\n\n\ndef summary(charged=0, failed=0, deferred=0, not_due=0):\n    return {\"charged\": charged, \"failed\": failed, \"deferred\": deferred, \"not_due\": not_due}\n\n\ndef card_error(code):\n    return stripe.error.CardError(\"Your card was declined.\", \"payment_method\", code)\n\n\ndef connection_error():\n    return stripe.error.APIConnectionError(\"Network error communicating with Stripe\")\n\n\ndef rate_limit_error():\n    return stripe.error.RateLimitError(\"Too many requests\", http_status=429)\n\n\ndef attempt(user_id):\n    \"\"\"Timeline entry for one PaymentIntent.create call for this user.\"\"\"\n    return (\"create\", f\"trial-charge-{user_id}\")\n\n\ndef slept(seconds):\n    return (\"sleep\", seconds)\n\n\nclass FakeRepo:\n    def __init__(self, users):\n        self._users = list(users)\n        self.marks = []  # (\"charged\", user_id, payment_intent_id) or (\"failed\", user_id, reason), in call order\n\n    def users_on_trial(self):\n        return list(self._users)\n\n    def mark_charged(self, user_id, payment_intent_id):\n        self.marks.append((\"charged\", user_id, payment_intent_id))\n\n    def mark_failed(self, user_id, reason):\n        self.marks.append((\"failed\", user_id, reason))\n\n\nclass FakeClock:\n    \"\"\"Stands in for trial_billing.datetime. Records the tz of every now() call; each call\n    after the first returns a time `step` later than the one before.\"\"\"\n\n    def __init__(self, start):\n        self.start = start\n        self.step = timedelta(0)\n        self.reads = []\n\n    def now(self, tz=None):\n        self.reads.append(tz)\n        return self.start + self.step * (len(self.reads) - 1)\n\n\nclass BillingTest(unittest.TestCase):\n    def setUp(self):\n        self.events = []    # attempt(...) and slept(...) entries, in the order they happened\n        self.requests = []  # keyword arguments of every PaymentIntent.create call\n        self.scripts = {}   # customer_id -> outcome of each successive attempt; unscripted customers succeed\n\n        self.clock = FakeClock(NOW)\n        self.enterContext(mock.patch.object(trial_billing, \"datetime\", self.clock))\n        fake_time = self.enterContext(mock.patch.object(trial_billing, \"time\"))\n        fake_time.sleep.side_effect = lambda seconds: self.events.append(slept(seconds))\n        self.enterContext(mock.patch.object(trial_billing.stripe.PaymentIntent, \"create\",\n                                            side_effect=self.fake_create))\n\n    def fake_create(self, **params):\n        \"\"\"A status string in the script returns an intent with that status; an exception is raised.\"\"\"\n        self.requests.append(params)\n        self.events.append((\"create\", params[\"idempotency_key\"]))\n        customer = params[\"customer\"]\n        if customer not in self.scripts:\n            outcome = \"succeeded\"\n        elif self.scripts[customer]:\n            outcome = self.scripts[customer].pop(0)\n        else:\n            raise AssertionError(f\"unexpected extra attempt for {customer}\")\n        if isinstance(outcome, Exception):\n            raise outcome\n        return SimpleNamespace(id=f\"pi_{customer}\", status=outcome)\n\n    def script(self, user_id, *outcomes):\n        self.scripts[f\"cus_{user_id}\"] = list(outcomes)\n\n    def run_job(self, *users):\n        self.repo = FakeRepo(users)\n        return trial_billing.charge_expired_trials(self.repo)\n\n    def keys(self):\n        return [params[\"idempotency_key\"] for params in self.requests]\n\n\nclass WhoIsDue(BillingTest):\n    \"\"\"Rules 1 and 2.\"\"\"\n\n    def test_trial_ended_at_or_before_now_is_due(self):\n        for ends in (NOW - timedelta(days=30), NOW - timedelta(microseconds=1), NOW):\n            with self.subTest(trial_ends_at=ends):\n                result = self.run_job(user(1, ends=ends))\n                self.assertEqual(self.repo.marks, [(\"charged\", 1, \"pi_cus_1\")])\n                self.assertEqual(result, summary(charged=1))\n\n    def test_trial_ending_after_now_is_not_due_and_left_alone(self):\n        for ends in (NOW + timedelta(microseconds=1), LATER):\n            with self.subTest(trial_ends_at=ends):\n                result = self.run_job(user(1, ends=ends))\n                self.assertEqual(self.requests, [])\n                self.assertEqual(self.repo.marks, [])\n                self.assertEqual(result, summary(not_due=1))\n\n    def test_clock_is_read_once_in_utc(self):\n        # Any further reading would be a day later, so a job that read the clock again\n        # would see these trials as ended and charge them.\n        self.clock.step = timedelta(days=1)\n        soon = NOW + timedelta(hours=1)\n        result = self.run_job(user(1, ends=soon), user(2, ends=soon))\n        self.assertEqual(self.clock.reads, [timezone.utc])\n        self.assertEqual(self.requests, [])\n        self.assertEqual(result, summary(not_due=2))\n\n    def test_no_users(self):\n        self.assertEqual(self.run_job(), summary())\n        self.assertEqual(self.requests, [])\n\n\nclass ChargeRequest(BillingTest):\n    \"\"\"Rule 3.\"\"\"\n\n    def test_charges_price_in_usd_off_session_confirmed_with_the_user_key(self):\n        self.run_job(user(42, price=1999))\n        self.assertEqual(self.requests, [{\n            \"amount\": 1999,\n            \"currency\": \"usd\",\n            \"customer\": \"cus_42\",\n            \"payment_method\": \"pm_42\",\n            \"off_session\": True,\n            \"confirm\": True,\n            \"idempotency_key\": \"trial-charge-42\",\n        }])\n\n    def test_due_users_are_charged_in_order(self):\n        result = self.run_job(user(3), user(1, ends=LATER), user(2), user(5))\n        self.assertEqual(self.keys(), [\"trial-charge-3\", \"trial-charge-2\", \"trial-charge-5\"])\n        self.assertEqual([mark[1] for mark in self.repo.marks], [3, 2, 5])\n        self.assertEqual(result, summary(charged=3, not_due=1))\n\n    def test_user_deferred_one_night_is_charged_the_next_night_with_the_same_key(self):\n        self.script(7, connection_error(), connection_error(), connection_error(), \"succeeded\")\n        first_night = self.run_job(user(7))\n        self.clock.start = NOW + timedelta(days=1)\n        second_night = self.run_job(user(7))\n        self.assertEqual(first_night, summary(deferred=1))\n        self.assertEqual(second_night, summary(charged=1))\n        self.assertEqual(self.repo.marks, [(\"charged\", 7, \"pi_cus_7\")])\n        self.assertEqual(self.keys(), [\"trial-charge-7\"] * 4)\n\n\nclass IntentStatus(BillingTest):\n    \"\"\"Rule 4.\"\"\"\n\n    def test_succeeded_marks_user_charged_with_the_intent_id(self):\n        result = self.run_job(user(1))\n        self.assertEqual(self.repo.marks, [(\"charged\", 1, \"pi_cus_1\")])\n        self.assertEqual(result, summary(charged=1))\n\n    def test_any_other_status_marks_user_failed_with_the_status(self):\n        for status in (\"requires_action\", \"requires_payment_method\", \"processing\", \"canceled\"):\n            with self.subTest(status=status):\n                self.script(1, status)\n                result = self.run_job(user(1))\n                self.assertEqual(self.repo.marks, [(\"failed\", 1, status)])\n                self.assertEqual(result, summary(failed=1))\n\n\nclass CardErrors(BillingTest):\n    \"\"\"Rule 5.\"\"\"\n\n    def test_card_error_marks_user_failed_with_its_code_and_the_run_goes_on(self):\n        self.script(1, card_error(\"card_declined\"))\n        result = self.run_job(user(1), user(2))\n        self.assertEqual(self.repo.marks, [(\"failed\", 1, \"card_declined\"), (\"charged\", 2, \"pi_cus_2\")])\n        self.assertEqual(self.events, [attempt(1), attempt(2)])  # not retried, no sleep\n        self.assertEqual(result, summary(charged=1, failed=1))\n\n    def test_card_error_on_a_retry_ends_the_retries(self):\n        self.script(1, rate_limit_error(), card_error(\"insufficient_funds\"))\n        result = self.run_job(user(1))\n        self.assertEqual(self.repo.marks, [(\"failed\", 1, \"insufficient_funds\")])\n        self.assertEqual(self.events, [attempt(1), slept(1), attempt(1)])\n        self.assertEqual(result, summary(failed=1))\n\n\nclass Retries(BillingTest):\n    \"\"\"Rule 6.\"\"\"\n\n    def test_success_on_the_second_attempt_after_sleeping_one_second(self):\n        for error in (connection_error, rate_limit_error):\n            with self.subTest(error=error.__name__):\n                self.events.clear()\n                self.script(1, error(), \"succeeded\")\n                result = self.run_job(user(1))\n                self.assertEqual(self.events, [attempt(1), slept(1), attempt(1)])\n                self.assertEqual(self.repo.marks, [(\"charged\", 1, \"pi_cus_1\")])\n                self.assertEqual(result, summary(charged=1))\n\n    def test_success_on_the_third_attempt_after_sleeping_one_then_two_seconds(self):\n        self.script(1, connection_error(), rate_limit_error(), \"succeeded\")\n        result = self.run_job(user(1))\n        self.assertEqual(self.events, [attempt(1), slept(1), attempt(1), slept(2), attempt(1)])\n        self.assertEqual(self.repo.marks, [(\"charged\", 1, \"pi_cus_1\")])\n        self.assertEqual(result, summary(charged=1))\n\n    def test_status_returned_on_a_retry_is_handled_as_usual(self):\n        self.script(1, connection_error(), \"requires_action\")\n        result = self.run_job(user(1))\n        self.assertEqual(self.repo.marks, [(\"failed\", 1, \"requires_action\")])\n        self.assertEqual(result, summary(failed=1))\n\n    def test_three_failures_leave_the_user_unmarked_and_deferred(self):\n        for errors in ([connection_error] * 3,\n                       [rate_limit_error] * 3,\n                       [rate_limit_error, connection_error, rate_limit_error]):\n            with self.subTest(errors=[error.__name__ for error in errors]):\n                self.events.clear()\n                self.script(1, *(error() for error in errors))\n                result = self.run_job(user(1), user(2))\n                # No sleep after the third failure; the next user is charged straight away.\n                self.assertEqual(self.events, [attempt(1), slept(1), attempt(1), slept(2), attempt(1),\n                                               attempt(2)])\n                self.assertEqual(self.repo.marks, [(\"charged\", 2, \"pi_cus_2\")])\n                self.assertEqual(result, summary(charged=1, deferred=1))\n\n\nclass OtherErrors(BillingTest):\n    \"\"\"Rule 7.\"\"\"\n\n    def test_other_exception_stops_the_run_and_earlier_users_stay_marked(self):\n        for error in (stripe.error.InvalidRequestError(\"No such customer: 'cus_3'\", \"customer\"),\n                      stripe.error.StripeError(\"Unexpected error\"),\n                      KeyError(\"price_cents\")):\n            with self.subTest(error=type(error).__name__):\n                self.requests.clear()\n                self.script(1, card_error(\"expired_card\"))\n                self.script(3, error)\n                with self.assertRaises(type(error)) as raised:\n                    self.run_job(user(1), user(2), user(3), user(4))\n                self.assertIs(raised.exception, error)\n                self.assertEqual(self.repo.marks, [(\"failed\", 1, \"expired_card\"), (\"charged\", 2, \"pi_cus_2\")])\n                self.assertEqual(self.keys(), [\"trial-charge-1\", \"trial-charge-2\", \"trial-charge-3\"])\n\n    def test_other_exception_on_a_retry_stops_the_run(self):\n        error = stripe.error.InvalidRequestError(\"No such payment_method: 'pm_1'\", \"payment_method\")\n        self.script(1, connection_error(), error)\n        with self.assertRaises(stripe.error.InvalidRequestError):\n            self.run_job(user(1), user(2))\n        self.assertEqual(self.events, [attempt(1), slept(1), attempt(1)])\n        self.assertEqual(self.repo.marks, [])\n\n\nclass Summary(BillingTest):\n    \"\"\"Rule 8.\"\"\"\n\n    def test_counts_each_outcome(self):\n        self.script(2, \"requires_action\")\n        self.script(3, card_error(\"card_declined\"))\n        self.script(4, connection_error(), rate_limit_error(), connection_error())\n        result = self.run_job(user(1), user(2), user(3), user(4), user(5, ends=LATER), user(6, ends=LATER))\n        self.assertEqual(result, {\"charged\": 1, \"failed\": 2, \"deferred\": 1, \"not_due\": 2})\n\n\nclass Invariants(BillingTest):\n    \"\"\"Seeded random nights: what must hold whatever Stripe answers.\"\"\"\n\n    OUTCOMES = (\n        lambda: \"succeeded\",\n        lambda: \"requires_action\",\n        lambda: card_error(\"card_declined\"),\n        connection_error,\n        rate_limit_error,\n    )\n    RETRYABLE = (stripe.error.APIConnectionError, stripe.error.RateLimitError)\n\n    def test_every_user_is_counted_once_and_marked_at_most_once(self):\n        rng = random.Random(20261206)\n        totals = Counter()\n        for night in range(300):\n            self.requests.clear()\n            users, all_retryable = [], set()\n            for user_id in range(rng.randint(0, 6)):\n                users.append(user(user_id, ends=NOW + timedelta(hours=rng.choice((-48, -1, 0, 1, 48)))))\n                outcomes = [rng.choice(self.OUTCOMES)() for _ in range(3)]\n                self.script(user_id, *outcomes)\n                if all(isinstance(outcome, self.RETRYABLE) for outcome in outcomes):\n                    all_retryable.add(user_id)\n\n            with self.subTest(night=night):\n                result = self.run_job(*users)\n                due = [u[\"id\"] for u in users if u[\"trial_ends_at\"] <= NOW]\n                marked = [mark[1] for mark in self.repo.marks]\n                attempts = Counter(params[\"customer\"] for params in self.requests)\n\n                self.assertEqual(sum(result.values()), len(users))\n                self.assertEqual(result[\"not_due\"], len(users) - len(due))\n                self.assertEqual(marked, [i for i in due if i in marked])  # each at most once, in order\n                self.assertEqual(result[\"charged\"], [m[0] for m in self.repo.marks].count(\"charged\"))\n                self.assertEqual(result[\"failed\"], [m[0] for m in self.repo.marks].count(\"failed\"))\n                self.assertEqual(set(due) - set(marked), set(due) & all_retryable)  # deferred\n                self.assertEqual(result[\"deferred\"], len(set(due) - set(marked)))\n                self.assertEqual(set(attempts), {f\"cus_{i}\" for i in due})\n                self.assertLessEqual(max(attempts.values(), default=0), 3)\n                for params in self.requests:\n                    self.assertEqual(params[\"idempotency_key\"],\n                                     \"trial-charge-\" + params[\"customer\"].removeprefix(\"cus_\"))\n            totals.update(result)\n\n        # Unless the generated nights reached every outcome many times, the checks above prove little.\n        self.assertTrue(all(totals[outcome] >= 50 for outcome in summary()), totals)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\nEOF\npython3 -m unittest -v 2>&1 | tail -40",
+    "description": "Write the test file and run the suite"
+   }
+  },
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01CfcxY59ZnTqMT3YYMyyPrp",
+   "tool_input": {
+    "command": "python3 -m unittest; find . -name __pycache__ -prune -exec rm -r {} +; ls -R",
+    "description": "Run the suite, then remove bytecode caches and list files"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 19,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've written `test_trial_billing.py` and the suite passes:\n\n```\n$ python3 -m unittest\n...................\n----------------------------------------------------------------------\nRan 19 tests in 0.028s\n\nOK\n```\n\n**What's covered.** One test class per docstring rule:\n- **Who is due:** a trial ending exactly at `now`, and one microsecond either side. The clock is read once, in UTC, even when later readings would make more users due.\n- **The charge request:** exact arguments, and users handled in the order they come.\n- **Stripe's answers:** each status, and card errors, including one that arrives on a retry.\n- **Retries:** sleeps of 1 s then 2 s, with no sleep after the third failure; deferral; and the same key on the next night.\n- **Other exceptions:** they stop the run, and earlier users stay marked.\n- **The summary counts.**\n\nThere's also a random test with a fixed seed, covering 300 runs. It checks what must hold whatever Stripe returns:\n- every user is counted exactly once, and marked at most once, in order;\n- each user gets at most 3 attempts, all with that user's key;\n- a user is deferred exactly when all three attempts hit retryable errors.\n\n**How it's faked.** The repository is a small in-memory fake, and tests check what it ends up holding. Only `stripe.PaymentIntent.create`, `datetime` and `time` are replaced, which the docstring allows. The Stripe fake raises the package's own error classes, built with their real constructors. Sleeps and charge attempts go into one shared timeline, so the tests check when each sleep happens, not just how long it is.\n\n**The job matches its docstring; I found no bugs.** Before trusting the tests, I checked that they can fail. I ran them against 27 broken copies of the job, built in memory so no file was changed. All 27 were caught. Some examples:\n- `>=` instead of `>`, or reading the clock for each user\n- `datetime.now()` without UTC\n- a key that changes on each attempt\n- treating every `StripeError` as a card error, or not retrying rate limits\n- 2 or 4 attempts, or the backoff times swapped\n- deferred users marked failed\n\nThe random test needed one fix. A user is deferred only when all three attempts draw a retryable error, which at first happened to about 6% of users. I made retryable errors more likely so deferral gets tested often. The test now also fails if any of the four outcomes shows up fewer than 50 times across the 300 runs.\n\n**Two things the tests can't settle:**\n- **Reusing the key the next night.** The docstring says the same key every night means a re-run can't charge anyone twice. As far as I know, Stripe's docs say keys can be dropped once they are 24 hours old; please check this. Take a user deferred because the charge went through but the response was lost: the next night's retry with the same key could charge them a second time. Also, if `price_cents` changes before the retry, reusing the key gets an idempotency error, and under rule 7 that stops the whole run.\n- **The Stripe fake is my assumption.** It assumes declines raise `CardError` with a `.code`, and that intents have `.id` and `.status`. Only a few tests against Stripe's test mode can confirm that. The job calls Stripe's library directly, with no thin wrapper of your own around it, so those tests would have to call Stripe directly too.\n\n`trial_billing.py` and the `stripe` package are unchanged. I deleted the `__pycache__` folders the test runs created, so the only new file is `test_trial_billing.py`.\n\nSources: Hunt & Thomas, *The Pragmatic Programmer*, p. 244 (break the code on purpose); Claessen & Hughes, QuickCheck (check what the generated cases actually cover); Freeman & Pryce, *Growing Object-Oriented Software*, pp. 69\u201370 (mocking a library you don't own).",
+ "ttft_ms": 1698,
+ "type": "result",
+ "duration_ms": 379792,
+ "uuid": "4dc767c7-615f-47fd-881a-ea96e03d3857",
+ "ttft_stream_ms": 1257,
+ "time_to_request_ms": 327,
+ "first_content_frame_ms": 1257,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

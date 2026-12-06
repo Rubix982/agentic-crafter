@@ -1,0 +1,1 @@
+{"cond": "B", "sample": 1, "model": "claude-opus-5-5", "cost_usd": 1.2802454000000003, "turns": 19, "refusals": 2, "changed_given_files": [], "extra_files": [], "ran": 19, "failed_on_original": [], "seconds_on_original": 0.12, "bugs_caught": 20, "bugs_total": 20, "bugs_missed": [], "brittle_tests": []}

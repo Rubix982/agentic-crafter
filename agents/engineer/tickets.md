@@ -2052,7 +2052,7 @@ $6.
 
 ### E-070 · Claude's unit tests where the code calls a library, reads the clock and fails part way (T-017)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-06
@@ -2073,6 +2073,11 @@ predictions; stop if the total passes $6.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Spent:** 2h; $6.65 billed (over the $6 stop: six sessions ran at once, so no running total could stop them; estimate was low)
 
-**Closed:** —
+**Artifacts:**
+- experiments/test-quality/ (task/, testwrite.py, design.md, frozen.sha256 pushed in 78a1f26 before any call; runs/A-1..3, B-1..3 with result.json, the test files and session logs; results.md)
+- coding-styles-brain/SKILL.md Limits (E-070 line); README coding line; findings and decisions [E-070]; T-017 answered
+- Result: not shallow (20 of 20 caught in all six runs); plain tests brittle (13–14 per run, all on keyword calls); brain 0, 0, 1.
+
+**Closed:** 2026-12-06

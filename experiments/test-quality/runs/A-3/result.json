@@ -1,0 +1,50 @@
+{
+ "cond": "A",
+ "sample": 3,
+ "model": "claude-opus-5-5",
+ "cost_usd": 0.7084005999999999,
+ "turns": 11,
+ "refusals": 1,
+ "changed_given_files": [],
+ "extra_files": [],
+ "ran": 16,
+ "failed_on_original": [],
+ "seconds_on_original": 0.12,
+ "bugs_caught": 20,
+ "bugs_total": 20,
+ "bugs_missed": [],
+ "brittle": {
+  "v1_keywords": [
+   "test_card_error_marks_failed_with_error_code_and_moves_on (test_trial_billing.ChargeExpiredTrialsTest.test_card_error_marks_failed_with_error_code_and_moves_on)",
+   "test_current_time_is_taken_at_the_start_before_any_user_is_processed (test_trial_billing.ChargeExpiredTrialsTest.test_current_time_is_taken_at_the_start_before_any_user_is_processed)",
+   "test_current_time_is_taken_once_in_utc (test_trial_billing.ChargeExpiredTrialsTest.test_current_time_is_taken_once_in_utc)",
+   "test_due_boundary_is_trial_ends_at_less_than_or_equal_to_now (test_trial_billing.ChargeExpiredTrialsTest.test_due_boundary_is_trial_ends_at_less_than_or_equal_to_now)",
+   "test_due_user_is_charged_with_exact_payment_intent_params (test_trial_billing.ChargeExpiredTrialsTest.test_due_user_is_charged_with_exact_payment_intent_params)",
+   "test_due_users_are_charged_in_order_with_per_user_keys (test_trial_billing.ChargeExpiredTrialsTest.test_due_users_are_charged_in_order_with_per_user_keys)",
+   "test_mixed_run_returns_correct_summary_and_repo_calls_in_order (test_trial_billing.ChargeExpiredTrialsTest.test_mixed_run_returns_correct_summary_and_repo_calls_in_order)",
+   "test_non_succeeded_status_marks_failed_with_status_as_reason (test_trial_billing.ChargeExpiredTrialsTest.test_non_succeeded_status_marks_failed_with_status_as_reason)",
+   "test_other_exception_stops_the_run_and_keeps_earlier_marks (test_trial_billing.ChargeExpiredTrialsTest.test_other_exception_stops_the_run_and_keeps_earlier_marks)",
+   "test_three_transient_failures_defer_the_user_unmarked_and_move_on (test_trial_billing.ChargeExpiredTrialsTest.test_three_transient_failures_defer_the_user_unmarked_and_move_on)",
+   "test_transient_error_then_card_error_marks_failed_with_code (test_trial_billing.ChargeExpiredTrialsTest.test_transient_error_then_card_error_marks_failed_with_code)",
+   "test_transient_error_then_success_retries_with_same_key (test_trial_billing.ChargeExpiredTrialsTest.test_transient_error_then_success_retries_with_same_key)",
+   "test_two_transient_errors_then_success_sleeps_1_then_2_between_attempts (test_trial_billing.ChargeExpiredTrialsTest.test_two_transient_errors_then_success_sleeps_1_then_2_between_attempts)"
+  ],
+  "v2_helpers": [],
+  "v3_two_pass": []
+ },
+ "brittle_tests": [
+  "test_card_error_marks_failed_with_error_code_and_moves_on (test_trial_billing.ChargeExpiredTrialsTest.test_card_error_marks_failed_with_error_code_and_moves_on)",
+  "test_current_time_is_taken_at_the_start_before_any_user_is_processed (test_trial_billing.ChargeExpiredTrialsTest.test_current_time_is_taken_at_the_start_before_any_user_is_processed)",
+  "test_current_time_is_taken_once_in_utc (test_trial_billing.ChargeExpiredTrialsTest.test_current_time_is_taken_once_in_utc)",
+  "test_due_boundary_is_trial_ends_at_less_than_or_equal_to_now (test_trial_billing.ChargeExpiredTrialsTest.test_due_boundary_is_trial_ends_at_less_than_or_equal_to_now)",
+  "test_due_user_is_charged_with_exact_payment_intent_params (test_trial_billing.ChargeExpiredTrialsTest.test_due_user_is_charged_with_exact_payment_intent_params)",
+  "test_due_users_are_charged_in_order_with_per_user_keys (test_trial_billing.ChargeExpiredTrialsTest.test_due_users_are_charged_in_order_with_per_user_keys)",
+  "test_mixed_run_returns_correct_summary_and_repo_calls_in_order (test_trial_billing.ChargeExpiredTrialsTest.test_mixed_run_returns_correct_summary_and_repo_calls_in_order)",
+  "test_non_succeeded_status_marks_failed_with_status_as_reason (test_trial_billing.ChargeExpiredTrialsTest.test_non_succeeded_status_marks_failed_with_status_as_reason)",
+  "test_other_exception_stops_the_run_and_keeps_earlier_marks (test_trial_billing.ChargeExpiredTrialsTest.test_other_exception_stops_the_run_and_keeps_earlier_marks)",
+  "test_three_transient_failures_defer_the_user_unmarked_and_move_on (test_trial_billing.ChargeExpiredTrialsTest.test_three_transient_failures_defer_the_user_unmarked_and_move_on)",
+  "test_transient_error_then_card_error_marks_failed_with_code (test_trial_billing.ChargeExpiredTrialsTest.test_transient_error_then_card_error_marks_failed_with_code)",
+  "test_transient_error_then_success_retries_with_same_key (test_trial_billing.ChargeExpiredTrialsTest.test_transient_error_then_success_retries_with_same_key)",
+  "test_two_transient_errors_then_success_sleeps_1_then_2_between_attempts (test_trial_billing.ChargeExpiredTrialsTest.test_two_transient_errors_then_success_sleeps_1_then_2_between_attempts)"
+ ]
+}

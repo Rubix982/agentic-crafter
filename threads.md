@@ -172,11 +172,11 @@ kept from going stale?
 
 ### T-017 · Claude's unit tests: brittle, shallow, or hard to write for complex code
 
-**Status:** active
+**Status:** answered
 **Parent:** T-014
 **Opened:** 2026-11-28
 **Question:** The user reports Claude often struggles to write complex unit tests. Can the change-cost benchmark measure test quality (tests that break on a change that keeps behaviour, tests that miss a seeded bug), and would cards from local sources (Growing Object-Oriented Software, Working Effectively with Legacy Code, Clean Code ch. 9, Refactoring ch. 4) or Hughes's QuickCheck work improve it?
-**Answer:** Partly, [E-033]: with injected collaborators Opus's tests caught all 20 seeded bugs in 6 of 6 runs; avoidable brittleness was 5 to 10 whole-dict comparisons per run. Not yet tested: patching libraries, time, partial failure.
+**Answer:** [E-033] and [E-070]: not shallow (20 of 20 planted bugs caught with injected collaborators and with a library and clock called directly), but brittle: plain tests assert exact calls on mocks, so 40 of 53 broke when the code passed the same values by keyword; with the coding brain's mocks card, 1 of 49 did.
 
 ### T-018 · Stemming and synonyms for search across brains
 
