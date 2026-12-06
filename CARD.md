@@ -13,7 +13,24 @@
 
 ## Live card
 
-None open.
+### Card 235 · Does the body of a design read better as a story? (E-081, T-044) · 2026-12-06
+
+1. **WHERE WE ARE.** A plain opening and context-first diagrams won the
+   user's blind rating (E-073); the user's note says the body sections
+   are still too compressed to read like a story.
+2. **WHAT WE ARE DOING.** Rewrite only the deferred and failure-prevention
+   sections of both designs as short chains (stake, what goes wrong, the
+   decision), keeping every decision, and have the user rate old against
+   new side by side.
+3. **WHY.** It is not known whether the same content written as chains
+   reads better to this reader, or what it costs in length.
+4. **WHAT IS AFFECTED.** system-design-brain Output; crafter round trip;
+   the saved reading preference.
+5. **CONCLUSION IF WE DO IT.** If the rewrite wins on following the
+   reasons for both designs, the brains write those parts as chains. If
+   it wins for neither, the user's notes say what to try instead.
+6. **CONSEQUENCE OF NOT DOING IT.** The most valuable parts of every design
+   stay the hardest to read.
 
 ## Closed cards
 

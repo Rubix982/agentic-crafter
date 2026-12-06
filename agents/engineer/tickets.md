@@ -2368,3 +2368,26 @@ hand; report scores against the E-079 detection limit; decide.
 - Result: compliance 8 of 8; Sonnet doubts 0 of 16 (before 4); credits 6; scores within the detection limit.
 
 **Closed:** 2026-12-06
+
+### E-081 · The body of a design as a story, rated by the user (T-044)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1.5h; the user's reading time; no billed calls
+
+**Description:**
+Live card Card 235; the user chose T-044 (2026-12-06). Design in
+experiments/story-judge/design.md, frozen before R‴ is written. Write R‴
+for co5 and co9 (the deferred and failure-prevention sections as short
+chains; everything else unchanged) in local/; check the keep rule by
+script; build the three-panel page and key; commit the key's hash; the
+user rates; score.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
