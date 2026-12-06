@@ -299,3 +299,15 @@
 - [E-071] Review pass on planted design problems: plain 8 of 10, review pass 10 of 10 (blind); ceiling, not shipped — experiments/review-pass/results.md; T-015 partly answered
 - Threads: T-014 parked (a decisive change-cost run costs about $40–50); T-016 parked unstarted at field 6
 - Billed this session: $17.68
+
+## 2026-12-06 · Session (diagrams, readability, older threads)
+
+- [E-072] software-diagrams skill: templates, check.py (all planted faults found), render.mjs (Chrome's headless shell; Dia opened a window, Arc cannot be driven) — software-diagrams/
+- [E-073] The user, blind: plain opening and the skill's diagrams scored 10/10 vs 5/6 (diagrams), 8/10 vs 5/5 (opening); gentle opening added to the system-design and company brains and crafter — experiments/diagram-judge/; T-040, T-041 answered; T-044 opened
+- [E-074] Claude judges told to weigh readability still disagreed with the user (8 of 16, unchanged) — experiments/judge-criteria/; T-039 answered
+- [R-193] sre.canary-side-effects: canarying paths that move money or send messages (books give the danger; GitHub, Stripe, Hodgson the recipe) — system-design-brain/cards/sre.md; T-007 answered
+- [E-075] One-sentence build-or-buy rule: 5 of 5 first replies named a product with a price (plain 0 of 2); the brain unmeasured (capped; RCA) — experiments/build-or-buy/; T-005 partly answered
+- [E-076] A five-line STYLE.md: 14 of 14 checks vs 2 of 14; the coding brain now follows a project's style file — experiments/style-profile/; T-015 answered
+- [E-077] Dated sources: judge doubt of post-cutoff cases 6 of 24 to 0; headline-only sources caused 2 false "misreports"; company brain gives publisher and date — experiments/source-dates/; T-021 answered
+- Threads: T-038 parked (the user will not pay OpenAI or Google)
+- Billed this stretch: $6.71 (session total $24.39)
