@@ -159,3 +159,10 @@ _Date: 2026-12-06_
 
 On ten review requests, each a short diff with one planted design problem from the coding cards (flag argument, caller-maintained invariants, validation in two layers, a helper switching on its callers, dependencies created inside, effects in a calculation, a one-plugin registry, a swallowed config error, a repeated type switch, call-asserting mock tests), plain Opus 5.5 found 8 and Opus with the coding brain and a card-by-card review pass found 10, graded blind by the card author (experiments/review-pass/results.md). The difference is +1 or +2 depending on one borderline grade, below the +3 bar. The one stable miss: plain review called exact `mock_calls` assertions "fine" and asked for more, the same pattern E-070 found in the tests plain Claude writes.
 Confidence: medium for the ceiling; low for the size of any difference (one review per diff).
+
+## [E-073] Finding: a plain opening and the software-diagrams skill's diagrams made the same design easier for the user to read
+
+_Date: 2026-12-06_
+
+The user rated two versions of each of two first-release designs blind: as rated in E-067, and the same text with a plain opening of about 100 words and its one dense diagram replaced by two diagrams from the software-diagrams skill (context first, then the core path, titled, keyed, captioned). The new versions scored 10 and 10 against 5 and 6 for their diagrams, 8 and 10 against 5 and 5 for ease of following from the start, and 9 against 5 and 8 against 8 overall; the user would hand over the new version of both (experiments/diagram-judge/results.md). The notes say why: the old diagrams showed internal flows before what the product is for. They also name what is left: the body sections are too compressed to read like a story.
+Confidence: medium for this reader (two designs, large margins); low beyond this reader, who knew what had been built.

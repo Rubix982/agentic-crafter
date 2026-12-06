@@ -57,6 +57,12 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 
 ## Output
 
+- Open in plain words, before any component or decision: what the system
+  is, who uses it and what this release must do, in two or three
+  sentences. If the design carries a diagram, draw it with the
+  software-diagrams skill, starting from the system's context, not its
+  internals. (A reader rated the same design text opened this way 8 and 10
+  against 5 and 5, and its diagrams 10 and 10 against 5 and 6, E-073.)
 - The design, written for this team, with a card's point folded in only
   where it changed the design. Keep books, pages and failure stories out of
   the body unless one is the reason for a decision; then a clause.

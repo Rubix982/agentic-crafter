@@ -13,6 +13,10 @@
 
 ## Live card
 
+None open.
+
+## Closed cards
+
 ### Card 226 · Do the diagrams skill and a gentle opening read better to the user? (E-073, T-040, T-041) · 2026-12-06
 
 1. **WHERE WE ARE.** The software-diagrams skill passes its own checks
@@ -33,7 +37,10 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The skill and the opening rule stay
    untested by the only reader whose complaint produced them.
 
-## Closed cards
+   **Result.** First branch on both. Diagrams 10 and 10 against 5 and 6,
+   the opening 8 and 10 against 5 and 5; the user would hand over the new
+   version of both designs. The user's note on what is left: the body
+   sections are too compressed to read like a story (T-044).
 
 ### Card 225 · A skill that draws, checks and renders software diagrams (E-072, T-040) · 2026-12-06
 

@@ -413,3 +413,12 @@ _Date: 2026-12-06_
 **Rationale:** Plain review found 8 of 10 planted problems (the frozen ceiling), and the review pass's +2 is below the +3 bar.
 **Alternatives rejected:** Shipping on the d10 difference alone (one diff, though it matches E-070).
 **Revisit if:** Harder diffs (subtler problems, longer changes) leave room between plain review and the ceiling.
+
+## [E-073] Decision: the gentle opening and context-first diagrams become the default for design outputs
+
+_Date: 2026-12-06_
+
+**Decision:** The system-design brain's Output and crafter's round trip open in plain words (what the system is, who uses it, what this release must do) and draw diagrams with the software-diagrams skill, context first; the company brain's Workflow opens with the decision and the recommendation (marked as untested on company answers). The coding brain is unchanged.
+**Rationale:** Both frozen predictions held: the user scored the new presentation above the same text without it on both designs, for the opening and for the diagrams.
+**Alternatives rejected:** Adding the rule to the coding brain (its answers are code changes, not tested here).
+**Revisit if:** Another reader, or the same reader on other documents, scores the plain opening no better; and T-044 (the body as a story) comes back.

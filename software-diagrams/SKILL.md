@@ -45,6 +45,7 @@ node_modules/.bin/browsers install chrome-headless-shell@stable --path "$PWD/bro
 ## Limits
 
 - `check.py` checks what can be read from the Mermaid text: titles, direction, arrow labels, size, keys, descriptions, captions, names across a set. It cannot see layout; that is what rendering and looking are for. The size thresholds (warn above 9 elements, error above 12) are this skill's, not the sources'.
-- Validated on one good set (0 findings) and one bad set with a planted fault for each rule (all found) (E-072). Whether diagrams drawn with it read better to a person is tested in T-040.
+- Validated on one good set (0 findings) and one bad set with a planted fault for each rule (all found) (E-072).
+- Read by a person once (E-073): the user, rating blind, scored this skill's diagrams 10 and 10 against 5 and 6 for the original single diagrams of the same two designs, and the plain opening 8 and 10 against 5 and 5. One reader, who knew what had been built and could probably tell the versions apart. The reader's notes: the old diagrams explained internal flows before what the product is for.
 - Flowcharts and sequence diagrams only; other Mermaid types are skipped by the checker.
 - The layout choices in `templates.md` come from rendering a handful of diagrams with Mermaid 12; other versions and renderers (GitHub, IDEs) may lay the same text out differently.

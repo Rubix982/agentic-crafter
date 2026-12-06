@@ -28,6 +28,6 @@ To draw a set of diagrams rather than consult the cards, use the `software-diagr
 ## Limits
 
 - Six cards from three web sources (the C4 model, Google's technical-writing course, Mermaid's documentation); the user's library has no book on diagrams.
-- Not yet tested: there is no evidence that diagrams drawn with these cards read better (T-040).
+- Tested once with a person (E-073): diagrams drawn with these cards through the software-diagrams skill scored 10 and 10 against 5 and 6 for the original diagrams of the same two designs, rated blind by the user. One reader, two designs.
 - Mermaid's page describes version 12; GitHub, IDEs and documentation sites may render an older version.
 - Recall before reading (R-192): 10 of 13 claims fully supported, 2 partly (Mermaid's layout control, which has grown; "one entry point", which is the card author's inference), 1 not checkable (Tufte); the cards add the sources' specifics.

@@ -357,19 +357,19 @@ kept from going stale?
 
 ### T-040 · A diagrams brain: exceptional expertise at clear qualitative diagrams
 
-**Status:** active
+**Status:** answered
 **Parent:** T-039
 **Opened:** 2026-12-06
 **Question:** The user (2026-12-06): the brains' diagrams need work; a part of the brain with expertise at better qualitative diagrams (what to draw, at what level, what to leave out, how to lead the eye) would be useful. First batch R-192; a new diagrams-brain registered in crafter.
-**Answer:** Batch 1 built (R-192): diagrams-brain with six cards, 15 quotes checked, in crafter. Still active: test whether designs drawn with it read better (for example a blind rating by the user, as in E-067).
+**Answer:** [E-072], [E-073]: the software-diagrams skill (templates, check.py, render.mjs) drew diagrams the user rated 10 and 10 against 5 and 6 for the originals of the same two designs, blind; the user's notes: the old ones showed internals before what the product is for.
 
 ### T-041 · Should brain outputs open gently, with a hook, before the detail?
 
-**Status:** open
+**Status:** answered
 **Parent:** T-039
 **Opened:** 2026-12-06
 **Question:** The user found the designs "dive in too fast", a volley of points before the reader knows what the product is. Would an opening rule (what this is and for whom, the one idea everything hangs on, then detail in the order a reader asks) make designs easier to read, judged by the user blind?
-**Answer:** —
+**Answer:** [E-073]: yes for this reader: a plain opening of about 100 words scored 8 and 10 against 5 and 5 for ease of following on the same text; the rule is now in the system-design brain's Output, the company brain's Workflow and crafter's round trip.
 
 ### T-042 · Can the coding judge see a quarter-point change at all?
 
@@ -385,4 +385,12 @@ kept from going stale?
 **Parent:** T-030
 **Opened:** 2026-12-06
 **Question:** In E-069 Sonnet doubted shown run output as often as bare claims, while Opus checked one result by hand; would giving the reader a check they can do themselves (a small worked case, an assert with its expected value, a hand trace) earn the credit that "I ran it" does not?
+**Answer:** —
+
+### T-044 · Should the body of a design read like a story, not a list?
+
+**Status:** open
+**Parent:** T-041
+**Opened:** 2026-12-06
+**Question:** In E-073 the user found the deferred and failure-prevention sections ("losing capital", "trust") valuable but "written so succinctly, they don't read like a story" and "mentally taxing"; would rewriting those sections as short chains (the situation, what goes wrong, the decision that prevents it) score higher with the same reader, and at what cost in length?
 **Answer:** —

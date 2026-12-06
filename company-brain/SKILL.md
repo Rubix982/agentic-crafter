@@ -17,7 +17,8 @@ Tool: `python3 <this skill's folder>/lookup.py` (`index`, `search`, `show`, `pag
 2. **Then check that answer against the cards.** Read the index and open the cards that bear on the decision. They are for checking the answer, not for writing it.
 3. **Change the answer only where a card changes what the founder should do:** a risk they have not seen, a step in the wrong order, a number that breaks the plan. Put the point in your own words, inside the advice it changes. A card that agrees with your answer adds nothing; leave it out.
 4. **Keep books and cases out of the body** unless one is the reason for a recommendation; then give it in a clause, with its date. A case that argues for an approach is a survivor that made the news, often with self-reported figures, and funding is not evidence that the approach worked: say so if you use one. Lines marked [inferred] are the card writer's reading; if one decides the advice, say it is a judgement.
-5. **End with one line of sources** for the points you took from cards (book and page, or case and date). Do not mention the brain, the cards or this workflow.
+5. **Open gently.** Put the decision in front of the founder and your recommendation first, in plain words, then the reasons and numbers. (Tested on design documents, where a reader rated plain openings 8 and 10 against 5 and 5, E-073; not tested on company answers.)
+6. **End with one line of sources** for the points you took from cards (book and page, or case and date). Do not mention the brain, the cards or this workflow.
 
 ## Limits
 

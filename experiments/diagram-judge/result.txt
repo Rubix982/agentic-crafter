@@ -1,0 +1,5 @@
+wonderly | R'=A | overall R' 9 vs R 5 | opening R' 8 vs R 5 | diagrams R' 10 vs R 5 | hand over: R'
+webflow | R'=B | overall R' 8 vs R 8 | opening R' 10 vs R 5 | diagrams R' 10 vs R 6 | hand over: R'
+overall R' above R in 1 of 2
+opening R' above R in 2 of 2
+diagrams R' above R in 2 of 2

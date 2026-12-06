@@ -2153,7 +2153,7 @@ this ticket was opened; the ticket was opened immediately after.
 
 ### E-073 · The user rates R against R′ (same design, new opening and diagrams) blind (T-040, T-041)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** high
 **Created:** 2026-12-06
@@ -2172,6 +2172,9 @@ rates; score.py decides the predictions.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/diagram-judge/ (design.md and frozen-design.sha256 pushed in 516c6f6 before R′ was written; build_page.py; frozen-key.sha256 pushed in 9e19793 before rating; ratings.json, score.py, result.txt, results.md); R and R′ texts, renders, page and key in local/ (gitignored)
+- software-diagrams, diagrams-brain, crafter, system-design-brain and company-brain SKILL.md; README; findings and decisions [E-073]; T-040 and T-041 answered, T-044 opened
+- Result: R′ above R on diagrams 2 of 2 (10 vs 5, 10 vs 6) and on the opening 2 of 2 (8 vs 5, 10 vs 5); overall 9 vs 5 and 8 vs 8; R′ handed over for both.
 
-**Closed:** —
+**Closed:** 2026-12-06
