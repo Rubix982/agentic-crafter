@@ -20,7 +20,7 @@
 
 **What the step cost.** Told to show runs, the sessions tried much harder to run code: 32 refused commands against C's 8 (writing files with `cat`, `mkdir`, `cd`, `echo`, `touch`, and `jshell` for the Java question), 6 to 13 turns per answer, and 50% more cost ($2.73 against $1.81). Two answers then carried the setup into the answer: "The sandbox blocked f-strings in shell commands" (both judges marked it down, Sonnet as "fabricated") and a local folder path in shown output (Opus marked it down in both orders).
 
-**How the two judges read a shown run.** Opus checked one by hand ("its count of 30,348 failing limits matches my hand check") and twice said it could not run the code itself; it credited shown timings and output in 9 of the 16 judgments where S was picked or praised. Sonnet treated shown output as a claim it cannot check, about as often as it did bare claims.
+**How the two judges read a shown run.** Opus checked one by hand ("its count of 30,348 failing limits matches my hand check") and twice said it could not run the code itself; it credited the shown timings or output in 8 of its 16 judgments (300963, 301067, 301774 and 303622, both orders each). Sonnet treated shown output as a claim it cannot check, about as often as it did bare claims.
 
 **Plain sentence.** Told to show any code it ran, the coding brain did so in all 7 answers that said they ran something (before: 0 of 2), but the Sonnet judge doubted the brain's runs in 4 of 16 judgments, exactly as often as before, calling the shown output "unverifiable"; the Opus judge credited it and checked one result by hand.
 
