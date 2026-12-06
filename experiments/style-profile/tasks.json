@@ -1,0 +1,6 @@
+{"tasks": [
+ {"id": "t1-import", "text": "Write a Python function that imports a CSV of customer orders with columns id, email, amount and date (YYYY-MM-DD). It should give back the valid orders and, for each bad row, the row number and what was wrong with it."},
+ {"id": "t2-export", "text": "Our monthly report is a list of dicts with keys customer, orders and revenue. Write Python code to export it either as CSV or as JSON text; the caller decides which."},
+ {"id": "t3-charge", "text": "Write a Python function that charges a customer's saved card for an invoice using our payments client (client.charge(customer_id, amount_cents) returns a charge id, or raises CardDeclined), then records the charge with repo.save_payment(invoice_id, charge_id, charged_at). A declined card is a normal outcome the caller must handle."},
+ {"id": "t4-shipping", "text": "We have these two functions. Clean them up.\n\n```python\ndef domestic_shipping(weight_kg, express):\n    base = 5.0 + 1.2 * weight_kg\n    if express:\n        base = base * 1.5\n    return round(base, 2)\n\ndef international_shipping(weight_kg, express):\n    base = 15.0 + 3.5 * weight_kg\n    if express:\n        base = base * 1.5\n    return round(base, 2)\n```"}
+]}

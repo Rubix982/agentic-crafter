@@ -2234,3 +2234,24 @@ decide the predictions.
 - Result: the rule alone 5 of 5 (named product, cost, before the build, still answers); plain 0 of 2; the brain untested (all capped).
 
 **Closed:** 2026-12-06
+
+### E-076 · A per-project style profile: does generated code follow it? (T-015)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-06
+**Updated:** 2026-12-06
+**Estimated:** 1h; about $2.50 billed (approved, stop $6)
+
+**Description:**
+Live card Card 230; the user approved the run (2026-12-06). Design in
+experiments/style-profile/design.md, frozen with STYLE.md, tasks.json,
+check.py (validated on eight samples) and run.py before any call. Run the
+pilot, then A and S two samples each; `run.py --score`; decide.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

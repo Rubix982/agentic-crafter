@@ -13,7 +13,23 @@
 
 ## Live card
 
-None open.
+### Card 230 · Does a style profile make generated code follow the project's choices? (E-076, T-015) · 2026-12-06
+
+1. **WHERE WE ARE.** The review half of T-015 found plain review near the
+   ceiling (E-071); no test has measured whether Claude follows a stated
+   house style when writing code.
+2. **WHAT WE ARE DOING.** Answer four coding tasks with and without a
+   five-rule STYLE.md in the system prompt and count, by script, how many
+   of the rules each answer's code follows.
+3. **WHY.** It is not known whether a profile changes what Claude writes,
+   or which rules it already follows.
+4. **WHAT IS AFFECTED.** coding-styles-brain (a STYLE.md section, or a
+   Limits line); T-015.
+5. **CONCLUSION IF WE DO IT.** If the profile raises adherence to 12 of 14
+   checks and by 6 or more, the brain recommends keeping one. If it moves
+   adherence by 2 or fewer, the Limits say a profile alone did not change
+   the code.
+6. **CONSEQUENCE OF NOT DOING IT.** The style-profile idea stays a guess.
 
 ## Closed cards
 
