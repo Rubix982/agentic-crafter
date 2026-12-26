@@ -60,7 +60,7 @@
    "tool_name": "Bash",
    "tool_use_id": "toolu_01VZRme8bBrFAs8p2WHapu8b",
    "tool_input": {
-    "command": "cd /Users/saifulislam/code/agentic-crafter/coding-styles-brain && python3 lookup.py show style.types-vs-operations style.parse-at-the-boundary style.duplication-or-abstraction style.build-for-now",
+    "command": "cd coding-styles-brain && python3 lookup.py show style.types-vs-operations style.parse-at-the-boundary style.duplication-or-abstraction style.build-for-now",
     "description": "Show cards on customer types, parsing, duplication, and building for now"
    }
   },
@@ -68,7 +68,7 @@
    "tool_name": "Bash",
    "tool_use_id": "toolu_01MuMFrstyhLsLhamPzNJSHY",
    "tool_input": {
-    "command": "cd /Users/saifulislam/code/agentic-crafter/coding-styles-brain && python3 lookup.py show style.errors style.data-or-objects style.function-size",
+    "command": "cd coding-styles-brain && python3 lookup.py show style.errors style.data-or-objects style.function-size",
     "description": "Show cards on errors, data vs objects, and function size"
    }
   },

@@ -1,4 +1,37 @@
-# System-design brain
+# Agentic Crafter
+
+[Claude Code](https://claude.com/claude-code) skills, called brains, that check work in one field against the books and public sources of that field, and a fifth skill, crafter, that puts several of them on one problem at once.
+
+A brain holds cards. A card is one question worth asking, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with what the answer changes, if → then branches, when the question can be skipped, a real failure story where the source has one, and the source with a page or section and a quote of at most 20 words checked against that page.
+
+| Skill | Cards | For |
+|---|---|---|
+| [`system-design-brain`](system-design-brain/) | 433 | designing a system or a major feature: data, reliability, security, APIs, multi-tenant SaaS, LLM features and agents, payments, privacy law |
+| [`coding-styles-brain`](coding-styles-brain/) | 38 | everyday coding decisions and testing, set out school by school |
+| [`company-brain`](company-brain/) | 55 | founder decisions: testing demand, pricing, hiring, raising money, how far to trust your own estimates |
+| [`diagrams-brain`](diagrams-brain/) | 6 | drawing diagrams a reader can follow |
+| [`software-diagrams`](software-diagrams/) | | draws diagrams by the diagrams brain's cards, checks them and renders them to look at |
+| [`crafter`](crafter/) | | one entry point: searches every brain at once, opens any card from the brain that owns it, and runs the round trip |
+
+The brains do not write the answer. Claude writes it from the problem first, then checks it against the cards and changes it only where a card changes what to do. That order comes from blind tests: answers written from the cards, with citations in the body, were judged worse than plain answers in every brain, and answers written first and then checked were judged level with them or better (E-036, E-046, E-047, E-050; details below).
+
+**The round trip.** Crafter can pass a full system design forward through the coding and company brains and back again, to cut it down to what a small team should build first. In a blind test, Claude judges preferred it to a plain "cut this to a first release" in 8 of 8 judgments; a person judging the same designs blind split 2 of 4 (E-060, E-067).
+
+## Install all of it
+
+```sh
+git clone https://github.com/Rubix982/agentic-crafter
+cd agentic-crafter
+for s in system-design-brain coding-styles-brain company-brain diagrams-brain software-diagrams crafter; do cp -R "$s" ~/.claude/skills/; done
+```
+
+It needs `python3` and nothing else; software-diagrams' optional renderer needs Node (see its `SKILL.md`). In Claude Code, ask a question in one of these fields and the right skill loads by itself, or name it, for example `/crafter`. Each brain can also be installed on its own, as its section below shows.
+
+## License
+
+MIT, for the code, the cards and the records (see [LICENSE](LICENSE)). The quotes in the cards, at most 20 words each, belong to their authors and are quoted to support the cards; the books and saved web pages they come from are not in this repository.
+
+## The system-design brain
 
 A [Claude Code](https://claude.com/claude-code) skill that checks design thinking against software-architecture books and public engineering sources. It holds 432 cards as of 5 December 2026 (`lookup.py index | wc -l` gives the current count). Each card is one question worth asking about a design, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with:
 
@@ -10,7 +43,7 @@ A [Claude Code](https://claude.com/claude-code) skill that checks design thinkin
 
 The skill does not write the design. Claude brainstorms its own design points first, then uses the cards to confirm, sharpen or change them, and lists the questions it skipped on purpose.
 
-## Install
+### Install
 
 ```sh
 git clone https://github.com/Rubix982/agentic-crafter
@@ -19,7 +52,7 @@ cp -R agentic-crafter/system-design-brain ~/.claude/skills/system-design-brain
 
 Needs `python3` and nothing else: the books and web pages the cards come from are not needed (see below).
 
-## Use
+### Use
 
 In Claude Code, ask a design question ("how should I architect…", "review this design…"). The skill loads by itself, or type `/system-design-brain`.
 
@@ -34,7 +67,7 @@ python3 $B page ddia 311                           # the cited book page
 python3 $B page gpu-mooncake 12                    # a saved web source, by page or section words
 ```
 
-## What the cards cover
+### What the cards cover
 
 | Cards | Source |
 |---|---|
@@ -183,7 +216,7 @@ python3 $B page gpu-mooncake 12                    # a saved web source, by page
 
 Each file in `system-design-brain/cards/` lists its sources, with URLs and fetch dates for the web ones.
 
-## Works without the books
+### Works without the books
 
 Everything the skill uses to design is in the cards: the question, what it drives, the branches in our own words with page numbers, when to skip it, the failure story, and a quote of at most 20 words.
 
@@ -194,7 +227,7 @@ The books and the saved web pages are not in this repository, because they belon
 
 To re-read pages yourself, put the book PDFs under `~/code/books` (or set `SD_BOOKS_DIR`) with the file names in `BOOKS` in `lookup.py`, and save web pages into `system-design-brain/sources/` with the names in `WEB`. Re-reading needs `pdftotext` (poppler).
 
-## How it was checked
+### How it was checked
 
 - **Quotes** ([`verified.tsv`](system-design-brain/verified.tsv)). An audit script opens the cited page or section for every card and looks for the quote. Of 279 quotes cited by page: 276 on the cited page, 2 starting there and running onto the next, 1 confirmed by eye (a pull-quote that both PDF extractions scramble). Of 48 cited by section of a web page: 37 in the cited section, and 11 found in the saved page where the checker could not tie them to the section named.
 - **On designs.** On two brainstorms ([`experiments/brainstorm/`](experiments/brainstorm/)), 35 of 41 design points found a card, 22 were sharpened, 1 decision changed, and the index added 11 points. On three AI-service designs (given in conversation, tallied in [`agents/shared/findings.md`](agents/shared/findings.md) under E-020), 41 of 57 points were sharpened, 2 changed, and 9 were added. Reruns after the AI and GPU cards were added ([`experiments/ai-rerun/`](experiments/ai-rerun/)): an enterprise-search design gained 13 points, and of the 3 gaps it had admitted, 2 are now covered and 1 partly; a ChatGPT-at-scale answer had 1 claim corrected, 4 sharpened, 4 added.

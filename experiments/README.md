@@ -30,3 +30,5 @@ Scripts that only read saved data were rerun after the move here on 2026-11-28 a
 The folders moved here from `agents/engineer/workspace/` on 2026-11-28 (E-027). Notes inside them, and older tickets and findings, still give the old paths.
 
 On 2026-11-28 the absolute path of the author's checkout (`/Users/<name>/code/agentic-crafter/`) was removed from 67 saved files, mostly the prompts sent to the model, leaving repo-relative paths. Nothing else in those files changed, and no file covered by a `.sha256` manifest contained the path. Two entries in `framed-chat-test/frozen-before-runs.sha256` (`blind.py`, `build_chats.py`) fail their original hash because both were amended before the runs; the manifest records the amended hashes on its "amended" lines.
+
+On 2026-12-26, before the repository was made public, the same path was removed from the 8 saved run files in `change-cost/runs/` that still had it (in the commands the model ran), again leaving repo-relative paths. No manifest covers those files.
