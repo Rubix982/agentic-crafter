@@ -60,7 +60,7 @@
    "tool_name": "Bash",
    "tool_use_id": "toolu_013EhJBDL56QgvcBbaa7GuJe",
    "tool_input": {
-    "command": "L=/Users/saifulislam/code/agentic-crafter/coding-styles-brain/lookup.py; python3 $L show style.errors style.effects-at-the-edges style.build-for-now",
+    "command": "L=coding-styles-brain/lookup.py; python3 $L show style.errors style.effects-at-the-edges style.build-for-now",
     "description": "Show errors, effects, build-for-now cards"
    }
   },
@@ -68,7 +68,7 @@
    "tool_name": "Bash",
    "tool_use_id": "toolu_01GW7GQVhnRBCEoMAYNa9WEW",
    "tool_input": {
-    "command": "L=/Users/saifulislam/code/agentic-crafter/coding-styles-brain/lookup.py; python3 $L show style.function-size style.repetition-and-exits style.layers",
+    "command": "L=coding-styles-brain/lookup.py; python3 $L show style.function-size style.repetition-and-exits style.layers",
     "description": "Show function-size, repetition, layers cards"
    }
   },

@@ -60,7 +60,7 @@
    "tool_name": "Bash",
    "tool_use_id": "toolu_01PyqoBckvQg9NAHmWFKFoLU",
    "tool_input": {
-    "command": "cd /Users/saifulislam/code/agentic-crafter/coding-styles-brain && python3 lookup.py show style.types-vs-operations style.duplication-or-abstraction style.build-for-now",
+    "command": "cd coding-styles-brain && python3 lookup.py show style.types-vs-operations style.duplication-or-abstraction style.build-for-now",
     "description": "Show three relevant brain cards"
    }
   },
@@ -68,7 +68,7 @@
    "tool_name": "Bash",
    "tool_use_id": "toolu_0187HiRLSnXfw7NvGsaDUcMu",
    "tool_input": {
-    "command": "cd /Users/saifulislam/code/agentic-crafter/coding-styles-brain && python3 lookup.py show style.data-or-objects style.layers",
+    "command": "cd coding-styles-brain && python3 lookup.py show style.data-or-objects style.layers",
     "description": "Show data-or-objects and layers cards"
    }
   }
