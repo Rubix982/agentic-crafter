@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R-194, R-195, R-196: check every evidence quote on memory-brain cards in its cited saved document (whole document).
+"""R-194 to R-197: check every evidence quote on memory-brain cards in its cited saved document (whole document).
 Usage: memory_audit.py [RECORD.tsv]      Evidence lines look like:  - "quote" [key]
 Text is NFKC-normalised first, so PDF ligatures (the fi in "reflect") match."""
 import datetime, pathlib, re, sys, unicodedata
@@ -21,7 +21,9 @@ TEXT = {"gregg-use": "gregg-use.txt", "gregg-cpu": "gregg-cpu.txt", "gregg-memfl
         "pt-checkpoint": "pt-checkpoint.txt", "hf-anatomy": "hf-anatomy.txt", "hf-single-gpu": "hf-single-gpu.txt",
         "nvidia-gpu-perf": "nvidia-gpu-perf.txt", "he-brrr": "he-brrr.txt",
         # batch 3, agent memory (R-196)
-        "lost-middle": "lost-middle.txt", "context-rot": "context-rot.txt", "coala": "coala.txt", "memgpt": "memgpt.txt", "generative-agents": "generative-agents.txt", "mem0": "mem0.txt", "longmemeval": "longmemeval.txt", "locomo": "locomo.txt", "reflexion": "reflexion.txt", "voyager": "voyager.txt", "anthropic-context-eng": "anthropic-context-eng.txt", "anthropic-multiagent": "anthropic-multiagent.txt", "claude-memory-tool": "claude-memory-tool.txt", "claude-context-editing": "claude-context-editing.txt", "claude-code-memory": "claude-code-memory.txt"}
+        "lost-middle": "lost-middle.txt", "context-rot": "context-rot.txt", "coala": "coala.txt", "memgpt": "memgpt.txt", "generative-agents": "generative-agents.txt", "mem0": "mem0.txt", "longmemeval": "longmemeval.txt", "locomo": "locomo.txt", "reflexion": "reflexion.txt", "voyager": "voyager.txt", "anthropic-context-eng": "anthropic-context-eng.txt", "anthropic-multiagent": "anthropic-multiagent.txt", "claude-memory-tool": "claude-memory-tool.txt", "claude-context-editing": "claude-context-editing.txt", "claude-code-memory": "claude-code-memory.txt",
+        # batch 4, SIMD, branches, compiler output (R-197)
+        "slotin-simd": "slotin-simd.txt", "slotin-simd-auto-vectorization": "slotin-simd-auto-vectorization.txt", "slotin-simd-intrinsics": "slotin-simd-intrinsics.txt", "slotin-simd-masking": "slotin-simd-masking.txt", "slotin-simd-reduction": "slotin-simd-reduction.txt", "slotin-pipelining-branching": "slotin-pipelining-branching.txt", "slotin-pipelining-branchless": "slotin-pipelining-branchless.txt", "slotin-pipelining-throughput": "slotin-pipelining-throughput.txt", "slotin-compilation-flags": "slotin-compilation-flags.txt", "slotin-compilation-contracts": "slotin-compilation-contracts.txt", "slotin-compilation-situational": "slotin-compilation-situational.txt", "slotin-compilation-precalc": "slotin-compilation-precalc.txt", "slotin-profiling-noise": "slotin-profiling-noise.txt", "llvm-vectorizers": "llvm-vectorizers.txt", "gcc-optimize-options": "gcc-optimize-options.txt", "gcc-developer-options": "gcc-developer-options.txt", "agner-cpp": "agner-cpp.txt"}
 def norm(s):
     s = unicodedata.normalize("NFKC", s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()

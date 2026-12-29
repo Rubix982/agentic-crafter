@@ -18,3 +18,26 @@ L13 Profile-guided optimization (-fprofile-generate, then -fprofile-use) lets th
 L14 Compiler contracts: __builtin_unreachable (std::unreachable) and [[assume]] (C++23) let the compiler drop checks; signed overflow being undefined lets compilers optimize loops that unsigned arithmetic would block.
 L15 Division is slow (integer division takes roughly 20-90 cycles depending on the processor); compilers replace division by a constant with a multiplication and a shift.
 L16 Lookup tables and precomputation trade memory for computation, but a table that does not fit in cache can be slower than recomputing.
+
+## Scored 2026-12-29, after the cards were written
+
+| Claim | Result | Against |
+|---|---|---|
+| L1 mispredict 15-20 cycles | supported | slotin-pipelining-branching |
+| L2 sorted data, worst at 50% | supported (about 14 cycles per element at a 50-55% split, just over 4 sorted); missed that a 1,000-element array is memorised by the predictor | slotin-pipelining-branching |
+| L3 branchless wins only when unpredictable | supported (branch wins above about 75% predictability; compilers use the same heuristic; hints often lost) | slotin-pipelining-branchless |
+| L4 auto-vectorization levels, -march=native | supported (GCC -O2 now vectorises with a very-cheap cost model; the GCC 12 version is not stated) | gcc-optimize-options, slotin-compilation-flags, llvm-vectorizers |
+| L5 float sums need reassociation | supported (LLVM needs the -fassociative-math -fno-signed-zeros -fno-trapping-math subset); missed ordered reductions on AArch64 and RISC-V | llvm-vectorizers |
+| L6 aliasing, restrict, run-time checks | supported | llvm-vectorizers, slotin-simd-auto-vectorization |
+| L7 -Rpass remarks, -fopt-info | supported (Compiler Explorer not in these sources) | llvm-vectorizers, gcc-developer-options, slotin-simd-auto-vectorization |
+| L8 -ffast-math assumes no NaN or infinities | supported (isnan being optimised away is not stated) | gcc-optimize-options |
+| L9 intrinsics, AVX2 256-bit, AVX-512 clock drop | partly: AVX2 width and 95% availability supported; AVX-512's frequency drop not in these sources | slotin-simd, slotin-simd-intrinsics |
+| L10 tails and horizontal sums | supported | slotin-simd-auto-vectorization, slotin-simd-reduction |
+| L11 accumulators | supported (rule: latency × throughput accumulators); the 4-cycle float-add latency not stated | slotin-pipelining-throughput, slotin-simd-reduction |
+| L12 benchmark pitfalls | supported (including the program's name changing stack alignment) | slotin-profiling-noise |
+| L13 PGO and likely hints | partly: mechanism supported; the 10-20% figure not stated | slotin-compilation-situational |
+| L14 unreachable, assume, signed overflow | supported ([[assume]] from C++23 not in the source) | slotin-compilation-contracts |
+| L15 division cost, division by a constant | supported (Fog: 40-80 cycles on older processors) | agner-cpp |
+| L16 lookup tables and the cache | supported | agner-cpp |
+
+Totals: 14 supported, 2 partly, 0 wrong.

@@ -421,11 +421,11 @@ kept from going stale?
 
 ### T-048 · Memory brain: SIMD, branches and reading the generated assembly
 
-**Status:** active
+**Status:** answered
 **Parent:** T-045
 **Opened:** 2026-12-29
 **Question:** The user named assembly-level improvements that are often missed; batch 1 covers data layout, padding and false sharing, and leaves vectorisation, branchless code and checking what the compiler produced (Slotin's Algorithms for Modern Hardware) for a second batch.
-**Answer:** —
+**Answer:** Batch 4 built, [R-197]: recall supported on 14 of 16 claims, partly on 2, wrong on none; seven lowlevel.* cards in memory-brain/cards/lowlevel.md (compiler output, vectorizer, hand SIMD, branches, dependency chains, benchmarks, compiler facts).
 
 ### T-049 · Does the memory brain change answers to real memory problems?
 

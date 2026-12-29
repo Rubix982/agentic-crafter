@@ -5507,7 +5507,7 @@ Live card in CARD.md (Card 238); the user chose T-047 (2026-12-29).
 
 ### R-197 · Memory brain, batch 4: SIMD, branches, compiler output (T-048)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-29
@@ -5535,4 +5535,12 @@ Live card in CARD.md (Card 239); the user chose T-048 (2026-12-29).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- memory-brain/cards/lowlevel.md: seven lowlevel.* cards; SKILL.md description, workflow and limits; lookup.py URLs; verified.tsv (198 quotes, all found); sources/ gitignored; installed
+- agents/researcher/findings/cite-audit/memory_audit.py: batch 4 sources added
+- experiments/memory-recall/lowlevel.md (frozen in a7e10f1, scored): 14 of 16 supported, 2 partly, 0 wrong
+- crafter SKILL.md count; README; BRANCHES.md row
+- agents/shared/findings.md → [R-197]
+
+**Closed:** 2026-12-29

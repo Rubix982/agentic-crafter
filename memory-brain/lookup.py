@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout, GPU memory, agent memory.
+"""Memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout, GPU memory, agent memory, SIMD and branches.
 
   lookup.py index                one line per card: id | ask
   lookup.py search TEXT...       top cards for a memory or CPU question (BM25)
@@ -55,7 +55,24 @@ URL = {"gregg-use": "https://www.brendangregg.com/usemethod.html",
        "anthropic-multiagent": "https://www.anthropic.com/research/multi-agent-research-system",
        "claude-memory-tool": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
        "claude-context-editing": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
-       "claude-code-memory": "https://code.claude.com/docs/en/memory"}
+       "claude-code-memory": "https://code.claude.com/docs/en/memory",
+       "slotin-simd": "https://en.algorithmica.org/hpc/simd/",
+       "slotin-simd-auto-vectorization": "https://en.algorithmica.org/hpc/simd/auto-vectorization/",
+       "slotin-simd-intrinsics": "https://en.algorithmica.org/hpc/simd/intrinsics/",
+       "slotin-simd-masking": "https://en.algorithmica.org/hpc/simd/masking/",
+       "slotin-simd-reduction": "https://en.algorithmica.org/hpc/simd/reduction/",
+       "slotin-pipelining-branching": "https://en.algorithmica.org/hpc/pipelining/branching/",
+       "slotin-pipelining-branchless": "https://en.algorithmica.org/hpc/pipelining/branchless/",
+       "slotin-pipelining-throughput": "https://en.algorithmica.org/hpc/pipelining/throughput/",
+       "slotin-compilation-flags": "https://en.algorithmica.org/hpc/compilation/flags/",
+       "slotin-compilation-contracts": "https://en.algorithmica.org/hpc/compilation/contracts/",
+       "slotin-compilation-situational": "https://en.algorithmica.org/hpc/compilation/situational/",
+       "slotin-compilation-precalc": "https://en.algorithmica.org/hpc/compilation/precalc/",
+       "slotin-profiling-noise": "https://en.algorithmica.org/hpc/profiling/noise/",
+       "llvm-vectorizers": "https://llvm.org/docs/Vectorizers.html",
+       "gcc-optimize-options": "https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html",
+       "gcc-developer-options": "https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html",
+       "agner-cpp": "https://www.agner.org/optimize/optimizing_cpp.pdf"}
 TEXT = {k: SRC / f"{k}.txt" for k in URL}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 

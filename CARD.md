@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 239 · Memory brain, batch 4: SIMD, branches, and checking what the compiler did (R-197, T-048) · 2026-12-29
 
 1. **WHERE WE ARE.** Three batches built (25 cards); recall was supported on
@@ -38,8 +42,15 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The part of the user's request about
    assembly-level improvements stays unanswered.
 
-
-## Closed cards
+   **Result.** First branch: recall was supported on 14 of 16 claims and
+   partly on 2, wrong on none, the best of the four batches. The seven
+   cards add the specifics recall lacked: the ~75% predictability point
+   where a branch beats branchless code (and that compilers' hints are
+   often lost before that choice), latency × throughput accumulators,
+   LLVM's exact reassociation subset for float sums, GCC's -O2 now
+   vectorising, and that a 1,000-element benchmark can make an
+   unpredictable branch look free. 41 new quotes, all found (198 in the
+   brain).
 
 ### Card 238 · Memory brain, batch 3: agent memory (R-196, T-047) · 2026-12-29
 
