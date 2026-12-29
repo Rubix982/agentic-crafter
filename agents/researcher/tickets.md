@@ -5462,3 +5462,37 @@ Live card in CARD.md (Card 237); the user chose T-046 (2026-12-29).
 - Note: the Hugging Face "single GPU" address now serves an inference overview that includes instructions addressed to AI assistants; treated as page text, cited once for one sentence.
 
 **Closed:** 2026-12-29
+
+### R-196 · Memory brain, batch 3: agent memory (T-047)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 238); the user chose T-047 (2026-12-29).
+1. Freeze recall in experiments/memory-recall/agent.md (A1–A16) and commit
+   it before any source is fetched.
+2. Fetch with plain curl, a few seconds apart, into
+   agents/researcher/findings/web-sources/memory/ (gitignored): arXiv PDFs of
+   Lost in the Middle (2307.03172), CoALA (2309.02427), MemGPT (2310.08560),
+   Generative Agents (2304.03442), Mem0 (2504.19413), LongMemEval
+   (2410.10813), LoCoMo (2402.17753), Reflexion (2303.11366), Voyager
+   (2305.16291); Chroma, "Context Rot"; Anthropic, "Effective context
+   engineering for AI agents" and "How we built our multi-agent research
+   system"; Claude docs on the memory tool and context editing; Claude Code's
+   memory page. If a page is rendered by script and has no text, drop it.
+3. Overlap: awsai.memory-contamination, awsai.chunk-and-embed,
+   applied.retrieval-baseline, llm.retrieval-permissions,
+   llm.tool-permissions, azai.chat-state-and-recovery, gpu.prompt-caching
+   (system design) already cover parts; point to them. IDs use agentmem.
+4. Cards in memory-brain/cards/agent.md; extend the audit map and lookup
+   URLs; copy sources; score recall; SKILL.md, crafter count, BRANCHES.md,
+   README; findings; install; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —

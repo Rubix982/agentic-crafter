@@ -413,7 +413,7 @@ kept from going stale?
 
 ### T-047 · Memory brain, part 3: agent memory
 
-**Status:** open
+**Status:** active
 **Parent:** T-045
 **Opened:** 2026-12-29
 **Question:** What an agent keeps between sessions and how it finds it again (stores, summarising and forgetting, retrieval, context limits), from the MemGPT, Generative Agents and CoALA papers and Anthropic's context-engineering and memory-tool docs, building on awsai.memory-contamination; the user chose it third (2026-12-29).

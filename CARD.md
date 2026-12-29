@@ -13,7 +13,31 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 238 · Memory brain, batch 3: agent memory (R-196, T-047) · 2026-12-29
+
+1. **WHERE WE ARE.** Recall was right or partly right on all 33 claims in
+   the CPU and GPU batches. The system-design brain already covers memory
+   contamination, chunking and embedding, retrieval permissions, where chat
+   history lives and prompt caching, but nothing on how long contexts
+   degrade, kinds of memory, paging, retrieval scoring, writing and
+   forgetting, compaction, or testing memory.
+2. **WHAT WE ARE DOING.** Write the memory brain's agent-memory cards from
+   the primary papers (Lost in the Middle, CoALA, MemGPT, Generative Agents,
+   Mem0, LongMemEval, LoCoMo, Reflexion, Voyager), Chroma's context-rot
+   report and Anthropic's engineering posts and docs, every quote checked,
+   after freezing what Claude recalls (A1–A16).
+3. **WHY.** These sources are newer (2023–2025) and some postdate most of
+   Claude's training data, so recall may be weaker than on CPU and GPU
+   memory; it is not known by how much.
+4. **WHAT IS AFFECTED.** memory-brain/ (a third cards file, SKILL.md),
+   the audit script, crafter's count, BRANCHES.md, README.
+5. **CONCLUSION IF WE DO IT.** If recall is supported on at least 12 of 16
+   claims, agent memory is as well recalled as the rest and the cards add
+   specifics. If fewer, the cards' first job is correcting recall, and the
+   brain matters more here than in batches 1 and 2.
+6. **CONSEQUENCE OF NOT DOING IT.** Agent designs (including this
+   project's own memory files) get memory advice from recall alone.
+
 
 ## Closed cards
 
