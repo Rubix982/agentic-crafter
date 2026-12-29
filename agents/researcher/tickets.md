@@ -5504,3 +5504,35 @@ Live card in CARD.md (Card 238); the user chose T-047 (2026-12-29).
 - agents/shared/findings.md → [R-196]
 
 **Closed:** 2026-12-29
+
+### R-197 · Memory brain, batch 4: SIMD, branches, compiler output (T-048)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 239); the user chose T-048 (2026-12-29).
+1. Freeze recall in experiments/memory-recall/lowlevel.md (L1–L16) and
+   commit it before any source is fetched.
+2. Fetch with plain curl, a few seconds apart, into
+   agents/researcher/findings/web-sources/memory/ (gitignored): Slotin's
+   chapters at en.algorithmica.org/hpc/ (simd: index, auto-vectorization,
+   intrinsics, masking, reduction; pipelining: branching, branchless,
+   throughput, hazards; compilation: flags, contracts, situational, precalc;
+   profiling: benchmarking, noise; architecture: assembly; arithmetic:
+   division); LLVM, "Auto-Vectorization in LLVM"; GCC's vectorization and
+   optimisation-options pages; Agner Fog, "Optimizing software in C++".
+3. Overlap: mem.access-pattern (cache lines, Drepper's SIMD step),
+   mem.struct-layout, mem.false-sharing, style.measure-first (coding);
+   point to them. IDs use lowlevel.
+4. Cards in memory-brain/cards/lowlevel.md; extend the audit map and lookup
+   URLs; copy sources; score recall; SKILL.md, crafter count, BRANCHES.md,
+   README; findings; install; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —

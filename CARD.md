@@ -13,7 +13,31 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 239 · Memory brain, batch 4: SIMD, branches, and checking what the compiler did (R-197, T-048) · 2026-12-29
+
+1. **WHERE WE ARE.** Three batches built (25 cards); recall was supported on
+   38 of 49 claims, with one error (Mem0 against full context). Batch 1
+   covers data layout, padding and false sharing; nothing covers
+   vectorisation, branches, instruction-level parallelism, compiler flags or
+   reading the generated code.
+2. **WHAT WE ARE DOING.** Write the memory brain's low-level cards from
+   Slotin's Algorithms for Modern Hardware (SIMD, pipelining, compilation,
+   profiling), the LLVM and GCC vectorizer documentation and Agner Fog's
+   optimisation manual, every quote checked, after freezing what Claude
+   recalls (L1–L16).
+3. **WHY.** The user asked for the low-level improvements "that are often
+   missed"; it is not known whether Claude's recall of cycle counts,
+   compiler flags and vectorizer behaviour is as good as its recall of the
+   other three areas.
+4. **WHAT IS AFFECTED.** memory-brain/ (a fourth cards file, SKILL.md), the
+   audit script, crafter's count, BRANCHES.md, README.
+5. **CONCLUSION IF WE DO IT.** If recall is supported on at least 12 of 16
+   claims, the pattern holds across all four batches and the brain's value
+   is in specifics and caveats. If fewer, low-level details are where recall
+   is weakest, and these cards matter most.
+6. **CONSEQUENCE OF NOT DOING IT.** The part of the user's request about
+   assembly-level improvements stays unanswered.
+
 
 ## Closed cards
 
