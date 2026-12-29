@@ -13,7 +13,31 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 237 · Memory brain, batch 2: GPU memory in training and serving models (R-195, T-046) · 2026-12-29
+
+1. **WHERE WE ARE.** The system-design brain covers serving-side GPU memory
+   (KV cache per conversation, paged reservation, continuous batching,
+   prefix reuse); nothing covers where training memory goes, sharding,
+   recomputation, precision, quantisation, attention's memory traffic or
+   PyTorch's allocator. Batch 1's recall on CPU memory was 12 of 17 right.
+2. **WHAT WE ARE DOING.** Write the memory brain's GPU cards from the
+   primary papers (ZeRO, ZeRO-Offload, Chen et al., Korthikanti et al.,
+   FlashAttention, mixed precision, LLM.int8(), QLoRA, GQA) and the PyTorch,
+   Hugging Face and NVIDIA docs, every quote checked, after freezing what
+   Claude recalls (G1–G16).
+3. **WHY.** It is not known whether recall of these numbers (bytes per
+   parameter, memory reductions, speed-ups) is as accurate as it was for
+   CPU memory; GPU papers are newer and their figures are easier to blur.
+4. **WHAT IS AFFECTED.** memory-brain/ (a second cards file, SKILL.md
+   description and limits), the audit script, crafter's count, BRANCHES.md,
+   README.
+5. **CONCLUSION IF WE DO IT.** If recall is supported on at least 12 of 16
+   claims as in batch 1, the cards again mostly add numbers and caveats. If
+   fewer, recall of GPU memory figures is weaker than of CPU memory, and the
+   cards' first job is correcting them.
+6. **CONSEQUENCE OF NOT DOING IT.** Out-of-memory errors in training and
+   fine-tuning, the commonest GPU problem, get answers from recall alone.
+
 
 ## Closed cards
 

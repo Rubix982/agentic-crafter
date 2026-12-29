@@ -405,7 +405,7 @@ kept from going stale?
 
 ### T-046 · Memory brain, part 2: GPU memory in training and serving models
 
-**Status:** open
+**Status:** active
 **Parent:** T-045
 **Opened:** 2026-12-29
 **Question:** KV cache, PagedAttention, activation checkpointing, ZeRO/FSDP sharding, quantisation and offloading, from the vLLM, ZeRO and FlashAttention papers and PyTorch and Hugging Face docs, building on the system-design brain's gpu.* cards; the user chose it second (2026-12-29).

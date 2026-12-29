@@ -5417,3 +5417,39 @@ follow as their own cards.
 - agents/shared/findings.md → [R-194]
 
 **Closed:** 2026-12-29
+
+### R-195 · Memory brain, batch 2: GPU memory in training and serving (T-046)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 237); the user chose T-046 (2026-12-29).
+1. Freeze recall in experiments/memory-recall/gpu.md (G1–G16) and commit it
+   before any source is fetched.
+2. Fetch with plain curl, a few seconds apart, into
+   agents/researcher/findings/web-sources/memory/ (gitignored): arXiv PDFs of
+   ZeRO (1910.02054), ZeRO-Offload (2101.06840), Chen et al. sublinear memory
+   (1604.06174), Korthikanti et al. (2205.05198), FlashAttention (2205.14135),
+   Mixed Precision Training (1710.03740), LLM.int8() (2208.07339), QLoRA
+   (2305.14314), GQA (2305.13245), PyTorch FSDP (2304.11277); PyTorch docs
+   (CUDA semantics, CUDA memory snapshots, AMP, checkpoint); Hugging Face
+   "Model training anatomy" and "Efficient training on a single GPU"; NVIDIA's
+   "GPU Performance Background"; Horace He, "Making Deep Learning Go Brrrr".
+3. Overlap: system-design cards gpu.memory-per-conversation,
+   gpu.memory-reservation, gpu.continuous-batching,
+   gpu.conversation-state-reuse already cover serving-side KV cache memory;
+   point to them, do not repeat them. Card IDs use the prefix gpumem. so they
+   cannot collide with the system-design brain's gpu.* IDs in crafter.
+4. Cards in memory-brain/cards/gpu.md; extend memory_audit.py's source map;
+   copy sources to memory-brain/sources/; score the recall file; update
+   SKILL.md, crafter's count, BRANCHES.md, README; findings; install; commit
+   and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
