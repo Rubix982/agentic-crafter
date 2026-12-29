@@ -1,6 +1,6 @@
 # Project: agentic-crafter
 
-_Last updated: 2026-12-06 (session closed)_
+_Last updated: 2026-12-29_
 
 ## Objective
 
@@ -40,21 +40,23 @@ company-specific material stay local and are never published.
 
 ## Next Orchestrator Action
 
-Session closed 2026-12-06 at the user's request. No live card (CARD.md);
-the user chooses the next thread. Today closed E-068 to E-081 and R-193;
-billed $29.38 in all. Findings that stood: the coding brain's clearest win
-is test brittleness (E-070); counts separate conditions where judge scores
-cannot (E-079: the usual design sees about 1 point); the user, rating blind,
-preferred plain openings, context-first diagrams and story-form bodies
-(E-073, E-081), and Claude judges do not track their sense of readability
-(E-074).
+2026-12-29: a fifth brain, memory-brain/ (32 cards: CPU and RAM, GPU memory,
+agent memory, low-level code; R-194 to R-197), built at the user's request;
+tested once on answers (E-082): 32 of 32 frozen specifics with it against
+28 of 32 without, no errors either way, 2.3x the cost ($1.70 billed). No
+live card (CARD.md); the user chooses the next thread.
 
 Resume points (threads.md):
 - Waiting on the user: T-028, whether to ship the keep-behaviour line for
   refactoring (its miss was inside the noise, so the test says nothing).
 - Active: T-006 (other brains).
-- Parked: T-003, T-004, T-014 (decisive run about $40–50), T-016, T-038
-  (needs a non-Claude judge; the user will not pay OpenAI or Google).
+- Open: T-016, before-and-after examples on each coding card (the user: nice
+  to do; writing is free, testing about $5).
+- Parked: T-003 (needs the user's own checklist for the clinic brief).
+- Settled by the user on 2026-12-29: T-004 answered (engineers would use the
+  write-up), T-014 answered (in use, pays off), T-038 dropped (not needed).
 - Still blocked: E-022 (needs the user's design points).
 - Before any judged comparison, size it with experiments/noise/noise.py and
-  size caps from a pilot reply.
+  size caps from a pilot reply; prefer counts graded against a frozen key,
+  and get questions or grading from someone other than the card author
+  where possible (E-082's limit).

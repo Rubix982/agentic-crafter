@@ -39,7 +39,7 @@ raises unprompted.
 
 ### T-004 · Would engineers use a book-sourced write-up of open design questions?
 
-**Status:** parked
+**Status:** answered
 **Parent:** T-001
 **Opened:** 2026-11-27
 **Question:** T-001's last turn asks for a write-up of what was decided, what is
@@ -48,6 +48,7 @@ first test suggests the model doesn't need the books to raise these points;
 engineers reading the write-up might still want them. Only people can answer
 this: show a few write-ups to 2–3 engineers and ask what they would act on.
 **Answer:** Half: citations are faithful (120/120 match the index; findings [E-015]). **Resume:** send engineer/workspace/handout/handout.md to 2–3 engineers; tally which entries they would act on and which sources they would open.
+**Answer (2026-12-29):** Yes, by the user's judgment as an engineer: engineers would use the write-up. No tally with other engineers was run; the citations' faithfulness (120/120, [E-015]) is the measured part.
 
 ### T-005 · Does one targeted rule bring build-or-buy back into framed openings?
 
@@ -148,11 +149,12 @@ kept from going stale?
 
 ### T-014 · Measure code quality as the cost of the next change
 
-**Status:** parked
+**Status:** answered
 **Parent:** T-006
 **Opened:** 2026-11-28
 **Question:** Would a benchmark that gives Claude a small task, then a scripted second requirement, and measures how much of the first solution the change touches (files, lines, tests broken), show whether the coding-styles brain produces code that is cheaper to change than Claude's default? Most code evaluations stop at first-pass correctness.
 **Answer:** Parked 2026-12-06 with the pilots' answer: E-031 (pricing) hit a ceiling, and in E-033 (sync, three steps, A/P/B two samples each) every trajectory passed every acceptance test while lines changed (24 to 74 added per step) and old tests broken (10 to 36) overlapped across conditions, so no effect was detected at pilot size. A run that could separate conditions (about 36 trajectories) would cost about $40–50; it needs the user's go-ahead. E-070 found the brain's clearest coding effect in test brittleness, which a re-run could measure with its rewrite method.
+**Answer (2026-12-29):** Yes, by the user's use: the user has been using the coding brain and finds it pays off. Not measured: the pilots (E-031, E-033) could not separate conditions, and the decisive run (about $40–50) was not done.
 
 ### T-015 · A project style profile and a review pass that applies the cards to a diff
 
@@ -164,11 +166,12 @@ kept from going stale?
 
 ### T-016 · Worked before-and-after examples on each card
 
-**Status:** parked
+**Status:** open
 **Parent:** T-006
 **Opened:** 2026-11-28
 **Question:** Would a short before-and-after code pair on each card, written for this project rather than copied from the books, make the tune lines concrete enough to change what Claude writes?
 **Answer:** Parked 2026-12-06 at the card's field 6, unstarted: plain Claude already recognises most of the classic design problems the cards name (E-071: 8 of 10 planted problems found without the brain), and where the cards did change behaviour (test brittleness, E-070: 40 of 53 brittle tests to 1 of 49) they did so without examples. Writing 38 example pairs and testing them (hours and about $5) has no result in hand that predicts a gain. Resume if a task turns up where plain Claude misses a card's point and the card alone does not fix it.
+**Reopened 2026-12-29:** the user calls it nice to do; writing the example pairs costs nothing, testing whether they change Claude's code about $5. Not started; waits for the user to pick it.
 
 ### T-017 · Claude's unit tests: brittle, shallow, or hard to write for complex code
 
@@ -341,11 +344,12 @@ kept from going stale?
 
 ### T-038 · Does a judge from another model family agree with the Claude judges?
 
-**Status:** parked
+**Status:** dropped
 **Parent:** T-029
 **Opened:** 2026-12-06
 **Question:** E-067 used a person; no model outside the Claude family has judged any of the blind comparisons. Needs the user's account and key with another provider.
 **Answer:** Parked 2026-12-06 by the user: no money to OpenAI or Google. Resume if a free route without data reuse turns up (an open-weights model run locally would answer the same question: does a judge outside the Claude family track the user's ratings better than Claude judges, which agreed 8 of 16 with and without a readability clause, E-074).
+**Dropped 2026-12-29 by the user:** not needed.
 
 ### T-039 · Do the Claude judges' criteria reward what readers don't value?
 
