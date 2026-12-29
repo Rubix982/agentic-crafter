@@ -5543,4 +5543,6 @@ Live card in CARD.md (Card 239); the user chose T-048 (2026-12-29).
 - crafter SKILL.md count; README; BRANCHES.md row
 - agents/shared/findings.md → [R-197]
 
+**Process note:** the SKILL.md update failed its length check (1,457 characters) in a step that was not chained to the rest, so 8c0b9cc committed everything else without it; fixed in the next commit. Same lapse as the E-050 close-out: chain every step after a heredoc with &&.
+
 **Closed:** 2026-12-29
