@@ -426,3 +426,11 @@ kept from going stale?
 **Opened:** 2026-12-29
 **Question:** The user named assembly-level improvements that are often missed; batch 1 covers data layout, padding and false sharing, and leaves vectorisation, branchless code and checking what the compiler produced (Slotin's Algorithms for Modern Hardware) for a second batch.
 **Answer:** —
+
+### T-049 · Does the memory brain change answers to real memory problems?
+
+**Status:** open
+**Parent:** T-045
+**Opened:** 2026-12-29
+**Question:** Recall was right or partly right on all 33 claims in R-194 and R-195, so the cards add specifics rather than corrections; would answers to real memory questions (an OOM in fine-tuning, a slow Spark job, a container kill) written with the brain carry more of the checkable specifics, counted per answer as in E-070, than plain answers? Needs billed runs (roughly $3-5).
+**Answer:** —
