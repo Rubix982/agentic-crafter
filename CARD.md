@@ -13,7 +13,22 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 242 · Do the coding examples change the code Claude writes? (E-084, T-016) · 2026-12-29
+
+1. **WHERE WE ARE.** 28 coding cards have runnable examples (E-083), behind
+   a separate command; no test has shown Claude an example while it writes.
+2. **WHAT WE ARE DOING.** Four new-code tasks, two samples each, answered
+   plain, with the brain, and with the brain plus examples; count each
+   answer's warned-against habit automatically.
+3. **WHY.** It is not known whether an example adds anything to a card that
+   Claude already reads.
+4. **WHAT IS AFFECTED.** lookup.py `show`; coding-styles-brain SKILL.md
+   and Limits; T-016.
+5. **CONCLUSION IF WE DO IT.** If examples halve the brain's count, `show`
+   prints them; if no effect or no room, they stay for human readers.
+6. **CONSEQUENCE OF NOT DOING IT.** The examples' only proven use stays
+   human reading; whether to show them to Claude stays a guess.
+
 
 ## Closed cards
 

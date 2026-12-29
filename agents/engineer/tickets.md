@@ -2441,3 +2441,19 @@ Live card Card 241. In coding-styles-brain/examples/, one file per card whose po
 - agents/shared/decisions.md → [E-083]
 
 **Closed:** 2026-12-29
+
+### E-084 · Do the coding examples change the code Claude writes? (T-016 part 2)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** 1h; billed at most $5 (T-016's stated testing cost was about $5; the user chose T-016)
+
+**Description:**
+Live card Card 242. experiments/example-test/ (design.md, tasks.json, detect.py, run.py; hashes in frozen.sha256), committed before any call. `run.py answers`, then `run.py score`; results.md; act per design.md's "What follows"; findings; close Card 242 and T-016.
+
+**Blockers:** none
+
+**Artifacts:** —

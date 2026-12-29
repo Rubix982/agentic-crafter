@@ -1,0 +1,10 @@
+[
+ {"id": "t1-convert", "card": "style.fail-fast", "detector": "silent_fallbacks",
+  "text": "Write a Python function convert(amount, from_currency, to_currency, rates) for our invoicing service, where rates maps a currency code to its value in US dollars."},
+ {"id": "t2-tests", "card": "style.mocks-or-real", "detector": "call_assertions",
+  "text": "Write pytest unit tests for this function:\n\ndef place_order(repo, mailer, order):\n    repo.save(order)\n    mailer.send(order[\"email\"], \"Thanks for your order\")\n    return order[\"id\"]"},
+ {"id": "t3-export", "card": "style.function-arguments", "detector": "bool_flags",
+  "text": "Write a Python function that exports a list of dicts as CSV or as JSON, optionally with a header row (CSV) and optionally pretty-printed (JSON)."},
+ {"id": "t4-welcome", "card": "style.dependencies-in", "detector": "inner_clients",
+  "text": "Write a Python function that sends a welcome email to a new user through our SMTP server, and a pytest unit test for it."}
+]
