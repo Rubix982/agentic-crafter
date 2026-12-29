@@ -394,3 +394,35 @@ kept from going stale?
 **Opened:** 2026-12-06
 **Question:** In E-073 the user found the deferred and failure-prevention sections ("losing capital", "trust") valuable but "written so succinctly, they don't read like a story" and "mentally taxing"; would rewriting those sections as short chains (the situation, what goes wrong, the decision that prevents it) score higher with the same reader, and at what cost in length?
 **Answer:** Yes, for this reader, [E-081]: with every decision kept, the deferred and failure sections rewritten as short paragraphs (what is at stake, what goes wrong, then the decision) scored 9 and 9 against 6 and 6 for following the reasons, and the user would hand over that version of both; those sections ran about two thirds longer (+71%, +62%). Shipped in the system-design brain's Output and crafter's round trip.
+
+### T-045 · A memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout
+
+**Status:** active
+**Parent:** T-006
+**Opened:** 2026-12-29
+**Question:** The user asked for material on memory for large-scale processing problems: RAM and CPU usage, stale data held in memory, and the low-level and language-specific memory improvements that are often missed; what do the sources say that Claude's own recall misses or gets wrong, and can it be held as a brain with checked quotes?
+**Answer:** —
+
+### T-046 · Memory brain, part 2: GPU memory in training and serving models
+
+**Status:** open
+**Parent:** T-045
+**Opened:** 2026-12-29
+**Question:** KV cache, PagedAttention, activation checkpointing, ZeRO/FSDP sharding, quantisation and offloading, from the vLLM, ZeRO and FlashAttention papers and PyTorch and Hugging Face docs, building on the system-design brain's gpu.* cards; the user chose it second (2026-12-29).
+**Answer:** —
+
+### T-047 · Memory brain, part 3: agent memory
+
+**Status:** open
+**Parent:** T-045
+**Opened:** 2026-12-29
+**Question:** What an agent keeps between sessions and how it finds it again (stores, summarising and forgetting, retrieval, context limits), from the MemGPT, Generative Agents and CoALA papers and Anthropic's context-engineering and memory-tool docs, building on awsai.memory-contamination; the user chose it third (2026-12-29).
+**Answer:** —
+
+### T-048 · Memory brain: SIMD, branches and reading the generated assembly
+
+**Status:** open
+**Parent:** T-045
+**Opened:** 2026-12-29
+**Question:** The user named assembly-level improvements that are often missed; batch 1 covers data layout, padding and false sharing, and leaves vectorisation, branchless code and checking what the compiler produced (Slotin's Algorithms for Modern Hardware) for a second batch.
+**Answer:** —

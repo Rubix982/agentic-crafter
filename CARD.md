@@ -13,7 +13,28 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 236 · Memory brain, batch 1: RAM and CPU in large data jobs, stale data, low-level layout (R-194, T-045) · 2026-12-29
+
+1. **WHERE WE ARE.** No brain has cards on memory or CPU use beyond a few
+   system-design cards (ddia.in-memory-data, kur.requests-and-limits,
+   bl.cache-modes) and the coding brain's measure-first; the user's library
+   has no book on it.
+2. **WHAT WE ARE DOING.** Write the first cards of a new memory-brain from
+   free primary sources (Gregg, McSherry et al., Drepper, Slotin, Raymond,
+   kernel, Go, DuckDB, Spark, PostgreSQL and Facebook's memcache paper),
+   every quote checked, after freezing what Claude recalls about each.
+3. **WHY.** The user asked for the improvements "that are often missed". It
+   is not known which of these points Claude already recalls correctly and
+   which it misses or gets wrong.
+4. **WHAT IS AFFECTED.** A new memory-brain/ (cards, lookup, SKILL.md,
+   audit); crafter's routing; BRANCHES.md; README.
+5. **CONCLUSION IF WE DO IT.** If recall is supported on most of its 17
+   claims, the cards add sources and exact numbers, and the brain's value is
+   in the points recall did not list. If recall is wrong or partial on
+   several, those errors are the cards' first job and are named in each one.
+6. **CONSEQUENCE OF NOT DOING IT.** Memory and CPU questions in large data
+   jobs get answered from recall alone, unsourced, with its errors unknown.
+
 
 ## Closed cards
 

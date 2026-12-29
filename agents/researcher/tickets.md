@@ -5365,3 +5365,47 @@ recall against what the books say.
 - Result: the three books give the danger and flags, not a recipe; recall 4 of 9 supported, 1 partly, 4 in no source.
 
 **Closed:** 2026-12-06
+
+### R-194 · Memory brain, batch 1: RAM and CPU in large data jobs, stale data, low-level layout (T-045)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 236). The user (2026-12-29) asked for material on
+memory for large-scale processing, choosing RAM in large data jobs, GPU memory
+and agent memory, plus "RAM usage, CPU usage, stale data in memory, Assembly or
+niche language memory improvements that are often missed". This ticket is the
+first part only; GPU (T-046), agent memory (T-047) and SIMD/assembly (T-048)
+follow as their own cards.
+1. Freeze recall in experiments/memory-recall/memory.md (M1–M17) and commit it
+   before any source is fetched.
+2. Fetch with plain curl, no workarounds, into
+   agents/researcher/findings/web-sources/memory/ (gitignored); convert with
+   `python3 -I` or pdftotext; never print a source while checking it exists.
+   Candidate sources: Brendan Gregg (USE method; "CPU Utilization is Wrong";
+   memory flame graphs); McSherry, Isard and Murray, "Scalability! But at what
+   COST?" (HotOS 2015); Drepper, "What Every Programmer Should Know About
+   Memory" (2007); Slotin, Algorithms for Modern Hardware (cache chapters);
+   Raymond, "The Lost Art of Structure Packing"; Linux kernel docs on false
+   sharing and cgroup v2 memory; the Go GC guide; DuckDB's memory-management
+   post; Spark's tuning guide; PostgreSQL's resource settings; Nishtala et
+   al., "Scaling Memcache at Facebook" (NSDI 2013).
+3. Before each card, check overlap against every brain's index (cards that
+   already touch this: ddia.in-memory-data, ddia.stale-reads, sdi.how-stale,
+   bl.cache-modes, releaseit.what-piles-up, releaseit.per-visitor-server-state,
+   kur.requests-and-limits, style.measure-first); write only what they lack,
+   and point to them.
+4. Create memory-brain/ (cards/, lookup.py from diagrams-brain, SKILL.md,
+   sources/ gitignored, verified.tsv) and
+   agents/researcher/findings/cite-audit/memory_audit.py; about eight cards;
+   score the recall file against the sources; register in crafter; BRANCHES.md;
+   README; install; findings; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
