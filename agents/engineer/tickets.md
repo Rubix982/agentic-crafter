@@ -2398,3 +2398,19 @@ user rates; score.
 **Closed:** 2026-12-06
 
 **Closed:** —
+
+### E-082 · Does the memory brain change answers? (T-049)
+
+**Status:** in-progress
+**Type:** spike
+**Priority:** medium
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** 1h; billed at most $5 (the user chose T-049 with its stated cost of about $3-5)
+
+**Description:**
+Live card Card 240. Design, questions and key in experiments/memory-test/ (design.md, questions.json, key.json, run.py), hashes in frozen.sha256, committed before any call. Run `run.py answers` (pilot sets caps; one call at a time; stop past $5), `run.py blind`, grade blind into grades.tsv (label, specifics 0-4, trap 0/1), `run.py score`; write results.md; update memory-brain Limits and README; findings; close.
+
+**Blockers:** none
+
+**Artifacts:** —

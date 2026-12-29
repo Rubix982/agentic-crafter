@@ -13,7 +13,25 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 240 · Does the memory brain change answers? (E-082, T-049) · 2026-12-29
+
+1. **WHERE WE ARE.** Four batches, 32 cards; recall was right or partly
+   right on 63 of 65 claims, so the cards mostly add specifics. No answer
+   has been written with the brain yet.
+2. **WHAT WE ARE DOING.** Answer eight memory problems with Opus 5.5, plain
+   and with the memory brain, and count blind how many of each question's
+   four frozen specifics, and whether its trap claim, each answer contains.
+3. **WHY.** It is not known whether the brain's specifics reach answers,
+   or whether it avoids the few wrong claims recall makes.
+4. **WHAT IS AFFECTED.** memory-brain/SKILL.md Limits; README's memory
+   section; T-049.
+5. **CONCLUSION IF WE DO IT.** If brain answers state at least one more
+   specific per question on average and win on at least 5 of 8, the brain
+   delivers its specifics; if under half a specific, it does not in this
+   harness, and the logs show whether cards were opened.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain stays untested on answers,
+   like the company brain was before E-036 found its answers worse.
+
 
 ## Closed cards
 
