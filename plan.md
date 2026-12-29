@@ -48,8 +48,9 @@ live card (CARD.md); the user chooses the next thread.
 
 Resume points (threads.md):
 - Active: T-006 (other brains).
-- Open: T-016, before-and-after examples on each coding card (the user: nice
-  to do; writing is free, testing about $5).
+- Answered 2026-12-29: T-016 (28 runnable examples for the coding cards,
+  E-083; shown to Claude they made no visible difference to its code, E-084;
+  they stay for human readers). T-028 shipped.
 - Parked: T-003 (needs the user's own checklist for the clinic brief).
 - Settled by the user on 2026-12-29: T-004 answered (engineers would use the
   write-up), T-014 answered (in use, pays off), T-038 dropped (not needed).
