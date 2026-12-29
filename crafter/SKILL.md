@@ -1,6 +1,6 @@
 ---
 name: crafter
-description: One entry point to every brain in this project (system design, coding styles, company and product, diagrams, memory and CPU). Use when a task touches several areas at once, for example building a product end to end (what to build, how to architect it, how to write and test the code, how to find customers), or when it is not clear which brain applies; and to cut a full system design for a product down to what a small team should build first (the round trip below). Searches all brains together and reports the best cards from each, then shows any card from the brain that owns it, with its checked quotes.
+description: One entry point to every brain in this project (system design, coding styles, company and product, diagrams, memory). Use when a task touches several areas at once, for example building a product end to end (what to build, how to architect it, how to write and test the code, how to find customers), or when it is not clear which brain applies; and to cut a full system design for a product down to what a small team should build first (the round trip below). Searches all brains together and reports the best cards from each, then shows any card from the brain that owns it, with its checked quotes.
 ---
 
 # Crafter
@@ -32,5 +32,5 @@ In a blind test (E-060: two companies, Opus and Sonnet judges, both orders), fir
 
 ## Limits
 
-- Five brains as of 2026-12-29: system design (433 cards), coding styles (38), company (55), diagrams (6), memory and CPU (17, including GPU memory), plus the software-diagrams skill that draws, checks and renders diagrams by the diagrams brain's cards; `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
+- Five brains as of 2026-12-29: system design (433 cards), coding styles (38), company (55), diagrams (6), memory (25: CPU and RAM, GPU, agent memory), plus the software-diagrams skill that draws, checks and renders diagrams by the diagrams brain's cards; `search` prints each brain's current count. The map of planned branches is BRANCHES.md in the repository.
 - Search is word-based; it does not know synonyms or word forms (thread T-018).

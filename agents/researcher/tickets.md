@@ -5465,7 +5465,7 @@ Live card in CARD.md (Card 237); the user chose T-046 (2026-12-29).
 
 ### R-196 · Memory brain, batch 3: agent memory (T-047)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-29
@@ -5495,4 +5495,12 @@ Live card in CARD.md (Card 238); the user chose T-047 (2026-12-29).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- memory-brain/cards/agent.md: eight agentmem.* cards; SKILL.md description, workflow and limits; lookup.py URLs; verified.tsv (157 quotes, all found); sources/ gitignored; installed
+- agents/researcher/findings/cite-audit/memory_audit.py: batch 3 sources added
+- experiments/memory-recall/agent.md (frozen in 51045c7, scored): 13 supported, 2 partly (one with an error), 1 not checkable
+- crafter SKILL.md count; README; BRANCHES.md row
+- agents/shared/findings.md → [R-196]
+
+**Closed:** 2026-12-29

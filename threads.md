@@ -413,11 +413,11 @@ kept from going stale?
 
 ### T-047 · Memory brain, part 3: agent memory
 
-**Status:** active
+**Status:** answered
 **Parent:** T-045
 **Opened:** 2026-12-29
 **Question:** What an agent keeps between sessions and how it finds it again (stores, summarising and forgetting, retrieval, context limits), from the MemGPT, Generative Agents and CoALA papers and Anthropic's context-engineering and memory-tool docs, building on awsai.memory-contamination; the user chose it third (2026-12-29).
-**Answer:** —
+**Answer:** Batch 3 built, [R-196]: recall supported on 13 of 16 claims, partly on 2, not checkable on 1, with one error (Mem0 does not beat full context on accuracy); eight agentmem.* cards in memory-brain/cards/agent.md.
 
 ### T-048 · Memory brain: SIMD, branches and reading the generated assembly
 

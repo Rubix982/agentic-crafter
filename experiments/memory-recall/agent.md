@@ -18,3 +18,26 @@ A13 Anthropic's multi-agent research system (2025): the lead agent saves its pla
 A14 Memory an agent writes can be poisoned: text from a web page or email can plant instructions or false facts that persist across sessions, so memory writes need the same distrust as tool inputs.
 A15 Embedding similarity alone retrieves topically similar but outdated or contradicted facts; memories need timestamps, and newer facts must be able to supersede older ones.
 A16 Claude Code's memory is CLAUDE.md files loaded at the start of a session in a hierarchy (enterprise, project, user), and the conversation is compacted automatically near the context limit.
+
+## Scored 2026-12-29, after the cards were written
+
+| Claim | Result | Against |
+|---|---|---|
+| A1 Lost in the Middle | supported (closed-book 56.1%); missed that 50 retrieved documents beat 20 by only about 1.5% | lost-middle |
+| A2 Context Rot | supported; missed that shuffled haystacks were easier than coherent ones | context-rot |
+| A3 Anthropic context engineering | supported | anthropic-context-eng |
+| A4 CoALA's memory types | supported; missed that writing procedural memory is "significantly riskier" | coala |
+| A5 MemGPT | supported (70% warning, flush at 100%, evicted messages kept in recall storage) | memgpt |
+| A6 Generative Agents scoring | supported (recency decays per game hour since last retrieval, not since creation) | generative-agents |
+| A7 Mem0 | partly, with an error: the two phases, the four operations, 90% tokens and 91% p95 latency are supported, but Mem0 did not beat full context on accuracy; the paper says full context keeps a slight edge (the 26% gain is over OpenAI's memory) | mem0 |
+| A8 LongMemEval | supported | longmemeval |
+| A9 LoCoMo | supported (lag behind humans by 56%, 73% on temporal; 83% worse on adversarial) | locomo |
+| A10 Reflexion | supported; missed the 1-3 reflection cap and the false-positive risk of self-written tests | reflexion |
+| A11 Voyager | supported (3.3x items, up to 15.3x faster milestones) | voyager |
+| A12 Claude memory tool | supported; missed the path-traversal, size and expiry safeguards | claude-memory-tool |
+| A13 multi-agent research system | supported (200,000 tokens, 15x chat) | anthropic-multiagent |
+| A14 memory poisoning | not checkable in these sources (covered by the system-design card awsai.memory-contamination) | — |
+| A15 timestamps and superseding facts | supported | longmemeval, mem0 |
+| A16 Claude Code memory | partly: CLAUDE.md load order supported; missed auto memory (MEMORY.md, first 200 lines or 25 KB); automatic compaction near the limit not stated on this page | claude-code-memory |
+
+Totals: 13 supported, 2 partly (one containing an error), 1 not checkable.

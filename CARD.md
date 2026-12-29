@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 238 · Memory brain, batch 3: agent memory (R-196, T-047) · 2026-12-29
 
 1. **WHERE WE ARE.** Recall was right or partly right on all 33 claims in
@@ -38,8 +42,15 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Agent designs (including this
    project's own memory files) get memory advice from recall alone.
 
-
-## Closed cards
+   **Result.** First branch, with one error: recall was supported on 13 of
+   16 claims, partly on 2 and not checkable on 1. The error: I recalled Mem0
+   beating full context on accuracy; the paper says full context keeps a
+   slight edge and Mem0 wins on cost and latency. Recall was no weaker on
+   these newer sources than on CPU and GPU memory. The eight cards add the
+   numbers and caveats recall lacked (retrieving 50 documents instead of 20
+   adds about 1.5%; procedural-memory writes are the riskiest; the memory
+   tool's path-traversal and expiry safeguards; tool-result clearing breaks
+   the prompt cache). 46 new quotes, all found (157 in the brain).
 
 ### Card 237 · Memory brain, batch 2: GPU memory in training and serving models (R-195, T-046) · 2026-12-29
 

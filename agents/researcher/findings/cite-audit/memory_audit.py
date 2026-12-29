@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R-194, R-195: check every evidence quote on memory-brain cards in its cited saved document (whole document).
+"""R-194, R-195, R-196: check every evidence quote on memory-brain cards in its cited saved document (whole document).
 Usage: memory_audit.py [RECORD.tsv]      Evidence lines look like:  - "quote" [key]
 Text is NFKC-normalised first, so PDF ligatures (the fi in "reflect") match."""
 import datetime, pathlib, re, sys, unicodedata
@@ -19,7 +19,9 @@ TEXT = {"gregg-use": "gregg-use.txt", "gregg-cpu": "gregg-cpu.txt", "gregg-memfl
         "mixed-precision": "mixed-precision.txt", "llm-int8": "llm-int8.txt", "qlora": "qlora.txt", "gqa": "gqa.txt",
         "pt-cuda": "pt-cuda.txt", "pt-memsnapshot": "pt-memsnapshot.txt", "pt-amp": "pt-amp.txt",
         "pt-checkpoint": "pt-checkpoint.txt", "hf-anatomy": "hf-anatomy.txt", "hf-single-gpu": "hf-single-gpu.txt",
-        "nvidia-gpu-perf": "nvidia-gpu-perf.txt", "he-brrr": "he-brrr.txt"}
+        "nvidia-gpu-perf": "nvidia-gpu-perf.txt", "he-brrr": "he-brrr.txt",
+        # batch 3, agent memory (R-196)
+        "lost-middle": "lost-middle.txt", "context-rot": "context-rot.txt", "coala": "coala.txt", "memgpt": "memgpt.txt", "generative-agents": "generative-agents.txt", "mem0": "mem0.txt", "longmemeval": "longmemeval.txt", "locomo": "locomo.txt", "reflexion": "reflexion.txt", "voyager": "voyager.txt", "anthropic-context-eng": "anthropic-context-eng.txt", "anthropic-multiagent": "anthropic-multiagent.txt", "claude-memory-tool": "claude-memory-tool.txt", "claude-context-editing": "claude-context-editing.txt", "claude-code-memory": "claude-code-memory.txt"}
 def norm(s):
     s = unicodedata.normalize("NFKC", s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()

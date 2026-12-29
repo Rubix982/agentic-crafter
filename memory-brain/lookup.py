@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout, GPU memory.
+"""Memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout, GPU memory, agent memory.
 
   lookup.py index                one line per card: id | ask
   lookup.py search TEXT...       top cards for a memory or CPU question (BM25)
@@ -40,7 +40,22 @@ URL = {"gregg-use": "https://www.brendangregg.com/usemethod.html",
        "hf-anatomy": "https://huggingface.co/docs/transformers/model_memory_anatomy",
        "hf-single-gpu": "https://huggingface.co/docs/transformers/perf_train_gpu_one",
        "nvidia-gpu-perf": "https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html",
-       "he-brrr": "https://horace.io/brrr_intro.html"}
+       "he-brrr": "https://horace.io/brrr_intro.html",
+       "lost-middle": "https://arxiv.org/abs/2307.03172",
+       "context-rot": "https://www.trychroma.com/research/context-rot",
+       "coala": "https://arxiv.org/abs/2309.02427",
+       "memgpt": "https://arxiv.org/abs/2310.08560",
+       "generative-agents": "https://arxiv.org/abs/2304.03442",
+       "mem0": "https://arxiv.org/abs/2504.19413",
+       "longmemeval": "https://arxiv.org/abs/2410.10813",
+       "locomo": "https://arxiv.org/abs/2402.17753",
+       "reflexion": "https://arxiv.org/abs/2303.11366",
+       "voyager": "https://arxiv.org/abs/2305.16291",
+       "anthropic-context-eng": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+       "anthropic-multiagent": "https://www.anthropic.com/research/multi-agent-research-system",
+       "claude-memory-tool": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+       "claude-context-editing": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+       "claude-code-memory": "https://code.claude.com/docs/en/memory"}
 TEXT = {k: SRC / f"{k}.txt" for k in URL}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
