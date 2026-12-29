@@ -7,7 +7,7 @@ A brain holds cards. A card is one question worth asking, for example *"If a req
 | Skill | Cards | For |
 |---|---|---|
 | [`system-design-brain`](system-design-brain/) | 433 | designing a system or a major feature: data, reliability, security, APIs, multi-tenant SaaS, LLM features and agents, payments, privacy law |
-| [`coding-styles-brain`](coding-styles-brain/) | 38 | everyday coding decisions and testing, set out school by school |
+| [`coding-styles-brain`](coding-styles-brain/) | 38 | everyday coding decisions and testing, set out school by school, with runnable before-and-after examples for 28 of the cards |
 | [`company-brain`](company-brain/) | 55 | founder decisions: testing demand, pricing, hiring, raising money, how far to trust your own estimates |
 | [`diagrams-brain`](diagrams-brain/) | 6 | drawing diagrams a reader can follow |
 | [`memory-brain`](memory-brain/) | 32 | memory and speed in data jobs, services, GPU training and AI agents: bottlenecks, cache-friendly layout, struct padding, false sharing, garbage collectors in containers, stale caches, leaks; GPU memory, sharding, recomputation, precision, quantisation; what agents keep, retrieve, forget and compact; vectorisation, branches and honest benchmarks |

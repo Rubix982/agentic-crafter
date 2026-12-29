@@ -2423,7 +2423,7 @@ Live card Card 240. Design, questions and key in experiments/memory-test/ (desig
 
 ### E-083 · Runnable before-and-after examples for the coding cards (T-016)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** medium
 **Created:** 2026-12-29
@@ -2435,4 +2435,9 @@ Live card Card 241. In coding-styles-brain/examples/, one file per card whose po
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- coding-styles-brain/examples/ (28 files and check.py: 28 of 28 pass); lookup.py `example` command and a pointer under `show`; SKILL.md tool list; README table; installed
+- agents/shared/decisions.md → [E-083]
+
+**Closed:** 2026-12-29

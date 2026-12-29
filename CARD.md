@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 241 · Runnable before-and-after examples for the coding cards (E-083, T-016) · 2026-12-29
 
 1. **WHERE WE ARE.** The coding brain's 38 cards give their tune lines in
@@ -34,8 +38,11 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Readers (the user first) keep reading
    tune lines in words only.
 
-
-## Closed cards
+   **Result.** First branch: all 28 code-shaped cards got a runnable
+   example, and all 28 checks pass (examples/check.py); no card's tune line
+   failed to come out in code. They sit behind `lookup.py example`, with a
+   pointer line under `show`, so the context Claude sees by default is
+   unchanged until Card 242 tests whether the examples change its code.
 
 ### Card 240 · Does the memory brain change answers? (E-082, T-049) · 2026-12-29
 

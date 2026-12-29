@@ -20,6 +20,7 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 - `index`: one line per card (short; read it whole).
 - `search TEXT...`: top 10 cards for a coding decision.
 - `show ID...`: the whole card, then a `checked:` line per quote saying where it was found when audited.
+- `example ID...`: a runnable before-and-after example in Python for the card (28 of 38 cards; the process cards have none). Each file's check asserts the difference the card names; `python3 <this skill's folder>/examples/check.py` runs them all. Not yet tested as an aid to Claude's own code (T-016).
 - `page sicp 2.4.3`, `page cleancode 97`, `page hughes 9`, `page king practice`: the cited text, if the source is on this machine; otherwise the recorded check and the source's URL. The sources are not shipped.
 
 ## Workflow

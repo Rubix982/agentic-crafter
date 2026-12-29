@@ -480,3 +480,12 @@ _Date: 2026-12-29_
 **Rationale:** The user's decision, on the evidence: E-068 fixed the refactoring request (both answers kept behaviour, 2.75 below plain to 0.75 above); the frozen bar it missed on other requests (−0.25) sat inside the noise, which E-079 later measured (the design detects about 1 point). The rule matches the standard definition of refactoring.
 **Alternatives rejected:** keeping it out under the original frozen rule, whose bar the test could not resolve; a larger run to measure the cost elsewhere (about 18 samples per request).
 **Revisit if:** answers start refusing changes the user asked for, or a test that can see small effects finds a cost on non-refactoring requests.
+
+## [E-083] Decision: ship the coding examples behind a separate command, not inside `show`
+
+_Date: 2026-12-29_
+
+**Decision:** 28 runnable before-and-after examples live in coding-styles-brain/examples/ and print with `lookup.py example ID`; `show` adds one pointer line and does not print them.
+**Rationale:** Every blind test of the coding brain (E-050 to E-080) measured `show` without examples; printing them by default would change what Claude reads before anyone knows whether that helps or crowds out the answer, which is what card text did to answers in E-036 and E-050.
+**Alternatives rejected:** examples inside each card (longer `show` output for every lookup); no examples (the user asked for them).
+**Revisit if:** the test of T-016 finds that examples shown with the card change Claude's code for the better; then `show` prints them.

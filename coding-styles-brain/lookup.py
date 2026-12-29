@@ -4,6 +4,7 @@
   lookup.py index                   one line per card: id | dial | ask
   lookup.py search TEXT...          top 10 cards for a coding decision (BM25)
   lookup.py show ID [ID...]         the whole card, plus where each quote was checked
+  lookup.py example ID [ID...]      a runnable before-and-after example for the card (28 of 38 have one; run it to see the difference)
   lookup.py page sicp SECTION       SICP section text (e.g. 2.4.3), if the local copy exists
   lookup.py page cleancode|refactoring|hughes|tarpit|goos|welc|pragprog|pressman|coder|sommerville|cleanarch PAGE   the cited page, if the PDF exists
   lookup.py page king|minsky|wlaschin|seemann|hickey|metz|fowler|carmack|tef|quickcheck|fowlermocks|knuth|pike|go|armstrong|cardelli|gao|hickeyep|review [WORDS]   a saved article
@@ -75,6 +76,10 @@ def record():
     f = HERE / "verified.tsv"
     return [l.split("\t") for l in f.read_text().splitlines()[3:] if l] if f.exists() else []
 
+def example_file(cid):
+    return HERE / "examples" / (cid.removeprefix("style.").replace("-", "_") + ".py")
+
+
 def main(a):
     if len(a) < 2 or a[1] in ("-h", "--help"): print(__doc__); return
     cmd, args, cs = a[1], a[2:], cards()
@@ -95,7 +100,14 @@ def main(a):
             print(f"## {b.rstrip()}")
             for c, src, cited, res, date in rec:
                 if c == cid: print(f"checked: {src} {cited}: quote {res} ({date})")
+            ex = example_file(cid)
+            if ex.exists(): print(f"example: lookup.py example {cid} (runnable before and after)")
             print()
+    elif cmd == "example":
+        for cid in args:
+            ex = example_file(cid)
+            if not ex.exists(): print(f"## {cid}: no example (process cards have none; run: lookup.py index)\n"); continue
+            print(f"## {cid} example: {ex.relative_to(HERE)} (run: python3 {ex})\n{ex.read_text()}")
     elif cmd == "page" and args:
         src = args[0]
         if src == "sicp":
