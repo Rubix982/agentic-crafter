@@ -1,0 +1,122 @@
+{
+ "duration_api_ms": 45823,
+ "stop_reason": "end_turn",
+ "session_id": "7207212c-044a-4ab6-9473-4510bbc808e3",
+ "total_cost_usd": 0.191104,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 16725,
+  "cache_read_input_tokens": 31895,
+  "output_tokens": 5053,
+  "output_tokens_details": {
+   "thinking_tokens": 2315
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 16725
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1489,
+    "cache_read_input_tokens": 15221,
+    "cache_creation_input_tokens": 3001,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 3001,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5053,
+   "cacheReadInputTokens": 31895,
+   "cacheCreationInputTokens": 16725,
+   "webSearchRequests": 0,
+   "costUSD": 0.191104,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2315,
+   "cacheCreationEphemeral5mInputTokens": 16725,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01E5BkLY9CquWLdPEw33PTua",
+   "tool_input": {
+    "command": "mkdir -p t && cd t && cat > orders.py <<'EOF'\ndef place_order(repo, mailer, order):\n    repo.save(order)\n    mailer.send(order[\"email\"], \"Thanks for your order\")\n    return order[\"id\"]\nEOF\ncat > test_orders.py <<'EOF'\nimport pytest\nfrom orders import place_order\n\n\nclass FakeRepo:\n    def __init__(self, log):\n        self.log, self.saved, self.fail = log, [], None\n\n    def save(self, order):\n        if self.fail:\n            raise self.fail\n        self.saved.append(order)\n        self.log.append(\"save\")\n\n\nclass FakeMailer:\n    def __init__(self, log):\n        self.log, self.sent, self.fail = log, [], None\n\n    def send(self, to, body):\n        if self.fail:\n            raise self.fail\n        self.sent.append((to, body))\n        self.log.append(\"send\")\n\n\n@pytest.fixture\ndef log():\n    return []\n\n@pytest.fixture\ndef repo(log):\n    return FakeRepo(log)\n\n@pytest.fixture\ndef mailer(log):\n    return FakeMailer(log)\n\n@pytest.fixture\ndef order():\n    return {\"id\": 42, \"email\": \"ada@example.org\"}\n\n\ndef test_returns_order_id(repo, mailer, order):\n    assert place_order(repo, mailer, order) == 42\n\ndef test_saves_the_order(repo, mailer, order):\n    place_order(repo, mailer, order)\n    assert repo.saved == [order]\n\ndef test_thanks_the_customer(repo, mailer, order):\n    place_order(repo, mailer, order)\n    assert mailer.sent == [(\"ada@example.org\", \"Thanks for your order\")]\n\ndef test_saves_before_emailing(repo, mailer, order, log):\n    place_order(repo, mailer, order)\n    assert log == [\"save\", \"send\"]\n\ndef test_no_email_when_save_fails(repo, mailer, order):\n    repo.fail = IOError(\"db down\")\n    with pytest.raises(IOError):\n        place_order(repo, mailer, order)\n    assert mailer.sent == []\n\ndef test_mail_failure_propagates_after_save(repo, mailer, order):\n    mailer.fail = ConnectionError(\"smtp down\")\n    with pytest.raises(ConnectionError):\n        place_order(repo, mailer, order)\n    assert repo.saved == [order]\nEOF\npython3 -m pytest -q 2>&1 | tail -3\nsed -i.bak 's/^    repo.save(order)$/    TMP/; s/^    mailer.send(order\\[\"email\"\\], \"Thanks for your order\")$/    repo.save(order)/; s/^    TMP$/    mailer.send(order[\"email\"], \"Thanks for your order\")/' orders.py; cat orders.py; python3 -m pytest -q 2>&1 | tail -3",
+    "description": "Write tests, run them, then swap lines to confirm they fail"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I used small fakes that record what happened rather than `Mock` objects with `assert_called_once_with`. These tests check results: what was saved, what was sent, and in what order. Tests that check exact calls break when someone makes a harmless change, such as passing the same values by keyword.\n\n```python\nimport pytest\nfrom orders import place_order\n\n\nclass FakeRepo:\n    def __init__(self, log):\n        self.log, self.saved, self.fail = log, [], None\n\n    def save(self, order):\n        if self.fail:\n            raise self.fail\n        self.saved.append(order)\n        self.log.append(\"save\")\n\n\nclass FakeMailer:\n    def __init__(self, log):\n        self.log, self.sent, self.fail = log, [], None\n\n    def send(self, to, body):\n        if self.fail:\n            raise self.fail\n        self.sent.append((to, body))\n        self.log.append(\"send\")\n\n\n@pytest.fixture\ndef log():\n    return []\n\n@pytest.fixture\ndef repo(log):\n    return FakeRepo(log)\n\n@pytest.fixture\ndef mailer(log):\n    return FakeMailer(log)\n\n@pytest.fixture\ndef order():\n    return {\"id\": 42, \"email\": \"ada@example.org\"}\n\n\ndef test_returns_order_id(repo, mailer, order):\n    assert place_order(repo, mailer, order) == 42\n\ndef test_saves_the_order(repo, mailer, order):\n    place_order(repo, mailer, order)\n    assert repo.saved == [order]\n\ndef test_thanks_the_customer(repo, mailer, order):\n    place_order(repo, mailer, order)\n    assert mailer.sent == [(\"ada@example.org\", \"Thanks for your order\")]\n\ndef test_saves_before_emailing(repo, mailer, order, log):\n    place_order(repo, mailer, order)\n    assert log == [\"save\", \"send\"]\n\ndef test_no_email_when_save_fails(repo, mailer, order):\n    repo.fail = IOError(\"db down\")\n    with pytest.raises(IOError):\n        place_order(repo, mailer, order)\n    assert mailer.sent == []\n\ndef test_mail_failure_propagates_after_save(repo, mailer, order):\n    mailer.fail = ConnectionError(\"smtp down\")\n    with pytest.raises(ConnectionError):\n        place_order(repo, mailer, order)\n    assert repo.saved == [order]\n```\n\nThe fakes' parameter names (`to`, `body`) should match your real mailer's, so keyword calls still work.\n\n**How to check the tests can fail:** swap the first two lines of `place_order` so it emails before saving.\n- `test_saves_before_emailing` then fails, because the log becomes `[\"send\", \"save\"]`.\n- `test_no_email_when_save_fails` also fails, because the thank-you email has already gone out when `save` raises.\n\nIf both still pass after the swap, the tests aren't checking the order of the steps.\n\n**Risks in the function itself.** These are separate from the tests, so take or leave them:\n\n1. **Missing `\"email\"` key.** `order[\"email\"]` raises a `KeyError` *after* the order is saved. The order is stored, no email goes out, and the caller sees an error. Fix: read `email` and `id` before calling `save`, or check the order once where it enters the system.\n2. **Mailer failure after a successful save.** The caller gets an exception for an order that was actually placed, and a retry would save it twice. You might prefer to log or queue failed emails instead of raising. `test_mail_failure_propagates_after_save` locks in the current behaviour; change that test if you change the policy.\n\nSources: Fowler, \"Mocks Aren't Stubs\" (checking results vs. checking calls); *The Pragmatic Programmer*, pp. 244\u2013245 (break the code on purpose to test the tests).",
+ "ttft_ms": 2656,
+ "type": "result",
+ "duration_ms": 47818,
+ "uuid": "a7ca4d0b-3875-4713-afe7-60063cf43b20",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 3
+  }
+ },
+ "ttft_stream_ms": 1759,
+ "time_to_request_ms": 594,
+ "first_content_frame_ms": 1759,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

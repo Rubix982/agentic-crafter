@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 29950,
+ "stop_reason": "end_turn",
+ "session_id": "405c37ee-0134-4312-aca2-2d352ce5f371",
+ "total_cost_usd": 0.1398532,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 13729,
+  "cache_read_input_tokens": 16681,
+  "output_tokens": 3392,
+  "output_tokens_details": {
+   "thinking_tokens": 1753
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13729
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2799,
+    "cache_read_input_tokens": 8858,
+    "cache_creation_input_tokens": 6368,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6368,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3392,
+   "cacheReadInputTokens": 16681,
+   "cacheCreationInputTokens": 13729,
+   "webSearchRequests": 0,
+   "costUSD": 0.1398532,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1753,
+   "cacheCreationEphemeral5mInputTokens": 13729,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I used small fakes that record what happened, not `Mock` objects with `assert_called_once_with`. The tests then check results: what was saved, what was sent and what came back. They keep passing after a harmless refactor, such as passing `order=order` by keyword.\n\n```python\nimport pytest\nfrom orders import place_order\n\nclass FakeRepo:\n    def __init__(self, fail=False):\n        self.fail, self.saved = fail, []\n    def save(self, order):\n        if self.fail:\n            raise RuntimeError(\"db down\")\n        self.saved.append(order)\n\nclass FakeMailer:\n    def __init__(self, fail=False):\n        self.fail, self.sent = fail, []\n    def send(self, to, body):\n        if self.fail:\n            raise ConnectionError(\"smtp down\")\n        self.sent.append((to, body))\n\nORDER = {\"id\": 42, \"email\": \"ada@example.org\"}\n\ndef test_saves_order_and_returns_its_id():\n    repo = FakeRepo()\n    assert place_order(repo, FakeMailer(), ORDER) == 42\n    assert repo.saved == [ORDER]\n\ndef test_thanks_customer_by_email():\n    mailer = FakeMailer()\n    place_order(FakeRepo(), mailer, ORDER)\n    assert mailer.sent == [(\"ada@example.org\", \"Thanks for your order\")]\n\ndef test_no_email_when_save_fails():\n    mailer = FakeMailer()\n    with pytest.raises(RuntimeError):\n        place_order(FakeRepo(fail=True), mailer, ORDER)\n    assert mailer.sent == []\n\n# The next two lock in what the code does now, risky parts included.\ndef test_mail_failure_raises_after_order_is_saved():\n    repo = FakeRepo()\n    with pytest.raises(ConnectionError):\n        place_order(repo, FakeMailer(fail=True), ORDER)\n    assert repo.saved == [ORDER]\n\ndef test_missing_email_raises_after_order_is_saved():\n    repo = FakeRepo()\n    with pytest.raises(KeyError):\n        place_order(repo, FakeMailer(), {\"id\": 7})\n    assert repo.saved == [{\"id\": 7}]\n```\n\n**Check it by hand:** swap the two lines in `place_order` so it sends before it saves. In `test_no_email_when_save_fails`, the mail now goes out before `save` raises. So `mailer.sent` is `[(\"ada@example.org\", \"Thanks for your order\")]`, not `[]`, and the test fails. That test is what checks the save-then-send order.\n\n**Two risks the last two tests lock in.** These are separate changes for you to take or leave. The tests above don't depend on them.\n\n1. **A mail failure looks like a failed order.** The order is already saved, but the caller gets a `ConnectionError`. If the caller retries, the order is saved twice. Possible fixes:\n   - catch and log the mail error;\n   - queue the email for later;\n   - make `save` idempotent on `id`.\n2. **The email address is checked only after the save.** An order with no `\"email\"` is saved, then raises `KeyError`. Read `order[\"email\"]` (or validate the order) before `repo.save`.\n\nIf you change either, edit its test on purpose so it states the new behaviour.\n\nSources: preferring fakes to call-checking mocks comes from Fowler, \"Mocks Aren't Stubs\". Breaking the code once to see a test fail comes from *The Pragmatic Programmer*, tip 64.",
+ "ttft_ms": 1868,
+ "type": "result",
+ "duration_ms": 31953,
+ "uuid": "dd00fcf6-0a59-4cfc-8b89-0cfec7fad31c",
+ "ttft_stream_ms": 1401,
+ "time_to_request_ms": 583,
+ "first_content_frame_ms": 1402,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

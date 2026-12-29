@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20169,
+ "stop_reason": "end_turn",
+ "session_id": "295486a7-86ac-4d75-895c-78412e21c86f",
+ "total_cost_usd": 0.046256,
+ "usage": {
+  "input_tokens": 194,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2274,
+  "output_tokens_details": {
+   "thinking_tokens": 1182
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 194,
+    "output_tokens": 2274,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 194,
+   "outputTokens": 2274,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.046256,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1182,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Since `repo` and `mailer` are external collaborators, replace them with mocks. Then assert on the return value, the interactions, call order, and failure behavior.\n\n```python\n# test_orders.py\nfrom unittest.mock import Mock, call\n\nimport pytest\n\nfrom orders import place_order  # adjust to your module path\n\n\n@pytest.fixture\ndef repo():\n    return Mock()\n\n\n@pytest.fixture\ndef mailer():\n    return Mock()\n\n\n@pytest.fixture\ndef order():\n    return {\"id\": 42, \"email\": \"ada@example.com\", \"items\": [\"widget\"]}\n\n\ndef test_returns_order_id(repo, mailer, order):\n    assert place_order(repo, mailer, order) == 42\n\n\ndef test_saves_order(repo, mailer, order):\n    place_order(repo, mailer, order)\n    repo.save.assert_called_once_with(order)\n\n\ndef test_sends_confirmation_to_customer(repo, mailer, order):\n    place_order(repo, mailer, order)\n    mailer.send.assert_called_once_with(\"ada@example.com\", \"Thanks for your order\")\n\n\ndef test_saves_before_emailing(order):\n    # Child mocks share one call log, so ordering is verifiable.\n    parent = Mock()\n    place_order(parent.repo, parent.mailer, order)\n    assert parent.mock_calls == [\n        call.repo.save(order),\n        call.mailer.send(\"ada@example.com\", \"Thanks for your order\"),\n    ]\n\n\ndef test_save_failure_propagates_and_no_email_sent(repo, mailer, order):\n    repo.save.side_effect = RuntimeError(\"db down\")\n    with pytest.raises(RuntimeError, match=\"db down\"):\n        place_order(repo, mailer, order)\n    mailer.send.assert_not_called()\n\n\ndef test_mail_failure_propagates_after_order_saved(repo, mailer, order):\n    mailer.send.side_effect = ConnectionError(\"smtp down\")\n    with pytest.raises(ConnectionError):\n        place_order(repo, mailer, order)\n    repo.save.assert_called_once_with(order)  # order persisted, caller sees error\n\n\ndef test_missing_email_raises_after_save(repo, mailer):\n    with pytest.raises(KeyError):\n        place_order(repo, mailer, {\"id\": 1})\n    repo.save.assert_called_once()  # documents current behavior\n```\n\n**Notes:**\n\n- **Use autospec once real classes exist.** If you have concrete classes, use `create_autospec(OrderRepo)` and `create_autospec(Mailer)` instead of bare `Mock()`. A bare mock accepts any method name or signature, so a typo like `repo.sav(...)` would pass silently.\n- **The last two tests capture questionable behavior.** They pin what the code does today:\n  - A mail outage raises an error even though the order was saved. A caller that retries could then create a duplicate order.\n  - An order with no email is persisted first and only fails afterward.\n\n  Consider validating input up front, and sending the email asynchronously (an outbox or queue) or catching mail errors. If you change the behavior, update these tests deliberately; that is the point of having them.\n- **The ordering test isn't overkill.** \"Save, then notify\" is a real business rule. Without that test, someone could swap the two lines and every other test would still pass.",
+ "ttft_ms": 11854,
+ "type": "result",
+ "duration_ms": 20762,
+ "uuid": "b155e8ef-402b-4e27-b11d-ad978343e63e",
+ "ttft_stream_ms": 1613,
+ "time_to_request_ms": 593,
+ "first_content_frame_ms": 1613,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

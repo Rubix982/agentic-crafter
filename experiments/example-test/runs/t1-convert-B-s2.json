@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 58949,
+ "stop_reason": "end_turn",
+ "session_id": "f6e0f947-fabc-488d-b549-bb8486d472f5",
+ "total_cost_usd": 0.1907096,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12361,
+  "cache_read_input_tokens": 16663,
+  "output_tokens": 6277,
+  "output_tokens_details": {
+   "thinking_tokens": 4741
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12361
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5425,
+    "cache_read_input_tokens": 9049,
+    "cache_creation_input_tokens": 4809,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4809,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 6277,
+   "cacheReadInputTokens": 16663,
+   "cacheCreationInputTokens": 12361,
+   "webSearchRequests": 0,
+   "costUSD": 0.1907096,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4741,
+   "cacheCreationEphemeral5mInputTokens": 12361,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nfrom decimal import Decimal\n\ndef convert(amount: Decimal, from_currency: str, to_currency: str,\n            rates: dict[str, Decimal]) -> Decimal:\n    \"\"\"Convert amount between currencies. Returns an unrounded Decimal.\n\n    rates maps a code to the USD value of one unit, e.g.\n    {\"EUR\": Decimal(\"1.08\")}. USD may be left out.\n    \"\"\"\n    if not isinstance(amount, Decimal):\n        raise TypeError(f\"amount must be Decimal, not {type(amount).__name__}\")\n    usd_per_from = _usd_value(from_currency, rates)\n    usd_per_to = _usd_value(to_currency, rates)\n    if from_currency == to_currency:\n        return amount\n    return amount * usd_per_from / usd_per_to   # multiply first, divide once\n\n\ndef _usd_value(currency: str, rates: dict[str, Decimal]) -> Decimal:\n    if currency == \"USD\" and \"USD\" not in rates:\n        return Decimal(1)\n    try:\n        rate = rates[currency]\n    except KeyError:\n        raise ValueError(f\"no exchange rate for {currency!r}\") from None\n    if not isinstance(rate, Decimal) or rate <= 0:\n        raise ValueError(f\"invalid rate for {currency!r}: {rate!r}\")\n    return rate\n```\n\n**Why it's built this way:**\n\n- **Decimal, never float.** `Decimal(0.1)` is really `0.1000000000000000055511\u2026`, and on invoices that error ends up as a cent off. The function rejects floats instead of quietly converting them. If your rates come in as JSON, turn them into Decimals once, where they enter the service: `json.loads(body, parse_float=Decimal)`. Then nothing further in holds a float.\n- **A missing currency or a zero or negative rate raises an error.** Falling back to 1.0 would give a wrong invoice that looks right. It's better for that invoice to fail so someone looks at it.\n- **Same currency still checks the code.** It returns the amount unchanged, but only after looking up both codes. So a typo like `\"EUQ\"` fails instead of slipping through.\n- **No rounding inside.** Round once, with `quantize`, to the target currency's minor units: 0 for JPY, 2 for USD, 3 for KWD. Two choices can move a total by a cent: rounding each line or only the total, and rounding half-up or half-even. Those are accounting rules, so settle them once and apply them in one place.\n- **Rates are passed in, not fetched here.** That keeps the function pure and easy to test. Save the rates used, with their timestamp, on the invoice so you can rebuild it exactly later.\n\n**A check you can do by hand:**\n\n```python\nrates = {\"EUR\": Decimal(\"1.10\"), \"GBP\": Decimal(\"1.25\")}\nassert convert(Decimal(\"100\"), \"EUR\", \"GBP\", rates) == Decimal(\"88\")\nassert convert(Decimal(\"5\"), \"GBP\", \"USD\", rates) == Decimal(\"6.25\")\n```\n\n- 100 EUR \u00d7 1.10 = 110.00 USD, and 110.00 \u00f7 1.25 = 88 GBP.\n- 5 GBP \u00d7 1.25 = 6.25 USD. USD isn't in `rates`, so it counts as 1.\n- `convert(100.0, \"EUR\", \"GBP\", rates)` raises `TypeError`, because 100.0 is a float.\n\nSources: King, \"Parse, don't validate\" (convert at the boundary); Hunt & Thomas, *The Pragmatic Programmer* (\"Crash Early\").",
+ "ttft_ms": 6131,
+ "type": "result",
+ "duration_ms": 61168,
+ "uuid": "0f5e1f79-8fb9-41dc-9cf2-5508a48183f9",
+ "ttft_stream_ms": 1971,
+ "time_to_request_ms": 699,
+ "first_content_frame_ms": 1972,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

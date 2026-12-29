@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 242 · Do the coding examples change the code Claude writes? (E-084, T-016) · 2026-12-29
 
 1. **WHERE WE ARE.** 28 coding cards have runnable examples (E-083), behind
@@ -29,8 +33,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The examples' only proven use stays
    human reading; whether to show them to Claude stays a guess.
 
-
-## Closed cards
+   **Result.** Partial by the frozen rule (B 11, E 7, A 20), and no effect
+   on reading the answers: the entire B-E gap was one dispatcher's
+   signature (explicit flags against **options) in t3, where both arms
+   made the same split; without t3 both total 3. The brain itself halved
+   plain Claude's count (20 to 11), mostly call-asserting mocks (10 to 0).
+   Examples stay behind `lookup.py example` for human readers. $3.49.
 
 ### Card 241 · Runnable before-and-after examples for the coding cards (E-083, T-016) · 2026-12-29
 

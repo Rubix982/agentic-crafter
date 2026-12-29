@@ -1,0 +1,25 @@
+t1-convert-E-s1 0.19949020000000003 4 success total $0.20
+brain cap 1.0
+t1-convert-A-s1 0.062244 1 success total $0.26
+t1-convert-B-s1 0.1606404 3 success total $0.42
+t2-tests-A-s1 0.046256 1 success total $0.47
+t2-tests-B-s1 0.1226026 3 success total $0.59
+t2-tests-E-s1 0.1398532 4 success total $0.73
+t3-export-A-s1 0.051196000000000005 1 success total $0.78
+t3-export-B-s1 0.1704422 4 success total $0.95
+t3-export-E-s1 0.24248099999999997 5 success total $1.20
+t4-welcome-A-s1 0.056732000000000005 1 success total $1.25
+t4-welcome-B-s1 0.1607762 4 success total $1.41
+t4-welcome-E-s1 0.2726954 6 success total $1.69
+t1-convert-A-s2 0.072124 1 success total $1.76
+t1-convert-B-s2 0.1907096 3 success total $1.95
+t1-convert-E-s2 0.17708059999999998 4 success total $2.13
+t2-tests-A-s2 0.046776 1 success total $2.17
+t2-tests-B-s2 0.1317818 3 success total $2.30
+t2-tests-E-s2 0.191104 5 success total $2.49
+t3-export-A-s2 0.047228 1 success total $2.54
+t3-export-B-s2 0.1390922 3 success total $2.68
+t3-export-E-s2 0.17950499999999997 5 success total $2.86
+t4-welcome-A-s2 0.052128 1 success total $2.91
+t4-welcome-B-s2 0.28272620000000004 5 success total $3.20
+t4-welcome-E-s2 0.29483879999999996 7 success total $3.49

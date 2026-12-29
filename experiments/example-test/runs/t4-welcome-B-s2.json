@@ -1,0 +1,122 @@
+{
+ "duration_api_ms": 83044,
+ "stop_reason": "end_turn",
+ "session_id": "b6c07fc6-3256-4d40-bd96-e3a1194b79a3",
+ "total_cost_usd": 0.28272620000000004,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 16825,
+  "cache_read_input_tokens": 49066,
+  "output_tokens": 9437,
+  "output_tokens_details": {
+   "thinking_tokens": 6308
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 16825
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 6058,
+    "cache_read_input_tokens": 17681,
+    "cache_creation_input_tokens": 641,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 641,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 9437,
+   "cacheReadInputTokens": 49066,
+   "cacheCreationInputTokens": 16825,
+   "webSearchRequests": 0,
+   "costUSD": 0.28272620000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6308,
+   "cacheCreationEphemeral5mInputTokens": 16825,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01Wn1pJhctovQmKx3BXEtBgC",
+   "tool_input": {
+    "command": "mkdir -p /private<tmp>/work/chk && cat > /private<tmp>/work/chk/welcome.py <<'EOF'\nimport smtplib\nimport ssl\nfrom dataclasses import dataclass\nfrom email.message import EmailMessage\nfrom typing import Protocol\n\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    email: str\n\n\nclass Mailer(Protocol):\n    def send(self, msg: EmailMessage) -> None: ...\n\n\nclass SmtpMailer:\n    \"\"\"The only code that knows about smtplib.\"\"\"\n\n    def __init__(self, host: str, port: int = 587, username: str | None = None,\n                 password: str | None = None, timeout: float = 10.0):\n        self.host, self.port, self.timeout = host, port, timeout\n        self.username, self.password = username, password\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls(context=ssl.create_default_context())\n            if self.username:\n                smtp.login(self.username, self.password or \"\")\n            smtp.send_message(msg)\n\n\ndef build_welcome_email(user: User, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = user.email\n    msg[\"Subject\"] = f\"Welcome, {user.name}!\"\n    msg.set_content(f\"Hi {user.name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\n\ndef send_welcome_email(user: User, mailer: Mailer,\n                       sender: str = \"welcome@example.com\") -> None:\n    mailer.send(build_welcome_email(user, sender))\nEOF\ncat > /private<tmp>/work/chk/test_welcome.py <<'EOF'\nimport pytest\nfrom welcome import User, send_welcome_email\n\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n\n    def send(self, msg):\n        self.sent.append(msg)\n\n\ndef test_sends_one_welcome_email_to_the_user():\n    mailer = FakeMailer()\n    send_welcome_email(User(\"Ada\", \"ada@example.com\"), mailer)\n\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"ada@example.com\"\n    assert msg[\"Subject\"] == \"Welcome, Ada!\"\n    assert \"Hi Ada,\" in msg.get_content()\n\n\ndef test_rejects_header_injection_in_name():\n    with pytest.raises(ValueError):\n        send_welcome_email(User(\"Eve\\r\\nBcc: x@evil.test\", \"eve@example.com\"), FakeMailer())\nEOF\npython3 -m pytest -q /private<tmp>/work/chk 2>&1 | tail -5",
+    "description": "Write draft code and tests, then run pytest"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Keep `smtplib` inside one small class and pass that class in. The function then only builds a message and hands it over, so the unit test needs no network and doesn't have to mock `smtplib`.\n\n```python\n# welcome.py\nimport smtplib, ssl\nfrom dataclasses import dataclass\nfrom email.message import EmailMessage\nfrom typing import Protocol\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    email: str\n\nclass Mailer(Protocol):\n    def send(self, msg: EmailMessage) -> None: ...\n\nclass SmtpMailer:\n    \"\"\"The only code that knows about smtplib.\"\"\"\n    def __init__(self, host, port=587, username=None, password=None, timeout=10.0):\n        self.host, self.port, self.timeout = host, port, timeout\n        self.username, self.password = username, password\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls(context=ssl.create_default_context())\n            if self.username:\n                smtp.login(self.username, self.password)\n            smtp.send_message(msg)\n\ndef build_welcome_email(user: User, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = user.email\n    msg[\"Subject\"] = f\"Welcome, {user.name}!\"\n    msg.set_content(f\"Hi {user.name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\ndef send_welcome_email(user: User, mailer: Mailer, sender: str) -> None:\n    mailer.send(build_welcome_email(user, sender))\n```\n\n```python\n# test_welcome.py\nimport pytest\nfrom welcome import User, send_welcome_email\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n    def send(self, msg):\n        self.sent.append(msg)\n\ndef test_sends_one_welcome_email_to_the_user():\n    mailer = FakeMailer()\n    send_welcome_email(User(\"Ada\", \"ada@example.com\"), mailer, \"hi@example.com\")\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"ada@example.com\"\n    assert msg[\"Subject\"] == \"Welcome, Ada!\"\n    assert \"Hi Ada,\" in msg.get_content()\n\ndef test_newline_in_name_cannot_inject_headers():\n    with pytest.raises(ValueError):\n        send_welcome_email(User(\"Eve\\r\\nBcc: x@evil.test\", \"eve@example.com\"),\n                           FakeMailer(), \"hi@example.com\")\n```\n\n- **Setup:** create the mailer once at startup, e.g. `SmtpMailer(os.environ[\"SMTP_HOST\"], username=..., password=...)`.\n- **Why a fake, not a mock:** the fake keeps the messages it was given, and the tests check those messages, not which calls were made. Changing how sending works won't break them. Mocking `smtplib` would tie the tests to a library you don't control. Test `SmtpMailer` itself with one slower integration test against a local SMTP server (aiosmtpd or Mailpit), kept out of the unit tests.\n- **Names come from users.** `EmailMessage` refuses CR/LF characters in a header, which blocks header injection. The second test locks that in, so a switch to building the message from strings would fail it.\n- **Failed sends** raise `SMTPException` or `OSError` to the caller. For signup, it's usually better to put the email on a queue with retries than to fail the signup request.\n\n**Check by hand:** with `User(\"Ada\", \"ada@example.com\")`, `mailer.sent` holds exactly one message, with To `ada@example.com` and Subject `Welcome, Ada!`. With the name `\"Eve\\r\\nBcc: x@evil.test\"`, the line that sets Subject raises `ValueError: Header values may not contain linefeed or carriage return characters`, and nothing is sent. To check this alone, run: `python3 -c \"from email.message import EmailMessage; m=EmailMessage(); m['Subject']='a\\r\\nBcc: b'\"`.\n\nSources: *Growing Object-Oriented Software* pp. 69\u201370 (only mock types you own); *Clean Code* ch. 8 and 11 (wrap third-party code, pass dependencies in).",
+ "ttft_ms": 2554,
+ "type": "result",
+ "duration_ms": 85168,
+ "uuid": "51ee0740-b3bd-4268-a0f1-215578e63d4f",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 3
+  }
+ },
+ "ttft_stream_ms": 1425,
+ "time_to_request_ms": 589,
+ "first_content_frame_ms": 1426,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

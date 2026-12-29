@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 38337,
+ "stop_reason": "end_turn",
+ "session_id": "3a1c14bb-8930-4b7f-9f3c-11f4d075347e",
+ "total_cost_usd": 0.1607762,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 14389,
+  "cache_read_input_tokens": 31556,
+  "output_tokens": 4124,
+  "output_tokens_details": {
+   "thinking_tokens": 2192
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 14389
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2865,
+    "cache_read_input_tokens": 15338,
+    "cache_creation_input_tokens": 548,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 548,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 4124,
+   "cacheReadInputTokens": 31556,
+   "cacheCreationInputTokens": 14389,
+   "webSearchRequests": 0,
+   "costUSD": 0.1607762,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2192,
+   "cacheCreationEphemeral5mInputTokens": 14389,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I split this into three parts. A pure function builds the message. A thin adapter is the only code that talks to `smtplib`. `send_welcome_email` takes the mailer as an argument, so the test can pass in a fake that records what was sent, without a network or `unittest.mock`.\n\n```python\n# welcome.py\nimport smtplib\nfrom dataclasses import dataclass\nfrom email.headerregistry import Address\nfrom email.message import EmailMessage\nfrom typing import Protocol\n\n\nclass Mailer(Protocol):\n    def send(self, msg: EmailMessage) -> None: ...\n\n\n@dataclass(frozen=True)\nclass SmtpMailer:\n    host: str\n    port: int = 587\n    username: str | None = None\n    password: str | None = None\n    timeout: float = 10.0\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls()\n            if self.username:\n                smtp.login(self.username, self.password or \"\")\n            smtp.send_message(msg)\n\n\ndef build_welcome_email(name: str, email: str, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = Address(display_name=name, addr_spec=email)  # rejects CR/LF\n    msg[\"Subject\"] = \"Welcome aboard\"\n    msg.set_content(f\"Hi {name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\n\ndef send_welcome_email(name: str, email: str, mailer: Mailer,\n                       sender: str = \"no-reply@example.com\") -> None:\n    mailer.send(build_welcome_email(name, email, sender))\n```\n\n```python\n# test_welcome.py\nimport pytest\nfrom welcome import send_welcome_email\n\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n\n    def send(self, msg):\n        self.sent.append(msg)\n\n\ndef test_sends_one_welcome_email_to_the_new_user():\n    mailer = FakeMailer()\n    send_welcome_email(\"Ann\", \"ann@example.com\", mailer, sender=\"hi@acme.test\")\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"Ann <ann@example.com>\"\n    assert msg[\"From\"] == \"hi@acme.test\"\n    assert \"Hi Ann,\" in msg.get_content()\n\n\ndef test_rejects_header_injection():\n    with pytest.raises(ValueError):\n        send_welcome_email(\"Ann\", \"ann@example.com\\nBcc: all@acme.test\", FakeMailer())\n```\n\n**Choices:**\n- **No mock of `smtplib`:** a mock that asserts `starttls()`/`send_message()` calls breaks on harmless refactors and may not behave like the real library. Check `SmtpMailer` with a few separate integration tests against a local dev SMTP server, kept out of the fast unit tests.\n- **Header injection:** user input goes into headers, so this matters. `Address` raises `ValueError` if a value contains CR/LF, which blocks smuggled `Bcc:` lines.\n- **Errors:** SMTP failures (`SMTPException`, `OSError`) are raised to the caller. Don't send inside the signup transaction. Put the email on a queue or background job that retries, so a slow mail server can't fail a signup.\n- **Assumption:** port 587 with STARTTLS. If your server uses 465, switch to `smtplib.SMTP_SSL`.\n\n**Check by hand:** `Address(display_name=\"Ann\", addr_spec=\"ann@example.com\")` displays as `Ann <ann@example.com>`, so the first test expects exactly that. Add `\"\\n\"` to the address and building the message raises `ValueError` before anything is sent.\n\nSources: Freeman & Pryce, *Growing Object-Oriented Software* (pp. 54, 69\u201370); Fowler, \"Mocks Aren't Stubs\".",
+ "ttft_ms": 1949,
+ "type": "result",
+ "duration_ms": 40649,
+ "uuid": "105214bb-539e-45d0-911e-6381e9516df7",
+ "ttft_stream_ms": 1566,
+ "time_to_request_ms": 688,
+ "first_content_frame_ms": 1566,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

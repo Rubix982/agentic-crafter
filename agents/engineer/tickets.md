@@ -2444,7 +2444,7 @@ Live card Card 241. In coding-styles-brain/examples/, one file per card whose po
 
 ### E-084 · Do the coding examples change the code Claude writes? (T-016 part 2)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-29
@@ -2456,4 +2456,10 @@ Live card Card 242. experiments/example-test/ (design.md, tasks.json, detect.py,
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- experiments/example-test/ (design.md, tasks.json, detect.py, run.py, frozen.sha256, runs/, result.txt, results.md); billed $3.49
+- coding-styles-brain/SKILL.md: tool line and a Limits entry
+- agents/shared/findings.md → [E-084]
+
+**Closed:** 2026-12-29

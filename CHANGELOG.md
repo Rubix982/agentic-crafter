@@ -329,3 +329,5 @@
 - [E-082] With the brain, answers stated 32 of 32 frozen specifics against 28 of 32 plain, never fewer, no planted errors either way, 2.3x the cost; partial (ceiling effect) — experiments/memory-test/; T-049 answered
 - Billed this session: $1.70
 - [T-028] Keep-behaviour line shipped in the coding brain's Workflow (tested in E-068) by the user's decision — coding-styles-brain/SKILL.md, agents/shared/decisions.md
+- [E-083] 28 runnable before-and-after examples for the coding cards, all checks passing, behind `lookup.py example` — coding-styles-brain/examples/
+- [E-084] Examples did not visibly change Claude's code (7 against 11 counted habits, the gap one signature); the brain itself 20 to 11 — experiments/example-test/; T-016 answered; $3.49 billed (session total $5.19)

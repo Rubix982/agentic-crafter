@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 21720,
+ "stop_reason": "end_turn",
+ "session_id": "ab1a97e9-66cd-4e8c-9c49-03ea426659b0",
+ "total_cost_usd": 0.051196000000000005,
+ "usage": {
+  "input_tokens": 179,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2524,
+  "output_tokens_details": {
+   "thinking_tokens": 1272
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 179,
+    "output_tokens": 2524,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 179,
+   "outputTokens": 2524,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.051196000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1272,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport csv\nimport io\nimport json\nfrom pathlib import Path\nfrom typing import Any, Iterable, Literal, Mapping, Sequence\n\n\ndef export_records(\n    records: Iterable[Mapping[str, Any]],\n    fmt: Literal[\"csv\", \"json\"] = \"csv\",\n    *,\n    header: bool = True,\n    pretty: bool = False,\n    fieldnames: Sequence[str] | None = None,\n    path: str | Path | None = None,\n) -> str:\n    \"\"\"Serialize records as CSV or JSON.\n\n    header:     CSV only. Emit a header row.\n    pretty:     JSON only. Indent the output.\n    fieldnames: CSV column order. Defaults to the union of keys in first-seen order.\n    path:       If given, also write the result to this file (UTF-8).\n\n    Returns the serialized text.\n    \"\"\"\n    records = list(records)  # allow generators; we may need two passes\n\n    if fmt == \"json\":\n        text = json.dumps(\n            records,\n            indent=2 if pretty else None,\n            ensure_ascii=False,\n            default=str,  # datetimes, Decimals, UUIDs -> str instead of crashing\n        )\n    elif fmt == \"csv\":\n        if fieldnames is None:\n            fieldnames = list(dict.fromkeys(k for r in records for k in r))\n        buf = io.StringIO()\n        writer = csv.DictWriter(\n            buf,\n            fieldnames=fieldnames,\n            restval=\"\",             # missing keys -> empty cell\n            extrasaction=\"raise\",   # unexpected keys -> fail loudly\n        )\n        if header and fieldnames:\n            writer.writeheader()\n        writer.writerows(records)\n        text = buf.getvalue()\n    else:\n        raise ValueError(f\"Unsupported format: {fmt!r} (expected 'csv' or 'json')\")\n\n    if path is not None:\n        # newline=\"\" stops Windows from turning the csv module's \\r\\n into \\r\\r\\n\n        Path(path).write_text(text, encoding=\"utf-8\", newline=\"\")\n    return text\n```\n\nUsage:\n\n```python\nrows = [{\"id\": 1, \"name\": \"Ada\"}, {\"id\": 2, \"email\": \"bob@x.io\"}]\nprint(export_records(rows, \"csv\"))\n# id,name,email\n# 1,Ada,\n# 2,,bob@x.io\nprint(export_records(rows, \"json\", pretty=True))\n```\n\n**Design notes**\n\n- **Heterogeneous dicts.** Columns come from the union of all keys, in the order they first appear, so the output is stable. Missing values become empty cells. If you pass explicit `fieldnames`, any record with an unlisted key raises an error rather than silently losing data. Switch to `extrasaction=\"ignore\"` if you want projection behavior instead.\n- **Format-specific flags are ignored by the other format.** `header` only affects CSV and `pretty` only affects JSON. If you'd rather catch misuse, raise when one is passed with the wrong `fmt`.\n- **`default=str`** is a pragmatic choice. Remove it if you want serialization of unknown types to fail strictly.\n- **Nested values in CSV** are written using `str()`, which is rarely what you want. Flatten them before calling this.\n- **Memory.** The function builds the whole output in memory. For large exports, write directly to an open file handle with `DictWriter`, and use JSON Lines instead of a single JSON array so you can stream.\n- **Spreadsheet safety.** If the CSV will be opened in Excel and contains user input, escape cells that start with `=`, `+`, `-` or `@` to prevent formula injection.\n- **Python version.** Requires 3.10 or later, because of the `X | None` type syntax and the `newline` argument to `write_text`.",
+ "ttft_ms": 12553,
+ "type": "result",
+ "duration_ms": 22391,
+ "uuid": "a3a41bd4-8708-46d6-b9a2-dc7fbc5823b1",
+ "ttft_stream_ms": 1696,
+ "time_to_request_ms": 671,
+ "first_content_frame_ms": 1696,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

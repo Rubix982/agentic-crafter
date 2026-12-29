@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 19742,
+ "stop_reason": "end_turn",
+ "session_id": "c7dae80d-88aa-43cb-9f8e-f619860869fb",
+ "total_cost_usd": 0.047228,
+ "usage": {
+  "input_tokens": 177,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2326,
+  "output_tokens_details": {
+   "thinking_tokens": 1085
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 177,
+    "output_tokens": 2326,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 177,
+   "outputTokens": 2326,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.047228,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1085,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "```python\nimport csv\nimport io\nimport json\nfrom typing import Any, Literal, Mapping, Sequence\n\n\ndef export_records(\n    records: Sequence[Mapping[str, Any]],\n    fmt: Literal[\"csv\", \"json\"] = \"csv\",\n    *,\n    header: bool = True,\n    pretty: bool = False,\n    fieldnames: Sequence[str] | None = None,\n) -> str:\n    \"\"\"Serialize a list of dicts to CSV or JSON text.\n\n    CSV:  columns are `fieldnames` if given (extra keys are ignored),\n          otherwise the union of all keys in first-seen order.\n          Missing values become empty cells. `header` toggles the header row.\n    JSON: `pretty=True` indents by 2 spaces. Types JSON can't encode\n          (datetime, Decimal, UUID, ...) are converted with str().\n    \"\"\"\n    if fmt == \"json\":\n        return json.dumps(\n            list(records),\n            indent=2 if pretty else None,\n            ensure_ascii=False,\n            default=str,\n        )\n\n    if fmt != \"csv\":\n        raise ValueError(f\"Unsupported format: {fmt!r}\")\n\n    if fieldnames is None:\n        # dict.fromkeys de-dupes while preserving order, so column order is stable\n        fieldnames = list(dict.fromkeys(k for r in records for k in r))\n\n    buf = io.StringIO()\n    writer = csv.DictWriter(\n        buf,\n        fieldnames=fieldnames,\n        restval=\"\",\n        extrasaction=\"ignore\",\n    )\n    if header:\n        writer.writeheader()\n    writer.writerows(records)\n    return buf.getvalue()\n```\n\nUsage:\n\n```python\nrows = [{\"id\": 1, \"name\": \"Ada\"}, {\"id\": 2, \"email\": \"bob@x.io\"}]\n\nprint(export_records(rows, \"csv\"))\n# id,name,email\n# 1,Ada,\n# 2,,bob@x.io\n\nprint(export_records(rows, \"csv\", header=False))\nprint(export_records(rows, \"json\", pretty=True))\n\n# Writing to disk: newline=\"\" matters for CSV on Windows\nwith open(\"out.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    f.write(export_records(rows, \"csv\"))\n```\n\nDesign notes:\n\n- **Heterogeneous rows.** Real data rarely has identical keys. Taking the union of keys avoids `DictWriter` raising on unexpected fields. Passing explicit `fieldnames` lets callers choose which columns appear and in what order.\n- **Returns a string.** This keeps the function pure and easy to test. For very large exports, change the signature to accept a writable text stream (`TextIO`) and write to it directly instead of buffering. `DictWriter` and `json.dump` both support this.\n- **`default=str`** stops JSON export from failing on common types like `datetime`. If you need strict behavior, remove it so unsupported types raise `TypeError`.\n- **Line endings.** By default the `csv` module uses `\\r\\n` line endings, as RFC 4180 specifies. Pass `lineterminator=\"\\n\"` if your consumers expect Unix line endings.\n- **Nested values.** In CSV, nested values are stringified with `repr`-like output. If you have nested data, either flatten it first or use JSON.\n- **Security.** If untrusted data will be opened in Excel or Sheets, cells starting with `=`, `+`, `-` or `@` can run as formulas (CSV injection). Prefix such values with `'` before export.\n- **Format-specific flags.** `header` only affects CSV and `pretty` only affects JSON. Each is silently ignored for the other format. If you'd rather catch misuse, raise an error in that case.",
+ "ttft_ms": 10286,
+ "type": "result",
+ "duration_ms": 20330,
+ "uuid": "40185f4b-0557-428d-9785-53c81eb58151",
+ "ttft_stream_ms": 1095,
+ "time_to_request_ms": 588,
+ "first_content_frame_ms": 1095,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

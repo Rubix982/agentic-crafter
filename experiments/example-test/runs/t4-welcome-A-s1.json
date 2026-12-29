@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 22193,
+ "stop_reason": "end_turn",
+ "session_id": "84199773-f42c-4427-b370-dd40e0c980f9",
+ "total_cost_usd": 0.056732000000000005,
+ "usage": {
+  "input_tokens": 163,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2804,
+  "output_tokens_details": {
+   "thinking_tokens": 1338
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 163,
+    "output_tokens": 2804,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 163,
+   "outputTokens": 2804,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.056732000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1338,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've assumed STARTTLS on port 587 and configuration from environment variables. Adjust these if your server works differently.\n\n```python\n# welcome_email.py\nimport os\nimport smtplib\nimport ssl\nfrom email.message import EmailMessage\n\n\ndef build_welcome_email(sender: str, to_addr: str, name: str) -> EmailMessage:\n    msg = EmailMessage()  # rejects CR/LF in headers, preventing header injection\n    msg[\"From\"] = sender\n    msg[\"To\"] = to_addr\n    msg[\"Subject\"] = \"Welcome aboard!\"\n    msg.set_content(f\"Hi {name},\\n\\nThanks for signing up. We're glad you're here.\\n\")\n    return msg\n\n\ndef send_welcome_email(to_addr: str, name: str, timeout: float = 10.0) -> None:\n    \"\"\"Send a welcome email. Raises smtplib.SMTPException / OSError on failure.\"\"\"\n    host = os.environ[\"SMTP_HOST\"]\n    port = int(os.environ.get(\"SMTP_PORT\", \"587\"))\n    user = os.environ.get(\"SMTP_USER\")\n    password = os.environ.get(\"SMTP_PASSWORD\")\n    sender = os.environ.get(\"SMTP_SENDER\", \"no-reply@example.com\")\n\n    msg = build_welcome_email(sender, to_addr, name)\n    with smtplib.SMTP(host, port, timeout=timeout) as smtp:\n        smtp.starttls(context=ssl.create_default_context())\n        if user:\n            smtp.login(user, password)\n        smtp.send_message(msg)\n```\n\n```python\n# test_welcome_email.py\nimport smtplib\nfrom unittest import mock\n\nimport pytest\n\nimport welcome_email\n\n\n@pytest.fixture\ndef smtp_env(monkeypatch):\n    monkeypatch.setenv(\"SMTP_HOST\", \"smtp.test\")\n    monkeypatch.setenv(\"SMTP_USER\", \"user\")\n    monkeypatch.setenv(\"SMTP_PASSWORD\", \"secret\")\n    monkeypatch.setenv(\"SMTP_SENDER\", \"hello@example.com\")\n\n\n@pytest.fixture\ndef smtp_cls():\n    with mock.patch(\"welcome_email.smtplib.SMTP\") as cls:\n        yield cls\n\n\ndef test_sends_welcome_email(smtp_env, smtp_cls):\n    welcome_email.send_welcome_email(\"ada@example.com\", \"Ada\")\n\n    smtp_cls.assert_called_once_with(\"smtp.test\", 587, timeout=10.0)\n    smtp = smtp_cls.return_value.__enter__.return_value\n    smtp.starttls.assert_called_once()\n    smtp.login.assert_called_once_with(\"user\", \"secret\")\n\n    sent = smtp.send_message.call_args.args[0]\n    assert sent[\"From\"] == \"hello@example.com\"\n    assert sent[\"To\"] == \"ada@example.com\"\n    assert sent[\"Subject\"] == \"Welcome aboard!\"\n    assert \"Hi Ada\" in sent.get_content()\n\n\ndef test_propagates_smtp_errors(smtp_env, smtp_cls):\n    smtp = smtp_cls.return_value.__enter__.return_value\n    smtp.send_message.side_effect = smtplib.SMTPRecipientsRefused({})\n\n    with pytest.raises(smtplib.SMTPRecipientsRefused):\n        welcome_email.send_welcome_email(\"bad@example.com\", \"Bad\")\n```\n\nDesign notes:\n\n- **Config is read at call time, not import time.** `monkeypatch.setenv` then works in tests, and config changes don't require a reimport.\n- **Message construction is split from transport.** `build_welcome_email` is pure and easy to test or reuse, for example to add an HTML part later.\n- **The patch targets `welcome_email.smtplib.SMTP`.** That is where the name is looked up. The test asserts on the `__enter__` return value because the code uses a context manager.\n- **Errors propagate.** Signup flows usually shouldn't fail because email is down. In production, call this from a background job or queue with retries rather than inline in the request.\n- **Always use a timeout.** Without one, a hung SMTP server can block a worker indefinitely.\n- **Consider an integration test too.** It could run against `aiosmtpd` or a MailHog container, since mocks won't catch TLS or auth misconfiguration.",
+ "ttft_ms": 11745,
+ "type": "result",
+ "duration_ms": 22782,
+ "uuid": "492eabac-fa1c-4103-a3fe-c64b15668f96",
+ "ttft_stream_ms": 1548,
+ "time_to_request_ms": 588,
+ "first_content_frame_ms": 1548,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

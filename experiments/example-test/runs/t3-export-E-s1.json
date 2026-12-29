@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 60421,
+ "stop_reason": "end_turn",
+ "session_id": "58d1f3a2-2b7b-4173-9670-6ddd01a2088a",
+ "total_cost_usd": 0.24248099999999997,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 21182,
+  "cache_read_input_tokens": 35055,
+  "output_tokens": 6476,
+  "output_tokens_details": {
+   "thinking_tokens": 3976
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 21182
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1357,
+    "cache_read_input_tokens": 18291,
+    "cache_creation_input_tokens": 4388,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4388,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 6476,
+   "cacheReadInputTokens": 35055,
+   "cacheCreationInputTokens": 21182,
+   "webSearchRequests": 0,
+   "costUSD": 0.24248099999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3976,
+   "cacheCreationEphemeral5mInputTokens": 21182,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I split this into two functions. `header` does nothing for JSON and `pretty` does nothing for CSV, so they are two separate jobs. A small `export` function picks between them when the format comes in as a string, for example from a CLI flag or a config file.\n\n```python\nimport csv\nimport io\nimport json\nfrom typing import Any, Mapping, Sequence\n\nRows = Sequence[Mapping[str, Any]]\n\ndef to_csv(rows: Rows, *, header: bool = True) -> str:\n    if not rows:\n        return \"\"\n    # Columns from every row, in first-seen order\n    fields = list(dict.fromkeys(k for row in rows for k in row))\n    out = io.StringIO()\n    writer = csv.DictWriter(out, fieldnames=fields, restval=\"\", lineterminator=\"\\n\")\n    if header:\n        writer.writeheader()\n    writer.writerows(rows)\n    return out.getvalue()\n\ndef to_json(rows: Rows, *, pretty: bool = False) -> str:\n    return json.dumps(rows, indent=2 if pretty else None, ensure_ascii=False)\n\nEXPORTERS = {\"csv\": to_csv, \"json\": to_json}\n\ndef export(rows: Rows, fmt: str, **options: Any) -> str:\n    try:\n        exporter = EXPORTERS[fmt]\n    except KeyError:\n        raise ValueError(f\"unknown format {fmt!r}; expected one of {sorted(EXPORTERS)}\") from None\n    return exporter(rows, **options)\n```\n\n**Notes on the design:**\n- **Columns come from all rows, not just the first.** If you used only `rows[0].keys()`, `DictWriter` would raise an error on a later row that has an extra key. Keys missing from a row become empty cells. Because the rows are read twice, `rows` has to be a list, not a generator.\n- **The functions return strings and the caller writes the file.** That keeps them easy to test. Open CSV files with `newline=\"\"`. If an export is too big to hold in memory, change the functions to take a file object instead.\n- **Bad input raises an error.** An unknown format raises `ValueError`. `export(rows, \"json\", header=True)` raises `TypeError` rather than quietly ignoring the option. A `datetime` or `Decimal` value makes `json.dumps` raise. Add `default=str` only if converting those to text is acceptable. Note that CSV already converts every value to text, so without `default=str` the two formats treat such values differently.\n- `lineterminator=\"\\n\"` keeps diffs clean. Remove it if you want the standard CSV line ending, `\\r\\n`.\n\n**A judgement call:** one common rule says every boolean flag should become a separate function, such as `to_csv_with_header`. I kept `header` and `pretty` as keyword-only options. They adjust the output rather than switch to a different job, and `header=False` is clear where it's called.\n\n**A risk to check:** if users open the CSV in Excel and the data comes from outside, a cell starting with `=`, `+`, `-` or `@` runs as a formula. If that applies to you, put `'` in front of those values.\n\n**A check you can work through by hand:**\n```python\nrows = [{\"id\": 1, \"name\": \"Ada\"}, {\"id\": 2, \"city\": \"Oslo\"}]\nassert to_csv(rows) == \"id,name,city\\n1,Ada,\\n2,,Oslo\\n\"\nassert to_csv(rows, header=False) == \"1,Ada,\\n2,,Oslo\\n\"\nassert to_json([{\"a\": 1}], pretty=True) == '[\\n  {\\n    \"a\": 1\\n  }\\n]'\n```\nThe columns are every key seen, in order: `id`, `name`, `city`. Row 1 has no `city` and row 2 has no `name`, so each of those becomes an empty cell. For example, `2,,Oslo` has nothing between its two commas.\n\nSources: Clean Code ch. 3 (flag arguments); The Pragmatic Programmer, \"Crash Early\"; Seemann, \"Impureim sandwich\".",
+ "ttft_ms": 2992,
+ "type": "result",
+ "duration_ms": 62636,
+ "uuid": "e8d7270a-1532-4834-bc83-7f008c33852b",
+ "ttft_stream_ms": 1660,
+ "time_to_request_ms": 678,
+ "first_content_frame_ms": 1660,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

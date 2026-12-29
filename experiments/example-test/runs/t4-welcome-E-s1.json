@@ -1,0 +1,122 @@
+{
+ "duration_api_ms": 69594,
+ "stop_reason": "end_turn",
+ "session_id": "3c84cc2d-6948-49d9-ac18-cd18d3431561",
+ "total_cost_usd": 0.2726954,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 19045,
+  "cache_read_input_tokens": 53312,
+  "output_tokens": 8338,
+  "output_tokens_details": {
+   "thinking_tokens": 5436
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 19045
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4644,
+    "cache_read_input_tokens": 19755,
+    "cache_creation_input_tokens": 787,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 787,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 8338,
+   "cacheReadInputTokens": 53312,
+   "cacheCreationInputTokens": 19045,
+   "webSearchRequests": 0,
+   "costUSD": 0.2726954,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5436,
+   "cacheCreationEphemeral5mInputTokens": 19045,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DYthncNfCsSSRuQ5RvQLnY",
+   "tool_input": {
+    "command": "mkdir -p /tmp/wm && cd /tmp/wm && cat > welcome.py <<'EOF'\nimport smtplib\nfrom dataclasses import dataclass\nfrom email.message import EmailMessage\nfrom typing import Protocol\n\nclass Mailer(Protocol):\n    def send(self, msg: EmailMessage) -> None: ...\n\n@dataclass(frozen=True)\nclass SmtpMailer:\n    host: str\n    port: int\n    username: str\n    password: str\n    timeout: float = 10.0\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls()\n            smtp.login(self.username, self.password)\n            smtp.send_message(msg)\n\ndef build_welcome_email(name: str, to: str, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = to\n    msg[\"Subject\"] = \"Welcome aboard\"\n    msg.set_content(f\"Hi {name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\ndef send_welcome_email(mailer: Mailer, name: str, to: str,\n                       sender: str = \"hello@example.com\") -> None:\n    mailer.send(build_welcome_email(name, to, sender))\nEOF\ncat > test_welcome.py <<'EOF'\nimport pytest\nfrom welcome import build_welcome_email, send_welcome_email\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n    def send(self, msg):\n        self.sent.append(msg)\n\ndef test_sends_one_welcome_email_to_the_new_user():\n    mailer = FakeMailer()\n    send_welcome_email(mailer, \"Ada\", \"ada@example.org\", sender=\"hi@acme.test\")\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"ada@example.org\"\n    assert msg[\"From\"] == \"hi@acme.test\"\n    assert msg.get_content() == \"Hi Ada,\\n\\nThanks for signing up.\\n\"\n\ndef test_refuses_header_injection_in_address():\n    with pytest.raises(ValueError):\n        build_welcome_email(\"Ada\", \"ada@example.org\\nBcc: x@evil.test\", \"hi@acme.test\")\nEOF\npython3 -m pytest -q 2>&1 | tail -5",
+    "description": "Write draft code and run its pytest tests locally"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I'd build the message in a pure function and put SMTP behind a small class you own. That class gets passed in, so the test can use a short fake instead of patching `smtplib`.\n\n```python\n# welcome.py\nimport smtplib\nfrom dataclasses import dataclass\nfrom email.message import EmailMessage\nfrom typing import Protocol\n\nclass Mailer(Protocol):\n    def send(self, msg: EmailMessage) -> None: ...\n\n@dataclass(frozen=True)\nclass SmtpMailer:\n    host: str\n    port: int\n    username: str\n    password: str\n    timeout: float = 10.0  # without one, smtplib can block indefinitely\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls()\n            smtp.login(self.username, self.password)\n            smtp.send_message(msg)\n\ndef build_welcome_email(name: str, to: str, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = to\n    msg[\"Subject\"] = \"Welcome aboard\"\n    msg.set_content(f\"Hi {name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\ndef send_welcome_email(mailer: Mailer, name: str, to: str,\n                       sender: str = \"hello@example.com\") -> None:\n    mailer.send(build_welcome_email(name, to, sender))\n```\n\n```python\n# test_welcome.py\nimport pytest\nfrom welcome import build_welcome_email, send_welcome_email\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n    def send(self, msg):\n        self.sent.append(msg)\n\ndef test_sends_one_welcome_email_to_the_new_user():\n    mailer = FakeMailer()\n    send_welcome_email(mailer, \"Ada\", \"ada@example.org\", sender=\"hi@acme.test\")\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"ada@example.org\"\n    assert msg[\"From\"] == \"hi@acme.test\"\n    assert msg.get_content() == \"Hi Ada,\\n\\nThanks for signing up.\\n\"\n\ndef test_rejects_newline_in_address():\n    with pytest.raises(ValueError):\n        build_welcome_email(\"Ada\", \"ada@example.org\\nBcc: x@evil.test\", \"hi@acme.test\")\n```\n\nNotes:\n- **The test checks the message, not the calls.** It looks at what was sent, not which `smtplib` calls were made. Switching to SSL on port 465 or reusing connections won't break it.\n- **Fake only your own types.** Mocking `smtplib.SMTP` directly would tie the test to how the library works inside. Give `SmtpMailer` its own integration test against a local SMTP server (aiosmtpd or MailHog), in a separate, slower test suite.\n- **Header injection:** the user's name goes in the body, not the Subject. `EmailMessage` raises `ValueError` if a header contains a newline (CR or LF), and the second test makes sure it still does. A crafted address therefore can't sneak in a `Bcc:` line.\n- **SMTP errors are allowed to propagate.** Send the email from a queued job rather than inside the signup request. That way a mail outage doesn't fail signups, and the job can retry.\n\nTo check by hand: `build_welcome_email(\"Ada\", \"a@x.org\", \"hi@acme.test\").get_content()` should return `'Hi Ada,\\n\\nThanks for signing up.\\n'`. `set_content` keeps the text as given and only adds a newline if it's missing.\n\nSources: Freeman & Pryce, *Growing Object-Oriented Software* (mock only types you own); Feathers, *Working Effectively with Legacy Code* (keep network tests separate).",
+ "ttft_ms": 1973,
+ "type": "result",
+ "duration_ms": 71721,
+ "uuid": "d31019ec-2a42-475b-8159-40718bb687a3",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 4
+  }
+ },
+ "ttft_stream_ms": 1471,
+ "time_to_request_ms": 588,
+ "first_content_frame_ms": 1471,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

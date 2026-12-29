@@ -264,3 +264,10 @@ _Date: 2026-12-29_
 
 Eight memory problems (CPU and RAM, GPU, agent memory, low-level code), answered once each by Opus 5.5 with and without the memory brain, graded by the card author against four specifics and one planted error per question fixed in advance. With the brain: 32 of 32 specifics; plain: 28 of 32 (better on 4, tied on 4, worse on none); neither arm made any planted error, including the Mem0 comparison recall had got wrong in R-196 (the brain answer stated it correctly). The brain cost about 2.3 times as much per answer ($0.11–0.19 against $0.04–0.09) and wrote about 13% more. The pre-registered bar (+1.0 per question, better on 5 of 8) was not met: a ceiling effect (experiments/memory-test/results.md).
 Confidence: medium-low (one answer per arm; questions, key and grading by the card author; blinding broken by the brain's sources line; one key specific written backwards, scored symmetrically).
+
+## [E-084] Finding: runnable examples did not change Claude's code beyond what the cards already did
+
+_Date: 2026-12-29_
+
+On four new-code tasks (currency conversion, tests for a function with collaborators, a CSV/JSON export, a welcome email with its test), two samples each, Opus 5.5 plain wrote 20 instances of the habits the coding cards warn about (counted by script), with the coding brain 11, and with the brain plus its runnable examples 7. The 11-to-7 gap was all one task, where both brain arms made the same split into one function per format and differed only in whether the dispatcher repeated the two flags or took **options; without that task both total 3. The brain's own effect was almost all call-asserting mocks (10 in plain tests, 0 with the brain), which repeats E-070. Examples cost about a quarter more per answer (experiments/example-test/results.md).
+Confidence: medium-low (four tasks, two samples, one model; surface-form detectors, one of which mistook a signature for a design).

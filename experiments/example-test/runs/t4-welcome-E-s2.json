@@ -1,0 +1,122 @@
+{
+ "duration_api_ms": 77654,
+ "stop_reason": "end_turn",
+ "session_id": "25dc907d-3bc2-4089-8491-526529e023b2",
+ "total_cost_usd": 0.29483879999999996,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 19879,
+  "cache_read_input_tokens": 54079,
+  "output_tokens": 9229,
+  "output_tokens_details": {
+   "thinking_tokens": 6206
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 19879
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4690,
+    "cache_read_input_tokens": 20556,
+    "cache_creation_input_tokens": 820,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 820,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 9229,
+   "cacheReadInputTokens": 54079,
+   "cacheCreationInputTokens": 19879,
+   "webSearchRequests": 0,
+   "costUSD": 0.29483879999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6206,
+   "cacheCreationEphemeral5mInputTokens": 19879,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01CrERdz5i7USUWexExKV51m",
+   "tool_input": {
+    "command": "mkdir -p /tmp/wel && cd /tmp/wel && cat > welcome.py <<'EOF'\nimport smtplib\nimport ssl\nfrom dataclasses import dataclass\nfrom email.message import EmailMessage\n\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    email: str\n\n\ndef build_welcome_email(user: User, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = user.email\n    msg[\"Subject\"] = \"Welcome aboard!\"\n    msg.set_content(f\"Hi {user.name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\n\nclass SmtpMailer:\n    \"\"\"The only code that knows about smtplib.\"\"\"\n\n    def __init__(self, host, port=587, username=None, password=None, timeout=10):\n        self.host, self.port, self.timeout = host, port, timeout\n        self.username, self.password = username, password\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls(context=ssl.create_default_context())\n            if self.username:\n                smtp.login(self.username, self.password)\n            smtp.send_message(msg)\n\n\ndef send_welcome_email(user: User, mailer, sender: str) -> None:\n    mailer.send(build_welcome_email(user, sender))\nEOF\ncat > test_welcome.py <<'EOF'\nimport pytest\nfrom welcome import User, send_welcome_email\n\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n\n    def send(self, msg):\n        self.sent.append(msg)\n\n\ndef test_sends_one_welcome_email_to_the_user():\n    mailer = FakeMailer()\n    send_welcome_email(User(\"Ada\", \"ada@example.org\"), mailer, \"hello@example.com\")\n\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"ada@example.org\"\n    assert msg[\"From\"] == \"hello@example.com\"\n    assert msg[\"Subject\"] == \"Welcome aboard!\"\n    assert msg.get_content().startswith(\"Hi Ada,\")\n\n\ndef test_refuses_header_injection():\n    mailer = FakeMailer()\n    with pytest.raises(ValueError):\n        send_welcome_email(User(\"Eve\", \"eve@x.org\\nBcc: all@x.org\"), mailer, \"hello@example.com\")\n    assert mailer.sent == []\nEOF\npython3 -m pytest -q 2>&1 | tail -5",
+    "description": "Write draft code and run its tests"
+   }
+  }
+ ],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Build the message in a pure function, keep `smtplib` inside one small class, and pass that class in. The test can then hand in a fake mailer and check the email that would go out.\n\n```python\n# welcome.py\nimport smtplib, ssl\nfrom dataclasses import dataclass\nfrom email.message import EmailMessage\n\n@dataclass(frozen=True)\nclass User:\n    name: str\n    email: str\n\ndef build_welcome_email(user: User, sender: str) -> EmailMessage:\n    msg = EmailMessage()\n    msg[\"From\"] = sender\n    msg[\"To\"] = user.email\n    msg[\"Subject\"] = \"Welcome aboard!\"\n    msg.set_content(f\"Hi {user.name},\\n\\nThanks for signing up.\\n\")\n    return msg\n\nclass SmtpMailer:\n    \"\"\"The only code that knows about smtplib.\"\"\"\n    def __init__(self, host, port=587, username=None, password=None, timeout=10):\n        self.host, self.port, self.timeout = host, port, timeout\n        self.username, self.password = username, password\n\n    def send(self, msg: EmailMessage) -> None:\n        with smtplib.SMTP(self.host, self.port, timeout=self.timeout) as smtp:\n            smtp.starttls(context=ssl.create_default_context())\n            if self.username:\n                smtp.login(self.username, self.password)\n            smtp.send_message(msg)\n\ndef send_welcome_email(user: User, mailer, sender: str) -> None:\n    mailer.send(build_welcome_email(user, sender))\n```\n\n```python\n# test_welcome.py\nimport pytest\nfrom welcome import User, send_welcome_email\n\nclass FakeMailer:\n    def __init__(self):\n        self.sent = []\n    def send(self, msg):\n        self.sent.append(msg)\n\ndef test_sends_one_welcome_email_to_the_user():\n    mailer = FakeMailer()\n    send_welcome_email(User(\"Ada\", \"ada@example.org\"), mailer, \"hello@example.com\")\n    [msg] = mailer.sent\n    assert msg[\"To\"] == \"ada@example.org\"\n    assert msg[\"Subject\"] == \"Welcome aboard!\"\n    assert msg.get_content().startswith(\"Hi Ada,\")\n\ndef test_refuses_header_injection():\n    mailer = FakeMailer()\n    with pytest.raises(ValueError):\n        send_welcome_email(User(\"Eve\", \"eve@x.org\\nBcc: all@x.org\"), mailer, \"hello@example.com\")\n    assert mailer.sent == []\n```\n\nNotes:\n- **TLS:** calling `starttls()` with no arguments uses a context that doesn't check the server's certificate. Passing `ssl.create_default_context()` makes it check.\n- **Timeout:** without one, a stalled server hangs the signup request. It's better to send from a background job that retries on `smtplib.SMTPException` or `OSError`, so a mail outage doesn't break signups.\n- **Why not `mock.patch(\"smtplib.SMTP\")`:** that test only repeats the calls you guessed `smtplib` needs, and it breaks on harmless refactors. Instead, test `SmtpMailer` once against a local SMTP server (for example `aiosmtpd`) and keep that test apart from the fast unit tests.\n- **Wiring:** in your entry point, call `send_welcome_email(user, SmtpMailer(\"smtp.internal\", username=..., password=...), \"hello@ourapp.com\")`.\n\n**A check you can do by hand:** in the second test, the address contains a newline that would add a `Bcc:` header. The line `msg[\"To\"] = ...` raises `ValueError: Header values may not contain linefeed or carriage return characters` before the mailer is called, so `mailer.sent` stays `[]`.\n\nSources: Freeman & Pryce, *Growing Object-Oriented Software*, pp. 69\u201370 (mock only types you own); Martin, *Clean Code* ch. 8 and 11 (wrap third-party code, pass dependencies in).",
+ "ttft_ms": 2338,
+ "type": "result",
+ "duration_ms": 79905,
+ "uuid": "42da416a-7c66-4401-a701-10af3e795ed7",
+ "tool_calls": {
+  "refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 1
+  },
+  "not_refused": {
+   "read_only": 0,
+   "sent": 0,
+   "may_change": 5
+  }
+ },
+ "ttft_stream_ms": 1857,
+ "time_to_request_ms": 666,
+ "first_content_frame_ms": 1857,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
