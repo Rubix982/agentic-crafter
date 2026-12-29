@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 240 · Does the memory brain change answers? (E-082, T-049) · 2026-12-29
 
 1. **WHERE WE ARE.** Four batches, 32 cards; recall was right or partly
@@ -32,8 +36,14 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The brain stays untested on answers,
    like the company brain was before E-036 found its answers worse.
 
-
-## Closed cards
+   **Result.** Neither branch cleanly: partial. Brain answers stated 32 of
+   32 specifics, plain 28 of 32 (+0.5 per question; better on 4, tied on
+   4, worse on none); no trap errors in either arm; $1.70 billed. Plain
+   Opus already carries most of the cards' content, so the brain adds the
+   last few specifics and the sources' provenance, at about 2.3 times the
+   cost per answer. Blinding failed (the sources line identifies B) and
+   one key specific (q4) had its direction backwards; both are in the
+   results.
 
 ### Card 239 · Memory brain, batch 4: SIMD, branches, and checking what the compiler did (R-197, T-048) · 2026-12-29
 

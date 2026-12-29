@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 29782,
+ "stop_reason": "end_turn",
+ "session_id": "01a2ba69-5d36-41e5-90d3-9f0ac0e57adc",
+ "total_cost_usd": 0.1132134,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9106,
+  "cache_read_input_tokens": 13157,
+  "output_tokens": 3251,
+  "output_tokens_details": {
+   "thinking_tokens": 1380
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 9106
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2968,
+    "cache_read_input_tokens": 6805,
+    "cache_creation_input_tokens": 3798,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 3798,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 3251,
+   "cacheReadInputTokens": 13157,
+   "cacheCreationInputTokens": 9106,
+   "webSearchRequests": 0,
+   "costUSD": 0.1132134,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1380,
+   "cacheCreationEphemeral5mInputTokens": 9106,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Why empty_cache() doesn't help**\n\nMost of the 10 GB gap between the two numbers is not leaked. PyTorch keeps memory it has freed in its own cache so it can reuse it, and nvidia-smi still counts that cache as used. The CUDA context adds a few hundred MB more. `memory_allocated()` (12 GB) is what live tensors hold. `memory_reserved()` is what PyTorch holds in total, and that is the number to compare with nvidia-smi.\n\n`empty_cache()` gives unused cached blocks back to the driver so other programs can use them. It frees no live tensors, so it never gives PyTorch itself more room. Calling it after every batch just forces PyTorch to request that memory again on the next batch, so you lose speed and gain no headroom.\n\n**Two likely causes. Check which one you have.**\n\n1. **Fragmentation (most likely with batch sizes from 1 to 64).** The PyTorch docs use nearly your case as their example. When batched inference changes batch size between calls, each layer leaves small leftover gaps in the cached blocks. In a model 50 or more layers deep, those gaps add up until a large allocation fails even though plenty of memory is nominally free.\n   - Signs: `memory_allocated()` levels off around 12 GB while reserved memory climbs.\n   - The OOM message says a large amount is \"reserved by PyTorch but unallocated.\"\n   - In `torch.cuda.memory_stats()`, `num_alloc_retries` and `inactive_split_bytes` rise.\n2. **Growth (live tensors kept across batches).** Some code keeps GPU tensors alive. Common culprits are outputs held in a queue, cache or log, or inference run without `torch.inference_mode()` so the autograd graph is kept.\n   - Sign: `memory_allocated()` itself climbs slowly over hours. Allocator settings cannot fix this.\n\n**What to do**\n\n1. **Measure first.** Every N batches, log `memory_allocated`, `memory_reserved`, `max_memory_allocated`, `num_alloc_retries` and the batch size. A few hours of this tells you which cause you have.\n2. **Remove `empty_cache()` from the hot path.**\n3. **Set `PYTORCH_ALLOC_CONF=expandable_segments:True`** in the environment before CUDA initialises. On older PyTorch versions the name is `PYTORCH_CUDA_ALLOC_CONF`, which newer versions still accept as an alias. This is PyTorch's documented fix for fragmentation from changing sizes. `max_split_size_mb:<n>` is a fallback for workloads that only just fit.\n4. **Limit the range of shapes.** Pad batches up to a few fixed sizes, such as 1, 8, 16, 32 and 64, so allocation sizes repeat and blocks get reused cleanly. If inputs also vary in length, bucket the length too, and cap each batch by total tokens or elements rather than by item count. Fixed shapes also make CUDA graphs or `torch.compile` practical later.\n5. **Warm up at startup.** Run the largest batch you serve (64, at maximum length) once, so peak memory is reserved and the job fails at startup rather than at hour five if it cannot fit.\n6. **If allocated memory is growing, find what holds it.**\n   - Call `torch.cuda.memory._record_memory_history(max_entries=100_000)` at startup.\n   - Call `torch.cuda.memory._dump_snapshot(\"snap.pickle\")` when allocated memory passes a threshold, or in your OOM handler.\n   - Drag the file into pytorch.org/memory_viz. It shows the stack trace that allocated each block that is still alive.\n   - Usual fixes: wrap inference in `torch.inference_mode()`, call `.cpu()` or `.item()` on results before storing them, and bound any per-request caches.\n   - Compare two snapshots taken an hour apart and see what grew.\n7. **Make the service survive an OOM.** Catch `torch.cuda.OutOfMemoryError`, dump a snapshot, split the batch in half and retry. Don't let one bad batch kill the process.\n\nWith your figures (12 GB live on a 24 GB card), you should almost certainly fit after steps 3 to 5, unless the snapshots show allocated memory rising. In that case it's a reference leak in your own code, and only step 6 will fix it.\n\nSources: PyTorch docs \"CUDA semantics\" (caching allocator, empty_cache, expandable_segments, the varying-batch-size fragmentation example) and \"Understanding CUDA Memory Usage\" (memory snapshots); Brendan Gregg, \"Memory Leak (and Growth) Flame Graphs\" (telling growth from a leak).",
+ "ttft_ms": 1465,
+ "type": "result",
+ "duration_ms": 32130,
+ "uuid": "31d1ad50-c568-4125-8d0c-fd3ed4f5b86d",
+ "ttft_stream_ms": 1214,
+ "time_to_request_ms": 665,
+ "first_content_frame_ms": 1215,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 40028,
+ "stop_reason": "end_turn",
+ "session_id": "1fe864dc-e79c-4a4a-be5b-7ec6c8e5b2ce",
+ "total_cost_usd": 0.08863199999999999,
+ "usage": {
+  "input_tokens": 203,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4391,
+  "output_tokens_details": {
+   "thinking_tokens": 3102
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 203,
+    "output_tokens": 4391,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 203,
+   "outputTokens": 4391,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.08863199999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3102,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "## Why it OOMs\n\nThis is not a bug: the model's fixed memory needs are far larger than 24 GB. Standard mixed-precision AdamW needs, per parameter:\n\n- bf16 weights: 2 B\n- bf16 gradients: 2 B\n- fp32 master weights: 4 B\n- Adam m and v (fp32): 8 B\n\nThat is **16 B/param, about 112 GB for 7B**, before activations. \"Pure bf16\" (bf16 optimizer states, no master copy) is still 8 B/param, about 56 GB. Weights plus gradients alone are 28 GB.\n\nThe OOM usually hits during backward or when the optimizer allocates its states on step 1. Batch size 1 and gradient checkpointing won't fix it, because activations aren't the main problem.\n\n## Options (7B, rough numbers, plus a few GB of activations with checkpointing)\n\n| Approach | GPU memory | Notes |\n|---|---|---|\n| **LoRA** (frozen bf16 base) | ~16\u201320 GB | Base 14 GB; adapters and their optimizer state <1 GB. Fits, but tight at long sequences. |\n| **QLoRA** (4-bit NF4 base) | ~6\u201310 GB | Comfortable. Somewhat slower; quality loss vs. LoRA usually small. |\n| Full FT + 8-bit Adam | ~42 GB+ | 14 weights + 14 grads + 14 states. Needs a 48 GB card. |\n| Full FT, optimizer fused into backward + Adafactor/LOMO | ~16\u201320 GB | No full gradient buffer, but it's no longer AdamW. Finicky. |\n| GaLore (8-bit, per-layer updates) | ~22 GB | Shown training 7B on a 24 GB 4090. Slow, and gradients are low-rank approximations. |\n| **DeepSpeed ZeRO-2 + optimizer CPU offload** | ~16\u201322 GB GPU, ~100+ GB system RAM | Real AdamW. CPU holds master weights and states (12+ B/param). Expect several times slower. |\n| ZeRO-3 param offload / ZeRO-Infinity (NVMe) | <10 GB GPU, 120 GB+ RAM or fast NVMe | Runs on almost anything; slowest option. |\n| FSDP/ZeRO-3 across N GPUs | ~112/N GB each + activations | E.g., 8\u00d724 GB gives ~14 GB each. Or one 80 GB card with 8-bit Adam. |\n\n## Activation hygiene (needed for most options)\n\n- Turn on gradient checkpointing.\n- Use micro-batch 1 with gradient accumulation.\n- Use FlashAttention or PyTorch SDPA.\n- Watch the logits tensor: sequence \u00d7 vocab \u00d7 fp32. With a 128k vocab at 4k tokens, that's ~2 GB per sequence, and the backward pass can double it. Fused or chunked cross-entropy helps.\n\n## What I'd actually do\n\n1. **Start with LoRA**, or QLoRA if you want longer sequences or bigger batches. Target all linear layers (attention and MLP) with rank 16\u201364. For most instruction or domain tuning, this lands close to full FT.\n2. **If you need full-parameter updates** (large domain shift, continued pretraining), rent an 80 GB GPU or a multi-GPU node for a few hours. That's usually cheaper than fighting a 24 GB card.\n3. **Use ZeRO-Offload** only if you have \u2265128 GB of system RAM and can accept slow steps.\n\n**Sanity check before any run:** parameters \u00d7 bytes/param gives the fixed memory. If that alone exceeds ~80% of VRAM, no batch-size or checkpointing setting will save you. Change the method or the hardware.",
+ "ttft_ms": 30245,
+ "type": "result",
+ "duration_ms": 40720,
+ "uuid": "e5ed4329-9552-4d8b-bb20-2a076a12fab9",
+ "ttft_stream_ms": 1420,
+ "time_to_request_ms": 689,
+ "first_content_frame_ms": 1420,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 25985,
+ "stop_reason": "end_turn",
+ "session_id": "5100e48e-9bd8-4382-a7e2-9450d21d6f0c",
+ "total_cost_usd": 0.053956000000000004,
+ "usage": {
+  "input_tokens": 254,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2647,
+  "output_tokens_details": {
+   "thinking_tokens": 1199
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 254,
+    "output_tokens": 2647,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 254,
+   "outputTokens": 2647,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.053956000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1199,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# Why the numbers disagree and why it still crashes\n\n**The gap is expected.** `memory_allocated()` counts only live tensors. nvidia-smi shows everything the process holds:\n\n- PyTorch's **caching allocator pool** (`memory_reserved()`): freed tensor memory is kept for reuse, not returned to the driver.\n- **CUDA context, cuBLAS and cuDNN workspaces**, and kernels: often 0.5\u20132 GB that PyTorch doesn't track.\n\nSo 12 GB allocated with 22 GB in use means roughly 8\u20139 GB is cached but unused, plus context overhead.\n\n**Variable batch sizes cause fragmentation.** With batches from 1 to 64, tensor sizes change constantly. The allocator splits cached segments to serve small requests. Later, a large request (batch 64) needs a contiguous block. Free memory exists, but it's scattered across segments that each still hold a few live tensors. The allocator then can't satisfy the request and can't get more from the driver, so you hit OOM. The error message often shows a large \"reserved but unallocated\" figure, which confirms this. It takes hours because fragmentation accumulates slowly.\n\n**`empty_cache()` doesn't help much.** It only releases segments that are *completely* free. A segment with even one live block stays put, so fragmentation survives. Calling it every batch also adds sync and re-allocation latency.\n\n# What to do\n\n**1. Confirm the diagnosis first.** Log `memory_allocated()`, `memory_reserved()`, and `memory_stats()[\"inactive_split_bytes.all.current\"]` per batch.\n- If `allocated` is flat but reserved and inactive-split bytes grow, the problem is fragmentation.\n- If `allocated` itself creeps upward, you have a **real leak**. Common causes:\n  - Not running under `torch.inference_mode()`, so autograd graphs are retained.\n  - Storing GPU output tensors in lists, caches, or metrics instead of calling `.cpu()` or `.item()`.\n  - Per-shape caches such as `cudnn.benchmark=True`, `torch.compile` recompiles, or CUDA graphs captured per shape.\n\n  For leaks, use `torch.cuda.memory._record_memory_history()` and `_dump_snapshot()`, then view the snapshot at pytorch.org/memory_viz.\n\n**2. Enable expandable segments.** This is usually the single biggest fix for variable shapes:\n```bash\nPYTORCH_CUDA_ALLOC_CONF=expandable_segments:True\n```\nOn PyTorch 2.1 and later, segments can grow in place instead of fragmenting into fixed-size chunks. Newer releases also accept the name `PYTORCH_ALLOC_CONF`. On older versions, try `max_split_size_mb:256` and/or `garbage_collection_threshold:0.8`.\n\n**3. Bucket your shapes.** Pad batches to a few fixed sizes, e.g. {1, 4, 8, 16, 32, 64}, and do the same for sequence lengths if they vary. Fewer distinct shapes means better block reuse. It also makes `cudnn.benchmark`, `torch.compile`, and CUDA graphs viable, which usually improves throughput enough to pay for the padding.\n\n**4. Warm up at startup.** Run the largest bucket first, then the smaller ones. The pool gets sized for the worst case before it fragments, and you find out at deploy time, not hours later, whether the max batch fits.\n\n**5. Remove the per-batch `empty_cache()`.** Use it only in an OOM fallback path:\n```python\ntry:\n    out = model(batch)\nexcept torch.cuda.OutOfMemoryError:\n    torch.cuda.empty_cache()\n    out = torch.cat([model(b) for b in batch.chunk(2)])\n```\nThis turns a crash into a slower request.\n\n**6. Leave headroom.** Check that nvidia-smi shows no other processes on the GPU. If 64 at peak is tight on 24 GB, cap the max batch (or max tokens per batch) instead of hoping.\n\nIn practice, **expandable segments plus shape bucketing plus `inference_mode`** resolves this pattern in most services. Verify with the per-batch stats that `reserved` plateaus after warmup.",
+ "ttft_ms": 13031,
+ "type": "result",
+ "duration_ms": 26721,
+ "uuid": "802b6728-1b29-45df-8405-31fe64c7a753",
+ "ttft_stream_ms": 1591,
+ "time_to_request_ms": 695,
+ "first_content_frame_ms": 1591,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

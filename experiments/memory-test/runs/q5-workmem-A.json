@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20831,
+ "stop_reason": "end_turn",
+ "session_id": "1107a536-5ee9-4d0d-aade-c08fec01fa77",
+ "total_cost_usd": 0.043004,
+ "usage": {
+  "input_tokens": 241,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2102,
+  "output_tokens_details": {
+   "thinking_tokens": 810
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 241,
+    "output_tokens": 2102,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 241,
+   "outputTokens": 2102,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.043004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 810,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**You're right. Your colleague is wrong, and the OOM kills are the expected result.**\n\n## Why 1 GB is dangerous\n\n`work_mem` is **not** a per-server or per-connection limit. It applies to **each sort or hash operation** in a query plan:\n\n- One complex query can have 5\u201310 sort and hash nodes, each allowed up to `work_mem`.\n- Hash operations can use `work_mem \u00d7 hash_mem_multiplier`. The multiplier defaults to 2.0 in PG 15+, so each hash can take **2 GB**.\n- **Each parallel worker** gets its own allowance. With the default of 2 workers per gather, that roughly triples the total.\n- Multiply all of that by **200 connections**.\n\nA rough peak-hour estimate: 50 active queries \u00d7 3 memory-hungry nodes \u00d7 1\u20132 GB is **150\u2013300 GB** of potential demand on a 64 GB box. You'll rarely hit the theoretical maximum. But at peak, enough queries that used to spill harmlessly to disk now try to hold everything in RAM, and the kernel kills a backend. The postmaster then restarts *all* sessions and runs crash recovery, so a single OOM takes the whole server down.\n\n## What to set\n\n**1. Global `work_mem`: back to something modest.** A common rule of thumb:\n\n```\nwork_mem \u2248 (RAM \u2212 shared_buffers) / (max_connections \u00d7 2\u20133)\n         \u2248 (64 GB \u2212 16 GB) / (200 \u00d7 3) \u2248 80 MB\n```\n\nStart at **32\u201364 MB**, which is still 8\u201316\u00d7 the default of 4 MB.\n\n```sql\nALTER SYSTEM SET work_mem = '32MB';\nSELECT pg_reload_conf();\n```\n\n**2. Give the monthly report its big memory locally, not globally.** Use any of these:\n\n```sql\n-- in the report's transaction\nBEGIN;\nSET LOCAL work_mem = '1GB';\n-- report query\nCOMMIT;\n\n-- or for a dedicated reporting role\nALTER ROLE reporting SET work_mem = '1GB';\n```\n\nThe report gets its speed and everyone else stays safe.\n\n**3. Tune based on evidence, not guesses.**\n- Set `log_temp_files = 0` to log queries that spill to disk, and raise `work_mem` only if real workloads spill often.\n- Run `EXPLAIN (ANALYZE, BUFFERS)` on the report. `Sort Method: external merge Disk: \u2026` tells you how much memory it actually needs. It may be 200 MB, not 1 GB.\n\n## Hardening against future OOM kills\n\n- **Reduce connections.** Put PgBouncer in front and lower `max_connections`. 200 mostly idle backends is a risk multiplier, and active work rarely benefits beyond about 2\u20134\u00d7 CPU cores.\n- **Disable memory overcommit**, as the PostgreSQL docs recommend: `vm.overcommit_memory = 2` with a suitable `vm.overcommit_ratio`. Postgres then gets a clean \"out of memory\" error in one query instead of a kernel kill that restarts the cluster.\n- **Protect the postmaster.** Set `oom_score_adj = -1000` for the postmaster, and `PG_OOM_ADJUST_FILE` so child backends stay killable. The systemd unit packaged by most distributions handles this.\n- **Check the rest of the memory budget:** `shared_buffers` (~25% of RAM), `maintenance_work_mem` \u00d7 autovacuum workers, and the OS page cache all compete for the same 64 GB.\n\n## Summary\n\n`work_mem` is a per-operation budget multiplied across nodes, workers, and connections. Keep it at 32\u201364 MB globally, set 1 GB only for the report session, and add pooling and overcommit protection so one heavy query can't take down the server.",
+ "ttft_ms": 9330,
+ "type": "result",
+ "duration_ms": 21426,
+ "uuid": "84f4ad86-75bb-480b-9ee9-5bc7ae22270d",
+ "ttft_stream_ms": 1569,
+ "time_to_request_ms": 595,
+ "first_content_frame_ms": 1569,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

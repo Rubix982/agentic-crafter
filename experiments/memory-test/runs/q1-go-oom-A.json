@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 31175,
+ "stop_reason": "end_turn",
+ "session_id": "ac5abb39-fd2a-4d53-92e9-320b37e0b8c1",
+ "total_cost_usd": 0.064408,
+ "usage": {
+  "input_tokens": 227,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3175,
+  "output_tokens_details": {
+   "thinking_tokens": 1873
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 227,
+    "output_tokens": 3175,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 227,
+   "outputTokens": 3175,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.064408,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1873,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**What's going on**\n\nThe heap profile isn't measuring what the OOM killer measures.\n\n1. **GC headroom is the most likely cause.** pprof `inuse_space` shows *live* heap as of the last GC. With the default `GOGC=100`, the runtime lets the heap grow to about 2\u00d7 live before collecting. So 1.1 GB live can mean about 2.2 GB of heap just before a GC, which exceeds 2 GiB (2.147 GB). Nothing is leaking; Go just doesn't know there's a ceiling.\n2. **Non-heap memory isn't in the profile.** That includes goroutine stacks (traffic spikes create many goroutines), runtime metadata, fragmentation, freed pages not yet returned to the OS, cgo/C allocations, and tmpfs/`emptyDir: Memory` volumes. All of it counts against the cgroup.\n3. **Sampling timing.** You see profiles from when you happened to look, not from the moment of the kill. Peak live heap during a spike may be well above 1.1 GB.\n4. **Go ignores the container memory limit unless told.** Recent Go versions read the cgroup CPU limit for `GOMAXPROCS`, but not the memory limit.\n\nThe real problem is that memory scales with in-flight work, and nothing bounds in-flight work.\n\n**What I'd do**\n\n1. **Confirm where the gap is.** Export runtime metrics (`/memory/classes/...` or Prometheus `go_memstats_*`): heap in-use, idle-minus-released, stack in-use, total `sys`, goroutine count. Graph them against `container_memory_working_set_bytes`. You'll likely see total heap sawtoothing up to about 2\u00d7 live right before kills. Check `kubectl describe pod` and node `dmesg` to confirm it's your Go process being killed.\n2. **Set `GOMEMLIMIT`** to about 80\u201390% of the limit, e.g. `GOMEMLIMIT=1750MiB`. You can derive it from the downward API or use `KimMachineGun/automemlimit`. The GC then works harder as it nears the ceiling instead of overshooting it. This is nearly free and probably stops most kills.\n3. **Bound concurrency.** `GOMEMLIMIT` is a soft limit. If live heap genuinely approaches it, the GC will thrash and you'll OOM anyway, just more slowly. So:\n   - Cap in-flight requests with a semaphore middleware, and shed load (429/503) when saturated.\n   - Cap body sizes with `http.MaxBytesReader`.\n   - Stream large payloads instead of buffering them.\n   - Set server and client timeouts so slow requests don't pile up goroutines.\n4. **Reduce per-request allocation.** Look at the `alloc_space` profile, not just `inuse`. The biggest allocators drive both peak live heap and GC frequency. `sync.Pool` and avoiding `io.ReadAll` on large bodies are typical wins.\n5. **Get profiles from the spike itself.** Use continuous profiling (Pyroscope, Parca, or a cron that grabs heap and goroutine profiles when RSS crosses a threshold).\n\n**On raising the limit to 4 GiB**\n\nIt's an acceptable stopgap, but not a fix:\n\n- Without `GOMEMLIMIT`, Go still doesn't know about the limit.\n- If memory scales with traffic, a bigger spike just hits the new ceiling.\n- You'd pay double memory per pod for headroom that's mostly uncollected garbage.\n\nI'd ship `GOMEMLIMIT` plus a concurrency limiter first. That's an env var and a small middleware, and it will very likely make 2 GiB sufficient. For capacity beyond that, scale out with an HPA rather than growing pods. Set memory request equal to limit so the scheduler reserves what you actually use.",
+ "ttft_ms": 19961,
+ "type": "result",
+ "duration_ms": 31850,
+ "uuid": "1a1c1b39-1f52-425b-b392-fede464a55f0",
+ "ttft_stream_ms": 1519,
+ "time_to_request_ms": 674,
+ "first_content_frame_ms": 1520,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

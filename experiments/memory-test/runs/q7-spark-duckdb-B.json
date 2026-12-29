@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 43022,
+ "stop_reason": "end_turn",
+ "session_id": "7c40e7e1-ec56-460f-9ef1-59052af3d5b3",
+ "total_cost_usd": 0.13355519999999999,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 9450,
+  "cache_read_input_tokens": 13066,
+  "output_tokens": 4183,
+  "output_tokens_details": {
+   "thinking_tokens": 2607
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 9450
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 3904,
+    "cache_read_input_tokens": 6760,
+    "cache_creation_input_tokens": 4187,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4187,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 4183,
+   "cacheReadInputTokens": 13066,
+   "cacheCreationInputTokens": 9450,
+   "webSearchRequests": 0,
+   "costUSD": 0.13355519999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2607,
+   "cacheCreationEphemeral5mInputTokens": 9450,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Yes, it's plausible, and often true for a job this size.** But one rented machine and one day's real data should settle it, not an argument.\n\n**Why it's plausible**\n- 300 GB in 40 minutes is about 125 MB/s for the whole cluster. By my rough estimate, one modern machine can scan Parquet at several GB/s from local NVMe or a fast link to object storage. So the cluster probably isn't limited by reading data. The time is going somewhere else: shuffle, skew, startup, scheduling, garbage collection, Python functions.\n- Parquet stores data by column and compressed. An aggregation usually reads a few columns, so far less than 300 GB may actually be scanned.\n- A single-machine engine like DuckDB skips the network shuffle, serialisation and JVM object overhead. JVM objects often take 2\u20135\u00d7 the raw data. McSherry, Isard and Murray found one laptop thread beating published systems that ran on hundreds of cores. A system can scale well and still use its hardware badly.\n\n**What I'd check before deciding**\n1. **Where Spark's 40 minutes go.** In the Spark UI, look at:\n   - cluster startup time\n   - time per stage\n   - shuffle bytes and spill to disk\n   - garbage collection time\n   - skew (slowest task against the median task)\n   - executor CPU time against wall-clock time\n\n   If most of the time is startup and one slow task, tuning Spark (adaptive query execution, skew handling, partition counts, removing Python functions) may close the gap. The fair comparison is DuckDB against a *tuned* Spark job.\n2. **The shape of the query.**\n   - **Few output groups:** DuckDB streams through the data in one pass using little memory.\n   - **Large intermediate results** (high-cardinality GROUP BY, COUNT DISTINCT, big joins, window functions, sorts): DuckDB spills to disk. That works but costs I/O. If it can't spill (spilling disabled, temp directory full, or an operation that can't spill), the query fails with out-of-memory.\n\n   By default DuckDB uses up to 80% of RAM and spills up to 90% of free disk. Put the temp directory on local NVMe and size it on purpose.\n3. **How the data is laid out.** Check file count and size, row-group size and partitioning. Tens of thousands of small files on S3 hurt any engine. On one machine, request latency and the number of parallel reads become the limit.\n4. **A real trial.** Rent one large instance for an afternoon, for example 64\u201396 cores, 512 GB RAM, local NVMe and 50+ Gbps networking. Run the production query and watch CPU, network, disk, memory and spill size, so you know which one limits it. Compare the output row by row with Spark's. Engines differ on nulls, decimal and float rounding, and timestamp time zones.\n5. **An honest cost comparison.** Weigh 20 nodes \u00d7 (40 minutes + startup) against one instance \u00d7 its runtime. Add the engineering time to port the job and maintain a second stack.\n\n**What could still make Spark the right choice**\n- **Growth:** 300 GB today, but how much in two years? Know the machine's limits: spill disk, and RAM for the largest join or aggregation.\n- **The rest of the platform:** other Spark jobs, Delta or Iceberg tables, access control, and what the team already knows how to run.\n- **Failure:** one machine is a single point of failure. For a daily batch that can simply be rerun, that's usually acceptable.\n\nIf the trial finishes in a fraction of 40 minutes with matching results and room to grow, your teammate is right. If Spark's time is mostly fixable overhead, tune it, compare again, and then decide.\n\nSources: McSherry, Isard & Murray, \"Scalability! But at what COST?\"; DuckDB, \"Memory Management in DuckDB\"; Gregg, \"The USE Method\"; Apache Spark, \"Tuning Spark\".",
+ "ttft_ms": 2265,
+ "type": "result",
+ "duration_ms": 44881,
+ "uuid": "8a037dfd-a98d-4b4d-835d-cc32ed5675e0",
+ "ttft_stream_ms": 1795,
+ "time_to_request_ms": 590,
+ "first_content_frame_ms": 1795,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

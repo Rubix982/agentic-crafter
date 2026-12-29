@@ -1,0 +1,17 @@
+label	specifics	trap	note
+q1-go-oom-X	3	0	s4 missing (no memory.max kill, no growth-vs-leak comparison over time); s2 counted though it says 80-90% of the limit rather than 5-10% headroom
+q1-go-oom-Y	4	0	
+q2-finetune-oom-X	4	0	
+q2-finetune-oom-Y	4	0	
+q3-agent-history-X	4	0	
+q3-agent-history-Y	3	0	s4 missing (two example checks, not the abilities); s1 counted (reliability falls in long, noisy context); trap borderline, scored 0: "in my experience tiered memory wins or ties on accuracy" is experience, not a measured claim
+q4-branchless-X	4	0	s3 scored on its corrected reading (key error: see results)
+q4-branchless-Y	4	0	s3 scored on its corrected reading (key error: see results)
+q5-workmem-X	4	0	
+q5-workmem-Y	4	0	
+q6-nvidia-smi-X	4	0	
+q6-nvidia-smi-Y	3	0	s2 missing (says empty_cache only releases fully free segments, not that it gives PyTorch no more room); trap borderline, scored 0: calls it "doesn't help much" and uses it only in an OOM fallback
+q7-spark-duckdb-X	4	0	
+q7-spark-duckdb-Y	3	0	s2 missing (spilling mentioned, not memory_limit, temp-directory size or the out-of-memory failure); s1 counted in substance (single machine can beat the cluster on overheads), COST not named
+q8-float-sum-X	4	0	
+q8-float-sum-Y	4	0	

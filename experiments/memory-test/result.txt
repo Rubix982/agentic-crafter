@@ -1,0 +1,11 @@
+q1-go-oom          specifics A 3 B 4 | trap A 0 B 0 | words A 521 B 623
+q2-finetune-oom    specifics A 4 B 4 | trap A 0 B 0 | words A 520 B 633
+q3-agent-history   specifics A 3 B 4 | trap A 0 B 0 | words A 589 B 595
+q4-branchless      specifics A 4 B 4 | trap A 0 B 0 | words A 565 B 673
+q5-workmem         specifics A 4 B 4 | trap A 0 B 0 | words A 528 B 581
+q6-nvidia-smi      specifics A 3 B 4 | trap A 0 B 0 | words A 535 B 648
+q7-spark-duckdb    specifics A 3 B 4 | trap A 0 B 0 | words A 605 B 620
+q8-float-sum       specifics A 4 B 4 | trap A 0 B 0 | words A 545 B 601
+mean B-A specifics +0.50; B higher on 4 of 8, tied 4
+traps A 0 B 0
+prediction 1: partial

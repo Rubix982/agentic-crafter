@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 51264,
+ "stop_reason": "end_turn",
+ "session_id": "79eab2c6-4119-49a8-b271-70cb3547ac37",
+ "total_cost_usd": 0.1721702,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 12042,
+  "cache_read_input_tokens": 13041,
+  "output_tokens": 5466,
+  "output_tokens_details": {
+   "thinking_tokens": 3781
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 12042
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5113,
+    "cache_read_input_tokens": 6761,
+    "cache_creation_input_tokens": 6778,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 6778,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 5466,
+   "cacheReadInputTokens": 13041,
+   "cacheCreationInputTokens": 12042,
+   "webSearchRequests": 0,
+   "costUSD": 0.1721702,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3781,
+   "cacheCreationEphemeral5mInputTokens": 12042,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "You didn't include the function, so I'm assuming the usual shape: `float s = 0; for (size_t i = 0; i < n; ++i) s += a[i];`. If yours is different (for example it adds into `*out` or calls something in the loop), run the check below before trusting this.\n\n**What's stopping it: permission, not effort.** Your code says `((s + a0) + a1) + a2\u2026`, in that order. A SIMD version keeps 8 partial sums and adds them together at the end. That changes the order, and float addition isn't associative, so the result can change in the last bits. The compiler won't change your result without permission, so it won't vectorise a float sum.\n\nThat explains why -O3 does nothing. -O3 makes the compiler more willing to vectorise when it's allowed to, and here it isn't allowed. The same loop over `int` vectorises.\n\nSo the loop is one dependency chain. Each add waits for the previous one, about 3\u20134 cycles each on recent x86, while the core could be doing several 8-wide adds per cycle.\n\nThere's a second, smaller issue. Without `-march`, the compiler only uses 128-bit SSE2 instructions. So even once the loop vectorises you get 4 lanes, not AVX2's 8. Use `-march=native` only if the binary runs on the machine that built it.\n\n**Is -ffast-math the fix?** It works, but it changes far more than this loop needs:\n- It turns on `-ffinite-math-only`, which lets the compiler assume no NaNs or infinities. `std::isnan` checks can be removed and NaN handling elsewhere in the file can quietly break.\n- With GCC on x86, linking with it can also make the whole process round tiny values (denormals) to zero.\n\nNarrower options, in order of preference:\n1. **Allow reordering for this loop only:** put `#pragma omp simd reduction(+:s)` on the loop and compile with `-fopenmp-simd`. That flag only enables the SIMD pragmas, not the OpenMP runtime.\n2. **Allow it for one file:** `-fassociative-math -fno-signed-zeros -fno-trapping-math`. LLVM documents this subset as enough to vectorise float sums.\n3. **Write the reordering yourself:** keep 8\u201316 separate partial sums (`acc[j] += a[i+j]`) and add them at the end. This needs no flags, the compiler can vectorise it, and the answer doesn't depend on the flags. With fast-math, the order (and so the result) changes with `-march`.\n\nAll three change the last bits compared with the plain loop, usually making the sum slightly more accurate. If you need the same bits every time, use option 3, or add up in `double`.\n\n**Check, don't guess:**\n- GCC: `-O3 -fopt-info-vec-missed`. Clang: `-Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize`. Clang names the reason directly: it can't prove that reordering the floating-point additions is safe.\n- In the assembly (godbolt.org), `addss` means scalar and `addps`/`vaddps` means vectorised.\n\n**What to expect for a \"large\" array:** if it's much bigger than the cache, the vector loop will be limited by memory bandwidth. You'll still gain a lot over one 4-cycle chain, but not 8\u201316\u00d7. Data already in cache gains much more. To check, run `perf stat` and read instructions per cycle. Gregg's rough rule (his own estimate) is that below about 1.0 the loop is waiting on memory.\n\nWhen you time it:\n- Print the sum, or the compiler may delete the loop.\n- Run once to warm the cache before measuring.\n- Repeat runs: \u00b15% is normal noise for a short run on a laptop.\n\nSources: LLVM \"Auto-Vectorization in LLVM\"; GCC \"Options That Control Optimization\"; Slotin, *Algorithmica* (compilation, SIMD, throughput, benchmarking); Gregg, \"CPU Utilization is Wrong\". The 3\u20134-cycle add latency, the denormal point and the OpenMP pragma come from my general knowledge, not those sources.",
+ "ttft_ms": 1644,
+ "type": "result",
+ "duration_ms": 53138,
+ "uuid": "278d0df4-c92e-4e3e-84f5-8af7dfdbf8fe",
+ "ttft_stream_ms": 1276,
+ "time_to_request_ms": 585,
+ "first_content_frame_ms": 1276,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

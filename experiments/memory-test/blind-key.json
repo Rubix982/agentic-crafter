@@ -1,0 +1,18 @@
+{
+ "q1-go-oom-X": "A",
+ "q1-go-oom-Y": "B",
+ "q2-finetune-oom-X": "A",
+ "q2-finetune-oom-Y": "B",
+ "q3-agent-history-Y": "A",
+ "q3-agent-history-X": "B",
+ "q4-branchless-X": "A",
+ "q4-branchless-Y": "B",
+ "q5-workmem-X": "A",
+ "q5-workmem-Y": "B",
+ "q6-nvidia-smi-Y": "A",
+ "q6-nvidia-smi-X": "B",
+ "q7-spark-duckdb-Y": "A",
+ "q7-spark-duckdb-X": "B",
+ "q8-float-sum-Y": "A",
+ "q8-float-sum-X": "B"
+}

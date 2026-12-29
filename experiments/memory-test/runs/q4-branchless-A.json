@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 25927,
+ "stop_reason": "end_turn",
+ "session_id": "c407ffea-8d7a-4cb5-a780-4dd78b0fc5f7",
+ "total_cost_usd": 0.054928000000000005,
+ "usage": {
+  "input_tokens": 197,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2707,
+  "output_tokens_details": {
+   "thinking_tokens": 1491
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 197,
+    "output_tokens": 2707,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 197,
+   "outputTokens": 2707,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.054928000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1491,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Why it flipped**\n\nThe deciding factor is almost certainly **branch predictability**, which depends on your data.\n\n- **Your benchmark** probably used uniformly random values, so `x < threshold` was close to a coin flip. The predictor misses about half the time, and each miss costs roughly 15\u201320 cycles. Branchless code avoids that cost, so it wins easily.\n- **Production data** is rarely random. Values are often mostly below the threshold, mostly above it, partly sorted, or arrive in long runs. A modern predictor then guesses right more than 99% of the time. A correctly predicted branch is nearly free, and the CPU keeps speculating ahead. The branchless version always does the compare, select, and add for every element, so its extra work is pure overhead.\n\nBranchless code makes your cost independent of the data. That helps when the branch is unpredictable and hurts when it is predictable.\n\n**Check the assembly before theorizing**\n\nIn scalar code the gap between a well-predicted branch and a `cmov` is usually small. A large slowdown often means something else changed:\n\n- **Vectorization.** Compilers can vectorize this loop as a compare, a mask, and an add, handling 8 or 16 elements per instruction. Clang and GCC often if-convert the plain `if` version themselves. A \"clever\" rewrite like `sum += x * (x < t)`, or sign-extension tricks, can block that or produce worse code. Check both versions on Compiler Explorer with your real flags.\n- **Floats.** With `float` or `double`, the reduction won't vectorize without reassociation (`-ffast-math` or `-fassociative-math`). That changes which version wins.\n- **Source isn't machine code.** \"Branchless\" source can compile to a branch, and an `if` can compile to `cmov`. Verify what you're actually comparing.\n\n**How to decide**\n\n1. **Benchmark with production-shaped data.** Sample real arrays, or at least match the selectivity (what fraction pass) and the ordering (runs, sortedness). Also match array size so cache behavior is the same. Test a few distributions, including random and sorted, to see where the crossover is.\n2. **Measure the mechanism, not just the time.** Run `perf stat -e cycles,instructions,branches,branch-misses` on production-like runs. A low miss rate means the branchy version is fine. Also check whether the loop is memory-bound: if you're streaming a huge array from DRAM, both versions may stall on bandwidth and the difference is noise.\n3. **Try to get it vectorized.** A SIMD compare-mask-add loop, from the auto-vectorizer or written with intrinsics or `std::experimental::simd`, is branchless *and* processes many elements per instruction. It typically beats both scalar versions regardless of the data. If you can get this, the predictability question mostly goes away.\n4. **Consider PGO** (`-fprofile-use`). With real profiles, the compiler chooses between a branch and `cmov` based on observed taken rates. That's exactly the decision you're trying to make by hand. Note that `[[likely]]` and `__builtin_expect` mainly affect code layout, not the predictor, so they won't fix this.\n5. **Weigh worst case against typical case.** If production data is predictable today but could become random, for example from an adversarial input or a different customer's workload, the branchless or SIMD version gives you stable performance. Sometimes a few percent slower but predictable is the better engineering choice.\n\n**Bottom line:** keep whichever wins on representative data, and prefer a vectorized version if you can get one. Don't trust a microbenchmark whose input distribution differs from production. This is one of the most common ways they mislead.",
+ "ttft_ms": 16471,
+ "type": "result",
+ "duration_ms": 27341,
+ "uuid": "5d20ca66-5b5e-49fa-a989-0cfddd8ddb4a",
+ "ttft_stream_ms": 1920,
+ "time_to_request_ms": 1419,
+ "first_content_frame_ms": 1920,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

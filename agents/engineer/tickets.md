@@ -2401,7 +2401,7 @@ user rates; score.
 
 ### E-082 · Does the memory brain change answers? (T-049)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** spike
 **Priority:** medium
 **Created:** 2026-12-29
@@ -2413,4 +2413,10 @@ Live card Card 240. Design, questions and key in experiments/memory-test/ (desig
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- experiments/memory-test/ (design.md, questions.json, key.json, run.py, frozen.sha256, runs/, blind/, blind-key.json, grades.tsv, result.txt, results.md); billed $1.70
+- memory-brain/SKILL.md Limits; README memory section
+- agents/shared/findings.md → [E-082]; agents/shared/decisions.md → [E-082]
+
+**Closed:** 2026-12-29

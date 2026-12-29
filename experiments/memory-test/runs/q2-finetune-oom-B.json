@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 60969,
+ "stop_reason": "end_turn",
+ "session_id": "67a8821e-3d4f-4a13-a3b4-8bace31d5885",
+ "total_cost_usd": 0.1936272,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 13429,
+  "cache_read_input_tokens": 13051,
+  "output_tokens": 6192,
+  "output_tokens_details": {
+   "thinking_tokens": 4234
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 13429
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 5875,
+    "cache_read_input_tokens": 6752,
+    "cache_creation_input_tokens": 8174,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 8174,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 6192,
+   "cacheReadInputTokens": 13051,
+   "cacheCreationInputTokens": 13429,
+   "webSearchRequests": 0,
+   "costUSD": 0.1936272,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4234,
+   "cacheCreationEphemeral5mInputTokens": 13429,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 3,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Short answer:** full fine-tuning a 7B model with AdamW can't fit on one 24 GB card, whatever batch size you use. To get it running, either move the optimizer state off the GPU, use more GPUs, or switch to LoRA or QLoRA.\n\n**Why it fails**\n\nAdamW in mixed precision needs about 16 bytes per parameter (ZeRO's count):\n- 2 for bf16 weights;\n- 2 for bf16 gradients;\n- 12 for the fp32 copy of the weights plus AdamW's two running averages.\n\nHugging Face's count, which includes fp32 gradients, comes to 18. For 7B parameters that is **112\u2013126 GB before any activations**. The bf16 weights and gradients alone are 28 GB, already over 24.\n\nThis is a size problem, not fragmentation. Gradient checkpointing, a smaller batch or allocator settings won't fix it. To confirm, print `torch.cuda.memory_allocated()` just before the crash. Or record a snapshot with `torch.cuda.memory._record_memory_history()` and open it at pytorch.org/memory_viz.\n\nActivations come on top. My own estimate, from Korthikanti et al.'s formula, for a Llama-style 7B at 2K tokens and batch 1:\n- about 30 GB with nothing done;\n- about 9 GB with a fused attention kernel (FlashAttention);\n- about 1\u20132 GB with full gradient checkpointing, which costs roughly 33% more compute.\n\n**Options, with rough memory**\n\n| Option | GPU memory | Host RAM | Cost |\n|---|---|---|---|\n| **QLoRA** (frozen 4-bit base + LoRA adapters, paged optimizer, checkpointing) | ~6\u201310 GB (base \u2248 3.5\u20134 GB) | little | Not full fine-tuning. The paper fine-tuned a 65B model on one 48 GB GPU. Check quality on your own task. |\n| **LoRA on the bf16 base** | ~16\u201320 GB (14 GB frozen weights + small adapters + checkpointed activations) | little | Not full fine-tuning. Sequence length decides whether it fits. |\n| **ZeRO-Offload** (DeepSpeed ZeRO-2, optimizer offloaded to CPU) | ~14 GB weights + activations \u2192 ~18\u201322 GB with checkpointing at batch 1 | ~85\u2013112 GB | Real full fine-tuning. Gradients, optimizer state and the AdamW step move to the CPU. The paper trained 13B on one 32 GB V100. Much slower per step (limited by PCIe and the CPU's optimizer step). |\n| **ZeRO-3 with parameters offloaded too** | a few GB (one block of layers at a time) | ~130 GB+, or NVMe if RAM is short | Slower still. Use it if ZeRO-Offload's 14 GB of resident weights leaves too little room. |\n| **More GPUs** (FSDP / ZeRO-3) | ~112/N GB per GPU + activations: 4\u00d724 GB gives 28 each (no), 8\u00d724 GB gives ~14 each (yes) | \u2014 | Sharding costs about 50% more communication. Alternative: one 80 GB card with 8-bit Adam (about 10 B/param \u2248 70 GB) and checkpointing. That is tight, but plausible. |\n\n**On 8-bit Adam:** it cuts the optimizer state from 8 to 2 bytes per parameter. That helps every row in the table, but on its own it doesn't get full fine-tuning under 24 GB.\n\n**Recommendation**\n- If you need true full fine-tuning and the machine has \u2265128 GB RAM: ZeRO-Offload, with checkpointing and FlashAttention. Measure throughput before committing to a long run.\n- Otherwise: LoRA, or QLoRA if you want longer sequences. That is the normal way to tune a 7B model on 24 GB.\n- Stay on bf16. Switching to fp16 to save memory gains nothing here, and bf16-pretrained models tend to overflow in fp16.\n\n**Check before you start:** DeepSpeed prints GPU and CPU needs for each offload setting. Run `estimate_zero2_model_states_mem_needs_all_live(model, num_gpus_per_node=1)` (or the `zero3` version) on your actual model.\n\nThe activation, LoRA and host-RAM figures are my own estimates. Measure your own peak with `torch.cuda.max_memory_allocated()`.\n\nSources: Rajbhandari et al., \"ZeRO\"; Ren et al., \"ZeRO-Offload\"; Hugging Face, \"Model training anatomy\"; Korthikanti et al., \"Reducing Activation Recomputation\"; Dettmers et al., \"QLoRA\"; PyTorch \"CUDA semantics\" and \"Automatic Mixed Precision\" docs.",
+ "ttft_ms": 2519,
+ "type": "result",
+ "duration_ms": 62660,
+ "uuid": "07ddf0fa-588c-4ca0-9c32-737038efe698",
+ "ttft_stream_ms": 1847,
+ "time_to_request_ms": 691,
+ "first_content_frame_ms": 1847,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

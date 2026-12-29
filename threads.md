@@ -429,8 +429,8 @@ kept from going stale?
 
 ### T-049 · Does the memory brain change answers to real memory problems?
 
-**Status:** active
+**Status:** answered
 **Parent:** T-045
 **Opened:** 2026-12-29
 **Question:** Recall was right or partly right on all 33 claims in R-194 and R-195, so the cards add specifics rather than corrections; would answers to real memory questions (an OOM in fine-tuning, a slow Spark job, a container kill) written with the brain carry more of the checkable specifics, counted per answer as in E-070, than plain answers? Needs billed runs (roughly $3-5).
-**Answer:** —
+**Answer:** Partly, [E-082]: on eight problems, brain answers stated 32 of 32 frozen specifics against 28 of 32 plain (better on 4, tied 4, worse 0), no planted errors in either arm, at about 2.3x the cost; plain Opus is near the ceiling on this material, so the brain's measurable gain is small. A harder test would need questions and grading by someone other than the card author.

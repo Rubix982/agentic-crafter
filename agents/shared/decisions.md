@@ -462,3 +462,12 @@ _Date: 2026-12-06_
 **Decision:** system-design-brain/SKILL.md Output and crafter's round trip (step 4) say to write what is deferred and the decisions that prevent failures as short chains in paragraphs (what is at stake, what goes wrong in this system, then the decisions; for deferred items, what and why it can wait), expecting those parts to run about two thirds longer.
 **Rationale:** E-081: 9 and 9 against 6 and 6 for following the reasons, and the user would hand over the rewrite for both designs.
 **Revisit if:** Another reader, or the same reader on longer designs, finds the extra length costs more than the paragraphs give, or a test that holds length fixed shows the gain is the words, not the form.
+
+## [E-082] Decision: keep the memory brain as is, and say plainly what it adds
+
+_Date: 2026-12-29_
+
+**Decision:** No change to the memory brain's workflow. Its Limits and the README now state the measured result: all 32 expected specifics against 28 without it, no errors either way, about 2.3 times the cost per answer.
+**Rationale:** E-082 found a small, consistent gain (never worse) on top of a strong plain baseline; nothing in it argues for a different workflow.
+**Alternatives rejected:** dropping the closing sources line to make future tests blind (it is part of the shipped workflow that answers are checked against); a larger run now (the ceiling effect means more of the same questions would show little more).
+**Revisit if:** questions written by someone else, or graded by someone else, show plain answers missing much more than 4 of 32, or the brain making errors plain answers do not.

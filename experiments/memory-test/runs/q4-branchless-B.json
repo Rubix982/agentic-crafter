@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 51200,
+ "stop_reason": "end_turn",
+ "session_id": "0dbd16b7-cbba-4d77-b4e6-d3de6aacd9a6",
+ "total_cost_usd": 0.183498,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 15502,
+  "cache_read_input_tokens": 25040,
+  "output_tokens": 5047,
+  "output_tokens_details": {
+   "thinking_tokens": 3170
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 15502
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4051,
+    "cache_read_input_tokens": 12000,
+    "cache_creation_input_tokens": 4999,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 4999,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 5047,
+   "cacheReadInputTokens": 25040,
+   "cacheCreationInputTokens": 15502,
+   "webSearchRequests": 0,
+   "costUSD": 0.183498,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3170,
+   "cacheCreationEphemeral5mInputTokens": 15502,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**Why it got slower**\n\nA branch the processor predicts correctly costs almost nothing. A mispredicted one throws away the pipeline, which costs about 15\u201320 cycles. Whether it's predicted depends on your data, not on your code. Branchless code removes the misprediction, but you pay for it in two ways. It always does the work of both sides. And the select (`cmov`) joins the chain of your running sum, so each iteration waits for the one before.\n\nSo the answer depends on the data:\n\n- **Your benchmark** probably used uniform random values with the threshold near the middle. That is the worst case for the predictor. In Slotin's test of exactly this loop (sum the values below 50, random data from 0 to 99), it took about 14 cycles per element. The same data sorted took just over 4.\n- **Production data** is rarely random. It tends to be skewed (nearly everything above or below the threshold), sorted, or clustered in runs. Then the predictor is nearly always right, the branch is close to free, and the `cmov` chain is pure overhead. In Slotin's tests the branchy loop won once the branch was predictable more than about 75% of the time. That figure is from his processor (Zen 2), so measure yours.\n\nTwo other causes to rule out:\n\n- **The compiler didn't produce what you wrote.** It can turn an `if` into a `cmov`, turn a \"branchless\" expression back into a branch, or vectorise one version and not the other. If the benchmark was built with `-O3 -march=native` and production uses `-O2` for generic x86, you compared different machine code. Read the assembly at production flags, using Compiler Explorer, `-fopt-info-vec-missed` (GCC) or `-Rpass-missed=loop-vectorize` (Clang).\n- **The benchmark itself.**\n  - Was the result used? Print a checksum, or the compiler may delete the loop.\n  - Did you warm the caches?\n  - Did you count cycles rather than wall time? Clock frequency is the main source of noise.\n  - Did you run it several times? A \u00b15% swing is normal for runs under a second.\n\n**How to decide**\n\n1. **Use production data.** Capture a sample at production size and run both versions on it, built with production flags on production-class hardware.\n2. **Count misses.** Run `perf stat -e cycles,instructions,branches,branch-misses ./bench` on each version. If the branchy version misses rarely, the predictor is handling your data, so keep the branch. Switch only if misses are high and branchless wins on cycles.\n3. **Test the range of inputs.** Benchmark random 50/50, skewed 95/5 and sorted data. If production moves between these, choose by what matters to you. The branch is fastest on predictable data. Branchless costs the same on any data, which helps tail latency.\n4. **Try letting it vectorise.** For integers, `sum += (x < t) ? x : 0;` at `-O3` with AVX2 usually becomes compare, mask and add across 8 lanes. That has no branch and does no work per element that depends on the data, so it typically beats both scalar versions. Check the assembly to confirm. For floats the compiler won't reorder the additions unless you allow it with `-fassociative-math -fno-signed-zeros -fno-trapping-math`. Apply that to that one file, not `-ffast-math`, and accept that the last bits of the sum change.\n5. **Don't rely on hints.** `__builtin_expect_with_probability` and `__builtin_unpredictable` are often lost before the back end decides on `cmov`. Profile-guided optimisation lets the compiler choose from real behaviour: build with `-fprofile-generate`, run a representative workload, rebuild with `-fprofile-use`. Check the assembly afterwards either way.\n\nAlso note: if the array is much bigger than cache and the loop is waiting on memory, both versions should run at about the same speed. A clear gap means the cost is in the computation, which supports the prediction explanation.\n\nKeep whichever version uses fewer cycles on real data at production flags. If production data has no stable pattern, keep the vectorised branchless version.\n\n*Sources: Slotin, \"Algorithms for Modern Hardware\" (branching, predication and benchmarking chapters; his cycle counts are from Zen 2); LLVM \"Auto-Vectorization\" documentation; GCC optimisation option documentation.*",
+ "ttft_ms": 1839,
+ "type": "result",
+ "duration_ms": 53247,
+ "uuid": "ce704ba0-2450-4f98-9d68-2289003c5504",
+ "ttft_stream_ms": 1508,
+ "time_to_request_ms": 684,
+ "first_content_frame_ms": 1508,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

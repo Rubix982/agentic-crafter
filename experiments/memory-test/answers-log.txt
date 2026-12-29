@@ -1,0 +1,17 @@
+q1-go-oom B 0.1546728 3 success 0 total $0.15
+cap B 1.0 questions 8
+q1-go-oom A 0.064408 1 success 0 total $0.22
+q2-finetune-oom A 0.08863199999999999 1 success 0 total $0.31
+q2-finetune-oom B 0.1936272 3 success 0 total $0.50
+q3-agent-history A 0.040667999999999996 1 success 0 total $0.54
+q3-agent-history B 0.1450214 4 success 0 total $0.69
+q4-branchless A 0.054928000000000005 1 success 0 total $0.74
+q4-branchless B 0.183498 4 success 0 total $0.93
+q5-workmem A 0.043004 1 success 0 total $0.97
+q5-workmem B 0.11030859999999999 3 success 0 total $1.08
+q6-nvidia-smi A 0.053956000000000004 1 success 0 total $1.13
+q6-nvidia-smi B 0.1132134 3 success 0 total $1.25
+q7-spark-duckdb A 0.076096 1 success 0 total $1.32
+q7-spark-duckdb B 0.13355519999999999 3 success 0 total $1.46
+q8-float-sum A 0.075192 1 success 0 total $1.53
+q8-float-sum B 0.1721702 3 success 0 total $1.70

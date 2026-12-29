@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20442,
+ "stop_reason": "end_turn",
+ "session_id": "96e4e086-6955-4e2e-81cf-fa6b2c1ce54e",
+ "total_cost_usd": 0.040667999999999996,
+ "usage": {
+  "input_tokens": 187,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1996,
+  "output_tokens_details": {
+   "thinking_tokens": 779
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 187,
+    "output_tokens": 1996,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 187,
+   "outputTokens": 1996,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.040667999999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 779,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "# Yes, several. The context window isn't the real constraint.\n\nA 1M-token window means you *can* send everything. Cost, latency, answer quality, and compliance are reasons you usually shouldn't.\n\n## 1. Cost grows with every message\n\nYou pay for the full history on every turn, not once per conversation. Suppose a long-tenured customer has 300K tokens of history and input costs a few dollars per million tokens. That's roughly $1 per message before the model writes anything, and a 20-turn chat repeats it 20 times. Prompt caching helps within a session. But caches expire after minutes to an hour, so each new conversation months later pays full price again. Your best customers, who have the longest histories, become your most expensive to serve.\n\n## 2. Latency\n\nProcessing a several-hundred-thousand-token prompt adds seconds before the first token appears. Support users notice. You'll also hit tokens-per-minute rate limits much sooner, which caps how many customers you can serve at once.\n\n## 3. Answer quality often gets worse, not better\n\n- **Stale facts compete with current ones.** The customer's old address, cancelled plan, and resolved bug from March all sit next to today's reality. The model may act on outdated information or reopen settled issues.\n- **Retrieval inside long contexts is imperfect.** Models handle long inputs far better than they used to. Still, finding the one relevant commitment (\"we promised a refund in October\") in 500K tokens of chatter is less reliable than putting that fact in front of the model directly.\n- **Noise dilutes instructions.** Your system prompt and policies become a tiny fraction of the input.\n\n## 4. You still need an overflow strategy\n\nSome customers will exceed 1M tokens eventually, especially with tool outputs, logs, or pasted attachments. You need summarization or retrieval anyway, so design for it now.\n\n## 5. Security and compliance\n\n- **Prompt injection persists.** Anything a user, or a pasted email, ever wrote is replayed into every future request forever.\n- **Privacy work gets harder.** Deletion requests, retention limits, and data minimization under GDPR/CCPA mean editing raw transcripts and resending personal data on every call.\n- **Mistakes get amplified.** A wrong statement the assistant once made becomes \"history\" it may repeat.\n\n## What I'd build instead: tiered memory\n\n1. **Authoritative facts from your systems of record.** Pull account, plan, orders, and open tickets from your CRM and billing at request time. Don't infer them from old chats.\n2. **A curated memory profile.** At the end of each conversation, extract durable facts: preferences, commitments made, unresolved issues. Each fact gets a timestamp and a link to its source conversation. Facts can be updated, superseded, or deleted. Keep it to a few thousand tokens.\n3. **Per-conversation summaries.** A short record of what happened and how each case was resolved.\n4. **Retrieval as a tool.** Let the model search past transcripts when it needs detail (\"what exactly did we tell them about the warranty?\"). Don't preload everything.\n5. **The current conversation, verbatim.**\n6. **A stable prompt prefix for caching.** Put the system prompt and memory profile first so they cache well.\n\n## Measure it\n\nBuild an evaluation set from real long-history customers, with questions like:\n\n- Does the assistant remember the open commitment?\n- Does it avoid acting on the stale address?\n\nCompare full-history against tiered memory on accuracy, cost, and latency. In my experience, tiered memory wins or ties on accuracy and wins clearly on cost and latency.\n\nUse the large window as headroom for long single sessions and big retrieved documents, not as your memory system.",
+ "ttft_ms": 9189,
+ "type": "result",
+ "duration_ms": 21105,
+ "uuid": "b3cf5976-5e76-4f8e-bf57-ae9cca804f45",
+ "ttft_stream_ms": 1178,
+ "time_to_request_ms": 662,
+ "first_content_frame_ms": 1179,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
