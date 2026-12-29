@@ -405,11 +405,11 @@ kept from going stale?
 
 ### T-046 · Memory brain, part 2: GPU memory in training and serving models
 
-**Status:** active
+**Status:** answered
 **Parent:** T-045
 **Opened:** 2026-12-29
 **Question:** KV cache, PagedAttention, activation checkpointing, ZeRO/FSDP sharding, quantisation and offloading, from the vLLM, ZeRO and FlashAttention papers and PyTorch and Hugging Face docs, building on the system-design brain's gpu.* cards; the user chose it second (2026-12-29).
-**Answer:** —
+**Answer:** Batch 2 built, [R-195]: recall supported on 13 of 16 claims, partly on 3, wrong on none; eight gpumem.* cards in memory-brain/cards/gpu.md (training memory, recomputation, sharding and offload, precision, quantisation and GQA, attention IO, compute/memory/overhead-bound, PyTorch's allocator); serving KV cache stays in the system-design brain's gpu.* cards.
 
 ### T-047 · Memory brain, part 3: agent memory
 

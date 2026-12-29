@@ -18,3 +18,26 @@ G13 QLoRA (Dettmers et al. 2023): 4-bit NormalFloat (NF4) quantisation of the fr
 G14 Weight memory is parameters times bytes per parameter: a 7B model is 28 GB in fp32, 14 GB in fp16 or bf16, 7 GB in int8 and about 3.5 GB in 4-bit, plus KV cache and activations at inference.
 G15 PyTorch's CUDA caching allocator keeps freed blocks reserved for reuse, so nvidia-smi shows reserved rather than allocated memory (torch.cuda.memory_allocated versus memory_reserved); empty_cache returns unused cached blocks but frees no tensors; fragmentation can cause an out-of-memory error while memory is free, which PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True helps; memory snapshots (_record_memory_history) show every allocation.
 G16 Grouped-query attention (and multi-query attention) shares each key/value head among several query heads, shrinking the KV cache by that factor; Llama 2 70B uses 8 key/value heads.
+
+## Scored 2026-12-29, after the cards were written
+
+| Claim | Result | Against |
+|---|---|---|
+| G1 16 bytes per parameter; 24 GB for 1.5B GPT-2 | supported (Hugging Face's anatomy counts 18, with fp32 gradients) | zero, hf-anatomy |
+| G2 ZeRO stages 4x, 8x, linear; 1.5x communication | supported | zero |
+| G3 FSDP as PyTorch's ZeRO-3 | supported; missed hybrid sharding | fsdp-paper |
+| G4 ZeRO-Offload, 13B on one V100 | supported; missed that gradients are offloaded too | zero-offload |
+| G5 checkpointing, O(√n) for one extra forward | supported (ZeRO gives 33% overhead) | chen-sublinear, zero |
+| G6 selective recomputation, 5x, 36% to a few % | supported (2% at 530B and 1T) | korthikanti |
+| G7 gradient accumulation | supported | hf-anatomy |
+| G8 master copy, loss scaling, bf16 | partly: master copy and loss scaling supported; bf16 needing no scaling is not stated; missed that bf16-pretrained models overflow in fp16 | mixed-precision, pt-amp |
+| G9 FlashAttention | supported (up to 3x across 128-2K, 7.6x on GPT-2 attention) | flashattention |
+| G10 SRAM, HBM, ops:byte | partly: A100 SRAM 20 MB at 19 TB/s and HBM 40 GB at 1.5 TB/s supported; the A100 ops:byte figure is not in these sources (V100: 40-139); elementwise memory-bound and fusion supported | flashattention, nvidia-gpu-perf, he-brrr |
+| G11 decoding is bandwidth-bound | supported (mechanism; the tokens-per-second formula is not stated) | gqa, nvidia-gpu-perf |
+| G12 LLM.int8() | supported; missed that it is slower than fp16 below 6.7B | llm-int8 |
+| G13 QLoRA | supported | qlora |
+| G14 bytes per parameter by format | supported (arithmetic) | hf-anatomy, qlora |
+| G15 PyTorch allocator | supported; the setting is now PYTORCH_ALLOC_CONF, with the old name as an alias | pt-cuda, pt-memsnapshot |
+| G16 GQA | partly: mechanism supported; Llama 2 70B's 8 key/value heads not in these sources | gqa |
+
+Totals: 13 supported, 3 partly, 0 wrong, 0 not checkable.

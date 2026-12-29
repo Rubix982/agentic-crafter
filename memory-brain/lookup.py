@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout.
+"""Memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout, GPU memory.
 
   lookup.py index                one line per card: id | ask
   lookup.py search TEXT...       top cards for a memory or CPU question (BM25)
@@ -27,7 +27,20 @@ URL = {"gregg-use": "https://www.brendangregg.com/usemethod.html",
        "spark-tuning": "https://spark.apache.org/docs/latest/tuning.html",
        "pg-resource": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
        "memcache-fb": "https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf",
-       "py-datamodel": "https://docs.python.org/3/reference/datamodel.html"}
+       "py-datamodel": "https://docs.python.org/3/reference/datamodel.html",
+       "zero": "https://arxiv.org/abs/1910.02054", "zero-offload": "https://arxiv.org/abs/2101.06840",
+       "fsdp-paper": "https://arxiv.org/abs/2304.11277", "chen-sublinear": "https://arxiv.org/abs/1604.06174",
+       "korthikanti": "https://arxiv.org/abs/2205.05198", "flashattention": "https://arxiv.org/abs/2205.14135",
+       "mixed-precision": "https://arxiv.org/abs/1710.03740", "llm-int8": "https://arxiv.org/abs/2208.07339",
+       "qlora": "https://arxiv.org/abs/2305.14314", "gqa": "https://arxiv.org/abs/2305.13245",
+       "pt-cuda": "https://docs.pytorch.org/docs/2.16/notes/cuda.html",
+       "pt-memsnapshot": "https://docs.pytorch.org/docs/2.16/torch_cuda_memory.html",
+       "pt-amp": "https://docs.pytorch.org/docs/2.16/amp.html",
+       "pt-checkpoint": "https://docs.pytorch.org/docs/2.16/utils/checkpoint.html",
+       "hf-anatomy": "https://huggingface.co/docs/transformers/model_memory_anatomy",
+       "hf-single-gpu": "https://huggingface.co/docs/transformers/perf_train_gpu_one",
+       "nvidia-gpu-perf": "https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html",
+       "he-brrr": "https://horace.io/brrr_intro.html"}
 TEXT = {k: SRC / f"{k}.txt" for k in URL}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 

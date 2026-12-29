@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 237 · Memory brain, batch 2: GPU memory in training and serving models (R-195, T-046) · 2026-12-29
 
 1. **WHERE WE ARE.** The system-design brain covers serving-side GPU memory
@@ -38,8 +42,13 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Out-of-memory errors in training and
    fine-tuning, the commonest GPU problem, get answers from recall alone.
 
-
-## Closed cards
+   **Result.** First branch: recall was supported on 13 of 16 claims and
+   partly on 3, wrong on none, a little better than batch 1. The eight cards
+   add what recall lacked: the two counts of bytes per parameter (16 in
+   ZeRO, 18 in Hugging Face's anatomy), fp16 overflow when fine-tuning
+   bf16-pretrained models, int8 being slower than fp16 below 6.7B, gradients
+   offloaded in ZeRO-Offload, hybrid sharding, and PyTorch's renamed
+   allocator setting. 53 new quotes, all found (111 in the brain).
 
 ### Card 236 · Memory brain, batch 1: RAM and CPU in large data jobs, stale data, low-level layout (R-194, T-045) · 2026-12-29
 

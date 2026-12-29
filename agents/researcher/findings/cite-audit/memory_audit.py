@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R-194: check every evidence quote on memory-brain cards in its cited saved document (whole document).
+"""R-194, R-195: check every evidence quote on memory-brain cards in its cited saved document (whole document).
 Usage: memory_audit.py [RECORD.tsv]      Evidence lines look like:  - "quote" [key]
 Text is NFKC-normalised first, so PDF ligatures (the fi in "reflect") match."""
 import datetime, pathlib, re, sys, unicodedata
@@ -12,7 +12,14 @@ TEXT = {"gregg-use": "gregg-use.txt", "gregg-cpu": "gregg-cpu.txt", "gregg-memfl
         "slotin-prefetching": "slotin-cpu-cache-prefetching.txt", "esr-packing": "esr-packing.txt",
         "kernel-false-sharing": "kernel-false-sharing.txt", "kernel-cgroup-v2": "kernel-cgroup-v2.txt",
         "go-gc-guide": "go-gc-guide.txt", "duckdb-memory": "duckdb-memory.txt", "spark-tuning": "spark-tuning.txt",
-        "pg-resource": "pg-resource.txt", "memcache-fb": "memcache-fb.txt", "py-datamodel": "py-datamodel.txt"}
+        "pg-resource": "pg-resource.txt", "memcache-fb": "memcache-fb.txt", "py-datamodel": "py-datamodel.txt",
+        # batch 2, GPU memory (R-195)
+        "zero": "zero.txt", "zero-offload": "zero-offload.txt", "fsdp-paper": "fsdp-paper.txt",
+        "chen-sublinear": "chen-sublinear.txt", "korthikanti": "korthikanti.txt", "flashattention": "flashattention.txt",
+        "mixed-precision": "mixed-precision.txt", "llm-int8": "llm-int8.txt", "qlora": "qlora.txt", "gqa": "gqa.txt",
+        "pt-cuda": "pt-cuda.txt", "pt-memsnapshot": "pt-memsnapshot.txt", "pt-amp": "pt-amp.txt",
+        "pt-checkpoint": "pt-checkpoint.txt", "hf-anatomy": "hf-anatomy.txt", "hf-single-gpu": "hf-single-gpu.txt",
+        "nvidia-gpu-perf": "nvidia-gpu-perf.txt", "he-brrr": "he-brrr.txt"}
 def norm(s):
     s = unicodedata.normalize("NFKC", s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()

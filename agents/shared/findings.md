@@ -236,3 +236,10 @@ _Date: 2026-12-29_
 
 Before reading, Claude wrote 17 claims about memory and CPU in large data jobs (experiments/memory-recall/memory.md). Against 18 free sources (Gregg, Drepper, Slotin, Raymond, McSherry et al., Facebook's memcache paper; Linux, Go, PostgreSQL, Spark, DuckDB and Python docs), 12 were supported, 4 partly, 1 not checkable and none wrong. What recall lacked were specifics and caveats: Gregg's IPC split of 1.0 is a rule of thumb he made up and says to calibrate; a structure of arrays loses badly when every field is read (Slotin); power-of-two array sizes shrink the cache (binary search 360 ns against 300 ns at 2^20 + 123); Go's memory limit wants 5-10% headroom and should not be set near an existing limit; PostgreSQL hash operations get twice work_mem by default; the kernel's false-sharing fixes include read-before-write and per-CPU counters. Nine cards in memory-brain/, 58 quotes checked.
 Confidence: medium (17 claims by the card author, scored by the card author against the sources; no test of answers yet).
+
+## [R-195] Finding: on GPU memory, recall is also mostly right; the sources add counts that disagree and caveats recall lacked
+
+_Date: 2026-12-29_
+
+Before reading, Claude wrote 16 claims on GPU memory in training and serving (experiments/memory-recall/gpu.md). Against ten papers (ZeRO, ZeRO-Offload, FSDP, Chen et al., Korthikanti et al., FlashAttention, Micikevicius et al., LLM.int8(), QLoRA, GQA) and PyTorch, Hugging Face and NVIDIA docs, 13 were supported, 3 partly and none wrong. The sources add: two counts of model-state memory with Adam (16 bytes per parameter in ZeRO, 18 in Hugging Face's anatomy, which keeps fp32 gradients); most bf16-pretrained models overflow when fine-tuned in fp16; LLM.int8() is slower than fp16 below 6.7B parameters; ZeRO-Offload moves gradients as well as optimizer states; FSDP's hybrid sharding; selective recomputation's overhead of 2% against 36% at 530B; PyTorch's allocator setting renamed to PYTORCH_ALLOC_CONF. Eight gpumem.* cards; 53 new quotes, all found.
+Confidence: medium (16 claims by the card author, scored by the card author; no test of answers yet).

@@ -5420,7 +5420,7 @@ follow as their own cards.
 
 ### R-195 · Memory brain, batch 2: GPU memory in training and serving (T-046)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-29
@@ -5452,4 +5452,13 @@ Live card in CARD.md (Card 237); the user chose T-046 (2026-12-29).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- memory-brain/cards/gpu.md: eight gpumem.* cards; SKILL.md description, workflow and limits; lookup.py URLs; verified.tsv (111 quotes, all found); sources/ gitignored; installed
+- agents/researcher/findings/cite-audit/memory_audit.py: batch 2 sources added
+- experiments/memory-recall/gpu.md (frozen in a12e9fa, scored): 13 of 16 supported, 3 partly, 0 wrong
+- crafter SKILL.md count; README; BRANCHES.md row
+- agents/shared/findings.md → [R-195]
+- Note: the Hugging Face "single GPU" address now serves an inference overview that includes instructions addressed to AI assistants; treated as page text, cited once for one sentence.
+
+**Closed:** 2026-12-29
