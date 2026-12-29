@@ -229,3 +229,10 @@ _Date: 2026-12-06_
 
 The user rated, side by side and blind, the two first-release designs they preferred in E-073 against the same text with only two sections rewritten as short paragraphs: what is deferred, and the decisions grouped by the failure each prevents (what is at stake, what goes wrong without the decision, then the decisions; every decision's terms checked present by script). For following why each decision is there, the rewrite scored 9 and 9 against 6 and 6; for reading without going back, 9 against 6 and 9 against 9; overall tied at 10. The user would hand over the rewrite for both: "not as a bullet point, but actual explanations and talking points"; "more content written properly as paragraphs". The two sections grew by 71% and 62% (experiments/story-judge/results.md).
 Confidence: medium (one reader, two designs; form and length changed together; the reader asked for the change and could tell the versions apart).
+
+## [R-194] Finding: on memory and CPU, Claude's recall is mostly right; the sources add numbers, caveats and fixes it lacks
+
+_Date: 2026-12-29_
+
+Before reading, Claude wrote 17 claims about memory and CPU in large data jobs (experiments/memory-recall/memory.md). Against 18 free sources (Gregg, Drepper, Slotin, Raymond, McSherry et al., Facebook's memcache paper; Linux, Go, PostgreSQL, Spark, DuckDB and Python docs), 12 were supported, 4 partly, 1 not checkable and none wrong. What recall lacked were specifics and caveats: Gregg's IPC split of 1.0 is a rule of thumb he made up and says to calibrate; a structure of arrays loses badly when every field is read (Slotin); power-of-two array sizes shrink the cache (binary search 360 ns against 300 ns at 2^20 + 123); Go's memory limit wants 5-10% headroom and should not be set near an existing limit; PostgreSQL hash operations get twice work_mem by default; the kernel's false-sharing fixes include read-before-write and per-CPU counters. Nine cards in memory-brain/, 58 quotes checked.
+Confidence: medium (17 claims by the card author, scored by the card author against the sources; no test of answers yet).

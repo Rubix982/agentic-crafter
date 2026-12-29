@@ -19,3 +19,27 @@ M14 Nishtala et al., Scaling Memcache at Facebook (NSDI 2013): the cache is inva
 M15 Per-instance in-process caches diverge: an update invalidates the cache in one instance while the others keep serving the old value until their TTL expires, unless invalidations are broadcast or TTLs are short.
 M16 Memory growth versus leaks: in garbage-collected languages, "leaks" are usually references kept alive (unbounded caches, listeners, global maps); find them by comparing heap profiles over time (pprof, tracemalloc); Gregg's memory flame graphs trace allocations, brk, mmap and page faults.
 M17 Python: __slots__ removes the per-instance __dict__ and cuts memory for many small objects; NumPy arrays store values unboxed and contiguous, so a million floats take about 8 MB instead of tens of MB as Python objects.
+
+## Scored 2026-12-29, after the cards were written
+
+| Claim | Result | Against |
+|---|---|---|
+| M1 USE method | supported | gregg-use |
+| M2 %CPU includes stalls; IPC split at 1.0 | supported; missed that Gregg made the 1.0 up and says to calibrate it, and that hyperthreads make %CPU count usable cycles | gregg-cpu |
+| M3 COST | supported | cost |
+| M4 latencies, 64-byte lines, prefetching | partly: Drepper's table (Pentium M) gives L1d ~3, L2 ~14, memory ~240 cycles and no L3 figure; 64-byte lines and prefetching of simple patterns supported | drepper, slotin-cache-lines, slotin-prefetching |
+| M5 matrix transpose and blocking | supported: 23.4% of the original time after transposing, 9.47% with blocking and SIMD | drepper |
+| M6 structure of arrays | partly: right when a loop reads a few fields, but Slotin's benchmark shows it losing badly when every field is read; power-of-two dimensions add a cache-set effect | slotin-aos-soa, slotin-associativity |
+| M7 struct padding and reordering | supported (Raymond's example is char, pointer, short: 24 to 16 bytes) | esr-packing |
+| M8 false sharing | supported; missed read-before-write and per-CPU counters as fixes, and perf c2c to find it | kernel-false-sharing |
+| M9 Go GOGC, GOMEMLIMIT, 50% cap | supported; missed the 5-10% headroom rule and when not to set a limit | go-gc-guide |
+| M10 cgroup memory.max and memory.high | supported | kernel-cgroup-v2 |
+| M11 work_mem per operation; shared_buffers 25% | supported; missed hash_mem_multiplier (default 2.0) | pg-resource |
+| M12 Spark unified memory, Kryo, primitives | supported | spark-tuning |
+| M13 DuckDB spilling, 80% default | supported; "older versions could not spill some operators" not checkable here | duckdb-memory |
+| M14 memcache delete, leases, mcsqueal | supported | memcache-fb |
+| M15 per-process caches diverge | not checkable in these sources (kept in the card as [inferred]) | — |
+| M16 growth versus leak | partly: Gregg's four tracing approaches and growth versus leak supported; the garbage-collected-language part is not in these sources | gregg-memflame |
+| M17 __slots__, NumPy | partly: __slots__ supported; NumPy not checked | py-datamodel |
+
+Totals: 12 supported, 4 partly, 1 not checkable, 0 wrong.

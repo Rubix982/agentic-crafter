@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 236 · Memory brain, batch 1: RAM and CPU in large data jobs, stale data, low-level layout (R-194, T-045) · 2026-12-29
 
 1. **WHERE WE ARE.** No brain has cards on memory or CPU use beyond a few
@@ -35,8 +39,13 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Memory and CPU questions in large data
    jobs get answered from recall alone, unsourced, with its errors unknown.
 
-
-## Closed cards
+   **Result.** First branch: recall was supported on 12 of 17 claims, partly
+   on 4, not checkable on 1, and wrong on none. The nine cards add the
+   sources' numbers and the corrections recall lacked (Gregg's IPC cut-off is
+   made up and should be calibrated; a structure of arrays loses when every
+   field is read; Go's 5-10% headroom rule; PostgreSQL's hash_mem_multiplier;
+   read-before-write and per-CPU counters against false sharing). 58 quotes,
+   all found. Installed and registered in crafter; not yet tested on answers.
 
 ### Card 235 · Does the body of a design read better as a story? (E-081, T-044) · 2026-12-06
 

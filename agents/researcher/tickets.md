@@ -5368,7 +5368,7 @@ recall against what the books say.
 
 ### R-194 · Memory brain, batch 1: RAM and CPU in large data jobs, stale data, low-level layout (T-045)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-29
@@ -5408,4 +5408,12 @@ follow as their own cards.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+
+- memory-brain/ (cards/ram-and-cpu.md: nine cards; lookup.py; SKILL.md; verified.tsv, 58 quotes found; sources/ gitignored); installed
+- agents/researcher/findings/cite-audit/memory_audit.py
+- experiments/memory-recall/memory.md (frozen in f9302c0, scored): 12 of 17 supported, 4 partly, 1 not checkable, 0 wrong
+- crafter: lookup.py BRAINS, SKILL.md description and limits; README section; BRANCHES.md rows (built, and T-046 to T-048 planned)
+- agents/shared/findings.md → [R-194]
+
+**Closed:** 2026-12-29

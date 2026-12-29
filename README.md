@@ -10,6 +10,7 @@ A brain holds cards. A card is one question worth asking, for example *"If a req
 | [`coding-styles-brain`](coding-styles-brain/) | 38 | everyday coding decisions and testing, set out school by school |
 | [`company-brain`](company-brain/) | 55 | founder decisions: testing demand, pricing, hiring, raising money, how far to trust your own estimates |
 | [`diagrams-brain`](diagrams-brain/) | 6 | drawing diagrams a reader can follow |
+| [`memory-brain`](memory-brain/) | 9 | memory and CPU in large data jobs and services: bottlenecks, cache-friendly layout, struct padding, false sharing, garbage collectors in containers, stale caches, leaks |
 | [`software-diagrams`](software-diagrams/) | | draws diagrams by the diagrams brain's cards, checks them and renders them to look at |
 | [`crafter`](crafter/) | | one entry point: searches every brain at once, opens any card from the brain that owns it, and runs the round trip |
 
@@ -22,7 +23,7 @@ The brains do not write the answer. Claude writes it from the problem first, the
 ```sh
 git clone https://github.com/Rubix982/agentic-crafter
 cd agentic-crafter
-for s in system-design-brain coding-styles-brain company-brain diagrams-brain software-diagrams crafter; do cp -R "$s" ~/.claude/skills/; done
+for s in system-design-brain coding-styles-brain company-brain diagrams-brain memory-brain software-diagrams crafter; do cp -R "$s" ~/.claude/skills/; done
 ```
 
 It needs `python3` and nothing else; software-diagrams' optional renderer needs Node (see its `SKILL.md`). In Claude Code, ask a question in one of these fields and the right skill loads by itself, or name it, for example `/crafter`. Each brain can also be installed on its own, as its section below shows.
@@ -273,11 +274,20 @@ cp -R agentic-crafter/software-diagrams ~/.claude/skills/software-diagrams
 # rendering (optional): mermaid and puppeteer-core in a tools folder, see software-diagrams/SKILL.md
 ```
 
+## A fifth brain: memory and CPU (started)
+
+[`memory-brain/`](memory-brain/) covers memory and CPU use in large data jobs and long-running services, and the improvements that are often missed: finding which resource is the bottleneck, and why a high %CPU can mean a processor stalled on memory; whether a job needs a cluster at all or one machine with an engine that spills to disk; memory settings that multiply under load (PostgreSQL's work_mem, Spark's unified memory, JVM object overhead); reading memory in cache-line order; struct padding and field order across C, Go, Rust, the JVM and Python; false sharing between threads; garbage collectors in containers; stale data in caches; and telling memory growth from a leak on a live process. Nine cards as of 2026-12-29, from Brendan Gregg, Ulrich Drepper, Sergey Slotin, Eric S. Raymond, McSherry, Isard and Murray's COST paper, Facebook's memcache paper and the Linux, Go, PostgreSQL, Spark, DuckDB and Python documentation, with every quote checked ([`verified.tsv`](memory-brain/verified.tsv)). Before reading, Claude wrote down 17 claims from memory (R-194): 12 were supported, 4 partly and none wrong, so the cards mostly add the sources' numbers and corrections, such as Gregg's admission that his IPC cut-off of 1.0 is made up and should be calibrated, and Slotin's benchmark where a structure of arrays loses. Whether answers improve with it has not been tested. GPU memory, agent memory and SIMD are planned as later batches.
+
+```sh
+cp -R agentic-crafter/memory-brain ~/.claude/skills/memory-brain
+```
+
 ## Repository layout
 
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).
 - `coding-styles-brain/`: the second skill, on coding styles (`SKILL.md`, `lookup.py`, `cards/`).
 - `company-brain/`: the third skill, on founder decisions (`SKILL.md`, `lookup.py`, `cards/`).
+- `memory-brain/`: memory and CPU use (`SKILL.md`, `lookup.py`, `cards/`, `verified.tsv`).
 - `crafter/`: one entry point that searches all brains at once and opens any card from the brain that owns it. It also carries the **round trip**: a full system design passed forward through the coding and company brains and back, to cut it to what a small team should build first; in a blind test Claude judges preferred it to a plain first-release cut in 8 of 8 judgments ([`experiments/reverse-arch/`](experiments/reverse-arch/), E-060), but a person judging the same designs blind split 2 of 4, preferring the plain designs for one company as easier to read ([`experiments/human-judge/`](experiments/human-judge/), E-067).
 - [`experiments/`](experiments/): every test of the brain, with its question, result and ticket ([index](experiments/README.md)).
 - `agents/`: the records behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, and the citation audit (`agents/researcher/findings/cite-audit/`).

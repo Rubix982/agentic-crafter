@@ -397,11 +397,11 @@ kept from going stale?
 
 ### T-045 · A memory brain: RAM and CPU in large data jobs, stale data in memory, low-level layout
 
-**Status:** active
+**Status:** answered
 **Parent:** T-006
 **Opened:** 2026-12-29
 **Question:** The user asked for material on memory for large-scale processing problems: RAM and CPU usage, stale data held in memory, and the low-level and language-specific memory improvements that are often missed; what do the sources say that Claude's own recall misses or gets wrong, and can it be held as a brain with checked quotes?
-**Answer:** —
+**Answer:** Batch 1 built, [R-194]: Claude's recall was supported on 12 of 17 claims, partly on 4, wrong on none, so the sources mostly add numbers and corrections (the made-up IPC cut-off, structure of arrays losing when every field is read, Go's headroom rule, hash_mem_multiplier, false-sharing fixes); nine cards in memory-brain/, 58 quotes checked. GPU (T-046), agent memory (T-047) and SIMD (T-048) remain.
 
 ### T-046 · Memory brain, part 2: GPU memory in training and serving models
 
