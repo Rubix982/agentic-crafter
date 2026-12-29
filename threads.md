@@ -166,7 +166,7 @@ kept from going stale?
 
 ### T-016 · Worked before-and-after examples on each card
 
-**Status:** open
+**Status:** active
 **Parent:** T-006
 **Opened:** 2026-11-28
 **Question:** Would a short before-and-after code pair on each card, written for this project rather than copied from the books, make the tune lines concrete enough to change what Claude writes?

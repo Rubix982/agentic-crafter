@@ -13,7 +13,27 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 241 · Runnable before-and-after examples for the coding cards (E-083, T-016) · 2026-12-29
+
+1. **WHERE WE ARE.** The coding brain's 38 cards give their tune lines in
+   words only; T-016 was stopped at field 6 on 2026-12-06 and reopened by
+   the user as nice to do.
+2. **WHAT WE ARE DOING.** For each card whose point shows in code (28 of
+   38), write one small runnable Python file with a before and an after
+   version and a check that runs both and asserts the difference the card
+   names (same results where the move keeps behaviour); show it under the
+   card in `lookup.py show`.
+3. **WHY.** It is not known whether every tune line can be made concrete in
+   a few lines of code; a card whose example will not come out is a vague
+   card. Whether examples change what Claude writes is the next card.
+4. **WHAT IS AFFECTED.** coding-styles-brain/ (examples/, lookup.py show,
+   SKILL.md), README; nothing about the cards' sources changes.
+5. **CONCLUSION IF WE DO IT.** If all 28 examples run and their checks
+   pass, the cards ship with them; any card that cannot get a faithful
+   example is named, and its tune line is rewritten or left marked.
+6. **CONSEQUENCE OF NOT DOING IT.** Readers (the user first) keep reading
+   tune lines in words only.
+
 
 ## Closed cards
 

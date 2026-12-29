@@ -2420,3 +2420,19 @@ Live card Card 240. Design, questions and key in experiments/memory-test/ (desig
 - agents/shared/findings.md → [E-082]; agents/shared/decisions.md → [E-082]
 
 **Closed:** 2026-12-29
+
+### E-083 · Runnable before-and-after examples for the coding cards (T-016)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** medium
+**Created:** 2026-12-29
+**Updated:** 2026-12-29
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card Card 241. In coding-styles-brain/examples/, one file per card whose point shows in code (28 of 38; the process cards formatting, test-first, code-review, debugging, pairing, rewrite-or-refactor, code-smells, know-why-it-works, broken-windows and reviewing-generated-code get none). Each file: a docstring naming the card, the direction and the move; a before and an after version; a `__main__` check asserting the difference the card names (identical results where the move keeps behaviour); standard library only. examples/check.py runs them all. lookup.py `show` prints a card's example after the card. Then SKILL.md, README, install, commit and push.
+
+**Blockers:** none
+
+**Artifacts:** —
