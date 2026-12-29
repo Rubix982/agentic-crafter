@@ -319,3 +319,12 @@
 - [E-080] A check the reader can do instead of run claims: 8 of 8 complied, Sonnet doubts 4 of 16 to 0; coding brain step 7 — experiments/public-briefs/results-e080.md; T-043 answered
 - [E-081] The user, blind: deferred and failure sections as short paragraphs scored 9/9 vs 6/6 for following the reasons, handed over for both; rule in the system-design brain's Output and crafter — experiments/story-judge/; T-044 answered
 - Billed this stretch: $4.99 (E-078 $2.96, E-080 $2.03); session total $29.38
+
+## 2026-12-29 · Session (memory brain)
+
+- [R-194] Memory brain, batch 1: nine cards on RAM and CPU in large data jobs (bottleneck first, one machine before a cluster, engine settings, cache-line access, struct layout, false sharing, GC in containers, stale caches, growth or leak); recall 12 of 17 supported, 0 wrong — memory-brain/cards/ram-and-cpu.md; T-045 answered
+- [R-195] Batch 2: eight GPU-memory cards (training memory, recomputation, ZeRO/FSDP/offload, precision, quantisation and GQA, FlashAttention, compute/memory/overhead-bound, PyTorch allocator); recall 13 of 16, 0 wrong — memory-brain/cards/gpu.md; T-046 answered
+- [R-196] Batch 3: eight agent-memory cards (context budget, kinds of memory, paging, ranking recalls, add/update/forget, compaction and sub-agents, learning from attempts, testing memory); recall 13 of 16, one error (Mem0 against full context) — memory-brain/cards/agent.md; T-047 answered
+- [R-197] Batch 4: seven low-level cards (compiler output, vectorizer, hand SIMD, branch or branchless, dependency chains, honest benchmarks, compiler facts); recall 14 of 16, 0 wrong — memory-brain/cards/lowlevel.md; T-048 answered
+- [E-082] With the brain, answers stated 32 of 32 frozen specifics against 28 of 32 plain, never fewer, no planted errors either way, 2.3x the cost; partial (ceiling effect) — experiments/memory-test/; T-049 answered
+- Billed this session: $1.70
