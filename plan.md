@@ -47,8 +47,6 @@ tested once on answers (E-082): 32 of 32 frozen specifics with it against
 live card (CARD.md); the user chooses the next thread.
 
 Resume points (threads.md):
-- Waiting on the user: T-028, whether to ship the keep-behaviour line for
-  refactoring (its miss was inside the noise, so the test says nothing).
 - Active: T-006 (other brains).
 - Open: T-016, before-and-after examples on each coding card (the user: nice
   to do; writing is free, testing about $5).

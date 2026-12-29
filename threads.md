@@ -269,6 +269,7 @@ kept from going stale?
 **Opened:** 2026-12-05
 **Question:** In E-050 the revised coding answers lost all four judgments on a "make it more functional" request because they also changed signature, return type and money type, while plain answers kept behaviour and flagged the bugs as separate changes; would a workflow line "when refactoring, keep behaviour unless asked; list bugs as separate changes" close the rest of the gap?
 **Answer:** Partly, [E-068]: the line made both refactoring answers keep behaviour and won that request (+0.75, from −2.75); the other five fell to −0.30, inside the noise, so it did not ship under the frozen rule.
+**Shipped 2026-12-29 by the user:** the line is now step 2 of the coding brain's Workflow; its cost on other requests stays unmeasured (E-079).
 
 ### T-029 · Does a judge outside the Claude family, or a person, rank brain answers as the Claude judges did?
 

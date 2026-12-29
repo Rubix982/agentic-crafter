@@ -471,3 +471,12 @@ _Date: 2026-12-29_
 **Rationale:** E-082 found a small, consistent gain (never worse) on top of a strong plain baseline; nothing in it argues for a different workflow.
 **Alternatives rejected:** dropping the closing sources line to make future tests blind (it is part of the shipped workflow that answers are checked against); a larger run now (the ceiling effect means more of the same questions would show little more).
 **Revisit if:** questions written by someone else, or graded by someone else, show plain answers missing much more than 4 of 32, or the brain making errors plain answers do not.
+
+## [E-068] Decision: ship the keep-behaviour line after all (T-028)
+
+_Date: 2026-12-29_
+
+**Decision:** coding-styles-brain/SKILL.md Workflow step 2 gains the line tested in E-068: a refactor keeps what callers see (signature, return value, results, bugs included) unless the user asked for a change, and lists each bug or risk as a separate change.
+**Rationale:** The user's decision, on the evidence: E-068 fixed the refactoring request (both answers kept behaviour, 2.75 below plain to 0.75 above); the frozen bar it missed on other requests (−0.25) sat inside the noise, which E-079 later measured (the design detects about 1 point). The rule matches the standard definition of refactoring.
+**Alternatives rejected:** keeping it out under the original frozen rule, whose bar the test could not resolve; a larger run to measure the cost elsewhere (about 18 samples per request).
+**Revisit if:** answers start refusing changes the user asked for, or a test that can see small effects finds a cost on non-refactoring requests.

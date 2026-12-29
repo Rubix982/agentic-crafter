@@ -328,3 +328,4 @@
 - [R-197] Batch 4: seven low-level cards (compiler output, vectorizer, hand SIMD, branch or branchless, dependency chains, honest benchmarks, compiler facts); recall 14 of 16, 0 wrong — memory-brain/cards/lowlevel.md; T-048 answered
 - [E-082] With the brain, answers stated 32 of 32 frozen specifics against 28 of 32 plain, never fewer, no planted errors either way, 2.3x the cost; partial (ceiling effect) — experiments/memory-test/; T-049 answered
 - Billed this session: $1.70
+- [T-028] Keep-behaviour line shipped in the coding brain's Workflow (tested in E-068) by the user's decision — coding-styles-brain/SKILL.md, agents/shared/decisions.md
