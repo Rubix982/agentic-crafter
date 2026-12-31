@@ -2661,3 +2661,40 @@ Live card in CARD.md (Card 249).
 **Notes:** Story 8, plain 0 ($0.90). Symbols halved, numbers unchanged.
 
 **Closed:** 2027-01-01
+
+### E-089 · One check command for every brain, as a pre-commit hook, replayed over the history (T-052)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2027-01-01
+**Updated:** 2027-01-01
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 250); the user chose T-052 (2027-01-01).
+1. tools/check.py. Content checks, needing nothing outside the repository:
+   every SKILL.md description at most 1,400 characters; card counts stated
+   in each brain's SKILL.md (unless it points to `index | wc -l`), in the
+   README's skill table and in crafter's SKILL.md equal the number of cards;
+   every lookup.py `index` (and crafter `search`) runs and prints cards;
+   every source key cited in memory, diagrams and writing cards has a URL in
+   that brain's lookup.py. Then, where the sources are on this machine, the
+   quote audits; the coding examples; the writing brain's passages check and
+   tests. Each failure names its fix.
+2. The audits exit non-zero on a failure (diagrams, memory, company, coding,
+   system design), so check.py reads exit codes, not output.
+3. `--hook`: the content checks always; an audit, the examples or the
+   writing tests only when the staged files touch that brain. `--install`
+   writes .git/hooks/pre-commit. `--replay`: the content checks on every
+   commit that touched a SKILL.md, cards, README or lookup.py, from a
+   `git archive` of that commit.
+4. Prediction, stated before the replay (Card 250): 8c0b9cc fails the count
+   check; d8ad20b passes everything.
+5. README line on running it; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

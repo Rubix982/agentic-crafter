@@ -13,7 +13,31 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 250 · One check command for every brain, run before each commit (E-089, T-052) · 2027-01-01
+
+1. **WHERE WE ARE.** Each brain's checks are separate scripts run by hand;
+   twice a commit went out incomplete because an unchained step failed
+   (E-078's d8ad20b, R-197's 8c0b9cc), and R-199 shipped cited sources with
+   no link in lookup.py.
+2. **WHAT WE ARE DOING.** Build tools/check.py (description lengths, stated
+   card counts against actual, every lookup runs, every cited source has a
+   link, the quote audits where sources exist, the coding examples, the
+   writing tests), install it as a pre-commit hook, and replay its
+   content checks over the repository's history.
+3. **WHY.** It is not known which past slips a content check would have
+   stopped; a commit missing a change looks valid unless something it
+   states no longer matches.
+4. **WHAT IS AFFECTED.** tools/, the audits' exit codes, .git/hooks (local),
+   README; nothing in the cards.
+5. **CONCLUSION IF WE DO IT.** Predicted before the replay: R-197's commit
+   fails the count check (the memory brain's SKILL.md still stated the old
+   number of cards) and E-078's passes every check (its missing records
+   contradict nothing a check reads). If so, the hook catches inconsistent
+   content but not forgotten work, and chaining stays necessary; if R-197
+   passes too, the hook would not have caught either slip and is only a
+   guard for the future.
+6. **CONSEQUENCE OF NOT DOING IT.** Checks keep depending on being
+   remembered, which is how three slips got through.
 
 ## Closed cards
 
