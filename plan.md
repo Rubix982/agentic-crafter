@@ -55,7 +55,7 @@ Resume points (threads.md):
 - Answered 2026-12-29: T-016 (28 runnable examples for the coding cards,
   E-083; shown to Claude they made no visible difference to its code, E-084;
   they stay for human readers). T-028 shipped.
-- Parked: T-003 (needs the user's own checklist for the clinic brief).
+- Dropped 2027-01-01: T-003 (the user saw no value in it).
 - Settled by the user on 2026-12-29: T-004 answered (engineers would use the
   write-up), T-014 answered (in use, pays off), T-038 dropped (not needed).
 - Still blocked: E-022 (needs the user's design points).

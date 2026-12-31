@@ -28,14 +28,14 @@ out by 34 how-to-design questions?
 
 ### T-003 · Would a rubric not written by the model change the picture?
 
-**Status:** parked
+**Status:** dropped
 **Parent:** —
 **Opened:** 2026-11-27
 **Question:** Rubrics were written by the same model family that answered, so
 plain answers may be matching what the model already thinks of. A rubric from
 you, or from a book's worked case study, could contain items the model never
 raises unprompted.
-**Answer:** Book version (Xu ch. 10, notify only): no hidden weak spot found; plain covered 0.75, so no branch selected (findings [E-014]). **Resume:** user writes 8–10 points a senior architect should raise for the clinic brief, before reading any answer; score the existing 6 test-1 answers and 4 framed replies against them.
+**Dropped 2027-01-01:** the user sees no value in it; the book's rubric had already found no hidden weak spot, and later tests judged answers by other means (frozen specifics, counted habits, the user's own blind reading). **Answer:** Book version (Xu ch. 10, notify only): no hidden weak spot found; plain covered 0.75, so no branch selected (findings [E-014]). **Resume:** user writes 8–10 points a senior architect should raise for the clinic brief, before reading any answer; score the existing 6 test-1 answers and 4 framed replies against them.
 
 ### T-004 · Would engineers use a book-sourced write-up of open design questions?
 
