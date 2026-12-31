@@ -5593,4 +5593,8 @@ Live card in CARD.md (Card 243); the user chose T-050 (2026-12-31).
 
 **Notes:** American Scientist's page refused automated requests (a "Just a moment" check); not worked around; the copy checked is the one at cseweb.ucsd.edu. plainlanguage.gov now redirects to digital.gov's shorter guide; the 2011 guidelines are cited from the GSA's archive on GitHub.
 
-**Closed:** 2026-12-31
+**RCA (Re-open: 2026-12-31):**
+
+> The user asked whether the passages were captured well. The audit had only checked quotes after stripping punctuation and case, so it could not see lost emphasis, and the extractor had dropped italics and bold, skipped every <aside> (real notes on the Diátaxis pages and in Mensh and Kording, 40 to 200 words a page) and kept Google's "Page Summary" panel, which the page marks "Generated with AI". Seven of 83 quotes had lost emphasis that is in the original (Orwell's italicised stock phrases among them); none came from the AI panel. Fixed: page2text.py keeps *italic*, **bold** and `code`, keeps asides and drops the AI panel; writing_audit.py adds a strict pass (character for character, only line breaks ignored), and all 83 quotes now pass it. Not fixable here: the Gopen and Swan copy is a retyped Word file (2011), not the printed article, so its wording is checked only against that copy.
+
+**Closed:** 2026-12-31 (re-closed after the RCA)

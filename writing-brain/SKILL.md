@@ -33,6 +33,7 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 ## Limits
 
 - Fourteen cards from web sources and papers (R-198). Williams's Style and Pinker's The Sense of Style are not included: there are no copies on this machine to check quotes against.
+- Quotes are checked character for character, emphasis included (`writing_audit.py`, strict pass). Gopen and Swan are quoted from a retyped copy (a Word file from 2011 hosted at UC San Diego; the publisher's page refused automated requests), not the printed 1990 article: their wording is checked against that copy only, and its italics are lost.
 - Recall before reading (R-198): of 20 claims written from memory, 19 were supported and 1 partly (the name of one Diátaxis axis); none was wrong. Claude already knows these sources well; the cards add their exact wording, their stories and their disagreements.
 - The plain-language guidance is split: the current digital.gov guide has dropped some of the 2011 guidelines (must, not shall; addressing the reader as "you"), which are cited from the GSA's own archive.
 - Not yet tested on output: whether reading these cards changes what Claude writes is unmeasured. Each card's `check:` line marks rules code could test (subject-verb distance, hidden verbs, noun strings, passives, stock phrases, acronyms before definition); none of those checks is built yet.

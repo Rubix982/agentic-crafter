@@ -1,7 +1,7 @@
 # Writing brain, batch 1: writing for a reader
 
 Sources, fetched 2026-12-31 with plain curl, saved in the skill's sources/ folder (not shipped), cited as whole documents; quotes checked by `agents/researcher/findings/cite-audit/writing_audit.py`, results in `verified.tsv`:
-- gopen-swan: Gopen and Swan, "The Science of Scientific Writing", American Scientist 78 (1990). The publisher's page refused automated requests; the copy checked is the one hosted at https://cseweb.ucsd.edu/~swanson/papers/science-of-writing.pdf
+- gopen-swan: Gopen and Swan, "The Science of Scientific Writing", American Scientist 78 (1990). The publisher's page refused automated requests; the copy checked is a retyped Word file (2011), not a scan of the article, hosted at https://cseweb.ucsd.edu/~swanson/papers/science-of-writing.pdf
 - research-debt: Olah and Carter, "Research Debt", Distill (2017), https://distill.pub/2017/research-debt/
 - plain-principles, plain-writing, plain-design, plain-test: US General Services Administration, "Plain language guide series", https://digital.gov/guides/plain-language
 - pl-address-user, pl-must, pl-noun-strings, pl-definitions, pl-same-terms, pl-headings, pl-main-idea-first, pl-svo-close, pl-short-sentences: the Federal Plain Language Guidelines as archived by the GSA, https://github.com/GSA/plainlanguage.gov/tree/main/_pages/guidelines
@@ -26,8 +26,8 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - check: no; who the reader is has to be stated by a person (plain-story's step 1 asks for it).
 - evidence:
   - "good documentation = knowledge and skills your audience needs to do a task − your audience's current knowledge and skills" [google-audience]
-  - "Experts often suffer from the curse of knowledge, which means that their expert understanding of a topic ruins their explanations to newcomers." [google-audience]
-  - "The first rule of plain language is: write for your audience." [plain-principles]
+  - "Experts often suffer from **the curse of knowledge**, which means that their expert understanding of a topic ruins their explanations to newcomers." [google-audience]
+  - "The first rule of plain language is: **write for your audience**." [plain-principles]
   - "One of the most common plain language myths is that you have to “dumb down” your content so that everyone can read it. That’s not true." [plain-principles]
   - "In these one-to-many cases, each member of the audience pays the cost of understanding, even though the cost of explaining stays the same." [research-debt]
   - "Christopher’s average blog post is read by over 100,000 people; if he can save each reader just one second, he’s saved humanity 30 hours." [research-debt]
@@ -126,7 +126,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
   - "Readers expect the action of a sentence to be articulated by the verb." [gopen-swan]
   - "A hidden verb (or nominalization) is a verb converted into a noun." [plain-writing]
   - "Some have endings such as -ment, -tion, -sion, and -ance." [plain-writing]
-  - "Operators, or verbal false limbs. These save the trouble of picking out appropriate verbs and nouns" [orwell]
+  - "*Operators,* or *verbal false limbs*. These save the trouble of picking out appropriate verbs and nouns" [orwell]
   - "Once you get past three, the string becomes unbearable." [pl-noun-strings]
 
 ### write.active-or-passive
@@ -214,7 +214,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
   - "v. Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent." [orwell]
   - "vi. Break any of these rules sooner than say anything outright barbarous." [orwell]
   - "A scrupulous writer, in every sentence that he writes, will ask himself at least four questions, thus: What am I trying to say? What words will express it? What image or idiom will make it clearer? Is this image fresh enough to have an effect?" [orwell]
-  - "Two recent examples were explore every avenue and leave no stone unturned, which were killed by the jeers of a few journalists." [orwell]
+  - "Two recent examples were *explore every avenue* and *leave no stone unturned*, which were killed by the jeers of a few journalists." [orwell]
 
 ### write.documentation-by-kind
 - ask: Is this page a tutorial, a how-to guide, reference or explanation, and does it stay that one kind?
@@ -236,9 +236,9 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
   - "A lesson is a kind of contract between teacher and student, in which nearly all the responsibility falls upon the teacher." [diataxis-tutorials]
   - "A tutorial is not the place for explanation." [diataxis-tutorials]
   - "A how-to guide serves the work of the already-competent user, whom you can assume to know what they want to do, and to be able to follow your instructions correctly." [diataxis-how-to]
-  - "How-to guides are wholly distinct from tutorials. They are often confused, but the user needs that they serve are quite different." [diataxis-how-to]
+  - "**How-to guides are wholly distinct from tutorials**. They are often confused, but the user needs that they serve are quite different." [diataxis-how-to]
   - "Someone who expected to be provided with a recipe, and is given instead a cooking lesson, will be disappointed and annoyed." [diataxis-how-to]
-  - "Reference guides are technical descriptions of the machinery and how to operate it." [diataxis-reference]
+  - "Reference guides are **technical descriptions** of the machinery and how to operate it." [diataxis-reference]
   - "Explanation deepens and broadens the reader’s understanding of a subject." [diataxis-explanation]
 
 ### write.headings-and-lists
@@ -275,7 +275,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
   - "In all the other examples, revision revealed existing conceptual gaps and other problems that had been submerged in the originals by dysfunctional structures." [gopen-swan]
   - "Research debt is the accumulation of missing interpretive labor." [research-debt]
   - "good explanations often involve transforming the idea" [research-debt]
-  - "Poor Exposition – Often, there is no good explanation of important ideas and one has to struggle to understand them." [research-debt]
+  - "**Poor Exposition** – Often, there is no good explanation of important ideas and one has to struggle to understand them." [research-debt]
 
 ### write.test-on-a-reader
 - ask: Has someone from the intended audience read it and said back what it says, before it is final?
