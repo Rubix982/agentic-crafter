@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a draft for the writing faults that code can find, each finding naming the card that explains the fix.
 
-  check.py FILE...          findings at the level calibration earned (WARN is a fault, NOTE is for review)
+  check.py FILE...          findings at the level calibration earned (WARN is a fault, NOTE is for review); FILE - reads stdin
   check.py --all FILE...    also run the checks calibration dropped, for experiments
 
 Five checks (E-086): hidden verbs and noun strings (write.action-in-the-verb); passives (write.active-or-passive);
@@ -103,14 +103,15 @@ def findings(text, run=None):
 def prose(path):
     """The prose of a file: skips '#' header and heading lines, fenced code and table rules."""
     out, fence = [], False
-    for line in open(path, encoding="utf-8").read().split("\n"):
+    raw = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
+    for line in raw.split("\n"):
         if line.strip().startswith("```"): fence = not fence; continue
         if fence or line.startswith("#") or re.fullmatch(r"[\s|:-]*", line): continue
         out.append(line)
     return "\n".join(out)
 
 def main(a):
-    files = [x for x in a[1:] if not x.startswith("--")]
+    files = [x for x in a[1:] if not x.startswith("--")]  # "-" means stdin
     if not files: print(__doc__); return
     run = list(CHECKS) if "--all" in a else None
     warned = 0

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "math1",
+  "site": "Mathematics Stack Exchange",
+  "title": "What's an intuitive way to think about the determinant?",
+  "score": 851,
+  "link": "https://math.stackexchange.com/questions/668/whats-an-intuitive-way-to-think-about-the-determinant"
+ },
+ {
+  "id": "math2",
+  "site": "Mathematics Stack Exchange",
+  "title": "Intuition for the definition of the Gamma function?",
+  "score": 338,
+  "link": "https://math.stackexchange.com/questions/3444/intuition-for-the-definition-of-the-gamma-function"
+ },
+ {
+  "id": "math3",
+  "site": "Mathematics Stack Exchange",
+  "title": "Please explain the intuition behind the dual problem in optimization.",
+  "score": 315,
+  "link": "https://math.stackexchange.com/questions/223235/please-explain-the-intuition-behind-the-dual-problem-in-optimization"
+ },
+ {
+  "id": "math4",
+  "site": "Mathematics Stack Exchange",
+  "title": "In (relatively) simple words: What is an inverse limit?",
+  "score": 292,
+  "link": "https://math.stackexchange.com/questions/38517/in-relatively-simple-words-what-is-an-inverse-limit"
+ },
+ {
+  "id": "stats1",
+  "site": "Cross Validated",
+  "title": "Making sense of principal component analysis, eigenvectors & eigenvalues",
+  "score": 1395,
+  "link": "https://stats.stackexchange.com/questions/2691/making-sense-of-principal-component-analysis-eigenvectors-eigenvalues"
+ },
+ {
+  "id": "stats2",
+  "site": "Cross Validated",
+  "title": "What is the difference between \"likelihood\" and \"probability\"?",
+  "score": 691,
+  "link": "https://stats.stackexchange.com/questions/2641/what-is-the-difference-between-likelihood-and-probability"
+ },
+ {
+  "id": "stats3",
+  "site": "Cross Validated",
+  "title": "What is the intuition behind beta distribution?",
+  "score": 580,
+  "link": "https://stats.stackexchange.com/questions/47771/what-is-the-intuition-behind-beta-distribution"
+ },
+ {
+  "id": "stats4",
+  "site": "Cross Validated",
+  "title": "Explaining to laypeople why bootstrapping works",
+  "score": 433,
+  "link": "https://stats.stackexchange.com/questions/26088/explaining-to-laypeople-why-bootstrapping-works"
+ }
+]
