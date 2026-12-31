@@ -13,7 +13,28 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 243 · A writing brain, batch 1 from open sources (R-198, T-050) · 2026-12-31
+
+1. **WHERE WE ARE.** Four writing skills exist (plain-story, research-writing,
+   research-legibility, interp-writeup), built from the user's named faults;
+   none is backed by checked sources, and none covers sentence order (old
+   information before new), documentation by kind, or titles that state the
+   finding.
+2. **WHAT WE ARE DOING.** Freeze recall on seven open sources (W1-W20), fetch
+   them, write cards for a writing-brain with every quote checked, and score
+   the recall.
+3. **WHY.** It is not known how much of this Claude already holds correctly
+   (past batches: 12-14 of 16 right), or which rules are checkable by code and
+   so belong in a check rather than a card.
+4. **WHAT IS AFFECTED.** New writing-brain/; crafter's brain list and counts;
+   README; T-050. No existing skill changes in this card.
+5. **CONCLUSION IF WE DO IT.** If recall is mostly right, the cards add
+   specifics and the next card is a check for the rules code can test, then a
+   billed test; if recall has errors on rules Claude would apply, the cards
+   correct it and the test matters more.
+6. **CONSEQUENCE OF NOT DOING IT.** Writing advice stays the user's own named
+   faults; documentation by kind and sentence order stay uncovered, and
+   nothing says whether Claude's writing habits match the sources.
 
 ## Closed cards
 

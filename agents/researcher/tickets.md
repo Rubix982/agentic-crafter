@@ -5546,3 +5546,44 @@ Live card in CARD.md (Card 239); the user chose T-048 (2026-12-29).
 **Process note:** the SKILL.md update failed its length check (1,457 characters) in a step that was not chained to the rest, so 8c0b9cc committed everything else without it; fixed in the next commit. Same lapse as the E-050 close-out: chain every step after a heredoc with &&.
 
 **Closed:** 2026-12-29
+
+### R-198 · Writing brain, batch 1: open sources on writing for a reader (T-050)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 243); the user chose T-050 (2026-12-31).
+1. Freeze recall in experiments/writing-recall/batch1.md (W1-W20) and commit
+   it before any source is fetched.
+2. Fetch with plain curl, a few seconds apart, into
+   agents/researcher/findings/web-sources/writing/ (gitignored): Gopen and
+   Swan, "The Science of Scientific Writing" (American Scientist); Olah and
+   Carter, "Research Debt" (distill.pub); the US Federal Plain Language
+   Guidelines; Google's Technical Writing One and Two pages; Diátaxis
+   (diataxis.fr); Orwell, "Politics and the English Language" (Orwell
+   Foundation); Mensh and Kording, "Ten simple rules for structuring papers"
+   (PLOS Computational Biology).
+3. Left out of this batch: Williams's Style and Pinker's The Sense of Style
+   (no copies in ~/code/books to check quotes against); the user's dated
+   faults in ~/.claude/CLAUDE.md (a private file; this repo is public, so
+   that is the user's call).
+4. Overlap: plain-story (terms explained where first used, one example,
+   numbers compared, why first, limits) and research-legibility (vocabulary
+   census); cards point to them rather than repeat them. IDs use write.
+5. writing-brain/ with cards, lookup.py (from memory-brain), SKILL.md
+   (description at most 1,400 characters), verified.tsv from an audit
+   script; for each card note whether its rule can be checked by code
+   (input to a later check, under the user's 2026-12-30 rule that a lesson
+   becomes code). Score recall; crafter list and counts; README;
+   BRANCHES.md; findings; install; commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

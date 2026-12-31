@@ -443,7 +443,7 @@ kept from going stale?
 
 ### T-050 · A writing brain: plain technical writing, documentation and presentation, from checked sources
 
-**Status:** open
+**Status:** active
 **Parent:** — (raised 2026-12-31 in the epistasis writeup, after a video title read as "a specific way of AI writing")
 **Opened:** 2026-12-31
 **Question:** Would a brain of cards on writing for a reader new to the field (titles that state the finding, terms explained where they first appear, old information before new, one example followed through, documentation by kind) change what Claude writes, counted by plain-story's check and the user's own named faults, against Claude without it? Candidate sources: Williams's *Style*, Pinker's *The Sense of Style* (books: quotes need the user's copies to check), Gopen and Swan's "The Science of Scientific Writing", Olah and Carter's "Research Debt", the US Federal Plain Language Guidelines, Google's technical writing courses, Diátaxis, Orwell's "Politics and the English Language", and the dated faults in the user's CLAUDE.md. Pairs with patternbook's plain-story skill as diagrams-brain pairs with software-diagrams.
@@ -451,11 +451,11 @@ kept from going stale?
 
 ### T-051 · Distributed systems for an engineer who leads cross-team work: what the system-design brain misses
 
-**Status:** open
+**Status:** parked
 **Parent:** T-006
 **Opened:** 2026-12-31
 **Question:** About 40 of the 433 system-design cards (found by word search) already cover distributed-systems concepts (DDIA on partitions, clocks, failure detection, linearizability and distributed transactions; the Builders' Library on shuffle sharding, backlogs and constant work; Release It! on overload; SRE on SLOs). A word search finds nothing on the parts that sit between teams: sagas and the outbox pattern (0 cards), contract tests between services owned by different teams (0), tracing a request across services (0), the order in which several teams deploy a change, and circuit breakers (1 card). Would cards on these seams, from checked sources, add decisions a lead needs that plain Claude and the existing cards miss? First step: recall frozen before reading sources, as in R-194.
-**Answer:** —
+**Answer:** — Parked 2026-12-31 by the user, who is asking the tool that suggested "further distributed system concepts" what it meant. **Resume:** with that answer, freeze recall on the seam topics listed above before reading any source.
 
 ### T-052 · One check command for every brain, run before each commit
 
