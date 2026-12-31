@@ -1,0 +1,7 @@
+{
+ "hidden-verbs": "WARN",
+ "passives": "DROP",
+ "long-sentences": "NOTE",
+ "acronyms": "WARN",
+ "stock-phrases": "DROP"
+}

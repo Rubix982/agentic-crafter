@@ -1,0 +1,22 @@
+# Examples the sources themselves label as bad (or good), for calibrate.py. Each is cut from writing-brain/sources/<source>.txt
+# by its first and last words, like the passages. The plain-language ones are US government text (public domain); Orwell's are
+# under copyright in the US, so on a machine without the sources they are skipped and calibrate.py will not write levels.
+label	source	first	last	why
+hidden-verbs	plain-writing	We conduct an analysis of the data.	We conduct an analysis of the data.	"Instead of" for hidden verbs (digital.gov, Writing for understanding)
+hidden-verbs	plain-writing	We are responsible for management of the program.	We are responsible for management of the program.	"Instead of" for hidden verbs
+hidden-verbs	pl-noun-strings	Underground mine worker	procedures development	"Don't say" for noun strings (GSA archive)
+hidden-verbs	pl-noun-strings	Draft laboratory animal rights	protection regulations	"Don't say" for noun strings
+hidden-verbs	pl-noun-strings	National Highway Traffic Safety Administration's automobile	seat belt interlock rule	"Don't say" for noun strings
+passives	plain-writing	The lake was polluted by the company.	The lake was polluted by the company.	listed under "Passive voice" (digital.gov)
+passives	plain-writing	New regulations were proposed.	New regulations were proposed.	listed under "Passive voice"
+passives	plain-writing	The following information must be included	to be considered complete.	listed under "Passive voice"
+long-sentences	pl-svo-close	If any member of the board retires	member's interest in the company.	"this long, convoluted sentence" (GSA archive)
+long-sentences	pl-svo-close	We must receive your completed application form	if you submit your application electronically.	"complex regulatory provision", improved by a table
+long-sentences	pl-short-sentences	If you take less than your entitled share	to balance your account.	"Before" example of a complicated provision
+stock-phrases	orwell	I am not, indeed, sure whether	nothing could induce him to tolerate.	Orwell's specimen 1: "staleness of imagery" and "lack of precision"
+stock-phrases	orwell	Above all, we cannot play ducks and drakes	*put at a loss* for *bewilder*.	Orwell's specimen 2
+stock-phrases	orwell	On the one side we have the free personality	either personality or fraternity?	Orwell's specimen 3
+stock-phrases	orwell	All the ‘best people’ from the gentlemen’s clubs	revolutionary way out of the crisis.	Orwell's specimen 4
+stock-phrases	orwell	If a new spirit is to be infused	bashful mewing maidens!	Orwell's specimen 5
+stock-phrases	orwell	Objective consideration of contemporary phenomena	must invariably be taken into account.	Orwell's "modern English of the worst sort"
+good	orwell	I returned and saw under the sun	time and chance happeneth to them all.	the King James verse Orwell calls "good English"

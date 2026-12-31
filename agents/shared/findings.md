@@ -294,3 +294,16 @@ Seven texts known for describing hard problems simply were read where each intro
 - Turing (1950) and Watson and Crick (1953) are missing: Oxford University Press returned 403 and Nature served a landing page; a mirror was not used. Nature's own landing page quotes Watson and Crick's most famous sentence with a "that" not in the recalled version; which is right needs the printed paper.
 - Copies matter: Shannon is the 1998 re-typeset reprint, Feynman a scan whose OCR misreads letters ("tcll mc about clectric motors"), so its quotes were transcribed from the page images.
 Confidence: medium (passages chosen and read by the card author; whether these cards change what Claude writes is untested).
+
+## [E-086] Finding: of five surface checks for writing faults, two separate the sources' bad examples from the exemplars, one only as a note, and two not at all
+
+_Date: 2026-12-31_
+
+Five checks were built (writing-brain/check.py) and scored by a rule frozen before any run, on 17 examples the sources themselves label as bad (the US plain-language guide's "Instead of" and "Don't say" examples; Orwell's five specimens and his "modern English" Ecclesiastes) and on 24 good texts (the reference passages and the King James verse, 3,751 words).
+- Hidden verbs and noun strings: 5 of 5 labelled examples flagged, 2.67 flags per 1,000 words on the good texts: kept as a warning, but most of those 10 good-text flags are not faults ("given moment", "finite-dimensional nonzero complex vector space").
+- Acronyms before they are spelled out: no labelled examples; 1 flag on the good texts (HTTPS): warning.
+- Long sentences and semicolon chains: 3 of 3, but 4.27 per 1,000 words on the good texts, from Darwin, Einstein, Feynman and the King James verse: note only. Length is not the fault.
+- Passives: 3 of 3, but 12.8 per 1,000 words on the good texts against 11.6 on the bad: dropped. The exemplars use the passive more than the bad examples do, which is Gopen and Swan's point.
+- Orwell's stock phrases and pretentious words: 2 of 6, and one of the two was "Basic" as in Basic English: dropped. His lists catch his parody (Objective, phenomena, exhibits, element) but none of his real specimens, whose staleness is in imagery.
+The guide's own corrected versions raise no flag from any check. Subject-verb distance needs a parser and was not built.
+Confidence: medium (17 labelled examples, chosen from the sources, not sampled; one good set; the noun-string rule has no part-of-speech information).

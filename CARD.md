@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 246 · Which writing rules can code check? (E-086, T-050) · 2026-12-31
 
 1. **WHERE WE ARE.** The writing brain has 22 cards and 24 reference
@@ -36,7 +40,13 @@
    rule of 2026-12-30 says get read once and forgotten; and "checkable by
    code" stays a guess on six cards.
 
-## Closed cards
+   **Result.** By the frozen rule: hidden verbs and noun strings WARN (5 of
+   5 labelled, 2.67 flags per 1,000 words on the exemplars, mostly not
+   faults), acronyms WARN, long sentences NOTE (also Darwin, Einstein,
+   Feynman, the King James Bible), passives DROP (more in the exemplars
+   than in the bad examples), Orwell's stock phrases DROP (none of his five
+   specimens caught). Subject-verb distance not built (needs a parser).
+
 
 ### Card 245 · Raw reference passages for the writing brain (E-085, T-050) · 2026-12-31
 

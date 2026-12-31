@@ -41,7 +41,7 @@ company-specific material stay local and are never published.
 ## Next Orchestrator Action
 
 2026-12-31: a sixth brain, writing-brain/ (14 cards on writing for a reader,
-from seven open sources; R-198, T-050), built at the user's request, then 8 cards from classic papers and math books that explain hard problems simply (R-199; 118 quotes, all exact character for character), and 24 reference passages cut by code and kept local (E-085); recall
+from seven open sources; R-198, T-050), built at the user's request, then 8 cards from classic papers and math books that explain hard problems simply (R-199; 118 quotes, all exact character for character), 24 reference passages cut by code, 11 published (E-085), and check.py calibrated on the sources' bad examples (E-086: two checks warn, one notes, two dropped); recall
 19 of 20 right before reading, so the cards add the sources' disagreements
 and limits. Not yet tested on what Claude writes. No live card (CARD.md);
 the user chooses the next thread.

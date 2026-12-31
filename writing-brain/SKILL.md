@@ -13,6 +13,7 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 - `search TEXT...`: top cards for a writing question.
 - `show ID...`: the whole card, then where each quote was checked.
 - `page DOC`: the saved source, if it is on this machine; otherwise its URL and the recorded checks.
+- `python3 <this skill's folder>/check.py FILE`: run on a draft before handing it over. It warns on verbs hidden in nouns, noun strings and acronyms used before they are spelled out, and notes sentences over 40 words or with two semicolons; each line names the card that explains the fix. A flag is a question, not a verdict: read the card's branches before changing the sentence.
 - `passages`, then `passage ID...`: two dozen whole passages (a paragraph or a few) from the sources, such as Shannon's requirements for a measure of information or Orwell's Ecclesiastes in "modern English"; `show` lists a card's passages. Read one when the card's move needs to be seen at length.
 
 ## Workflow
@@ -31,8 +32,9 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
    - mathematics or formulas in prose → explain.words-around-symbols;
    - claims ahead of the evidence, or a theory with objections → explain.claims-that-could-be-wrong.
 3. **Apply the principle, not the slogan.** Gopen and Swan call theirs principles, not rules; Orwell's last rule is to break the others rather than write something barbarous. Where sources disagree (passive voice, acronyms, the point first or context first), say which way you went and why.
-4. **Keep the sources out of the writing.** The finished text does not cite this brain or its cards; tell the user in your reply which points the cards changed, with their sources.
-5. **Pair with the checks that exist.** For an explanation aimed at newcomers, plain-story's check; for terms used before they are defined, research-legibility; for claims, research-writing.
+4. **Run `check.py` on the draft**, then judge each flag against its card: a noun string may be the right name for a mathematical object, and a long sentence may stay on one idea.
+5. **Keep the sources out of the writing.** The finished text does not cite this brain or its cards; tell the user in your reply which points the cards changed, with their sources.
+6. **Pair with the checks that exist.** For an explanation aimed at newcomers, plain-story's check; for terms used before they are defined, research-legibility; for claims, research-writing.
 
 ## Limits
 
@@ -42,4 +44,5 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
 - Recall before reading (R-198): of 20 claims written from memory, 19 were supported and 1 partly (the name of one Diátaxis axis); none was wrong. Claude already knows these sources well; the cards add their exact wording, their stories and their disagreements.
 - The plain-language guidance is split: the current digital.gov guide has dropped some of the 2011 guidelines (must, not shall; addressing the reader as "you"), which are cited from the GSA's own archive.
 - Reference passages (E-085): 24, cut by `passages.py` from the saved sources by their first and last words and fingerprinted in `passages.lock.tsv`; footnotes they point to are appended. The 11 from public-domain or openly licensed sources (Darwin, Einstein, "Zoom In", "Research Debt", Mensh and Kording, Axler) are published in `passages-public/` with their licences; the 13 others stay on the machine that fetched the sources. Passages with mathematics (Shannon, Axler) and all of Feynman were transcribed by Claude from the page images; a person's second reading would catch a misread that the checks cannot.
+- The check (E-086) was calibrated by a rule frozen before it ran, on 17 examples the sources label as bad and on the reference passages: hidden verbs and noun strings caught 5 of 5 (warning), acronyms raised one flag in 3,751 words of exemplars (warning), long sentences caught 3 of 3 but also Darwin, Einstein, Feynman and the King James Bible (note only). Passives were dropped (the exemplars use more than the bad examples do) and so were Orwell's stock phrases (his lists caught none of his own five specimens). Subject-verb distance needs a parser and is not built. Results: experiments/writing-check/results.md.
 - Not yet tested on output: whether reading these cards changes what Claude writes is unmeasured. Each card's `check:` line marks rules code could test (subject-verb distance, hidden verbs, noun strings, passives, stock phrases, acronyms before definition); none of those checks is built yet.

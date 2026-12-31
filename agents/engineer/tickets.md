@@ -2515,7 +2515,7 @@ actual raw text as references, "a couple of dozens".
 
 ### E-086 · Writing brain: a check for the rules code can test, calibrated on labelled bad examples and the exemplars (T-050)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2026-12-31
@@ -2557,6 +2557,14 @@ Live card in CARD.md (Card 246). The user asked to continue T-050
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- writing-brain/check.py (five checks; levels read from check_levels.json; `--all` runs the dropped ones)
+- writing-brain/calibrate.py (the frozen rule; `--write` refuses if any example is missing), check_fixtures.tsv (17 labelled bad, 1 good), check_levels.json
+- writing-brain/test_check.py (labelled examples and their fixes, detectors, levels reproduced where the sources are)
+- experiments/writing-check/results.md (generated)
+- six cards' `check:` lines; SKILL.md; README
+- agents/shared/findings.md → [E-086]
 
-**Closed:** —
+**Notes:** Results: hidden-verbs WARN (5/5; 2.67 per 1,000 words on good), acronyms WARN (0.27), long-sentences NOTE (3/3; 4.27 vs 10.17), passives DROP (12.8 good vs 11.6 bad), stock-phrases DROP (2/6). After the first run, a bug in the acronym check was fixed (the Roman-numeral filter read CLI as 151); the calibration came out the same. Bug found before any run: phrase alternations without grouping matched a bare "take".
+
+**Closed:** 2026-12-31

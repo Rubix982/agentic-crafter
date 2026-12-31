@@ -103,7 +103,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - skip when: [inferred] Short sentences, where nothing can come between.
 - story: Gopen and Swan's example sentence, in which the subject was separated from its verb by 23 words, more than half the sentence (gopen-swan).
 - source: Gopen and Swan [gopen-swan]; GSA archive [pl-svo-close]
-- check: yes, roughly; a parser can count the words between a subject and its verb and flag long gaps.
+- check: not built; it needs a parser to find the subject and its verb (deferred in E-086).
 - evidence:
   - "Readers expect a grammatical subject to be followed immediately by the verb." [gopen-swan]
   - "Anything of length that intervenes between subject and verb is read as an interruption, and therefore as something of lesser importance." [gopen-swan]
@@ -121,7 +121,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - skip when: [inferred] When the noun is the established name of a thing (an "application" as a program, "authentication" as a step).
 - story: The plain-language guide's pair: "We analyze data" against "We conduct an analysis of the data" (plain-writing).
 - source: GSA [plain-writing]; Orwell [orwell]; GSA archive [pl-noun-strings]; Gopen and Swan [gopen-swan]
-- check: yes, roughly; code can flag -tion, -ment, -sion and -ance nouns next to light verbs (make, give, conduct, perform) and runs of three or more nouns.
+- check: yes, as a warning (`check.py`, E-086): a light verb before a noun made from a verb, and runs of five or more nouns and modifiers. It caught all 5 of the plain-language guide's labelled examples and none of their fixes; on the exemplar passages it flagged 10 times in 3,751 words, mostly not faults ("given moment", a mathematical noun phrase), so read each flag before changing anything.
 - evidence:
   - "Readers expect the action of a sentence to be articulated by the verb." [gopen-swan]
   - "A hidden verb (or nominalization) is a verb converted into a noun." [plain-writing]
@@ -141,7 +141,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - skip when: [inferred] Never wholly; the question is cheap.
 - story: The plain-language guide's verdict that passive voice hides who handles what and is one of the biggest problems with government writing (plain-writing).
 - source: GSA [plain-writing]; GSA archive [pl-address-user]; Google [google-active-voice]; Orwell [orwell]; Gopen and Swan [gopen-swan]
-- check: partly; code can find passives (a form of "be" plus a past participle), but whether each one is wrong needs the paragraph.
+- check: no (E-086): a passive detector flagged the exemplar passages more often (12.8 per 1,000 words) than the sources' bad examples (11.6), as Gopen and Swan's defence of the passive predicts; dropped from `check.py` (still run by `--all`).
 - evidence:
   - "Active voice makes it clear who should do what." [plain-writing]
   - "Passive voice obscures who handles what and is one of the biggest problems with government writing." [plain-writing]
@@ -163,7 +163,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - skip when: [inferred] A deliberate long sentence that stays on one chain of thought; length alone is not the fault.
 - story: Google's comparison: as a program statement does one task, a sentence should carry one idea (google-short-sentences).
 - source: Google [google-short-sentences]; Gopen and Swan [gopen-swan]; Mensh and Kording, Rule 4 [mensh-kording]; GSA archive [pl-short-sentences]
-- check: partly; code can flag long sentences, semicolon chains and inline lists of three or more items.
+- check: as a note only (`check.py`, E-086): sentences over 40 words, and two or more semicolons, caught all 3 labelled examples but also sentences by Darwin, Einstein, Feynman and the King James Bible; length alone is not the fault, so a flag asks whether the sentence stays on one idea.
 - evidence:
   - "Focus each sentence on a single idea, thought, or concept." [google-short-sentences]
   - "Just as statements in a program execute a single task, sentences should execute a single idea." [google-short-sentences]
@@ -182,7 +182,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - skip when: [inferred] Never; a renamed term is the cheapest fault to fix.
 - story: Google's analogy: rename a variable halfway through a method and the code will not compile; rename a term halfway through a document and the ideas will not compile in the reader's head (google-words).
 - source: Google [google-words]; GSA archive [pl-same-terms, pl-definitions]; Mensh and Kording [mensh-kording]
-- check: partly; code can flag acronyms used before they are spelled out and terms used before they are explained (research-legibility's census, plain-story's check), not synonyms.
+- check: partly; `check.py` warns on an acronym used before it is spelled out (E-086: one flag in the exemplars, HTTPS); terms used before they are explained are research-legibility's census and plain-story's check; synonyms need a reader.
 - evidence:
   - "If your document is introducing the term, define the term." [google-words]
   - "if you rename a term in the middle of a document, your ideas won’t compile (in your users’ heads)" [google-words]
@@ -205,7 +205,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
 - skip when: [inferred] Established technical terms with no everyday equivalent; these are names, not stale phrases.
 - story: Orwell's note that "explore every avenue" and "leave no stone unturned" were killed off by the jeers of a few journalists, as his evidence that habits of language can be changed on purpose (orwell).
 - source: Orwell, "Politics and the English Language" [orwell]
-- check: partly; code can flag a list of stock phrases and long-word substitutes, but not a fresh figure from a stale one.
+- check: no (E-086): Orwell's own lists of stock phrases and pretentious words caught his "modern English" Ecclesiastes but none of his five real specimens, whose staleness is in imagery no list holds; dropped from `check.py` (still run by `--all`).
 - evidence:
   - "prose consists less and less of words chosen for the sake of their meaning, and more and more of phrases tacked together like the sections of a prefabricated hen-house" [orwell]
   - "i. Never use a metaphor, simile or other figure of speech which you are used to seeing in print." [orwell]
