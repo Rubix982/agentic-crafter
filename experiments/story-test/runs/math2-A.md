@@ -1,0 +1,9 @@
+The factorial n! means multiplying the whole numbers from 1 up to n, so 4! = 1 × 2 × 3 × 4 = 24. That recipe only works for whole numbers. There is no sensible way to "multiply the numbers up to 2.5." The Gamma function fills in the gaps between factorials in a natural way.
+
+The trick is to describe n! without counting steps at all. Take the curve y = tⁿe⁻ᵗ, where t runs from 0 upward and e ≈ 2.718. The factor tⁿ climbs, while e⁻ᵗ shrinks toward zero. Eventually it shrinks faster than tⁿ grows, so their product forms a hump that starts at zero, rises, and then dies away. The total area under this hump is exactly n!. When n = 0 the curve is just e⁻ᵗ, and its area is 1. For n = 1 the area is 1, for n = 2 it is 2, and for n = 3 it is 6.
+
+The areas come out as factorials because of a calculus technique called integration by parts. It shows that the area for power n equals n times the area for power n − 1. That is exactly the rule n! = n × (n − 1)!, which is the defining feature of factorials. Starting from an area of 1, the rule builds every factorial in turn.
+
+The point is that tⁿ still makes sense when n is 2.5 or 0.3, so the hump and its area still exist. Defining the Gamma function as this area therefore gives a value at every positive number. It agrees with the factorials at whole numbers and obeys the multiply-by-n rule everywhere. For instance, the area at n = ½ works out to half the square root of π. The slightly awkward labelling, Γ(n + 1) = n!, is just a historical convention.
+
+Other curves could also pass through the factorial points. However, the Gamma function is the only one that obeys the rule and also bends in one steady direction (technically, its logarithm is convex). That uniqueness is why it is accepted as the factorial's natural extension.

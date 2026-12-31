@@ -1,0 +1,9 @@
+You may have met the determinant as a recipe: for a 2-by-2 array of numbers with top row a, b and bottom row c, d, compute ad − bc. The recipe makes much more sense once you stop seeing the array as a box of numbers and start seeing it as an instruction for moving every point of the plane.
+
+Such a matrix sends each point (x, y) to a new point in an orderly way. Straight lines stay straight, the origin stays put, and evenly spaced grid lines stay evenly spaced. The overall effect might be a stretch, a squash, a rotation, a shear that tilts squares into slanted parallelograms, or some mix of these.
+
+Now follow one unit square, the one with corners at (0,0), (1,0), (0,1) and (1,1). After the move it becomes a parallelogram, and the determinant is the area of that parallelogram. Because the whole grid is transformed evenly, every shape in the plane has its area multiplied by that same number. A determinant of 3 triples every area, and a determinant of one half halves it. The square's edges land on the arrows (a, c) and (b, d), and a little geometry shows that the parallelogram they form has area ad − bc. The recipe was measuring area all along.
+
+Two further features follow naturally. First, the determinant can be negative. That happens when the transformation flips the plane over like a mirror, so that tracing a shape clockwise turns into tracing it counterclockwise. The size of the number still gives the area scaling, and the minus sign records the flip. Second, the determinant can be zero. That means the square has been flattened onto a line or a point, so its area vanishes. Different points have now landed on top of one another, and nothing can undo the move. This is exactly why a matrix with determinant zero has no inverse.
+
+In three dimensions the story is the same, with volume taking the place of area.

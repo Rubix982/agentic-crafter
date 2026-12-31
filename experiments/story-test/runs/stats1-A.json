@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 16966,
+ "stop_reason": "end_turn",
+ "session_id": "d5f2296b-5be5-4c37-acc8-828a051b639c",
+ "total_cost_usd": 0.04007600000000001,
+ "usage": {
+  "input_tokens": 214,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1961,
+  "output_tokens_details": {
+   "thinking_tokens": 1420
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 214,
+    "output_tokens": 1961,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 214,
+   "outputTokens": 1961,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.04007600000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1420,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Imagine you have measured two things about many people, say their height and their arm span, and plotted each person as a dot on a graph. The dots will not scatter randomly. They will form a long, thin, tilted cloud, because tall people tend to have long arms. Principal component analysis is a way of finding the most natural directions for describing that cloud.\n\nPicture laying a straight line through the middle of the cloud and dropping each dot straight onto it, like shadows falling on a ruler. If the line runs along the length of the cloud, the shadows spread out widely and you keep most of the information about how people differ. If it runs across the cloud, the shadows bunch together and most of that information is lost. The first principal component is the line that makes the shadows spread out as much as possible. The second is the line at a right angle to the first, and it captures what remains. Here, that is the small differences between people whose arms are unusually long or short for their height.\n\nThis is where eigenvectors and eigenvalues come in. From the data you can build a small table of numbers, called the covariance matrix, which records how much each measurement varies and how much the two vary together. If you treat a direction as an arrow and multiply it by this table, the arrow usually gets twisted to point somewhere new. But a few special directions come out pointing the same way, only stretched. Those directions are the eigenvectors, and the amount each one is stretched by is its eigenvalue. The eigenvectors of the covariance matrix turn out to be exactly the principal component lines, and each eigenvalue tells you how spread out the data are along its line.\n\nThe payoff comes when you have dozens of measurements. If only a few eigenvalues are large, a few combined variables can describe your data almost completely.",
+ "ttft_ms": 13674,
+ "type": "result",
+ "duration_ms": 17572,
+ "uuid": "43c0b88a-2968-40a4-ac6c-33fb2f83dfd5",
+ "ttft_stream_ms": 1129,
+ "time_to_request_ms": 605,
+ "first_content_frame_ms": 1130,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,9 @@
+Imagine you have measured a thousand people's height and weight and now face a pile of numbers too big to look at. You want to describe each person with fewer numbers without losing what makes them different. Which numbers should you keep? Principal component analysis answers this, and the puzzle is that the answer is usually neither of the measurements you actually took.
+
+Plot each person as a dot, with height across and weight up. The dots form a tilted oval, because tall people tend to be heavy. Here is the first clue. The obvious move is to keep whichever measurement varies most and drop the other, but that wastes information, since height and weight partly repeat each other. The second clue is that your axes are arbitrary. Nature drew the oval; you drew the grid.
+
+So spin a line through the middle of the cloud and drop each dot straight onto it, like casting shadows. As the line turns, the shadows spread out or bunch up. Along the oval's long axis they spread most, and at right angles to it they spread least. These two directions are the principal components. The long one works as a single new measurement, roughly overall size.
+
+Here is the turn: you need not spin anything. Summarize the cloud in a small table, the covariance matrix, which records how each measurement varies and how the two vary together. Feed the table a direction and it hands back another, usually turned. A few special directions come back pointing the same way, only stretched. Those are the eigenvectors. The amount of stretch, the eigenvalue, is exactly the spread along that direction. If the eigenvalues are 9 and 1, the long axis carries nine-tenths of the variation, so one number per person keeps most of the story.
+
+What is settled is that this arithmetic finds the best straight-line summary of the cloud. What is not settled is whether the new direction means anything, whether your choice of units tilted it, and whether spread was ever what mattered.

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 27657,
+ "stop_reason": "end_turn",
+ "session_id": "658d8254-2177-4f2c-be47-08d5d0c191bd",
+ "total_cost_usd": 0.06459200000000001,
+ "usage": {
+  "input_tokens": 213,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3187,
+  "output_tokens_details": {
+   "thinking_tokens": 2622
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 213,
+    "output_tokens": 3187,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 213,
+   "outputTokens": 3187,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.06459200000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2622,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Suppose a workshop makes two products. It earns 2 dollars per unit of the first and 3 per unit of the second, so making x and y units earns 2x + 3y. Labor limits it to x + y \u2264 4, and material limits it to x + 2y \u2264 6. The original, or \"primal,\" problem is to make profit as large as possible.\n\nNow ask a different question: can you prove that profit can never exceed some number? Multiply the labor limit by 3 to get 3x + 3y \u2264 12. Since x and y cannot be negative, 2x + 3y is no bigger than 3x + 3y, so profit is at most 12. That ceiling is valid but loose. Instead, add the two limits together to get 2x + 3y \u2264 10. This ceiling is better, and it is reached exactly when x = 2 and y = 2. A plan earning 10, together with a proof that nothing beats 10, settles the question.\n\nThe dual problem is the search for the best such proof. You pick a nonnegative multiplier for each constraint so that the combined left side has at least 2 in front of x and at least 3 in front of y. Then you try to make the resulting ceiling as small as possible. A maximization problem about quantities becomes a minimization problem about multipliers.\n\nTwo facts make this useful. Any acceptable choice of multipliers gives a ceiling, so the dual approaches the answer from above while the primal approaches it from below. And for linear problems like this one, the best ceiling equals the true optimum, so the two meet exactly.\n\nThe multipliers also mean something: they act as prices for the resources. Here both are 1, and loosening either limit by one unit does raise the best profit by exactly 1. The dual asks what each scarce resource is really worth.",
+ "ttft_ms": 24653,
+ "type": "result",
+ "duration_ms": 28254,
+ "uuid": "68146015-9d39-4b8b-b147-c4c1ee81fcfa",
+ "ttft_stream_ms": 1257,
+ "time_to_request_ms": 598,
+ "first_content_frame_ms": 1257,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

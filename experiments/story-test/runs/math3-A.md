@@ -1,0 +1,9 @@
+Suppose a workshop makes two products. It earns 2 dollars per unit of the first and 3 per unit of the second, so making x and y units earns 2x + 3y. Labor limits it to x + y ≤ 4, and material limits it to x + 2y ≤ 6. The original, or "primal," problem is to make profit as large as possible.
+
+Now ask a different question: can you prove that profit can never exceed some number? Multiply the labor limit by 3 to get 3x + 3y ≤ 12. Since x and y cannot be negative, 2x + 3y is no bigger than 3x + 3y, so profit is at most 12. That ceiling is valid but loose. Instead, add the two limits together to get 2x + 3y ≤ 10. This ceiling is better, and it is reached exactly when x = 2 and y = 2. A plan earning 10, together with a proof that nothing beats 10, settles the question.
+
+The dual problem is the search for the best such proof. You pick a nonnegative multiplier for each constraint so that the combined left side has at least 2 in front of x and at least 3 in front of y. Then you try to make the resulting ceiling as small as possible. A maximization problem about quantities becomes a minimization problem about multipliers.
+
+Two facts make this useful. Any acceptable choice of multipliers gives a ceiling, so the dual approaches the answer from above while the primal approaches it from below. And for linear problems like this one, the best ceiling equals the true optimum, so the two meet exactly.
+
+The multipliers also mean something: they act as prices for the resources. Here both are 1, and loosening either limit by one unit does raise the best profit by exactly 1. The dual asks what each scarce resource is really worth.

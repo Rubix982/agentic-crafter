@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 17268,
+ "stop_reason": "end_turn",
+ "session_id": "a61e2215-65c5-4c21-80e4-bbfde70e6c70",
+ "total_cost_usd": 0.039212,
+ "usage": {
+  "input_tokens": 208,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1919,
+  "output_tokens_details": {
+   "thinking_tokens": 1317
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 208,
+    "output_tokens": 1919,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 208,
+   "outputTokens": 1919,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.039212,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1317,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "In everyday English the two words mean the same thing. In statistics they name two different ways of reading the same formula, and the difference is what you treat as known and what you treat as unknown.\n\nTake a coin that lands heads with some probability p. If you flip it ten times, the chance of getting exactly seven heads is 120 \u00d7 p^7 \u00d7 (1 \u2212 p)^3. (The 120 counts the ways to arrange seven heads among ten flips.)\n\nProbability is what you get when you fix p and ask about outcomes. Suppose you know the coin is fair, so p = 0.5. Plugging that in gives about 0.117, so seven heads will turn up roughly 12 percent of the time. If you work out the chance of every possible result, from zero heads to ten, those numbers add up to exactly 1, because one of those results must happen.\n\nLikelihood reverses the roles. You have already flipped the coin and seen seven heads, so the data are fixed. What you don't know is p. You keep the same expression but treat p as the variable. At p = 0.5 it gives 0.117, and at p = 0.7 it gives about 0.267. So p = 0.7 has the higher likelihood, meaning it would have made what you actually saw more probable. If you try every value of p, the expression peaks at exactly 0.7, which makes 0.7 the natural estimate. This method is called maximum likelihood.\n\nTwo cautions follow. First, likelihoods across different values of p do not add up to 1, so they are not probabilities of those values and are useful only for comparing them. Second, a likelihood of 0.267 does not mean there is a 26.7 percent chance that p equals 0.7. It means that if p were 0.7, seeing seven heads would have a 26.7 percent chance. Probability asks how likely the data are given the parameter. Likelihood asks how well each possible parameter explains the data you already have.",
+ "ttft_ms": 13653,
+ "type": "result",
+ "duration_ms": 18037,
+ "uuid": "5ba9225b-283b-40e2-bcad-795a2ee480d5",
+ "ttft_stream_ms": 1618,
+ "time_to_request_ms": 769,
+ "first_content_frame_ms": 1618,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

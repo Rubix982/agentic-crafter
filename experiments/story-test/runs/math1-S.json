@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 29446,
+ "stop_reason": "end_turn",
+ "session_id": "5e82f993-e8bc-431a-ac7d-9236800b9c99",
+ "total_cost_usd": 0.06781999999999999,
+ "usage": {
+  "input_tokens": 325,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3326,
+  "output_tokens_details": {
+   "thinking_tokens": 2656
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 325,
+    "output_tokens": 3326,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 325,
+   "outputTokens": 3326,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.06781999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2656,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Anyone who solves enough pairs of simultaneous equations eventually meets a strange little number. Take equations built from 2x + y and x + 3y, multiply the coefficients crosswise and subtract: 2 \u00d7 3 minus 1 \u00d7 1 gives 5. This is the determinant, and it decides something important. If it isn't zero, the equations have exactly one solution. If it is zero, they have either none or endlessly many. But why should that cross-multiplying recipe know anything? It looks more like a spell than an idea.\n\nThe first clue is to read the equations as a machine. The rule sending each point (x, y) to (2x + y, x + 3y) moves every point of the plane. Straight lines stay straight, so a grid of squares becomes a grid of identical slanted parallelograms. Follow one square, the one with corners at (0,0), (1,0), (0,1) and (1,1). The corner (1,0) lands on (2,1), and (0,1) lands on (1,3).\n\nMeasure the parallelogram those points mark out, and its area is exactly 5. That is the turn. The determinant was never arbitrary arithmetic. It is the factor by which the machine stretches area, and because every square grows by that factor, so does every shape.\n\nNow the puzzle dissolves. Try 2x + y and 4x + 2y instead. The recipe gives 4 minus 4, which is zero, and the square is crushed flat onto a line. Once two different points have been squashed together, nothing can pull them apart, so there cannot be one unique answer. A negative determinant, meanwhile, means the plane was also flipped over, as if in a mirror.\n\nWhat is settled is that the determinant measures how much a transformation changes size. That is why it governs solving equations, and why running two machines in a row multiplies their determinants. In three dimensions it measures volume instead of area. What it cannot tell you is shape. Rotating the plane, shearing it sideways and leaving it alone all score exactly 1. Beyond three dimensions, the \"volume\" is something you can still calculate but can no longer picture.",
+ "ttft_ms": 25740,
+ "type": "result",
+ "duration_ms": 30049,
+ "uuid": "30257b3a-8573-48ce-bd26-bd9d63a980fa",
+ "ttft_stream_ms": 1085,
+ "time_to_request_ms": 601,
+ "first_content_frame_ms": 1085,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

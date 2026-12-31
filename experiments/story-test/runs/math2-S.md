@@ -1,0 +1,9 @@
+Multiply the whole numbers from 1 to 5 and you get 120, written 5! and called five factorial. Factorials count arrangements, so they appear all over probability and calculus. Yet the definition only works for whole numbers. What could one-and-a-half factorial possibly mean? You cannot multiply the numbers from 1 up to 1.5.
+
+The obvious move is to plot the factorials as dots and draw a smooth curve through them. That fails. Infinitely many smooth curves pass through the same dots, each wiggling differently in between. We need a clue about what factorials really are.
+
+The best clue is the rule that builds them. Each factorial is the previous one times the next number, so 5! is 5 times 4!. Any honest extension should keep that rule everywhere.
+
+Euler found the key. Multiply x to the power n, which grows, by e to the minus x, which shrinks fast (e is about 2.718). At first the growth wins and the curve rises. Later the shrinking wins and the curve sinks toward zero. That leaves a single hump with a finite area under it. Here is the surprise. A short calculus step shows that the area for power n is exactly n times the area for power n minus 1. For power 0 the area is 1. So the areas are the factorials. But nothing forces n to be whole. The hump and its area exist for 1.5 too. Half factorial turns out to be half the square root of pi.
+
+Two things are now settled. This choice keeps the factorial rule, and a 1922 proof showed that among all curves that do, it is the only one whose logarithm never bends downward. Two things remain matters of judgment. One is whether that extra demand is the right one. The other is the label. For historical reasons Gamma is shifted by one, so Gamma of n equals the factorial of n minus 1, a convention many mathematicians regret.

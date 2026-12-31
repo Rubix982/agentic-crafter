@@ -1,0 +1,9 @@
+Every optimization problem hides a nagging question. Say you run a bakery with 10 cups of flour and 8 of sugar. A loaf of bread takes 2 cups of flour and 1 of sugar and earns 5 dollars. A cake takes 1 cup of flour and 2 of sugar and earns 4. Trying plans, you find that 4 loaves and 2 cakes use everything and earn 28 dollars. But is 28 the best? Trying more plans can turn up better ones, yet it can never prove that none exists. How would you ever know you were done?
+
+The first clue is that your limits can be added together. Double the flour limit and add the sugar limit. The result says that 5 times the loaves plus 4 times the cakes is at most 2 × 10 + 8, which is 28. But 5 per loaf and 4 per cake is exactly your profit. Whatever you bake, you cannot beat 28, and the proof fits on one line.
+
+The second clue is what the multipliers 2 and 1 mean. They act as prices: flour is worth 2 dollars a cup and sugar 1. Take any price list under which each recipe's ingredients are worth at least what that recipe earns. That list caps your profit at the pantry's total value, because baking can't turn ingredients into more money than they are worth. Hunting for the cheapest such price list, which gives the tightest cap, is the dual problem. It is a second optimization, about prices rather than quantities, standing behind the first.
+
+Here is the turn. You might expect such caps to be loose, safe overestimates. Yet for problems built from straight-line limits like these, the cheapest valid pricing values the pantry at exactly the best profit. Both searches arrive at 28.
+
+So this much is settled. For such linear problems, whenever a best plan exists, the two answers meet, and the prices tell you what one more cup of each ingredient is worth. The rest of the landscape is less tidy. When the allowed plans have dents or holes, or answers must be whole numbers, a gap can open, and the dual then offers only a bound.

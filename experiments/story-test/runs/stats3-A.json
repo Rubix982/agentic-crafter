@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 18736,
+ "stop_reason": "end_turn",
+ "session_id": "3e687694-6e38-497d-8f3e-19ab90f22d68",
+ "total_cost_usd": 0.039495999999999996,
+ "usage": {
+  "input_tokens": 204,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1934,
+  "output_tokens_details": {
+   "thinking_tokens": 1360
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 204,
+    "output_tokens": 1934,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 204,
+   "outputTokens": 1934,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.039495999999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1360,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Most probability distributions describe uncertainty about an everyday quantity, such as a height or a waiting time. The beta distribution is unusual because the quantity it describes is itself a probability: a number between 0 and 1, such as the chance that a particular coin lands heads, or the fraction of voters who back a candidate. It answers the question, \"Given what I know, how plausible is each possible value of this unknown rate?\"\n\nThe intuition is easiest to see through counting. Suppose you have a coin of unknown bias and no opinion about it, so every bias from 0 to 1 seems equally likely. That flat starting point is the beta distribution with both of its parameters, called alpha and beta, equal to 1. Now flip the coin. Each head adds 1 to alpha and each tail adds 1 to beta. After 7 heads and 3 tails you have alpha = 8 and beta = 4. The curve's height at each value x is proportional to x\u2077(1 \u2212 x)\u00b3, scaled so the total area under it is 1. That expression is just the probability of getting those particular flips if the true bias were x. So the curve peaks at x = 0.7, the bias that best explains what you saw.\n\nThis counting view explains the shape. The average of the distribution is alpha divided by (alpha + beta), so the balance between the two parameters sets where the curve sits. Their total sets how confident you are. Values of 8 and 4 give a broad hump near 0.7. Values of 701 and 301 give a sharp spike there, because a thousand flips pin the bias down far more tightly than ten.\n\nSo think of the parameters as a running tally of evidence: \"successes plus one\" and \"failures plus one.\" The beta distribution is a picture of your uncertainty about a rate. It narrows and shifts as evidence accumulates.",
+ "ttft_ms": 15060,
+ "type": "result",
+ "duration_ms": 19341,
+ "uuid": "bedc1be7-dce4-49da-b6c0-5d6ba0a3a20a",
+ "ttft_stream_ms": 1610,
+ "time_to_request_ms": 604,
+ "first_content_frame_ms": 1610,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

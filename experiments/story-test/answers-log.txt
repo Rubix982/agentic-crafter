@@ -1,0 +1,16 @@
+math1 A 0.041199999999999994 1 success 0 total $0.04
+math1 S 0.06781999999999999 1 success 0 total $0.11
+math2 A 0.04442 1 success 0 total $0.15
+math2 S 0.082744 1 success 0 total $0.24
+math3 A 0.06459200000000001 1 success 0 total $0.30
+math3 S 0.07799199999999999 1 success 0 total $0.38
+math4 A 0.052024 1 success 0 total $0.43
+math4 S 0.070288 1 success 0 total $0.50
+stats1 A 0.04007600000000001 1 success 0 total $0.54
+stats1 S 0.057332 1 success 0 total $0.60
+stats2 A 0.039212 1 success 0 total $0.64
+stats2 S 0.045924 1 success 0 total $0.68
+stats3 A 0.039495999999999996 1 success 0 total $0.72
+stats3 S 0.055952 1 success 0 total $0.78
+stats4 A 0.050544 1 success 0 total $0.83
+stats4 S 0.073332 1 success 0 total $0.90

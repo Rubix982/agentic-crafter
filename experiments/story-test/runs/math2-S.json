@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 35628,
+ "stop_reason": "end_turn",
+ "session_id": "e3ea8e6e-d35e-4db0-84ea-3a753143651c",
+ "total_cost_usd": 0.082744,
+ "usage": {
+  "input_tokens": 326,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4072,
+  "output_tokens_details": {
+   "thinking_tokens": 3483
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 326,
+    "output_tokens": 4072,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 326,
+   "outputTokens": 4072,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.082744,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3483,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Multiply the whole numbers from 1 to 5 and you get 120, written 5! and called five factorial. Factorials count arrangements, so they appear all over probability and calculus. Yet the definition only works for whole numbers. What could one-and-a-half factorial possibly mean? You cannot multiply the numbers from 1 up to 1.5.\n\nThe obvious move is to plot the factorials as dots and draw a smooth curve through them. That fails. Infinitely many smooth curves pass through the same dots, each wiggling differently in between. We need a clue about what factorials really are.\n\nThe best clue is the rule that builds them. Each factorial is the previous one times the next number, so 5! is 5 times 4!. Any honest extension should keep that rule everywhere.\n\nEuler found the key. Multiply x to the power n, which grows, by e to the minus x, which shrinks fast (e is about 2.718). At first the growth wins and the curve rises. Later the shrinking wins and the curve sinks toward zero. That leaves a single hump with a finite area under it. Here is the surprise. A short calculus step shows that the area for power n is exactly n times the area for power n minus 1. For power 0 the area is 1. So the areas are the factorials. But nothing forces n to be whole. The hump and its area exist for 1.5 too. Half factorial turns out to be half the square root of pi.\n\nTwo things are now settled. This choice keeps the factorial rule, and a 1922 proof showed that among all curves that do, it is the only one whose logarithm never bends downward. Two things remain matters of judgment. One is whether that extra demand is the right one. The other is the label. For historical reasons Gamma is shifted by one, so Gamma of n equals the factorial of n minus 1, a convention many mathematicians regret.",
+ "ttft_ms": 32437,
+ "type": "result",
+ "duration_ms": 36333,
+ "uuid": "d8b7d76e-803f-4e09-b074-989a853e890e",
+ "ttft_stream_ms": 1276,
+ "time_to_request_ms": 701,
+ "first_content_frame_ms": 1276,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

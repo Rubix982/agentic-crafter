@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 24575,
+ "stop_reason": "end_turn",
+ "session_id": "16eb4b08-c597-4506-95f5-9db5cf490182",
+ "total_cost_usd": 0.055952,
+ "usage": {
+  "input_tokens": 318,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2734,
+  "output_tokens_details": {
+   "thinking_tokens": 2165
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 318,
+    "output_tokens": 2734,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 318,
+   "outputTokens": 2734,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.055952,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2165,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "A scout watches a rookie bat. He gets one hit in his first three tries. Is he a .333 hitter? Nobody believes that, yet nobody can say what he truly is. His real hitting rate is a probability, some number between 0 and 1, and we are unsure of it. The puzzle is how to describe uncertainty about a probability itself, and how that uncertainty should shift as evidence arrives.\n\nThe first clue is history. Most hitters finish near .270, rarely below .210 or above .350. So before the rookie swings, our belief is a hill spread over the range from 0 to 1, tallest near .270. The beta distribution is a family of such hills, set by two numbers, a and b. The hill's center is a divided by a plus b, and the larger their total, the narrower and more confident the hill. Choosing a = 81 and b = 219 centers it at 81/300, or .270.\n\nThen comes the turn. It is tempting to see a and b as mere dials for bending a curve. In fact they act like counts: a is hits already seen, b is outs. Our prior belief behaves as if we had watched 300 imaginary at-bats. Each new hit adds one to a, and each new out adds one to b. After the rookie's one hit and two outs, the center is 82/303, still about .271, barely moved. After a season of 100 hits in 300 at-bats, it is 181/600, about .302, as real evidence catches up with history. Learning is just counting, and the result is always another beta.\n\nWhat is now settled is that the beta is the natural shape for belief about a single success rate. What is not settled is the starting point. How many imaginary at-bats history deserves is a judgment call, and a hitter whose true rate drifts with slumps and injuries breaks the assumption of one fixed number.",
+ "ttft_ms": 21334,
+ "type": "result",
+ "duration_ms": 25152,
+ "uuid": "73a16feb-915b-4ba8-9807-a8992590086e",
+ "ttft_stream_ms": 1253,
+ "time_to_request_ms": 574,
+ "first_content_frame_ms": 1254,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

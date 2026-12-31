@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 33906,
+ "stop_reason": "end_turn",
+ "session_id": "fb776f54-c1aa-4dd6-82cc-f164341d392b",
+ "total_cost_usd": 0.070288,
+ "usage": {
+  "input_tokens": 327,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3449,
+  "output_tokens_details": {
+   "thinking_tokens": 2812
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 327,
+    "output_tokens": 3449,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 327,
+   "outputTokens": 3449,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.070288,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2812,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Mathematicians often cannot see an object all at once. They see only blurry versions of it, each sharper than the last. An inverse limit answers a puzzling question: if you hold every blurry picture, and they all agree with one another, is there something they are pictures of, and what is it?\n\nSuppose you learn a whole number only through its last digit, then its last two digits, then its last three, forever. For 2026 you get 6, 26, 026, 2026, 02026, and so on. One rule ties the stages together: drop the leading digit of any entry and you get the entry before it. Later stages add detail but never contradict earlier ones. Call such an endless, self-consistent list a thread.\n\nThe obvious guess is that a thread is just a slow way of writing one ordinary number. Every number does give a thread, but the reverse fails. Take the thread 7, 67, 667, 6667, and so on. Multiply any entry by 3 and keep only that many final digits: 21 becomes 1, 201 becomes 01, 2001 becomes 001. This thread behaves exactly like one third. Yet it is built entirely from whole-number remainders, and no ordinary whole number produces it.\n\nThat is the turn. The inverse limit is not the set of numbers the stages were meant to describe. It is the collection of all threads: every way of choosing one item at each stage so that each choice, with its extra detail forgotten, matches the one before. It is called \"inverse\" because the connecting steps run backward, from sharper to blurrier. Here the threads form the 10-adic numbers, an arithmetic in which one third counts as a whole number.\n\nWhat is settled is the recipe. Given any chain of stages with forgetful steps between them, the threads are the answer, and anything else that fits consistently over every stage does so by passing through them. What the recipe cannot tell you is what you will get. Sometimes the threads are familiar and sometimes exotic. In badly behaved chains there may be no thread at all, even though every stage contains something.",
+ "ttft_ms": 30313,
+ "type": "result",
+ "duration_ms": 34595,
+ "uuid": "85cc8a0e-2929-413f-804f-dce2f13b8971",
+ "ttft_stream_ms": 1571,
+ "time_to_request_ms": 687,
+ "first_content_frame_ms": 1571,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

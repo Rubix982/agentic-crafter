@@ -1,0 +1,9 @@
+In everyday English the two words mean the same thing. In statistics they name two different ways of reading the same formula, and the difference is what you treat as known and what you treat as unknown.
+
+Take a coin that lands heads with some probability p. If you flip it ten times, the chance of getting exactly seven heads is 120 × p^7 × (1 − p)^3. (The 120 counts the ways to arrange seven heads among ten flips.)
+
+Probability is what you get when you fix p and ask about outcomes. Suppose you know the coin is fair, so p = 0.5. Plugging that in gives about 0.117, so seven heads will turn up roughly 12 percent of the time. If you work out the chance of every possible result, from zero heads to ten, those numbers add up to exactly 1, because one of those results must happen.
+
+Likelihood reverses the roles. You have already flipped the coin and seen seven heads, so the data are fixed. What you don't know is p. You keep the same expression but treat p as the variable. At p = 0.5 it gives 0.117, and at p = 0.7 it gives about 0.267. So p = 0.7 has the higher likelihood, meaning it would have made what you actually saw more probable. If you try every value of p, the expression peaks at exactly 0.7, which makes 0.7 the natural estimate. This method is called maximum likelihood.
+
+Two cautions follow. First, likelihoods across different values of p do not add up to 1, so they are not probabilities of those values and are useful only for comparing them. Second, a likelihood of 0.267 does not mean there is a 26.7 percent chance that p equals 0.7. It means that if p were 0.7, seeing seven heads would have a 26.7 percent chance. Probability asks how likely the data are given the parameter. Likelihood asks how well each possible parameter explains the data you already have.

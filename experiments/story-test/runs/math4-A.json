@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 24581,
+ "stop_reason": "end_turn",
+ "session_id": "d26a880e-708e-46da-a252-5f095bef9bc9",
+ "total_cost_usd": 0.052024,
+ "usage": {
+  "input_tokens": 211,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2559,
+  "output_tokens_details": {
+   "thinking_tokens": 1973
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 211,
+    "output_tokens": 2559,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 211,
+   "outputTokens": 2559,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.052024,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1973,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Imagine you want to describe a whole number, but you can only look at it through a series of increasingly sharp lenses. The first lens shows just its last digit, the second its last two digits, the third its last three, and so on. Each lens gives a finite, manageable piece of information, and the pieces fit together in a simple way. If you know the last three digits, you automatically know the last two, because you can just forget the leftmost one.\n\nAn inverse limit is what you get by collecting all these partial views and insisting that they agree. Here, an element of the inverse limit is an endless list of answers, one for each lens, chosen so that each answer, after you forget its leftmost digit, gives the one before it. For instance, 7, 47, 347, 2347 is the start of a consistent list, while 7, 48 is not, because 48 does not end in 7.\n\nEvery ordinary whole number produces such a list: 2347 gives 7, 47, 347, 2347, 02347, and so on forever. But some consistent lists come from no ordinary number, such as 3, 33, 333, 3333, continuing endlessly. So the inverse limit contains the familiar integers plus strange new \"numbers\" with infinitely many digits stretching to the left. You can still add and multiply them by doing the arithmetic at each level separately, because chopping off digits plays nicely with arithmetic. Something surprising happens: the endless string of nines behaves exactly like \u22121, since adding 1 to it makes every digit roll over to zero.\n\nThe general idea is the same in every setting. You have a sequence of objects, each one a more detailed version of the last, with a rule for forgetting detail that takes each stage back to the previous one. The inverse limit is the single object whose elements are compatible choices from every stage at once. It packages infinitely many finite approximations into one thing that remembers all of them.",
+ "ttft_ms": 21420,
+ "type": "result",
+ "duration_ms": 25260,
+ "uuid": "8e679318-a9cb-414a-a0c7-764a87611b5e",
+ "ttft_stream_ms": 1490,
+ "time_to_request_ms": 677,
+ "first_content_frame_ms": 1490,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

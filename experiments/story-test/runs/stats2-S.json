@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20173,
+ "stop_reason": "end_turn",
+ "session_id": "6bdb7efc-977c-448f-8d7d-ac382c08a62c",
+ "total_cost_usd": 0.045924,
+ "usage": {
+  "input_tokens": 321,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2232,
+  "output_tokens_details": {
+   "thinking_tokens": 1628
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 321,
+    "output_tokens": 2232,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 321,
+   "outputTokens": 2232,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.045924,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1628,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "In everyday speech \"likely\" and \"probable\" mean the same thing, yet statisticians insist on keeping them apart, because mixing them up produces confident claims that are simply false. The puzzle is that both words seem to describe the very same number. So what separates them?\n\nStart with a coin that may be bent. Call its chance of landing heads p. You toss it twice and see two heads. If you knew p, the chance of that outcome would be p times p, or p\u00b2. With a fair coin, p is 0.5, so two heads has chance 0.25. With a coin weighted so that p is 0.9, the chance is 0.81.\n\nHere is the first clue. Fix the coin as fair and list every possible result: heads-heads, heads-tails, tails-heads, tails-tails. Each has chance 0.25, and together they add to exactly 1. That is probability. The coin is held still and the outcomes vary.\n\nNow the second clue. In real life you rarely know p. You only know what happened. So hold the outcome still at two heads and let p vary instead. The same formula, p\u00b2, now scores each possible coin by how well it explains what you saw. That score is the likelihood.\n\nThe turn comes when you try to read these scores as chances. The coin with p of 0.9 scores 0.81, and a coin that always lands heads scores 1. Those two alone sum to 1.81, more than any set of probabilities is allowed to total. So a likelihood of 0.81 does not mean an 81% chance that p is 0.9. Likelihood ranks explanations against each other. It does not share out certainty among them.\n\nWhat is settled is the rule. Probability asks about outcomes when the cause is fixed. Likelihood asks about causes when the outcome is fixed. What remains open is how to turn likelihood into an honest chance about p. That requires adding beliefs you held before tossing, and statisticians still argue over whether to do that and how.",
+ "ttft_ms": 16488,
+ "type": "result",
+ "duration_ms": 20873,
+ "uuid": "24d84417-2f17-42a7-89d3-91cf069bcc8c",
+ "ttft_stream_ms": 1205,
+ "time_to_request_ms": 699,
+ "first_content_frame_ms": 1205,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

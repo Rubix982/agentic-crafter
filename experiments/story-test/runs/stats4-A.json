@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 23285,
+ "stop_reason": "end_turn",
+ "session_id": "f60f3205-50b4-48dd-a0de-225f310abb28",
+ "total_cost_usd": 0.050544,
+ "usage": {
+  "input_tokens": 206,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2486,
+  "output_tokens_details": {
+   "thinking_tokens": 1928
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 206,
+    "output_tokens": 2486,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 206,
+   "outputTokens": 2486,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.050544,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1928,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Suppose you measure the heights of 50 randomly chosen adults and find an average of 170 cm. This isn't exactly the average of the whole population. Another 50 people would give a slightly different number. The real question is how different. If you could repeat the survey a thousand times, you could look at how the thousand averages scatter, and that scatter would show how far any single average can be trusted. But you only have one sample.\n\nBootstrapping's trick is to let your sample stand in for the population. Write each of the 50 heights on a slip of paper and put them in a hat. Draw a slip, note the height, put it back, and repeat until you have 50 numbers. Because you replace each slip, some people appear twice or three times and others not at all. So this new \"sample\" differs from the original, just as a fresh survey would. Work out its average. Then repeat the whole process a few thousand times, which a computer does instantly, and see how widely those averages spread.\n\nWhy should this tell you anything about the real world? Your sample is a rough miniature of the population. If a fifth of all adults are over 180 cm, roughly a fifth of your slips will be too. Drawing from the hat therefore imitates drawing from the population. Think of it as a proportion: the resample is to the sample as the sample is to the population. So the gap between a resample's average and your sample's average behaves much like the unknown gap between your sample's average and the true average. You can't see the second gap, but you can watch the first one thousands of times.\n\nThe method has limits. It works well when the sample is reasonably large and genuinely random, because then the hat is a faithful copy of the population. With tiny or biased samples, or for things like the height of the single tallest person, which depends on rare values the hat may lack, the copy is too poor to trust.",
+ "ttft_ms": 19872,
+ "type": "result",
+ "duration_ms": 23974,
+ "uuid": "3d86512d-9da0-4462-9403-f093f4a05953",
+ "ttft_stream_ms": 1619,
+ "time_to_request_ms": 686,
+ "first_content_frame_ms": 1619,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

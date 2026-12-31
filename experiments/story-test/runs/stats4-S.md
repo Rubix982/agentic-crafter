@@ -1,0 +1,9 @@
+You survey 100 people and find they sleep 6.8 hours a night on average. That number is only useful if you know how far to trust it. A different 100 people would have given a slightly different average, perhaps 6.6, perhaps 7.1. To say how sure you are, you need to know how much the average wobbles from one sample to the next. The obvious way to find out is to repeat the survey a thousand times. You can't. You have one sample, and the budget is gone.
+
+The bootstrap claims to measure the wobble anyway. Write each of the 100 answers on a slip, put the slips in a hat, and draw 100 times, putting each slip back after you read it. Some people get drawn twice, some not at all. Average this new pile. Repeat thousands of times and see how spread out those averages are. It sounds like cheating, like lifting yourself by your own bootstraps, which is where the name comes from. How can reshuffling old answers reveal anything new?
+
+Start with what you would do if you could see everyone: draw sample after sample from the whole population and watch the averages scatter. You can't see everyone. But a random 100 people resemble, in rough proportion, the crowd they came from. So the hat is a small copy of the crowd.
+
+This is where the "cheating" worry fails. The bootstrap tells you nothing new about the true average. Its averages simply cluster around your own 6.8. What it estimates is how much luck alone moves an average. The hat relates to your sample the way the world relates to your sample, so the scatter you see in the hat roughly matches the scatter you would see in the world.
+
+What is settled is that mathematicians have shown this works well for averages and many similar measures when samples are reasonably large. What is not settled is how far to trust it in harder cases. With small samples, rare extremes, or data that wasn't drawn fairly, the hat can be a poor copy of the crowd, and the bootstrap will mislead with confidence.

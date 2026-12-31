@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 18639,
+ "stop_reason": "end_turn",
+ "session_id": "2e9607bd-ff7e-4eed-a8e3-9c1d06949f4b",
+ "total_cost_usd": 0.041199999999999994,
+ "usage": {
+  "input_tokens": 210,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2018,
+  "output_tokens_details": {
+   "thinking_tokens": 1424
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 210,
+    "output_tokens": 2018,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 210,
+   "outputTokens": 2018,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.041199999999999994,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1424,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "You may have met the determinant as a recipe: for a 2-by-2 array of numbers with top row a, b and bottom row c, d, compute ad \u2212 bc. The recipe makes much more sense once you stop seeing the array as a box of numbers and start seeing it as an instruction for moving every point of the plane.\n\nSuch a matrix sends each point (x, y) to a new point in an orderly way. Straight lines stay straight, the origin stays put, and evenly spaced grid lines stay evenly spaced. The overall effect might be a stretch, a squash, a rotation, a shear that tilts squares into slanted parallelograms, or some mix of these.\n\nNow follow one unit square, the one with corners at (0,0), (1,0), (0,1) and (1,1). After the move it becomes a parallelogram, and the determinant is the area of that parallelogram. Because the whole grid is transformed evenly, every shape in the plane has its area multiplied by that same number. A determinant of 3 triples every area, and a determinant of one half halves it. The square's edges land on the arrows (a, c) and (b, d), and a little geometry shows that the parallelogram they form has area ad \u2212 bc. The recipe was measuring area all along.\n\nTwo further features follow naturally. First, the determinant can be negative. That happens when the transformation flips the plane over like a mirror, so that tracing a shape clockwise turns into tracing it counterclockwise. The size of the number still gives the area scaling, and the minus sign records the flip. Second, the determinant can be zero. That means the square has been flattened onto a line or a point, so its area vanishes. Different points have now landed on top of one another, and nothing can undo the move. This is exactly why a matrix with determinant zero has no inverse.\n\nIn three dimensions the story is the same, with volume taking the place of area.",
+ "ttft_ms": 14465,
+ "type": "result",
+ "duration_ms": 19209,
+ "uuid": "ff70f006-4709-4a0e-9904-88ecb4d45191",
+ "ttft_stream_ms": 1679,
+ "time_to_request_ms": 569,
+ "first_content_frame_ms": 1679,
+ "queued_turn_count": 0,
+ "result_index": 0
+}
