@@ -2512,3 +2512,51 @@ actual raw text as references, "a couple of dozens".
 **Update (2026-12-31):** the user agreed to publish the 11 passages from public-domain and openly licensed sources; they are in writing-brain/passages-public/ with licence, link and changes, the folder README is generated, and `check` refuses anything else there (tested with an Orwell passage). Found on the way: the README's 20-word limit on card quotes does not hold (T-053).
 
 **Closed:** 2026-12-31
+
+### E-086 · Writing brain: a check for the rules code can test, calibrated on labelled bad examples and the exemplars (T-050)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 246). The user asked to continue T-050
+(2026-12-31); the recommended next step was code checks.
+1. writing-brain/check.py, pure Python, on a text or Markdown file; each
+   finding names its card. Checks: (a) hidden verbs: a light verb (make,
+   give, conduct, perform, take, have, achieve, provide, reach, be
+   responsible for) followed within three words by a noun ending -tion,
+   -sion, -ment, -ance, -ence or -sis; and noun strings: five or more
+   lower-case content words in a row; (b) passives: a form of "be" and a
+   past participle; (c) sentences over 40 words, and sentences with two or
+   more semicolons; (d) an all-capital token of 2 to 6 letters whose first
+   use is not beside its expansion in parentheses; (e) stock phrases:
+   Orwell's dying metaphors and verbal false limbs, and his pretentious
+   words, as listed in the essay.
+2. Deferred: subject-verb distance (needs a parser; recorded on its card).
+3. Labelled bad items, each from a source that calls it bad: the "Instead
+   of" and "Don't say" examples of the US plain-language guide and its
+   archive (public domain; a public test fixture), and Orwell's five
+   specimens and his "modern English" Ecclesiastes (under copyright; a
+   local passage). Good set: the reference passages, with the Ecclesiastes
+   passage split into the King James verse (good) and Orwell's version
+   (bad).
+4. Rule, frozen before any run. For each check: hit rate h = share of the
+   bad items labelled with its fault that it flags; g = flags per 1,000
+   words on the good set; b = the same on all bad items. WARN (shown as a
+   fault naming its card) if h >= 2/3 and g <= 3; NOTE (shown for review,
+   not as a fault) if b > 2g and g > 3; otherwise DROP. A check with no
+   labelled bad items (acronyms) is WARN if g <= 3, else NOTE.
+5. The calibration becomes the test (test_check.py): labelled bad items
+   that a WARN check must flag, and a ceiling on its flags on the good set.
+   Cards' `check:` lines and SKILL.md updated to the outcome; commit and
+   push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

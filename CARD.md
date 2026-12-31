@@ -13,7 +13,28 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 246 · Which writing rules can code check? (E-086, T-050) · 2026-12-31
+
+1. **WHERE WE ARE.** The writing brain has 22 cards and 24 reference
+   passages; six cards mark their rule as checkable by code, at least
+   roughly. No check exists, and none has been tried on good writing.
+2. **WHAT WE ARE DOING.** Build writing-brain/check.py with five checks
+   (hidden verbs and noun strings; passives; long sentences and semicolon
+   chains; acronyms used before they are spelled out; stock phrases) and
+   score each on bad examples the sources label as bad and on the
+   exemplar passages, by the rule frozen in E-086.
+3. **WHY.** It is not known whether surface rules separate the sources' bad
+   examples from Darwin, Einstein, Shannon and the rest, or only fire on
+   both.
+4. **WHAT IS AFFECTED.** writing-brain/ (check.py, its test, SKILL.md, the
+   `check:` lines of six cards); T-050.
+5. **CONCLUSION IF WE DO IT.** A check that catches the labelled faults and
+   stays quiet on the exemplars becomes a warning naming its card; one that
+   fires on both is demoted to a note or dropped, and its card's `check:`
+   line says so.
+6. **CONSEQUENCE OF NOT DOING IT.** The cards stay notes, which the user's
+   rule of 2026-12-30 says get read once and forgotten; and "checkable by
+   code" stays a guess on six cards.
 
 ## Closed cards
 
