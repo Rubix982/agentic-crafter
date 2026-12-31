@@ -440,3 +440,27 @@ kept from going stale?
 **Opened:** 2026-12-29
 **Question:** Recall was right or partly right on all 33 claims in R-194 and R-195, so the cards add specifics rather than corrections; would answers to real memory questions (an OOM in fine-tuning, a slow Spark job, a container kill) written with the brain carry more of the checkable specifics, counted per answer as in E-070, than plain answers? Needs billed runs (roughly $3-5).
 **Answer:** Partly, [E-082]: on eight problems, brain answers stated 32 of 32 frozen specifics against 28 of 32 plain (better on 4, tied 4, worse 0), no planted errors in either arm, at about 2.3x the cost; plain Opus is near the ceiling on this material, so the brain's measurable gain is small. A harder test would need questions and grading by someone other than the card author.
+
+### T-050 · A writing brain: plain technical writing, documentation and presentation, from checked sources
+
+**Status:** open
+**Parent:** — (raised 2026-12-31 in the epistasis writeup, after a video title read as "a specific way of AI writing")
+**Opened:** 2026-12-31
+**Question:** Would a brain of cards on writing for a reader new to the field (titles that state the finding, terms explained where they first appear, old information before new, one example followed through, documentation by kind) change what Claude writes, counted by plain-story's check and the user's own named faults, against Claude without it? Candidate sources: Williams's *Style*, Pinker's *The Sense of Style* (books: quotes need the user's copies to check), Gopen and Swan's "The Science of Scientific Writing", Olah and Carter's "Research Debt", the US Federal Plain Language Guidelines, Google's technical writing courses, Diátaxis, Orwell's "Politics and the English Language", and the dated faults in the user's CLAUDE.md. Pairs with patternbook's plain-story skill as diagrams-brain pairs with software-diagrams.
+**Answer:** —
+
+### T-051 · Distributed systems for an engineer who leads cross-team work: what the system-design brain misses
+
+**Status:** open
+**Parent:** T-006
+**Opened:** 2026-12-31
+**Question:** About 50 of the 433 system-design cards already cover distributed-systems concepts (DDIA on partitions, clocks, failure detection, linearizability and distributed transactions; the Builders' Library on shuffle sharding, backlogs and constant work; Release It! on overload; SRE on SLOs). A word search finds nothing on the parts that sit between teams: sagas and the outbox pattern (0 cards), contract tests between services owned by different teams (0), tracing a request across services (0), the order in which several teams deploy a change, and circuit breakers (1 card). Would cards on these seams, from checked sources, add decisions a lead needs that plain Claude and the existing cards miss? First step: recall frozen before reading sources, as in R-194.
+**Answer:** —
+
+### T-052 · One check command for every brain, run before each commit
+
+**Status:** open
+**Parent:** — (raised 2026-12-31 under the user's 30 December rule that a lesson becomes code)
+**Opened:** 2026-12-31
+**Question:** The SKILL.md description limit (1,400 characters) is checked by hand and failed silently twice (E-050, R-197), once letting a commit out without the change; the quote audits are five separate scripts under agents/researcher/findings/cite-audit/. Would one command (quote audits, description lengths, each lookup.py index, the coding examples), run as a pre-commit hook that names the fix, have caught both lapses? Test: replay both against it.
+**Answer:** —
