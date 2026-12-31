@@ -454,7 +454,7 @@ kept from going stale?
 **Status:** open
 **Parent:** T-006
 **Opened:** 2026-12-31
-**Question:** About 50 of the 433 system-design cards already cover distributed-systems concepts (DDIA on partitions, clocks, failure detection, linearizability and distributed transactions; the Builders' Library on shuffle sharding, backlogs and constant work; Release It! on overload; SRE on SLOs). A word search finds nothing on the parts that sit between teams: sagas and the outbox pattern (0 cards), contract tests between services owned by different teams (0), tracing a request across services (0), the order in which several teams deploy a change, and circuit breakers (1 card). Would cards on these seams, from checked sources, add decisions a lead needs that plain Claude and the existing cards miss? First step: recall frozen before reading sources, as in R-194.
+**Question:** About 40 of the 433 system-design cards (found by word search) already cover distributed-systems concepts (DDIA on partitions, clocks, failure detection, linearizability and distributed transactions; the Builders' Library on shuffle sharding, backlogs and constant work; Release It! on overload; SRE on SLOs). A word search finds nothing on the parts that sit between teams: sagas and the outbox pattern (0 cards), contract tests between services owned by different teams (0), tracing a request across services (0), the order in which several teams deploy a change, and circuit breakers (1 card). Would cards on these seams, from checked sources, add decisions a lead needs that plain Claude and the existing cards miss? First step: recall frozen before reading sources, as in R-194.
 **Answer:** —
 
 ### T-052 · One check command for every brain, run before each commit
