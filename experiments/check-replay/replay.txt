@@ -1,0 +1,791 @@
+dec687e Move the skill to the top level and add a README
+    [descriptions] system-design-brain/SKILL.md description is 2506 characters
+65adca3 Move the experiments to experiments/ and index them
+    [descriptions] system-design-brain/SKILL.md description is 2506 characters
+a356e46 Make the skill work without the books
+    [descriptions] system-design-brain/SKILL.md description is 2506 characters
+01854a7 Close the session: plan, threads and skill description
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+4a265ee Start the coding-styles brain: six decision cards
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+e2a45d8 Coding-styles brain: functional voices (four cards)
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+11c425a Coding-styles brain: the simplicity dial
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+c21b988 Start the company brain: classic startup advice against 2026 cases
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+2e2d9b7 Company brain: first customers and distribution
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+a6a2e30 crafter: one entry point across all brains
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+a170237 Company brain batch 3: pricing, pivot or persevere, first hires
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+    [counts] crafter/SKILL.md says company has 5 cards; there are 8
+6486811 Company brain batch 4: what not to build, raise or bootstrap
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+    [counts] crafter/SKILL.md says company has 5 cards; there are 10
+af62cbe Company brain: deciding under uncertainty
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+2c1580c Company brain test: results of the plain, placebo and brain comparison
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+28557e5 Company brain: blind judging finds brain answers worse
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+5e1b7a4 Coding-styles brain: testing branch
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 2502 characters
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+45216d3 System-design brain: web-app security checklist (OWASP Cheat Sheets)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 2690 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 333
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+0eddb88 System-design brain: database depth (High Performance MySQL, SQL Cookbook)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 2903 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 339
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+381da84 System-design brain: flow and delivery
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 3087 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 344
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+5a9b65b System-design brain: infrastructure for a small team
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1669 characters
+    [descriptions] system-design-brain/SKILL.md description is 3269 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 348
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 13
+f02b2ee Company brain: leading the first team
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1853 characters
+    [descriptions] system-design-brain/SKILL.md description is 3269 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 348
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 15
+ba5f42d System-design brain: Kubernetes probes and resources; CI security
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1853 characters
+    [descriptions] system-design-brain/SKILL.md description is 3420 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 351
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 15
+88fb9b7 System-design brain: ML project hygiene (Géron)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1853 characters
+    [descriptions] system-design-brain/SKILL.md description is 3548 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 354
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 15
+7217a1a System-design brain: networking for app builders (Kurose & Ross)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1853 characters
+    [descriptions] system-design-brain/SKILL.md description is 3635 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 357
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 15
+a731826 Company brain: state the problem first; three-point estimates
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 3635 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 357
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+900b57d System-design brain: two-factor authentication on privileged accounts
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 3715 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 358
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+17d8f98 System-design brain: acceptance criteria first (Podeswa)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 3808 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 359
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+7602c6a System-design brain: payment webhooks, idempotency keys, email sender rules
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 3963 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 362
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+ede404f System-design brain: Core Web Vitals and WCAG 2.2 accessibility baseline
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 4133 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 364
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+d77bd35 System-design brain: dependencies (invented packages, inspect before adopting, fro
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 4326 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 367
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+af9e1d3 System-design brain: HTTP caching of personal responses and static assets
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 4447 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 369
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+43b0fcf System-design brain: TLS certificate renewal and HTTPS-only
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 4654 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 371
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+a6f1be1 System-design brain: cloud budgets alert but do not cap; spend caps and budget act
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 4776 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 372
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+b2b43b5 System-design brain: GDPR breach clock, processors and data-subject requests
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 4924 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 374
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+8ec701e System-design brain: EU AI Act transparency duties (Article 50, as amended)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 5089 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 375
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+b8d06bf System-design brain: password rules and passkeys (NIST SP 800-63B-4)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 5290 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 376
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+b27c60b System-design brain: card-payment scope (PCI DSS self-assessment by integration)
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 1945 characters
+    [descriptions] system-design-brain/SKILL.md description is 5453 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 377
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 17
+f5def14 Company brain: search as a channel when AI summaries answer first
+    [descriptions] coding-styles-brain/SKILL.md description is 1450 characters
+    [descriptions] company-brain/SKILL.md description is 2158 characters
+    [descriptions] system-design-brain/SKILL.md description is 5453 characters
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 377
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 17
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+beacd57 Coding-styles brain: comments or self-explaining code
+    [descriptions] coding-styles-brain/SKILL.md description is 1541 characters
+    [descriptions] company-brain/SKILL.md description is 2158 characters
+    [descriptions] system-design-brain/SKILL.md description is 5453 characters
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 18
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 377
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 18
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+fba4d22 System-design brain: feature flags (kinds, lifetimes, removal)
+    [descriptions] coding-styles-brain/SKILL.md description is 1541 characters
+    [descriptions] company-brain/SKILL.md description is 2158 characters
+    [descriptions] system-design-brain/SKILL.md description is 5575 characters
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 18
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 378
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 18
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+99b5f42 Coding-styles brain: naming, descriptive or concise
+    [descriptions] coding-styles-brain/SKILL.md description is 1614 characters
+    [descriptions] company-brain/SKILL.md description is 2158 characters
+    [descriptions] system-design-brain/SKILL.md description is 5575 characters
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 378
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+2313336 System-design brain: app store rules that shape a mobile product
+    [descriptions] coding-styles-brain/SKILL.md description is 1614 characters
+    [descriptions] company-brain/SKILL.md description is 2158 characters
+    [descriptions] system-design-brain/SKILL.md description is 5843 characters
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 379
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+2c01950 Skill descriptions: fit the listing with Use-when visible (E-037, T-023)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 379
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+3d5236b System-design brain: expand, migrate, contract for schema changes
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 380
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 18
+b4a3a2a Company brain: the first sales conversations
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 380
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+9e828e0 System-design brain: scheduled jobs (double, missed, late and dropped runs)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 381
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+b04ac42 System-design brain: storing times, zones and floating dates
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 382
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+2059179 System-design brain: sending webhooks to customers (signing, retries, SSRF)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 383
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+dbdeda2 System-design description: add scheduled jobs and time zones (missed silently in R
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 383
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+a616f40 System-design brain: controlling what search engines index
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 19
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 384
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 19
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+27ba8c2 Coding-styles brain: concurrency, shared memory with locks or messages
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 20
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 384
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 20
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+8b5671c System-design brain: cookie and tracker consent (EU and UK)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 20
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 385
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 20
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+fd598ca System-design brain: application logging (what to record, what never to log)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 20
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 386
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 20
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+256ee8d Coding-styles brain: static or dynamic types
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 386
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+c791621 System-design brain: keyword search inside the product
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 387
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+f3031e9 Close R-082: SKILL.md, BRANCHES, README, ticket and card (follow-up to c791621)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 387
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+140c66c System-design brain: issuing API keys to customers
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 388
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+db00571 System-design brain: SMS verification abuse (SMS pumping)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 389
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+a983902 System-design brain: text for many languages (encoding, names, plurals)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 390
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+09be72b System-design brain: serving user-uploaded files safely
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 21
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 391
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 21
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+0966eb1 Coding-styles brain: inheritance or composition (process lapse recorded on R-087)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 22
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 391
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 22
+    [counts] crafter/SKILL.md says company has 5 cards; there are 19
+74d488f Company brain: hearing the brutal facts (Good to Great, 2026 shutdowns)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 22
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 391
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 22
+    [counts] crafter/SKILL.md says company has 5 cards; there are 20
+1d1ad99 System-design brain: children's data and age checks (COPPA 2025, UK Online Safety 
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 22
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 392
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 22
+    [counts] crafter/SKILL.md says company has 5 cards; there are 20
+6dad74c Coding-styles brain: fail fast or program defensively
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 392
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 20
+dcd949e Company brain: paying and motivating the first people (Drive; Kuvaas & Ding 2025)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 392
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 21
+7b96774 System-design brain: normalise or denormalise the schema (Elmasri & Navathe)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 393
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 21
+b183431 Company brain: one-on-ones with the first team (Managing Humans; Gallup 2025)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 393
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 22
+ae6ed29 System-design brain: turning text into index terms (IIR ch. 2)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 394
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 22
+d09b07d System-design brain: AI agents optimise the measure, not the intent (AIMA; METR 20
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 395
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 22
+33e6582 Company brain: interviewing engineers when candidates have AI (Cracking the Coding
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 395
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+1ef7d75 Company brain description: short book list, full sources in the body (E-039)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 23
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 395
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 23
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+18da7a4 Coding-styles brain: pass dependencies in or reach for them
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 24
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 395
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 24
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+1e44e36 Coding-styles brain: code review (Google Engineering Practices)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 395
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+827a284 System-design brain: dev/prod parity and disposable processes (Twelve-Factor App)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 396
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+190e1b8 System-design brain: CORS allow-list (MDN; OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 397
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+02090ba System-design brain: CSRF defences (OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 398
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+874f116 System-design brain: Content Security Policy (OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 399
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+6c7a648 System-design brain: mass assignment and property-level authorisation (OWASP); 400
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 400
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+6f10aa4 System-design brain: session lifetime (timeouts, renewal, logout; OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 401
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+d547700 System-design brain: open redirects (OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 402
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+ab5a72b System-design brain: error responses that leak internals (OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 403
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+bbe0965 System-design brain: running containers with least privilege (OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 404
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+59d4a51 System-design brain: third-party scripts on your pages (OWASP)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 405
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+cdf534a System-design brain: JWT verification (RFC 8725)
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 25
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 406
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 25
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+205a9ea Coding-styles brain: optimise up front or measure first (Pike; The Pragmatic Progr
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 26
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 406
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 26
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+9f761aa System-design brain: GraphQL query limits and field-level access (OWASP; graphql.o
+    [counts] coding-styles-brain/SKILL.md says Seventeen cards; there are 26
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 407
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 26
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+c0d2d94 Coding-styles brain: debugging, patch the symptom or find the cause (The Pragmatic
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 407
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 27
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+a97d7b8 System-design brain: OWASP ASVS 5.0, choosing a verification level
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 408
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 27
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+0ee4ffb System-design brain: story maps for the first release, and splitting stories into 
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 410
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 27
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+17ad809 System-design brain: what the internet can reach (NSA/CISA AA23-278A; AWS VPC and 
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 411
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 27
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+69b102b Coding-styles brain: pair with a person, pair with an AI, or work alone and review
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 411
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+b781e57 System-design brain: load-balancing algorithm and sticky sessions (Ramirez, HAProx
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 412
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 23
+a25cb8a Company brain: is it working (cohorts and vanity metrics, the product-market fit s
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 412
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 24
+40aac0d Company brain: founder foundations (ownership, possession and control; board size;
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 412
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 25
+0b60020 System-design brain: webhook receiving card widened to GitHub (no automatic redeli
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 412
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 25
+810c829 System-design brain: sign-in with an outside provider, OAuth done safely (RFC 9700
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 413
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 25
+76d6a77 Company brain: do things that don't scale (Graham 2013; Lean Startup concierge MVP
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 413
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 26
+a8d26d7 System-design brain: password reset and email sign-in links (OWASP Forgot Password
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 414
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 28
+    [counts] crafter/SKILL.md says company has 5 cards; there are 26
+6cbb146 Coding-styles brain: formatting, argue about it or let a tool decide (Effective Go
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 414
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 26
+05266c9 System-design brain: money amounts (minor units, exact decimals, zero-decimal curr
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 415
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 26
+b16de1e System-design brain: fix the last unverified quote (Release It! p. 155, pull-quote
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 415
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 26
+251df78 System-design brain: adding two-factor sign-in for users (OWASP Multifactor Authen
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 416
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 26
+14892e1 Company brain: raising a first round with SAFEs (Y Combinator post-money safe user
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 416
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 27
+2535dab System-design brain: push notification device tokens (Firebase registration manage
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 417
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 27
+a59aafe Company brain: letting people go (Horowitz on layoffs, firing an executive, demoti
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 417
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 28
+40e3128 Company brain: management debt and politics (Horowitz)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 417
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 29
+fbb5b72 Company brain: positioning, the elevator test and the whole product (Moore, Crossi
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 417
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 30
+63aef99 Company brain: lead bullets, when the competitor's product is better (Horowitz)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 417
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 31
+dca78cc Docs: current card count in README; BRANCHES rows brought up to date
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 417
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 31
+f6c850d System-design brain: rate limiting at the edge with NGINX limit_req (nginx.org)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 31
+e0f644b Company brain: negotiating the first deals (The Personal MBA)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 29
+    [counts] crafter/SKILL.md says company has 5 cards; there are 32
+f945745 Coding-styles brain: rewrite from scratch or refactor in place (Spolsky; Fowler)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 32
+7ffcaaf Company brain: the struggle, when the founder wants to quit (Horowitz)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 33
+e8878e8 Company brain: peacetime or wartime (Horowitz)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 34
+f64a1cb Company brain: programming the culture of a small company (Horowitz)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 35
+eb41c1d Company brain: should you sell the company (Horowitz; Base44 2025)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 36
+fc439fc Company brain: performance oversupply, when good enough and cheaper wins (Christen
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 37
+eb1401c Company brain: running a customer interview with a prototype (Sprint)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 38
+a178b2d Company brain: sunk costs (Kahneman); pivot card points to it
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 39
+9a5a61e Company brain: first principles (The Great Mental Models)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 40
+eddbdb4 Company brain: leverage points (Meadows, Thinking in Systems)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 41
+331391e Company brain: the hedgehog concept (Collins, Good to Great)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 42
+29c6d47 Company brain: first who, then what (Collins, Good to Great)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 43
+e91c805 Company brain: the flywheel and the doom loop (Collins), with its disagreement wit
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 44
+59dbcca Company brain: bored people quit (Lopp, Managing Humans)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 30
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+933d804 Coding-styles brain: third-party code at the boundary (Clean Code ch. 8)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 31
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+44b0252 Coding-styles brain: code smells (Beck and Fowler, Refactoring ch. 3)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 32
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+eed8cc9 Coding-styles brain: function arguments (Clean Code ch. 3; Refactoring)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 33
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+9f729c1 Coding-styles brain: programming by coincidence, knowing why the code works (The P
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 34
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+2cecd29 Coding-styles brain: broken windows (The Pragmatic Programmer, Software Entropy)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 35
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+4e3dbfb Coding-styles brain: shorter source list in the description (E-042)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 35
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+5e953b9 Coding-styles brain: testing the tests, saboteurs and state coverage (The Pragmati
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 36
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+3a6735a Coding-styles brain: DRY as knowledge (The Pragmatic Programmer) added to the dupl
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 36
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+14fe52f Coding-styles brain: reviewing generated code (Pearce et al. 2022; Perry et al. 20
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 418
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+09c117c System-design brain: non-functional requirements stated so they can be tested (Som
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 419
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+7e695a1 System-design brain: checking requirements before building them (Sommerville)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 45
+38e2033 Company brain: the top risks (Sommerville, risk management)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 46
+d4762f2 Coding-styles brain: Lehman's laws (Sommerville) on the broken-windows card
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 46
+d468ab1 Company brain: default alive or default dead (Graham; a16z 2026)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 47
+5a4e669 Company brain: running a raise (Graham 2013; Wilson Sonsini Q1 2026)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 48
+d72f538 Company brain: 2026 SAFE figures (Wilson Sonsini) on the SAFEs card
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 48
+97d10e6 Company brain: date, scope or people (Clean Agile; Mythical Man-Month ch. 2)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 49
+ac600cf Company brain: signal or noise, variation in the numbers (Scholtes; Kahneman)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 420
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 50
+c4009d9 System-design brain: many small queries or one (High Performance MySQL)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 421
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 50
+641e13b System-design brain: loading related rows in an ORM (Django 6.1, Rails, SQLAlchemy
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 422
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 50
+941ed0b System-design lookup: stop printing a fixed fetch date for web documents
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 422
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 50
+9f97fae Company brain: weekly growth rate (Graham, Startup = Growth) on the is-it-working 
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 422
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 50
+242a8d5 System-design brain: what a dependency's licence obliges (MIT, Apache 2.0, GPL v3,
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 423
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 50
+055505a Company brain: which entity and where (YC FAQ, IRS, Delaware franchise tax)
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 423
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+f5200ef System-design brain: recurring charges and cancelling (ROSCA, Eighth Circuit 2025,
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 424
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+8553ae0 System-design brain: personal data leaving the EU (GDPR Articles 44-46, 49; Commis
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 425
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+f3e11ab System-design brain: tax on digital sales to consumers abroad (EU One Stop Shop, H
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 426
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+f89ce54 System-design brain: widen the file-uploads card (bypasses, decompression, image r
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 426
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+16ef4e6 System-design brain: the European Accessibility Act, who it covers and the microen
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 427
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 37
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+69433a3 Coding-styles brain: how much one class should do (Clean Code, Clean Architecture,
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 427
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+c360161 Coding-styles brain: Liskov substitution (Clean Architecture) on the inheritance c
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 427
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+e333307 Coding-styles brain: dependency inversion (Clean Architecture) on the dependencies
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 427
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+9eec60b Company brain: ramen profitability (Graham 2009) on the default-alive card
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 427
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+c113485 System-design brain: connecting tools through MCP servers (OWASP MCP cheat sheet; 
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+a12d186 System-design description: name MCP servers
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+4937765 Coding-styles brain: OWASP Secure Coding with AI on the reviewing-generated-code c
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+82d3b65 System-design brain: approvals bound to the exact tool call (OWASP AI Agent Securi
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+ea2989d System-design brain: chunk-level permissions, deletion, caching and fail-closed (O
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 51
+0eda4d4 Company brain: a free plan, a free trial or paid from the start (Lean Startup, Gra
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 52
+412f677 Company brain: the engines of growth, with Ries's numbers, on the distribution car
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 428
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 52
+e57431d System-design brain: what a model provider does with your data (Gemini, OpenAI, An
+    [counts] crafter/SKILL.md says system design has 327 cards; there are 429
+    [counts] crafter/SKILL.md says coding styles has 13 cards; there are 38
+    [counts] crafter/SKILL.md says company has 5 cards; there are 52
+d0f5b57 R-192: diagrams brain, batch 1: six cards on clear qualitative diagrams (C4 model,
+    [counts] crafter/SKILL.md says Three brains; there are 4
+bbcbfaa E-068: the keep-behaviour line won the refactoring request (+0.75, from -2.75) but
+    [counts] crafter/SKILL.md says Three brains; there are 4
+e21c82a E-069: showing code that was run made every claim checkable (7 of 7) but Sonnet do
+    [counts] crafter/SKILL.md says Three brains; there are 4
+5a53a20 E-070: Claude's plain unit tests caught 20 of 20 planted bugs but 40 of 53 broke o
+    [counts] crafter/SKILL.md says Three brains; there are 4
+739d263 E-071: plain review found 8 of 10 planted design problems, the card-by-card review
+    [counts] crafter/SKILL.md says Three brains; there are 4
+8c0b9cc R-197: memory brain, batch 4: seven low-level cards (compiler output, vectorizer, 
+    [counts] memory-brain/SKILL.md says Twenty-five cards; there are 32
+2186c42 R-199: writing brain batch 2: 8 cards on how classic papers and math books explain
+    [links] writing-brain: [axler] is cited but has no link in lookup.py
+    [links] writing-brain: [darwin] is cited but has no link in lookup.py
+    [links] writing-brain: [einstein] is cited but has no link in lookup.py
+    [links] writing-brain: [feynman] is cited but has no link in lookup.py
+    [links] writing-brain: [knuth] is cited but has no link in lookup.py
+    [links] writing-brain: [shannon] is cited but has no link in lookup.py
+    [links] writing-brain: [zoom-in] is cited but has no link in lookup.py
+221 commits replayed; 173 would have been stopped

@@ -525,3 +525,12 @@ _Date: 2027-01-01_
 **Rationale:** Frozen consequence of Card 249: story preferred in 8 of 8 blind pairs.
 **Alternatives rejected:** Story cards from sources (T-054's original plan): the instruction alone won, and cards built on a guess lost in E-087.
 **Revisit if:** The worked numbers matter to the user (they did not fall); or a reader who did not ask for the style judges the same pairs.
+
+## [E-089] Decision: one check command, run before every commit
+
+_Date: 2027-01-01_
+
+**Decision:** tools/check.py runs every check (descriptions, stated counts, lookups, links; the quote audits, coding examples and writing tests where their sources are on the machine) and is installed as the git pre-commit hook (`--install`; hooks are not versioned, so a new clone runs it once). In the hook, content checks always run and heavy checks run only for the brains the staged files touch. Every audit now exits non-zero on a failure. `--fix` rewrites stated card counts.
+**Rationale:** The replay (E-089) shows content checks would have stopped both content slips in the history and three stale counts nobody saw; each failure names its fix.
+**Alternatives rejected:** Removing counts from prose (they help a reader; a fixer keeps them true); running every audit on every commit (the system-design audit alone takes tens of seconds).
+**Revisit if:** The hook's time becomes a reason to skip it with --no-verify; or a slip of a new kind appears.

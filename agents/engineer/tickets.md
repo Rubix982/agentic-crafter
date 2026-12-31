@@ -2664,7 +2664,7 @@ Live card in CARD.md (Card 249).
 
 ### E-089 · One check command for every brain, as a pre-commit hook, replayed over the history (T-052)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2027-01-01
@@ -2695,6 +2695,13 @@ Live card in CARD.md (Card 250); the user chose T-052 (2027-01-01).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- tools/check.py (every check; `--hook`, `--install`, `--replay`, `--fix`), tools/test_check.py (a planted fault per check, and the fixer)
+- .git/hooks/pre-commit (local; installed by `--install`)
+- the six quote audits exit non-zero on a failure
+- experiments/check-replay/ (replay.txt, results.md)
+- README (how to run it); agents/shared/findings.md → [E-089]; agents/shared/decisions.md → [E-089]
 
-**Closed:** —
+**Notes:** Prediction held: 8c0b9cc stopped by the count check, d8ad20b passes. 173 of 221 replayed commits flagged: 42 by a description limit that did not yet exist, about 200 by stale counts (crafter 150, coding 48, "Three brains" 5), 1 by missing links. Full run 49 s on a cold cache; the hook 18 s when the audits run, a few seconds otherwise.
+
+**Closed:** 2027-01-01

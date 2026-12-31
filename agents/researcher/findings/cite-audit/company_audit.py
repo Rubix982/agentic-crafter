@@ -118,6 +118,7 @@ def main():
                 if res not in ("on page", "runs onto next", "in the cited section", "in the article"): print(f"{cid}: {src} {cited} -> {res}")
     for k, v in sorted(tally.items()): print(f"{k}: {v}")
     print("quotes:", len(rec))
+    global FAILED; FAILED = sum(1 for *_, r in rec if r not in ("on page", "runs onto next", "in the cited section", "in the article"))
     if len(sys.argv) > 1:
         today = datetime.date.today()
         out = [f"# Written by agents/researcher/findings/cite-audit/company_audit.py on {today}: where each card's evidence quote",
@@ -125,5 +126,7 @@ def main():
                "card\tsource\tcited\tresult\tchecked"] + [f"{c}\t{s}\t{p}\t{r}\t{today}" for c, s, p, r in rec]
         pathlib.Path(sys.argv[1]).write_text("\n".join(out) + "\n"); print("record ->", sys.argv[1])
 
+FAILED = 0
 if __name__ == "__main__":
     main()
+    sys.exit(1 if FAILED else 0)  # E-089: a failure is an exit code, so tools/check.py can rely on it

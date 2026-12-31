@@ -98,3 +98,4 @@ if len(sys.argv) > 2:  # E-028: ship the check results with the skill
     out += [f"{c}\t{k}\t{p}\t{r}\t{datetime.date.today()}" for c, k, p, r in rec]
     pathlib.Path(sys.argv[2]).write_text("\n".join(out) + "\n")
     print("record:", len(rec), "rows ->", sys.argv[2])
+sys.exit(1 if tally["no quote or page"] or any(r == "not found" for *_, r in rec) else 0)  # E-089: a failure is an exit code

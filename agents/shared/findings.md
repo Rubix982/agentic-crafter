@@ -328,3 +328,10 @@ _Date: 2027-01-01_
 
 On E-087's eight topics, Opus 5.5 with no tools wrote each explanation plainly (E-087's prompt, fresh calls) and with one added instruction to tell it as a short story (why it matters and what is unknown first, the clues, the turn, an end that says what is settled and what is not, and few symbols and worked numbers). Judging blind on the same side-by-side page, the user preferred the story version in 8 of 8 (p = 0.004), and said "I like the ones more with stories in it". The instruction halved symbols and variables (2.6 against 5.2 per 100 words) but left worked numbers where they were (5.3 against 5.1). Against E-087, where the writing brain lost 0 to 7, one sentence of instruction did what 23 cards did not, for this reader. $0.90.
 Confidence: medium (one reader who asked for the style and could see which answers were stories; eight topics; one sample per arm).
+
+## [E-089] Finding: replayed over 221 commits, one content check catches the two content slips and three unnoticed stale counts, and cannot catch forgotten work
+
+_Date: 2027-01-01_
+
+tools/check.py's content checks, replayed on every commit that touched a SKILL.md, cards, the README or a lookup.py, would have stopped R-197's 8c0b9cc (the memory brain's SKILL.md still said 25 cards of 32) and R-199's 2186c42 (seven sources cited with no link), as predicted before the replay, and passed E-078's d8ad20b (records missing from a commit contradict nothing a check reads). They also found stale card counts nobody noticed: crafter/SKILL.md for about 150 commits, coding-styles-brain/SKILL.md for 48, and "Three brains" for 5 commits after a fourth was added. All 42 description flags come from before the 1,400-character limit existed; none after. So the hook guards consistency, chaining guards completeness, and hand-kept counts need a fixer (`--fix`), not vigilance. Results: experiments/check-replay/results.md.
+Confidence: high (the replay is exhaustive over the relevant commits; the classification of each flag is the author's).

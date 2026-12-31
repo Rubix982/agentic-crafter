@@ -44,3 +44,4 @@ if len(sys.argv) > 1:
            "# was found when checked against the cited source. The sources are not shipped; this record is.",
            "card\tsource\tcited\tresult\tchecked"] + ["\t".join(r + (today,)) for r in rows]
     pathlib.Path(sys.argv[1]).write_text("\n".join(out) + "\n"); print("record ->", sys.argv[1])
+sys.exit(1 if bad else 0)  # E-089: a failure is an exit code, so tools/check.py can rely on it

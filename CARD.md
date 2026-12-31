@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 250 · One check command for every brain, run before each commit (E-089, T-052) · 2027-01-01
 
 1. **WHERE WE ARE.** Each brain's checks are separate scripts run by hand;
@@ -39,7 +43,13 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Checks keep depending on being
    remembered, which is how three slips got through.
 
-## Closed cards
+   **Result.** As predicted: the replay stops 8c0b9cc (stale count) and
+   passes d8ad20b (forgotten records), so the hook guards consistency and
+   chaining still guards completeness. It also found stale counts nobody
+   noticed (crafter for about 150 commits, coding for 48, "Three brains"
+   for 5); all description flags predate the limit. Installed as the
+   pre-commit hook, with --fix for counts.
+
 
 ### Card 249 · Does one story instruction make Claude's explanations easier for the user to read? (E-088, T-054) · 2026-12-31
 

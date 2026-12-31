@@ -459,11 +459,11 @@ kept from going stale?
 
 ### T-052 · One check command for every brain, run before each commit
 
-**Status:** open
+**Status:** answered
 **Parent:** — (raised 2026-12-31 under the user's 30 December rule that a lesson becomes code)
 **Opened:** 2026-12-31
 **Question:** The SKILL.md description limit (1,400 characters) is checked by hand and failed silently twice (E-050, R-197), once letting a commit out without the change; the quote audits are five separate scripts under agents/researcher/findings/cite-audit/. Would one command (quote audits, description lengths, each lookup.py index, the coding examples), run as a pre-commit hook that names the fix, have caught both lapses? Test: replay both against it.
-**Answer:** —
+**Answer:** [E-089]: tools/check.py, installed as the pre-commit hook. Replayed over 221 commits it would have stopped R-197's slip (a stale count) and R-199's (missing links) but not E-078's (forgotten records), and found three stale counts nobody noticed; `--fix` now keeps counts true.
 
 ### T-053 · The README says card quotes are at most 20 words; many are longer
 
