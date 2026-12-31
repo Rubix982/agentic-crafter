@@ -2,7 +2,7 @@
 
 [Claude Code](https://claude.com/claude-code) skills, called brains, that check work in one field against the books and public sources of that field, and a fifth skill, crafter, that puts several of them on one problem at once.
 
-A brain holds cards. A card is one question worth asking, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with what the answer changes, if → then branches, when the question can be skipped, a real failure story where the source has one, and the source with a page or section and a quote of at most 20 words checked against that page.
+A brain holds cards. A card is one question worth asking, for example *"If a request times out and is sent again, can it charge the customer twice?"*, with what the answer changes, if → then branches, when the question can be skipped, a real failure story where the source has one, and the source with a page or section and a short verbatim quote checked against that page.
 
 | Skill | Cards | For |
 |---|---|---|
@@ -31,7 +31,7 @@ It needs `python3` and nothing else; software-diagrams' optional renderer needs 
 
 ## License
 
-MIT, for the code, the cards and the records (see [LICENSE](LICENSE)). The quotes in the cards, at most 20 words each, belong to their authors and are quoted to support the cards; the books and saved web pages they come from are not in this repository. The exception is [`writing-brain/passages-public/`](writing-brain/passages-public/): eleven longer passages from public-domain and Creative Commons sources (Darwin, Einstein in translation, Axler, "Zoom In", "Research Debt", Mensh and Kording), each under its own licence as named in the file and in that folder's README, not under MIT.
+MIT, for the code, the cards and the records (see [LICENSE](LICENSE)). The quotes in the cards belong to their authors and are quoted to support the cards. Each is verbatim and as short as its point allows: most are a sentence or less, and a few run to a short paragraph where the passage itself is the point; the books and saved web pages they come from are not in this repository. The exception is [`writing-brain/passages-public/`](writing-brain/passages-public/): eleven longer passages from public-domain and Creative Commons sources (Darwin, Einstein in translation, Axler, "Zoom In", "Research Debt", Mensh and Kording), each under its own licence as named in the file and in that folder's README, not under MIT.
 
 ## The system-design brain
 
@@ -41,7 +41,7 @@ A [Claude Code](https://claude.com/claude-code) skill that checks design thinkin
 - if → then branches,
 - when the question can be skipped,
 - a real failure story where the source has one,
-- the source, with a page number or section, and a quote of at most 20 words that has been checked against that page.
+- the source, with a page number or section, and a short verbatim quote that has been checked against that page.
 
 The skill does not write the design. Claude brainstorms its own design points first, then uses the cards to confirm, sharpen or change them, and lists the questions it skipped on purpose.
 
@@ -220,7 +220,7 @@ Each file in `system-design-brain/cards/` lists its sources, with URLs and fetch
 
 ### Works without the books
 
-Everything the skill uses to design is in the cards: the question, what it drives, the branches in our own words with page numbers, when to skip it, the failure story, and a quote of at most 20 words.
+Everything the skill uses to design is in the cards: the question, what it drives, the branches in our own words with page numbers, when to skip it, the failure story, and a short verbatim quote.
 
 The books and the saved web pages are not in this repository, because they belong to their owners. What ships instead is the result of checking against them:
 - `system-design-brain/verified.tsv` records, for every card, where its quote was found when it was audited against the source, and when. `show` prints that line at the end of each card.

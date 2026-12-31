@@ -33,8 +33,9 @@ Stay at the level of decisions made before or at the start of building.
 - story: OPTIONAL. A concrete failure or case from the book (1–2 sentences)
   showing what goes wrong when the question is skipped.
 - source: Author, Short title, ch. N "<chapter title>", p. <page>
-- evidence: a verbatim quote of at most 20 words from that page, so the card
-  can be checked against the book.
+- evidence: a verbatim quote from that page, as short as the point allows
+  (usually one sentence, at most a short paragraph), so the card can be
+  checked against the book.
 ```
 
 ## Rules
