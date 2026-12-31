@@ -472,3 +472,11 @@ kept from going stale?
 **Opened:** 2026-12-31
 **Question:** README's licence section says the quotes in the cards are "at most 20 words each". A count on 2026-12-31 found 121 longer quotes: memory 63, writing 48 (24 of them from sources under copyright: Gopen and Swan 7, Shannon 4, Orwell 4, Feynman 3, Diátaxis 4, Knuth 2), company 8, coding 1, diagrams 1. Shorten the long quotes from sources under copyright to 20 words and add the limit to the audits, or restate the policy? The user decides; nothing changed yet.
 **Answer:** Restated, by the user's decision (2026-12-31). The system-design brain's 433 quotes, in another format, were counted too: 22 over 20 words, longest 36; across all 863 quotes the longest is 61 words. README (four places) and agents/researcher/extraction-spec.md now say a quote is verbatim, checked against its source, and as short as its point allows: usually a sentence or less, at most a short paragraph. No quote was shortened.
+
+### T-054 · Explanations told as a story: the mystery, why it matters, a middle, a twist, an end
+
+**Status:** open
+**Parent:** T-050
+**Opened:** 2026-12-31
+**Question:** While judging E-087 the user said an explanation should read as a narrative with a proper start, middle, twist and end: it should open on why the problem matters and what is unknown, a mystery to solve as a detective would, not on "Think of an optimization problem as a search for the best possible value". The writing brain has pieces of this (explain.state-the-problem-first, explain.start-from-a-case, write.context-before-content) and plain-story has a why beat and a turn, but no card holds the arc itself: stakes, the open question, the clues, the wrong turn, the resolution. Would cards on narrative structure in science explanation, from checked sources (candidates: Dahlstrom 2014, PNAS, open access, on narrative for non-expert audiences; Cialdini on framing science as a mystery; Olson's And-But-Therefore, which needs the user's copy), plus the exemplars read again for their arc, change what Claude writes, judged by the user as in E-087? Not started: E-087 is waiting on the user's reading.
+**Answer:** —
