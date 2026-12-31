@@ -40,14 +40,18 @@ company-specific material stay local and are never published.
 
 ## Next Orchestrator Action
 
-2026-12-29: a fifth brain, memory-brain/ (32 cards: CPU and RAM, GPU memory,
-agent memory, low-level code; R-194 to R-197), built at the user's request;
-tested once on answers (E-082): 32 of 32 frozen specifics with it against
-28 of 32 without, no errors either way, 2.3x the cost ($1.70 billed). No
-live card (CARD.md); the user chooses the next thread.
+2026-12-31: a sixth brain, writing-brain/ (14 cards on writing for a reader,
+from seven open sources; R-198, T-050), built at the user's request; recall
+19 of 20 right before reading, so the cards add the sources' disagreements
+and limits. Not yet tested on what Claude writes. No live card (CARD.md);
+the user chooses the next thread.
 
 Resume points (threads.md):
-- Active: T-006 (other brains).
+- Active: T-006 (other brains); T-050 (writing brain: batch 1 built; next
+  a test of whether it changes Claude's writing, or the six code checks).
+- Parked 2026-12-31: T-051 (distributed systems at the seams between teams;
+  the user is asking what the suggestion meant). Open: T-052 (one check
+  command for every brain).
 - Answered 2026-12-29: T-016 (28 runnable examples for the coding cards,
   E-083; shown to Claude they made no visible difference to its code, E-084;
   they stay for human readers). T-028 shipped.

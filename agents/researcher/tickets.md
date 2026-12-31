@@ -5549,7 +5549,7 @@ Live card in CARD.md (Card 239); the user chose T-048 (2026-12-29).
 
 ### R-198 · Writing brain, batch 1: open sources on writing for a reader (T-050)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-31
@@ -5584,6 +5584,13 @@ Live card in CARD.md (Card 243); the user chose T-050 (2026-12-31).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- writing-brain/ (SKILL.md, lookup.py, cards/writing.md: 14 cards, verified.tsv: 83 quotes, all found)
+- experiments/writing-recall/batch1.md (W1-W20 frozen before fetching, then scored: 19 supported, 1 partly, 0 wrong)
+- agents/researcher/findings/cite-audit/writing_audit.py (exits non-zero when a quote is not found), page2text.py
+- crafter/lookup.py, crafter/SKILL.md, README.md, BRANCHES.md
+- agents/shared/findings.md → [R-198]
 
-**Closed:** —
+**Notes:** American Scientist's page refused automated requests (a "Just a moment" check); not worked around; the copy checked is the one at cseweb.ucsd.edu. plainlanguage.gov now redirects to digital.gov's shorter guide; the 2011 guidelines are cited from the GSA's archive on GitHub.
+
+**Closed:** 2026-12-31

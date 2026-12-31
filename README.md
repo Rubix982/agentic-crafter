@@ -11,6 +11,7 @@ A brain holds cards. A card is one question worth asking, for example *"If a req
 | [`company-brain`](company-brain/) | 55 | founder decisions: testing demand, pricing, hiring, raising money, how far to trust your own estimates |
 | [`diagrams-brain`](diagrams-brain/) | 6 | drawing diagrams a reader can follow |
 | [`memory-brain`](memory-brain/) | 32 | memory and speed in data jobs, services, GPU training and AI agents: bottlenecks, cache-friendly layout, struct padding, false sharing, garbage collectors in containers, stale caches, leaks; GPU memory, sharding, recomputation, precision, quantisation; what agents keep, retrieve, forget and compact; vectorisation, branches and honest benchmarks |
+| [`writing-brain`](writing-brain/) | 14 | writing for a reader: who reads it, the point in the title, context before content, old information before new, subject near verb, the action in the verb, active or passive, one idea and one name at a time, stale phrases, documentation by kind, headings and lists, testing on a reader |
 | [`software-diagrams`](software-diagrams/) | | draws diagrams by the diagrams brain's cards, checks them and renders them to look at |
 | [`crafter`](crafter/) | | one entry point: searches every brain at once, opens any card from the brain that owns it, and runs the round trip |
 
@@ -23,7 +24,7 @@ The brains do not write the answer. Claude writes it from the problem first, the
 ```sh
 git clone https://github.com/Rubix982/agentic-crafter
 cd agentic-crafter
-for s in system-design-brain coding-styles-brain company-brain diagrams-brain memory-brain software-diagrams crafter; do cp -R "$s" ~/.claude/skills/; done
+for s in system-design-brain coding-styles-brain company-brain diagrams-brain memory-brain writing-brain software-diagrams crafter; do cp -R "$s" ~/.claude/skills/; done
 ```
 
 It needs `python3` and nothing else; software-diagrams' optional renderer needs Node (see its `SKILL.md`). In Claude Code, ask a question in one of these fields and the right skill loads by itself, or name it, for example `/crafter`. Each brain can also be installed on its own, as its section below shows.
@@ -282,12 +283,21 @@ cp -R agentic-crafter/software-diagrams ~/.claude/skills/software-diagrams
 cp -R agentic-crafter/memory-brain ~/.claude/skills/memory-brain
 ```
 
+## A sixth brain: writing for a reader (started)
+
+[`writing-brain/`](writing-brain/) covers writing technical prose and documentation for a reader who does not share the writer's knowledge. It starts from who the reader is and what they need, puts the one main point in the title and at the start, and gives context before new material at every scale. Inside a sentence it puts old information first and new information last, keeps the subject close to its verb, and states the action as a verb instead of hiding it in a noun. It says when the passive is the better choice, keeps one idea to a sentence and one name to a thing, and cuts stale phrases. For documentation it separates tutorials, how-to guides, reference and explanation. The sources are Gopen and Swan's "The Science of Scientific Writing", Olah and Carter's "Research Debt", the US plain-language guidelines, Google's Technical Writing One, Diátaxis, Orwell's "Politics and the English Language" and Mensh and Kording's "Ten simple rules for structuring papers". All 83 quotes are checked against saved copies, and the record is in `verified.tsv`. Whether the cards change what Claude writes has not been tested yet.
+
+```sh
+cp -R agentic-crafter/writing-brain ~/.claude/skills/writing-brain
+```
+
 ## Repository layout
 
 - `system-design-brain/`: the skill (`SKILL.md`, `lookup.py`, `cards/`).
 - `coding-styles-brain/`: the second skill, on coding styles (`SKILL.md`, `lookup.py`, `cards/`).
 - `company-brain/`: the third skill, on founder decisions (`SKILL.md`, `lookup.py`, `cards/`).
 - `memory-brain/`: memory and CPU use (`SKILL.md`, `lookup.py`, `cards/`, `verified.tsv`).
+- `writing-brain/`: writing for a reader (`SKILL.md`, `lookup.py`, `cards/`, `verified.tsv`).
 - `crafter/`: one entry point that searches all brains at once and opens any card from the brain that owns it. It also carries the **round trip**: a full system design passed forward through the coding and company brains and back, to cut it to what a small team should build first; in a blind test Claude judges preferred it to a plain first-release cut in 8 of 8 judgments ([`experiments/reverse-arch/`](experiments/reverse-arch/), E-060), but a person judging the same designs blind split 2 of 4, preferring the plain designs for one company as easier to read ([`experiments/human-judge/`](experiments/human-judge/), E-067).
 - [`experiments/`](experiments/): every test of the brain, with its question, result and ticket ([index](experiments/README.md)).
 - `agents/`: the records behind it. Tickets per role, `agents/shared/findings.md` (what each research step found, with numbers), `agents/shared/decisions.md`, and the citation audit (`agents/researcher/findings/cite-audit/`).

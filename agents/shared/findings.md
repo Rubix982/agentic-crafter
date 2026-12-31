@@ -271,3 +271,16 @@ _Date: 2026-12-29_
 
 On four new-code tasks (currency conversion, tests for a function with collaborators, a CSV/JSON export, a welcome email with its test), two samples each, Opus 5.5 plain wrote 20 instances of the habits the coding cards warn about (counted by script), with the coding brain 11, and with the brain plus its runnable examples 7. The 11-to-7 gap was all one task, where both brain arms made the same split into one function per format and differed only in whether the dispatcher repeated the two flags or took **options; without that task both total 3. The brain's own effect was almost all call-asserting mocks (10 in plain tests, 0 with the brain), which repeats E-070. Examples cost about a quarter more per answer (experiments/example-test/results.md).
 Confidence: medium-low (four tasks, two samples, one model; surface-form detectors, one of which mistook a signature for a design).
+
+## [R-198] Finding: Claude's recall of the standard writing guides is near-exact; the sources add their disagreements and limits
+
+_Date: 2026-12-31_
+
+Before reading, Claude wrote 20 claims on seven open writing sources (experiments/writing-recall/batch1.md). Against Gopen and Swan (1990), Olah and Carter's "Research Debt", the US plain-language guidelines (digital.gov and the GSA's archive of the 2011 guidelines), Google's Technical Writing One, Diátaxis, Orwell's essay and Mensh and Kording (2017), 19 were supported and 1 partly (the name of one Diátaxis axis); none was wrong, the best result of any batch so far. What the sources added was not facts but the places they disagree or limit themselves:
+- Gopen and Swan defend the passive when it keeps the paragraph's subject first ("Pollen is dispersed by bees" in a paragraph about pollen) and call their principles not rules; Orwell, Google and the plain-language guide say prefer active.
+- Mensh and Kording say avoid acronyms; Google says define them when they are much shorter and used many times.
+- Mensh and Kording offer context-content-conclusion for a patient reader and name content-first as the choice for an impatient one; the plain-language archive says use definitions rarely and rewrite instead.
+- The current digital.gov guide has dropped "must, not shall" and "address the reader as you", which survive only in the archive.
+
+14 cards in writing-brain/cards/writing.md, 83 quotes all found (verified.tsv). Each card marks whether code could check its rule; six could, at least roughly (subject-verb distance, hidden verbs and noun strings, passives, long sentences and inline lists, acronyms before definition, stock phrases).
+Confidence: medium (20 claims by the card author, scored by the card author; no test of what the cards change in Claude's writing).

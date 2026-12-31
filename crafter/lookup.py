@@ -9,7 +9,7 @@
 Brains are found next to this folder (in the repository, or in ~/.claude/skills when installed)."""
 import importlib.util, math, pathlib, re, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent
-BRAINS = ["system-design-brain", "coding-styles-brain", "company-brain", "diagrams-brain", "memory-brain"]
+BRAINS = ["system-design-brain", "coding-styles-brain", "company-brain", "diagrams-brain", "memory-brain", "writing-brain"]
 STOP = set("""the and for with that this from into then than are was were not but its can each when what which who how one
 get has have had use does done more most less much such some same other just may should would could will our your their
 make keep want need about there here they them""".split())

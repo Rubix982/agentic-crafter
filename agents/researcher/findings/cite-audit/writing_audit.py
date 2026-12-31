@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""R-198: check every evidence quote on writing-brain cards in its cited saved source (whole document).
+Usage: writing_audit.py [RECORD.tsv]      Evidence lines look like:  - "quote" [key]
+The source for [key] is writing-brain/sources/<key>.txt, so there is no map to keep in step.
+Text is NFKC-normalised and reduced to letters and digits, so quotes and dashes match either way."""
+import datetime, pathlib, re, sys, unicodedata
+ROOT = pathlib.Path(__file__).resolve().parents[4]
+BRAIN = ROOT / "writing-brain"
+def norm(s):
+    s = unicodedata.normalize("NFKC", s)
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+rows, bad, cache = [], 0, {}
+for f in sorted((BRAIN / "cards").glob("*.md")):
+    for block in re.split(r"\n### ", f.read_text())[1:]:
+        cid = block.split("\n", 1)[0].strip()
+        ev = block.split("\n- evidence:", 1)[1] if "\n- evidence:" in block else ""
+        for q, key in re.findall(r'^\s*- "(.+)" \[([a-z0-9-]+)\]\s*$', ev, re.M):
+            src = BRAIN / "sources" / f"{key}.txt"
+            if key not in cache: cache[key] = norm(src.read_text(errors="replace")) if src.exists() else None
+            found = cache[key] is not None and norm(q) in cache[key]
+            bad += not found; rows.append((cid, key, "whole document", "in the saved document" if found else "not found"))
+            if not found: print("NOT FOUND:", cid, key, q[:90])
+today = datetime.date.today().isoformat()
+print(f"quotes: {len(rows)}; not found: {bad}")
+if len(sys.argv) > 1:
+    out = [f"# Written by agents/researcher/findings/cite-audit/writing_audit.py on {today}: where each card's evidence quote",
+           "# was found when checked against the cited source. The sources are not shipped; this record is.",
+           "card\tsource\tcited\tresult\tchecked"] + ["\t".join(r + (today,)) for r in rows]
+    pathlib.Path(sys.argv[1]).write_text("\n".join(out) + "\n"); print("record ->", sys.argv[1])
+sys.exit(1 if bad else 0)

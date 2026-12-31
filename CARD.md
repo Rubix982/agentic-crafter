@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 243 · A writing brain, batch 1 from open sources (R-198, T-050) · 2026-12-31
 
 1. **WHERE WE ARE.** Four writing skills exist (plain-story, research-writing,
@@ -36,7 +40,13 @@
    faults; documentation by kind and sentence order stay uncovered, and
    nothing says whether Claude's writing habits match the sources.
 
-## Closed cards
+   **Result.** 19 of 20 recalled claims supported, 1 partly, 0 wrong: the
+   best recall of any batch, so the cards add the sources' wording, stories
+   and disagreements (passive voice, acronyms, point first or context
+   first) rather than corrections. 14 cards, 83 quotes all found. Six rules
+   could be checked by code, at least roughly; none is built. No billed
+   calls.
+
 
 ### Card 242 · Do the coding examples change the code Claude writes? (E-084, T-016) · 2026-12-29
 

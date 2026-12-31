@@ -22,3 +22,30 @@ W17 Orwell ("Politics and the English Language", 1946) gives six rules: never us
 W18 Orwell names four faults: dying metaphors, verbal false limbs (operators), pretentious diction and meaningless words; he says modern prose is made of phrases "tacked together like the sections of a prefabricated hen-house".
 W19 Mensh and Kording ("Ten simple rules for structuring papers", PLOS Computational Biology, 2017): focus the paper on one central contribution and state it in the title.
 W20 Mensh and Kording: use context-content-conclusion at every scale, from paragraph to section to the whole paper; the abstract tells the full story (context, gap, approach, results, conclusion); use one term for one concept throughout, and write for a reader outside the field.
+
+## Scored 2026-12-31, after the cards were written
+
+| Claim | Result | Against |
+|---|---|---|
+| W1 subject soon followed by verb; between read as interruption | supported | gopen-swan |
+| W2 stress position at the end, for new information | supported | gopen-swan |
+| W3 topic position holds old information and whose story it is | supported | gopen-swan |
+| W4 action expected in the verb | supported | gopen-swan |
+| W5 rewriting exposes unsettled thinking | supported | gopen-swan ("revision revealed existing conceptual gaps") |
+| W6 research debt = missing interpretive labor; four forms | supported | research-debt |
+| W7 distillation undervalued; readers pay the cost | supported | research-debt |
+| W8 audience, "you", active, must not shall, short sentences | supported | plain-principles, plain-writing; must/shall and "you" only in the 2011 guidelines archived by the GSA (pl-must, pl-address-user), not the current digital.gov guide |
+| W9 hidden verbs, noun strings, question headings, lists and tables | supported | plain-writing, pl-noun-strings, pl-headings, plain-principles |
+| W10 define terms or link; one term throughout; acronyms on first use | supported | google-words (which also says not to define acronyms used only a few times) |
+| W11 one idea per sentence, short, active, long sentence to list | supported | google-short-sentences, google-active-voice |
+| W12 opening sentence states the point; what, why, how | supported | google-paragraphs |
+| W13 audience by what they know and need; curse of knowledge | supported | google-audience |
+| W14 four kinds on two axes | partly | diataxis-compass, diataxis-foundations: the four kinds and two axes are right; the pages name the first axis "directs action / describes what is" and "action versus theory", not "action against cognition" |
+| W15 the four kinds described | supported | diataxis-tutorials, -how-to, -reference, -explanation |
+| W16 mixing kinds is the main failure | supported | diataxis-how-to ("Conflating them is at the root of many difficulties"), diataxis-reference |
+| W17 Orwell's six rules | supported | orwell (wording exact) |
+| W18 Orwell's four faults; hen-house | supported | orwell |
+| W19 one central contribution, in the title | supported | mensh-kording, Rule 1 |
+| W20 C-C-C at every scale; abstract; one term; outside reader | supported | mensh-kording, Rules 2, 3, 4, 5 |
+
+Total: 19 supported, 1 partly, 0 wrong. What the sources added beyond recall: Gopen and Swan defend the passive when it keeps a paragraph's subject in the topic position, and call their principles "not rules"; Mensh and Kording disagree with Google on acronyms (avoid them) and give C-C-C as a choice for patient readers against content-first for impatient ones; Mensh and Kording's results headings as declarative statements; the plain-language archive's "use definitions rarely" (rewrite instead); the FCC study of question headings; Diátaxis's "ruthlessly minimise explanation" in tutorials.
