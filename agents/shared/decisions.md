@@ -489,3 +489,12 @@ _Date: 2026-12-29_
 **Rationale:** Every blind test of the coding brain (E-050 to E-080) measured `show` without examples; printing them by default would change what Claude reads before anyone knows whether that helps or crowds out the answer, which is what card text did to answers in E-036 and E-050.
 **Alternatives rejected:** examples inside each card (longer `show` output for every lookup); no examples (the user asked for them).
 **Revisit if:** the test of T-016 finds that examples shown with the card change Claude's code for the better; then `show` prints them.
+
+## [E-085] Decision: reference passages are cut by code and kept local; only their manifest and fingerprints ship
+
+_Date: 2026-12-31_
+
+**Decision:** The writing brain's 24 reference passages are cut from the saved sources by `writing-brain/passages.py` (first and last words in `passages.tsv`, each unique in its source), checked against the source independently of the cutting, and fingerprinted (SHA-256) in `passages.lock.tsv`. The passages, sources and hand transcriptions stay on this machine; the manifest and lock ship. Sources are rebuilt by one command (`agents/researcher/findings/cite-audit/writing_sources.py`): web pages keep emphasis and asides, move Distill footnotes to a numbered list, drop citation markers and AI-generated summary panels; PDF text gets paragraphs back from blank lines, first-line indents and short last lines, and a line-end hyphen is dropped only if the joined word occurs elsewhere in the source. Mathematics and scans are transcribed from page images.
+**Rationale:** The user's rule is that third-party material stays local because the repository is public, and that getting the text right matters most; text cut by code from a fixed copy cannot drift, and the lock shows any change.
+**Alternatives rejected:** Copying passages by hand (drifts, and is how the emphasis was lost in R-198); shipping the openly licensed passages (11 of 24) without asking (a publishing decision for the user).
+**Revisit if:** The user decides the public-domain and openly licensed passages may ship; or a passage's copy is replaced by the printed original.

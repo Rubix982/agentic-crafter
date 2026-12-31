@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 245 · Raw reference passages for the writing brain (E-085, T-050) · 2026-12-31
 
 1. **WHERE WE ARE.** The writing brain's 22 cards carry 118 short quotes,
@@ -35,7 +39,14 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The examples stay one sentence long,
    and reading the move in context means opening a 50-page source.
 
-## Closed cards
+   **Result.** All 24 passages cut cleanly and pass an independent check
+   against their sources; none needed dropping. Shannon's requirements and
+   Axler's eigenvalue proof were transcribed from the page images (the PDF
+   text loses subscripts and superscripts). Found on the way: a Research
+   Debt footnote had been read as main text, and seven sources had no link
+   in lookup.py; both fixed, the second now checked by the audit. 11 of 24
+   passages are public domain or openly licensed; all stay local for now.
+
 
 ### Card 244 · Hard problems described simply: exemplar papers and math books (R-199, T-050) · 2026-12-31
 

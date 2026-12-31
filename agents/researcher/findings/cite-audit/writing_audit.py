@@ -43,6 +43,10 @@ for f in sorted((BRAIN / "cards").glob("*.md")):
             else: strict["words or punctuation differ"] += 1; print("DIFFERS:", cid, key, q[:100])
 print("strict:", "; ".join(f"{k}: {v}" for k, v in strict.items()))
 today = datetime.date.today().isoformat()
+# Every source a card cites needs a link in lookup.py, or `lookup.py page KEY` cannot point to it.
+urls = set(re.findall(r'"([a-z0-9-]+)": "https?://', (BRAIN / "lookup.py").read_text()))
+for key in sorted({k for _, k, _, _ in rows} - urls):
+    bad += 1; print(f"NO LINK: [{key}] is cited but has no URL in writing-brain/lookup.py; add it to URL there")
 print(f"quotes: {len(rows)}; not found: {bad}")
 if len(sys.argv) > 1:
     out = [f"# Written by agents/researcher/findings/cite-audit/writing_audit.py on {today}: where each card's evidence quote",

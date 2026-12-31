@@ -21,7 +21,7 @@ Recall before reading: experiments/writing-recall/batch1.md (W1–W20). Points m
   - the piece has many readers -> the writer's effort is paid once and the reader's effort is paid by every reader, so time spent explaining is multiplied (research-debt).
   - judging your own draft -> you are the worst-placed person to judge it as a newcomer would; ask one (mensh-kording; see write.test-on-a-reader).
 - skip when: [inferred] A note only the writer will read, or a reply to someone who asked in the field's own words.
-- story: Olah and Carter's arithmetic: a blog post read by over 100,000 people saves 30 hours of human time for every second it saves each reader (research-debt).
+- story: Olah and Carter's arithmetic, given in a footnote: a blog post read by over 100,000 people saves 30 hours of human time for every second it saves each reader (research-debt).
 - source: Google, Technical Writing One [google-audience]; GSA, Plain language guide [plain-principles]; Olah and Carter [research-debt]; Mensh and Kording [mensh-kording]
 - check: no; who the reader is has to be stated by a person (plain-story's step 1 asks for it).
 - evidence:

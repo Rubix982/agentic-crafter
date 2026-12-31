@@ -6,6 +6,8 @@ stale phrases, documentation by kind, headings, testing on a reader).
   lookup.py search TEXT...       top cards for a writing question (BM25)
   lookup.py show ID [ID...]      the whole card, plus where each quote was checked
   lookup.py page DOC             a saved source (the [key] after a quote), if it is on this machine
+  lookup.py passages             the reference passages: whole paragraphs from the sources, one line each
+  lookup.py passage ID [ID...]   a passage's full text, with its source, copy, licence and cards
 
 Sources (web pages and papers) are not shipped; without them, `page` prints the recorded checks from verified.tsv and the URL."""
 import math, pathlib, re, sys
@@ -41,7 +43,14 @@ URL = {"gopen-swan": "https://cseweb.ucsd.edu/~swanson/papers/science-of-writing
        "diataxis-reference": "https://diataxis.fr/reference/",
        "diataxis-explanation": "https://diataxis.fr/explanation/",
        "orwell": "https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/",
-       "mensh-kording": "https://doi.org/10.1371/journal.pcbi.1005619"}
+       "mensh-kording": "https://doi.org/10.1371/journal.pcbi.1005619",
+       "darwin": "https://www.gutenberg.org/ebooks/1228",
+       "einstein": "https://www.fourmilab.ch/etexts/einstein/specrel/www/",
+       "shannon": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+       "feynman": "https://calteches.library.caltech.edu/1976/1/1960Bottom.pdf",
+       "knuth": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf",
+       "axler": "https://linear.axler.net/LADR4e.pdf",
+       "zoom-in": "https://distill.pub/2020/circuits/zoom-in/"}
 TEXT = {k: SRC / f"{k}.txt" for k in URL}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 
@@ -59,6 +68,12 @@ def field(b, name):
 def record():
     f = HERE / "verified.tsv"
     return [l.split("\t") for l in f.read_text().splitlines()[3:] if l and not l.startswith("#")] if f.exists() else []
+
+def passage_rows():
+    f = HERE / "passages.tsv"
+    if not f.exists(): return []
+    lines = [l for l in f.read_text().split("\n") if l and not l.startswith("#")]
+    cols = lines[0].split("\t"); return [dict(zip(cols, l.split("\t"))) for l in lines[1:]]
 
 def main(a):
     if len(a) < 2 or a[1] in ("-h", "--help"): print(__doc__); return
@@ -80,12 +95,23 @@ def main(a):
             print(f"## {b.rstrip()}")
             for c, src, cited, res, date in rec:
                 if c == cid: print(f"checked: {src} {cited}: quote {res} ({date})")
+            ps = [r["id"] for r in passage_rows() if cid in [x.strip() for x in r["cards"].split(",")]]
+            if ps: print(f"passages: {', '.join(ps)} (lookup.py passage ID)")
             print()
     elif cmd == "page" and args and args[0] in TEXT:
         if TEXT[args[0]].exists(): print(TEXT[args[0]].read_text()); return
         print(f"--- {args[0]} is not on this machine (sources are not shipped with the skill).\nsource: {URL[args[0]]}")
         for c, s, p, res, date in record():
             if s == args[0]: print(f"{c}: quote {res} (checked {date})")
+    elif cmd == "passages":
+        for r in passage_rows(): print(f"{r['id']} | {r['source']} | {r['shows']}")
+    elif cmd == "passage" and args:
+        known = {r["id"]: r for r in passage_rows()}
+        for pid in args:
+            f = HERE / "passages" / f"{pid}.txt"
+            if f.exists(): print(f.read_text())
+            elif pid in known: print(f"--- {pid} is not on this machine (passages are not shipped; run passages.py build where the sources are).\nsource: {URL.get(known[pid]['source'], known[pid]['source'])}\n")
+            else: print(f"## {pid}: not found (run: lookup.py passages)\n")
     else:
         print(__doc__)
 

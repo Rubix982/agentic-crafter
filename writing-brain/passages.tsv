@@ -1,0 +1,27 @@
+# Reference passages for the writing brain: each is cut from writing-brain/sources/<source>.txt by passages.py,
+# from the first words to the last words given here (both inclusive). The text itself stays on this machine.
+id	source	first	last	cards	shows
+darwin-theory-in-one-sentence	darwin	From these considerations, I shall devote	will tend to propagate its new and modified form.	explain.state-the-problem-first	The plan of the book, and inside it the whole theory in one sentence.
+darwin-objections-full-force	darwin	As this whole volume is one long argument	I have endeavoured to give to them their full force.	explain.claims-that-could-be-wrong	The recapitulation opens by granting the objections their full force.
+einstein-magnet-and-conductor	einstein	It is known that Maxwell's electrodynamics	produced by the electric forces in the former case.	explain.start-from-a-case	A magnet and a conductor: the case that shows the problem before any theory.
+einstein-two-postulates	einstein	Examples of this sort, together with	in which electromagnetic processes take place.	explain.set-aside-what-does-not-matter	Two postulates raised, and the ether declared superfluous.
+einstein-what-time-means	einstein	If we wish to describe the *motion*	occurring at places remote from the watch.	explain.start-from-a-case	What "time" means, through a train and the hand of a watch.
+shannon-fundamental-problem	shannon	The fundamental problem of communication	unknown at the time of design.	explain.state-the-problem-first, explain.set-aside-what-does-not-matter	The problem in one sentence, then meaning set aside.
+shannon-what-a-measure-must-do	shannon	We have represented a discrete information source	this second choice only occurs half the time.	explain.ask-what-it-must-do	The question, then three requirements any measure must meet, before the formula.
+shannon-status-of-the-theorem	shannon	This theorem, and the assumptions required	will reside in their implications.	explain.ask-what-it-must-do	The derivation's status admitted: plausibility, not necessity.
+feynman-encyclopaedia-on-a-pin	feynman	*Why cannot we write the entire 24 volumes	would contain in its area 1,000 atoms.	explain.start-from-a-case, explain.do-the-arithmetic	An object the reader can picture, and arithmetic they can check.
+feynman-two-prizes	feynman	It is my intention to offer a prize	is only 1/64 inch cube.	explain.do-the-arithmetic	Two goals stated as measurable targets.
+knuth-halmos-two-rules	knuth	Paul has read our handouts	Style (synthesis of the above).	explain.words-around-symbols	Halmos's two rules and four aspects of mathematical writing.
+axler-determinants-last	axler	The title of this book deserves an explanation.	understanding the structure of linear operators.	explain.choose-the-route-that-shows-why	Why the book moves determinants to the end.
+axler-eigenvalues-exist	axler	Now we come to one of the central results	with eigenvector q(T)v. ∎	explain.choose-the-route-that-shows-why	A hard theorem proved from one count: n + 1 vectors in n dimensions.
+zoom-in-schwann	zoom-in	One of the earliest articulations	about how it’s useful to understand them.	explain.claims-that-could-be-wrong, explain.start-from-a-case	Schwann's three claims, one horribly wrong, as the model for stating strong claims.
+zoom-in-three-claims	zoom-in	Three Speculative Claims about Neural Networks	field of interpretability.	explain.claims-that-could-be-wrong	Three numbered claims, called speculative, each one sentence.
+gopen-swan-whose-story	gopen-swan	The information that begins a sentence establishes	it functions best in the stress position.	write.old-before-new, write.active-or-passive	The topic position: whose story, old information, and when the passive is better.
+gopen-swan-no1-problem	gopen-swan	In our experience, the misplacement	the new information you want the reader to emphasize.”	write.old-before-new	Why old and new get misplaced, and the principle stated carefully.
+gopen-swan-principles-not-rules	gopen-swan	None of these reader-expectation principles	worthy of note.	write.active-or-passive, write.old-before-new	Principles, not rules: the best stylists are skilful violators.
+orwell-ecclesiastes	orwell	Now that I have made this catalogue	must invariably be taken into account.	write.stale-phrases, write.action-in-the-verb	A verse of Ecclesiastes, and the same verse in "modern English".
+orwell-scrupulous-writer	orwell	A scrupulous writer, in every sentence	debasement of language becomes clear.	write.stale-phrases	Six questions for every sentence, and what ready-made phrases do instead.
+orwell-six-rules	orwell	I think the following rules will cover most cases:	outright barbarous.	write.stale-phrases, write.active-or-passive	The six rules.
+research-debt-interpretive-labor	research-debt	There’s a tradeoff between the energy	sometimes a huge multiplier.[4]	write.who-is-reading, write.when-it-will-not-come-out	Interpretive labor, and why the reader's cost is multiplied.
+mensh-kording-ccc	mensh-kording	The vast majority of popular	the last sentence provides the conclusion to be remembered.	write.context-before-content	Context, content, conclusion, at every scale, and the impatient reader.
+diataxis-minimise-explanation	diataxis-tutorials	*A tutorial is not the place for explanation.*	It is not for the documentation author to decide.	write.documentation-by-kind	Why explanation is kept out of a tutorial.

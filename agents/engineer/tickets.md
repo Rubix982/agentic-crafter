@@ -2466,7 +2466,7 @@ Live card Card 242. experiments/example-test/ (design.md, tasks.json, detect.py,
 
 ### E-085 · Writing brain: raw reference passages cut by code from the saved sources (T-050)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2026-12-31
@@ -2499,6 +2499,14 @@ actual raw text as references, "a couple of dozens".
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- writing-brain/passages.py (build, check, para), passages.tsv (24 passages), passages.lock.tsv (words and SHA-256)
+- writing-brain/passages/ and writing-brain/transcriptions/ (local only; gitignored)
+- agents/researcher/findings/cite-audit/writing_sources.py (rebuilds all 38 sources in one command); page2text.py (line breaks in HTML source are spaces; block ends end lines; Distill footnotes listed at the end; citation markers dropped)
+- writing_audit.py: fails when a cited source has no URL in lookup.py
+- writing-brain/lookup.py (`passages`, `passage ID`, passages under `show`; URLs for the seven batch-2 sources, missing since R-199)
+- agents/shared/decisions.md → [E-085]
 
-**Closed:** —
+**Notes:** Found and fixed on the way: Olah and Carter's "100,000 readers, 30 hours" is a footnote, not main text (card story now says so); the R-199 sources had no URLs in lookup.py, so `page` could not point to them.
+
+**Closed:** 2026-12-31
