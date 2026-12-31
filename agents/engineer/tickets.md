@@ -2463,3 +2463,42 @@ Live card Card 242. experiments/example-test/ (design.md, tasks.json, detect.py,
 - agents/shared/findings.md → [E-084]
 
 **Closed:** 2026-12-29
+
+### E-085 · Writing brain: raw reference passages cut by code from the saved sources (T-050)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 245). The user asked (2026-12-31) to capture
+actual raw text as references, "a couple of dozens".
+1. writing-brain/passages.tsv (shipped): id, source key, first words, last
+   words, the cards it illustrates, one line on what it shows.
+2. writing-brain/passages.py: `build` rebuilds paragraphs from each saved
+   source (one per line for HTML text; blank-line paragraphs for Gutenberg;
+   for PDF text, paragraph breaks from blank lines, indentation or a short
+   last line, and line-end hyphens kept or dropped by whether the word
+   appears elsewhere in the same source, ambiguous ones reported), cuts each
+   passage by its anchors (each must occur exactly once), writes
+   passages/<id>.txt with a header (source, copy checked, licence,
+   location, cards), and records words and SHA-256 in passages.lock.tsv
+   (shipped); `check` rebuilds and fails on any change or missing anchor.
+3. Passages with mathematics from PDF text are transcribed from the page
+   images into a verified section of the saved source, as for Feynman.
+4. passages/ stays local (gitignored): the repo is public and the user's
+   rule is that third-party material stays local; the manifest and lock
+   ship. Which passages are public domain or openly licensed is recorded,
+   for the user to decide whether those may ship.
+5. lookup.py: `passages` (list), `passage ID` (print), and `show` lists a
+   card's passages. SKILL.md tool lines; install; commit and push, chained
+   with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

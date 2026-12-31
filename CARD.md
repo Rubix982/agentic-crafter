@@ -13,7 +13,27 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 245 · Raw reference passages for the writing brain (E-085, T-050) · 2026-12-31
+
+1. **WHERE WE ARE.** The writing brain's 22 cards carry 118 short quotes,
+   all exact; the longer passages they come from exist only inside the
+   saved sources, unlabelled.
+2. **WHAT WE ARE DOING.** Cut about two dozen passages (a paragraph or a
+   few each) from the saved sources by a manifest of start and end words,
+   with one command that builds and checks them, records a fingerprint of
+   each, and lets lookup.py print them and show them under their cards.
+3. **WHY.** It is not known whether whole passages can be cut exactly from
+   these copies (PDF line breaks, hyphens, paragraph breaks, lost math);
+   the build will say which ones cannot, and those are transcribed from the
+   page images instead.
+4. **WHAT IS AFFECTED.** writing-brain/ (passages.tsv, passages.py,
+   passages/ kept local, lookup.py, SKILL.md); .gitignore.
+5. **CONCLUSION IF WE DO IT.** If every passage cuts cleanly or is
+   transcribed and checked, the brain carries reference text the user can
+   read and Claude can open; any passage that cannot be made exact is
+   dropped and named.
+6. **CONSEQUENCE OF NOT DOING IT.** The examples stay one sentence long,
+   and reading the move in context means opening a 50-page source.
 
 ## Closed cards
 
