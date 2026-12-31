@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 249 · Does one story instruction make Claude's explanations easier for the user to read? (E-088, T-054) · 2026-12-31
 
 1. **WHERE WE ARE.** The user preferred plain explanations to the writing
@@ -37,7 +41,10 @@
    about what this reader wants, after cards built on a guess just lost
    7 to 0.
 
-## Closed cards
+   **Result.** Story preferred in 8 of 8 blind pairs (p = 0.004): the
+   instruction is the standing rule for explanations; no story cards are
+   built. It halved symbols but not worked numbers. $0.90.
+
 
 ### Card 248 · Does the writing brain make Claude's explanations easier for the user to learn from? (E-087, T-050) · 2026-12-31
 

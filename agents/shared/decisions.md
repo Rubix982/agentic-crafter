@@ -516,3 +516,12 @@ _Date: 2026-12-31_
 **Rationale:** Frozen consequence of Card 248: the user preferred plain explanations in 7 of 8 blind pairs and the brain's in none.
 **Alternatives rejected:** Keeping the drafting workflow and tuning it (no evidence which part hurt; the next test, T-054, starts from the user's own criterion instead); deleting the brain (its quotes and passages are checked reference text the user asked for).
 **Revisit if:** A test separates the parts (cards, check, process) and one of them helps; or T-054's story cards are tested and win.
+
+## [E-088] Decision: the story instruction is the standing rule for explanations
+
+_Date: 2027-01-01_
+
+**Decision:** When Claude explains an idea to the user, or writes an explanation for readers new to it, it follows the E-088 instruction word for word: "Tell it as a short story. Open on why this idea matters and what is puzzling or unknown about it, so the reader has a question to hold. Then give the clues, the turn where the obvious view fails or the key idea lands, and an end that says what is now settled and what is not. Use only as many symbols, letters standing for numbers and worked numbers as the story needs." It is step 1 of writing-brain/SKILL.md and in the project memory. No story cards are built.
+**Rationale:** Frozen consequence of Card 249: story preferred in 8 of 8 blind pairs.
+**Alternatives rejected:** Story cards from sources (T-054's original plan): the instruction alone won, and cards built on a guess lost in E-087.
+**Revisit if:** The worked numbers matter to the user (they did not fall); or a reader who did not ask for the style judges the same pairs.

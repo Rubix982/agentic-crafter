@@ -2618,7 +2618,7 @@ and asked that topics come from the web.
 
 ### E-088 · Blind test: plain explanations against plain plus one story instruction, judged by the user (T-054)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2026-12-31
@@ -2652,6 +2652,12 @@ Live card in CARD.md (Card 249).
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/blindpair.py (shared harness: calls, seeded blinding, the side-by-side reading page, scoring, density)
+- experiments/story-test/ (design.md, run.py, frozen.sha256, runs/, reading.html, results.json, blind-key.json, result.txt, results.md)
+- writing-brain/SKILL.md (step 1 quotes the instruction; Limits)
+- agents/shared/findings.md → [E-088]; agents/shared/decisions.md → [E-088]
 
-**Closed:** —
+**Notes:** Story 8, plain 0 ($0.90). Symbols halved, numbers unchanged.
+
+**Closed:** 2027-01-01

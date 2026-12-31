@@ -321,3 +321,10 @@ _Date: 2026-12-31_
 
 Opus 5.5 explained the eight most upvoted "intuition" questions on Mathematics and Cross Validated (determinant, Gamma function, duality, inverse limit, PCA, likelihood against probability, beta distribution, bootstrapping) once plainly and once after reading the writing brain's cards and running check.py, about 300 words each. The user, reading as a learner, judged the pairs blind (side by side, seeded order): plain preferred 7, brain 0, equal 1 (plain won all 7 decided pairs; sign test p = 0.008). By the frozen rule the brain hurts this reader as used. Read after unblinding, not measured: the brain's versions more often open on an abstract statement of the question, the plain ones on a picture; check.py flagged the plain versions more (19 against 11), so its flags do not track this reader's preference. The user's own criterion, given while reading, was narrative: why it matters and what is unknown first, a middle, a twist, an end (T-054). $2.92.
 Confidence: medium (one reader, eight topics in two fields, one sample per arm; arm B differs in several ways at once, so the part that hurt is not identified).
+
+## [E-088] Finding: one story instruction won all eight blind pairs for the user
+
+_Date: 2027-01-01_
+
+On E-087's eight topics, Opus 5.5 with no tools wrote each explanation plainly (E-087's prompt, fresh calls) and with one added instruction to tell it as a short story (why it matters and what is unknown first, the clues, the turn, an end that says what is settled and what is not, and few symbols and worked numbers). Judging blind on the same side-by-side page, the user preferred the story version in 8 of 8 (p = 0.004), and said "I like the ones more with stories in it". The instruction halved symbols and variables (2.6 against 5.2 per 100 words) but left worked numbers where they were (5.3 against 5.1). Against E-087, where the writing brain lost 0 to 7, one sentence of instruction did what 23 cards did not, for this reader. $0.90.
+Confidence: medium (one reader who asked for the style and could see which answers were stories; eight topics; one sample per arm).

@@ -475,8 +475,8 @@ kept from going stale?
 
 ### T-054 · Explanations told as a story: the mystery, why it matters, a middle, a twist, an end
 
-**Status:** open
+**Status:** answered
 **Parent:** T-050
 **Opened:** 2026-12-31
 **Question:** While judging E-087 the user said an explanation should read as a narrative with a proper start, middle, twist and end: it should open on why the problem matters and what is unknown, a mystery to solve as a detective would, not on "Think of an optimization problem as a search for the best possible value". The writing brain has pieces of this (explain.state-the-problem-first, explain.start-from-a-case, write.context-before-content) and plain-story has a why beat and a turn, but no card holds the arc itself: stakes, the open question, the clues, the wrong turn, the resolution. Would cards on narrative structure in science explanation, from checked sources (candidates: Dahlstrom 2014, PNAS, open access, on narrative for non-expert audiences; Cialdini on framing science as a mystery; Olson's And-But-Therefore, which needs the user's copy), plus the exemplars read again for their arc, change what Claude writes, judged by the user as in E-087? After E-087 the user added that the explanations they chose "were just easier to read without too much technical verbosity"; a count made afterwards found the brain's versions carried 1.7 times the symbols and worked numbers. So the first test is a short instruction alone (open on why it matters and what is unknown; a turn; an end; few symbols and worked numbers) against plain, blind, on the same eight topics, under $1, before any cards are built.
-**Answer:** —
+**Answer:** [E-088]: one instruction is enough for this reader: story preferred in 8 of 8 blind pairs; it is now the standing rule for explanations (writing-brain SKILL.md step 1). No story cards built. Open: worked numbers did not fall.
