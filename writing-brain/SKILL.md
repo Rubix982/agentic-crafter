@@ -1,11 +1,11 @@
 ---
 name: writing-brain
-description: How to write for a reader, from checked sources. Who the reader is and what they need (the curse of knowledge); putting the one main point in the title and at the start; context before content at every scale; old information at the start of a sentence and new at the end; subject close to its verb; the action in the verb, not hidden in a noun; when the passive is right; one idea per sentence and one name per thing (terms, acronyms, "this"); stale phrases and Orwell's six rules; documentation by kind (tutorial, how-to guide, reference, explanation); headings and lists; when a passage that will not come out means the thinking is unfinished; testing on a reader. From Gopen and Swan's "The Science of Scientific Writing", Olah and Carter's "Research Debt", the US plain-language guidelines, Google's Technical Writing One, Diátaxis, Orwell's "Politics and the English Language" and Mensh and Kording's "Ten simple rules for structuring papers", every quote checked. Use when writing or revising technical prose, documentation, a README, a design document, a paper, a report or a post; when a draft is hard to follow, wordy, badly ordered or full of jargon; when deciding how to split documentation into pages; or when someone asks what a writing guide says about a choice.
+description: How to write for a reader, and how classic papers and math books explain hard problems simply, from checked sources. Who the reader is (the curse of knowledge); the main point in the title; context before content; old information before new in a sentence; subject near its verb; the action in the verb; when the passive is right; one idea per sentence and one name per thing; stale phrases and Orwell's rules; documentation by kind (tutorial, how-to, reference, explanation); headings and lists; testing on a reader. From Gopen and Swan, Research Debt, the US plain-language guidelines, Google's Technical Writing One, Diátaxis, Orwell and Mensh and Kording; and from Darwin, Einstein, Shannon, Feynman, Knuth with Halmos, Axler and "Zoom In": the problem first, a concrete case, what is set aside, what a definition must do, the arithmetic, the route that shows why, words around symbols, claims that could be wrong. Every quote checked. Use when writing or revising technical prose, documentation, a README, a design document, a paper or a post; when a draft is hard to follow, wordy, badly ordered or full of jargon; when splitting documentation into pages; or when explaining a hard technical, scientific or mathematical idea simply.
 ---
 
 # Writing brain
 
-Cards on writing for a reader, each with its question, what it drives, if → then branches, when to skip it, a story from the source, a line saying whether code could check it, and quotes checked against the saved document. Fourteen cards as of 2026-12-31 (`write.*`).
+Cards on writing for a reader, each with its question, what it drives, if → then branches, when to skip it, a story from the source, a line saying whether code could check it, and quotes checked against the saved document. Twenty-two cards as of 2026-12-31: fourteen from writing guides (`write.*`) and eight from classic papers and math books that describe hard problems simply (`explain.*`), each with the passage that does it.
 
 Tool: `python3 <this skill's folder>/lookup.py`
 Run each lookup as one plain `python3` command with the full path, several IDs per `show`; restricted sessions refuse `cd`, loops and shell variables.
@@ -25,14 +25,18 @@ Run each lookup as one plain `python3` command with the full path, several IDs p
    - active or passive → write.active-or-passive (the sources disagree; the card says where);
    - documentation pages → write.documentation-by-kind, write.headings-and-lists;
    - a passage that will not come out → write.when-it-will-not-come-out;
-   - before it goes out → write.test-on-a-reader.
+   - before it goes out → write.test-on-a-reader;
+   - explaining a hard idea (a theory, a proof, a model, a result) → explain.state-the-problem-first, explain.start-from-a-case, explain.set-aside-what-does-not-matter, explain.ask-what-it-must-do, explain.do-the-arithmetic, explain.choose-the-route-that-shows-why;
+   - mathematics or formulas in prose → explain.words-around-symbols;
+   - claims ahead of the evidence, or a theory with objections → explain.claims-that-could-be-wrong.
 3. **Apply the principle, not the slogan.** Gopen and Swan call theirs principles, not rules; Orwell's last rule is to break the others rather than write something barbarous. Where sources disagree (passive voice, acronyms, the point first or context first), say which way you went and why.
 4. **Keep the sources out of the writing.** The finished text does not cite this brain or its cards; tell the user in your reply which points the cards changed, with their sources.
 5. **Pair with the checks that exist.** For an explanation aimed at newcomers, plain-story's check; for terms used before they are defined, research-legibility; for claims, research-writing.
 
 ## Limits
 
-- Fourteen cards from web sources and papers (R-198). Williams's Style and Pinker's The Sense of Style are not included: there are no copies on this machine to check quotes against.
+- Fourteen guide cards from web sources and papers (R-198); eight exemplar cards (R-199) from Darwin (Gutenberg's first edition), Einstein (the 1923 translation), Shannon (the 1998 re-typeset reprint), Feynman (Caltech's scan; quoted passages transcribed from the page images), Knuth, Larrabee and Roberts (including Halmos's guest lecture), Axler (open access) and "Zoom In". Turing (1950) and Watson and Crick (1953) are not included: their publishers refused automated requests.
+- Recall of the exemplars before reading (R-199): 11 supported, 1 partly, 0 wrong, 4 not checkable; nine famous sentences recalled word for word all had every word right, but two lost the original's italics and one its quote marks. Quote from the source, not from memory. Williams's Style and Pinker's The Sense of Style are not included: there are no copies on this machine to check quotes against.
 - Quotes are checked character for character, emphasis included (`writing_audit.py`, strict pass). Gopen and Swan are quoted from a retyped copy (a Word file from 2011 hosted at UC San Diego; the publisher's page refused automated requests), not the printed 1990 article: their wording is checked against that copy only, and its italics are lost.
 - Recall before reading (R-198): of 20 claims written from memory, 19 were supported and 1 partly (the name of one Diátaxis axis); none was wrong. Claude already knows these sources well; the cards add their exact wording, their stories and their disagreements.
 - The plain-language guidance is split: the current digital.gov guide has dropped some of the 2011 guidelines (must, not shall; addressing the reader as "you"), which are cited from the GSA's own archive.

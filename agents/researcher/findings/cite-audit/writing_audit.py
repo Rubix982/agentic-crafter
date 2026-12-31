@@ -16,15 +16,18 @@ for f in sorted((BRAIN / "cards").glob("*.md")):
         ev = block.split("\n- evidence:", 1)[1] if "\n- evidence:" in block else ""
         for q, key in re.findall(r'^\s*- "(.+)" \[([a-z0-9-]+)\]\s*$', ev, re.M):
             src = BRAIN / "sources" / f"{key}.txt"
-            if key not in cache: cache[key] = norm(src.read_text(errors="replace")) if src.exists() else None
-            found = cache[key] is not None and norm(q) in cache[key]
+            if key not in cache:  # also try with PDF line-end hyphens dropped ("ap- proximately")
+                t = src.read_text(errors="replace") if src.exists() else None
+                cache[key] = None if t is None else (norm(t), norm(re.sub(r"(\w)-\s+(\w)", r"\1\2", t)))
+            found = cache[key] is not None and any(norm(q) in c for c in cache[key])
             bad += not found; rows.append((cid, key, "whole document", "in the saved document" if found else "not found"))
             if not found: print("NOT FOUND:", cid, key, q[:90])
 # Strict pass: the loose match above ignores punctuation and case. Here each quote must appear character for
 # character, allowing only whitespace (line breaks) to differ; then with curly and straight quotes and dashes unified.
 TYPO = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " "})
 def ws(s): return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s)).strip()
-def dehyph(s): return re.sub(r"(\w)- (\w)", r"\1-\2", s)
+def dehyph(s): return re.sub(r"(\w)- (\w)", r"\1-\2", s)  # a hyphen at a PDF line end, kept ("lead-in")
+def unhyph(s): return re.sub(r"(\w)- (\w)", r"\1\2", s)     # or dropped ("ap- proximately")
 strict = {"exact": 0, "quote marks or dashes only": 0, "words or punctuation differ": 0}
 raw = {}
 for f in sorted((BRAIN / "cards").glob("*.md")):
@@ -35,7 +38,7 @@ for f in sorted((BRAIN / "cards").glob("*.md")):
             if key not in raw:
                 t = (BRAIN / "sources" / f"{key}.txt"); raw[key] = ws(t.read_text(errors="replace")) if t.exists() else ""
             src, qq = raw[key], ws(q)
-            if qq in src or qq in dehyph(src): strict["exact"] += 1
+            if qq in src or qq in dehyph(src) or qq in unhyph(src): strict["exact"] += 1
             elif qq.translate(TYPO) in src.translate(TYPO) or qq.translate(TYPO) in dehyph(src).translate(TYPO): strict["quote marks or dashes only"] += 1
             else: strict["words or punctuation differ"] += 1; print("DIFFERS:", cid, key, q[:100])
 print("strict:", "; ".join(f"{k}: {v}" for k, v in strict.items()))

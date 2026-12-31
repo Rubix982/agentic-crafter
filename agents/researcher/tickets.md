@@ -5601,7 +5601,7 @@ Live card in CARD.md (Card 243); the user chose T-050 (2026-12-31).
 
 ### R-199 · Writing brain, batch 2: exemplar papers and math books that describe hard problems simply (T-050)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-31
@@ -5632,6 +5632,14 @@ describing harder problems".
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- writing-brain/cards/explaining.md (8 explain.* cards); writing-brain/verified.tsv (118 quotes across the brain, all exact)
+- writing-brain/sources/feynman.txt: passages transcribed from the page images (not shipped)
+- experiments/writing-recall/batch2.md (X1-X16 frozen, then scored: 11 supported, 1 partly, 0 wrong, 4 not checkable)
+- agents/researcher/findings/cite-audit/writing_audit.py: PDF line-end hyphens handled in both passes
+- writing-brain/SKILL.md, crafter/SKILL.md, README.md, BRANCHES.md
+- agents/shared/findings.md → [R-199]
 
-**Closed:** —
+**Notes:** Turing (OUP, 403) and Watson and Crick (Nature, landing page only) not fetched; an archive.org mirror of Turing was blocked by the session's permission check and not tried another way. The user can supply both papers. The SKILL.md description first came out at 1,586 characters; the chained length check stopped the run before any commit.
+
+**Closed:** 2026-12-31

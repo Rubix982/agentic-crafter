@@ -284,3 +284,13 @@ Before reading, Claude wrote 20 claims on seven open writing sources (experiment
 
 14 cards in writing-brain/cards/writing.md, 83 quotes all found (verified.tsv). Each card marks whether code could check its rule; six could, at least roughly (subject-verb distance, hidden verbs and noun strings, passives, long sentences and inline lists, acronyms before definition, stock phrases).
 Confidence: medium (20 claims by the card author, scored by the card author; no test of what the cards change in Claude's writing).
+
+## [R-199] Finding: classic papers and math books make moves the writing guides do not name; famous sentences are recalled word for word, but not their emphasis
+
+_Date: 2026-12-31_
+
+Seven texts known for describing hard problems simply were read where each introduces its problem: Darwin (1859), Einstein (1905, 1923 translation), Shannon (1948), Feynman (1959), Knuth, Larrabee and Roberts's Mathematical Writing (1987, with Halmos's guest lecture), Axler's Linear Algebra Done Right (4th ed.) and Olah et al.'s "Zoom In" (2020). They share moves the guide cards (R-198) only touch: the problem stated in one plain sentence before any formalism; one concrete case that shows the problem (a magnet and a conductor, an encyclopaedia on a pin); what is deliberately set aside, said aloud (Shannon on meaning, Einstein on the ether); the question and requirements before a definition, with the derivation's status admitted ("in no way necessary"); arithmetic the reader can check; the proof route chosen because it shows why (Axler's determinant-free eigenvalues); words carrying the symbols (Knuth, Halmos); and claims stated strongly enough to be wrong, beside a precedent that was ("Zoom In" and Schwann). Eight cards, writing-brain/cards/explaining.md; 118 quotes across the brain, all exact character for character.
+- Recall (experiments/writing-recall/batch2.md): 11 supported, 1 partly, 0 wrong, 4 not checkable. All nine sentences recalled word for word that could be checked had every word right; two lost italics present in the original and one had the wrong quote marks.
+- Turing (1950) and Watson and Crick (1953) are missing: Oxford University Press returned 403 and Nature served a landing page; a mirror was not used. Nature's own landing page quotes Watson and Crick's most famous sentence with a "that" not in the recalled version; which is right needs the printed paper.
+- Copies matter: Shannon is the 1998 re-typeset reprint, Feynman a scan whose OCR misreads letters ("tcll mc about clectric motors"), so its quotes were transcribed from the page images.
+Confidence: medium (passages chosen and read by the card author; whether these cards change what Claude writes is untested).

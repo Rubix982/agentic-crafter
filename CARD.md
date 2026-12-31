@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 244 · Hard problems described simply: exemplar papers and math books (R-199, T-050) · 2026-12-31
 
 1. **WHERE WE ARE.** The writing brain has 14 cards from writing guides
@@ -36,7 +40,15 @@
    with no worked examples of hard material written simply, which is what
    the user wants it for.
 
-## Closed cards
+   **Result.** The texts make moves the guides only touch (the problem in
+   one sentence, a concrete case first, what is set aside, requirements
+   before a definition, checkable arithmetic, the route that shows why,
+   words around symbols, claims strong enough to be wrong): 8 explain.*
+   cards, 118 quotes in the brain all exact. Recall 11 supported, 1 partly,
+   0 wrong, 4 not checkable; nine famous sentences right word for word, two
+   missing the original's italics. Turing and Watson and Crick not fetched
+   (publishers refused). No billed calls.
+
 
 ### Card 243 · A writing brain, batch 1 from open sources (R-198, T-050) · 2026-12-31
 

@@ -1,6 +1,41 @@
 # Written by agents/researcher/findings/cite-audit/writing_audit.py on 2026-12-31: where each card's evidence quote
 # was found when checked against the cited source. The sources are not shipped; this record is.
 card	source	cited	result	checked
+explain.state-the-problem-first	shannon	whole document	in the saved document	2026-12-31
+explain.state-the-problem-first	feynman	whole document	in the saved document	2026-12-31
+explain.state-the-problem-first	darwin	whole document	in the saved document	2026-12-31
+explain.state-the-problem-first	axler	whole document	in the saved document	2026-12-31
+explain.start-from-a-case	einstein	whole document	in the saved document	2026-12-31
+explain.start-from-a-case	einstein	whole document	in the saved document	2026-12-31
+explain.start-from-a-case	feynman	whole document	in the saved document	2026-12-31
+explain.start-from-a-case	zoom-in	whole document	in the saved document	2026-12-31
+explain.set-aside-what-does-not-matter	shannon	whole document	in the saved document	2026-12-31
+explain.set-aside-what-does-not-matter	einstein	whole document	in the saved document	2026-12-31
+explain.ask-what-it-must-do	shannon	whole document	in the saved document	2026-12-31
+explain.ask-what-it-must-do	shannon	whole document	in the saved document	2026-12-31
+explain.ask-what-it-must-do	shannon	whole document	in the saved document	2026-12-31
+explain.ask-what-it-must-do	knuth	whole document	in the saved document	2026-12-31
+explain.ask-what-it-must-do	knuth	whole document	in the saved document	2026-12-31
+explain.do-the-arithmetic	feynman	whole document	in the saved document	2026-12-31
+explain.do-the-arithmetic	feynman	whole document	in the saved document	2026-12-31
+explain.do-the-arithmetic	feynman	whole document	in the saved document	2026-12-31
+explain.choose-the-route-that-shows-why	axler	whole document	in the saved document	2026-12-31
+explain.choose-the-route-that-shows-why	axler	whole document	in the saved document	2026-12-31
+explain.choose-the-route-that-shows-why	axler	whole document	in the saved document	2026-12-31
+explain.choose-the-route-that-shows-why	axler	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.words-around-symbols	knuth	whole document	in the saved document	2026-12-31
+explain.claims-that-could-be-wrong	zoom-in	whole document	in the saved document	2026-12-31
+explain.claims-that-could-be-wrong	zoom-in	whole document	in the saved document	2026-12-31
+explain.claims-that-could-be-wrong	zoom-in	whole document	in the saved document	2026-12-31
+explain.claims-that-could-be-wrong	zoom-in	whole document	in the saved document	2026-12-31
+explain.claims-that-could-be-wrong	darwin	whole document	in the saved document	2026-12-31
+explain.claims-that-could-be-wrong	darwin	whole document	in the saved document	2026-12-31
 write.who-is-reading	google-audience	whole document	in the saved document	2026-12-31
 write.who-is-reading	google-audience	whole document	in the saved document	2026-12-31
 write.who-is-reading	plain-principles	whole document	in the saved document	2026-12-31

@@ -18,3 +18,26 @@ X13 Knuth, Larrabee and Roberts, Mathematical Writing (Stanford report, 1987): a
 X14 Halmos (as reported there, or in "How to Write Mathematics", 1970): "The best notation is no notation"; write for a particular reader; write in a spiral, rewriting the start once the end is written.
 X15 Axler, Linear Algebra Done Right: determinants come last; the existence of eigenvalues is proved without determinants, and the preface says so as a deliberate choice; the fourth edition (2024) is open access.
 X16 Olah et al., "Zoom In: An Introduction to Circuits" (Distill, 2020), states three speculative claims, set out as numbered claims: features are the fundamental unit of neural networks and correspond to directions; features are connected by weights, forming circuits; and analogous features and circuits form across models and tasks (universality).
+
+## Scored 2026-12-31, after the cards were written
+
+| Claim | Result | Word-for-word parts | Against |
+|---|---|---|---|
+| X1 Darwin's one-sentence theory | supported | words exact; the original italicises *naturally selected*, recall did not | darwin (Gutenberg 1228) |
+| X2 "one long argument" | supported | exact | darwin |
+| X3 Einstein's magnet and conductor; two postulates | supported | "only apparently irreconcilable with the former" exact | einstein (1923 translation) |
+| X4 the train at 7 o'clock | supported | words exact; recall used single quotes where the translation has double | einstein |
+| X5 Shannon's fundamental problem; meaning set aside | supported | both sentences exact | shannon (1998 re-typeset) |
+| X6 three properties, uniqueness, justification by implications | supported | — | shannon |
+| X7 "bits", from J. W. Tukey | supported | — | shannon |
+| X8 Turing's opening and the imitation game | not checkable | — | no copy: the publisher refused automated requests |
+| X9 Turing's prediction (10^9, 70 per cent, five minutes) | not checkable | — | no copy |
+| X10 Turing's nine objections | not checkable | — | no copy |
+| X11 Watson and Crick's opening and "It has not escaped our notice" | not checkable | — | no copy. Nature's own landing page quotes the sentence as "the specific pairing that we have postulated", with a "that" the recall lacks; only the printed paper can settle which is right |
+| X12 Feynman's encyclopaedia question; two $1,000 prizes | supported | words exact, including the magazine's own spelling "Brittanica"; the original sets the question in italics, recall did not | feynman (page images, pp. 22 and 36) |
+| X13 Knuth's rules, rewrites, Halmos's guest session | supported | "Don't start a sentence with a symbol" exact apart from the apostrophe's shape | knuth |
+| X14 Halmos: "the best notation is no notation"; a particular reader; the spiral | partly | the notation line is in the report only as Knuth's account of Halmos; the reader and the spiral are in Halmos's 1970 essay, not fetched | knuth |
+| X15 Axler: determinants last, eigenvalues without them, open access | supported | — | axler |
+| X16 "Zoom In": three numbered speculative claims | supported | — | zoom-in |
+
+Total: 11 supported, 1 partly, 0 wrong, 4 not checkable (Turing, Watson and Crick). Of the nine sentences recalled word for word that could be checked, all nine had every word right; two lost italics that are in the original and one had the wrong quote marks. The sentences chosen were among the most quoted in science, so this says little about less famous text. What reading added beyond recall: Shannon's admission that his uniqueness theorem is "in no way necessary"; "Zoom In" modelling its claims on Schwann's, one of which "turned out to be horribly wrong"; Axler's proof idea (n + 1 vectors in n dimensions); Halmos's two rules as given in the course ("Do organize material. Do not distract the reader."); Knuth's "motivated only by decree".
