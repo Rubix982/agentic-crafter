@@ -2615,3 +2615,43 @@ and asked that topics come from the web.
 **Notes:** Plain 7, brain 0, equal 1 ($2.92 including the set-aside pilot). The pilot's check step was refused (a `cat` command); the prompt was amended and math1-B re-run before the main calls. No rereads were marked.
 
 **Closed:** 2026-12-31
+
+### E-088 · Blind test: plain explanations against plain plus one story instruction, judged by the user (T-054)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting to build and run; the user's reading after; billed calls approved by the user's choice of this thread ("under $1")
+
+**Description:**
+Live card in CARD.md (Card 249).
+1. A shared harness, experiments/blindpair.py (calls, seeded blinding, the
+   side-by-side reading page, scoring), so E-087's pattern is a component,
+   not a copied script; E-087's frozen run.py is left as it is.
+2. Topics: E-087's topics.json (the eight most upvoted "intuition"
+   questions), unchanged.
+3. Arm A: E-087's plain prompt, fresh calls (the user has read E-087's
+   plain answers, so reusing them would break the blinding). Arm S: the
+   same prompt plus: "Tell it as a short story. Open on why this idea
+   matters and what is puzzling or unknown about it, so the reader has a
+   question to hold. Then give the clues, the turn where the obvious view
+   fails or the key idea lands, and an end that says what is now settled
+   and what is not. Use only as many symbols, letters standing for numbers
+   and worked numbers as the story needs." Opus 5.5, no tools, $0.40 cap a
+   call, one at a time, stop before any call once the total passes $1.50.
+4. Reading: the same page as E-087, seeds "E-088-<topic>".
+5. Decision rule, frozen: story preferred in 7 or 8 of 8 -> adopt the
+   instruction; 0 or 1 -> drop it; otherwise no clear difference at this
+   size. Check that the instruction took, stated in advance: S should
+   carry fewer symbols, variables and numbers per 100 words than A; if
+   not, say the instruction did not take, whatever the preference.
+6. Design, prompt and harness hashed in frozen.sha256 and committed before
+   any billed call.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

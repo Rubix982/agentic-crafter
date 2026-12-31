@@ -13,7 +13,29 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 249 · Does one story instruction make Claude's explanations easier for the user to read? (E-088, T-054) · 2026-12-31
+
+1. **WHERE WE ARE.** The user preferred plain explanations to the writing
+   brain's in 7 of 8 blind pairs (E-087), saying the ones chosen "were
+   just easier to read without too much technical verbosity", and asked
+   for explanations told as a story (why it matters, a mystery, a turn, an
+   end). The brain's versions carried 1.7 times the symbols and numbers.
+2. **WHAT WE ARE DOING.** Explain the same eight topics twice with no tools:
+   plain, and plain plus one short story instruction; the user judges the
+   pairs blind on the same reading page.
+3. **WHY.** It is not known whether the user's criterion can be met by an
+   instruction alone, or whether it needs cards, examples or something
+   else.
+4. **WHAT IS AFFECTED.** writing-brain SKILL.md workflow step 1; the saved
+   preference on explaining; T-054.
+5. **CONCLUSION IF WE DO IT.** Story preferred in 7 or 8 of 8: the
+   instruction becomes the standing rule for explanations, and no story
+   cards are built yet. In 0 or 1: the instruction hurts and is dropped.
+   Otherwise: no clear difference at this size; cards from sources are
+   the next step only if the user still wants the arc.
+6. **CONSEQUENCE OF NOT DOING IT.** Story cards would be built on a guess
+   about what this reader wants, after cards built on a guess just lost
+   7 to 0.
 
 ## Closed cards
 
