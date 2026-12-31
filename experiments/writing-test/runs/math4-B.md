@@ -1,0 +1,9 @@
+An inverse limit answers this question: given an endless chain of levels, each sharper than the one before, what single object do all the levels describe together?
+
+Start with whole numbers and look at only the last digit, then the last two digits, then the last three, and so on. Each level is sharper than the one before, and dropping the leftmost digit takes you back a level: 234 gives 34, and 34 gives 4. The number 1234 becomes the endless list 4, 34, 234, 1234, 01234, and so on, in which every entry agrees with the one before it.
+
+What would an object built from the whole chain need to be? It must hold an entry at every level, and no entry may contradict the one before it. The inverse limit is exactly that: the collection of all endless lists in which each entry, with its leftmost digit dropped, gives the entry before. You can picture each list as a number with infinitely many digits running to the left.
+
+Every whole number gives such a list, but there are new ones too. Take ...3333, threes forever. Multiply it by 3 and every level becomes nines: 9, 99, 999, and so on. Add 1 and every level becomes zeros, because each carry runs off the left edge. So ...9999 behaves like −1, and ...3333 behaves like −1/3, which no whole number does. The arithmetic works because it works at each level, and that is the general pattern: whatever structure every level shares, the inverse limit inherits.
+
+The same recipe works for any chain in which each level comes with a rule that turns it into the one before. The inverse limit is the collection of endless lists, one entry per level, that obey every rule. The word "inverse" refers to these rules, which run backwards. Textbooks state the definition more abstractly and allow chains that branch; I leave that out, because it changes the bookkeeping, not the idea.

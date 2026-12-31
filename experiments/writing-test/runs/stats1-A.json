@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 18977,
+ "stop_reason": "end_turn",
+ "session_id": "f57c8505-b3e8-4c1d-a7f8-779af40b5fd8",
+ "total_cost_usd": 0.042172,
+ "usage": {
+  "input_tokens": 213,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2066,
+  "output_tokens_details": {
+   "thinking_tokens": 1517
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 213,
+    "output_tokens": 2066,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 213,
+   "outputTokens": 2066,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.042172,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1517,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Imagine you have measured the height and weight of a few hundred people and plotted each person as a dot. Because tall people tend to be heavier, the dots form a cloud stretched along a slanting line rather than a round blob. Principal component analysis is a way of finding the natural directions of that stretch.\n\nThe first principal component is the direction in which the dots are most spread out. Suppose you drew a line through the middle of the cloud in that direction and dropped each dot straight onto it. The dots would then stay as far apart as any single line allows. You have replaced two numbers per person with one, a sort of overall \"size\" score, while losing as little information as possible. The second component points at right angles to the first and captures the leftover spread, perhaps how stocky or slender someone is for their height. With more measurements the pattern continues. Each new component is at right angles to all the earlier ones and takes the largest share of whatever spread remains.\n\nEigenvectors and eigenvalues are the algebra that finds these directions. You first summarise the data in a small table called the covariance matrix. It records how much each measurement varies and how strongly each pair of measurements rises and falls together. Such a table acts like a machine that takes in an arrow and outputs a new arrow, usually pointing somewhere different. A few special arrows come out pointing the same way they went in, only lengthened or shortened. These are the eigenvectors, and the stretching factor for each is its eigenvalue. For a covariance matrix, the eigenvectors are exactly the principal directions of the cloud. Each eigenvalue measures how much spread lies along its direction. Ranking the eigenvalues from largest to smallest therefore shows which components matter most and how many are worth keeping.",
+ "ttft_ms": 16076,
+ "type": "result",
+ "duration_ms": 19675,
+ "uuid": "5678b7fc-d5b4-49a9-9897-8c08dcdc9a4f",
+ "ttft_stream_ms": 1791,
+ "time_to_request_ms": 697,
+ "first_content_frame_ms": 1791,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 68399,
+ "stop_reason": "end_turn",
+ "session_id": "0832d6b5-69fc-4d6e-8f21-bd5518d539ef",
+ "total_cost_usd": 0.2684808,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 19694,
+  "cache_read_input_tokens": 45614,
+  "output_tokens": 8042,
+  "output_tokens_details": {
+   "thinking_tokens": 5463
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 19694
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 746,
+    "cache_read_input_tokens": 18887,
+    "cache_creation_input_tokens": 2304,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2304,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 8042,
+   "cacheReadInputTokens": 45614,
+   "cacheCreationInputTokens": 19694,
+   "webSearchRequests": 0,
+   "costUSD": 0.2684808,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5463,
+   "cacheCreationEphemeral5mInputTokens": 19694,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The determinant is usually taught as a rule that turns a square grid of numbers, called a matrix, into one number, and the rule looks arbitrary. It makes sense once you see what the matrix does. Four numbers a, b, c and d describe a way of moving every point of the plane: the point (x, y) goes to (ax + by, cx + dy). Lines stay straight, but shapes get stretched, slanted or flipped. The determinant answers one question about such a move: by what factor does it change areas?\n\nTake a = 2, d = 3 and b = c = 0. Each point (x, y) goes to (2x, 3y), so the 1-by-1 square at the origin becomes a 2-by-3 rectangle, and every area is multiplied by 6. The determinant's rule, ad \u2212 bc, gives 2 \u00d7 3 \u2212 0 \u00d7 0 = 6. Now take a = b = d = 1 and c = 0, so (x, y) goes to (x + y, y). The square slants into a parallelogram with the same base and height, so its area stays 1, and the rule gives 1 \u00d7 1 \u2212 1 \u00d7 0 = 1.\n\nIn general the square's corners (1, 0) and (0, 1) land at (a, c) and (b, d), making a parallelogram with those two sides. When the numbers are positive, draw it inside a rectangle a + b wide and c + d tall, then cut away the four triangles and two small rectangles around it. What is left has area (a + b)(c + d) \u2212 ac \u2212 bd \u2212 2bc, which simplifies to ad \u2212 bc. The formula is an area.\n\nTwo more facts come out of this picture. A negative determinant means the move also flips the plane over, as a mirror does. A zero determinant means the move crushes the plane onto a line, so many points land on the same spot and the move cannot be undone. That is why the school equations ax + by = p and cx + dy = q, which ask which point the move sends to (p, q), have exactly one solution unless ad \u2212 bc is zero. Larger matrices have longer rules, but the meaning is the same, with volume in place of area.",
+ "ttft_ms": 1473,
+ "type": "result",
+ "duration_ms": 70194,
+ "uuid": "95023e19-f369-4efb-9f44-89638a016764",
+ "ttft_stream_ms": 1215,
+ "time_to_request_ms": 631,
+ "first_content_frame_ms": 1215,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

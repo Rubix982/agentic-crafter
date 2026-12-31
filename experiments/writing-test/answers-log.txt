@@ -1,0 +1,17 @@
+math1 B 0.2684808 5 success 0 total $0.61
+cap B 1.0
+math1 A 0.048076 1 success 0 total $0.66
+math2 A 0.040468 1 success 0 total $0.70
+math2 B 0.2749758 6 success 0 total $0.97
+math3 A 0.055428000000000005 1 success 0 total $1.03
+math3 B 0.26194719999999994 6 success 0 total $1.29
+math4 A 0.052711999999999995 1 success 0 total $1.34
+math4 B 0.2753736 7 success 0 total $1.62
+stats1 A 0.042172 1 success 0 total $1.66
+stats1 B 0.4110218 10 success 0 total $2.07
+stats2 A 0.037000000000000005 1 success 0 total $2.11
+stats2 B 0.236056 7 success 0 total $2.35
+stats3 A 0.03594800000000001 1 success 0 total $2.38
+stats3 B 0.30222960000000004 6 success 0 total $2.68
+stats4 A 0.041996 1 success 0 total $2.73
+stats4 B 0.1962508 6 success 0 total $2.92

@@ -1,0 +1,9 @@
+Finding the best plan is half of an optimization problem; the other half is proving that no plan does better. The dual problem is that second half.
+
+Take a baker. A loaf needs one oven hour and one kilo of flour, and earns £3; a cake needs one oven hour and three kilos, and earns £5. She has 4 oven hours and 6 kilos. If she bakes x loaves and y cakes, her limits are x + y ≤ 4 and x + 3y ≤ 6, and her profit is 3x + 5y. Trying plans, she finds that 3 loaves and 1 cake earn £14. How can she be sure that nothing earns more?
+
+She can add up her limits. Doubling the oven limit gives 2x + 2y ≤ 8, and adding the flour limit gives 3x + 5y ≤ 14. The left side is exactly her profit, so no plan can earn more than £14. The weights, 2 on the oven limit and 1 on the flour limit, are her proof.
+
+The dual problem is the search for such weights. Any weights give a ceiling on profit, as long as none is negative (a negative weight would flip an inequality) and the combined left side counts each loaf for at least £3 and each cake for at least £5. The dual asks for the lowest ceiling. When the limits and the profit are plain sums like these, the lowest ceiling equals the best profit, so solving either problem solves the other. In other problems the lowest ceiling can sit above the best profit, but it is still a ceiling.
+
+The weights also mean something. The 2 on the oven says that one more oven hour would raise the best profit by £2; the 1 on flour says that one more kilo is worth £1. So the dual sees the same problem from the side of its resources: instead of asking what to make, it asks what each limit is worth.

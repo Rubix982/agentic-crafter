@@ -1,0 +1,9 @@
+Think of a matrix not as a grid of numbers but as an instruction for moving every point in the plane. A 2-by-2 matrix with a and b in its top row and c and d in its bottom row takes the point (x, y) and sends it to (ax + by, cx + dy). Because this rule uses only multiplying and adding, straight lines stay straight and evenly spaced grid lines stay evenly spaced. The grid can still be stretched, squashed, tilted or flipped.
+
+The determinant answers one simple question about this movement: by what factor does it change areas? Take the unit square, with corners at (0,0), (1,0), (0,1) and (1,1). The transformation turns it into a parallelogram whose area works out to ad − bc, setting aside the sign for a moment. Every other shape is scaled by the same factor, because any region can be approximated by tiny squares, and each tiny square is scaled alike.
+
+A few examples make this concrete. The matrix with 3 and 2 on its diagonal and zeros elsewhere stretches horizontally by 3 and vertically by 2, so areas grow sixfold, and indeed ad − bc = 6. A shear, with a = 1, b = 1, c = 0, d = 1, slides the top of the square sideways like pushing a deck of cards. The square leans over but keeps its base and height, so its area is unchanged, and the determinant is 1.
+
+The sign carries meaning too. A negative determinant means the plane has been flipped over, as in a mirror, so a path that went counterclockwise around the square now goes clockwise.
+
+The most revealing case is a determinant of zero. The square has been flattened into a line segment or a single point, leaving no area. Many different points now land on the same spot, so the movement cannot be undone. This is why a zero determinant warns that a system of equations has no unique solution. In three dimensions the same idea holds, with volume in place of area.

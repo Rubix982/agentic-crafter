@@ -1,0 +1,9 @@
+Suppose you survey 50 commuters and find their average journey is 32 minutes. How far should you trust that figure? If you could survey a fresh group of 50 again and again, each average would come out slightly different, and the spread of those averages would show how wobbly your single number is. But you only have one sample, and collecting more is expensive or impossible.
+
+The bootstrap gets around this with a substitution. Your 50 commuters are the best picture you have of all commuters, so you treat the sample as if it were the population. You then imitate a new survey by drawing 50 people at random from your own data, putting each one back after picking it. Because of the putting back, some people appear twice and others not at all. A real new survey would behave similarly, by chance including some kinds of commuter more than once and missing others. You compute the average of this pretend sample, then let a computer repeat the process thousands of times.
+
+The resulting averages cluster around 32 but scatter somewhat, and that scatter estimates how much the real average would vary across repeated surveys. If 95 percent of them fall between 29 and 35, that range is a sensible statement of your uncertainty.
+
+Why does this work? The relationship between your sample and its resamples mirrors the relationship between the population and your sample. If the sample is a fair miniature of the population, then sampling from the miniature behaves much like sampling from the real thing. The method creates no new information. It uses the data you already have to gauge how much chance alone could have shifted your answer.
+
+It works poorly when the mirror is poor. That happens with very small samples, with unrepresentative ones, and with quantities such as the single largest value, which a sample rarely captures well.

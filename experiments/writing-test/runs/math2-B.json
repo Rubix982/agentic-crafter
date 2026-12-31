@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 75974,
+ "stop_reason": "end_turn",
+ "session_id": "fd37dcf5-ab39-4c2b-888e-e5ac244921f4",
+ "total_cost_usd": 0.2749758,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 20514,
+  "cache_read_input_tokens": 65849,
+  "output_tokens": 7959,
+  "output_tokens_details": {
+   "thinking_tokens": 5259
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 20514
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 778,
+    "cache_read_input_tokens": 20533,
+    "cache_creation_input_tokens": 1478,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1478,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 7959,
+   "cacheReadInputTokens": 65849,
+   "cacheCreationInputTokens": 20514,
+   "webSearchRequests": 0,
+   "costUSD": 0.2749758,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5259,
+   "cacheCreationEphemeral5mInputTokens": 20514,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The factorial of a whole number n, written n!, is 1 \u00d7 2 \u00d7 \u2026 \u00d7 n, so 4! = 24. It has no meaning yet for a number like 2.5, and the Gamma function says what it should mean. Any answer has to keep the step rule that makes factorials what they are: each one is the one before times the new number, so 5! = 5 \u00d7 4!, and the chain starts from 0! = 1.\n\nThe definition reads \u0393(x) = \u222b\u2080^\u221e t^(x\u22121) e^(\u2212t) dt. In words: draw the curve t^(x\u22121) e^(\u2212t), where e is about 2.718, and measure the area under it from t = 0 out to infinity. The power is x \u2212 1 rather than x because of a convention from Legendre that makes \u0393(n + 1) equal n!. Below I write the power as n.\n\nStart with n = 0. The curve e^(\u2212t) begins at height 1 and decays, and the area under it is exactly 1, which is 0!. Multiplying by t^n lifts the curve into a hump, but the exponential still drags it to zero, so the area stays finite. Calculus has a tool, integration by parts, that moves the rate of change from one factor of a product to the other. The curve e^(\u2212t) falls at a rate equal to its own height, and t^n grows at rate n \u00d7 t^(n\u22121). Because the hump is zero at both ends, the tool shows that the area under t^n e^(\u2212t) is n times the area under t^(n\u22121) e^(\u2212t). That is the step rule, and the areas run 1, 1, 2, 6, 24.\n\nNothing in the curve or the tool needs n to be whole. The curve t^2.5 e^(\u2212t) has an area too, and that area is the natural value of 2.5!. For one half the area is half the square root of \u03c0, about 0.886, so 0.5! sits a little below 0! and 1!, which are both 1.\n\nOther curves also pass through the factorial points. A theorem of Bohr and Mollerup says this is the only one that keeps the step rule everywhere and whose logarithm curves upward throughout.",
+ "ttft_ms": 2205,
+ "type": "result",
+ "duration_ms": 77793,
+ "uuid": "780fac07-0e30-4ddb-871f-3343f3a3ada1",
+ "ttft_stream_ms": 2031,
+ "time_to_request_ms": 706,
+ "first_content_frame_ms": 2031,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

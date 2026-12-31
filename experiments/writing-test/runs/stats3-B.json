@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 82111,
+ "stop_reason": "end_turn",
+ "session_id": "5fd4be84-e62e-466c-b2c3-7d503999ddf1",
+ "total_cost_usd": 0.30222960000000004,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 22580,
+  "cache_read_input_tokens": 66568,
+  "output_tokens": 8798,
+  "output_tokens_details": {
+   "thinking_tokens": 6247
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 22580
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 774,
+    "cache_read_input_tokens": 21751,
+    "cache_creation_input_tokens": 2326,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 2326,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 8798,
+   "cacheReadInputTokens": 66568,
+   "cacheCreationInputTokens": 22580,
+   "webSearchRequests": 0,
+   "costUSD": 0.30222960000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6247,
+   "cacheCreationEphemeral5mInputTokens": 22580,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Suppose you want to know a rate, a number between 0 and 1, but have seen only a few tries. A friend takes four free throws and makes three. Her true rate might be 0.75, but it could easily be 0.5 or 0.9. The beta distribution is a curve over every possible rate, and its height says how believable each rate is, given what you have seen.\n\nYou can build the curve with arithmetic. If her true rate were p, the chance of three makes then one miss would be p \u00d7 p \u00d7 p \u00d7 (1 \u2212 p). At p = 0.5 this is about 0.063; at 0.75, about 0.105; at 0.9, about 0.073. Work it out for every p and you get a curve shaped like a hump, highest at 0.75. Yet 0.75 is only about 1.7 times as believable as 0.5, so four throws settle little. That curve, scaled so its total area is 1, is a beta distribution. The name comes from the scaling number, which you can ignore.\n\nA beta distribution is named by two numbers, usually written a and b, which act like counts. The curve Beta(1, 1) is flat: before any throws, every rate is equally believable. Each make adds one to a and each miss adds one to b, so your friend's curve is Beta(4, 2).\n\nMore throws narrow the curve. If she makes 30 of 40, her curve is Beta(31, 11). It still peaks at 0.75, but 0.75 is now about 190 times as believable as 0.5. Each make favours 0.75 over 0.5 by a factor of 1.5, each miss favours 0.5 by a factor of 2, and thirty factors of 1.5 outweigh ten factors of 2 by about 190 to 1.\n\nSo a beta distribution is what you believe about an unknown rate after counting successes and failures. The balance between a and b sets where the curve peaks; their total sets how narrow it is.",
+ "ttft_ms": 1932,
+ "type": "result",
+ "duration_ms": 84041,
+ "uuid": "05e20f35-cd23-47a7-b719-0b6af017563e",
+ "ttft_stream_ms": 1668,
+ "time_to_request_ms": 694,
+ "first_content_frame_ms": 1669,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

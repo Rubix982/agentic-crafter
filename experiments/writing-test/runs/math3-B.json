@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 65123,
+ "stop_reason": "end_turn",
+ "session_id": "6e1e3bb2-fca3-4286-ad74-a90c37c2903a",
+ "total_cost_usd": 0.26194719999999994,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 20073,
+  "cache_read_input_tokens": 47471,
+  "output_tokens": 7602,
+  "output_tokens_details": {
+   "thinking_tokens": 5132
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 20073
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 910,
+    "cache_read_input_tokens": 19643,
+    "cache_creation_input_tokens": 1927,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1927,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 7602,
+   "cacheReadInputTokens": 47471,
+   "cacheCreationInputTokens": 20073,
+   "webSearchRequests": 0,
+   "costUSD": 0.26194719999999994,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5132,
+   "cacheCreationEphemeral5mInputTokens": 20073,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Finding the best plan is half of an optimization problem; the other half is proving that no plan does better. The dual problem is that second half.\n\nTake a baker. A loaf needs one oven hour and one kilo of flour, and earns \u00a33; a cake needs one oven hour and three kilos, and earns \u00a35. She has 4 oven hours and 6 kilos. If she bakes x loaves and y cakes, her limits are x + y \u2264 4 and x + 3y \u2264 6, and her profit is 3x + 5y. Trying plans, she finds that 3 loaves and 1 cake earn \u00a314. How can she be sure that nothing earns more?\n\nShe can add up her limits. Doubling the oven limit gives 2x + 2y \u2264 8, and adding the flour limit gives 3x + 5y \u2264 14. The left side is exactly her profit, so no plan can earn more than \u00a314. The weights, 2 on the oven limit and 1 on the flour limit, are her proof.\n\nThe dual problem is the search for such weights. Any weights give a ceiling on profit, as long as none is negative (a negative weight would flip an inequality) and the combined left side counts each loaf for at least \u00a33 and each cake for at least \u00a35. The dual asks for the lowest ceiling. When the limits and the profit are plain sums like these, the lowest ceiling equals the best profit, so solving either problem solves the other. In other problems the lowest ceiling can sit above the best profit, but it is still a ceiling.\n\nThe weights also mean something. The 2 on the oven says that one more oven hour would raise the best profit by \u00a32; the 1 on flour says that one more kilo is worth \u00a31. So the dual sees the same problem from the side of its resources: instead of asking what to make, it asks what each limit is worth.",
+ "ttft_ms": 1498,
+ "type": "result",
+ "duration_ms": 66752,
+ "uuid": "839a781e-e6b6-4987-abff-1b7fa35f3560",
+ "ttft_stream_ms": 1224,
+ "time_to_request_ms": 605,
+ "first_content_frame_ms": 1224,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

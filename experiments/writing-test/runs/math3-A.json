@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 24099,
+ "stop_reason": "end_turn",
+ "session_id": "5db28479-2d41-45f8-ab23-e119ba64bc34",
+ "total_cost_usd": 0.055428000000000005,
+ "usage": {
+  "input_tokens": 212,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2729,
+  "output_tokens_details": {
+   "thinking_tokens": 2171
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 212,
+    "output_tokens": 2729,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 212,
+   "outputTokens": 2729,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.055428000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2171,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Think of an optimization problem as a search for the best possible value, say the largest profit you can make while respecting some limits. Any plan that obeys the limits shows that the best is at least that good. But trying plans never tells you when to stop, because something better might always be out there. The dual problem looks for the opposite kind of evidence: a proof that you cannot do better than a certain amount.\n\nHere is a small example. Suppose you want to make x + y as large as possible, where x and y are not negative and must satisfy x + 2y \u2264 6 and 2x + y \u2264 6. Trying x = 2 and y = 2 works and gives 4, so the best answer is at least 4. Now add the two limits together to get 3x + 3y \u2264 12. Dividing by three gives x + y \u2264 4. That proves no choice can beat 4. Since a plan reaching 4 exists, 4 is the answer, and we know it for certain.\n\nLook at what we did. We multiplied each limit by a nonnegative number (one third each) and added them so that the left side matched the expression we were maximizing. Every such choice of multipliers produces a ceiling. Some ceilings are loose and others are tight. Searching for the multipliers that give the lowest ceiling is itself an optimization problem, and that problem is the dual. The original problem climbs up from below, while the dual presses down from above. For linear problems like this one, the two meet exactly. This is the famous duality theorem.\n\nThe multipliers also have a practical meaning. If the limits describe scarce resources, such as hours of labour or kilograms of flour, each multiplier tells you how much extra profit one more unit of that resource would bring. So the dual also answers the question of what each resource is really worth to you.",
+ "ttft_ms": 20993,
+ "type": "result",
+ "duration_ms": 24790,
+ "uuid": "595e25ea-c718-4682-8c5e-69d96f6accdc",
+ "ttft_stream_ms": 1237,
+ "time_to_request_ms": 691,
+ "first_content_frame_ms": 1237,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 68819,
+ "stop_reason": "end_turn",
+ "session_id": "30cecdb0-b306-4f45-a6e6-ae447f3c1c98",
+ "total_cost_usd": 0.2753736,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 22121,
+  "cache_read_input_tokens": 71963,
+  "output_tokens": 7516,
+  "output_tokens_details": {
+   "thinking_tokens": 4936
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 22121
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 653,
+    "cache_read_input_tokens": 22209,
+    "cache_creation_input_tokens": 1409,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1409,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 7516,
+   "cacheReadInputTokens": 71963,
+   "cacheCreationInputTokens": 22121,
+   "webSearchRequests": 0,
+   "costUSD": 0.2753736,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 4936,
+   "cacheCreationEphemeral5mInputTokens": 22121,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "An inverse limit answers this question: given an endless chain of levels, each sharper than the one before, what single object do all the levels describe together?\n\nStart with whole numbers and look at only the last digit, then the last two digits, then the last three, and so on. Each level is sharper than the one before, and dropping the leftmost digit takes you back a level: 234 gives 34, and 34 gives 4. The number 1234 becomes the endless list 4, 34, 234, 1234, 01234, and so on, in which every entry agrees with the one before it.\n\nWhat would an object built from the whole chain need to be? It must hold an entry at every level, and no entry may contradict the one before it. The inverse limit is exactly that: the collection of all endless lists in which each entry, with its leftmost digit dropped, gives the entry before. You can picture each list as a number with infinitely many digits running to the left.\n\nEvery whole number gives such a list, but there are new ones too. Take ...3333, threes forever. Multiply it by 3 and every level becomes nines: 9, 99, 999, and so on. Add 1 and every level becomes zeros, because each carry runs off the left edge. So ...9999 behaves like \u22121, and ...3333 behaves like \u22121/3, which no whole number does. The arithmetic works because it works at each level, and that is the general pattern: whatever structure every level shares, the inverse limit inherits.\n\nThe same recipe works for any chain in which each level comes with a rule that turns it into the one before. The inverse limit is the collection of endless lists, one entry per level, that obey every rule. The word \"inverse\" refers to these rules, which run backwards. Textbooks state the definition more abstractly and allow chains that branch; I leave that out, because it changes the bookkeeping, not the idea.",
+ "ttft_ms": 1558,
+ "type": "result",
+ "duration_ms": 70682,
+ "uuid": "3cea4340-7230-4719-b8f7-75e48ee7caab",
+ "ttft_stream_ms": 1303,
+ "time_to_request_ms": 706,
+ "first_content_frame_ms": 1303,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

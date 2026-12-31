@@ -1,0 +1,9 @@
+An inverse limit is a way of building one object out of an endless chain of approximations, each more detailed than the last, where you can always throw away detail to get back to the coarser version.
+
+Imagine describing a whole number when you are only allowed to see its last digit, then its last two digits, then its last three, and so on. Knowing the last three digits automatically tells you the last two, because you can just drop the hundreds digit. So there is a chain of levels, and each level has a forgetful map down to the level before it.
+
+The inverse limit is the collection of all consistent lists of answers, one from each level. The list 3, 43, 543, 9543, ... is consistent, because dropping the leading digit of each entry gives the previous entry. A list starting 3, 47 is not, because 47 does not end in 3.
+
+Every ordinary whole number gives a consistent list. For example, 2026 gives 6, 26, 026, 2026, 02026, and so on. But some consistent lists never settle down, such as 9, 99, 999, 9999, ... This describes a sort of infinitely long number, ...9999, and it behaves exactly like minus one: add 1 and every digit carries, leaving 0 at every level. So the inverse limit contains the familiar numbers plus genuinely new ones, and arithmetic still works because you can do it one level at a time.
+
+In general, you have objects A1, A2, A3, ..., with maps pointing backwards from each one to the one before it. That backward direction is why it is called "inverse." The inverse limit is the set of sequences whose entries agree under those maps. It is the single object that holds every level of information at once, much as an infinite decimal pins down a number one digit at a time.

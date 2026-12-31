@@ -1,0 +1,9 @@
+A beta distribution describes uncertainty about a probability itself. Most distributions describe uncertainty about a count or a measurement. The beta distribution's values always lie between 0 and 1, which is exactly the range a probability can take.
+
+Imagine a coin that might be bent, so you do not know its chance of landing heads. Call that unknown chance p. Before flipping, you might treat every value of p as equally plausible. Now you flip it ten times and see seven heads and three tails. Some values of p now look far more believable than others. If p were 0.1, seven heads would be very surprising. If p were 0.7, it would be quite ordinary. The beta distribution is the curve that scores how plausible each possible p is, given what you have seen.
+
+The formula captures this directly. The plausibility of a given p is proportional to p⁷(1 − p)³, which is the chance of getting seven heads and three tails if the true chance were p. That curve is tallest at 0.7 and falls away on both sides.
+
+Two numbers, usually called alpha and beta, control the shape. If you start from "every p equally plausible," alpha is the number of successes plus one and beta is the number of failures plus one, so this example is Beta(8, 4). The average of the distribution is alpha divided by (alpha + beta), here 8/12, about 0.67. That is slightly closer to the middle than 0.7 because of the even-handed starting assumption.
+
+Two features make the beta distribution intuitive. First, more data makes the curve narrower. Seventy heads and thirty tails gives a curve centred in about the same place but much more sharply peaked, because you are more confident. Second, updating is simple arithmetic. If the next flip is a head, you add one to alpha, and if it is a tail, you add one to beta. Your belief about the coin is refined just by counting.

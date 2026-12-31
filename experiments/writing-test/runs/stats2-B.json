@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 56287,
+ "stop_reason": "end_turn",
+ "session_id": "1d7b456a-0ed4-46a4-86c6-b382c8115cb3",
+ "total_cost_usd": 0.236056,
+ "usage": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 19941,
+  "cache_read_input_tokens": 66075,
+  "output_tokens": 6154,
+  "output_tokens_details": {
+   "thinking_tokens": 3596
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 19941
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 662,
+    "cache_read_input_tokens": 19758,
+    "cache_creation_input_tokens": 1680,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1680,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 14,
+   "outputTokens": 6154,
+   "cacheReadInputTokens": 66075,
+   "cacheCreationInputTokens": 19941,
+   "webSearchRequests": 0,
+   "costUSD": 0.236056,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 3596,
+   "cacheCreationEphemeral5mInputTokens": 19941,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 7,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Probability and likelihood come from the same formula. The difference is which part of the formula you hold fixed and which part you let vary.\n\nTake a coin that lands heads on any single toss with probability p, some number between 0 and 1. If you toss it three times, the probability of exactly two heads is 3p\u00b2(1 \u2212 p). That is because two heads and a tail can come up in three orders, and each order has probability p \u00d7 p \u00d7 (1 \u2212 p).\n\nTo ask about probability, you fix p and let the outcome vary. Suppose the coin is fair, so p is 0.5. The formula then gives 0.375 for two heads. The same reasoning gives 0.125 for no heads, 0.375 for one and 0.125 for three. These four numbers cover every possible outcome, so they add up to 1. Probability answers the question: given the coin, what will I see?\n\nTo ask about likelihood, you turn this around. Now the outcome is fixed, since you have tossed the coin and seen two heads, and p is unknown. You try different values of p in the same formula: 0.5 gives 0.375, 0.9 gives 0.243, and 0.1 gives only 0.027. Each number is the likelihood of that value of p, a measure of how well it explains what you saw. Likelihood answers the question: given what I saw, which value of p fits?\n\nA likelihood is not the probability that p has that value. Unlike the four probabilities above, the likelihoods are not shares of a total of 1, so only comparisons between them mean anything. A fair coin explains two heads about fourteen times better than a coin with p of 0.1. But that says nothing about how probable it is that the coin is fair. To answer that, you would also need to say how probable each value of p seemed before you tossed. That is a separate step, known as Bayes' theorem.",
+ "ttft_ms": 1828,
+ "type": "result",
+ "duration_ms": 58429,
+ "uuid": "d24db155-542b-475b-9ea5-07a33932ab7d",
+ "ttft_stream_ms": 1528,
+ "time_to_request_ms": 701,
+ "first_content_frame_ms": 1528,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,9 @@
+Suppose you want to know a rate, a number between 0 and 1, but have seen only a few tries. A friend takes four free throws and makes three. Her true rate might be 0.75, but it could easily be 0.5 or 0.9. The beta distribution is a curve over every possible rate, and its height says how believable each rate is, given what you have seen.
+
+You can build the curve with arithmetic. If her true rate were p, the chance of three makes then one miss would be p × p × p × (1 − p). At p = 0.5 this is about 0.063; at 0.75, about 0.105; at 0.9, about 0.073. Work it out for every p and you get a curve shaped like a hump, highest at 0.75. Yet 0.75 is only about 1.7 times as believable as 0.5, so four throws settle little. That curve, scaled so its total area is 1, is a beta distribution. The name comes from the scaling number, which you can ignore.
+
+A beta distribution is named by two numbers, usually written a and b, which act like counts. The curve Beta(1, 1) is flat: before any throws, every rate is equally believable. Each make adds one to a and each miss adds one to b, so your friend's curve is Beta(4, 2).
+
+More throws narrow the curve. If she makes 30 of 40, her curve is Beta(31, 11). It still peaks at 0.75, but 0.75 is now about 190 times as believable as 0.5. Each make favours 0.75 over 0.5 by a factor of 1.5, each miss favours 0.5 by a factor of 2, and thirty factors of 1.5 outweigh ten factors of 2 by about 190 to 1.
+
+So a beta distribution is what you believe about an unknown rate after counting successes and failures. The balance between a and b sets where the curve peaks; their total sets how narrow it is.

@@ -1,0 +1,9 @@
+Probability and likelihood come from the same formula. The difference is which part of the formula you hold fixed and which part you let vary.
+
+Take a coin that lands heads on any single toss with probability p, some number between 0 and 1. If you toss it three times, the probability of exactly two heads is 3p²(1 − p). That is because two heads and a tail can come up in three orders, and each order has probability p × p × (1 − p).
+
+To ask about probability, you fix p and let the outcome vary. Suppose the coin is fair, so p is 0.5. The formula then gives 0.375 for two heads. The same reasoning gives 0.125 for no heads, 0.375 for one and 0.125 for three. These four numbers cover every possible outcome, so they add up to 1. Probability answers the question: given the coin, what will I see?
+
+To ask about likelihood, you turn this around. Now the outcome is fixed, since you have tossed the coin and seen two heads, and p is unknown. You try different values of p in the same formula: 0.5 gives 0.375, 0.9 gives 0.243, and 0.1 gives only 0.027. Each number is the likelihood of that value of p, a measure of how well it explains what you saw. Likelihood answers the question: given what I saw, which value of p fits?
+
+A likelihood is not the probability that p has that value. Unlike the four probabilities above, the likelihoods are not shares of a total of 1, so only comparisons between them mean anything. A fair coin explains two heads about fourteen times better than a coin with p of 0.1. But that says nothing about how probable it is that the coin is fair. To answer that, you would also need to say how probable each value of p seemed before you tossed. That is a separate step, known as Bayes' theorem.

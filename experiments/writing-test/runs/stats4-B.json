@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 41077,
+ "stop_reason": "end_turn",
+ "session_id": "c30aeec9-6ea2-4209-ba3d-bcdebe9e6607",
+ "total_cost_usd": 0.1962508,
+ "usage": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 18902,
+  "cache_read_input_tokens": 48464,
+  "output_tokens": 4600,
+  "output_tokens_details": {
+   "thinking_tokens": 2344
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 18902
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 650,
+    "cache_read_input_tokens": 19120,
+    "cache_creation_input_tokens": 1279,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 1279,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 4600,
+   "cacheReadInputTokens": 48464,
+   "cacheCreationInputTokens": 18902,
+   "webSearchRequests": 0,
+   "costUSD": 0.1962508,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2344,
+   "cacheCreationEphemeral5mInputTokens": 18902,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 6,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Suppose you ask 20 people in a town how long their commute takes, and their average is 31 minutes. Bootstrapping does not ask what the town's true average is. It asks how far off your 31 might be. If you could repeat the survey a thousand times, with 20 new people each time, you would simply look at how widely the thousand averages spread. But you have one survey and cannot afford another.\n\nBootstrapping fakes the repeats. Write each of your 20 answers on a slip of paper and put the slips in a hat. Draw one, note it, put it back, and do this 20 times. Some people turn up twice and others not at all, so this new list averages a little more or less than 31. Do it a thousand times, and the spread of the thousand averages is your estimate of how much a real survey's average would wobble.\n\nWhy should a hat tell you anything about a town? Because your 20 people are a small copy of the town. If a quarter of the town commutes for over an hour, about a quarter of your slips will say so. Each draw from the hat then has roughly the same one-in-four chance of an hour-long commute as a stranger stopped in the street. Drawing from the hat behaves like drawing from the town, so the wobble in the hat is close to the wobble in the town. Putting each slip back matters: without it, every draw would return the same 20 people and no wobble at all.\n\nThe method does not improve the 31; it only tells you how much to trust it. And it works only as well as the copy. With five people, or a survey taken only outside the train station, the hat is a poor copy of the town, and the bootstrap will claim more certainty than it has earned.",
+ "ttft_ms": 1413,
+ "type": "result",
+ "duration_ms": 43001,
+ "uuid": "38f75f04-d4e2-4bfc-ade1-c97942981915",
+ "ttft_stream_ms": 1220,
+ "time_to_request_ms": 686,
+ "first_content_frame_ms": 1220,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

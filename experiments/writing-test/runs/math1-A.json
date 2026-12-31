@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 20615,
+ "stop_reason": "end_turn",
+ "session_id": "26b98716-523b-4eea-b39d-2019d78891da",
+ "total_cost_usd": 0.048076,
+ "usage": {
+  "input_tokens": 209,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2362,
+  "output_tokens_details": {
+   "thinking_tokens": 1746
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 209,
+    "output_tokens": 2362,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 209,
+   "outputTokens": 2362,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.048076,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1746,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Think of a matrix not as a grid of numbers but as an instruction for moving every point in the plane. A 2-by-2 matrix with a and b in its top row and c and d in its bottom row takes the point (x, y) and sends it to (ax + by, cx + dy). Because this rule uses only multiplying and adding, straight lines stay straight and evenly spaced grid lines stay evenly spaced. The grid can still be stretched, squashed, tilted or flipped.\n\nThe determinant answers one simple question about this movement: by what factor does it change areas? Take the unit square, with corners at (0,0), (1,0), (0,1) and (1,1). The transformation turns it into a parallelogram whose area works out to ad \u2212 bc, setting aside the sign for a moment. Every other shape is scaled by the same factor, because any region can be approximated by tiny squares, and each tiny square is scaled alike.\n\nA few examples make this concrete. The matrix with 3 and 2 on its diagonal and zeros elsewhere stretches horizontally by 3 and vertically by 2, so areas grow sixfold, and indeed ad \u2212 bc = 6. A shear, with a = 1, b = 1, c = 0, d = 1, slides the top of the square sideways like pushing a deck of cards. The square leans over but keeps its base and height, so its area is unchanged, and the determinant is 1.\n\nThe sign carries meaning too. A negative determinant means the plane has been flipped over, as in a mirror, so a path that went counterclockwise around the square now goes clockwise.\n\nThe most revealing case is a determinant of zero. The square has been flattened into a line segment or a single point, leaving no area. Many different points now land on the same spot, so the movement cannot be undone. This is why a zero determinant warns that a system of equations has no unique solution. In three dimensions the same idea holds, with volume in place of area.",
+ "ttft_ms": 16868,
+ "type": "result",
+ "duration_ms": 21327,
+ "uuid": "e5b3f54d-3ca2-45aa-8353-509f40cd52fe",
+ "ttft_stream_ms": 1205,
+ "time_to_request_ms": 712,
+ "first_content_frame_ms": 1205,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,9 @@
+The factorial of a whole number n, written n!, is 1 × 2 × … × n, so 4! = 24. It has no meaning yet for a number like 2.5, and the Gamma function says what it should mean. Any answer has to keep the step rule that makes factorials what they are: each one is the one before times the new number, so 5! = 5 × 4!, and the chain starts from 0! = 1.
+
+The definition reads Γ(x) = ∫₀^∞ t^(x−1) e^(−t) dt. In words: draw the curve t^(x−1) e^(−t), where e is about 2.718, and measure the area under it from t = 0 out to infinity. The power is x − 1 rather than x because of a convention from Legendre that makes Γ(n + 1) equal n!. Below I write the power as n.
+
+Start with n = 0. The curve e^(−t) begins at height 1 and decays, and the area under it is exactly 1, which is 0!. Multiplying by t^n lifts the curve into a hump, but the exponential still drags it to zero, so the area stays finite. Calculus has a tool, integration by parts, that moves the rate of change from one factor of a product to the other. The curve e^(−t) falls at a rate equal to its own height, and t^n grows at rate n × t^(n−1). Because the hump is zero at both ends, the tool shows that the area under t^n e^(−t) is n times the area under t^(n−1) e^(−t). That is the step rule, and the areas run 1, 1, 2, 6, 24.
+
+Nothing in the curve or the tool needs n to be whole. The curve t^2.5 e^(−t) has an area too, and that area is the natural value of 2.5!. For one half the area is half the square root of π, about 0.886, so 0.5! sits a little below 0! and 1!, which are both 1.
+
+Other curves also pass through the factorial points. A theorem of Bohr and Mollerup says this is the only one that keeps the step rule everywhere and whose logarithm curves upward throughout.

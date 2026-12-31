@@ -1,0 +1,9 @@
+In everyday speech the two words mean the same thing, but in statistics they describe two different ways of reading the same formula.
+
+Imagine a coin that lands heads with some unknown chance p, and you flip it ten times. The chance of getting exactly seven heads is 120 × p^7 × (1 − p)^3, where 120 counts the different orders in which seven heads and three tails can appear. This one expression involves two things: the outcome (seven heads) and the parameter (p).
+
+If you treat p as known and ask about outcomes, you are talking about probability. Suppose the coin is fair, so p = 0.5. Plugging in gives about 0.117, so seven heads will turn up roughly 12 percent of the time. You could do the same calculation for zero heads, one head, and so on up to ten. Those eleven probabilities would add up to exactly 1, because one of those outcomes must happen.
+
+If instead you treat the outcome as known and ask about p, you are talking about likelihood. Say you have already flipped the coin and seen seven heads, but you don't know whether it is fair. Now the formula becomes a function of p, and you can ask which values of p make your actual result less surprising. At p = 0.5 it gives about 0.117. At p = 0.7 it gives about 0.267, the highest value it can reach. So the data you saw are about 2.3 times as probable if p is 0.7 as if the coin is fair. Picking the value of p with the highest likelihood is called maximum likelihood estimation.
+
+The crucial point is that a likelihood is not the probability that p takes a particular value. Likelihoods don't have to add up to 1 across the possible values of p. In this example the total area under the likelihood curve is only 1/11. Likelihood is useful for comparing parameter values against one another, not for saying how probable any single value is.
