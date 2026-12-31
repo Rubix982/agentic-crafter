@@ -13,7 +13,24 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 247 · Turing (1950) and Watson and Crick (1953) into the writing brain (R-200, T-050) · 2026-12-31
+
+1. **WHERE WE ARE.** Recall claims X8-X11 (Turing; Watson and Crick) were
+   frozen on 2026-12-31 and could not be checked: the publishers refused
+   automated requests. The user has now supplied both papers.
+2. **WHAT WE ARE DOING.** Score X8-X11 against the user's copies, settle
+   whether Watson and Crick wrote "the specific pairing we have postulated"
+   or "...that we have postulated" from the page image, and add both papers'
+   moves to the explain cards with quotes and passages checked.
+3. **WHY.** Four recall claims are unscored, and one famous sentence has two
+   versions in circulation (recall against Nature's own landing page).
+4. **WHAT IS AFFECTED.** experiments/writing-recall/batch2.md (scores);
+   writing-brain cards, passages, sources; SKILL.md Limits.
+5. **CONCLUSION IF WE DO IT.** Whichever version the scan shows is quoted,
+   and the other is recorded as a misquotation; Turing's replacement of a
+   question by a test becomes a card if no existing card holds it.
+6. **CONSEQUENCE OF NOT DOING IT.** Four claims stay unscored and the
+   brain quotes neither paper.
 
 ## Closed cards
 

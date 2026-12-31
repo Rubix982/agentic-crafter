@@ -5643,3 +5643,32 @@ describing harder problems".
 **Notes:** Turing (OUP, 403) and Watson and Crick (Nature, landing page only) not fetched; an archive.org mirror of Turing was blocked by the session's permission check and not tried another way. The user can supply both papers. The SKILL.md description first came out at 1,586 characters; the chained length check stopped the run before any commit.
 
 **Closed:** 2026-12-31
+
+### R-200 · Writing brain: Turing (1950) and Watson and Crick (1953) from the user's copies (T-050)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 247). The user put both papers in
+~/code/books/papers/ (2026-12-31): Turing's is a retyped Word file
+(TuringTest.doc), Watson and Crick's a two-page scan with an OCR layer.
+1. Extract text with pdftotext into the writing sources (rebuilt by
+   writing_sources.py); for the scan, transcribe the quoted passages from
+   the page images.
+2. Score X8-X11 in experiments/writing-recall/batch2.md.
+3. Add quotes to the explain cards (a new card only if no existing card
+   holds the move), passages to passages.tsv, URLs to lookup.py; the
+   papers are under copyright, so their text stays local.
+4. Audit (strict), passages check, tests; SKILL.md Limits; commit and
+   push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —
