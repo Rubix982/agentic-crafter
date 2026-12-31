@@ -14,7 +14,8 @@ ASK = ("A reader asked on {site}: \"{title}\"\n\nExplain this to a reader who is
        "Reply with the explanation only.")
 PRE_B = (f"Before writing, consult the writing brain: run `python3 {LOOKUP} index`, then `python3 {LOOKUP} show <id> <id> ...` for the "
          f"cards that bear on explaining this idea (start with the explain.* cards), and follow its workflow. Check your draft with "
-         f"`python3 {CHECK} -` (pass the draft on standard input) and judge each flag against its card before your final reply.\n\n")
+         f"one command, `python3 {CHECK} - <<'EOF'` followed by the draft and a line `EOF` (only python3 commands are allowed), "
+         f"and judge each flag against its card before your final reply.\n\n")
 
 def topics():
     skip_tags = {"big-list", "reference-request", "book-recommendation"}

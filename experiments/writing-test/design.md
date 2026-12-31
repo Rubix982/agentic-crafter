@@ -15,3 +15,5 @@ Card 248, ticket E-087, thread T-050. Frozen before any billed call; hashes in f
 **Decision rule.** Brain preferred in 7 or 8 of 8: it helps this reader (one-sided sign test p = 0.035 at 7 of 8). In 0 or 1 of 8: it hurts. Otherwise: no clear difference at this size. Rereads are reported as counts per arm.
 
 **Limits known in advance.** One reader, eight pairs, one sample per arm; the reader is also the person the brain was built for; arm B may be longer or styled differently in ways that hint at its arm; topics are mathematics and statistics only.
+
+**Amendment (before the main runs, after the pilot).** The pilot (math1, B, $0.34) tried to pass its draft to check.py with a command starting with `cat`, which arm B's permissions refuse, so its check step may not have run. The B prompt now gives the one allowed form (`python3 check.py - <<'EOF'` ... `EOF`). The pilot's answer is kept as runs/pilot-math1-B-v1.* and not read; math1-B is called again under the amended prompt. Nothing else changed; frozen.sha256 is re-hashed for run.py and design.md.
