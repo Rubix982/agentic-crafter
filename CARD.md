@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 248 · Does the writing brain make Claude's explanations easier for the user to learn from? (E-087, T-050) · 2026-12-31
 
 1. **WHERE WE ARE.** The writing brain has 23 cards, 28 passages and a
@@ -35,7 +39,12 @@
 6. **CONSEQUENCE OF NOT DOING IT.** The brain stays a reference whose
    effect on writing is a guess, after three batches of building.
 
-## Closed cards
+   **Result.** Plain preferred in 7 of 8 blind pairs, the brain in 0, one
+   tie: the brain hurts this reader as used (frozen rule). The workflow is
+   cut back: the brain is a reference for a named problem and for what the
+   sources say, not read before drafting. The user's criterion, given while
+   reading, is narrative (T-054). $2.92.
+
 
 ### Card 247 · Turing (1950) and Watson and Crick (1953) into the writing brain (R-200, T-050) · 2026-12-31
 

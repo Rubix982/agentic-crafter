@@ -2571,7 +2571,7 @@ Live card in CARD.md (Card 246). The user asked to continue T-050
 
 ### E-087 · Blind test: explanations with and without the writing brain, judged by the user (T-050)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** implement
 **Priority:** high
 **Created:** 2026-12-31
@@ -2606,6 +2606,12 @@ and asked that topics come from the web.
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- experiments/writing-test/ (design.md with the post-pilot amendment, topics.json, run.py, frozen.sha256, runs/, reading.html, results.json, blind-key.json, result.txt, results.md)
+- writing-brain/check.py reads stdin (`-`), so arm B needed no write access
+- writing-brain/SKILL.md (workflow cut back, description, Limits); README
+- agents/shared/findings.md → [E-087]; agents/shared/decisions.md → [E-087]
 
-**Closed:** —
+**Notes:** Plain 7, brain 0, equal 1 ($2.92 including the set-aside pilot). The pilot's check step was refused (a `cat` command); the prompt was amended and math1-B re-run before the main calls. No rereads were marked.
+
+**Closed:** 2026-12-31

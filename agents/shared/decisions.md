@@ -507,3 +507,12 @@ _Date: 2026-12-31_
 **Rationale:** Each licence was read from the source itself (the page's licence link, or the book's notice); CC BY and BY-NC require attribution, a link to the licence and a note of changes, which every file carries.
 **Alternatives rejected:** Publishing the 13 others (Shannon, Feynman, Knuth, Gopen and Swan, Orwell, Diátaxis): under copyright, with no licence to republish.
 **Revisit if:** A source's licence changes, or the user supplies a copy under a different licence.
+
+## [E-087] Decision: the writing brain is a reference for revising and for what sources say, not a recipe for drafting
+
+_Date: 2026-12-31_
+
+**Decision:** writing-brain/SKILL.md no longer tells Claude to read the cards before drafting or to run check.py as a step; its description no longer triggers on "explaining a hard idea simply" and says not to use it for drafting. Cards are used for a problem someone has named; passages and quotes for what a source actually says; check.py on request.
+**Rationale:** Frozen consequence of Card 248: the user preferred plain explanations in 7 of 8 blind pairs and the brain's in none.
+**Alternatives rejected:** Keeping the drafting workflow and tuning it (no evidence which part hurt; the next test, T-054, starts from the user's own criterion instead); deleting the brain (its quotes and passages are checked reference text the user asked for).
+**Revisit if:** A test separates the parts (cards, check, process) and one of them helps; or T-054's story cards are tested and win.
