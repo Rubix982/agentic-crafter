@@ -40,26 +40,24 @@ company-specific material stay local and are never published.
 
 ## Next Orchestrator Action
 
-2026-12-31: a sixth brain, writing-brain/ (14 cards on writing for a reader,
-from seven open sources; R-198, T-050), built at the user's request, then 8 cards from classic papers and math books that explain hard problems simply (R-199; 118 quotes, all exact character for character), Turing and Watson and Crick from the user's copies (R-200), 28 reference passages cut by code, 11 published (E-085), check.py calibrated on the sources' bad examples (E-086: two checks warn, one notes, two dropped), a blind test the user judged (E-087: plain preferred in 7 of 8 pairs, the brain in 0, so the brain is now a reference, not a drafting recipe), and a second (E-088, 2027-01-01: one story instruction preferred in 8 of 8, now the standing rule). tools/check.py runs every check before each commit (E-089; replay: it would have stopped two past slips and found three stale counts); recall
-19 of 20 right before reading, so the cards add the sources' disagreements
-and limits. Not yet tested on what Claude writes. No live card (CARD.md);
-the user chooses the next thread.
+2027-01-01 (session of 2026-12-31 to 2027-01-01, closed at the user's request): a sixth brain, writing-brain/
+(23 cards: 14 from writing guides, 9 from classic papers and math books; 127 quotes, all exact character for
+character; 28 reference passages cut by code, 11 published with their licences; check.py calibrated on the sources'
+own bad examples). Tested blind by the user twice: drafting with the brain lost 0 to 7 (E-087), so it is now a
+reference for revising a named problem and for what sources say; one story instruction won 8 to 0 (E-088) and is the
+standing rule for explanations (writing-brain SKILL.md step 1, project memory). tools/check.py runs every check
+before each commit (E-089; `--install` once per clone, `--fix` for stated counts). No live card (CARD.md); the user
+chooses the next thread.
 
 Resume points (threads.md):
-- Active: T-006 (other brains); T-050 (writing brain: batch 1 built; next
-  a test of whether it changes Claude's writing, or the six code checks).
-- Parked 2026-12-31: T-051 (distributed systems at the seams between teams;
-  the user is asking what the suggestion meant). Open: T-052 (one check
-  command for every brain).
-- Answered 2026-12-29: T-016 (28 runnable examples for the coding cards,
-  E-083; shown to Claude they made no visible difference to its code, E-084;
-  they stay for human readers). T-028 shipped.
-- Dropped 2027-01-01: T-003 (the user saw no value in it).
-- Settled by the user on 2026-12-29: T-004 answered (engineers would use the
-  write-up), T-014 answered (in use, pays off), T-038 dropped (not needed).
+- Parked: T-051 (distributed systems at the seams between teams; the user will come back with what the suggestion
+  meant; it will take time).
+- Active: T-006 (other brains; needs a subject from the user).
+- Answered this session: T-050 (writing brain), T-052 (one check command), T-053 (quote policy restated), T-054
+  (explanations as a story). Dropped: T-003 (the user saw no value in it).
 - Still blocked: E-022 (needs the user's design points).
-- Before any judged comparison, size it with experiments/noise/noise.py and
-  size caps from a pilot reply; prefer counts graded against a frozen key,
-  and get questions or grading from someone other than the card author
-  where possible (E-082's limit).
+- Before any judged comparison: the user is the judge of readability (E-074, E-087, E-088); use experiments/
+  blindpair.py (side-by-side page, seeded order, pilot first, a frozen rule); take topics from outside the
+  cards (E-087's Stack Exchange rule) and size the claim to the number of pairs.
+- Writing for the user: tell explanations as a story (why it matters and what is unknown first, a turn, an end),
+  few symbols and worked numbers; the worked numbers did not fall under the instruction (E-088), so watch them.

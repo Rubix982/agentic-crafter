@@ -331,3 +331,17 @@
 - [T-028] Keep-behaviour line shipped in the coding brain's Workflow (tested in E-068) by the user's decision — coding-styles-brain/SKILL.md, agents/shared/decisions.md
 - [E-083] 28 runnable before-and-after examples for the coding cards, all checks passing, behind `lookup.py example` — coding-styles-brain/examples/
 - [E-084] Examples did not visibly change Claude's code (7 against 11 counted habits, the gap one signature); the brain itself 20 to 11 — experiments/example-test/; T-016 answered; $3.49 billed (session total $5.19)
+
+## 2026-12-31 to 2027-01-01 · Session (writing brain)
+
+- [R-198] Writing brain, batch 1: 14 cards from seven open writing guides (Gopen and Swan, Research Debt, US plain-language guidelines, Google Technical Writing One, Diátaxis, Orwell, Mensh and Kording); recall 19 of 20, 0 wrong; re-opened the same day: quotes now checked character for character, emphasis restored on 7 — writing-brain/cards/writing.md
+- [R-199] Batch 2: 8 cards on how Darwin, Einstein, Shannon, Feynman, Knuth with Halmos, Axler and "Zoom In" explain hard problems; Feynman's quotes read off the page images — writing-brain/cards/explaining.md
+- [R-200] Turing and Watson and Crick from the user's copies: recall X8-X11 all supported; Nature's own page misquotes Watson and Crick (the printed page matches the recall); new card explain.replace-a-vague-question — writing-brain/cards/explaining.md
+- [E-085] 28 reference passages cut by code from the saved sources and fingerprinted; 11 from public-domain and Creative Commons sources published with licence and changes; a Research Debt footnote had been read as main text — writing-brain/passages.py, writing-brain/passages-public/
+- [T-053] Quote policy restated by the user's decision: verbatim, checked, as short as the point allows (the 20-word claim did not hold for 143 of 863 quotes) — README.md, agents/researcher/extraction-spec.md
+- [E-086] check.py calibrated by a frozen rule on the sources' labelled bad examples: hidden verbs and acronyms warn, long sentences note, passives and Orwell's stock phrases dropped — writing-brain/check.py, experiments/writing-check/
+- [E-087] Blind, judged by the user: plain explanations preferred in 7 of 8 pairs, the brain's in 0; the brain is now a reference, not a drafting recipe ($2.92) — experiments/writing-test/
+- [E-088] Blind, judged by the user: one story instruction preferred in 8 of 8; now the standing rule for explanations ($0.90) — experiments/story-test/, experiments/blindpair.py
+- [E-089] tools/check.py runs every check before each commit; replayed over 221 commits it stops R-197's and R-199's slips, not E-078's, and found three stale counts nobody noticed — tools/check.py, experiments/check-replay/
+- Threads: T-051 opened and parked (distributed systems at the seams between teams); T-050, T-052, T-053, T-054 answered; T-003 dropped
+- Billed this session: $3.82 (E-087 $2.92, E-088 $0.90)
