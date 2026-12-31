@@ -2568,3 +2568,44 @@ Live card in CARD.md (Card 246). The user asked to continue T-050
 **Notes:** Results: hidden-verbs WARN (5/5; 2.67 per 1,000 words on good), acronyms WARN (0.27), long-sentences NOTE (3/3; 4.27 vs 10.17), passives DROP (12.8 good vs 11.6 bad), stock-phrases DROP (2/6). After the first run, a bug in the acronym check was fixed (the Roman-numeral filter read CLI as 151); the calibration came out the same. Bug found before any run: phrase alternations without grouping matched a bare "take".
 
 **Closed:** 2026-12-31
+
+### E-087 · Blind test: explanations with and without the writing brain, judged by the user (T-050)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting to build and run; the user's reading after; billed calls approved by the user (about $3-5)
+
+**Description:**
+Live card in CARD.md (Card 248). The user approved the spend (2026-12-31)
+and asked that topics come from the web.
+1. Topics, by a rule fixed before fetching: the Stack Exchange API's
+   questions tagged "intuition", sorted by votes, on Mathematics (4) and
+   Cross Validated (4); take the highest-voted, skipping a question only
+   if it asks for books, references or a list rather than an idea, or
+   duplicates a topic already taken. The titles are the topics; links are
+   kept for attribution (CC BY-SA).
+2. Prompt, the same in both arms: explain the idea to a reader comfortable
+   with school algebra who has not studied it, in about 300 words of plain
+   prose, no headings, no sources line. Arm A: Opus 5.5 with no tools.
+   Arm B: Opus 5.5 with the writing-brain skill appended and its lookup
+   and check.py allowed, told to consult the cards first. A pilot call (B,
+   first topic) sets the caps; calls one at a time; stop before any call
+   once the total passes $5.
+3. Blinding: answers under seeded labels X/Y per topic; any trailing
+   sources or notes line stripped from both arms; a reading sheet for the
+   user with, per topic, a preference (X, Y or equal) and the sentences
+   they had to reread.
+4. Decision rule, frozen: brain preferred in 7 or 8 of 8 -> helps (one-sided
+   sign test p = 0.035 at 7); 0 or 1 -> hurts; otherwise no clear
+   difference at this size. Rereads per arm reported as counts.
+5. Design, topics, prompt and harness hashed in frozen.sha256 and committed
+   before any billed call.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

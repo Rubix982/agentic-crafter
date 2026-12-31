@@ -13,7 +13,27 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 248 · Does the writing brain make Claude's explanations easier for the user to learn from? (E-087, T-050) · 2026-12-31
+
+1. **WHERE WE ARE.** The writing brain has 23 cards, 28 passages and a
+   calibrated check; nothing has measured whether it changes what Claude
+   writes for a reader. Claude judges disagreed with the user on
+   readability before (E-074), so the user is the judge.
+2. **WHAT WE ARE DOING.** Take eight hard ideas by a fixed rule from Stack
+   Exchange's most upvoted "intuition" questions, have Opus explain each
+   once plainly and once with the brain, and have the user judge the
+   pairs blind: which they would rather learn from, and which sentences
+   they had to reread.
+3. **WHY.** It is not known whether the brain's moves reach a reader, or
+   only make prose that looks better to its author.
+4. **WHAT IS AFFECTED.** writing-brain SKILL.md Limits and README (a tested
+   or an untested claim); T-050's answer.
+5. **CONCLUSION IF WE DO IT.** If the user prefers the brain's version in 7
+   or 8 of 8, the brain helps this reader and the skill says so; if in 0
+   or 1, it hurts and the workflow is cut back; anything between is no
+   clear difference at this size, said as such.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain stays a reference whose
+   effect on writing is a guess, after three batches of building.
 
 ## Closed cards
 
