@@ -20,7 +20,7 @@ HTML = {"research-debt": "research-debt", "plain-principles": "plain-principles"
         "google-active-voice": "google1-active-voice", "google-short-sentences": "google1-short-sentences",
         "google-paragraphs": "google1-paragraphs", "google-audience": "google1-audience",
         "google-documents": "google1-documents", "google-lists": "google1-lists-and-tables"}
-PDF = {"gopen-swan": "gopen-swan", "shannon": "shannon", "knuth": "knuth", "axler": "axler"}
+PDF = {"gopen-swan": "gopen-swan", "shannon": "shannon", "knuth": "knuth", "axler": "axler", "turing": "turing"}
 MD = {"pl-address-user": "pl-audience-address-the-user", "pl-must": "pl-conversational-use-must-to-indicate-requirements",
       "pl-noun-strings": "pl-words-avoid-noun-strings", "pl-definitions": "pl-words-minimize-definitions",
       "pl-same-terms": "pl-words-use-the-same-terms-consistently", "pl-headings": "pl-organize-effective-headings",
@@ -37,8 +37,9 @@ def machine(key):
         t = (RAW / "darwin.txt").read_text(encoding="utf-8")
         return "# Project Gutenberg eBook 1228 (first edition, 1859). Gutenberg's _italics_ shown as *italics*.\n" + re.sub(r"_([^_]{1,80}?)_", r"*\1*", t), None
     if key == "feynman": return OCR.read_text(), "Uncorrected OCR (tesseract, 300 dpi); never quoted"
+    if key == "watson-crick": return subprocess.run(["pdftotext", "-layout", str(RAW / "watson-crick.pdf"), "-"], check=True, capture_output=True, text=True).stdout, "Uncorrected OCR (the scan's own text layer); never quoted"
     raise SystemExit(f"no rule for {key}")
-keys = sorted(set(HTML) | set(PDF) | set(MD) | {"darwin", "feynman"})
+keys = sorted(set(HTML) | set(PDF) | set(MD) | {"darwin", "feynman", "watson-crick"})
 OUT.mkdir(exist_ok=True)
 for key in keys:
     body, label = machine(key)

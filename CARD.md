@@ -13,6 +13,10 @@
 
 ## Live card
 
+_No live card. The user chooses the next thread._
+
+## Closed cards
+
 ### Card 247 · Turing (1950) and Watson and Crick (1953) into the writing brain (R-200, T-050) · 2026-12-31
 
 1. **WHERE WE ARE.** Recall claims X8-X11 (Turing; Watson and Crick) were
@@ -32,7 +36,13 @@
 6. **CONSEQUENCE OF NOT DOING IT.** Four claims stay unscored and the
    brain quotes neither paper.
 
-## Closed cards
+   **Result.** X8-X11 all supported (exemplar recall now 15 supported, 1
+   partly, 0 wrong). The printed page has "the specific pairing we have
+   postulated"; Nature's landing page adds a "that". Turing's replacement
+   of a question became explain.replace-a-vague-question; Watson and
+   Crick's restraint joined explain.claims-that-could-be-wrong. 127 quotes
+   exact, 28 passages, check levels unchanged.
+
 
 ### Card 246 · Which writing rules can code check? (E-086, T-050) · 2026-12-31
 

@@ -50,7 +50,9 @@ URL = {"gopen-swan": "https://cseweb.ucsd.edu/~swanson/papers/science-of-writing
        "feynman": "https://calteches.library.caltech.edu/1976/1/1960Bottom.pdf",
        "knuth": "https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf",
        "axler": "https://linear.axler.net/LADR4e.pdf",
-       "zoom-in": "https://distill.pub/2020/circuits/zoom-in/"}
+       "zoom-in": "https://distill.pub/2020/circuits/zoom-in/",
+       "turing": "https://doi.org/10.1093/mind/LIX.236.433",
+       "watson-crick": "https://doi.org/10.1038/171737a0"}
 TEXT = {k: SRC / f"{k}.txt" for k in URL}
 STOP = set("the and for with that this from into then than are was were not but its can each when what which who how one get has have had use does done more most less much such some same other just may should would could will".split())
 

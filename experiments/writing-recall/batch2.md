@@ -41,3 +41,14 @@ X16 Olah et al., "Zoom In: An Introduction to Circuits" (Distill, 2020), states 
 | X16 "Zoom In": three numbered speculative claims | supported | — | zoom-in |
 
 Total: 11 supported, 1 partly, 0 wrong, 4 not checkable (Turing, Watson and Crick). Of the nine sentences recalled word for word that could be checked, all nine had every word right; two lost italics that are in the original and one had the wrong quote marks. The sentences chosen were among the most quoted in science, so this says little about less famous text. What reading added beyond recall: Shannon's admission that his uniqueness theorem is "in no way necessary"; "Zoom In" modelling its claims on Schwann's, one of which "turned out to be horribly wrong"; Axler's proof idea (n + 1 vectors in n dimensions); Halmos's two rules as given in the course ("Do organize material. Do not distract the reader."); Knuth's "motivated only by decree".
+
+## X8-X11 scored 2026-12-31, against copies the user supplied
+
+| Claim | Result | Word-for-word parts | Against |
+|---|---|---|---|
+| X8 Turing's opening and the imitation game | supported | "I propose to consider the question, 'Can machines think?'" words exact (the copy uses double quotes); the replacement "by another, which is closely related to it and is expressed in relatively unambiguous words" as recalled | turing (the user's retyped Word copy) |
+| X9 Turing's prediction | supported | fifty years, storage of about 10⁹ (printed "109" in this copy), an average interrogator, no more than 70 per cent, five minutes | turing |
+| X10 nine objections in named sections | supported | exactly nine, numbered (1) to (9), the first five as recalled | turing |
+| X11 Watson and Crick's opening and "It has not escaped our notice" | supported | both sentences exact. The page image (Nature 171, p. 737) reads "the specific pairing we have postulated", as recalled; Nature's own landing page quotes it with an extra "that" ("the specific pairing that we have postulated"), so the publisher's summary misquotes the paper. The letter runs from p. 737 to the signatures at the top of p. 738, with one figure | watson-crick (the user's scan, read from the page images) |
+
+Revised total for X1-X16: 15 supported, 1 partly, 0 wrong. Of the twelve sentences recalled word for word that could be checked, all twelve had every word right; two lost the original's italics and two had a different shape of quote mark.

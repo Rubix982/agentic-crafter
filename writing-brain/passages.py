@@ -18,7 +18,7 @@ import hashlib, pathlib, re, statistics, sys
 HERE = pathlib.Path(__file__).resolve().parent
 SRC, OUT, PUBLIC = HERE / "sources", HERE / "passages", HERE / "passages-public"
 MANIFEST, LOCK = HERE / "passages.tsv", HERE / "passages.lock.tsv"
-GUTENBERG, PDF = {"darwin"}, {"shannon", "gopen-swan", "knuth", "axler"}
+GUTENBERG, PDF = {"darwin"}, {"shannon", "gopen-swan", "knuth", "axler", "turing"}
 
 # Title, copy checked, and licence as each page or file states it (checked 2026-12-31).
 SOURCES = {
@@ -34,6 +34,8 @@ SOURCES = {
     "research-debt": ("Chris Olah and Shan Carter, \"Research Debt\", Distill (2017)", "distill.pub web page", "CC BY 4.0, as the page states"),
     "mensh-kording": ("Brett Mensh and Konrad Kording, \"Ten simple rules for structuring papers\", PLOS Computational Biology (2017)", "journals.plos.org web page", "CC BY, as the article states"),
     "diataxis-tutorials": ("Daniele Procida, Diátaxis, \"Tutorials\"", "diataxis.fr web page", "copyright Daniele Procida, as the page states; kept on this machine"),
+    "turing": ("Alan Turing, \"Computing Machinery and Intelligence\", Mind 59 (1950)", "the user's copy: a retyped Word file (TuringTest.doc) with visible typing errors, not the printed article", "copyright; kept on this machine"),
+    "watson-crick": ("James Watson and Francis Crick, \"Molecular Structure of Nucleic Acids\", Nature 171, 737-738 (1953)", "the user's scan of the printed pages; transcribed from the page images", "copyright; kept on this machine"),
     "plain-writing": ("US General Services Administration, \"Writing for understanding\", Plain language guide series", "digital.gov web page", "a US federal government page; the page states no licence"),
 }
 

@@ -7,9 +7,11 @@ Sources, fetched 2026-12-31 with plain curl, saved in the skill's sources/ folde
 - feynman: Feynman, "There's Plenty of Room at the Bottom", Engineering and Science (February 1960), Caltech's scan at https://calteches.library.caltech.edu/1976/1/1960Bottom.pdf; the scan has no text, so the quoted passages were transcribed from the page images and the OCR is kept only for reading
 - knuth: Knuth, Larrabee and Roberts, Mathematical Writing (Stanford report STAN-CS-88-1193, 1987; MAA Notes 14, 1989), https://jmlr.csail.mit.edu/reviewing-papers/knuth_mathematical_writing.pdf; includes Paul Halmos's guest lecture
 - axler: Axler, Linear Algebra Done Right, fourth edition (2024, open access, CC BY-NC 4.0; version of 21 December 2026), https://linear.axler.net/LADR4e.pdf
+- turing: Turing, "Computing Machinery and Intelligence", Mind 59 (1950), https://doi.org/10.1093/mind/LIX.236.433; the copy checked is the user's, a retyped Word file with visible typing errors (such as "apart front the" and 10⁹ printed as "109"), so only passages free of visible errors are quoted
+- watson-crick: Watson and Crick, "Molecular Structure of Nucleic Acids", Nature 171, 737-738 (1953), https://doi.org/10.1038/171737a0; the copy checked is the user's scan of the printed pages, with the quoted passages transcribed from the page images
 - zoom-in: Olah, Cammarata, Schubert, Goh, Petrov and Carter, "Zoom In: An Introduction to Circuits", Distill (2020), https://distill.pub/2020/circuits/zoom-in/
 
-Not included yet: Turing, "Computing Machinery and Intelligence" (Mind, 1950) and Watson and Crick (Nature, 1953). The publishers refused automated requests, and a mirror was not used. Recall before reading: experiments/writing-recall/batch2.md (X1–X16). Points marked [inferred] are the card author's. These cards sit beside the guide cards (write.*): a guide card says what to do; each card here shows a text that did it, with a hard subject.
+Turing and Watson and Crick were added on 2026-12-31 from copies the user supplied (the publishers had refused automated requests). Recall before reading: experiments/writing-recall/batch2.md (X1–X16). Points marked [inferred] are the card author's. These cards sit beside the guide cards (write.*): a guide card says what to do; each card here shows a text that did it, with a hard subject.
 
 ### explain.state-the-problem-first
 - ask: Before any detail, can the problem (not yet the answer) be said in one plain sentence, and is that sentence the first thing the reader meets?
@@ -142,10 +144,11 @@ Not included yet: Turing, "Computing Machinery and Intelligence" (Mind, 1950) an
   - claims ahead of the evidence -> state a strong version, numbered, and call them speculative; "Zoom In" sets its three claims beside Schwann's three, the third of which was wrong (zoom-in).
   - a theory with known objections -> state them at full strength and answer them: Darwin's recapitulation opens by granting that "many and grave objections" exist (darwin).
   - a long argument -> recapitulate it at the end for the reader (darwin).
-  - [inferred] Turing's 1950 paper answers objections one at a time in named sections; not checked here (no copy).
+  - a proposal that may not survive -> offer it as a suggestion, say plainly what would test it and that it has not passed yet, and state its largest implication once, without pressing it: Watson and Crick (watson-crick).
+  - a belief ahead of the evidence -> say it is a conjecture, and say why conjectures are still worth stating; then take the opposing opinions one by one: Turing answers nine, each under its own heading (turing).
 - skip when: [inferred] Settled results, where marking them speculative would mislead.
-- story: Olah and colleagues' choice to open their programme with Schwann's cell theory, including the claim that "turned out to be horribly wrong", as the model for saying something strong that might be false (zoom-in).
-- source: Olah et al. 2020 [zoom-in]; Darwin 1859, chapter XIV [darwin]; compare research-writing (claims that can be proved wrong)
+- story: Watson and Crick's letter of 1953, which calls its structure a suggestion, says it "must be regarded as unproved", and gives the copying mechanism for genetic material a single sentence (watson-crick). Also Olah and colleagues' choice to open their programme with Schwann's cell theory, including the claim that "turned out to be horribly wrong", as the model for saying something strong that might be false (zoom-in).
+- source: Olah et al. 2020 [zoom-in]; Darwin 1859, chapter XIV [darwin]; Watson and Crick 1953 [watson-crick]; Turing 1950 [turing]; compare research-writing (claims that can be proved wrong)
 - check: no.
 - evidence:
   - "The third is likely not familiar, since it turned out to be horribly wrong." [zoom-in]
@@ -154,3 +157,26 @@ Not included yet: Turing, "Computing Machinery and Intelligence" (Mind, 1950) an
   - "These claims are deliberately speculative." [zoom-in]
   - "As this whole volume is one long argument, it may be convenient to the reader to have the leading facts and inferences briefly recapitulated." [darwin]
   - "That many and grave objections may be advanced against the theory of descent with modification through natural selection, I do not deny. I have endeavoured to give to them their full force." [darwin]
+  - "We wish to suggest a structure for the salt of deoxyribose nucleic acid (D.N.A.)." [watson-crick]
+  - "So far as we can tell, it is roughly compatible with the experimental data, but it must be regarded as unproved until it has been checked against more exact results." [watson-crick]
+  - "It has not escaped our notice that the specific pairing we have postulated immediately suggests a possible copying mechanism for the genetic material." [watson-crick]
+  - "Provided it is made clear which are proved facts and which are conjectures, no harm can result. Conjectures are of great importance since they suggest useful lines of research." [turing]
+  - "I now proceed to consider opinions opposed to my own." [turing]
+
+### explain.replace-a-vague-question
+- ask: Is the question being asked one that can be answered at all, and if not, can it be replaced by a closely related question that can be tested?
+- drives: What the piece claims to answer; whether a debate over words becomes an experiment.
+- branches:
+  - the question turns on words with no agreed meaning ("think", "understand", "intelligent") -> do not define the words by how people use them; replace the question with a closely related one in plain, unambiguous terms that can be tested: Turing's imitation game (turing).
+  - the replacement is made -> state a prediction in it with numbers someone could check: Turing's fifty years, an average interrogator, 70 per cent, five minutes (turing).
+  - the old question still matters to readers -> say what you now think of it, plainly: Turing calls it "too meaningless to deserve discussion" (turing).
+  - [inferred] a replacement that drifts too far from the original -> it answers a different question; say how the two are related, or readers will take the answer back to the old question.
+- skip when: [inferred] The question already names something observable.
+- story: Turing's opening, which takes "Can machines think?", rejects settling it by how the words are commonly used ("a Gallup poll"), and puts a game with an interrogator in its place, then commits to a dated, numerical prediction about that game (turing).
+- source: Turing 1950, sections 1 and 6 [turing]; compare explain.ask-what-it-must-do and research-writing (claims that can be proved wrong)
+- check: no.
+- evidence:
+  - "I propose to consider the question, "Can machines think?"" [turing]
+  - "Instead of attempting such a definition I shall replace the question by another, which is closely related to it and is expressed in relatively unambiguous words." [turing]
+  - "make them play the imitation game so well that an average interrogator will not have more than 70 per cent chance of making the right identification after five minutes of questioning" [turing]
+  - "The original question, "Can machines think?" I believe to be too meaningless to deserve discussion." [turing]

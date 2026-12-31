@@ -5646,7 +5646,7 @@ describing harder problems".
 
 ### R-200 · Writing brain: Turing (1950) and Watson and Crick (1953) from the user's copies (T-050)
 
-**Status:** in-progress
+**Status:** closed
 **Type:** research
 **Priority:** high
 **Created:** 2026-12-31
@@ -5669,6 +5669,12 @@ Live card in CARD.md (Card 247). The user put both papers in
 
 **Blockers:** none
 
-**Artifacts:** —
+**Artifacts:**
+- writing-brain/transcriptions/watson-crick.txt (local): three passages read off the page images
+- writing-brain/cards/explaining.md: explain.replace-a-vague-question (new); Watson and Crick and Turing added to explain.claims-that-could-be-wrong
+- writing-brain/passages.tsv: 4 passages (turing-replace-the-question, turing-conjectures, watson-crick-suggest, watson-crick-unproved), local only
+- experiments/writing-recall/batch2.md: X8-X11 scored (all supported)
+- writing_sources.py, passages.py, lookup.py: both sources added; SKILL.md, crafter, README, BRANCHES counts (23 cards, 28 passages)
+- agents/shared/findings.md → [R-200]
 
-**Closed:** —
+**Closed:** 2026-12-31
