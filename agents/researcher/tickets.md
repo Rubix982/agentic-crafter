@@ -5598,3 +5598,40 @@ Live card in CARD.md (Card 243); the user chose T-050 (2026-12-31).
 > The user asked whether the passages were captured well. The audit had only checked quotes after stripping punctuation and case, so it could not see lost emphasis, and the extractor had dropped italics and bold, skipped every <aside> (real notes on the Diátaxis pages and in Mensh and Kording, 40 to 200 words a page) and kept Google's "Page Summary" panel, which the page marks "Generated with AI". Seven of 83 quotes had lost emphasis that is in the original (Orwell's italicised stock phrases among them); none came from the AI panel. Fixed: page2text.py keeps *italic*, **bold** and `code`, keeps asides and drops the AI panel; writing_audit.py adds a strict pass (character for character, only line breaks ignored), and all 83 quotes now pass it. Not fixable here: the Gopen and Swan copy is a retyped Word file (2011), not the printed article, so its wording is checked only against that copy.
 
 **Closed:** 2026-12-31 (re-closed after the RCA)
+
+### R-199 · Writing brain, batch 2: exemplar papers and math books that describe hard problems simply (T-050)
+
+**Status:** in-progress
+**Type:** research
+**Priority:** high
+**Created:** 2026-12-31
+**Updated:** 2026-12-31
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 244); the user asked (2026-12-31) for specific
+scientific papers and math books, "because they truly are good at simply
+describing harder problems".
+1. Freeze recall in experiments/writing-recall/batch2.md (X1-X16) and commit
+   it before any source is fetched; word-for-word recollections are scored
+   exact / words differ / wrong.
+2. Fetch with plain curl into agents/researcher/findings/web-sources/writing/
+   (gitignored), preferring the publisher's copy or a scan over a retyped
+   one, and recording which: Darwin, Origin (1859, Project Gutenberg, 1st
+   edition); Einstein 1905 (1923 English translation, fourmilab.ch);
+   Shannon 1948; Turing 1950 (Mind); Watson and Crick 1953 (Nature);
+   Feynman 1959 (Caltech Engineering and Science, 1960 scan); Knuth,
+   Larrabee and Roberts, Mathematical Writing (1987); Axler, Linear Algebra
+   Done Right, 4th ed. (open access); Olah et al., "Zoom In" (Distill 2020).
+3. For scanned PDFs, check each quote against the page image, not only the
+   OCR text.
+4. Cards in writing-brain/cards/explaining.md (IDs explain.*), the passage as
+   each card's story; overlap with write.* cards noted rather than repeated.
+   Audit (strict pass), score recall, SKILL.md, counts, findings, install,
+   commit and push, chained with &&.
+
+**Blockers:** none
+
+**Artifacts:** —
+
+**Closed:** —

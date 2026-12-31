@@ -13,7 +13,28 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 244 · Hard problems described simply: exemplar papers and math books (R-199, T-050) · 2026-12-31
+
+1. **WHERE WE ARE.** The writing brain has 14 cards from writing guides
+   (R-198); its quotes now pass a character-exact check. It has no cards
+   drawn from texts that actually describe hard problems well.
+2. **WHAT WE ARE DOING.** Freeze recall (X1-X16, with famous sentences word
+   for word) on nine exemplar texts, fetch them, read the passages where
+   each introduces its hard problem, and write cards on the moves those
+   passages make, every quote checked character for character.
+3. **WHY.** It is not known whether the moves these texts make (a concrete
+   case first, a question replaced by one that can be answered, what is set
+   aside, requirements before a definition, restraint in the claim) are
+   already in the guide cards, or how exactly Claude remembers famous text.
+4. **WHAT IS AFFECTED.** writing-brain/ (a new cards file, SKILL.md, Limits,
+   counts); crafter and README counts; T-050.
+5. **CONCLUSION IF WE DO IT.** If the passages show moves the guides lack,
+   they become cards with the passage as the story; if they only illustrate
+   existing cards, they are added as stories and evidence there. Word-for-word
+   recall scored exact, differing or wrong either way.
+6. **CONSEQUENCE OF NOT DOING IT.** The brain stays advice about writing,
+   with no worked examples of hard material written simply, which is what
+   the user wants it for.
 
 ## Closed cards
 
