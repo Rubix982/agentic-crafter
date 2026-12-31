@@ -2509,4 +2509,6 @@ actual raw text as references, "a couple of dozens".
 
 **Notes:** Found and fixed on the way: Olah and Carter's "100,000 readers, 30 hours" is a footnote, not main text (card story now says so); the R-199 sources had no URLs in lookup.py, so `page` could not point to them.
 
+**Update (2026-12-31):** the user agreed to publish the 11 passages from public-domain and openly licensed sources; they are in writing-brain/passages-public/ with licence, link and changes, the folder README is generated, and `check` refuses anything else there (tested with an Orwell passage). Found on the way: the README's 20-word limit on card quotes does not hold (T-053).
+
 **Closed:** 2026-12-31

@@ -498,3 +498,12 @@ _Date: 2026-12-31_
 **Rationale:** The user's rule is that third-party material stays local because the repository is public, and that getting the text right matters most; text cut by code from a fixed copy cannot drift, and the lock shows any change.
 **Alternatives rejected:** Copying passages by hand (drifts, and is how the emphasis was lost in R-198); shipping the openly licensed passages (11 of 24) without asking (a publishing decision for the user).
 **Revisit if:** The user decides the public-domain and openly licensed passages may ship; or a passage's copy is replaced by the printed original.
+
+## [E-085] Decision: the 11 openly licensed reference passages are published
+
+_Date: 2026-12-31_
+
+**Decision:** At the user's request ("Yes please!", 2026-12-31), passages whose sources are public domain or Creative Commons (Darwin; Einstein in the 1923 translation; Axler, CC BY-NC 4.0; "Zoom In", "Research Debt", Mensh and Kording, CC BY 4.0) are written by `passages.py build` to `writing-brain/passages-public/`, each with source, link, licence and the changes made; the folder's README is generated from the same table. `passages.py check` fails if any other passage appears there, or if a published file or the README is edited by hand.
+**Rationale:** Each licence was read from the source itself (the page's licence link, or the book's notice); CC BY and BY-NC require attribution, a link to the licence and a note of changes, which every file carries.
+**Alternatives rejected:** Publishing the 13 others (Shannon, Feynman, Knuth, Gopen and Swan, Orwell, Diátaxis): under copyright, with no licence to republish.
+**Revisit if:** A source's licence changes, or the user supplies a copy under a different licence.

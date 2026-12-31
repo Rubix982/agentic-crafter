@@ -1,0 +1,31 @@
+# zoom-in-schwann: Schwann's three claims, one horribly wrong, as the model for stating strong claims.
+# Source: Chris Olah, Nick Cammarata, Ludwig Schubert, Gabriel Goh, Michael Petrov and Shan Carter, "Zoom In: An Introduction to Circuits", Distill (2020)
+# Link: https://distill.pub/2020/circuits/zoom-in/
+# Copy: distill.pub web page
+# Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# Changes: taken as text from the web page; italics and bold marked as `*italics*` and `**bold**`; footnotes moved below the passage and numbered in page order; citation markers and figures left out
+# Location: found in the saved source by its first and last words
+# Cards: explain.claims-that-could-be-wrong, explain.start-from-a-case
+# Words: 210; SHA-256: 04d09a800cdd32c81b5886a2f3aa2dd725804a67ed900adbcf3e72f1f3c11b69
+
+One of the earliest articulations of something approaching modern cell theory was three claims by Theodor Schwann — who you may know for Schwann cells — in 1839:
+
+## Schwann’s Claims about Cells
+
+Claim 1
+
+The cell is the unit of structure, physiology, and organization in living things.
+
+Claim 2
+
+The cell retains a dual existence as a distinct entity and a building block in the construction of organisms.
+
+Claim 3
+
+Cells form by free-cell formation, similar to the formation of crystals.
+
+This translation/summarization of Schwann’s claims can be found in many biology texts; we were unable to determine what the original source of the translation is. The image of Schwann's book is from the Deutsches Textarchiv.
+
+The first two of these claims are likely familiar, persisting in modern cellular theory. The third is likely not familiar, since it turned out to be horribly wrong.
+
+We believe there’s a lot of value in articulating a strong version of something one may believe to be true, even if it might be false like Schwann’s third claim. In this spirit, we offer three claims about neural networks. They are intended both as empirical claims about the nature of neural networks, and also as normative claims about how it’s useful to understand them.

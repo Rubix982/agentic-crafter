@@ -108,8 +108,8 @@ def main(a):
     elif cmd == "passage" and args:
         known = {r["id"]: r for r in passage_rows()}
         for pid in args:
-            f = HERE / "passages" / f"{pid}.txt"
-            if f.exists(): print(f.read_text())
+            f = next((d / f"{pid}.txt" for d in (HERE / "passages-public", HERE / "passages") if (d / f"{pid}.txt").exists()), None)
+            if f: print(f.read_text())
             elif pid in known: print(f"--- {pid} is not on this machine (passages are not shipped; run passages.py build where the sources are).\nsource: {URL.get(known[pid]['source'], known[pid]['source'])}\n")
             else: print(f"## {pid}: not found (run: lookup.py passages)\n")
     else:

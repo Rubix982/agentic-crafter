@@ -464,3 +464,11 @@ kept from going stale?
 **Opened:** 2026-12-31
 **Question:** The SKILL.md description limit (1,400 characters) is checked by hand and failed silently twice (E-050, R-197), once letting a commit out without the change; the quote audits are five separate scripts under agents/researcher/findings/cite-audit/. Would one command (quote audits, description lengths, each lookup.py index, the coding examples), run as a pre-commit hook that names the fix, have caught both lapses? Test: replay both against it.
 **Answer:** —
+
+### T-053 · The README says card quotes are at most 20 words; many are longer
+
+**Status:** open
+**Parent:** T-050
+**Opened:** 2026-12-31
+**Question:** README's licence section says the quotes in the cards are "at most 20 words each". A count on 2026-12-31 found 121 longer quotes: memory 63, writing 48 (24 of them from sources under copyright: Gopen and Swan 7, Shannon 4, Orwell 4, Feynman 3, Diátaxis 4, Knuth 2), company 8, coding 1, diagrams 1. Shorten the long quotes from sources under copyright to 20 words and add the limit to the audits, or restate the policy? The user decides; nothing changed yet.
+**Answer:** —

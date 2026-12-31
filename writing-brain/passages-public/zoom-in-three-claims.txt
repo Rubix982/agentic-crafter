@@ -1,0 +1,37 @@
+# zoom-in-three-claims: Three numbered claims, called speculative, each one sentence.
+# Source: Chris Olah, Nick Cammarata, Ludwig Schubert, Gabriel Goh, Michael Petrov and Shan Carter, "Zoom In: An Introduction to Circuits", Distill (2020)
+# Link: https://distill.pub/2020/circuits/zoom-in/
+# Copy: distill.pub web page
+# Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# Changes: taken as text from the web page; italics and bold marked as `*italics*` and `**bold**`; footnotes moved below the passage and numbered in page order; citation markers and figures left out
+# Location: found in the saved source by its first and last words
+# Cards: explain.claims-that-could-be-wrong
+# Words: 269; SHA-256: 9fe59eb626fda2877f34cbd4a2d1bbfaa17174a1767167b397cada67f051ab25
+
+Three Speculative Claims about Neural Networks
+
+Claim 1: Features
+
+Features are the fundamental unit of neural networks.
+
+They correspond to directions.[1] These features can be rigorously studied and understood.
+
+Claim 2: Circuits
+
+Features are connected by weights, forming circuits.[2]
+
+These circuits can also be rigorously studied and understood.
+
+Claim 3: Universality
+
+Analogous features and circuits form across models and tasks.
+
+Left: An activation atlas visualizing part of the space neural network features can represent.
+
+These claims are deliberately speculative. They also aren’t totally novel: claims along the lines of (1) and (3) have been suggested before, as we’ll discuss in more depth below.
+
+But we believe these claims are important to consider because, if true, they could form the basis of a new “zoomed in” field of interpretability.
+
+Footnotes (from the same page):
+[1] By “direction” we mean a linear combination of neurons in a layer. You can think of this as a direction vector in the vector space of activations of neurons in a given layer. Often, we find it most helpful to talk about individual neurons, but we’ll see that there are some cases where other combinations are a more useful way to analyze networks — especially when neurons are “polysemantic.” (See the glossary for a detailed definition.)
+[2] A “circuit” is a computational subgraph of a neural network. It consists of a set of features, and the weighted edges that go between them in the original network. Often, we study quite small circuits — say with less than a dozen features — but they can also be much larger. (See the glossary for a detailed definition.)

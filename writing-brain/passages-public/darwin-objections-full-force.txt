@@ -1,0 +1,13 @@
+# darwin-objections-full-force: The recapitulation opens by granting the objections their full force.
+# Source: Charles Darwin, On the Origin of Species (1859, first edition)
+# Link: https://www.gutenberg.org/ebooks/1228
+# Copy: Project Gutenberg eBook 1228; Gutenberg's _italics_ shown as *italics*
+# Licence: public domain
+# Changes: line breaks of the e-text joined; its `_italics_` shown as `*italics*`
+# Location: found in the saved source by its first and last words
+# Cards: explain.claims-that-could-be-wrong
+# Words: 56; SHA-256: 26711c11b79dcfa077e32f42f01f03e57a70df901ebc9c20d73f622ff11b19ce
+
+As this whole volume is one long argument, it may be convenient to the reader to have the leading facts and inferences briefly recapitulated.
+
+That many and grave objections may be advanced against the theory of descent with modification through natural selection, I do not deny. I have endeavoured to give to them their full force.

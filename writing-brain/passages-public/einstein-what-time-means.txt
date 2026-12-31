@@ -1,0 +1,13 @@
+# einstein-what-time-means: What "time" means, through a train and the hand of a watch.
+# Source: Albert Einstein, "On the Electrodynamics of Moving Bodies" (1905), translated by W. Perrett and G. B. Jeffery (1923)
+# Link: https://www.fourmilab.ch/etexts/einstein/specrel/www/
+# Copy: English translation by W. Perrett and G. B. Jeffery (1923), fourmilab.ch edition
+# Licence: public domain, as the fourmilab.ch edition states
+# Changes: taken as text from the web page; italics and bold marked as `*italics*` and `**bold**`; footnotes moved below the passage and numbered in page order; citation markers and figures left out
+# Location: found in the saved source by its first and last words
+# Cards: explain.start-from-a-case
+# Words: 202; SHA-256: 0afaa0c16d809e59466b2342124618b707f45c97edd01b5017b10c9ebd1f4c36
+
+If we wish to describe the *motion* of a material point, we give the values of its co-ordinates as functions of the time. Now we must bear carefully in mind that a mathematical description of this kind has no physical meaning unless we are quite clear as to what we understand by “time.” We have to take into account that all our judgments in which time plays a part are always judgments of *simultaneous events*. If, for instance, I say, “That train arrives here at 7 o'clock,” I mean something like this: “The pointing of the small hand of my watch to 7 and the arrival of the train are simultaneous events.”3
+
+It might appear possible to overcome all the difficulties attending the definition of “time” by substituting “the position of the small hand of my watch” for “time.” And in fact such a definition is satisfactory when we are concerned with defining a time exclusively for the place where the watch is located; but it is no longer satisfactory when we have to connect in time series of events occurring at different places, or—what comes to the same thing—to evaluate the times of events occurring at places remote from the watch.

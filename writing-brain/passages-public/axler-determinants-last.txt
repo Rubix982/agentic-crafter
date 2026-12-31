@@ -1,0 +1,13 @@
+# axler-determinants-last: Why the book moves determinants to the end.
+# Source: Sheldon Axler, Linear Algebra Done Right, 4th ed. (2024)
+# Link: https://linear.axler.net/LADR4e.pdf
+# Copy: open-access PDF of 21 December 2026; mathematics transcribed from the page image
+# Licence: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
+# Changes: the preface from the PDF's text layer with line breaks and hyphenation joined; result 5.19 and its proof transcribed from the page image, math letters plain
+# Location: found in the saved source by its first and last words
+# Cards: explain.choose-the-route-that-shows-why
+# Words: 131; SHA-256: 49bcdb39fc37d58a02bbe559b9bfab2c886804798d327d85bd4c70dae33d5f1f
+
+The title of this book deserves an explanation. Most linear algebra textbooks use determinants to prove that every linear operator on a finite-dimensional complex vector space has an eigenvalue. Determinants are difficult, nonintuitive, and often defined without motivation. To prove the theorem about existence of eigenvalues on complex vector spaces, most books must define determinants, prove that a linear operator is not invertible if and only if its determinant equals 0, and then define the characteristic polynomial. This tortuous (torturous?) path gives students little feeling for why eigenvalues exist.
+
+In contrast, the simple determinant-free proofs presented here (for example, see 5.19) offer more insight. Once determinants have been moved to the end of the book, a new route opens to the main goal of linear algebra—understanding the structure of linear operators.

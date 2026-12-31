@@ -1,0 +1,15 @@
+# mensh-kording-ccc: Context, content, conclusion, at every scale, and the impatient reader.
+# Source: Brett Mensh and Konrad Kording, "Ten simple rules for structuring papers", PLOS Computational Biology (2017)
+# Link: https://doi.org/10.1371/journal.pcbi.1005619
+# Copy: journals.plos.org web page
+# Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# Changes: taken as text from the web page; italics and bold marked as `*italics*` and `**bold**`; footnotes moved below the passage and numbered in page order; citation markers and figures left out
+# Location: found in the saved source by its first and last words
+# Cards: write.context-before-content
+# Words: 331; SHA-256: 545179b671fce3605b6291477f5dabc4803ae001f0e92ec4b2f94fe9bd8f7582
+
+The vast majority of popular (i.e., memorable and re-tellable) stories have a structure with a discernible beginning, a well-defined body, and an end. The beginning sets up the context for the story, while the body (content) advances the story towards an ending in which the problems find their conclusions. This structure reduces the chance that the reader will wonder “Why was I told that?” (if the context is missing) or “So what?” (if the conclusion is missing).
+
+There are many ways of telling a story. Mostly, they differ in how well they serve a patient reader versus an impatient one [6]. The impatient reader needs to be engaged quickly; this can be accomplished by presenting the most exciting content first (e.g., as seen in news articles). The C-C-C scheme that we advocate serves a more patient reader who is willing to spend the time to get oriented with the context. A consequent disadvantage of C-C-C is that it may not optimally engage the impatient reader. This disadvantage is mitigated by the fact that the structure of scientific articles, specifically the primacy of the title and abstract, already forces the content to be revealed quickly. Thus, a reader who proceeds to the introduction is likely engaged enough to have the patience to absorb the context. Furthermore, one hazard of excessive “content first” story structures in science is that you may generate skepticism in the reader because they may be missing an important piece of context that makes your claim more credible. For these reasons, we advocate C-C-C as a “default” scientific story structure.
+
+The C-C-C scheme defines the structure of the paper on multiple scales. At the whole-paper scale, the introduction sets the context, the results are the content, and the discussion brings home the conclusion. Applying C-C-C at the paragraph scale, the first sentence defines the topic or context, the body hosts the novel content put forth for the reader’s consideration, and the last sentence provides the conclusion to be remembered.

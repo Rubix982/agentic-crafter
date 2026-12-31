@@ -31,7 +31,7 @@ It needs `python3` and nothing else; software-diagrams' optional renderer needs 
 
 ## License
 
-MIT, for the code, the cards and the records (see [LICENSE](LICENSE)). The quotes in the cards, at most 20 words each, belong to their authors and are quoted to support the cards; the books and saved web pages they come from are not in this repository.
+MIT, for the code, the cards and the records (see [LICENSE](LICENSE)). The quotes in the cards, at most 20 words each, belong to their authors and are quoted to support the cards; the books and saved web pages they come from are not in this repository. The exception is [`writing-brain/passages-public/`](writing-brain/passages-public/): eleven longer passages from public-domain and Creative Commons sources (Darwin, Einstein in translation, Axler, "Zoom In", "Research Debt", Mensh and Kording), each under its own licence as named in the file and in that folder's README, not under MIT.
 
 ## The system-design brain
 

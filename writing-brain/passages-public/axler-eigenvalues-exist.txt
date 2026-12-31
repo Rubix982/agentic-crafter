@@ -1,0 +1,33 @@
+# axler-eigenvalues-exist: A hard theorem proved from one count: n + 1 vectors in n dimensions.
+# Source: Sheldon Axler, Linear Algebra Done Right, 4th ed. (2024)
+# Link: https://linear.axler.net/LADR4e.pdf
+# Copy: open-access PDF of 21 December 2026; mathematics transcribed from the page image
+# Licence: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
+# Changes: the preface from the PDF's text layer with line breaks and hyphenation joined; result 5.19 and its proof transcribed from the page image, math letters plain
+# Location: p. 143 (transcribed from the page image)
+# Cards: explain.choose-the-route-that-shows-why
+# Words: 199; SHA-256: 09af36bb8d0098ee51f8cf4437b3e6f2647eddf2cb9b47d9d3338bd9490e1452
+
+Now we come to one of the central results about operators on finite-dimensional complex vector spaces.
+
+5.19 existence of eigenvalues
+
+Every operator on a finite-dimensional nonzero complex vector space has an eigenvalue.
+
+Proof Suppose V is a finite-dimensional complex vector space of dimension n > 0 and T ∈ ℒ(V). Choose v ∈ V with v ≠ 0. Then
+
+v, Tv, T²v, …, Tⁿv
+
+is not linearly independent, because V has dimension n and this list has length n + 1. Hence some linear combination (with not all the coefficients equal to 0) of the vectors above equals 0. Thus there exists a nonconstant polynomial p of smallest degree such that
+
+p(T)v = 0.
+
+By the first version of the fundamental theorem of algebra (see 4.12), there exists λ ∈ 𝐂 such that p(λ) = 0. Hence there exists a polynomial q ∈ 𝒫(𝐂) such that
+
+p(z) = (z − λ)q(z)
+
+for every z ∈ 𝐂 (see 4.6). This implies (using 5.17) that
+
+0 = p(T)v = (T − λI)(q(T)v).
+
+Because q has smaller degree than p, we know that q(T)v ≠ 0. Thus the equation above implies that λ is an eigenvalue of T with eigenvector q(T)v. ∎

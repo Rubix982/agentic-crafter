@@ -1,0 +1,17 @@
+# research-debt-interpretive-labor: Interpretive labor, and why the reader's cost is multiplied.
+# Source: Chris Olah and Shan Carter, "Research Debt", Distill (2017)
+# Link: https://distill.pub/2017/research-debt/
+# Copy: distill.pub web page
+# Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# Changes: taken as text from the web page; italics and bold marked as `*italics*` and `**bold**`; footnotes moved below the passage and numbered in page order; citation markers and figures left out
+# Location: found in the saved source by its first and last words
+# Cards: write.who-is-reading, write.when-it-will-not-come-out
+# Words: 247; SHA-256: e65312ae489cad0f89253f863e64481e45891128a9486c72160dc8eaed59ab89
+
+There’s a tradeoff between the energy put into explaining an idea, and the energy needed to understand it. On one extreme, the explainer can painstakingly craft a beautiful explanation, leading their audience to understanding without even realizing it could have been difficult. On the other extreme, the explainer can do the absolute minimum and abandon their audience to struggle. This energy is called interpretive labor.
+
+Many explanations are not one-to-one. People give lectures, write books, or communicate online. In these one-to-many cases, each member of the audience pays the cost of understanding, even though the cost of explaining stays the same.[3] As a result, the cost of understanding has a multiplier in the interpretive labor tradeoff — sometimes a huge multiplier.[4]
+
+Footnotes (from the same page):
+[3] More formally, if *N* people are trying to understand each other, it takes each one *O(1)* effort to write an explanation of their ideas but *O(N)* effort to understand each of the other *N-1* people’s ideas. The result is that energy cost looks like *O(a + bN)* where *a* and *b* are coefficients for the trade off between energy on the explanation side and energy on the understanding side. That is a is the energy spent on explaining and b is the corresponding effort needed to understand. This is similar to ideas in
+[4] For example, Christopher’s average blog post is read by over 100,000 people; if he can save each reader just one second, he’s saved humanity 30 hours.

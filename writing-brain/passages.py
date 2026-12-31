@@ -10,29 +10,45 @@ Sources are rebuilt into paragraphs first: one per line for text taken from web 
 Project Gutenberg; for PDF text layers, breaks at blank lines, at deeper indentation or after a short last line, and a
 hyphen at a line end is dropped only if the joined word appears elsewhere in the same source. Lines marked "[p. N]" in a
 "Verified passages" section were transcribed from the page images and are used before anything else; OCR is never used.
-The sources and passages/ stay on this machine (the repository is public); passages.tsv and passages.lock.tsv ship."""
+The sources and passages/ stay on this machine (the repository is public). Passages from public-domain and openly licensed
+sources (OPEN below) go to passages-public/ with their licence, link and changes, and are published; passages.tsv and
+passages.lock.tsv ship too. `check` fails if anything else appears in passages-public/."""
 import hashlib, pathlib, re, statistics, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-SRC, OUT = HERE / "sources", HERE / "passages"
+SRC, OUT, PUBLIC = HERE / "sources", HERE / "passages", HERE / "passages-public"
 MANIFEST, LOCK = HERE / "passages.tsv", HERE / "passages.lock.tsv"
 GUTENBERG, PDF = {"darwin"}, {"shannon", "gopen-swan", "knuth", "axler"}
 
 # Title, copy checked, and licence as each page or file states it (checked 2026-12-31).
 SOURCES = {
     "darwin": ("Charles Darwin, On the Origin of Species (1859, first edition)", "Project Gutenberg eBook 1228; Gutenberg's _italics_ shown as *italics*", "public domain"),
-    "einstein": ("Albert Einstein, \"On the Electrodynamics of Moving Bodies\" (1905)", "English translation by W. Perrett and G. B. Jeffery (1923), fourmilab.ch edition", "public domain, as the fourmilab.ch edition states"),
+    "einstein": ("Albert Einstein, \"On the Electrodynamics of Moving Bodies\" (1905), translated by W. Perrett and G. B. Jeffery (1923)", "English translation by W. Perrett and G. B. Jeffery (1923), fourmilab.ch edition", "public domain, as the fourmilab.ch edition states"),
     "shannon": ("Claude Shannon, \"A Mathematical Theory of Communication\", Bell System Technical Journal (1948)", "1998 re-typeset reprint; mathematics transcribed from the page image", "copyright; kept on this machine"),
     "feynman": ("Richard Feynman, \"There's Plenty of Room at the Bottom\", Engineering and Science (February 1960)", "Caltech's scan; transcribed from the page images", "copyright; kept on this machine"),
     "knuth": ("Donald Knuth, Tracy Larrabee and Paul Roberts, Mathematical Writing (Stanford report, 1987)", "PDF text layer (pdfTeX, 2005)", "copyright; kept on this machine"),
     "axler": ("Sheldon Axler, Linear Algebra Done Right, 4th ed. (2024)", "open-access PDF of 21 December 2026; mathematics transcribed from the page image", "CC BY-NC 4.0, as the book states"),
-    "zoom-in": ("Chris Olah et al., \"Zoom In: An Introduction to Circuits\", Distill (2020)", "distill.pub web page", "CC BY 4.0, as the page states"),
+    "zoom-in": ("Chris Olah, Nick Cammarata, Ludwig Schubert, Gabriel Goh, Michael Petrov and Shan Carter, \"Zoom In: An Introduction to Circuits\", Distill (2020)", "distill.pub web page", "CC BY 4.0, as the page states"),
     "gopen-swan": ("George Gopen and Judith Swan, \"The Science of Scientific Writing\", American Scientist (1990)", "a retyped Word copy (2011) hosted at UC San Diego, not the printed article; italics lost", "copyright; kept on this machine"),
     "orwell": ("George Orwell, \"Politics and the English Language\" (1946)", "The Orwell Foundation's web page", "under copyright in the US; the Foundation reproduces it with the Orwell Estate's permission; kept on this machine"),
     "research-debt": ("Chris Olah and Shan Carter, \"Research Debt\", Distill (2017)", "distill.pub web page", "CC BY 4.0, as the page states"),
     "mensh-kording": ("Brett Mensh and Konrad Kording, \"Ten simple rules for structuring papers\", PLOS Computational Biology (2017)", "journals.plos.org web page", "CC BY, as the article states"),
     "diataxis-tutorials": ("Daniele Procida, Diátaxis, \"Tutorials\"", "diataxis.fr web page", "copyright Daniele Procida, as the page states; kept on this machine"),
     "plain-writing": ("US General Services Administration, \"Writing for understanding\", Plain language guide series", "digital.gov web page", "a US federal government page; the page states no licence"),
+}
+
+# Sources whose passages may be published (the user agreed on 2026-12-31): licence as the source states it, its link,
+# where the text came from, and what was changed. Every other passage stays in passages/, which is not committed.
+CC_BY = ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
+WEB = "taken as text from the web page; italics and bold marked as `*italics*` and `**bold**`; footnotes moved below the passage and numbered in page order; citation markers and figures left out"
+OPEN = {
+    "darwin": ("public domain", "", "https://www.gutenberg.org/ebooks/1228", "line breaks of the e-text joined; its `_italics_` shown as `*italics*`"),
+    "einstein": ("public domain, as the fourmilab.ch edition states", "", "https://www.fourmilab.ch/etexts/einstein/specrel/www/", WEB),
+    "zoom-in": CC_BY + ("https://distill.pub/2020/circuits/zoom-in/", WEB),
+    "research-debt": CC_BY + ("https://distill.pub/2017/research-debt/", WEB),
+    "mensh-kording": CC_BY + ("https://doi.org/10.1371/journal.pcbi.1005619", WEB),
+    "axler": ("CC BY-NC 4.0", "https://creativecommons.org/licenses/by-nc/4.0/", "https://linear.axler.net/LADR4e.pdf",
+              "the preface from the PDF's text layer with line breaks and hyphenation joined; result 5.19 and its proof transcribed from the page image, math letters plain"),
 }
 
 def norm_ws(s): return re.sub(r"\s+", " ", s).strip()
@@ -113,6 +129,20 @@ def in_source(key, body):
     b = norm_ws(body)
     return any(b in v for v in (src, re.sub(r"(\w)- (\w)", r"\1-\2", src), re.sub(r"(\w)- (\w)", r"\1\2", src)))
 
+def public_readme():
+    """passages-public/README.md, generated from OPEN and SOURCES so it always matches the files."""
+    lines = ["# Reference passages that may be published", "",
+             "Generated by `writing-brain/passages.py build`; do not edit by hand. These passages are not under this repository's MIT",
+             "licence. Each is public domain or under the Creative Commons licence named here and in its own file, which also says",
+             "where the text came from and what was changed. The other passages the writing brain uses are under copyright and stay",
+             "on the machine that fetched their sources.", "", "| File | Source | Licence | Changes |", "|---|---|---|---|"]
+    for r in rows():
+        if r["source"] not in OPEN: continue
+        name, link, url, changes = OPEN[r["source"]]
+        lic = f"[{name}]({link})" if link else name
+        lines.append(f"| [{r['id']}.txt]({r['id']}.txt) | [{SOURCES[r['source']][0]}]({url}) | {lic} | {changes} |")
+    return "\n".join(lines) + "\n"
+
 def rows():
     lines = [l for l in MANIFEST.read_text().split("\n") if l and not l.startswith("#")]
     cols = lines[0].split("\t")
@@ -132,8 +162,13 @@ def render(row):
     title, copy, licence = SOURCES[row["source"]]
     digest = hashlib.sha256(body.encode()).hexdigest()
     loc = f"p. {', '.join(pages)} (transcribed from the page image)" if pages else "found in the saved source by its first and last words"
-    head = [f"# {row['id']}: {row['shows']}", f"# Source: {title}", f"# Copy: {copy}", f"# Licence: {licence}",
-            f"# Location: {loc}", f"# Cards: {row['cards']}", f"# Words: {len(body.split())}; SHA-256: {digest}"]
+    if row["source"] in OPEN:
+        name, link, url, changes = OPEN[row["source"]]
+        licence = name + (f" ({link})" if link else "")
+        extra = [f"# Link: {url}", f"# Changes: {changes}"]
+    else: extra = []
+    head = [f"# {row['id']}: {row['shows']}", f"# Source: {title}", *extra[:1], f"# Copy: {copy}", f"# Licence: {licence}",
+            *extra[1:], f"# Location: {loc}", f"# Cards: {row['cards']}", f"# Words: {len(body.split())}; SHA-256: {digest}"]
     return "\n".join(head) + "\n\n" + body + "\n", digest, len(body.split()), flagged
 
 def main(a):
@@ -150,16 +185,27 @@ def main(a):
         text, digest, words, flagged = render(row)
         lock.append(f"{row['id']}\t{row['source']}\t{words}\t{digest}")
         for h in flagged: print(f"{row['id']}: line-end hyphen kept, not settled by the source: {h}")
+        home = PUBLIC if row["source"] in OPEN else OUT
         if cmd == "build":
-            OUT.mkdir(exist_ok=True); (OUT / f"{row['id']}.txt").write_text(text)
+            home.mkdir(exist_ok=True); (home / f"{row['id']}.txt").write_text(text)
+            (OUT if home is PUBLIC else PUBLIC).joinpath(f"{row['id']}.txt").unlink(missing_ok=True)
+        elif home is PUBLIC and (not (PUBLIC / f"{row['id']}.txt").exists() or (PUBLIC / f"{row['id']}.txt").read_text() != text):
+            bad += 1; print(f"{row['id']}: passages-public/{row['id']}.txt is missing or edited by hand; run passages.py build")
         elif old.get(row["id"]) != digest:
             bad += 1; print(f"{row['id']}: differs from passages.lock.tsv")
         body = text.split("\n\n", 1)[1].split("\n\nFootnotes (from the same page):")[0]
         if not in_source(row["source"], body):                     # independent of the paragraph rebuilding
             bad += 1; print(f"{row['id']}: text not found in the saved source as written")
+    allowed = {r["id"] for r in rows() if r["source"] in OPEN}           # nothing else may ever be published
+    for f in PUBLIC.glob("*.txt") if PUBLIC.exists() else []:
+        if f.stem not in allowed: bad += 1; print(f"passages-public/{f.name}: not from an openly licensed source; delete it")
+    if cmd == "check" and PUBLIC.exists() and (not (PUBLIC / "README.md").exists() or (PUBLIC / "README.md").read_text() != public_readme()):
+        bad += 1; print("passages-public/README.md is missing or out of date; run passages.py build")
     if cmd == "build":
+        PUBLIC.mkdir(exist_ok=True); (PUBLIC / "README.md").write_text(public_readme())
         LOCK.write_text("id\tsource\twords\tsha256\n" + "\n".join(lock) + "\n")
-        print(f"built {len(lock)} passages into {OUT.name}/; lock -> {LOCK.name}")
+        print(f"built {len(lock)} passages: {len(allowed)} into {PUBLIC.name}/ (published), the rest into {OUT.name}/ (this machine only); lock -> {LOCK.name}")
+        if bad: sys.exit(1)
     else:
         print(f"checked {len(lock)} passages; differing: {bad}"); sys.exit(1 if bad else 0)
 
