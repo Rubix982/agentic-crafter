@@ -83,4 +83,13 @@ Grader: Claude, in this session, from sheet.md. A user audit of a random sample 
 
 ## Amendments
 
-(none)
+1. **2027-01-02, after the Claude arm ran (84 answers, $0.63) and before any grading.** The Llama 3.1 8B
+   download was stopped at the user's request (they were on mobile data); it finishes later on Wi-Fi, and
+   Llama runs then, unchanged. At the user's request a third model is added: Mistral 7B Instruct as
+   already on this Mac (Ollama `mistral:latest`, 7.2B, Q4_K_M, weights blob sha256 f5074b1221da), same
+   prompts, temperature 0. Its predictions are Llama's ranges (15-35% supported closed-book, 90% or more
+   with the passage), stated now, before it runs. The grading sheet is built only once all three models
+   have answered, so grading stays blind across models. One leak to the grader: while testing the
+   harness before freezing, the grader saw Mistral's two answers to me07 (closed-book: an IPC of 1.5,
+   attributed to Intel's documentation; with the passage: 1.0, made up from PMC work). Frozen hash before
+   this amendment: ff1aa9cf (commit 8c32f78).
