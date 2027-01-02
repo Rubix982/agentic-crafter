@@ -1,0 +1,1 @@
+No. The C4 model says component diagrams are not recommended for most teams and should only be created if they add value. For long-lived documentation, it suggests automating their creation.

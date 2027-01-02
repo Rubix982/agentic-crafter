@@ -1,0 +1,1 @@
+Under 15 U.S.C. 7704(a)(3)(A), the opt-out mechanism (a functioning return email address or other Internet-based mechanism) must remain capable of receiving opt-out requests for **no less than 30 days** after the original commercial email is sent. Separately, once a recipient opts out, the sender must stop sending them commercial email within 10 business days.

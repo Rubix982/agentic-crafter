@@ -1,0 +1,1 @@
+Gregg notes that as an application's memory grows, performance can degrade instead of just running out of memory. This is because the system may begin paging or swapping once memory demand exceeds available main memory. I'm not fully certain of the exact wording, though.

@@ -1,0 +1,1 @@
+The book says a binary search query on an array of 2^20 elements takes about **360 ns**, while one on an array of 2^20 + 123 elements takes about **300 ns**. It attributes this roughly 20% slowdown to cache associativity. When the array size is a multiple of a large power of two, the frequently accessed early-iteration elements map to the same cache set and evict each other.

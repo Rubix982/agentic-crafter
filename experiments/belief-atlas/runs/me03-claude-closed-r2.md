@@ -1,0 +1,1 @@
+According to Slotin, a binary search query over an array of 2^20 elements takes about **~360 ns**, while one over an array of 2^20 + 123 elements takes about **~300 ns**. That is roughly a 20% slowdown for the power-of-two size. He attributes it to cache associativity: power-of-two strides map many accessed elements to the same cache sets, causing conflict misses.

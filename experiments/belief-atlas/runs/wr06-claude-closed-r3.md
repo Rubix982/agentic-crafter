@@ -1,0 +1,1 @@
+Turing predicted that in about fifty years (around 2000), computers with a storage capacity of about 10^9 could be programmed to play the imitation game so well that an average interrogator would have no more than a 70 per cent chance of making the right identification after five minutes of questioning.

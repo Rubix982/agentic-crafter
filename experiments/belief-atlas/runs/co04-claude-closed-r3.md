@@ -1,0 +1,1 @@
+Horowitz says the best way for a CEO to learn what they want in an executive is to **serve as the acting head of that function themselves** before hiring. Doing the job, even temporarily, teaches the CEO what the role actually requires. That makes it easier to define the specific strengths needed and to evaluate candidates against them, rather than relying on generic impressions.

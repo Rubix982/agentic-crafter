@@ -1,0 +1,1 @@
+Watson and Crick wrote: "It has not escaped our notice that the specific pairing we have postulated immediately suggests a possible copying mechanism for the genetic material." In other words, they hinted that complementary base pairing could explain how DNA replicates.

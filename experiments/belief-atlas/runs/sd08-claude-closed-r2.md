@@ -1,0 +1,1 @@
+Under 15 U.S.C. 7704(a)(3)(A), the return email address or other Internet-based opt-out mechanism must remain capable of receiving opt-out requests for **no less than 30 days after the original message is sent**. Separately, once a recipient opts out, the statute bars further commercial email to them starting more than 10 business days after the request is received.

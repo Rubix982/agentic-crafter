@@ -1,0 +1,1 @@
+Kahneman reports that **81%** of the American entrepreneurs surveyed put their personal odds of success at 7 out of 10 or higher. He adds that 33% said their chance of failing was zero. This was despite a roughly 35% five-year survival rate for small businesses in the US.

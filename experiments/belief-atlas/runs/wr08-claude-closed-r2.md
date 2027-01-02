@@ -1,0 +1,1 @@
+Mensh and Kording frame writing as an optimization problem in which you improve the story, the outline and the individual sentences together. They warn against becoming too attached to your own text. They say that throwing out whole paragraphs and rewriting them is often a faster way to produce good text than editing incrementally.

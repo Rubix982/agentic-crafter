@@ -1,0 +1,1 @@
+The unit advises **writing the caption before you create the illustration**, even though that may seem counterintuitive. You then create the illustration that best represents what the caption says. This keeps the figure focused on the point you want readers to take away.

@@ -1,0 +1,1 @@
+Knuth's list advises trying to **state things twice, in complementary ways, especially when giving a definition**, because this reinforces the reader's understanding. In practice, that means pairing a formal statement with an informal restatement or explanation so each clarifies the other.

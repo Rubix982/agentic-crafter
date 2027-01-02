@@ -1,0 +1,1 @@
+The C4 FAQ says the description on a relationship line should **match the direction of the arrow**. It says this in answer to whether lines should show dependencies (e.g. "uses", "reads from") or data flow (e.g. "customer update events"). It leaves that choice to you but says that either way, the label must read consistently with the way the arrow points.

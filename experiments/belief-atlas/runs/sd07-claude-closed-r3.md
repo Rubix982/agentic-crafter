@@ -1,0 +1,1 @@
+According to *Accelerate*, the teams that did well had **fewer than three active branches at any time**. The book adds that their branches lived less than a day before being merged into trunk, and these teams never had "code freeze" or stabilization periods.

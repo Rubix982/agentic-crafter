@@ -1,0 +1,1 @@
+According to Kahneman, **81%** of the entrepreneurs surveyed rated their own venture's odds of success at 7 out of 10 or higher, and 33% put their chance of failure at zero. He contrasts this with a five-year survival rate of about 35% for small U.S. businesses.

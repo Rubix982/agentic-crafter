@@ -1,0 +1,1 @@
+According to Form 15620's instructions, you must file the Section 83(b) election with the IRS **no later than 30 days after the date the property is transferred to you**. The election is filed with the IRS office where you file your income tax return.

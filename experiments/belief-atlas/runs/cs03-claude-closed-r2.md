@@ -1,0 +1,1 @@
+Fowler's basic rule of thumb is to **put things together that change together**. He raises this in the "Feature Envy" code smell, noting that data and the behavior that references it usually change together, though there are exceptions, such as the Strategy and Visitor patterns.

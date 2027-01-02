@@ -1,0 +1,1 @@
+According to *Accelerate*, high-performing teams had **fewer than three active branches** at any time. Those branches were short-lived, typically merged into trunk in less than a day. The teams also never had "code freeze" or stabilization periods.

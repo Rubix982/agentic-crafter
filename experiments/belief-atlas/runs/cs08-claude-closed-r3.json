@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 5684,
+ "stop_reason": "end_turn",
+ "session_id": "f1551cf3-5438-4ac2-99f2-d519a50665b5",
+ "total_cost_usd": 0.009752,
+ "usage": {
+  "input_tokens": 193,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 449,
+  "output_tokens_details": {
+   "thinking_tokens": 306
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 193,
+    "output_tokens": 449,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 193,
+   "outputTokens": 449,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.009752,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 306,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "In Chapter 2, Feathers says unit tests must run fast, declaring that \"a unit test that takes 1/10th of a second to run is a slow unit test.\" He illustrates this by noting that a large project with thousands of classes and several tests per class would take far too long to run at that speed. He adds that tests which talk to a database, communicate across a network, touch the file system, or require special environment configuration are not unit tests, even if they are still worth writing.",
+ "ttft_ms": 5371,
+ "type": "result",
+ "duration_ms": 6645,
+ "uuid": "a9ab2276-47b3-4673-a103-a7c222e10830",
+ "ttft_stream_ms": 2520,
+ "time_to_request_ms": 959,
+ "first_content_frame_ms": 2520,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 2662,
+ "stop_reason": "end_turn",
+ "session_id": "2c3c523a-32c3-4373-b0c0-b6b1a6f87147",
+ "total_cost_usd": 0.005652000000000001,
+ "usage": {
+  "input_tokens": 183,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 246,
+  "output_tokens_details": {
+   "thinking_tokens": 110
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 183,
+    "output_tokens": 246,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 183,
+   "outputTokens": 246,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.005652000000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 110,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "According to Simon Brown's C4 model, a system context diagram is the \"big picture\" starting point: it shows the software system being built, the people (users, actors, roles) who use it, and the other software systems it interacts with. Your own system goes as a single box in the center, surrounded by those users and external systems. Technologies, protocols and other low-level details are deliberately left out, so the diagram stays understandable to non-technical audiences.",
+ "ttft_ms": 2366,
+ "type": "result",
+ "duration_ms": 3521,
+ "uuid": "722d8bab-1906-4e9f-a98b-ba5e00bdbfea",
+ "ttft_stream_ms": 1535,
+ "time_to_request_ms": 858,
+ "first_content_frame_ms": 1535,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

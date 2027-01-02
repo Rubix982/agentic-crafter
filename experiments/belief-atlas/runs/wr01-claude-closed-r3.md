@@ -1,0 +1,1 @@
+According to Gopen and Swan, readers expect a grammatical subject to be followed soon by its verb, so they read anything of length that comes between the two as an interruption. They therefore treat that intervening material as less important. The reader's attention stays suspended while waiting for the verb, which makes the sentence harder to process.

@@ -1,0 +1,1 @@
+According to the unit, the London Underground map's designer focused on what riders need, namely the stations, the lines, and how they connect, so people can get from one station to another. The map leaves out details such as accurate geography, distances and streets. The unit uses it as an example of limiting how much information a single illustration carries.

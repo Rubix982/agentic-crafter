@@ -1,0 +1,1 @@
+Graham says founders should treat investors as saying no until they unambiguously say yes. That point is a definite offer with no contingencies. Expressions of interest or enthusiasm don't count, because investors prefer to wait and often keep founders hopeful in the meantime.

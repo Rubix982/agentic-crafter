@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 4918,
+ "stop_reason": "end_turn",
+ "session_id": "81f7c33d-2047-497f-9c98-f5968ab60101",
+ "total_cost_usd": 0.008576,
+ "usage": {
+  "input_tokens": 204,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 388,
+  "output_tokens_details": {
+   "thinking_tokens": 179
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 204,
+    "output_tokens": 388,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 204,
+   "outputTokens": 388,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.008576,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 179,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The book says the configuration of W, R and N is a typical **tradeoff between latency and consistency**: with W = 1 or R = 1 an operation returns quickly because the coordinator waits for only one replica's acknowledgment, while larger values give better consistency but slower queries because the coordinator must wait for the slowest replica. If W + R > N, strong consistency is guaranteed because at least one overlapping node has the latest data (a common setting is N = 3, W = R = 2); if W + R \u2264 N, it is not. R = 1 with W = N optimizes for fast reads, and W = 1 with R = N optimizes for fast writes.",
+ "ttft_ms": 5679,
+ "type": "result",
+ "duration_ms": 7576,
+ "uuid": "201ad40b-0aa8-428d-8e9b-464fdaec4896",
+ "ttft_stream_ms": 3903,
+ "time_to_request_ms": 2657,
+ "first_content_frame_ms": 3903,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

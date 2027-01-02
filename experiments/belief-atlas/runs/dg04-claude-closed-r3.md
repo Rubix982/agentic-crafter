@@ -1,0 +1,1 @@
+The unit advises writing the caption first, **before** you create the illustration, even though that may seem counterintuitive. You then create the illustration that best represents the caption, which helps you check that the figure matches its intended purpose or takeaway.

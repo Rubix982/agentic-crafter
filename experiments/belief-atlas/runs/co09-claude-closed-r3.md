@@ -1,0 +1,1 @@
+According to IRS Form 15620, a Section 83(b) election must be filed **no later than 30 days after the date the property is transferred** to the service provider. It is filed with the IRS office where the person files their tax return.

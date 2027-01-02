@@ -1,0 +1,1 @@
+The unit says that **callouts** placed directly on the illustration, pointing to the part the reader should focus on, often work better than a paragraph-long explanation of the picture. I'm recalling this from memory and am not fully certain of the exact wording.

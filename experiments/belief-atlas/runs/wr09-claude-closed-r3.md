@@ -1,0 +1,1 @@
+Knuth's list advises trying to **state things twice, in complementary ways, especially when giving a definition**. Giving the same idea from two angles, such as a formal statement plus an informal paraphrase or an example, reinforces the reader's understanding and lets readers check that they have grasped it.

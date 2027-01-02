@@ -1,0 +1,1 @@
+In *The Personal MBA*, Josh Kaufman names three universal currencies present in every negotiation: **resources, time, and flexibility**. Resources are things like money or other tangible goods, time covers when and how long, and flexibility refers to the terms and conditions of the deal. He argues that trading off these three lets negotiators find mutually acceptable agreements.
