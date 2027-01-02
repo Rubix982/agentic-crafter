@@ -93,3 +93,13 @@ Grader: Claude, in this session, from sheet.md. A user audit of a random sample 
    harness before freezing, the grader saw Mistral's two answers to me07 (closed-book: an IPC of 1.5,
    attributed to Intel's documentation; with the passage: 1.0, made up from PMC work). Frozen hash before
    this amendment: ff1aa9cf (commit 8c32f78).
+2. **2027-01-02, still before any grading, after reading OTKnow (arXiv 2612.15217) in full.** Two
+   additions, both approved by the user. (a) Reported alongside each row: supported out of the
+   questions answered (answers graded D left out), as OTKnow reports accuracy over answered questions;
+   a report-only change, the grades and their rule are untouched. (b) Claude's closed-book condition is
+   run twice more (arms claude-closed-r2 and claude-closed-r3, 84 calls, inside the $3 cap), because
+   Claude's temperature cannot be set from the command line, and OTKnow saw run-to-run spreads of up to
+   11 points on small sets. The repeats go on the same blind sheet. Claude's closed-book result is
+   reported as the mean of the three runs with its range, and the items whose grade changed between
+   runs are listed. The predictions apply to the mean. Mistral and Llama run at temperature 0 and are
+   not repeated. Frozen hash before this amendment: 8dbd43d0 (commit db23069).
