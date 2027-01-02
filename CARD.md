@@ -13,7 +13,33 @@
 
 ## Live card
 
-_No live card. The user chooses the next thread._
+### Card 252 · Pilot belief atlas: 42 checked quotes, two models, without and with the passage (E-090, T-055) · 2027-01-02
+
+1. **WHERE WE ARE.** A source-graded atlas is open on a quick scoop check
+   (R-201). Claude's frozen recall was fully supported in 255 of 273 mapped
+   claims, but those were claims Claude chose to make.
+2. **WHAT WE ARE DOING.** Run the pilot in experiments/belief-atlas/: 42
+   checked quotes drawn from the six brains (7 each, in a seeded order),
+   one question per quote naming its source, answered by Llama 3.1 8B
+   Instruct (Ollama, on this Mac) and Claude Opus 5.5 without and then
+   with the passage, each answer graded supported, partly, wrong or
+   "don't know" against the passage, blind to model and condition.
+3. **WHY.** It is not known how much of Claude's 93% came from choosing what
+   it knows, nor how far a small open model falls below it on the same
+   checked items; the pilot is the atlas's first row and the list of wrong
+   facts T-056 would try to correct.
+4. **WHAT IS AFFECTED.** experiments/belief-atlas/ (new), T-055, T-056,
+   findings.md; nothing in the brains. Billed: the Claude arm, 84 calls,
+   capped at $3.
+5. **CONCLUSION IF WE DO IT.** Predictions are frozen in design.md before
+   any run. If Claude answers at least 85% of the closed-book items
+   supported, the recall figure was not inflated by choice, and the
+   atlas's use is mapping smaller models. If 75% or fewer, the 93% was
+   partly choice, and the atlas measures what the brains' recall checks
+   could not. Any item a model misses with the passage in front of it is
+   listed and reviewed before a closed-book number is read.
+6. **CONSEQUENCE OF NOT DOING IT.** T-055 stays a claim about novelty with
+   no data, and T-056 has no wrong facts to correct.
 
 ## Closed cards
 

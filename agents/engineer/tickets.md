@@ -2705,3 +2705,38 @@ Live card in CARD.md (Card 250); the user chose T-052 (2027-01-01).
 **Notes:** Prediction held: 8c0b9cc stopped by the count check, d8ad20b passes. 173 of 221 replayed commits flagged: 42 by a description limit that did not yet exist, about 200 by stale counts (crafter 150, coding 48, "Three brains" 5), 1 by missing links. Full run 49 s on a cold cache; the hook 18 s when the audits run, a few seconds otherwise.
 
 **Closed:** 2027-01-01
+
+### E-090 · Pilot belief atlas: 42 checked quotes, Llama 3.1 8B and Claude, without and with the passage (T-055)
+
+**Status:** in-progress
+**Type:** implement
+**Priority:** high
+**Created:** 2027-01-02
+**Updated:** 2027-01-02
+**Estimated:** one sitting; billed Claude arm capped at $3, run only after the user's OK
+
+**Description:**
+Live card in CARD.md (Card 252). The user chose the pilot (2027-01-02).
+One command, experiments/belief-atlas/atlas.py:
+1. `pool`: every evidence quote of 12 or more words in the six brains,
+   read through each brain's own lookup.py `cards()`.
+2. `sample`: a seeded order per brain (seed "2027-01-02-<brain>") into
+   items.tsv; items are taken in that order, 7 per brain, and a skipped
+   candidate gets a reason (rule in design.md).
+3. One question per item, written by hand, naming the source; `check`
+   fails if a question shares more than five consecutive words with its
+   passage, if a quote is no longer in its card, or if the frozen hash
+   does not match.
+4. `freeze`: frozen.sha256 over design.md, items.tsv and the prompts,
+   before any run.
+5. `run MODEL COND`: Ollama (temperature 0) or `claude -p` through
+   experiments/blindpair.py's `call` (no tools, $0.15 per call, $3 total).
+6. `sheet`: answers grouped by item, shuffled within it, labels in
+   key.json; grades in grades.tsv (S, P, W, D).
+7. `score`: results.md, with the with-passage misses listed first.
+
+**Blockers:** the user's OK for the Llama 3.1 8B download (about 4.9 GB) and the billed Claude arm.
+
+**Artifacts:** —
+
+**Closed:** —
