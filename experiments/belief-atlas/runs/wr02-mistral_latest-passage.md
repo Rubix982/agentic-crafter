@@ -1,0 +1,1 @@
+ The specific base pairing suggested a possible copying mechanism for the genetic material, implying that DNA could potentially replicate itself by pairing complementary bases (A with T or C and G).

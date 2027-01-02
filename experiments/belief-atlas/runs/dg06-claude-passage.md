@@ -1,0 +1,1 @@
+No. The passage says to create component diagrams only if you feel they add value, not by default. For long-lived documentation, it suggests considering automating their creation.

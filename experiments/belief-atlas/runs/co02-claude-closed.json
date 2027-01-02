@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 16869,
+ "stop_reason": "end_turn",
+ "session_id": "6733d830-099c-4ee8-b5bb-7056e6832740",
+ "total_cost_usd": 0.026907999999999998,
+ "usage": {
+  "input_tokens": 202,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 1305,
+  "output_tokens_details": {
+   "thinking_tokens": 1179
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 202,
+    "output_tokens": 1305,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 202,
+   "outputTokens": 1305,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.026907999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1179,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "Graham advises founders to treat investors as saying no until they unequivocally say yes, and to keep fundraising rather than assuming anything is settled. As I recall, that point is a definite commitment, meaning an explicit offer with agreed terms, not expressions of enthusiasm or interest, which he warns often fall through. I'm fairly but not fully confident of the exact threshold wording.",
+ "ttft_ms": 16295,
+ "type": "result",
+ "duration_ms": 19554,
+ "uuid": "47305ddb-41f6-4779-b548-483745d3a166",
+ "ttft_stream_ms": 3511,
+ "time_to_request_ms": 2685,
+ "first_content_frame_ms": 3511,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

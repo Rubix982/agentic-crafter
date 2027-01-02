@@ -1,0 +1,1 @@
+I believe the unit says that **callouts**, meaning visual cues such as arrows, boxes, or short labels placed directly on the image, often work better than a paragraph-long explanation. They point the reader to the relevant part of the illustration instead of describing it in prose. I'm not fully certain of the exact wording.

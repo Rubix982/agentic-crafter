@@ -1,0 +1,1 @@
+ Teams that performed well, according to Accelerate by Nicole Forsgren, Jez Humble and Gene Kim, had fewer than three active branches at any time.

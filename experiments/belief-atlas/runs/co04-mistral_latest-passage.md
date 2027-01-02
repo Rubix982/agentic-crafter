@@ -1,0 +1,1 @@
+ According to Ben Horowitz in The Hard Thing About Hard Things, the best way for a CEO to learn what they want in an executive before hiring one is by acting in the role themselves. This method allows them to gain firsthand experience and understanding of the responsibilities and requirements of the position.

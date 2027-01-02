@@ -1,0 +1,1 @@
+According to the passage, performance in some applications can begin to degrade. This happens because garbage collection works harder and consumes CPU.

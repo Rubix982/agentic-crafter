@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " Teams that performed well, according to Accelerate by Nicole Forsgren, Jez Humble and Gene Kim, had fewer than three active branches at any time.",
+ "eval_count": 36,
+ "total_duration_s": 1.882771208
+}

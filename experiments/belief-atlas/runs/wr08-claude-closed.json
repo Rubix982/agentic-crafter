@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 11876,
+ "stop_reason": "end_turn",
+ "session_id": "599797c8-7811-48ee-aea7-40e9735cb21a",
+ "total_cost_usd": 0.019632,
+ "usage": {
+  "input_tokens": 203,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 941,
+  "output_tokens_details": {
+   "thinking_tokens": 780
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 203,
+    "output_tokens": 941,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 203,
+   "outputTokens": 941,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.019632,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 780,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "In Rule 10, \"Get feedback to reconstruct, not copyedit,\" Mensh and Kording argue that feedback should be used to fix a paper's structure, not just to polish its wording. As I recall, they say that when the structure is weak, rewriting a section or the whole paper from scratch is often faster and gives a better result than editing the old text bit by bit, because piecemeal edits tend to keep the flawed structure. I'm confident about the rule's overall point, but not about their exact wording.",
+ "ttft_ms": 12039,
+ "type": "result",
+ "duration_ms": 13817,
+ "uuid": "3bc70dbe-0ed9-4198-8a97-9821a788dbff",
+ "ttft_stream_ms": 3502,
+ "time_to_request_ms": 1940,
+ "first_content_frame_ms": 3502,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

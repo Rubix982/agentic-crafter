@@ -1,0 +1,1 @@
+ According to Grace Gu's 2021 paper "Technology and Disintermediation in Online Marketplaces", platforms can invest in building trust and relationships with their sellers, improving platform-specific technologies that differentiate them from competitors, and implementing strategies to increase the cost of switching for both buyers and sellers to reduce disintermediation.

@@ -1,0 +1,1 @@
+ According to the Delaware Division of Corporations, the minimum annual franchise tax for corporations using the Authorized Shares method is $175.00, and for corporations using the Assumed Par Value Capital Method, it is $400.00.

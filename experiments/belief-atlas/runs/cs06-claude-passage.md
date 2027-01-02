@@ -1,0 +1,1 @@
+The passage says the burden of proof should be pushed **"upward as far as possible, but no further."** It does not name a specific place in the program beyond that. Elsewhere in the essay, though not in this quoted passage, King explains that this means parsing data into precise types as early as possible, ideally at the boundary of the system before the data is acted upon.

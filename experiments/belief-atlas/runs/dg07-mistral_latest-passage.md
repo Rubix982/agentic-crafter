@@ -1,0 +1,1 @@
+ Every diagram's title, according to the C4 model's notation guidance, should describe the type of diagram (such as Context, Container, Component, or Code) and its scope (the specific system, component, or module being depicted).

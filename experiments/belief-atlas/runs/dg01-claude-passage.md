@@ -1,0 +1,1 @@
+According to the passage, **callouts in pictures** often work better than paragraph-long explanations of those pictures.

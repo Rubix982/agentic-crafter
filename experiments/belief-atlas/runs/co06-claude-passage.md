@@ -1,0 +1,1 @@
+According to the passage, the study implies that platforms should invest in **their own communication technologies** to fight disintermediation.

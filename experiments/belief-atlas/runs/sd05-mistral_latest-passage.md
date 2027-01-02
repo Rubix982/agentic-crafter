@@ -1,0 +1,1 @@
+ According to Michael Nygard in Release It!, it's best to have an automated system that checks the availability of a feature by executing synthetic transactions against it.

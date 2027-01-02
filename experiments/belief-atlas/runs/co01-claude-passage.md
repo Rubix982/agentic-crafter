@@ -1,0 +1,1 @@
+According to the passage, **81%** of the entrepreneurs rated their personal odds of success at 7 out of 10 or higher.

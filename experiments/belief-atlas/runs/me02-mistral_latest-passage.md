@@ -1,0 +1,1 @@
+ In the ZeRO-Offload paper, the gradients, optimizer states, and optimizer computation are offloaded to the CPU. The parameters and forward and backward computation are kept on the GPU.

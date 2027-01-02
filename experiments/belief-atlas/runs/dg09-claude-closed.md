@@ -1,0 +1,1 @@
+According to the unit, the designer (Harry Beck) focused on what mattered most to riders: the sequence of stations and where lines connect, rather than accurate geography such as true distances and positions. The unit uses the map as an example of simplifying a diagram to show only the information readers need.

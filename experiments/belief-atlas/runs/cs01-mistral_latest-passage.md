@@ -1,0 +1,1 @@
+ In Clean Code, Robert C. Martin emphasizes that a team of developers should agree upon a single formatting style to maintain consistency and readability within their codebase. He further suggests that every member of the team should adhere to this agreed-upon style for optimal collaboration and understanding of the code.

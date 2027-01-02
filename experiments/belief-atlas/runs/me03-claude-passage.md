@@ -1,0 +1,1 @@
+According to the passage, a binary search query over an array of 2^20 elements takes about ~360ns, while the same search over an array of 2^20 + 123 elements takes about ~300ns. So the slightly larger, non-power-of-two array is actually faster per query.

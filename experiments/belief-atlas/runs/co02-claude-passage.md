@@ -1,0 +1,1 @@
+Founders should treat investors as saying no until they unequivocally say yes. That point is a definite offer with no contingencies.

@@ -1,0 +1,1 @@
+ Watson and Crick suggested, in their 1953 Nature paper on the structure of DNA, that specific base pairing indicates a double helix structure with Adenine pairing with Thymine (or Uracil in RNA) and Guanine pairing with Cytosine, which is crucial for the replication and transmission of genetic information.

@@ -1,0 +1,1 @@
+The C4 FAQ says the description on a relationship line should **match the direction of the arrow**, so the label reads correctly from source to destination (for example, an arrow from A to B labelled "sends orders to"). It says you may choose whether lines show dependencies or data flow, but whichever you choose, the description must stay consistent with the arrow's direction.

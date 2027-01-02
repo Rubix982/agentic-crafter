@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to the C4 model, a System Context Diagram (SCD) shows the interactions between the system and its external entities, such as users, other systems, or the environment. The SCD provides an overview of how the system interacts with its surroundings. In this diagram, the own system is represented as a black box, which defines the system's boundaries and highlights the system's interactions with external entities through use cases. (Source: Concept-Based Modeling by Alistair Cockburn)",
+ "eval_count": 107,
+ "total_duration_s": 4.739778833
+}

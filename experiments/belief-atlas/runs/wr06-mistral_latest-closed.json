@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Alan Turing in \"Computing Machinery and Intelligence,\" he predicted that a computer would have a 70% chance of fooling an interrogator if the length of questioning was limited to about five minutes. However, he also noted that this percentage could potentially increase with longer periods of interaction. The source for this information is Turing's seminal paper on the subject.",
+ "eval_count": 80,
+ "total_duration_s": 3.768041791
+}

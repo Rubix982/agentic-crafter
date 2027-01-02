@@ -1,0 +1,1 @@
+Horowitz says the very best way for a CEO to know what they want in an executive is to act in that role themselves before hiring someone for it.

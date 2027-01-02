@@ -1,0 +1,1 @@
+ In "Computing Machinery and Intelligence" (1950), Alan Turing predicted that computers would play the imitation game so well that an average interrogator would have no more than a 70% chance of correctly identifying the computer as such after five minutes of questioning.

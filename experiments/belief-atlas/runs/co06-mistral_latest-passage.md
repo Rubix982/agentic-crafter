@@ -1,0 +1,1 @@
+ The study in Grace Gu's 2021 paper "Technology and Disintermediation in Online Marketplaces" suggests that platforms should invest in their own communication technologies as a means to combat disintermediation.

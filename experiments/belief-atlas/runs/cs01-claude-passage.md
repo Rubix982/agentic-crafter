@@ -1,0 +1,1 @@
+According to the passage, Martin says a team of developers should agree on one formatting style. Every member of the team should then use that agreed style.

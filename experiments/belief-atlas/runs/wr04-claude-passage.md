@@ -1,0 +1,1 @@
+Darwin argues that because many more individuals of each species are born than can possibly survive, there is a frequently recurring struggle for existence. It follows that any being that varies, however slightly, in a way profitable to itself under complex and sometimes varying conditions of life will have a better chance of surviving. Such a being is thus "naturally selected."

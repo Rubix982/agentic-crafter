@@ -1,0 +1,1 @@
+ The C4 model's FAQ states that the description of a relationship line on a diagram should match the direction of the arrow on the line. This means that if an arrow points from component A to component B, the description on the line should explain how A provides or affects B, not the other way around.

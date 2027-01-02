@@ -1,0 +1,1 @@
+According to the passage, good context engineering means **finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome**.

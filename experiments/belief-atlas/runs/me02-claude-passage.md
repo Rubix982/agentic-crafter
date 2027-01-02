@@ -1,0 +1,1 @@
+According to the passage, ZeRO-Offload moves the gradients, the optimizer states, and the optimizer computation to the CPU. The parameters and the forward and backward computation stay on the GPU.

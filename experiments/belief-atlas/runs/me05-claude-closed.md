@@ -1,0 +1,1 @@
+As I recall it, Gregg notes that in some applications performance degrades as memory grows, not just memory footprint. The reason is that growth can push the system into swapping (paging memory to disk), which is slow. In garbage-collected runtimes, larger heaps can also mean more time spent in garbage collection. I'm not fully certain of the article's exact wording.

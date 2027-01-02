@@ -1,0 +1,1 @@
+ In Brendan Gregg's post "CPU Utilization is Wrong", he uses an Instructions-per-Cycle (IPC) value of 1.5 to split his rules for interpreting CPU performance. According to the post, this value comes from Intel's documentation on their processors' architecture.

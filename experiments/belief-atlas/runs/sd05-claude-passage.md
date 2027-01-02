@@ -1,0 +1,1 @@
+According to Nygard, it's best to have **an automated system check the feature's availability by running synthetic transactions against it.**

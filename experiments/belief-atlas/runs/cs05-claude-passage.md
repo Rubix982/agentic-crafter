@@ -1,0 +1,1 @@
+According to the passage, Robert C. Martin says the proper use of comments is to compensate for our failure to express ourselves in code. In other words, comments are a fallback for when the code itself can't clearly convey its intent.

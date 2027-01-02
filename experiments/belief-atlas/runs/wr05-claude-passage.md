@@ -1,0 +1,1 @@
+Rule 1 is: "Focus your paper on a central contribution, which you communicate in the title."

@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " In Thinking, Fast and Slow, Kahneman states that 81% of the entrepreneurs he cites thought their personal chance of success was at least seven in ten.",
+ "eval_count": 38,
+ "total_duration_s": 1.793430667
+}

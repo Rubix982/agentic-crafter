@@ -1,0 +1,1 @@
+ In Google's Technical Writing Two unit "Illustrating", it is stated that callouts in pictures are often better than paragraph-long explanations of the pictures.

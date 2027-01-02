@@ -1,0 +1,1 @@
+ In The Personal MBA, Josh Kaufman identifies three universal currencies that are crucial in every negotiation: Time, Money, and Resources. According to Kaufman, these are the primary assets that both parties bring to a negotiation and are often used as leverage during discussions.

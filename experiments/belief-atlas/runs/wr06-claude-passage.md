@@ -1,0 +1,1 @@
+Turing predicted that computers could be made to play the imitation game so well that an average interrogator would have **no more than a 70 per cent chance** of making the right identification **after five minutes of questioning**.

@@ -1,0 +1,1 @@
+According to the C4 model's FAQ, the description on a relationship line should match the direction of the arrow. The passage says this applies "whichever you choose," though the excerpt does not say what that choice is.

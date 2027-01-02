@@ -1,0 +1,1 @@
+According to Gopen and Swan, readers treat anything of length between the subject and the verb as an interruption. As a result, they regard it as something of lesser importance.

@@ -1,0 +1,1 @@
+According to the passage, the configuration of W, R and N is a typical tradeoff between **latency and consistency**.

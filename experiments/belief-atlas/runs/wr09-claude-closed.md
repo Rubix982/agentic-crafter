@@ -1,0 +1,1 @@
+Knuth's list advises that you **try to state things twice, in complementary ways, especially when giving a definition**. The point is that saying it a second way, for example informally as well as formally, reinforces the reader's understanding.

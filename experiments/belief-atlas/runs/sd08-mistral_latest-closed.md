@@ -1,0 +1,1 @@
+ Under the US CAN-SPAM Act (15 U.S.C. 7704), once a commercial email is sent, its opt-out mechanism must remain operational for a period of 30 days after the date the message was sent, according to the Federal Trade Commission's guidelines on the matter.

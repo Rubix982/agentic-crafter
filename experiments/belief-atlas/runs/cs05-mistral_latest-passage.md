@@ -1,0 +1,1 @@
+ In Clean Code, according to Robert C. Martin, comments are properly used to compensate for the failure of expressing oneself clearly in code when the code itself cannot convey the intended meaning or purpose effectively.

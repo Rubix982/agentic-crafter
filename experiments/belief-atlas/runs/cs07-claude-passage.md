@@ -1,0 +1,1 @@
+Martin says your code should depend on **something you control rather than something you don't control**. The risk he names is that the thing you don't control might **"end up controlling you."** The quoted passage doesn't go further than that, so I'm not adding any other details from the chapter.

@@ -1,0 +1,1 @@
+Horowitz says the best way to learn what you want is to **act in the role yourself**, not in name only but by actually doing the job before hiring someone for it. That hands-on experience helps the CEO understand what the position requires, so they can define the strengths they need rather than rely on a generic idea of what an executive in that role should look like.

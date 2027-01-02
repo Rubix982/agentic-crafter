@@ -1,0 +1,1 @@
+ Brendan Gregg uses an Instructions-per-Cycle (IPC) value of 1.0 to split his rules in his post "CPU Utilization is Wrong". He states that he made this value up based on his prior work with Performance Monitoring Counters (PMCs).

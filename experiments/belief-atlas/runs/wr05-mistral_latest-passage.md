@@ -1,0 +1,1 @@
+ Rule 1, as stated by Brett Mensh and Konrad Kording in their "Ten simple rules for structuring papers" (2017), emphasizes that a paper should have a clear central contribution, which is effectively communicated through the title of the paper.

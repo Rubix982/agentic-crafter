@@ -1,0 +1,1 @@
+Feathers says that unit tests must run fast, and that if they don't run fast, they aren't unit tests. He gives the benchmark that "a unit test that takes 1/10th of a second to run is a slow unit test." He also says a test is not a unit test if it talks to a database, communicates across a network, touches the file system, or requires special environment configuration to run.

@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Brett Mensh and Konrad Kording in \"Ten simple rules for structuring papers\" (2017), trashing entire paragraphs and rewriting is often a faster method to produce good text compared to editing a draft bit by bit incrementally.",
+ "eval_count": 56,
+ "total_duration_s": 2.340814209
+}

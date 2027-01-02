@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " The Delaware Division of Corporations states that under the Authorized Shares method, the minimum annual franchise tax is $150 plus an additional $75 for each $100,000 or fraction thereof over 400,000 authorized shares. On the other hand, under the assumed-par-value method, the minimum annual franchise tax is $250 if the par value per share is less than or equal to $0.04, and $300 if the par value per share is greater than $0.04. These details are based on information available online from the Delaware Division of Corporations.",
+ "eval_count": 139,
+ "total_duration_s": 6.796223375
+}

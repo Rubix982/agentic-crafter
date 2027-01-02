@@ -1,0 +1,1 @@
+ According to Paul Graham's essay "How to Raise Money" (2013), founders should initially assume that investors will say no and continue to pursue them until they receive a definite offer with no contingencies, which counts as the point when an investor has unequivocally said yes.

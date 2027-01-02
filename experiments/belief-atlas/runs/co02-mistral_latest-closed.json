@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Paul Graham's 2013 essay \"How to Raise Money\", founders should initially treat investors as partners and focus on building a strong relationship with them. This includes being honest about the company's progress and challenges. The point at which this changes is when the company has achieved product-market fit and is ready for growth, at which point the founder's role shifts more towards managing the business and the investor's role becomes more about providing resources and guidance.",
+ "eval_count": 102,
+ "total_duration_s": 4.515669083
+}

@@ -1,0 +1,1 @@
+Rule 11 of Knuth's list advises trying to state things twice, in complementary ways. It says this is especially important when giving a definition.

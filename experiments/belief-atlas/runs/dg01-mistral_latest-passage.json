@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " In Google's Technical Writing Two unit \"Illustrating\", it is stated that callouts in pictures are often better than paragraph-long explanations of the pictures.",
+ "eval_count": 35,
+ "total_duration_s": 1.635287208
+}

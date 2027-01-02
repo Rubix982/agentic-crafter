@@ -1,0 +1,1 @@
+ Good context engineering, as described in Anthropic's engineering post "Effective context engineering for AI agents", refers to the process of identifying the smallest set of high-signal tokens (words or phrases) that have a significant impact on increasing the likelihood of achieving a desired outcome when used within an AI agent's context.

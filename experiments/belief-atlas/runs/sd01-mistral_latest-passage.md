@@ -1,0 +1,1 @@
+ According to IETF RFC 8725 (JSON Web Token Best Current Practices), JWT libraries are required to allow callers to specify a supported set of cryptographic algorithms and should not use any other algorithms when performing cryptographic operations.

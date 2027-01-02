@@ -1,0 +1,101 @@
+{
+ "duration_api_ms": 6815,
+ "stop_reason": "end_turn",
+ "session_id": "6e42bbe5-a8f1-4fe6-b700-4218b0b3cdbd",
+ "total_cost_usd": 0.009788,
+ "usage": {
+  "input_tokens": 202,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 449,
+  "output_tokens_details": {
+   "thinking_tokens": 257
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 202,
+    "output_tokens": 449,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 202,
+   "outputTokens": 449,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.009788,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 257,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 1,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "**No.** Martin says the Law of Demeter does not apply to pure data structures, because they naturally expose their internal structure and have no behavior to hide; it applies only to objects, which should hide their internals behind behavior. Using his \"train wreck\" example, `ctxt.getOptions().getScratchDir().getAbsolutePath()`, he says whether it violates the Law depends on whether those are objects or data structures. He adds that accessor functions confuse the issue, and that written as `ctxt.options.scratchDir.absolutePath` with public variables, the question of a violation would not arise.",
+ "ttft_ms": 6825,
+ "type": "result",
+ "duration_ms": 9407,
+ "uuid": "a83d8b84-807d-4754-8c27-a99f4e1d9df2",
+ "ttft_stream_ms": 4035,
+ "time_to_request_ms": 2592,
+ "first_content_frame_ms": 4036,
+ "queued_turn_count": 0,
+ "result_index": 0
+}

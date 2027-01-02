@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Robert C. Martin in his book \"Clean Code\", comments should be used sparingly and only for the following purposes:\n\n1. To explain why a particular design decision was made when the code itself cannot easily convey the reasoning.\n2. To clarify difficult or complex sections of code, especially when the code is not self-explanatory.\n3. To provide temporary notes during development that will be removed before the final release.",
+ "eval_count": 94,
+ "total_duration_s": 3.854253375
+}

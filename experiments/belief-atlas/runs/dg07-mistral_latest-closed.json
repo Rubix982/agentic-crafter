@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to the C4 Model notation guidance, the diagram title should provide a concise and descriptive name for the model or diagram, including the type of model (e.g., Context, Container, Component, or Code), the system or component being modeled, and any relevant context or version information. For example, \"Context Diagram - Customer Service System v1.0\". The source for this information is the C4 Model documentation available on the ThoughtWorks website.",
+ "eval_count": 99,
+ "total_duration_s": 4.225422709
+}

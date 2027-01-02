@@ -1,0 +1,1 @@
+According to the passage, letting the database's row-and-table structure be known throughout the system **couples the use cases, business rules, and in some cases even the UI to the relational structure**.

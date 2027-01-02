@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Michael Feathers in \"Working Effectively with Legacy Code\", fast unit tests are crucial for maintaining a healthy development pace and reducing the risk of introducing new bugs. He suggests that unit tests should run as quickly as possible, ideally within seconds, to encourage developers to run them frequently during the development process. This is based on the idea that slow tests can discourage their use and lead to less effective testing overall.",
+ "eval_count": 88,
+ "total_duration_s": 3.767843083
+}

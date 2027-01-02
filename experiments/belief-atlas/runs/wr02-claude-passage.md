@@ -1,0 +1,1 @@
+Watson and Crick wrote that "the specific pairing we have postulated immediately suggests a possible copying mechanism for the genetic material." They framed it with the understated phrase "It has not escaped our notice."

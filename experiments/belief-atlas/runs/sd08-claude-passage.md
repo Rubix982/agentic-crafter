@@ -1,0 +1,1 @@
+Under 15 U.S.C. 7704, the opt-out mechanism must remain capable of receiving requests for **no less than 30 days** after the original message is sent.

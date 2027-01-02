@@ -1,0 +1,1 @@
+ In Thinking, Fast and Slow, Kahneman states that 81% of the entrepreneurs he cites thought their personal chance of success was at least seven in ten.

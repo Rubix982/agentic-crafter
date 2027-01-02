@@ -1,0 +1,1 @@
+She says to "push the burden of proof upward as far as possible, but no further." In other words, get data into the most precise representation you need as early as you can, ideally at the **boundary of your program**, before any of the data is acted upon.

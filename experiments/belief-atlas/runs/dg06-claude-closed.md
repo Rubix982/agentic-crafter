@@ -1,0 +1,1 @@
+No, the C4 model does not recommend drawing a component diagram for every container; it says component diagrams are not recommended for most teams and should only be created if you feel they add value. For long-lived documentation, it suggests automating their creation, for example by generating them from the codebase or model, rather than maintaining them by hand.

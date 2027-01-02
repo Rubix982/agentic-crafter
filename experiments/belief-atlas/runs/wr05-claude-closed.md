@@ -1,0 +1,1 @@
+Rule 1 is "Focus your paper on a central contribution, which you communicate in the title." The authors argue that a paper should convey a single main message, because readers tend to remember only one key idea. The title should state that contribution, and the rest of the paper should be built around it.

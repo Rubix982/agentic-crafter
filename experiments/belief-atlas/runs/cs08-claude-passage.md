@@ -1,0 +1,1 @@
+Feathers says unit tests run fast, and that if they don't run fast, they aren't unit tests. **The quoted passage gives no specific time threshold**, only that speed is a defining requirement of a unit test.

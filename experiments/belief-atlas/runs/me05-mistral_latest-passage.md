@@ -1,0 +1,1 @@
+ According to Brendan Gregg's "Memory Leak (and Growth) Flame Graphs", for some applications, performance can degrade as garbage collection works harder due to memory growth. This is because an increase in memory usage may require more frequent and longer garbage collection cycles, which consume CPU resources, potentially leading to a decrease in application performance.

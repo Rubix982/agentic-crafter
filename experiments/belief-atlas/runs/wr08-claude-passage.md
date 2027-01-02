@@ -1,0 +1,1 @@
+Mensh and Kording say that, in many cases, throwing out entire paragraphs and rewriting them is a faster way to produce good text than incremental editing.

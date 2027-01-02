@@ -1,0 +1,1 @@
+ According to Robert C. Martin in Clean Architecture, chapter 30 ("The Database Is a Detail"), the cost of letting the database's row-and-table structure be known throughout the rest of the system is that it couples the use cases, business rules, and in some cases even the UI to the relational structure, which makes the system more complex and harder to maintain.

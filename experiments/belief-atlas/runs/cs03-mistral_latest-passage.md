@@ -1,0 +1,1 @@
+ The basic rule of thumb given by Martin Fowler in Refactoring is to group together things that change together in code. This means that if two or more parts of a program are likely to be modified at the same time, they should be kept close to each other for easier maintenance and refactoring.

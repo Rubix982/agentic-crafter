@@ -1,0 +1,1 @@
+ According to George Gopen and Judith Swan in "The Science of Scientific Writing" (1990), readers tend to treat anything long that comes between a sentence's subject and its verb as an interruption, implying it is perceived as something of lesser importance.

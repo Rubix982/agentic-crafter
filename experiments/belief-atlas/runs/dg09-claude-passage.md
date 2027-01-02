@@ -1,0 +1,1 @@
+According to the passage, the designer focused on **what people using the maps really cared about: getting from station A to station B**. The quoted passage doesn't itself name the London Underground map, but that is its answer about what the design focused on.

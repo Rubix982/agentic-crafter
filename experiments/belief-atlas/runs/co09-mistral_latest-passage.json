@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " The IRS states, according to Form 15620, that an 83(b) election must be filed no later than 30 days after the date the property was transferred.",
+ "eval_count": 43,
+ "total_duration_s": 2.058390875
+}

@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to the ZeRO paper (Rajbhandari et al.), training a 1.5-billion-parameter GPT-2 model with mixed-precision Adam requires approximately 32GB of memory for activations and gradients. The memory requirement for the 16-bit weights alone is not explicitly mentioned in the paper, but it would be significantly less than the combined memory for activations, gradients, and weights.",
+ "eval_count": 93,
+ "total_duration_s": 4.066316584
+}

@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Google's Technical Writing Two unit \"Illustrating\", a caption or label that clearly explains the picture often works better than a paragraph-long explanation of a picture. This is because captions are concise and can be easily understood without requiring the reader to read extensive text. (Source: Based on common knowledge about effective visual communication in technical writing.)",
+ "eval_count": 75,
+ "total_duration_s": 3.625922125
+}

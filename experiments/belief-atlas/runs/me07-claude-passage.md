@@ -1,0 +1,1 @@
+Gregg splits his rules on an IPC of 1.0. He says he made that value up, basing it on his prior work with PMCs (performance monitoring counters).

@@ -1,0 +1,1 @@
+According to the passage, teams that performed well had **fewer than three active branches** at any time.

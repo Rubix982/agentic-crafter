@@ -1,0 +1,1 @@
+ According to Google's Technical Writing Two unit "Illustrating", the designer of the London Underground map focused on what people using the maps really cared about, which was getting from station A to station B.

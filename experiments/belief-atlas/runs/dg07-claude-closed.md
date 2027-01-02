@@ -1,0 +1,1 @@
+According to the C4 model's notation guidance, every diagram should have a title that describes the **diagram type and its scope**. An example is "System Context diagram for My Software System." The same guidance also says every diagram should have a key or legend explaining the notation used.

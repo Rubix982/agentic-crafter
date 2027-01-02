@@ -1,0 +1,1 @@
+ According to Google's Technical Writing Two unit "Illustrating", it is suggested that the figure's caption should be written before creating the illustration. This means that the caption is composed prior to the actual creation of the visual content.

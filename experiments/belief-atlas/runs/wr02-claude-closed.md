@@ -1,0 +1,1 @@
+Watson and Crick wrote: "It has not escaped our notice that the specific pairing we have postulated immediately suggests a possible copying mechanism for the genetic material." In other words, the base pairing pointed to how DNA could be replicated.

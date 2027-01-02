@@ -1,0 +1,1 @@
+According to the passage, a system context diagram should show your system along with its users and the other systems it interacts with. Your own system is drawn as a box in the centre, with those users and other systems surrounding it.

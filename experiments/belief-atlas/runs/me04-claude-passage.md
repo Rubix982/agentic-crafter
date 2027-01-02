@@ -1,0 +1,1 @@
+According to the passage, it can be seen through **anonymous paging activity**, even though the traditional Unix page scanner may be idle. The quoted fragment itself doesn't name what is being seen; that it refers to memory saturation comes from your question's framing.

@@ -1,0 +1,1 @@
+ According to Ben Horowitz in "The Hard Thing About Hard Things," a CEO can learn what they want in an executive by first defining their own values and expectations for the role, then observing and evaluating potential candidates through interviews and trial periods, and finally refining their criteria based on feedback from both themselves and others.

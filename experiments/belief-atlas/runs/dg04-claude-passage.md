@@ -1,0 +1,1 @@
+It suggests writing the caption **before** creating the illustration, saying this is "often helpful."

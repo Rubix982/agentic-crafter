@@ -1,0 +1,1 @@
+ A System Context Diagram, according to the C4 model by Simon Brown, should depict the main system as a central box, surrounded by its users and other interacting systems. The own system goes in the center of the diagram.

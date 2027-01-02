@@ -1,0 +1,1 @@
+ In "Working Effectively with Legacy Code," Michael Feathers states that unit tests should run fast, implying that if they do not run quickly, they are not considered true unit tests.

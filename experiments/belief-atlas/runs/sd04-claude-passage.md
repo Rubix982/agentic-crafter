@@ -1,0 +1,1 @@
+According to the quoted passage, the seller must provide **simple mechanisms for a consumer to stop recurring charges** from being placed on the consumer's credit card, debit card, bank account, or other financial account.

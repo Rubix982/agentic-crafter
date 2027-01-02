@@ -1,0 +1,1 @@
+According to Gopen and Swan, readers expect a grammatical subject to be followed immediately by its verb. Anything of length that comes between the subject and verb is read as an interruption, and therefore as something of lesser importance. Their advice is to place the verb as soon as possible after the subject.

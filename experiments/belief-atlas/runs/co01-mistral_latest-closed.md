@@ -1,0 +1,1 @@
+ According to Daniel Kahneman in his book "Thinking, Fast and Slow," a significant number of entrepreneurs he surveyed believed their chances of success were at least 70%. However, the exact percentage is not explicitly stated in the book.

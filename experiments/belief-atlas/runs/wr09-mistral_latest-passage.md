@@ -1,0 +1,1 @@
+ In Knuth, Larrabee and Roberts's Mathematical Writing, they advise that when giving a definition, one should try to state things twice, in complementary ways. This is intended to ensure clarity and comprehension of the definition by providing multiple perspectives or expressions for the same concept.

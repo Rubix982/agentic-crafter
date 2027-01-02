@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " According to Robert C. Martin in Clean Code, your code should depend on abstractions, not concretions. This means that instead of depending directly on specific classes or functions, you should depend on interfaces or abstract classes. The risk he names is the risk of tight coupling, where changes in third-party code can force you to make changes in your own code, potentially causing issues and making it harder to maintain and evolve your system.",
+ "eval_count": 92,
+ "total_duration_s": 3.985237542
+}

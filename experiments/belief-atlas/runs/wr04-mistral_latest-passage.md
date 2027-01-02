@@ -1,0 +1,1 @@
+ In the Introduction to On the Origin of Species, Darwin states that due to more individuals being born than can survive and the recurring struggle for existence, any organism that varies slightly in a way beneficial to itself under complex and sometimes varying conditions of life will have a better chance of surviving, thus being naturally selected.

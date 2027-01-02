@@ -1,0 +1,1 @@
+According to RFC 8725, JWT libraries **must** let the caller specify a supported set of algorithms. They **must not** use any algorithm outside that set when performing cryptographic operations.

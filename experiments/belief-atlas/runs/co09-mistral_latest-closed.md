@@ -1,0 +1,1 @@
+ The IRS states that a Section 83(b) election must be filed within 30 days of receiving property subject to the section, as per the instructions on Form 83(b)-Election by Employee to Include Stock in Income Under Section 83(b). This deadline is specified in IRS Publication 525 (2021), Investment Income and Expenses.

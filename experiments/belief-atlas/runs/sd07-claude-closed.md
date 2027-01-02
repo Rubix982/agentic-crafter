@@ -1,0 +1,1 @@
+In *Accelerate*, the authors report that high-performing teams had **fewer than three active branches** at any time. Those branches were short-lived, typically merged into trunk in less than a day, and the teams never had code freezes or stabilization periods. The book presents this as part of its finding that trunk-based development correlates with higher delivery performance.

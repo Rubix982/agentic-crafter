@@ -1,0 +1,1 @@
+The paper says that mixed-precision Adam training of the 1.5B-parameter GPT-2 needs **at least 24 GB** of memory for model states. That comes from 16 bytes per parameter: fp16 parameters and gradients plus fp32 optimizer states. The paper contrasts this with the **"meager" 3 GB** needed to hold the 16-bit weights alone, so training needs about eight times as much.

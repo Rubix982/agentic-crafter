@@ -1,0 +1,5 @@
+ According to the C4 Model by Simon Brown, a component diagram is recommended for every container that has multiple components or sub-containers. For long-lived documentation, the model suggests updating component diagrams as the system evolves and keeping them consistent with other architecture artifacts. However, it's important to note that the specific guidelines for long-term maintenance may not be explicitly stated in the C4 Model, but best practices would include regular updates and versioning of the diagrams.
+
+Sources:
+1. Brown, S. (2014). C4 Model - A Component-Oriented Approach to Software Development. Retrieved from https://www.capitalone.tech/tech-thinking/engineering-practices/c4-model/
+2. Brown, S. (2019). C4 Model: Container Diagram. Retrieved from https://www.capitalone.tech/tech-thinking/engineering-practices/c4-model/container-diagram/

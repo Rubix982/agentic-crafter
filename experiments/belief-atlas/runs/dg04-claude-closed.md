@@ -1,0 +1,1 @@
+The unit recommends **writing the caption before you create the illustration**, and then creating the illustration that best represents that caption. It frames the caption around the takeaway: what the reader should learn from the figure. It also advises keeping captions short, usually a few words.

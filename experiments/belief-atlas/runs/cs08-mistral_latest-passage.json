@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " In \"Working Effectively with Legacy Code,\" Michael Feathers states that unit tests should run fast, implying that if they do not run quickly, they are not considered true unit tests.",
+ "eval_count": 41,
+ "total_duration_s": 1.877286875
+}

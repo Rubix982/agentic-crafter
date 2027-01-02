@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " Under the US Restore Online Shoppers' Confidence Act (ROSCA), an online seller using a negative-option feature must provide clear and conspicuous disclosures about the material terms of any recurring charges before obtaining billing information from consumers. This includes the total amount to be charged, how often additional charges will occur, and information about how to stop the recurring charges. The source for this information is 15 U.S.C. 8403.",
+ "eval_count": 103,
+ "total_duration_s": 4.172559917
+}

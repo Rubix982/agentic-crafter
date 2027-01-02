@@ -1,0 +1,1 @@
+According to the passage, Josh Kaufman names the Three Universal Currencies in every negotiation as **resources, time, and flexibility**.

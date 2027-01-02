@@ -1,0 +1,1 @@
+The passage says training the 1.5-billion-parameter GPT-2 requires **at least 24 GB**, which it calls "significantly higher than the meager 3 GB." The excerpt cuts off before saying what the 3 GB refers to. In the full ZeRO paper, that 3 GB is the memory needed to hold the fp16 (16-bit) parameters alone, so the training requirement is about eight times larger.

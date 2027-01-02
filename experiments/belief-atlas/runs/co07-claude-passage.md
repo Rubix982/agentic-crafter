@@ -1,0 +1,1 @@
+According to the passage, the minimum annual franchise tax is **$175.00** for corporations using the Authorized Shares method. It is **$400.00** for corporations using the Assumed Par Value Capital Method.

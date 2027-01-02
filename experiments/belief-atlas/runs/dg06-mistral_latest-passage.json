@@ -1,0 +1,6 @@
+{
+ "model": "mistral:latest",
+ "result": " The C4 model suggests creating component diagrams only when they add value to the project. It does not recommend drawing a component diagram for every container. For long-lived documentation, it recommends considering automation of their creation. (Source: Simon Brown)",
+ "eval_count": 54,
+ "total_duration_s": 2.226997458
+}

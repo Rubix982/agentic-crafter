@@ -1,0 +1,1 @@
+According to the C4 model's notation guidance, every diagram's title should describe the **diagram type and scope**.
