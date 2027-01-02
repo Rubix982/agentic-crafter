@@ -480,3 +480,43 @@ kept from going stale?
 **Opened:** 2026-12-31
 **Question:** While judging E-087 the user said an explanation should read as a narrative with a proper start, middle, twist and end: it should open on why the problem matters and what is unknown, a mystery to solve as a detective would, not on "Think of an optimization problem as a search for the best possible value". The writing brain has pieces of this (explain.state-the-problem-first, explain.start-from-a-case, write.context-before-content) and plain-story has a why beat and a turn, but no card holds the arc itself: stakes, the open question, the clues, the wrong turn, the resolution. Would cards on narrative structure in science explanation, from checked sources (candidates: Dahlstrom 2014, PNAS, open access, on narrative for non-expert audiences; Cialdini on framing science as a mystery; Olson's And-But-Therefore, which needs the user's copy), plus the exemplars read again for their arc, change what Claude writes, judged by the user as in E-087? After E-087 the user added that the explanations they chose "were just easier to read without too much technical verbosity"; a count made afterwards found the brain's versions carried 1.7 times the symbols and worked numbers. So the first test is a short instruction alone (open on why it matters and what is unknown; a turn; an end; few symbols and worked numbers) against plain, blind, on the same eight topics, under $1, before any cards are built.
 **Answer:** [E-088]: one instruction is enough for this reader: story preferred in 8 of 8 blind pairs; it is now the standing rule for explanations (writing-brain SKILL.md step 1). No story cards built. Open: worked numbers did not fall.
+
+### T-055 · A belief atlas: what a model believes about the engineering canon, graded against the page
+
+**Status:** open
+**Parent:** — (root; brainstorm of 2027-01-02 on what agentic-crafter could become)
+**Opened:** 2027-01-02
+**Question:** The frozen recall claims (949 so far; of the 273 mapped to outcomes, 255 fully supported) are already a probe of what Claude believes before it reads, graded by checked sources. Turned into questions and run on other models, open-weight ones above all, would they give a page-cited map of where models are right, partly right and wrong on practitioner knowledge, and is such a map new? Run scoop-check first: knowledge benchmarks and editing datasets exist, mostly Wikidata-style triples or counterfactuals.
+**Answer:** —
+
+### T-056 · Three roads for one fact: correct a checked fact in context, by retrieval and in the weights, and measure which holds and how far it travels
+
+**Status:** open
+**Parent:** T-055
+**Opened:** 2027-01-02
+**Question:** The manifesto moves knowledge out of the layer that must be re-fed (context, retrieval, prompts) and into the weights; this project lives in the first layer but has built the instruments to measure both. For facts an open model gets wrong in T-055, deliver each correction three ways (a card in context, a lookup.py retrieval, a knowledge edit or small fine-tune) and measure with the same graders whether it holds, whether it reaches paraphrases and neighbouring facts, and whether it makes the model's writing worse, as the writing brain did in context (E-087). Needs T-055's list of wrong facts and an open model the user can run.
+**Answer:** —
+
+### T-057 · Skill court: test any skill against its own absence, blind
+
+**Status:** open
+**Parent:** T-050
+**Opened:** 2027-01-02
+**Question:** Two brains have been tested against nothing: memory-brain won on specifics but missed its pre-registered bar (32 of 32 against 28 of 32, at about 2.3 times the cost), and writing-brain lost for drafting (plain preferred in 7 of 8). Would experiments/blindpair.py, made into one command that takes any SKILL.md and a topic set and returns a frozen-rule verdict and its cost, tell skill authors something `claude plugin eval` does not? Check that tool first; the difference would have to be the blind human reader and the rule frozen before the run.
+**Answer:** —
+
+### T-058 · A surrogate judge trained on the user's blind-pair picks
+
+**Status:** open
+**Parent:** T-054
+**Opened:** 2027-01-02
+**Question:** Every blind pair the user judges is a labelled preference (16 so far, in E-087 and E-088). At a few hundred, could a model predict the user's pick on held-out pairs well enough to run the harness unattended and ask the user only when it is unsure? Sixteen is far too few to say and taste may drift; the first step is only to keep every judged pair in one format.
+**Answer:** —
+
+### T-059 · Quote notary: the strict audit as a tool for any document that quotes its sources
+
+**Status:** open
+**Parent:** T-050
+**Opened:** 2027-01-02
+**Question:** The strict audit checks quotes character for character, emphasis included, against a named copy; it found Nature's own landing page quoting Watson and Crick as "the specific pairing that we have postulated" where the printed page has no "that". Given any document and its sources, could the same pipeline report which quotes are exact, which drifted and which are not in the source, for readers outside this repo? Possibly a side build rather than part of the main climb.
+**Answer:** —
