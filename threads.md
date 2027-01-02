@@ -483,11 +483,11 @@ kept from going stale?
 
 ### T-055 · A belief atlas: what a model believes about the engineering canon, graded against the page
 
-**Status:** open
+**Status:** active
 **Parent:** — (root; brainstorm of 2027-01-02 on what agentic-crafter could become)
 **Opened:** 2027-01-02
 **Question:** The frozen recall claims (949 so far; of the 273 mapped to outcomes, 255 fully supported) are already a probe of what Claude believes before it reads, graded by checked sources. Turned into questions and run on other models, open-weight ones above all, would they give a page-cited map of where models are right, partly right and wrong on practitioner knowledge, and is such a map new? Run scoop-check first: knowledge benchmarks and editing datasets exist, mostly Wikidata-style triples or counterfactuals.
-**Answer:** —
+**Answer:** Partly, [R-201]: open on a quick scoop check (0 of 8 candidates meet all four slots; nearest SAKE by subject, OTKnow by method; one boundary call with the user). The atlas itself is not built.
 
 ### T-056 · Three roads for one fact: correct a checked fact in context, by retrieval and in the weights, and measure which holds and how far it travels
 

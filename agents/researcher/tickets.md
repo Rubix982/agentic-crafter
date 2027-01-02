@@ -5678,3 +5678,35 @@ Live card in CARD.md (Card 247). The user put both papers in
 - agents/shared/findings.md → [R-200]
 
 **Closed:** 2026-12-31
+
+### R-201 · Quick scoop check: is a source-graded belief atlas of the engineering canon already published? (T-055)
+
+**Status:** closed
+**Type:** research
+**Priority:** high
+**Created:** 2027-01-02
+**Updated:** 2027-01-02
+**Estimated:** one sitting; no billed calls
+
+**Description:**
+Live card in CARD.md (Card 251). Run the scoop-check skill in quick mode
+(only the user reads the result) under slug belief-atlas:
+1. `scope check new belief-atlas`; write claim.md as four slots (object,
+   ground truth, access, measurement) with both outcomes, before searching.
+2. 12-20 logged queries over arXiv, OpenAlex and the ACL Anthology, each
+   with a screen built from the slot terms; forward citations of the
+   nearest one or two papers.
+3. Methods reads (`scope grep`) for the nearest few, one quote per slot,
+   recorded with `scope verdict`; light reads for the rest.
+4. Boundary calls go to the user as plain questions; a match restates the
+   claim rather than shelving it.
+5. Close with "Of N candidates, K meet all four slots of claim vN", what
+   was not reached, and `scope report belief-atlas`.
+
+**Blockers:** none
+
+**Artifacts:**
+- ~/code/scooping/checks/belief-atlas/ (claim.md with the S1 boundary against OTKnow, verdicts.md, search-log.md, generated tables); committed in the scooping repository
+- agents/shared/findings.md → [R-201]
+
+**Closed:** 2027-01-02

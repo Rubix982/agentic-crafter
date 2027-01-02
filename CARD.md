@@ -17,6 +17,41 @@ _No live card. The user chooses the next thread._
 
 ## Closed cards
 
+### Card 251 · Is a belief atlas of the engineering canon already done? Quick scoop check (R-201, T-055) · 2027-01-02
+
+1. **WHERE WE ARE.** Of 949 frozen recall claims across the brains, 273 can
+   be matched to a graded outcome, and 255 of those were fully supported;
+   every outcome was graded against a checked passage from a named copy.
+2. **WHAT WE ARE DOING.** A quick scoop check (scoop-check skill, slug
+   belief-atlas, folder ~/code/scooping/checks/belief-atlas/): write the
+   claim as four slots, run 12-20 logged queries over arXiv, OpenAlex and
+   the ACL Anthology plus forward citations of the nearest one or two
+   papers, and judge the close candidates from their methods sections.
+3. **WHY.** It is not known whether a published benchmark already asks
+   models, without the source in context, what practitioner software
+   sources say, and grades each answer against a checked passage.
+4. **WHAT IS AFFECTED.** T-055 and T-056 (new contribution, restated claim,
+   or built on someone's dataset); threads.md; nothing in the brains.
+5. **CONCLUSION IF WE DO IT.** If a candidate meets all four slots, T-055 is
+   restated around what that paper cannot do, or dropped, and its data
+   becomes a baseline. If none does, the claim is open on a quick check
+   only, and the next card designs the question set; the full coverage
+   passes come before anything is published.
+6. **CONSEQUENCE OF NOT DOING IT.** The atlas would be built on a guess
+   about novelty, and a week could go into repeating someone's benchmark.
+
+   **Closed 2027-01-02.** Of 8 candidates judged, 0 meet all four slots of
+   claim C v1, on a quick check (20 logged queries; people, OpenReview,
+   Google Scholar and blogs not reached). Nearest by subject: SAKE
+   (2606.29520), multiple-choice questions on Software Architecture in
+   Practice and the Gang of Four book, written by experts rather than
+   tied to passages. Nearest by method: OTKnow (2612.15217), 486 questions
+   each with a passage from vendor documentation, eleven models,
+   closed-book against passage given, but about industrial device facts.
+   One boundary call is with the user: if device documentation counts as a
+   practitioner software source, OTKnow meets all four slots. Files:
+   ~/code/scooping/checks/belief-atlas/.
+
 ### Card 250 · One check command for every brain, run before each commit (E-089, T-052) · 2027-01-01
 
 1. **WHERE WE ARE.** Each brain's checks are separate scripts run by hand;
